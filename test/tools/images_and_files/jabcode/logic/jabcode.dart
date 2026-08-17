@@ -3,7 +3,6 @@ import 'dart:typed_data';
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
-import 'package:tuple/tuple.dart';
 
 var testDirPath = 'test/tools/images_and_files/jabcode/';
 
@@ -12,7 +11,7 @@ void main() {
   group("jabcode.scanBytes:", () {
     var files = readSamples();
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input' : files[0], 'expectedOutput' : const Tuple2<String, String?>('Mike', null)},
+      {'input': files[0], 'expectedOutput' : ('Mike', null)},
     ];
 
     for (var elem in _inputsToExpected) {
