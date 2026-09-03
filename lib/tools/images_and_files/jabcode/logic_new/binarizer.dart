@@ -414,7 +414,7 @@ List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
-  final maxBlockSize = math.max(bitmap.width, bitmap.height) ~/ 2;
+  final maxBlockSize = max(bitmap.width, bitmap.height) ~/ 2;
   final blockNumX = (bitmap.width % maxBlockSize) != 0
       ? (bitmap.width ~/ maxBlockSize) + 1
       : (bitmap.width ~/ maxBlockSize);
@@ -458,8 +458,7 @@ List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
     for (int j = 0; j < bitmap.width; j++) {
       final offset = i * bytesPerRow + j * bytesPerPixel;
       if (blkThs == null) {
-        final int blockIndex = math.min(i ~/ blockSizeY, blockNumY - 1) * blockNumX +
-            math.min(j ~/ blockSizeX, blockNumX - 1);
+        final int blockIndex = min(i ~/ blockSizeY, blockNumY - 1) * blockNumX + min(j ~/ blockSizeX, blockNumX - 1);
         rgbThs[0] = pixelAve[blockIndex][0];
         rgbThs[1] = pixelAve[blockIndex][1];
         rgbThs[2] = pixelAve[blockIndex][2];
@@ -480,7 +479,7 @@ List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
 
       final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
       final aveVar = _getAveVar(pix);
-      final std = math.sqrt(aveVar[1]);
+      final std = sqrt(aveVar[1]);
       final minMidMax = _getMinMax(pix);
       final max = minMidMax[2];
       final indexMin = minMidMax[3], indexMid = minMidMax[4], indexMax = minMidMax[5];
