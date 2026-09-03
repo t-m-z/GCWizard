@@ -39,11 +39,11 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
 
 /// `jab_boolean checkPatternCross(...)` – [moduleSize] Out-Wert über
 /// Rückgabe `[success, moduleSize]`.
-({bool JabResult, double ModuleSize}) _checkPatternCross(List<int> stateCount) {
+({bool Success, double ModuleSize}) _checkPatternCross(List<int> stateCount) {
   const layerNumber = 3;
   int insideLayerSize = 0;
   for (int i = 1; i < layerNumber + 1; i++) {
-    if (stateCount[i] == 0) return (JabResult: false, ModuleSize: 0.0);
+    if (stateCount[i] == 0) return (Success: false, ModuleSize: 0.0);
     insideLayerSize += stateCount[i];
   }
 
@@ -58,7 +58,7 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
       stateCount[4] > 0.5 * layerTolerance &&
       (stateCount[1] - stateCount[3]).abs() < layerTolerance;
 
-  return (JabResult: sizeCondition, ModuleSize: moduleSize);
+  return (Success: sizeCondition, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean checkModuleSize3(...)`
@@ -79,7 +79,7 @@ bool _checkModuleSize2(double size1, double size2) {
 
 /// `jab_boolean seekPattern(...)`
 /// Rückgabe: `[success, start, end, center, moduleSize, skip]`.
-List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int endIn) {
+({bool Success, int Start, int End, double Center, double ModuleSize, int? Skip}) _seekPattern(_JabBitmap ch, int row, int col, int startIn, int endIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -105,7 +105,7 @@ List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int end
         prev = ch.pixel[(p - 1) * ch.width + col];
         curr = ch.pixel[p * ch.width + col];
       } else {
-        return [false, start, end, center, moduleSize, skip];
+        return (Success: false, Start: start, End: end, Center: center, ModuleSize: moduleSize, Skip: skip);
       }
 
       if (curr == prev) {
@@ -137,7 +137,7 @@ List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int end
           }
           final chk = _checkPatternCross(stateCount);
           moduleSize = chk.ModuleSize;
-          if (chk.JabResult) {
+          if (chk.Success) {
             end = p + 1;
             skip = stateCount[0];
             int endPos;
@@ -147,7 +147,7 @@ List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int end
               endPos = p;
             }
             center = (endPos - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-            return [true, start, end, center, moduleSize, skip];
+            return (Success: true, Start: start, End: end, Center: center, ModuleSize: moduleSize, Skip: skip);
           } else {
             start += stateCount[0];
             for (int k = 0; k < stateNumber - 1; k++) {
@@ -161,12 +161,12 @@ List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int end
     }
   }
   end = max;
-  return [false, start, end, center, moduleSize, skip];
+  return (Success: false, Start: start, End: end, Center: center, ModuleSize: moduleSize, Skip: skip);
 }
 
 /// `jab_boolean seekPatternHorizontal(...)`
 /// Rückgabe: `[success, startx, endx, centerx, moduleSize, skip]`.
-List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
+({bool Success, int StartX, int EndX, double CenterX, double ModuleSize, int? Skip}) _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -213,7 +213,7 @@ List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
           }
           final chk = _checkPatternCross(stateCount);
           moduleSize = chk.ModuleSize;
-          if (chk.JabResult) {
+          if (chk.Success) {
             endx = j + 1;
             skip = stateCount[0];
             int end;
@@ -223,7 +223,7 @@ List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
               end = j;
             }
             centerx = (end - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-            return [true, startx, endx, centerx, moduleSize, skip];
+            return (Success: true, StartX: startx, EndX: endx, CenterX: centerx, ModuleSize: moduleSize, Skip: skip);
           } else {
             startx += stateCount[0];
             for (int k = 0; k < stateNumber - 1; k++) {
@@ -237,12 +237,12 @@ List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
     }
   }
   endx = max;
-  return [false, startx, endx, centerx, moduleSize, skip];
+  return (Success: false, StartX: startx, EndX: endx, CenterX: centerx, ModuleSize: moduleSize, Skip: skip);
 }
 
 /// `jab_int32 crossCheckPatternDiagonal(...)`
 /// Rückgabe: `[confirmed, centerx, centery, moduleSize, dir]`.
-List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
+({int Confirmed, double CenterX, double CenterY, double ModuleSize, int Dir}) _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
     double centerxIn, double centeryIn, int dirIn, bool bothDir) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -321,7 +321,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
         offsetX = -offsetX;
         dir = -dir;
       } else {
-        return [confirmed, centerx, centery, moduleSize, dir];
+        return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
       }
     }
 
@@ -357,7 +357,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
           offsetX = -offsetX;
           dir = -dir;
         } else {
-          return [confirmed, centerx, centery, moduleSize, dir];
+          return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
         }
       }
     }
@@ -365,7 +365,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
     if (!flag) {
       final chk = _checkPatternCross(stateCount);
       moduleSize = chk.ModuleSize;
-      if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
+      if (chk.Success && (moduleSize <= moduleSizeMax)) {
         if (tmpModuleSize > 0) {
           moduleSize = (moduleSize + tmpModuleSize) / 2.0;
         } else {
@@ -377,7 +377,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
         confirmed++;
         if (!bothDir || tryCount == 2 || fixDir) {
           if (confirmed == 2) dir = 2;
-          return [confirmed, centerx, centery, moduleSize, dir];
+          return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
         }
       } else {
         offsetX = -offsetX;
@@ -386,12 +386,12 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
     }
   } while (tryCount < 2 && !fixDir);
 
-  return [confirmed, centerx, centery, moduleSize, dir];
+  return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
 }
 
 /// `jab_boolean crossCheckPatternVertical(...)`
 /// Rückgabe `[success, centery, moduleSize]`.
-({bool JabResult, double CenterY, double ModuleSize}) _crossCheckPatternVertical(
+({bool Success, double CenterY, double ModuleSize}) _crossCheckPatternVertical(
     _JabBitmap image, double moduleSizeMax, double centerx, double centeryIn) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -422,7 +422,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (Success: false, CenterY: centery, ModuleSize: moduleSize);
 
   stateIndex = 0;
   for (i = 1; (centeryInt + i) < image.height && stateIndex <= stateMiddle; i++) {
@@ -442,20 +442,20 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (Success: false, CenterY: centery, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
   moduleSize = chk.ModuleSize;
-  if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
+  if (chk.Success && (moduleSize <= moduleSizeMax)) {
     centery = (centeryInt + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return (JabResult: true, CenterY: centery, ModuleSize: moduleSize);
+    return (Success: true, CenterY: centery, ModuleSize: moduleSize);
   }
-  return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
+  return (Success: false, CenterY: centery, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean crossCheckPatternHorizontal(...)`
 /// Rückgabe `[success, centerx, moduleSize]`.
-({bool JabResult, double CenterX, double ModuleSize}) _crossCheckPatternHorizontal(
+({bool Success, double CenterX, double ModuleSize}) _crossCheckPatternHorizontal(
     _JabBitmap image, double moduleSizeMax, double centerxIn, double centery) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -485,7 +485,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (Success: false, CenterX: centerx, ModuleSize: moduleSize);
 
   stateIndex = 0;
   for (i = 1; (startx + i) < image.width && stateIndex <= stateMiddle; i++) {
@@ -504,15 +504,15 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (Success: false, CenterX: centerx, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
   moduleSize = chk.ModuleSize;
-  if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
+  if (chk.Success && (moduleSize <= moduleSizeMax)) {
     centerx = (startx + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return (JabResult: true, CenterX: centerx, ModuleSize: moduleSize);
+    return (Success: true, CenterX: centerx, ModuleSize: moduleSize);
   }
-  return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
+  return (Success: false, CenterX: centerx, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean crossCheckColor(...)`
@@ -593,27 +593,27 @@ List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double modul
   if (hV == 0) {
     bool vcc = false;
     final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-    if (vr.JabResult) {
+    if (vr.Success) {
       vcc = true;
       centery = vr.CenterY;
       moduleSizeV = vr.ModuleSize;
       final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-      if (!hr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      if (!hr.Success) return [false, moduleSize, centerx, centery, dir, dcc];
       centerx = hr.CenterX;
       moduleSizeH = hr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !vcc);
-    dcc = dr[0] as int;
-    centerx = dr[1] as double;
-    centery = dr[2] as double;
-    moduleSizeD = dr[3] as double;
-    dir = dr[4] as int;
+    dcc = dr.Confirmed;
+    centerx = dr.CenterX;
+    centery = dr.CenterY;
+    moduleSizeD = dr.ModuleSize;
+    dir = dr.Dir;
     if (vcc && dcc > 0) {
       moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
       final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-      if (!hr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      if (!hr.Success) return [false, moduleSize, centerx, centery, dir, dcc];
       centerx = hr.CenterX;
       moduleSizeH = hr.ModuleSize;
       moduleSize = (moduleSizeH + moduleSizeD * 2.0) / 3.0;
@@ -622,27 +622,27 @@ List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double modul
   } else {
     bool hcc = false;
     final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-    if (hr.JabResult) {
+    if (hr.Success) {
       hcc = true;
       centerx = hr.CenterX;
       moduleSizeH = hr.ModuleSize;
       final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-      if (!vr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      if (!vr.Success) return [false, moduleSize, centerx, centery, dir, dcc];
       centery = vr.CenterY;
       moduleSizeV = vr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !hcc);
-    dcc = dr[0] as int;
-    centerx = dr[1] as double;
-    centery = dr[2] as double;
-    moduleSizeD = dr[3] as double;
-    dir = dr[4] as int;
+    dcc = dr.Confirmed;
+    centerx = dr.CenterX;
+    centery = dr.CenterY;
+    moduleSizeD = dr.ModuleSize;
+    dir = dr.Dir;
     if (hcc && dcc > 0) {
       moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
       final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-      if (!vr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      if (!vr.Success) return [false, moduleSize, centerx, centery, dir, dcc];
       centery = vr.CenterY;
       moduleSizeV = vr.ModuleSize;
       moduleSize = (moduleSizeV + moduleSizeD * 2.0) / 3.0;
@@ -947,12 +947,12 @@ void _scanPatternVertical(
       endy = ch[0].height;
 
       final gr = _seekPattern(ch[1], -1, j, starty, endy);
-      final gFound = gr[0] as bool;
-      starty = gr[1] as int;
-      endy = gr[2] as int;
-      centeryG = gr[3] as double;
-      moduleSizeG = gr[4] as double;
-      skip = (gr[5] as int?) ?? skip;
+      final gFound = gr.Success;
+      starty = gr.Start;
+      endy = gr.End;
+      centeryG = gr.Center;
+      moduleSizeG = gr.ModuleSize;
+      skip = gr.Skip ?? skip;
 
       if (gFound) {
         typeG = ch[1].pixel[centeryG.toInt() * ch[0].width + j] > 0 ? 255 : 0;
@@ -960,7 +960,7 @@ void _scanPatternVertical(
         centeryB = centeryG;
 
         final bcr = _crossCheckPatternVertical(ch[2], moduleSizeG * 2, j.toDouble(), centeryB);
-        if (bcr.JabResult) {
+        if (bcr.Success) {
           centeryB = bcr.CenterY;
           moduleSizeB = bcr.ModuleSize;
           typeB = ch[2].pixel[centeryB.toInt() * ch[2].width + j] > 0 ? 255 : 0;
@@ -973,7 +973,7 @@ void _scanPatternVertical(
           }
         } else {
           final rcr = _crossCheckPatternVertical(ch[0], moduleSizeG * 2, j.toDouble(), centeryR);
-          if (rcr.JabResult) {
+          if (rcr.Success) {
             centeryR = rcr.CenterY;
             moduleSizeR = rcr.ModuleSize;
             typeR = ch[0].pixel[centeryR.toInt() * ch[0].width + j] > 0 ? 255 : 0;
@@ -1151,12 +1151,12 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
       endx = rgb[0].width;
 
       final gr = _seekPatternHorizontal(rowG, startx, endx);
-      final gFound = gr[0] as bool;
-      startx = gr[1] as int;
-      endx = gr[2] as int;
-      centerxG = gr[3] as double;
-      moduleSizeG = gr[4] as double;
-      skip = (gr[5] as int?) ?? skip;
+      final gFound = gr.Success;
+      startx = gr.StartX;
+      endx = gr.EndX;
+      centerxG = gr.CenterX;
+      moduleSizeG = gr.ModuleSize;
+      skip = gr.Skip ?? skip;
 
       if (gFound) {
         typeG = rowG[centerxG.toInt()] > 0 ? 255 : 0;
@@ -1169,7 +1169,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           case 0:
           case 3:
             final bcr = _crossCheckPatternHorizontal(rgb[2], moduleSizeG * 2, centerxB, i.toDouble());
-            if (bcr.JabResult) {
+            if (bcr.Success) {
               centerxB = bcr.CenterX;
               moduleSizeB = bcr.ModuleSize;
               typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
@@ -1197,7 +1197,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           case 1:
           case 2:
             final rcr = _crossCheckPatternHorizontal(rgb[0], moduleSizeG * 2, centerxR, i.toDouble());
-            if (rcr.JabResult) {
+            if (rcr.Success) {
               centerxR = rcr.CenterX;
               moduleSizeR = rcr.ModuleSize;
               typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
@@ -1258,7 +1258,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
 /// `jab_finder_pattern* findMasterSymbol(...)`
 /// Rückgabe `[status, fps]` – `fps` hat mindestens 4 Elemente (Slots 0-3),
 /// `status` ist `jabSuccess`/`jabFailure`/`fatalError`.
-List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode) {
+({bool Success, List<_JabFinderPattern> Fps}) _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode) {
   int minModuleSize = ch[0].height ~/ (2 * _maxSymbolRows * _maxModules);
   if (minModuleSize < 1 || mode == _JabDetectMode.intensive) minModuleSize = 1;
 
@@ -1286,12 +1286,12 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
       endx = ch[0].width;
 
       final gr = _seekPatternHorizontal(rowG, startx, endx);
-      final gFound = gr[0] as bool;
-      startx = gr[1] as int;
-      endx = gr[2] as int;
-      centerxG = gr[3] as double;
-      moduleSizeG = gr[4] as double;
-      skip = (gr[5] as int?) ?? skip;
+      final gFound = gr.Success;
+      startx = gr.StartX;
+      endx = gr.EndX;
+      centerxG = gr.CenterX;
+      moduleSizeG = gr.ModuleSize;
+      skip = gr.Skip ?? skip;
 
       if (gFound) {
         typeG = rowG[centerxG.toInt()] > 0 ? 255 : 0;
@@ -1299,7 +1299,7 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
         centerxB = centerxG;
 
         final bcr = _crossCheckPatternHorizontal(ch[2], moduleSizeG * 2, centerxB, i.toDouble());
-        if (bcr.JabResult) {
+        if (bcr.Success) {
           centerxB = bcr.CenterX;
           moduleSizeB = bcr.ModuleSize;
           typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
@@ -1312,7 +1312,7 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
           }
         } else {
           final rcr = _crossCheckPatternHorizontal(ch[0], moduleSizeG * 2, centerxR, i.toDouble());
-          if (rcr.JabResult) {
+          if (rcr.Success) {
             centerxR = rcr.CenterX;
             moduleSizeR = rcr.ModuleSize;
             typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
@@ -1395,7 +1395,7 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
   final missingFpCount = _selectBestPatterns(fps, fpTypeCount);
 
   if (missingFpCount > 1) {
-    return [_jabFailure, fps]; // "Too few finder pattern found"
+    return (Success: false, Fps: fps); // "Too few finder pattern found"
   }
 
   if (missingFpCount == 1) {
@@ -1451,13 +1451,13 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
         fps[missFp].center.y < 0 ||
         fps[missFp].center.y > ch[0].height - 1) {
       fps[missFp].foundCount = 0;
-      return [_jabFailure, fps]; // "Finder pattern out of image"
+      return (Success: false, Fps: fps); // "Finder pattern out of image"
     }
 
     _seekMissingFinderPattern(bitmap, fps, missFp);
   }
 
-  return [_jabSuccess, fps];
+  return (Success: true, Fps: fps);
 }
 
 int _apCoreColor(int apType, int channel) {
@@ -2535,20 +2535,17 @@ List<double> _getAveragePixelValue(_JabBitmap bitmap, List<_JabFinderPattern> fp
 bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol masterSymbol) {
   var chLocal = ch;
   var fr = _findMasterSymbol(bitmap, chLocal, _JabDetectMode.intensive);
-  int status = fr[0] as int;
-  List<_JabFinderPattern> fps = fr[1] as List<_JabFinderPattern>;
+  var fps = fr.Fps;
 
-  if (status == _fatalError) return false;
-  if (status == _jabFailure) {
+  if (!fr.Success) {
     final rgbAve = _getAveragePixelValue(bitmap, fps);
     final newCh = _binarizerRGB(bitmap, rgbAve);
     if (newCh == null) return false;
     chLocal = newCh;
 
     fr = _findMasterSymbol(bitmap, chLocal, _JabDetectMode.intensive);
-    status = fr[0] as int;
-    fps = fr[1] as List<_JabFinderPattern>;
-    if (status == _jabFailure || status == _fatalError) return false;
+    fps = fr.Fps;
+    if (!fr.Success) return false;
   }
 
   final sideSize = _calculateSideSize(fps);
@@ -2567,17 +2564,16 @@ bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol mas
   masterSymbol.index = 0;
   masterSymbol.hostIndex = 0;
   masterSymbol.sideSize = sideSize;
-  masterSymbol.moduleSize =
-      (fps[0].moduleSize + fps[1].moduleSize + fps[2].moduleSize + fps[3].moduleSize) / 4.0;
+  masterSymbol.moduleSize = (fps[0].moduleSize + fps[1].moduleSize + fps[2].moduleSize + fps[3].moduleSize) / 4.0;
   masterSymbol.patternPositions[0] = fps[0].center;
   masterSymbol.patternPositions[1] = fps[1].center;
   masterSymbol.patternPositions[2] = fps[2].center;
   masterSymbol.patternPositions[3] = fps[3].center;
 
-  int decodeResult = _decodeMaster(matrix, masterSymbol);
-  if (decodeResult == _jabSuccess) {
+  var decodeResult = _decodeMaster(matrix, masterSymbol);
+  if (decodeResult == Status.Success) {
     return true;
-  } else if (decodeResult < 0) {
+  } else if (decodeResult == Status.FatalError || decodeResult == Status.DecodeMetadataFailed) {
     return false;
   } else {
     // Versuch mit Alignment-Pattern-basierter Abtastung
@@ -2586,7 +2582,7 @@ bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol mas
     matrix = _sampleSymbolByAlignmentPattern(bitmap, chLocal, masterSymbol, fps);
     if (matrix == null) return false;
     decodeResult = _decodeMaster(matrix, masterSymbol);
-    return decodeResult == _jabSuccess;
+    return decodeResult == Status.Success;
   }
 }
 
@@ -2638,7 +2634,7 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
       if (matrix == null) {
         return false; // "Detecting slave symbol failed"
       }
-      if (decodeSlave(matrix, symbols[idx]) > 0) {
+      if (_decodeSlave(matrix, symbols[idx]) == Status.Success) {
         totalRef[0]++;
       } else {
         return false;

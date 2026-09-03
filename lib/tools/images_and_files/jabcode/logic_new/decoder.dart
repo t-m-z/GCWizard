@@ -384,8 +384,7 @@ int _decodeSlaveMetadata(
   if (index < 0) return _decodeMetadataFailed;
   se = data.data[index--];
   if (se == 0) {
-    hostSymbol.slaveMetadata[dockedPosition].ecl =
-        _JabVector2d(hostSymbol.metadata.ecl.x, hostSymbol.metadata.ecl.y);
+    hostSymbol.slaveMetadata[dockedPosition].ecl = _JabVector2d(hostSymbol.metadata.ecl.x, hostSymbol.metadata.ecl.y);
   }
 
   if (ss == 1) {
@@ -396,11 +395,9 @@ int _decodeSlaveMetadata(
     }
     final sideVersion = v + 1;
     if (dockedPosition == 2 || dockedPosition == 3) {
-      hostSymbol.slaveMetadata[dockedPosition].sideVersion =
-          _JabVector2d(sideVersion, hostSymbol.metadata.sideVersion.y);
+      hostSymbol.slaveMetadata[dockedPosition].sideVersion = _JabVector2d(sideVersion, hostSymbol.metadata.sideVersion.y);
     } else {
-      hostSymbol.slaveMetadata[dockedPosition].sideVersion =
-          _JabVector2d(hostSymbol.metadata.sideVersion.x, sideVersion);
+      hostSymbol.slaveMetadata[dockedPosition].sideVersion = _JabVector2d(hostSymbol.metadata.sideVersion.x, sideVersion);
     }
   }
   if (se == 1) {
@@ -694,7 +691,7 @@ Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {
 }
 
 /// `jab_int32 decodeSymbol(...)`
-int _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
+Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     Float64List normPalette, List<double> palThs, int type) {
   _fillDataMap(dataMap, matrix.width, matrix.height, type);
 
@@ -714,7 +711,7 @@ int _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap
   _deinterleaveData(rawData);
 
   if (_decodeLDPChd(rawData.data, pg, symbol.metadata.ecl.x, symbol.metadata.ecl.y) != pn) {
-    return _jabFailure; // "LDPC decoding for data in symbol failed"
+    return Status.Failure; // "LDPC decoding for data in symbol failed"
   }
 
   int metadataOffset = pn - 1;
@@ -735,7 +732,7 @@ int _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap
     if (symbol.metadata.dockedPosition & (0x08 >> i) != 0) {
       final readBitLength = _decodeSlaveMetadata(symbol, i, rawData, metadataOffset);
       if (readBitLength == _decodeMetadataFailed) {
-        return _decodeMetadataFailed;
+        return Status.DecodeMetadataFailed;
       }
       metadataOffset -= readBitLength;
     }
@@ -744,11 +741,11 @@ int _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap
   final netDataLength = metadataOffset + 1;
   symbol.data = JabData(netDataLength, Uint8List.sublistView(rawData.data, 0, netDataLength));
 
-  return _jabSuccess;
+  return Status.Success;
 }
 
 /// `jab_int32 decodeMaster(jab_bitmap* matrix, jab_decoded_symbol* symbol)`
-int _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
+Status _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   final dataMap = Uint8List(matrix.width * matrix.height);
 
   final xy = [_masterMetadataX, _masterMetadataY];
@@ -757,7 +754,7 @@ int _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   final decodePartIRet = _decodeMasterMetadataPartI(matrix, symbol, dataMap, moduleCountRef, xy);
   bool defaultLoaded = false;
   if (decodePartIRet == _jabFailure) {
-    return _jabFailure;
+    return Status.Failure;
   }
   if (decodePartIRet == _decodeMetadataFailed) {
     xy[0] = _masterMetadataX;
@@ -769,7 +766,7 @@ int _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   }
 
   if (_readColorPaletteInMaster(matrix, symbol, dataMap, moduleCountRef, xy) < 0) {
-    return _jabFailure; // "Reading color palettes in master symbol failed"
+    return Status.Failure; // "Reading color palettes in master symbol failed"
   }
 
   final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
@@ -787,7 +784,7 @@ int _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
     if (_decodeMasterMetadataPartII(matrix, symbol, dataMap, normPalette, palThs,
             moduleCountRef, xy) <=
         0) {
-      return _jabFailure;
+      return Status.Failure;
     }
   }
 
@@ -795,11 +792,11 @@ int _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
 }
 
 /// `jab_int32 decodeSlave(jab_bitmap* matrix, jab_decoded_symbol* symbol)`
-int decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
+Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   final dataMap = Uint8List(matrix.width * matrix.height);
 
   if (_readColorPaletteInSlave(matrix, symbol, dataMap) < 0) {
-    return _fatalError; // "Reading color palettes in slave symbol failed"
+    return Status.FatalError; // "Reading color palettes in slave symbol failed"
   }
 
   final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();

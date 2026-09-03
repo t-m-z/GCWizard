@@ -30,6 +30,12 @@ const int _bitmapChannelCount = 4;
 
 const int _jabSuccess = 1;
 const int _jabFailure = 0;
+enum Status {
+  Failure,
+  Success,
+  DecodeMetadataFailed,
+  FatalError
+}
 
 const int normalDecode = 0;
 const int _compatibleDecode = 1;
