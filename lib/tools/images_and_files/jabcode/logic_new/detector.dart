@@ -485,7 +485,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
 
   stateIndex = 0;
   for (i = 1; (startx + i) < image.width && stateIndex <= stateMiddle; i++) {
@@ -504,15 +504,15 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
       }
     }
   }
-  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
   moduleSize = chk.ModuleSize;
   if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
     centerx = (startx + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return (JabResult: true, CenterX: centery, ModuleSize: moduleSize);
+    return (JabResult: true, CenterX: centerx, ModuleSize: moduleSize);
   }
-  return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
+  return (JabResult: false, CenterX: centerx, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean crossCheckColor(...)`
