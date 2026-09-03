@@ -24,7 +24,7 @@ int _temper(int x) {
 /// `uint32_t lcg64_temper()`
 /// Original: `lcg64_seed = 6364136223846793005ULL * lcg64_seed + 1;`
 /// `return temper(lcg64_seed >> 32);`
-int lcg64Temper() {
+int _lcg64Temper() {
   // 64-Bit-Multiplikation mit Wraparound (entspricht unsigned uint64_t Overflow in C).
   _lcg64Seed = (_mulWrap64(6364136223846793005, _lcg64Seed) + 1) & _mask64;
   final upper32 = (_lcg64Seed >> 32) & _mask32;
@@ -32,7 +32,7 @@ int lcg64Temper() {
 }
 
 /// `void setSeed(uint64_t seed)`
-void setSeed(int seed) {
+void _setSeed(int seed) {
   _lcg64Seed = seed;
 }
 

@@ -1,64 +1,64 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
 // ---------------------------------------------------------------------------
-// Konstanten (#define in jabcode.h)
+// Constants (#define in jabcode.h)
 // ---------------------------------------------------------------------------
 
-const String jabVersion = '2.0.0';
+const String _jabVersion = '2.0.0';
 
-const int maxSymbolNumber = 61;
-const int maxColorNumber = 256;
-const int maxSizeEncodingMode = 256;
-const int jabEncodingModes = 6;
-const int encMax = 1000000;
-const int numberOfMaskPatterns = 8; // NUMBER_OF_MASK_PATTERNS
+const int _maxSymbolNumber = 61;
+const int _maxColorNumber = 256;
+const int _maxSizeEncodingMode = 256;
+const int _jabEncodingModes = 6;
+const int _encMax = 1000000;
+const int _numberOfMaskPatterns = 8; // NUMBER_OF_MASK_PATTERNS
 
 const int defaultSymbolNumber = 1;
-const int defaultModuleSize = 12;
+const int _defaultModuleSize = 12;
 const int defaultColorNumber = 8;
-const int defaultModuleColorMode = 2;
-const int defaultEccLevel = 3;
-const int defaultMaskingReference = 7;
+const int _defaultModuleColorMode = 2;
+const int _defaultEccLevel = 3;
+const int _defaultMaskingReference = 7;
 
-const int distanceToBorder = 4;
-const int maxAlignmentNumber = 9;
-const int colorPaletteNumber = 4;
+const int _distanceToBorder = 4;
+const int _maxAlignmentNumber = 9;
+const int _colorPaletteNumber = 4;
 
-const int bitmapBitsPerPixel = 32;
-const int bitmapBitsPerChannel = 8;
-const int bitmapChannelCount = 4;
+const int _bitmapBitsPerPixel = 32;
+const int _bitmapBitsPerChannel = 8;
+const int _bitmapChannelCount = 4;
 
-const int jabSuccess = 1;
-const int jabFailure = 0;
+const int _jabSuccess = 1;
+const int _jabFailure = 0;
 
 const int normalDecode = 0;
-const int compatibleDecode = 1;
+const int _compatibleDecode = 1;
 
 /// `VERSION2SIZE(x) (x * 4 + 17)`
-int version2size(int x) => x * 4 + 17;
+int _version2size(int x) => x * 4 + 17;
 
 /// `SIZE2VERSION(x) ((x - 17) / 4)`
-int size2version(int x) => (x - 17) ~/ 4;
+int _size2version(int x) => (x - 17) ~/ 4;
 
 // ---------------------------------------------------------------------------
 // Structs
 // ---------------------------------------------------------------------------
 
 /// `jab_vector2d` – 2D-Integer-Vektor
-class JabVector2d {
+class _JabVector2d {
   int x;
   int y;
-  JabVector2d(this.x, this.y);
+  _JabVector2d(this.x, this.y);
 
   @override
   String toString() => 'JabVector2d($x, $y)';
 }
 
 /// `jab_point` – 2D-Float-Vektor
-class JabPoint {
+class _JabPoint {
   double x;
   double y;
-  JabPoint(this.x, this.y);
+  _JabPoint(this.x, this.y);
 }
 
 /// `jab_data` – Nutzdaten-Struktur (`length` + flexibles `char data[]`)
@@ -72,7 +72,7 @@ class JabData {
 }
 
 /// `jab_bitmap` – Code-Bitmap (RGBA-Pixelbuffer)
-class JabBitmap {
+class _JabBitmap {
   int width;
   int height;
   int bitsPerPixel;
@@ -80,20 +80,20 @@ class JabBitmap {
   int channelCount;
   Uint8List pixel;
 
-  JabBitmap({
+  _JabBitmap({
     required this.width,
     required this.height,
-    this.bitsPerPixel = bitmapBitsPerPixel,
-    this.bitsPerChannel = bitmapBitsPerChannel,
-    this.channelCount = bitmapChannelCount,
+    this.bitsPerPixel = _bitmapBitsPerPixel,
+    this.bitsPerChannel = _bitmapBitsPerChannel,
+    this.channelCount = _bitmapChannelCount,
     Uint8List? pixel,
   }) : pixel = pixel ?? Uint8List(width * height * channelCount);
 }
 
 /// `jab_symbol` – interne Repräsentation eines JAB-Code-Symbols
-class JabSymbol {
+class _JabSymbol {
   int index = 0;
-  JabVector2d sideSize = JabVector2d(0, 0);
+  _JabVector2d sideSize = _JabVector2d(0, 0);
   int host = -1;
   List<int> slaves = List.filled(4, -1);
   List<int> wcwr = List.filled(2, 0);
@@ -104,46 +104,46 @@ class JabSymbol {
 }
 
 /// `jab_encode` – Encoder-Parameter (entspricht dem Rückgabewert von `createEncode`)
-class JabEncode {
+class _JabEncode {
   int colorNumber;
   int symbolNumber;
-  int moduleSize = defaultModuleSize;
+  int moduleSize = _defaultModuleSize;
   int masterSymbolWidth = 0;
   int masterSymbolHeight = 0;
 
   /// Palette der genutzten Modulfarben im Format RGB (3 Byte je Farbe)
   Uint8List? palette;
 
-  List<JabVector2d> symbolVersions = [];
+  List<_JabVector2d> symbolVersions = [];
   List<int> symbolEccLevels = [];
   List<int> symbolPositions = [];
-  List<JabSymbol> symbols = [];
-  JabBitmap? bitmap;
+  List<_JabSymbol> symbols = [];
+  _JabBitmap? bitmap;
 
-  JabEncode({required this.colorNumber, required this.symbolNumber});
+  _JabEncode({required this.colorNumber, required this.symbolNumber});
 }
 
 /// `jab_metadata` – dekodierte Metadaten eines Symbols
-class JabMetadata {
+class _JabMetadata {
   bool defaultMode = false;
   int nc = 0;
   int maskType = 0;
   int dockedPosition = 0;
-  JabVector2d sideVersion = JabVector2d(0, 0);
-  JabVector2d ecl = JabVector2d(0, 0);
+  _JabVector2d sideVersion = _JabVector2d(0, 0);
+  _JabVector2d ecl = _JabVector2d(0, 0);
 }
 
 /// `jab_decoded_symbol` – Ergebnis der Dekodierung eines Symbols
-class JabDecodedSymbol {
+class _JabDecodedSymbol {
   int index = 0;
   int hostIndex = -1;
   int hostPosition = -1;
-  JabVector2d sideSize = JabVector2d(0, 0);
+  _JabVector2d sideSize = _JabVector2d(0, 0);
   double moduleSize = 0;
-  List<JabPoint> patternPositions =
-      List.generate(4, (_) => JabPoint(0, 0));
-  JabMetadata metadata = JabMetadata();
-  List<JabMetadata> slaveMetadata = List.generate(4, (_) => JabMetadata());
+  List<_JabPoint> patternPositions =
+      List.generate(4, (_) => _JabPoint(0, 0));
+  _JabMetadata metadata = _JabMetadata();
+  List<_JabMetadata> slaveMetadata = List.generate(4, (_) => _JabMetadata());
   Uint8List? palette;
   JabData? data;
 }

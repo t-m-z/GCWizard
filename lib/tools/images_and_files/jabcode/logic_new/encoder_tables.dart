@@ -1,7 +1,7 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
 /// `jab_default_palette[]` – Standardfarbpalette in RGB.
-const List<int> jabDefaultPalette = [
+const List<int> _jabDefaultPalette = [
   0, 0, 0, // 0: black
   0, 0, 255, // 1: blue
   0, 255, 0, // 2: green
@@ -13,7 +13,7 @@ const List<int> jabDefaultPalette = [
 ];
 
 /// `master_palette_placement_index[4][8]`
-const List<List<int>> masterPalettePlacementIndex = [
+const List<List<int>> _masterPalettePlacementIndex = [
   [0, 3, 5, 6, 1, 2, 4, 7],
   [0, 6, 5, 3, 1, 2, 4, 7],
   [6, 0, 5, 3, 1, 2, 4, 7],
@@ -21,41 +21,41 @@ const List<List<int>> masterPalettePlacementIndex = [
 ];
 
 /// `slave_palette_placement_index[8]`
-const List<int> slavePalettePlacementIndex = [3, 6, 5, 0, 1, 2, 4, 7];
+const List<int> _slavePalettePlacementIndex = [3, 6, 5, 0, 1, 2, 4, 7];
 
 /// Finder pattern core color index (Standardpalette)
-const int fp0CoreColor = 0;
-const int fp1CoreColor = 0;
-const int fp2CoreColor = 6;
-const int fp3CoreColor = 3;
+const int _fp0CoreColor = 0;
+const int _fp1CoreColor = 0;
+const int _fp2CoreColor = 6;
+const int _fp3CoreColor = 3;
 
 /// Alignment pattern core color index (Standardpalette)
-const int ap0CoreColor = 3;
-const int ap1CoreColor = 3;
-const int ap2CoreColor = 3;
-const int ap3CoreColor = 3;
-const int apxCoreColor = 6;
+const int _ap0CoreColor = 3;
+const int _ap1CoreColor = 3;
+const int _ap2CoreColor = 3;
+const int _ap3CoreColor = 3;
+const int _apxCoreColor = 6;
 
 /// `fp0_core_color_index[]` .. `fp3_core_color_index[]`
-const List<int> fp0CoreColorIndex = [0, 0, fp0CoreColor, 0, 0, 0, 0, 0];
-const List<int> fp1CoreColorIndex = [0, 0, fp1CoreColor, 0, 0, 0, 0, 0];
-const List<int> fp2CoreColorIndex = [0, 2, fp2CoreColor, 14, 30, 60, 124, 252];
-const List<int> fp3CoreColorIndex = [0, 3, fp3CoreColor, 3, 7, 15, 15, 31];
+const List<int> _fp0CoreColorIndex = [0, 0, _fp0CoreColor, 0, 0, 0, 0, 0];
+const List<int> _fp1CoreColorIndex = [0, 0, _fp1CoreColor, 0, 0, 0, 0, 0];
+const List<int> _fp2CoreColorIndex = [0, 2, _fp2CoreColor, 14, 30, 60, 124, 252];
+const List<int> _fp3CoreColorIndex = [0, 3, _fp3CoreColor, 3, 7, 15, 15, 31];
 
 /// `apn_core_color_index[]` / `apx_core_color_index[]`
-const List<int> apnCoreColorIndex = [0, 3, ap0CoreColor, 3, 7, 15, 15, 31];
-const List<int> apxCoreColorIndex = [0, 2, apxCoreColor, 14, 30, 60, 124, 252];
+const List<int> _apnCoreColorIndex = [0, 3, _ap0CoreColor, 3, 7, 15, 15, 31];
+const List<int> _apxCoreColorIndex = [0, 2, _apxCoreColor, 14, 30, 60, 124, 252];
 
 /// Finder-pattern-Typen
-const int fp0 = 0, fp1 = 1, fp2 = 2, fp3 = 3;
+const int _fp0 = 0, _fp1 = 1, _fp2 = 2, _fp3 = 3;
 
 /// Alignment-pattern-Typen
-const int ap0 = 0, ap1 = 1, ap2 = 2, ap3 = 3, apx = 4;
+const int _ap0 = 0, _ap1 = 1, _ap2 = 2, _ap3 = 3, _apx = 4;
 
 /// `jab_code` – Code-Parameter (Layout des Gesamtcodes über alle Symbole).
-class JabCode {
+class _JabCode {
   int dimension = 0;
-  JabVector2d codeSize = JabVector2d(0, 0);
+  _JabVector2d codeSize = _JabVector2d(0, 0);
   int minX = 0;
   int minY = 0;
   int rows = 0;
@@ -74,16 +74,16 @@ const List<List<int>> _jabSymbolPosRaw = [
   [0, -5], [-1, -4], [1, -4], [-2, -3], [2, -3], [-3, -2], [3, -2], [-4, -1], [4, -1], [0, 5],
   [-1, 4], [1, 4], [-2, 3], [2, 3], [-3, 2], [3, 2], [-4, 1], [4, 1], [-5, 0], [5, 0],
 ];
-final List<JabVector2d> jabSymbolPos =
-    _jabSymbolPosRaw.map((p) => JabVector2d(p[0], p[1])).toList();
+final List<_JabVector2d> _jabSymbolPos =
+    _jabSymbolPosRaw.map((p) => _JabVector2d(p[0], p[1])).toList();
 
 /// `nc_color_encode_table[8][2]`
-const List<List<int>> ncColorEncodeTable = [
+const List<List<int>> _ncColorEncodeTable = [
   [0, 0], [0, 3], [0, 6], [3, 0], [3, 3], [3, 6], [6, 0], [6, 3],
 ];
 
 /// `jab_enconing_table[MAX_SIZE_ENCODING_MODE][JAB_ENCODING_MODES]`
-const List<List<int>> jabEncodingTable = [
+const List<List<int>> _jabEncodingTable = [
   [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1],
   [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, 16, -1],
   [-1, -1, -1, -1, 17, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -1, -1], [-1, -1, -1, -1, -19, -1], [-1, -1, -1, -1, -1, -1],
@@ -138,10 +138,10 @@ const List<List<int>> jabEncodingTable = [
   [-1, -1, -1, -1, -1, -1],
 ];
 
-const int encMaxSwitch = encMax; // ENC_MAX aus jab_types.dart
+const int encMaxSwitch = _encMax; // ENC_MAX aus jab_types.dart
 
 /// `latch_shift_to[14][14]` – „First latch then shift“.
-const List<List<int>> latchShiftTo = [
+const List<List<int>> _latchShiftTo = [
   [0,5,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
   [7,0,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
   [4,6,0,encMaxSwitch,encMaxSwitch,9,encMaxSwitch,6,encMaxSwitch,encMaxSwitch,4,6,encMaxSwitch,10],
@@ -160,10 +160,10 @@ const List<List<int>> latchShiftTo = [
 
 /// Encoding-Reihenfolge: 1.upper 2.lower 3.numeric 4.punct 5.mixed 6.alphanumeric 7.byte
 /// `character_size[7]`
-const List<int> characterSize = [5, 5, 4, 4, 5, 6, 8];
+const List<int> _characterSize = [5, 5, 4, 4, 5, 6, 8];
 
 /// `mode_switch[7][16]` – erst latch, dann shift-to; letzte zwei: ECI und FNC1.
-const List<List<int>> modeSwitch = [
+const List<List<int>> _modeSwitch = [
   [-1,28,29,-1,-1,30,-1,-1,-1,-1,27,125,-1,124,126,-1],
   [126,-1,29,-1,-1,30,-1,28,-1,127,27,125,-1,124,-1,127],
   [14,63,-1,-1,-1,478,-1,62,-1,-1,13,61,-1,60,-1,-1],
@@ -174,17 +174,17 @@ const List<List<int>> modeSwitch = [
 ];
 
 /// `ecclevel2coderate[11]`
-const List<double> ecclevel2coderate = [
+const List<double> _ecclevel2coderate = [
   0.55, 0.63, 0.57, 0.55, 0.50, 0.43, 0.34, 0.25, 0.20, 0.17, 0.14,
 ];
 
 /// `ecclevel2wcwr[11][2]`
-const List<List<int>> ecclevel2wcwr = [
+const List<List<int>> _ecclevel2wcwr = [
   [4, 9], [3, 8], [3, 7], [4, 9], [3, 6], [4, 7], [4, 6], [3, 4], [4, 5], [5, 6], [6, 7],
 ];
 
 /// `jab_ap_pos[32][9]` – Positionen der Finder-/Alignment-Muster (Seitenversion 1–32)
-const List<List<int>> jabApPos = [
+const List<List<int>> _jabApPos = [
   [4, 18, 0, 0, 0, 0, 0, 0, 0],
   [4, 22, 0, 0, 0, 0, 0, 0, 0],
   [4, 26, 0, 0, 0, 0, 0, 0, 0],
@@ -220,7 +220,7 @@ const List<List<int>> jabApPos = [
 ];
 
 /// `jab_ap_num[32]`
-const List<int> jabApNum = [
+const List<int> _jabApNum = [
   2, 2, 2, 2, 2,
   3, 3, 3, 3,
   4, 4, 4, 4,
@@ -233,17 +233,17 @@ const List<int> jabApNum = [
 
 /// `MASTER_METADATA_X` / `MASTER_METADATA_Y` (aus decoder.h, gemeinsam
 /// von Encoder und Decoder genutzt)
-const int masterMetadataX = 6;
-const int masterMetadataY = 1;
+const int _masterMetadataX = 6;
+const int _masterMetadataY = 1;
 
 /// `slave_palette_position[32]` (aus decoder.h)
-final List<JabVector2d> slavePalettePosition = [
-  JabVector2d(4, 5), JabVector2d(4, 6), JabVector2d(4, 7), JabVector2d(4, 8),
-  JabVector2d(4, 9), JabVector2d(4, 10), JabVector2d(4, 11), JabVector2d(4, 12),
-  JabVector2d(5, 12), JabVector2d(5, 11), JabVector2d(5, 10), JabVector2d(5, 9),
-  JabVector2d(5, 8), JabVector2d(5, 7), JabVector2d(5, 6), JabVector2d(5, 5),
-  JabVector2d(6, 5), JabVector2d(6, 6), JabVector2d(6, 7), JabVector2d(6, 8),
-  JabVector2d(6, 9), JabVector2d(6, 10), JabVector2d(6, 11), JabVector2d(6, 12),
-  JabVector2d(7, 12), JabVector2d(7, 11), JabVector2d(7, 10), JabVector2d(7, 9),
-  JabVector2d(7, 8), JabVector2d(7, 7), JabVector2d(7, 6), JabVector2d(7, 5),
+final List<_JabVector2d> _slavePalettePosition = [
+  _JabVector2d(4, 5), _JabVector2d(4, 6), _JabVector2d(4, 7), _JabVector2d(4, 8),
+  _JabVector2d(4, 9), _JabVector2d(4, 10), _JabVector2d(4, 11), _JabVector2d(4, 12),
+  _JabVector2d(5, 12), _JabVector2d(5, 11), _JabVector2d(5, 10), _JabVector2d(5, 9),
+  _JabVector2d(5, 8), _JabVector2d(5, 7), _JabVector2d(5, 6), _JabVector2d(5, 5),
+  _JabVector2d(6, 5), _JabVector2d(6, 6), _JabVector2d(6, 7), _JabVector2d(6, 8),
+  _JabVector2d(6, 9), _JabVector2d(6, 10), _JabVector2d(6, 11), _JabVector2d(6, 12),
+  _JabVector2d(7, 12), _JabVector2d(7, 11), _JabVector2d(7, 10), _JabVector2d(7, 9),
+  _JabVector2d(7, 8), _JabVector2d(7, 7), _JabVector2d(7, 6), _JabVector2d(7, 5),
 ];

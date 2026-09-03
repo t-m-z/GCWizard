@@ -1,16 +1,16 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
 /// `jab_perspective_transform` – 3x3-Transformationsmatrix.
-class JabPerspectiveTransform {
+class _JabPerspectiveTransform {
   double a11 = 0, a21 = 0, a31 = 0;
   double a12 = 0, a22 = 0, a32 = 0;
   double a13 = 0, a23 = 0, a33 = 0;
 }
 
 /// `jab_perspective_transform* square2Quad(...)`
-JabPerspectiveTransform square2Quad(double x0, double y0, double x1, double y1,
+_JabPerspectiveTransform _square2Quad(double x0, double y0, double x1, double y1,
     double x2, double y2, double x3, double y3) {
-  final pt = JabPerspectiveTransform();
+  final pt = _JabPerspectiveTransform();
   final dx3 = x0 - x1 + x2 - x3;
   final dy3 = y0 - y1 + y2 - y3;
   if (dx3 == 0 && dy3 == 0) {
@@ -46,10 +46,10 @@ JabPerspectiveTransform square2Quad(double x0, double y0, double x1, double y1,
 }
 
 /// `jab_perspective_transform* quad2Square(...)`
-JabPerspectiveTransform quad2Square(double x0, double y0, double x1, double y1,
+_JabPerspectiveTransform _quad2Square(double x0, double y0, double x1, double y1,
     double x2, double y2, double x3, double y3) {
-  final pt = JabPerspectiveTransform();
-  final s2q = square2Quad(x0, y0, x1, y1, x2, y2, x3, y3);
+  final pt = _JabPerspectiveTransform();
+  final s2q = _square2Quad(x0, y0, x1, y1, x2, y2, x3, y3);
   pt.a11 = s2q.a22 * s2q.a33 - s2q.a23 * s2q.a32;
   pt.a21 = s2q.a23 * s2q.a31 - s2q.a21 * s2q.a33;
   pt.a31 = s2q.a21 * s2q.a32 - s2q.a22 * s2q.a31;
@@ -63,8 +63,8 @@ JabPerspectiveTransform quad2Square(double x0, double y0, double x1, double y1,
 }
 
 /// `jab_perspective_transform* multiply(...)`
-JabPerspectiveTransform multiply(JabPerspectiveTransform m1, JabPerspectiveTransform m2) {
-  final product = JabPerspectiveTransform();
+_JabPerspectiveTransform _multiply(_JabPerspectiveTransform m1, _JabPerspectiveTransform m2) {
+  final product = _JabPerspectiveTransform();
   product.a11 = m1.a11 * m2.a11 + m1.a12 * m2.a21 + m1.a13 * m2.a31;
   product.a21 = m1.a21 * m2.a11 + m1.a22 * m2.a21 + m1.a23 * m2.a31;
   product.a31 = m1.a31 * m2.a11 + m1.a32 * m2.a21 + m1.a33 * m2.a31;
@@ -78,7 +78,7 @@ JabPerspectiveTransform multiply(JabPerspectiveTransform m1, JabPerspectiveTrans
 }
 
 /// `jab_perspective_transform* perspectiveTransform(...)`
-JabPerspectiveTransform? perspectiveTransform(
+_JabPerspectiveTransform? _perspectiveTransform(
     double x0,
     double y0,
     double x1,
@@ -95,15 +95,15 @@ JabPerspectiveTransform? perspectiveTransform(
     double y2p,
     double x3p,
     double y3p) {
-  final q2s = quad2Square(x0, y0, x1, y1, x2, y2, x3, y3);
-  final s2q = square2Quad(x0p, y0p, x1p, y1p, x2p, y2p, x3p, y3p);
-  return multiply(q2s, s2q);
+  final q2s = _quad2Square(x0, y0, x1, y1, x2, y2, x3, y3);
+  final s2q = _square2Quad(x0p, y0p, x1p, y1p, x2p, y2p, x3p, y3p);
+  return _multiply(q2s, s2q);
 }
 
 /// `jab_perspective_transform* getPerspectiveTransform(...)`
-JabPerspectiveTransform? getPerspectiveTransform(
-    JabPoint p0, JabPoint p1, JabPoint p2, JabPoint p3, JabVector2d sideSize) {
-  return perspectiveTransform(
+_JabPerspectiveTransform? _getPerspectiveTransform(
+    _JabPoint p0, _JabPoint p1, _JabPoint p2, _JabPoint p3, _JabVector2d sideSize) {
+  return _perspectiveTransform(
     3.5,
     3.5,
     sideSize.x - 3.5,
@@ -125,7 +125,7 @@ JabPerspectiveTransform? getPerspectiveTransform(
 
 /// `void warpPoints(jab_perspective_transform* pt, jab_point* points, jab_int32 length)`
 /// Modifiziert [points] in-place.
-void warpPoints(JabPerspectiveTransform pt, List<JabPoint> points, int length) {
+void _warpPoints(_JabPerspectiveTransform pt, List<_JabPoint> points, int length) {
   for (int i = 0; i < length; i++) {
     final x = points[i].x;
     final y = points[i].y;

@@ -16,14 +16,14 @@
 /// verwendet.
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-const int lpdcMetadataSeed = 38545;
-const int lpdcMessageSeed = 785465;
+const int _lpdcMetadataSeed = 38545;
+const int _lpdcMessageSeed = 785465;
 //const int _uint32Max = 4294967295;
 
 int _ceilDiv(int a, int b) => (a + b - 1) ~/ b;
 
 /// `jab_int32 *createMatrixA(jab_int32 wc, jab_int32 wr, jab_int32 capacity)`
-Int32List createMatrixA(int wc, int wr, int capacity) {
+Int32List _createMatrixA(int wc, int wr, int capacity) {
   final int nbPcb = wr < 4 ? capacity ~/ 2 : capacity ~/ wr * wc;
   final int effwidth = _ceilDiv(capacity, 32) * 32;
   final int offset = _ceilDiv(capacity, 32);
@@ -38,11 +38,11 @@ Int32List createMatrixA(int wc, int wr, int capacity) {
     }
   }
 
-  setSeed(lpdcMessageSeed);
+  _setSeed(_lpdcMessageSeed);
   for (int i = 1; i < wc; i++) {
     final offIndex = i * (capacity ~/ wr);
     for (int j = 0; j < capacity; j++) {
-      final pos = (lcg64Temper() / _uint32Max * (capacity - j)).toInt();
+      final pos = (_lcg64Temper() / _uint32Max * (capacity - j)).toInt();
       for (int k = 0; k < capacity ~/ wr; k++) {
         final bit = (matrixA[permutation[pos] ~/ 32 + k * offset] >>
                 (31 - permutation[pos] % 32)) &
@@ -58,19 +58,19 @@ Int32List createMatrixA(int wc, int wr, int capacity) {
 }
 
 /// `jab_int32 *createMetadataMatrixA(jab_int32 wc, jab_int32 capacity)`
-Int32List createMetadataMatrixA(int wc, int capacity) {
+Int32List _createMetadataMatrixA(int wc, int capacity) {
   final int nbPcb = capacity ~/ 2;
   final int offset = _ceilDiv(capacity, 32);
   final matrixA = Int32List(offset * nbPcb);
   final permutation = List<int>.generate(capacity, (i) => i);
 
-  setSeed(lpdcMetadataSeed);
+  _setSeed(_lpdcMetadataSeed);
   int nbOnce = (capacity * nbPcb / wc + 3).toInt();
   nbOnce = nbOnce ~/ nbPcb;
 
   for (int i = 0; i < nbPcb; i++) {
     for (int j = 0; j < nbOnce; j++) {
-      final pos = (lcg64Temper() / _uint32Max * (capacity - j)).toInt();
+      final pos = (_lcg64Temper() / _uint32Max * (capacity - j)).toInt();
       matrixA[i * offset + permutation[pos] ~/ 32] |=
           1 << (31 - permutation[pos] % 32);
       final tmp = permutation[capacity - 1 - j];
@@ -83,7 +83,7 @@ Int32List createMetadataMatrixA(int wc, int capacity) {
 
 /// `jab_int32 GaussJordan(...)` – arbeitet in-place auf [matrixA] wie im
 /// Original und gibt den Matrix-Rang zurück.
-int gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
+int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
   final int nbPcb = wr < 4 ? capacity ~/ 2 : capacity ~/ wr * wc;
   final int offset = _ceilDiv(capacity, 32);
 
@@ -210,7 +210,7 @@ void _setBit(Int32List arr, int wordIndex, int bitPos, int value) {
 }
 
 /// `jab_int32 *createGeneratorMatrix(jab_int32* matrixA, jab_int32 capacity, jab_int32 Pn)`
-Int32List createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
+Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
   final int effwidth = _ceilDiv(Pn, 32) * 32;
   final int offset = _ceilDiv(Pn, 32);
   final int offsetCap = _ceilDiv(capacity, 32);
@@ -241,7 +241,7 @@ Int32List createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
 }
 
 /// `jab_data *encodeLDPC(jab_data* data, jab_int32* coderate_params)`
-JabData encodeLDPC(JabData data, List<int> coderateParams) {
+JabData _encodeLDPC(JabData data, List<int> coderateParams) {
   int matrixRank = 0;
   final wc = coderateParams[0];
   final wr = coderateParams[1];
@@ -274,11 +274,11 @@ JabData encodeLDPC(JabData data, List<int> coderateParams) {
   if (PnSubBlock * nbSubBlocks < Pn0) encodingIterations--;
 
   Int32List matrixA = wr > 0
-      ? createMatrixA(wc, wr, PgSubBlock)
-      : createMetadataMatrixA(wc, PgSubBlock);
+      ? _createMatrixA(wc, wr, PgSubBlock)
+      : _createMetadataMatrixA(wc, PgSubBlock);
 
-  matrixRank = gaussJordan(matrixA, wc, wr, PgSubBlock, true);
-  Int32List g = createGeneratorMatrix(matrixA, PgSubBlock, PgSubBlock - matrixRank);
+  matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, true);
+  Int32List g = _createGeneratorMatrix(matrixA, PgSubBlock, PgSubBlock - matrixRank);
 
   final eccData = Uint8List(Pg);
 
@@ -302,9 +302,9 @@ JabData encodeLDPC(JabData data, List<int> coderateParams) {
     final lastIndex = encodingIterations * PgSubBlock;
     PgSubBlock = Pg - encodingIterations * PgSubBlock;
     PnSubBlock = PgSubBlock * (wr - wc) ~/ wr;
-    final matrixA2 = createMatrixA(wc, wr, PgSubBlock);
-    matrixRank = gaussJordan(matrixA2, wc, wr, PgSubBlock, true);
-    final g2 = createGeneratorMatrix(matrixA2, PgSubBlock, PgSubBlock - matrixRank);
+    final matrixA2 = _createMatrixA(wc, wr, PgSubBlock);
+    matrixRank = _gaussJordan(matrixA2, wc, wr, PgSubBlock, true);
+    final g2 = _createGeneratorMatrix(matrixA2, PgSubBlock, PgSubBlock - matrixRank);
     offset = _ceilDiv(PgSubBlock - matrixRank, 32);
     for (int i = 0; i < PgSubBlock; i++) {
       int temp = 0;
@@ -324,7 +324,7 @@ JabData encodeLDPC(JabData data, List<int> coderateParams) {
 
 /// `jab_int32 decodeMessage(...)` – Iterative Hard-Decision-Fehlerkorrektur.
 /// Modifiziert [data] in-place. Gibt `is_correct` zurück.
-bool decodeMessage(Uint8List data, Int32List matrix, int length, int height,
+bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
     int maxIter, int startPos) {
   final maxVal = Int32List(length);
   final equalMax = Int32List(length);
@@ -402,7 +402,7 @@ bool decodeMessage(Uint8List data, Int32List matrix, int length, int height,
 /// `jab_int32 decodeLDPChd(jab_byte* data, jab_int32 length, jab_int32 wc, jab_int32 wr)`
 /// Modifiziert [data] in-place, gibt die dekodierte Datenlänge zurück
 /// (0 = Fehler).
-int decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
+int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   int wc = wcIn;
   const maxIter = 25;
   int matrixRank = 0;
@@ -438,9 +438,9 @@ int decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   if (PnSubBlock * nbSubBlocks < Pn) decodingIterations--;
 
   Int32List matrixA = wr > 0
-      ? createMatrixA(wc, wr, PgSubBlock)
-      : createMetadataMatrixA(wc, PgSubBlock);
-  matrixRank = gaussJordan(matrixA, wc, wr, PgSubBlock, false);
+      ? _createMatrixA(wc, wr, PgSubBlock)
+      : _createMetadataMatrixA(wc, PgSubBlock);
+  matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, false);
 
   final oldPgSub = PgSubBlock;
   final oldPnSub = PnSubBlock;
@@ -453,8 +453,8 @@ int decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
     if (decodingIterations != nbSubBlocks && iter == decodingIterations) {
       curPgSub = Pg - decodingIterations * PgSubBlock;
       PnSubBlock = curPgSub * (wr - wc) ~/ wr;
-      final matrixA1 = createMatrixA(wc, wr, curPgSub);
-      curRank = gaussJordan(matrixA1, wc, wr, curPgSub, false);
+      final matrixA1 = _createMatrixA(wc, wr, curPgSub);
+      curRank = _gaussJordan(matrixA1, wc, wr, curPgSub, false);
       curMatrix = matrixA1;
     }
 
@@ -475,7 +475,7 @@ int decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
     if (!isCorrect) {
       final startPos = iter * oldPgSub;
       isCorrect =
-          decodeMessage(data, curMatrix, curPgSub, curRank, maxIter, startPos);
+          _decodeMessage(data, curMatrix, curPgSub, curRank, maxIter, startPos);
       isCorrect = true;
       for (int i = 0; i < curRank; i++) {
         int temp = 0;
@@ -504,7 +504,7 @@ int decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
 
 /// `jab_int32 decodeMessageBP(...)` – Belief-Propagation (Log-Domain).
 /// Modifiziert [dec] in-place ab `startPos`. Gibt `is_correct` zurück.
-bool decodeMessageBP(Float64List enc, Int32List matrix, int length,
+bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
     int checkbits, int height, int maxIter, int startPos, Uint8List dec) {
   final lambda = Float64List(length);
   final oldNuRow = Float64List(height);
@@ -616,7 +616,7 @@ double _tanh(double x) => math.exp(2 * x).isInfinite
 
 /// `jab_int32 decodeLDPC(jab_float* enc, jab_int32 length, jab_int32 wc, jab_int32 wr, jab_byte* dec)`
 /// Modifiziert [dec] in-place, gibt die dekodierte Länge zurück (0 = Fehler).
-int decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
+int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
   int wc = wcIn;
   const maxIter = 25;
   int matrixRank = 0;
@@ -652,9 +652,9 @@ int decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
   if (PnSubBlock * nbSubBlocks < Pn) decodingIterations--;
 
   Int32List matrixA = wr > 0
-      ? createMatrixA(wc, wr, PgSubBlock)
-      : createMetadataMatrixA(wc, PgSubBlock);
-  matrixRank = gaussJordan(matrixA, wc, wr, PgSubBlock, false);
+      ? _createMatrixA(wc, wr, PgSubBlock)
+      : _createMetadataMatrixA(wc, PgSubBlock);
+  matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, false);
 
   final oldPgSub = PgSubBlock;
   final oldPnSub = PnSubBlock;
@@ -667,8 +667,8 @@ int decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
     if (decodingIterations != nbSubBlocks && iter == decodingIterations) {
       curPgSub = Pg - decodingIterations * PgSubBlock;
       PnSubBlock = curPgSub * (wr - wc) ~/ wr;
-      final matrixA1 = createMatrixA(wc, wr, curPgSub);
-      curRank = gaussJordan(matrixA1, wc, wr, curPgSub, false);
+      final matrixA1 = _createMatrixA(wc, wr, curPgSub);
+      curRank = _gaussJordan(matrixA1, wc, wr, curPgSub, false);
       curMatrix = matrixA1;
     }
 
@@ -689,7 +689,7 @@ int decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
     if (!isCorrect) {
       final startPos = iter * oldPgSub;
       final height = wr < 4 ? curPgSub ~/ 2 : curPgSub ~/ wr * wc;
-      isCorrect = decodeMessageBP(
+      isCorrect = _decodeMessageBP(
           enc, curMatrix, curPgSub, curRank, height, maxIter, startPos, dec);
       isCorrect = true;
       for (int i = 0; i < curRank; i++) {

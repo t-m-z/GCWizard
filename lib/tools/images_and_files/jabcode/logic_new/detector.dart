@@ -1,46 +1,45 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-const int maxModules = 145;
-const int maxSymbolRows = 3;
-const int maxSymbolColumns = 3;
-const int maxFinderPatterns = 500;
-const double pi = 3.14159265;
-const int crossAreaWidthDet = 14;
+const int _maxModules = 145;
+const int _maxSymbolRows = 3;
+const int _maxSymbolColumns = 3;
+const int _maxFinderPatterns = 500;
+const int _crossAreaWidthDet = 14;
 
-double dist(double x1, double y1, double x2, double y2) =>
+double _dist1(double x1, double y1, double x2, double y2) =>
     math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
 
 /// `jab_detect_mode`
-class JabDetectMode {
+class _JabDetectMode {
   static const int quick = 0;
   static const int normal = 1;
   static const int intensive = 2;
 }
 
 /// `jab_finder_pattern` / `jab_alignment_pattern`
-class JabFinderPattern {
+class _JabFinderPattern {
   int type = 0;
   double moduleSize = 0;
-  JabPoint center = JabPoint(0, 0);
+  _JabPoint center = _JabPoint(0, 0);
   int foundCount = 0;
   int direction = 0;
 
-  JabFinderPattern clone() {
-    final c = JabFinderPattern();
+  _JabFinderPattern clone() {
+    final c = _JabFinderPattern();
     c.type = type;
     c.moduleSize = moduleSize;
-    c.center = JabPoint(center.x, center.y);
+    c.center = _JabPoint(center.x, center.y);
     c.foundCount = foundCount;
     c.direction = direction;
     return c;
   }
 }
 
-typedef JabAlignmentPattern = JabFinderPattern;
+typedef _JabAlignmentPattern = _JabFinderPattern;
 
 /// `jab_boolean checkPatternCross(...)` – [moduleSize] Out-Wert über
 /// Rückgabe `[success, moduleSize]`.
-List<dynamic> checkPatternCross(List<int> stateCount) {
+List<dynamic> _checkPatternCross(List<int> stateCount) {
   const layerNumber = 3;
   int insideLayerSize = 0;
   for (int i = 1; i < layerNumber + 1; i++) {
@@ -63,7 +62,7 @@ List<dynamic> checkPatternCross(List<int> stateCount) {
 }
 
 /// `jab_boolean checkModuleSize3(...)`
-bool checkModuleSize3(double sizeR, double sizeG, double sizeB) {
+bool _checkModuleSize3(double sizeR, double sizeG, double sizeB) {
   final mean = (sizeR + sizeG + sizeB) / 3.0;
   final tolerance = mean / 2.5;
   return (mean - sizeR).abs() < tolerance &&
@@ -72,7 +71,7 @@ bool checkModuleSize3(double sizeR, double sizeG, double sizeB) {
 }
 
 /// `jab_boolean checkModuleSize2(...)`
-bool checkModuleSize2(double size1, double size2) {
+bool _checkModuleSize2(double size1, double size2) {
   final mean = (size1 + size2) / 2.0;
   final tolerance = mean / 2.5;
   return (mean - size1).abs() < tolerance && (mean - size2).abs() < tolerance;
@@ -80,7 +79,7 @@ bool checkModuleSize2(double size1, double size2) {
 
 /// `jab_boolean seekPattern(...)`
 /// Rückgabe: `[success, start, end, center, moduleSize, skip]`.
-List<dynamic> seekPattern(JabBitmap ch, int row, int col, int startIn, int endIn) {
+List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int endIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -136,7 +135,7 @@ List<dynamic> seekPattern(JabBitmap ch, int row, int col, int startIn, int endIn
             stateCount[curState]++;
             continue;
           }
-          final chk = checkPatternCross(stateCount);
+          final chk = _checkPatternCross(stateCount);
           moduleSize = chk[1] as double;
           if (chk[0] as bool) {
             end = p + 1;
@@ -167,7 +166,7 @@ List<dynamic> seekPattern(JabBitmap ch, int row, int col, int startIn, int endIn
 
 /// `jab_boolean seekPatternHorizontal(...)`
 /// Rückgabe: `[success, startx, endx, centerx, moduleSize, skip]`.
-List<dynamic> seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
+List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -212,7 +211,7 @@ List<dynamic> seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
             stateCount[curState]++;
             continue;
           }
-          final chk = checkPatternCross(stateCount);
+          final chk = _checkPatternCross(stateCount);
           moduleSize = chk[1] as double;
           if (chk[0] as bool) {
             endx = j + 1;
@@ -243,7 +242,7 @@ List<dynamic> seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
 
 /// `jab_int32 crossCheckPatternDiagonal(...)`
 /// Rückgabe: `[confirmed, centerx, centery, moduleSize, dir]`.
-List<dynamic> crossCheckPatternDiagonal(JabBitmap image, int type, double moduleSizeMax,
+List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
     double centerxIn, double centeryIn, int dirIn, bool bothDir) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -267,7 +266,7 @@ List<dynamic> crossCheckPatternDiagonal(JabBitmap image, int type, double module
     }
     fixDir = true;
   } else {
-    if (type == fp0 || type == fp1) {
+    if (type == _fp0 || type == _fp1) {
       offsetX = -1;
       offsetY = -1;
       dir = 1;
@@ -364,7 +363,7 @@ List<dynamic> crossCheckPatternDiagonal(JabBitmap image, int type, double module
     }
 
     if (!flag) {
-      final chk = checkPatternCross(stateCount);
+      final chk = _checkPatternCross(stateCount);
       final ret = chk[0] as bool;
       moduleSize = chk[1] as double;
       if (ret && (moduleSize <= moduleSizeMax)) {
@@ -393,8 +392,8 @@ List<dynamic> crossCheckPatternDiagonal(JabBitmap image, int type, double module
 
 /// `jab_boolean crossCheckPatternVertical(...)`
 /// Rückgabe `[success, centery, moduleSize]`.
-List<dynamic> crossCheckPatternVertical(
-    JabBitmap image, double moduleSizeMax, double centerx, double centeryIn) {
+List<dynamic> _crossCheckPatternVertical(
+    _JabBitmap image, double moduleSizeMax, double centerx, double centeryIn) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
   final stateCount = List<int>.filled(5, 0);
@@ -446,7 +445,7 @@ List<dynamic> crossCheckPatternVertical(
   }
   if (stateIndex < stateMiddle) return [false, centery, moduleSize];
 
-  final chk = checkPatternCross(stateCount);
+  final chk = _checkPatternCross(stateCount);
   final ret = chk[0] as bool;
   moduleSize = chk[1] as double;
   if (ret && (moduleSize <= moduleSizeMax)) {
@@ -458,8 +457,8 @@ List<dynamic> crossCheckPatternVertical(
 
 /// `jab_boolean crossCheckPatternHorizontal(...)`
 /// Rückgabe `[success, centerx, moduleSize]`.
-List<dynamic> crossCheckPatternHorizontal(
-    JabBitmap image, double moduleSizeMax, double centerxIn, double centery) {
+List<dynamic> _crossCheckPatternHorizontal(
+    _JabBitmap image, double moduleSizeMax, double centerxIn, double centery) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
   final stateCount = List<int>.filled(5, 0);
@@ -509,7 +508,7 @@ List<dynamic> crossCheckPatternHorizontal(
   }
   if (stateIndex < stateMiddle) return [false, centerx, moduleSize];
 
-  final chk = checkPatternCross(stateCount);
+  final chk = _checkPatternCross(stateCount);
   final ret = chk[0] as bool;
   moduleSize = chk[1] as double;
   if (ret && (moduleSize <= moduleSizeMax)) {
@@ -519,12 +518,8 @@ List<dynamic> crossCheckPatternHorizontal(
   return [false, centerx, moduleSize];
 }
 
-// ---------------------------------------------------------------------------
-// Teil 2/n: Farb-Cross-Check, Kanal-übergreifende Prüfung, Pattern-Listen
-// ---------------------------------------------------------------------------
-
 /// `jab_boolean crossCheckColor(...)`
-bool crossCheckColor(JabBitmap image, int color, int moduleSize, int moduleNumber, int centerx,
+bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNumber, int centerx,
     int centery, int dir) {
   const tolerance = 3;
   if (dir == 0) {
@@ -589,7 +584,7 @@ bool crossCheckColor(JabBitmap image, int color, int moduleSize, int moduleNumbe
 
 /// `jab_boolean crossCheckPatternCh(...)`
 /// Rückgabe: `[success, moduleSize, centerx, centery, dir, dcc]`.
-List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleSizeMax,
+List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double moduleSizeMax,
     double centerxIn, double centeryIn, int dirIn) {
   double moduleSizeV = 0.0, moduleSizeH = 0.0, moduleSizeD = 0.0;
   double centerx = centerxIn;
@@ -600,17 +595,17 @@ List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleS
 
   if (hV == 0) {
     bool vcc = false;
-    final vr = crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
+    final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
     if (vr[0] as bool) {
       vcc = true;
       centery = vr[1] as double;
       moduleSizeV = vr[2] as double;
-      final hr = crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
+      final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
       if (!(hr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
       centerx = hr[1] as double;
       moduleSizeH = hr[2] as double;
     }
-    final dr = crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !vcc);
+    final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !vcc);
     dcc = dr[0] as int;
     centerx = dr[1] as double;
     centery = dr[2] as double;
@@ -620,7 +615,7 @@ List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleS
       moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
-      final hr = crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
+      final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
       if (!(hr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
       centerx = hr[1] as double;
       moduleSizeH = hr[2] as double;
@@ -629,17 +624,17 @@ List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleS
     }
   } else {
     bool hcc = false;
-    final hr = crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
+    final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
     if (hr[0] as bool) {
       hcc = true;
       centerx = hr[1] as double;
       moduleSizeH = hr[2] as double;
-      final vr = crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
+      final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
       if (!(vr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
       centery = vr[1] as double;
       moduleSizeV = vr[2] as double;
     }
-    final dr = crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !hcc);
+    final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !hcc);
     dcc = dr[0] as int;
     centerx = dr[1] as double;
     centery = dr[2] as double;
@@ -649,7 +644,7 @@ List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleS
       moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
-      final vr = crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
+      final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
       if (!(vr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
       centery = vr[1] as double;
       moduleSizeV = vr[2] as double;
@@ -662,10 +657,10 @@ List<dynamic> crossCheckPatternCh(JabBitmap ch, int type, int hV, double moduleS
 
 /// `jab_boolean crossCheckPattern(jab_bitmap* ch[], jab_finder_pattern* fp, jab_int32 h_v)`
 /// [ch] ist `[R, G, B]`. Modifiziert [fp] in-place.
-bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
+bool crossCheckPattern(List<_JabBitmap> ch, _JabFinderPattern fp, int hV) {
   final moduleSizeMax = fp.moduleSize * 2.0;
 
-  final gr = crossCheckPatternCh(ch[1], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
+  final gr = _crossCheckPatternCh(ch[1], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
   if (!(gr[0] as bool)) return false;
   final moduleSizeG = gr[1] as double;
   final centerxG = gr[2] as double;
@@ -673,8 +668,8 @@ bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
   final dirG = gr[4] as int;
   final dccG = gr[5] as int;
 
-  if (fp.type == fp1 || fp.type == fp2) {
-    final rr = crossCheckPatternCh(ch[0], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
+  if (fp.type == _fp1 || fp.type == _fp2) {
+    final rr = _crossCheckPatternCh(ch[0], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
     if (!(rr[0] as bool)) return false;
     final moduleSizeR = rr[1] as double;
     final centerxR = rr[2] as double;
@@ -682,20 +677,20 @@ bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
     final dirR = rr[4] as int;
     final dccR = rr[5] as int;
 
-    if (!checkModuleSize2(moduleSizeR, moduleSizeG)) return false;
+    if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) return false;
     fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
-    fp.center = JabPoint((centerxR + centerxG) / 2.0, (centeryR + centeryG) / 2.0);
+    fp.center = _JabPoint((centerxR + centerxG) / 2.0, (centeryR + centeryG) / 2.0);
 
-    final coreColorInBlueChannel = jabDefaultPalette[fp2CoreColor * 3 + 2];
-    if (!crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
+    final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
+    if (!_crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 0)) {
       return false;
     }
-    if (!crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
+    if (!_crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 1)) {
       return false;
     }
-    if (!crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
+    if (!_crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 2)) {
       return false;
     }
@@ -707,8 +702,8 @@ bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
     }
   }
 
-  if (fp.type == fp0 || fp.type == fp3) {
-    final br = crossCheckPatternCh(ch[2], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
+  if (fp.type == _fp0 || fp.type == _fp3) {
+    final br = _crossCheckPatternCh(ch[2], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
     if (!(br[0] as bool)) return false;
     final moduleSizeB = br[1] as double;
     final centerxB = br[2] as double;
@@ -716,20 +711,20 @@ bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
     final dirB = br[4] as int;
     final dccB = br[5] as int;
 
-    if (!checkModuleSize2(moduleSizeG, moduleSizeB)) return false;
+    if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) return false;
     fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
-    fp.center = JabPoint((centerxG + centerxB) / 2.0, (centeryG + centeryB) / 2.0);
+    fp.center = _JabPoint((centerxG + centerxB) / 2.0, (centeryG + centeryB) / 2.0);
 
-    final coreColorInRedChannel = jabDefaultPalette[fp3CoreColor * 3 + 0];
-    if (!crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
+    final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
+    if (!_crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 0)) {
       return false;
     }
-    if (!crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
+    if (!_crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 1)) {
       return false;
     }
-    if (!crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
+    if (!_crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
         fp.center.x.toInt(), fp.center.y.toInt(), 2)) {
       return false;
     }
@@ -747,7 +742,7 @@ bool crossCheckPattern(List<JabBitmap> ch, JabFinderPattern fp, int hV) {
 /// `jab_int32 saveAlignmentPattern(...)`
 /// [aps] wächst dynamisch (entspricht dem vorab allokierten Array im
 /// Original); Rückgabe: kombinierter Index oder -1 bei neuem Eintrag.
-int saveAlignmentPattern(JabAlignmentPattern ap, List<JabAlignmentPattern> aps) {
+int _saveAlignmentPattern(_JabAlignmentPattern ap, List<_JabAlignmentPattern> aps) {
   for (int i = 0; i < aps.length; i++) {
     if (aps[i].foundCount > 0) {
       if ((ap.center.x - aps[i].center.x).abs() <= ap.moduleSize &&
@@ -755,7 +750,7 @@ int saveAlignmentPattern(JabAlignmentPattern ap, List<JabAlignmentPattern> aps) 
           ((ap.moduleSize - aps[i].moduleSize).abs() <= aps[i].moduleSize ||
               (ap.moduleSize - aps[i].moduleSize).abs() <= 1.0) &&
           ap.type == aps[i].type) {
-        aps[i].center = JabPoint(
+        aps[i].center = _JabPoint(
             (aps[i].foundCount * aps[i].center.x + ap.center.x) / (aps[i].foundCount + 1),
             (aps[i].foundCount * aps[i].center.y + ap.center.y) / (aps[i].foundCount + 1));
         aps[i].moduleSize =
@@ -769,13 +764,9 @@ int saveAlignmentPattern(JabAlignmentPattern ap, List<JabAlignmentPattern> aps) 
   return -1;
 }
 
-// ---------------------------------------------------------------------------
-// Teil 3/n: Finder-Pattern-Listen, Auswahl der besten Muster, Vertikal-Scan
-// ---------------------------------------------------------------------------
-
 /// `void saveFinderPattern(...)`
 /// [fpTypeCount] hat Länge 4 (Index = `fp.type`).
-void saveFinderPattern(JabFinderPattern fp, List<JabFinderPattern> fps, List<int> fpTypeCount) {
+void _saveFinderPattern(_JabFinderPattern fp, List<_JabFinderPattern> fps, List<int> fpTypeCount) {
   for (int i = 0; i < fps.length; i++) {
     if (fps[i].foundCount > 0) {
       if ((fp.center.x - fps[i].center.x).abs() <= fp.moduleSize &&
@@ -783,7 +774,7 @@ void saveFinderPattern(JabFinderPattern fp, List<JabFinderPattern> fps, List<int
           ((fp.moduleSize - fps[i].moduleSize).abs() <= fps[i].moduleSize ||
               (fp.moduleSize - fps[i].moduleSize).abs() <= 1.0) &&
           fp.type == fps[i].type) {
-        fps[i].center = JabPoint(
+        fps[i].center = _JabPoint(
             (fps[i].foundCount * fps[i].center.x + fp.center.x) / (fps[i].foundCount + 1),
             (fps[i].foundCount * fps[i].center.y + fp.center.y) / (fps[i].foundCount + 1));
         fps[i].moduleSize =
@@ -799,7 +790,7 @@ void saveFinderPattern(JabFinderPattern fp, List<JabFinderPattern> fps, List<int
 }
 
 /// `void removeBadPatterns(...)`
-void removeBadPatterns(List<JabFinderPattern> fps, double mean, double threshold) {
+void _removeBadPatterns(List<_JabFinderPattern> fps, double mean, double threshold) {
   final fpCount = fps.length;
   int removeCount = 0;
   final backup = List<int>.filled(fpCount, 0);
@@ -825,7 +816,7 @@ void removeBadPatterns(List<JabFinderPattern> fps, double mean, double threshold
 }
 
 /// `jab_finder_pattern getBestPattern(...)`
-JabFinderPattern getBestPattern(List<JabFinderPattern> fps) {
+_JabFinderPattern _getBestPattern(List<_JabFinderPattern> fps) {
   int counter = 0;
   double totalModuleSize = 0;
   for (int i = 0; i < fps.length; i++) {
@@ -861,49 +852,49 @@ JabFinderPattern getBestPattern(List<JabFinderPattern> fps) {
 /// `jab_int32 selectBestPatterns(...)`
 /// [fps] muss beim Aufruf mindestens 4 Elemente (Slots 0-3) haben; sie
 /// werden hier mit den besten FP0..FP3-Kandidaten überschrieben.
-int selectBestPatterns(List<JabFinderPattern> fps, List<int> fpTypeCount) {
-  final fps0 = <JabFinderPattern>[];
-  final fps1 = <JabFinderPattern>[];
-  final fps2 = <JabFinderPattern>[];
-  final fps3 = <JabFinderPattern>[];
+int _selectBestPatterns(List<_JabFinderPattern> fps, List<int> fpTypeCount) {
+  final fps0 = <_JabFinderPattern>[];
+  final fps1 = <_JabFinderPattern>[];
+  final fps2 = <_JabFinderPattern>[];
+  final fps3 = <_JabFinderPattern>[];
 
   for (int i = 0; i < fps.length; i++) {
     if (fps[i].foundCount < 3) continue;
     switch (fps[i].type) {
-      case fp0:
+      case _fp0:
         fps0.add(fps[i]);
         break;
-      case fp1:
+      case _fp1:
         fps1.add(fps[i]);
         break;
-      case fp2:
+      case _fp2:
         fps2.add(fps[i]);
         break;
-      case fp3:
+      case _fp3:
         fps3.add(fps[i]);
         break;
     }
   }
 
-  final result = List<JabFinderPattern>.generate(4, (_) => JabFinderPattern());
+  final result = List<_JabFinderPattern>.generate(4, (_) => _JabFinderPattern());
 
   if (fps0.length > 1) {
-    result[0] = getBestPattern(fps0);
+    result[0] = _getBestPattern(fps0);
   } else if (fps0.length == 1) {
     result[0] = fps0[0].clone();
   }
   if (fps1.length > 1) {
-    result[1] = getBestPattern(fps1);
+    result[1] = _getBestPattern(fps1);
   } else if (fps1.length == 1) {
     result[1] = fps1[0].clone();
   }
   if (fps2.length > 1) {
-    result[2] = getBestPattern(fps2);
+    result[2] = _getBestPattern(fps2);
   } else if (fps2.length == 1) {
     result[2] = fps2[0].clone();
   }
   if (fps3.length > 1) {
-    result[3] = getBestPattern(fps3);
+    result[3] = _getBestPattern(fps3);
   } else if (fps3.length == 1) {
     result[3] = fps3[0].clone();
   }
@@ -915,7 +906,7 @@ int selectBestPatterns(List<JabFinderPattern> fps, List<int> fpTypeCount) {
   for (int i = 0; i < 4; i++) {
     if (result[i].foundCount > 0) {
       if (result[i].foundCount < (0.5 * maxFoundCount)) {
-        result[i] = JabFinderPattern();
+        result[i] = _JabFinderPattern();
       }
     }
   }
@@ -939,8 +930,8 @@ int selectBestPatterns(List<JabFinderPattern> fps, List<int> fpTypeCount) {
 
 /// `void scanPatternVertical(...)`
 /// [ch] = `[R, G, B]`. [fps]/[fpTypeCount] werden befüllt.
-void scanPatternVertical(
-    List<JabBitmap> ch, int minModuleSize, List<JabFinderPattern> fps, List<int> fpTypeCount) {
+void _scanPatternVertical(
+    List<_JabBitmap> ch, int minModuleSize, List<_JabFinderPattern> fps, List<int> fpTypeCount) {
   bool done = false;
 
   for (int j = 0; j < ch[0].width && !done; j += minModuleSize) {
@@ -958,7 +949,7 @@ void scanPatternVertical(
       starty += skip;
       endy = ch[0].height;
 
-      final gr = seekPattern(ch[1], -1, j, starty, endy);
+      final gr = _seekPattern(ch[1], -1, j, starty, endy);
       final gFound = gr[0] as bool;
       starty = gr[1] as int;
       endy = gr[2] as int;
@@ -971,27 +962,27 @@ void scanPatternVertical(
         centeryR = centeryG;
         centeryB = centeryG;
 
-        final bcr = crossCheckPatternVertical(ch[2], moduleSizeG * 2, j.toDouble(), centeryB);
+        final bcr = _crossCheckPatternVertical(ch[2], moduleSizeG * 2, j.toDouble(), centeryB);
         if (bcr[0] as bool) {
           centeryB = bcr[1] as double;
           moduleSizeB = bcr[2] as double;
           typeB = ch[2].pixel[centeryB.toInt() * ch[2].width + j] > 0 ? 255 : 0;
           moduleSizeR = moduleSizeG;
-          final coreColorInRedChannel = jabDefaultPalette[fp3CoreColor * 3 + 0];
-          if (crossCheckColor(
+          final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
+          if (_crossCheckColor(
               ch[0], coreColorInRedChannel, moduleSizeR.toInt(), 5, j, centeryR.toInt(), 1)) {
             typeR = 0;
             finderPattern1Found = true;
           }
         } else {
-          final rcr = crossCheckPatternVertical(ch[0], moduleSizeG * 2, j.toDouble(), centeryR);
+          final rcr = _crossCheckPatternVertical(ch[0], moduleSizeG * 2, j.toDouble(), centeryR);
           if (rcr[0] as bool) {
             centeryR = rcr[1] as double;
             moduleSizeR = rcr[2] as double;
             typeR = ch[0].pixel[centeryR.toInt() * ch[0].width + j] > 0 ? 255 : 0;
             moduleSizeB = moduleSizeG;
-            final coreColorInBlueChannel = jabDefaultPalette[fp2CoreColor * 3 + 2];
-            if (crossCheckColor(
+            final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
+            if (_crossCheckColor(
                 ch[2], coreColorInBlueChannel, moduleSizeB.toInt(), 5, j, centeryB.toInt(), 1)) {
               typeB = 0;
               finderPattern2Found = true;
@@ -1000,42 +991,42 @@ void scanPatternVertical(
         }
 
         if (finderPattern1Found || finderPattern2Found) {
-          final fp = JabFinderPattern();
-          fp.center = JabPoint(j.toDouble(), 0);
+          final fp = _JabFinderPattern();
+          fp.center = _JabPoint(j.toDouble(), 0);
           fp.foundCount = 1;
           bool skipCandidate = false;
           if (finderPattern1Found) {
-            if (!checkModuleSize2(moduleSizeG, moduleSizeB)) {
+            if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) {
               skipCandidate = true;
             } else {
-              fp.center = JabPoint(j.toDouble(), (centeryG + centeryB) / 2.0);
+              fp.center = _JabPoint(j.toDouble(), (centeryG + centeryB) / 2.0);
               fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
-              if (typeR == jabDefaultPalette[fp0CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp0CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp0CoreColor * 3 + 2]) {
-                fp.type = fp0;
-              } else if (typeR == jabDefaultPalette[fp3CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp3CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp3CoreColor * 3 + 2]) {
-                fp.type = fp3;
+              if (typeR == _jabDefaultPalette[_fp0CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp0CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp0CoreColor * 3 + 2]) {
+                fp.type = _fp0;
+              } else if (typeR == _jabDefaultPalette[_fp3CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp3CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp3CoreColor * 3 + 2]) {
+                fp.type = _fp3;
               } else {
                 skipCandidate = true;
               }
             }
           } else if (finderPattern2Found) {
-            if (!checkModuleSize2(moduleSizeR, moduleSizeG)) {
+            if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) {
               skipCandidate = true;
             } else {
-              fp.center = JabPoint(j.toDouble(), (centeryR + centeryG) / 2.0);
+              fp.center = _JabPoint(j.toDouble(), (centeryR + centeryG) / 2.0);
               fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
-              if (typeR == jabDefaultPalette[fp1CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp1CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp1CoreColor * 3 + 2]) {
-                fp.type = fp1;
-              } else if (typeR == jabDefaultPalette[fp2CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp2CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp2CoreColor * 3 + 2]) {
-                fp.type = fp2;
+              if (typeR == _jabDefaultPalette[_fp1CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp1CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp1CoreColor * 3 + 2]) {
+                fp.type = _fp1;
+              } else if (typeR == _jabDefaultPalette[_fp2CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp2CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp2CoreColor * 3 + 2]) {
+                fp.type = _fp2;
               } else {
                 skipCandidate = true;
               }
@@ -1044,8 +1035,8 @@ void scanPatternVertical(
 
           if (!skipCandidate) {
             if (crossCheckPattern(ch, fp, 1)) {
-              saveFinderPattern(fp, fps, fpTypeCount);
-              if (fps.length >= (maxFinderPatterns - 1)) {
+              _saveFinderPattern(fp, fps, fpTypeCount);
+              if (fps.length >= (_maxFinderPatterns - 1)) {
                 done = true;
                 break;
               }
@@ -1057,12 +1048,8 @@ void scanPatternVertical(
   }
 }
 
-// ---------------------------------------------------------------------------
-// Teil 4/n: Fehlendes Finder-Pattern suchen, Master-Symbol-Erkennung
-// ---------------------------------------------------------------------------
-
 /// `void seekMissingFinderPattern(...)` – aktualisiert `fps[missFpIndex]` in-place.
-void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int missFpIndex) {
+void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, int missFpIndex) {
   final radius = fps[missFpIndex].moduleSize * 5;
   final startX = (fps[missFpIndex].center.x - radius) >= 0
       ? (fps[missFpIndex].center.x - radius).toInt()
@@ -1080,9 +1067,9 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
   final areaHeight = endY - startY;
   if (areaWidth <= 0 || areaHeight <= 0) return;
 
-  final rgb = List<JabBitmap>.generate(
+  final rgb = List<_JabBitmap>.generate(
       3,
-      (_) => JabBitmap(
+      (_) => _JabBitmap(
           width: areaWidth, height: areaHeight, bitsPerChannel: 8, bitsPerPixel: 8, channelCount: 1));
 
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
@@ -1143,7 +1130,7 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
       break;
   }
 
-  final fpsMiss = <JabFinderPattern>[];
+  final fpsMiss = <_JabFinderPattern>[];
   bool done = false;
   final fpTypeCount = List<int>.filled(4, 0);
 
@@ -1157,7 +1144,7 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
     int skip = 0;
 
     do {
-      final fp = JabFinderPattern();
+      final fp = _JabFinderPattern();
       int typeR = 0, typeG, typeB = 0;
       double centerxR = 0, centerxG, centerxB = 0;
       double moduleSizeR = 0, moduleSizeG, moduleSizeB = 0;
@@ -1166,7 +1153,7 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
       startx += skip;
       endx = rgb[0].width;
 
-      final gr = seekPatternHorizontal(rowG, startx, endx);
+      final gr = _seekPatternHorizontal(rowG, startx, endx);
       final gFound = gr[0] as bool;
       startx = gr[1] as int;
       endx = gr[2] as int;
@@ -1184,7 +1171,7 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
         switch (missFpIndex) {
           case 0:
           case 3:
-            final bcr = crossCheckPatternHorizontal(rgb[2], moduleSizeG * 2, centerxB, i.toDouble());
+            final bcr = _crossCheckPatternHorizontal(rgb[2], moduleSizeG * 2, centerxB, i.toDouble());
             if (bcr[0] as bool) {
               centerxB = bcr[1] as double;
               moduleSizeB = bcr[2] as double;
@@ -1193,8 +1180,8 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
                 skipCandidate = true;
               } else {
                 moduleSizeR = moduleSizeG;
-                final coreColorInRedChannel = jabDefaultPalette[fp3CoreColor * 3 + 0];
-                if (crossCheckColor(rgb[0], coreColorInRedChannel, moduleSizeR.toInt(), 5,
+                final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
+                if (_crossCheckColor(rgb[0], coreColorInRedChannel, moduleSizeR.toInt(), 5,
                     centerxR.toInt(), i, 0)) {
                   typeR = 0;
                   finderPatternFound = true;
@@ -1202,17 +1189,17 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
               }
             }
             if (!skipCandidate && finderPatternFound) {
-              if (!checkModuleSize2(moduleSizeG, moduleSizeB)) {
+              if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) {
                 skipCandidate = true;
               } else {
-                fp.center = JabPoint((centerxG + centerxB) / 2.0, 0);
+                fp.center = _JabPoint((centerxG + centerxB) / 2.0, 0);
                 fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
               }
             }
             break;
           case 1:
           case 2:
-            final rcr = crossCheckPatternHorizontal(rgb[0], moduleSizeG * 2, centerxR, i.toDouble());
+            final rcr = _crossCheckPatternHorizontal(rgb[0], moduleSizeG * 2, centerxR, i.toDouble());
             if (rcr[0] as bool) {
               centerxR = rcr[1] as double;
               moduleSizeR = rcr[2] as double;
@@ -1221,8 +1208,8 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
                 skipCandidate = true;
               } else {
                 moduleSizeB = moduleSizeG;
-                final coreColorInBlueChannel = jabDefaultPalette[fp2CoreColor * 3 + 2];
-                if (crossCheckColor(rgb[2], coreColorInBlueChannel, moduleSizeB.toInt(), 5,
+                final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
+                if (_crossCheckColor(rgb[2], coreColorInBlueChannel, moduleSizeB.toInt(), 5,
                     centerxB.toInt(), i, 0)) {
                   typeB = 0;
                   finderPatternFound = true;
@@ -1230,10 +1217,10 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
               }
             }
             if (!skipCandidate && finderPatternFound) {
-              if (!checkModuleSize2(moduleSizeR, moduleSizeG)) {
+              if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) {
                 skipCandidate = true;
               } else {
-                fp.center = JabPoint((centerxR + centerxG) / 2.0, 0);
+                fp.center = _JabPoint((centerxR + centerxG) / 2.0, 0);
                 fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
               }
             }
@@ -1241,12 +1228,12 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
         }
 
         if (!skipCandidate && finderPatternFound) {
-          fp.center = JabPoint(fp.center.x, i.toDouble());
+          fp.center = _JabPoint(fp.center.x, i.toDouble());
           fp.foundCount = 1;
           fp.type = missFpIndex;
           if (crossCheckPattern(rgb, fp, 0)) {
-            saveFinderPattern(fp, fpsMiss, fpTypeCount);
-            if (fpsMiss.length >= (maxFinderPatterns - 1)) {
+            _saveFinderPattern(fp, fpsMiss, fpTypeCount);
+            if (fpsMiss.length >= (_maxFinderPatterns - 1)) {
               done = true;
               break;
             }
@@ -1267,18 +1254,18 @@ void seekMissingFinderPattern(JabBitmap bitmap, List<JabFinderPattern> fps, int 
     }
     fps[missFpIndex] = fpsMiss[maxIndex].clone();
     fps[missFpIndex].center =
-        JabPoint(fps[missFpIndex].center.x + startX, fps[missFpIndex].center.y + startY);
+        _JabPoint(fps[missFpIndex].center.x + startX, fps[missFpIndex].center.y + startY);
   }
 }
 
 /// `jab_finder_pattern* findMasterSymbol(...)`
 /// Rückgabe `[status, fps]` – `fps` hat mindestens 4 Elemente (Slots 0-3),
 /// `status` ist `jabSuccess`/`jabFailure`/`fatalError`.
-List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
-  int minModuleSize = ch[0].height ~/ (2 * maxSymbolRows * maxModules);
-  if (minModuleSize < 1 || mode == JabDetectMode.intensive) minModuleSize = 1;
+List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode) {
+  int minModuleSize = ch[0].height ~/ (2 * _maxSymbolRows * _maxModules);
+  if (minModuleSize < 1 || mode == _JabDetectMode.intensive) minModuleSize = 1;
 
-  final fps = <JabFinderPattern>[];
+  final fps = <_JabFinderPattern>[];
   bool done = false;
   final fpTypeCount = List<int>.filled(4, 0);
 
@@ -1301,7 +1288,7 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
       startx += skip;
       endx = ch[0].width;
 
-      final gr = seekPatternHorizontal(rowG, startx, endx);
+      final gr = _seekPatternHorizontal(rowG, startx, endx);
       final gFound = gr[0] as bool;
       startx = gr[1] as int;
       endx = gr[2] as int;
@@ -1314,27 +1301,27 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
         centerxR = centerxG;
         centerxB = centerxG;
 
-        final bcr = crossCheckPatternHorizontal(ch[2], moduleSizeG * 2, centerxB, i.toDouble());
+        final bcr = _crossCheckPatternHorizontal(ch[2], moduleSizeG * 2, centerxB, i.toDouble());
         if (bcr[0] as bool) {
           centerxB = bcr[1] as double;
           moduleSizeB = bcr[2] as double;
           typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
           moduleSizeR = moduleSizeG;
-          final coreColorInRedChannel = jabDefaultPalette[fp3CoreColor * 3 + 0];
-          if (crossCheckColor(
+          final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
+          if (_crossCheckColor(
               ch[0], coreColorInRedChannel, moduleSizeR.toInt(), 5, centerxR.toInt(), i, 0)) {
             typeR = 0;
             finderPattern1Found = true;
           }
         } else {
-          final rcr = crossCheckPatternHorizontal(ch[0], moduleSizeG * 2, centerxR, i.toDouble());
+          final rcr = _crossCheckPatternHorizontal(ch[0], moduleSizeG * 2, centerxR, i.toDouble());
           if (rcr[0] as bool) {
             centerxR = rcr[1] as double;
             moduleSizeR = rcr[2] as double;
             typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
             moduleSizeB = moduleSizeG;
-            final coreColorInBlueChannel = jabDefaultPalette[fp2CoreColor * 3 + 2];
-            if (crossCheckColor(
+            final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
+            if (_crossCheckColor(
                 ch[2], coreColorInBlueChannel, moduleSizeB.toInt(), 5, centerxB.toInt(), i, 0)) {
               typeB = 0;
               finderPattern2Found = true;
@@ -1343,42 +1330,42 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
         }
 
         if (finderPattern1Found || finderPattern2Found) {
-          final fp = JabFinderPattern();
-          fp.center = JabPoint(0, i.toDouble());
+          final fp = _JabFinderPattern();
+          fp.center = _JabPoint(0, i.toDouble());
           fp.foundCount = 1;
           bool skipCandidate = false;
           if (finderPattern1Found) {
-            if (!checkModuleSize2(moduleSizeG, moduleSizeB)) {
+            if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) {
               skipCandidate = true;
             } else {
-              fp.center = JabPoint((centerxG + centerxB) / 2.0, i.toDouble());
+              fp.center = _JabPoint((centerxG + centerxB) / 2.0, i.toDouble());
               fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
-              if (typeR == jabDefaultPalette[fp0CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp0CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp0CoreColor * 3 + 2]) {
-                fp.type = fp0;
-              } else if (typeR == jabDefaultPalette[fp3CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp3CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp3CoreColor * 3 + 2]) {
-                fp.type = fp3;
+              if (typeR == _jabDefaultPalette[_fp0CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp0CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp0CoreColor * 3 + 2]) {
+                fp.type = _fp0;
+              } else if (typeR == _jabDefaultPalette[_fp3CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp3CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp3CoreColor * 3 + 2]) {
+                fp.type = _fp3;
               } else {
                 skipCandidate = true;
               }
             }
           } else if (finderPattern2Found) {
-            if (!checkModuleSize2(moduleSizeR, moduleSizeG)) {
+            if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) {
               skipCandidate = true;
             } else {
-              fp.center = JabPoint((centerxR + centerxG) / 2.0, i.toDouble());
+              fp.center = _JabPoint((centerxR + centerxG) / 2.0, i.toDouble());
               fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
-              if (typeR == jabDefaultPalette[fp1CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp1CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp1CoreColor * 3 + 2]) {
-                fp.type = fp1;
-              } else if (typeR == jabDefaultPalette[fp2CoreColor * 3] &&
-                  typeG == jabDefaultPalette[fp2CoreColor * 3 + 1] &&
-                  typeB == jabDefaultPalette[fp2CoreColor * 3 + 2]) {
-                fp.type = fp2;
+              if (typeR == _jabDefaultPalette[_fp1CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp1CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp1CoreColor * 3 + 2]) {
+                fp.type = _fp1;
+              } else if (typeR == _jabDefaultPalette[_fp2CoreColor * 3] &&
+                  typeG == _jabDefaultPalette[_fp2CoreColor * 3 + 1] &&
+                  typeB == _jabDefaultPalette[_fp2CoreColor * 3 + 2]) {
+                fp.type = _fp2;
               } else {
                 skipCandidate = true;
               }
@@ -1387,8 +1374,8 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
 
           if (!skipCandidate) {
             if (crossCheckPattern(ch, fp, 0)) {
-              saveFinderPattern(fp, fps, fpTypeCount);
-              if (fps.length >= (maxFinderPatterns - 1)) {
+              _saveFinderPattern(fp, fps, fpTypeCount);
+              if (fps.length >= (_maxFinderPatterns - 1)) {
                 done = true;
                 break;
               }
@@ -1401,17 +1388,17 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
 
   if ((fpTypeCount[0] != 0 && fpTypeCount[1] != 0 && fpTypeCount[2] == 0 && fpTypeCount[3] == 0) ||
       (fpTypeCount[0] == 0 && fpTypeCount[1] == 0 && fpTypeCount[2] != 0 && fpTypeCount[3] != 0)) {
-    scanPatternVertical(ch, minModuleSize, fps, fpTypeCount);
+    _scanPatternVertical(ch, minModuleSize, fps, fpTypeCount);
   }
 
   for (int i = 0; i < fps.length; i++) {
     fps[i].direction = fps[i].direction >= 0 ? 1 : -1;
   }
 
-  final missingFpCount = selectBestPatterns(fps, fpTypeCount);
+  final missingFpCount = _selectBestPatterns(fps, fpTypeCount);
 
   if (missingFpCount > 1) {
-    return [jabFailure, fps]; // "Too few finder pattern found"
+    return [_jabFailure, fps]; // "Too few finder pattern found"
   }
 
   if (missingFpCount == 1) {
@@ -1420,10 +1407,10 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
       missFp = 0;
       final aveSizeFp23 = (fps[2].moduleSize + fps[3].moduleSize) / 2.0;
       final aveSizeFp13 = (fps[1].moduleSize + fps[3].moduleSize) / 2.0;
-      fps[0].center = JabPoint(
+      fps[0].center = _JabPoint(
           (fps[3].center.x - fps[2].center.x) / aveSizeFp23 * aveSizeFp13 + fps[1].center.x,
           (fps[3].center.y - fps[2].center.y) / aveSizeFp23 * aveSizeFp13 + fps[1].center.y);
-      fps[0].type = fp0;
+      fps[0].type = _fp0;
       fps[0].foundCount = 1;
       fps[0].direction = -fps[1].direction;
       fps[0].moduleSize = (fps[1].moduleSize + fps[2].moduleSize + fps[3].moduleSize) / 3.0;
@@ -1431,10 +1418,10 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
       missFp = 1;
       final aveSizeFp23 = (fps[2].moduleSize + fps[3].moduleSize) / 2.0;
       final aveSizeFp02 = (fps[0].moduleSize + fps[2].moduleSize) / 2.0;
-      fps[1].center = JabPoint(
+      fps[1].center = _JabPoint(
           (fps[2].center.x - fps[3].center.x) / aveSizeFp23 * aveSizeFp02 + fps[0].center.x,
           (fps[2].center.y - fps[3].center.y) / aveSizeFp23 * aveSizeFp02 + fps[0].center.y);
-      fps[1].type = fp1;
+      fps[1].type = _fp1;
       fps[1].foundCount = 1;
       fps[1].direction = -fps[0].direction;
       fps[1].moduleSize = (fps[0].moduleSize + fps[2].moduleSize + fps[3].moduleSize) / 3.0;
@@ -1442,10 +1429,10 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
       missFp = 2;
       final aveSizeFp01 = (fps[0].moduleSize + fps[1].moduleSize) / 2.0;
       final aveSizeFp13 = (fps[1].moduleSize + fps[3].moduleSize) / 2.0;
-      fps[2].center = JabPoint(
+      fps[2].center = _JabPoint(
           (fps[1].center.x - fps[0].center.x) / aveSizeFp01 * aveSizeFp13 + fps[3].center.x,
           (fps[1].center.y - fps[0].center.y) / aveSizeFp01 * aveSizeFp13 + fps[3].center.y);
-      fps[2].type = fp2;
+      fps[2].type = _fp2;
       fps[2].foundCount = 1;
       fps[2].direction = fps[3].direction;
       fps[2].moduleSize = (fps[0].moduleSize + fps[1].moduleSize + fps[3].moduleSize) / 3.0;
@@ -1453,10 +1440,10 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
       missFp = 3;
       final aveSizeFp01 = (fps[0].moduleSize + fps[1].moduleSize) / 2.0;
       final aveSizeFp02 = (fps[0].moduleSize + fps[2].moduleSize) / 2.0;
-      fps[3].center = JabPoint(
+      fps[3].center = _JabPoint(
           (fps[0].center.x - fps[1].center.x) / aveSizeFp01 * aveSizeFp02 + fps[2].center.x,
           (fps[0].center.y - fps[1].center.y) / aveSizeFp01 * aveSizeFp02 + fps[2].center.y);
-      fps[3].type = fp3;
+      fps[3].type = _fp3;
       fps[3].foundCount = 1;
       fps[3].direction = fps[2].direction;
       fps[3].moduleSize = (fps[0].moduleSize + fps[1].moduleSize + fps[2].moduleSize) / 3.0;
@@ -1467,31 +1454,27 @@ List<dynamic> findMasterSymbol(JabBitmap bitmap, List<JabBitmap> ch, int mode) {
         fps[missFp].center.y < 0 ||
         fps[missFp].center.y > ch[0].height - 1) {
       fps[missFp].foundCount = 0;
-      return [jabFailure, fps]; // "Finder pattern out of image"
+      return [_jabFailure, fps]; // "Finder pattern out of image"
     }
 
-    seekMissingFinderPattern(bitmap, fps, missFp);
+    _seekMissingFinderPattern(bitmap, fps, missFp);
   }
 
-  return [jabSuccess, fps];
+  return [_jabSuccess, fps];
 }
-
-// ---------------------------------------------------------------------------
-// Teil 5/n: Alignment-Pattern-Suche
-// ---------------------------------------------------------------------------
 
 int _apCoreColor(int apType, int channel) {
   switch (apType) {
-    case ap0:
-      return jabDefaultPalette[ap0CoreColor * 3 + channel];
-    case ap1:
-      return jabDefaultPalette[ap1CoreColor * 3 + channel];
-    case ap2:
-      return jabDefaultPalette[ap2CoreColor * 3 + channel];
-    case ap3:
-      return jabDefaultPalette[ap3CoreColor * 3 + channel];
-    case apx:
-      return jabDefaultPalette[apxCoreColor * 3 + channel];
+    case _ap0:
+      return _jabDefaultPalette[_ap0CoreColor * 3 + channel];
+    case _ap1:
+      return _jabDefaultPalette[_ap1CoreColor * 3 + channel];
+    case _ap2:
+      return _jabDefaultPalette[_ap2CoreColor * 3 + channel];
+    case _ap3:
+      return _jabDefaultPalette[_ap3CoreColor * 3 + channel];
+    case _apx:
+      return _jabDefaultPalette[_apxCoreColor * 3 + channel];
     default:
       return -1;
   }
@@ -1499,8 +1482,8 @@ int _apCoreColor(int apType, int channel) {
 
 /// `jab_float crossCheckPatternDiagonalAP(...)`
 /// Rückgabe `[centery, dir]` (`centery == -1` bei Fehler).
-List<dynamic> crossCheckPatternDiagonalAP(
-    JabBitmap image, int apType, double moduleSizeMax, JabPoint center, int dirIn) {
+List<dynamic> _crossCheckPatternDiagonalAP(
+    _JabBitmap image, int apType, double moduleSizeMax, _JabPoint center, int dirIn) {
   int dir = dirIn;
   int offsetX, offsetY;
   bool fixDir = false;
@@ -1517,7 +1500,7 @@ List<dynamic> crossCheckPatternDiagonalAP(
     }
     fixDir = true;
   } else {
-    if (apType == ap0 || apType == ap1) {
+    if (apType == _ap0 || apType == _ap1) {
       offsetX = -1;
       offsetY = -1;
       dir = 1;
@@ -1619,7 +1602,7 @@ List<dynamic> crossCheckPatternDiagonalAP(
 }
 
 /// `jab_float crossCheckPatternVerticalAP(...)` – Rückgabe `[centery, moduleSize]`.
-List<double> crossCheckPatternVerticalAP(JabBitmap image, JabPoint center, double moduleSizeMax) {
+List<double> _crossCheckPatternVerticalAP(_JabBitmap image, _JabPoint center, double moduleSizeMax) {
   final stateCount = List<int>.filled(3, 0);
   final centerx = center.x.toInt();
   final centery = center.y.toInt();
@@ -1737,9 +1720,9 @@ List<double> crossCheckPatternHorizontalAP(List<int> row, int channel, int start
 
 /// `jab_boolean crossCheckPatternAP(...)`
 /// Rückgabe `[success, centerx, centery, moduleSize, dir]`.
-List<dynamic> crossCheckPatternAP(List<JabBitmap> ch, int y, int minx, int maxx, int curX,
+List<dynamic> _crossCheckPatternAP(List<_JabBitmap> ch, int y, int minx, int maxx, int curX,
     int apType, double maxModuleSize) {
-  List<int> rowOf(JabBitmap bmp, int yy) =>
+  List<int> rowOf(_JabBitmap bmp, int yy) =>
       List<int>.generate(bmp.width, (k) => bmp.pixel[yy * bmp.width + k]);
 
   var rowR = rowOf(ch[0], y);
@@ -1761,16 +1744,16 @@ List<dynamic> crossCheckPatternAP(List<JabBitmap> ch, int y, int minx, int maxx,
   lModuleSizeH[2] = hr[1];
   if (lCenterx[2] < 0) return [false, 0.0, 0.0, 0.0, 0];
 
-  var center = JabPoint((lCenterx[0] + lCenterx[2]) / 2.0, y.toDouble());
+  var center = _JabPoint((lCenterx[0] + lCenterx[2]) / 2.0, y.toDouble());
   double moduleSize = (lModuleSizeH[0] + lModuleSizeH[2]) / 2.0;
 
   final coreColorInGreenChannel = _apCoreColor(apType, 1);
-  if (!crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
+  if (!_crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
       center.y.toInt(), 0)) {
     return [false, 0.0, 0.0, 0.0, 0];
   }
 
-  var vr = crossCheckPatternVerticalAP(ch[0], center, maxModuleSize);
+  var vr = _crossCheckPatternVerticalAP(ch[0], center, maxModuleSize);
   lCentery[0] = vr[0];
   lModuleSizeV[0] = vr[1];
   if (lCentery[0] < 0) return [false, 0.0, 0.0, 0.0, 0];
@@ -1780,7 +1763,7 @@ List<dynamic> crossCheckPatternAP(List<JabBitmap> ch, int y, int minx, int maxx,
   lModuleSizeH[0] = hr[1];
   if (lCenterx[0] < 0) return [false, 0.0, 0.0, 0.0, 0];
 
-  vr = crossCheckPatternVerticalAP(ch[2], center, maxModuleSize);
+  vr = _crossCheckPatternVerticalAP(ch[2], center, maxModuleSize);
   lCentery[2] = vr[0];
   lModuleSizeV[2] = vr[1];
   if (lCentery[2] < 0) return [false, 0.0, 0.0, 0.0, 0];
@@ -1794,21 +1777,21 @@ List<dynamic> crossCheckPatternAP(List<JabBitmap> ch, int y, int minx, int maxx,
       (lModuleSizeH[0] + lModuleSizeH[2] + lModuleSizeV[0] + lModuleSizeV[2]) / 4.0;
   final centerx = (lCenterx[0] + lCenterx[2]) / 2.0;
   final centery = (lCentery[0] + lCentery[2]) / 2.0;
-  center = JabPoint(centerx, centery);
+  center = _JabPoint(centerx, centery);
 
-  if (!crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
+  if (!_crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
       center.y.toInt(), 1)) {
     return [false, 0.0, 0.0, 0.0, 0];
   }
 
   final lDir = [0, 0, 0];
-  var dr = crossCheckPatternDiagonalAP(ch[0], apType, moduleSize * 2, center, 0);
+  var dr = _crossCheckPatternDiagonalAP(ch[0], apType, moduleSize * 2, center, 0);
   if ((dr[0] as double) < 0) return [false, 0.0, 0.0, 0.0, 0];
   lDir[0] = dr[1] as int;
-  dr = crossCheckPatternDiagonalAP(ch[2], apType, moduleSize * 2, center, 0);
+  dr = _crossCheckPatternDiagonalAP(ch[2], apType, moduleSize * 2, center, 0);
   if ((dr[0] as double) < 0) return [false, 0.0, 0.0, 0.0, 0];
   lDir[2] = dr[1] as int;
-  if (!crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
+  if (!_crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(),
       center.y.toInt(), 2)) {
     return [false, 0.0, 0.0, 0.0, 0];
   }
@@ -1818,9 +1801,9 @@ List<dynamic> crossCheckPatternAP(List<JabBitmap> ch, int y, int minx, int maxx,
 }
 
 /// `jab_alignment_pattern findAlignmentPattern(...)`
-JabAlignmentPattern findAlignmentPattern(
-    List<JabBitmap> ch, double x, double y, double moduleSize, int apType) {
-  final ap = JabAlignmentPattern();
+_JabAlignmentPattern _findAlignmentPattern(
+    List<_JabBitmap> ch, double x, double y, double moduleSize, int apType) {
+  final ap = _JabAlignmentPattern();
   ap.type = -1;
   ap.foundCount = 0;
 
@@ -1830,7 +1813,7 @@ JabAlignmentPattern findAlignmentPattern(
   final radiusMax = 4 * radius;
 
   for (; radius < radiusMax; radius <<= 1) {
-    final aps = <JabAlignmentPattern>[];
+    final aps = <_JabAlignmentPattern>[];
 
     final startx = math.max(0, x - radius).toInt();
     final starty = math.max(0, y - radius).toInt();
@@ -1859,7 +1842,7 @@ JabAlignmentPattern findAlignmentPattern(
             dir = -dir;
             continue;
           }
-          final r = crossCheckPatternAP(ch, i, startx, endx, leftTmpx, apType, moduleSize * 2);
+          final r = _crossCheckPatternAP(ch, i, startx, endx, leftTmpx, apType, moduleSize * 2);
           apFound = r[0] as bool;
           if (apFound) {
             centerx = r[1] as double;
@@ -1882,7 +1865,7 @@ JabAlignmentPattern findAlignmentPattern(
             dir = -dir;
             continue;
           }
-          final r = crossCheckPatternAP(ch, i, startx, endx, rightTmpx, apType, moduleSize * 2);
+          final r = _crossCheckPatternAP(ch, i, startx, endx, rightTmpx, apType, moduleSize * 2);
           apFound = r[0] as bool;
           if (apFound) {
             centerx = r[1] as double;
@@ -1899,13 +1882,13 @@ JabAlignmentPattern findAlignmentPattern(
 
       if (!apFound) continue;
 
-      ap.center = JabPoint(centerx, centery);
+      ap.center = _JabPoint(centerx, centery);
       ap.moduleSize = apModuleSize;
       ap.direction = apDir;
       ap.type = apType;
       ap.foundCount = 1;
 
-      final index = saveAlignmentPattern(ap, aps);
+      final index = _saveAlignmentPattern(ap, aps);
       if (index >= 0) {
         return aps[index].clone();
       }
@@ -1916,17 +1899,13 @@ JabAlignmentPattern findAlignmentPattern(
   return ap;
 }
 
-// ---------------------------------------------------------------------------
-// Teil 6/n: Slave-Symbol-Docking, Seitengrößen-Berechnung
-// ---------------------------------------------------------------------------
-
 /// `jab_boolean findSlaveSymbol(...)`
-bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol hostSymbol,
-    JabDecodedSymbol slaveSymbol, int dockedPosition) {
-  final aps = List<JabAlignmentPattern>.generate(4, (_) => JabAlignmentPattern());
+bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol hostSymbol,
+    _JabDecodedSymbol slaveSymbol, int dockedPosition) {
+  final aps = List<_JabAlignmentPattern>.generate(4, (_) => _JabAlignmentPattern());
 
-  slaveSymbol.sideSize = JabVector2d(version2size(slaveSymbol.metadata.sideVersion.x),
-      version2size(slaveSymbol.metadata.sideVersion.y));
+  slaveSymbol.sideSize = _JabVector2d(_version2size(slaveSymbol.metadata.sideVersion.x),
+      _version2size(slaveSymbol.metadata.sideVersion.y));
 
   final distx01 = hostSymbol.patternPositions[1].x - hostSymbol.patternPositions[0].x;
   final disty01 = hostSymbol.patternPositions[1].y - hostSymbol.patternPositions[0].y;
@@ -1949,12 +1928,12 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
       sign = 1;
       dockedSideSize = slaveSymbol.sideSize.y;
       undockedSideSize = slaveSymbol.sideSize.x;
-      apI1 = ap0;
-      apI2 = ap3;
-      apI3 = ap1;
-      apI4 = ap2;
-      hp1 = fp1;
-      hp2 = fp2;
+      apI1 = _ap0;
+      apI2 = _ap3;
+      apI3 = _ap1;
+      apI4 = _ap2;
+      hp1 = _fp1;
+      hp2 = _fp2;
       slaveSymbol.hostPosition = 2;
       break;
     case 2:
@@ -1963,12 +1942,12 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
       sign = -1;
       dockedSideSize = slaveSymbol.sideSize.y;
       undockedSideSize = slaveSymbol.sideSize.x;
-      apI1 = ap2;
-      apI2 = ap1;
-      apI3 = ap3;
-      apI4 = ap0;
-      hp1 = fp3;
-      hp2 = fp0;
+      apI1 = _ap2;
+      apI2 = _ap1;
+      apI3 = _ap3;
+      apI4 = _ap0;
+      hp1 = _fp3;
+      hp2 = _fp0;
       slaveSymbol.hostPosition = 3;
       break;
     case 1:
@@ -1977,12 +1956,12 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
       sign = 1;
       dockedSideSize = slaveSymbol.sideSize.x;
       undockedSideSize = slaveSymbol.sideSize.y;
-      apI1 = ap1;
-      apI2 = ap0;
-      apI3 = ap2;
-      apI4 = ap3;
-      hp1 = fp2;
-      hp2 = fp3;
+      apI1 = _ap1;
+      apI2 = _ap0;
+      apI3 = _ap2;
+      apI4 = _ap3;
+      hp1 = _fp2;
+      hp2 = _fp3;
       slaveSymbol.hostPosition = 0;
       break;
     case 0:
@@ -1991,48 +1970,48 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
       sign = -1;
       dockedSideSize = slaveSymbol.sideSize.x;
       undockedSideSize = slaveSymbol.sideSize.y;
-      apI1 = ap3;
-      apI2 = ap2;
-      apI3 = ap0;
-      apI4 = ap1;
-      hp1 = fp0;
-      hp2 = fp1;
+      apI1 = _ap3;
+      apI2 = _ap2;
+      apI3 = _ap0;
+      apI4 = _ap1;
+      hp1 = _fp0;
+      hp2 = _fp1;
       slaveSymbol.hostPosition = 1;
       break;
   }
 
-  aps[apI1].center = JabPoint(
+  aps[apI1].center = _JabPoint(
       hostSymbol.patternPositions[hp1].x + sign * 7 * hostSymbol.moduleSize * math.cos(alpha1),
       hostSymbol.patternPositions[hp1].y + sign * 7 * hostSymbol.moduleSize * math.sin(alpha1));
   aps[apI1] =
-      findAlignmentPattern(ch, aps[apI1].center.x, aps[apI1].center.y, hostSymbol.moduleSize, apI1);
+      _findAlignmentPattern(ch, aps[apI1].center.x, aps[apI1].center.y, hostSymbol.moduleSize, apI1);
   if (aps[apI1].foundCount == 0) {
     return false; // "The first alignment pattern in slave symbol not found"
   }
 
-  aps[apI2].center = JabPoint(
+  aps[apI2].center = _JabPoint(
       hostSymbol.patternPositions[hp2].x + sign * 7 * hostSymbol.moduleSize * math.cos(alpha2),
       hostSymbol.patternPositions[hp2].y + sign * 7 * hostSymbol.moduleSize * math.sin(alpha2));
   aps[apI2] =
-      findAlignmentPattern(ch, aps[apI2].center.x, aps[apI2].center.y, hostSymbol.moduleSize, apI2);
+      _findAlignmentPattern(ch, aps[apI2].center.x, aps[apI2].center.y, hostSymbol.moduleSize, apI2);
   if (aps[apI2].foundCount == 0) {
     return false; // "The second alignment pattern in slave symbol not found"
   }
 
-  slaveSymbol.moduleSize = dist(aps[apI1].center.x, aps[apI1].center.y, aps[apI2].center.x,
+  slaveSymbol.moduleSize = _dist1(aps[apI1].center.x, aps[apI1].center.y, aps[apI2].center.x,
           aps[apI2].center.y) /
       (dockedSideSize - 7);
 
-  aps[apI3].center = JabPoint(
+  aps[apI3].center = _JabPoint(
       aps[apI1].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.cos(alpha1),
       aps[apI1].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.sin(alpha1));
-  aps[apI3] = findAlignmentPattern(
+  aps[apI3] = _findAlignmentPattern(
       ch, aps[apI3].center.x, aps[apI3].center.y, slaveSymbol.moduleSize, apI3);
 
-  aps[apI4].center = JabPoint(
+  aps[apI4].center = _JabPoint(
       aps[apI2].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.cos(alpha2),
       aps[apI2].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.sin(alpha2));
-  aps[apI4] = findAlignmentPattern(
+  aps[apI4] = _findAlignmentPattern(
       ch, aps[apI4].center.x, aps[apI4].center.y, slaveSymbol.moduleSize, apI4);
 
   if (aps[apI3].foundCount == 0 && aps[apI4].foundCount == 0) {
@@ -2041,7 +2020,7 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
   if (aps[apI3].foundCount == 0) {
     final aveSizeAp24 = (aps[apI2].moduleSize + aps[apI4].moduleSize) / 2.0;
     final aveSizeAp14 = (aps[apI1].moduleSize + aps[apI4].moduleSize) / 2.0;
-    aps[apI3].center = JabPoint(
+    aps[apI3].center = _JabPoint(
         (aps[apI4].center.x - aps[apI2].center.x) / aveSizeAp24 * aveSizeAp14 + aps[apI1].center.x,
         (aps[apI4].center.y - aps[apI2].center.y) / aveSizeAp24 * aveSizeAp14 + aps[apI1].center.y);
     aps[apI3].type = apI3;
@@ -2055,7 +2034,7 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
   if (aps[apI4].foundCount == 0) {
     final aveSizeAp13 = (aps[apI1].moduleSize + aps[apI3].moduleSize) / 2.0;
     final aveSizeAp23 = (aps[apI2].moduleSize + aps[apI3].moduleSize) / 2.0;
-    aps[apI4].center = JabPoint(
+    aps[apI4].center = _JabPoint(
         (aps[apI3].center.x - aps[apI1].center.x) / aveSizeAp13 * aveSizeAp23 + aps[apI2].center.x,
         (aps[apI3].center.y - aps[apI1].center.y) / aveSizeAp13 * aveSizeAp23 + aps[apI2].center.y);
     aps[apI4].type = apI4;
@@ -2081,7 +2060,7 @@ bool findSlaveSymbol(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol host
 }
 
 /// `jab_int32 getSideSize(...)` – Rückgabe `[size, flag]`.
-List<int> getSideSize(int sizeIn) {
+List<int> _getSideSize(int sizeIn) {
   int size = sizeIn;
   int flag = 1;
   switch (size & 0x03) {
@@ -2107,7 +2086,7 @@ List<int> getSideSize(int sizeIn) {
 }
 
 /// `jab_int32 chooseSideSize(...)`
-int chooseSideSize(int size1, int flag1, int size2, int flag2) {
+int _chooseSideSize(int size1, int flag1, int size2, int flag2) {
   if (flag1 == -1 && flag2 == -1) {
     return -1;
   } else if (flag1 == flag2) {
@@ -2118,8 +2097,8 @@ int chooseSideSize(int size1, int flag1, int size2, int flag2) {
 }
 
 /// `jab_int32 calculateModuleNumber(jab_finder_pattern fp1, jab_finder_pattern fp2)`
-int calculateModuleNumber(JabFinderPattern p1, JabFinderPattern p2) {
-  final d = dist(p1.center.x, p1.center.y, p2.center.x, p2.center.y);
+int _calculateModuleNumber(_JabFinderPattern p1, _JabFinderPattern p2) {
+  final d = _dist1(p1.center.x, p1.center.y, p2.center.x, p2.center.y);
   final cosTheta =
       math.max((p2.center.x - p1.center.x).abs(), (p2.center.y - p1.center.y).abs()) / d;
   final mean = (p1.moduleSize + p2.moduleSize) * cosTheta / 2.0;
@@ -2127,38 +2106,34 @@ int calculateModuleNumber(JabFinderPattern p1, JabFinderPattern p2) {
 }
 
 /// `jab_vector2d calculateSideSize(jab_finder_pattern* fps)`
-JabVector2d calculateSideSize(List<JabFinderPattern> fps) {
-  final sideSize = JabVector2d(-1, -1);
+_JabVector2d _calculateSideSize(List<_JabFinderPattern> fps) {
+  final sideSize = _JabVector2d(-1, -1);
 
-  var sizeXTop = calculateModuleNumber(fps[0], fps[1]) + 7;
-  final r1 = getSideSize(sizeXTop);
+  var sizeXTop = _calculateModuleNumber(fps[0], fps[1]) + 7;
+  final r1 = _getSideSize(sizeXTop);
   sizeXTop = r1[0];
   final flag1a = r1[1];
-  var sizeXBottom = calculateModuleNumber(fps[3], fps[2]) + 7;
-  final r2 = getSideSize(sizeXBottom);
+  var sizeXBottom = _calculateModuleNumber(fps[3], fps[2]) + 7;
+  final r2 = _getSideSize(sizeXBottom);
   sizeXBottom = r2[0];
   final flag2a = r2[1];
-  sideSize.x = chooseSideSize(sizeXTop, flag1a, sizeXBottom, flag2a);
+  sideSize.x = _chooseSideSize(sizeXTop, flag1a, sizeXBottom, flag2a);
 
-  var sizeYLeft = calculateModuleNumber(fps[0], fps[3]) + 7;
-  final r3 = getSideSize(sizeYLeft);
+  var sizeYLeft = _calculateModuleNumber(fps[0], fps[3]) + 7;
+  final r3 = _getSideSize(sizeYLeft);
   sizeYLeft = r3[0];
   final flag1b = r3[1];
-  var sizeYRight = calculateModuleNumber(fps[1], fps[2]) + 7;
-  final r4 = getSideSize(sizeYRight);
+  var sizeYRight = _calculateModuleNumber(fps[1], fps[2]) + 7;
+  final r4 = _getSideSize(sizeYRight);
   sizeYRight = r4[0];
   final flag2b = r4[1];
-  sideSize.y = chooseSideSize(sizeYLeft, flag1b, sizeYRight, flag2b);
+  sideSize.y = _chooseSideSize(sizeYLeft, flag1b, sizeYRight, flag2b);
 
   return sideSize;
 }
 
-// ---------------------------------------------------------------------------
-// Teil 7/n: Seitenversion bestätigen, Symbol per Alignment-Pattern abtasten
-// ---------------------------------------------------------------------------
-
 /// `jab_int32 getFirstAPPos(jab_int32 pos)`
-int getFirstAPPos(int posIn) {
+int _getFirstAPPos(int posIn) {
   int pos = posIn;
   switch (pos % 3) {
     case 0:
@@ -2173,8 +2148,8 @@ int getFirstAPPos(int posIn) {
 }
 
 /// `jab_int32 detectFirstAP(...)`
-int detectFirstAP(
-    List<JabBitmap> ch, int sideVersion, JabFinderPattern p1, JabFinderPattern p2) {
+int _detectFirstAP(
+    List<_JabBitmap> ch, int sideVersion, _JabFinderPattern p1, _JabFinderPattern p2) {
   final distx = p2.center.x - p1.center.x;
   final disty = p2.center.y - p1.center.y;
   final alpha = math.atan2(disty, distx);
@@ -2184,15 +2159,15 @@ int detectFirstAP(
   int up = 0, down = 0;
   do {
     final distance =
-        p1.moduleSize * (jabApPos[nextVersion - 1][1] - jabApPos[nextVersion - 1][0]);
-    var ap = JabAlignmentPattern();
-    ap.center = JabPoint(p1.center.x + distance * math.cos(alpha),
+        p1.moduleSize * (_jabApPos[nextVersion - 1][1] - _jabApPos[nextVersion - 1][0]);
+    var ap = _JabAlignmentPattern();
+    ap.center = _JabPoint(p1.center.x + distance * math.cos(alpha),
         p1.center.y + distance * math.sin(alpha));
     ap.moduleSize = p1.moduleSize;
     ap.foundCount = 0;
-    ap = findAlignmentPattern(ch, ap.center.x, ap.center.y, ap.moduleSize, apx);
+    ap = _findAlignmentPattern(ch, ap.center.x, ap.center.y, ap.moduleSize, _apx);
     if (ap.foundCount > 0) {
-      final pos = getFirstAPPos(4 + calculateModuleNumber(p1, ap));
+      final pos = _getFirstAPPos(4 + _calculateModuleNumber(p1, ap));
       if (pos > 0) return pos;
     }
 
@@ -2218,18 +2193,18 @@ int detectFirstAP(
     }
   } while ((up + down) < 5);
 
-  return jabFailure;
+  return _jabFailure;
 }
 
 /// `jab_int32 confirmSideVersion(jab_int32 side_version, jab_int32 first_ap_pos)`
-int confirmSideVersion(int sideVersion, int firstApPos) {
-  if (firstApPos <= 0) return jabFailure;
+int _confirmSideVersion(int sideVersion, int firstApPos) {
+  if (firstApPos <= 0) return _jabFailure;
 
   int v = sideVersion;
   int k = 1, sign = -1;
   bool flag = false;
   do {
-    if (firstApPos == jabApPos[v - 1][1]) {
+    if (firstApPos == _jabApPos[v - 1][1]) {
       flag = true;
       break;
     }
@@ -2238,54 +2213,54 @@ int confirmSideVersion(int sideVersion, int firstApPos) {
     sign = -sign;
   } while (v >= 6 && v <= 32);
 
-  return flag ? v : jabFailure;
+  return flag ? v : _jabFailure;
 }
 
 /// `jab_int32 confirmSymbolSize(...)`
-bool confirmSymbolSize(List<JabBitmap> ch, List<JabFinderPattern> fps, JabDecodedSymbol symbol) {
-  int firstApPos = detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[0], fps[1]);
-  int sideVersionX = confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
+bool _confirmSymbolSize(List<_JabBitmap> ch, List<_JabFinderPattern> fps, _JabDecodedSymbol symbol) {
+  int firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[0], fps[1]);
+  int sideVersionX = _confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
   if (sideVersionX == 0) {
-    firstApPos = detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[3], fps[2]);
-    sideVersionX = confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
+    firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[3], fps[2]);
+    sideVersionX = _confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
     if (sideVersionX == 0) return false;
   }
   symbol.metadata.sideVersion.x = sideVersionX;
-  symbol.sideSize.x = version2size(sideVersionX);
+  symbol.sideSize.x = _version2size(sideVersionX);
 
-  firstApPos = detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[0], fps[3]);
-  int sideVersionY = confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
+  firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[0], fps[3]);
+  int sideVersionY = _confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
   if (sideVersionY == 0) {
-    firstApPos = detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[1], fps[2]);
-    sideVersionY = confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
+    firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[1], fps[2]);
+    sideVersionY = _confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
     if (sideVersionY == 0) return false;
   }
   symbol.metadata.sideVersion.y = sideVersionY;
-  symbol.sideSize.y = version2size(sideVersionY);
+  symbol.sideSize.y = _version2size(sideVersionY);
 
   return true;
 }
 
 /// `jab_bitmap* sampleSymbolByAlignmentPattern(...)`
-JabBitmap? sampleSymbolByAlignmentPattern(
-    JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol symbol, List<JabFinderPattern> fps) {
+_JabBitmap? _sampleSymbolByAlignmentPattern(
+    _JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol symbol, List<_JabFinderPattern> fps) {
   if (symbol.metadata.sideVersion.x < 6 && symbol.metadata.sideVersion.y < 6) {
     return null; // "No alignment pattern is available"
   }
 
   if (symbol.metadata.defaultMode) {
-    if (!confirmSymbolSize(ch, fps, symbol)) {
+    if (!_confirmSymbolSize(ch, fps, symbol)) {
       return null; // "The symbol size can not be recognized."
     }
   }
 
   final sideVerXIndex = symbol.metadata.sideVersion.x - 1;
   final sideVerYIndex = symbol.metadata.sideVersion.y - 1;
-  final numberOfApX = jabApNum[sideVerXIndex];
-  final numberOfApY = jabApNum[sideVerYIndex];
+  final numberOfApX = _jabApNum[sideVerXIndex];
+  final numberOfApY = _jabApNum[sideVerYIndex];
 
   final aps =
-      List<JabAlignmentPattern>.generate(numberOfApX * numberOfApY, (_) => JabAlignmentPattern());
+      List<_JabAlignmentPattern>.generate(numberOfApX * numberOfApY, (_) => _JabAlignmentPattern());
 
   for (int i = 0; i < numberOfApY; i++) {
     for (int j = 0; j < numberOfApX; j++) {
@@ -2304,8 +2279,8 @@ JabBitmap? sampleSymbolByAlignmentPattern(
           final disty = fps[1].center.y - aps[j - 1].center.y;
           final alpha = math.atan2(disty, distx);
           final distance = aps[j - 1].moduleSize *
-              (jabApPos[sideVerXIndex][j] - jabApPos[sideVerXIndex][j - 1]);
-          aps[index].center = JabPoint(aps[j - 1].center.x + distance * math.cos(alpha),
+              (_jabApPos[sideVerXIndex][j] - _jabApPos[sideVerXIndex][j - 1]);
+          aps[index].center = _JabPoint(aps[j - 1].center.x + distance * math.cos(alpha),
               aps[j - 1].center.y + distance * math.sin(alpha));
           aps[index].moduleSize = aps[j - 1].moduleSize;
         } else if (j == 0) {
@@ -2313,8 +2288,8 @@ JabBitmap? sampleSymbolByAlignmentPattern(
           final disty = fps[3].center.y - aps[(i - 1) * numberOfApX].center.y;
           final alpha = math.atan2(disty, distx);
           final distance = aps[(i - 1) * numberOfApX].moduleSize *
-              (jabApPos[sideVerYIndex][i] - jabApPos[sideVerYIndex][i - 1]);
-          aps[index].center = JabPoint(
+              (_jabApPos[sideVerYIndex][i] - _jabApPos[sideVerYIndex][i - 1]);
+          aps[index].center = _JabPoint(
               aps[(i - 1) * numberOfApX].center.x + distance * math.cos(alpha),
               aps[(i - 1) * numberOfApX].center.y + distance * math.sin(alpha));
           aps[index].moduleSize = aps[(i - 1) * numberOfApX].moduleSize;
@@ -2324,7 +2299,7 @@ JabBitmap? sampleSymbolByAlignmentPattern(
           final indexAp3 = i * numberOfApX + (j - 1);
           final aveSizeAp01 = (aps[indexAp0].moduleSize + aps[indexAp1].moduleSize) / 2.0;
           final aveSizeAp13 = (aps[indexAp1].moduleSize + aps[indexAp3].moduleSize) / 2.0;
-          aps[index].center = JabPoint(
+          aps[index].center = _JabPoint(
               (aps[indexAp1].center.x - aps[indexAp0].center.x) / aveSizeAp01 * aveSizeAp13 +
                   aps[indexAp3].center.x,
               (aps[indexAp1].center.y - aps[indexAp0].center.y) / aveSizeAp01 * aveSizeAp13 +
@@ -2334,8 +2309,8 @@ JabBitmap? sampleSymbolByAlignmentPattern(
 
         aps[index].foundCount = 0;
         final tmp = aps[index].clone();
-        aps[index] = findAlignmentPattern(
-            ch, aps[index].center.x, aps[index].center.y, aps[index].moduleSize, apx);
+        aps[index] = _findAlignmentPattern(
+            ch, aps[index].center.x, aps[index].center.y, aps[index].moduleSize, _apx);
         if (aps[index].foundCount == 0) {
           aps[index] = tmp;
         }
@@ -2344,13 +2319,13 @@ JabBitmap? sampleSymbolByAlignmentPattern(
   }
 
   final blockNumber = (numberOfApX - 1) * (numberOfApY - 1);
-  final rect = List<JabVector2d>.generate(blockNumber * 2, (_) => JabVector2d(0, 0));
+  final rect = List<_JabVector2d>.generate(blockNumber * 2, (_) => _JabVector2d(0, 0));
   int rectIndex = 0;
 
   for (int i = 0; i < numberOfApY - 1; i++) {
     for (int j = 0; j < numberOfApX - 1; j++) {
-      var tl = JabVector2d(0, 0);
-      var br = JabVector2d(0, 0);
+      var tl = _JabVector2d(0, 0);
+      var br = _JabVector2d(0, 0);
       bool flag = true;
 
       for (int delta = 0;
@@ -2363,8 +2338,8 @@ JabBitmap? sampleSymbolByAlignmentPattern(
             for (int dx1 = 0; dx1 <= dx && flag; dx1++) {
               final dx2 = dx - dx1;
 
-              tl = JabVector2d(math.max(j - dx1, 0), math.max(i - dy1, 0));
-              br = JabVector2d(
+              tl = _JabVector2d(math.max(j - dx1, 0), math.max(i - dy1, 0));
+              br = _JabVector2d(
                   math.min(j + 1 + dx2, numberOfApX - 1), math.min(i + 1 + dy2, numberOfApY - 1));
               if (aps[tl.y * numberOfApX + tl.x].foundCount > 0 &&
                   aps[tl.y * numberOfApX + br.x].foundCount > 0 &&
@@ -2411,7 +2386,7 @@ JabBitmap? sampleSymbolByAlignmentPattern(
   final height = symbol.sideSize.y;
   final mtxBytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final mtxBytesPerRow = width * mtxBytesPerPixel;
-  final matrix = JabBitmap(
+  final matrix = _JabBitmap(
       width: width,
       height: height,
       channelCount: bitmap.channelCount,
@@ -2419,42 +2394,42 @@ JabBitmap? sampleSymbolByAlignmentPattern(
       bitsPerPixel: bitmap.bitsPerChannel * bitmap.channelCount);
 
   for (int i = 0; i < rectIndex; i += 2) {
-    var blkSize = JabVector2d(0, 0);
-    JabPoint p0, p1, p2, p3;
+    var blkSize = _JabVector2d(0, 0);
+    _JabPoint p0, p1, p2, p3;
 
-    blkSize.x = jabApPos[sideVerXIndex][rect[i + 1].x] - jabApPos[sideVerXIndex][rect[i].x] + 1;
-    blkSize.y = jabApPos[sideVerYIndex][rect[i + 1].y] - jabApPos[sideVerYIndex][rect[i].y] + 1;
-    p0 = JabPoint(0.5, 0.5);
-    p1 = JabPoint(blkSize.x - 0.5, 0.5);
-    p2 = JabPoint(blkSize.x - 0.5, blkSize.y - 0.5);
-    p3 = JabPoint(0.5, blkSize.y - 0.5);
+    blkSize.x = _jabApPos[sideVerXIndex][rect[i + 1].x] - _jabApPos[sideVerXIndex][rect[i].x] + 1;
+    blkSize.y = _jabApPos[sideVerYIndex][rect[i + 1].y] - _jabApPos[sideVerYIndex][rect[i].y] + 1;
+    p0 = _JabPoint(0.5, 0.5);
+    p1 = _JabPoint(blkSize.x - 0.5, 0.5);
+    p2 = _JabPoint(blkSize.x - 0.5, blkSize.y - 0.5);
+    p3 = _JabPoint(0.5, blkSize.y - 0.5);
 
     if (rect[i].y == 0) {
-      blkSize.y += (distanceToBorder - 1);
+      blkSize.y += (_distanceToBorder - 1);
       p0.y = 3.5;
       p1.y = 3.5;
       p2.y = blkSize.y - 0.5;
       p3.y = blkSize.y - 0.5;
     }
     if (rect[i + 1].y == (numberOfApY - 1)) {
-      blkSize.y += (distanceToBorder - 1);
+      blkSize.y += (_distanceToBorder - 1);
       p2.y = blkSize.y - 3.5;
       p3.y = blkSize.y - 3.5;
     }
     if (rect[i].x == 0) {
-      blkSize.x += (distanceToBorder - 1);
+      blkSize.x += (_distanceToBorder - 1);
       p0.x = 3.5;
       p1.x = blkSize.x - 0.5;
       p2.x = blkSize.x - 0.5;
       p3.x = 3.5;
     }
     if (rect[i + 1].x == (numberOfApX - 1)) {
-      blkSize.x += (distanceToBorder - 1);
+      blkSize.x += (_distanceToBorder - 1);
       p1.x = blkSize.x - 3.5;
       p2.x = blkSize.x - 3.5;
     }
 
-    final pt = perspectiveTransform(
+    final pt = _perspectiveTransform(
         p0.x,
         p0.y,
         p1.x,
@@ -2473,13 +2448,13 @@ JabBitmap? sampleSymbolByAlignmentPattern(
         aps[rect[i + 1].y * numberOfApX + rect[i + 0].x].center.y);
     if (pt == null) return null;
 
-    final block = sampleSymbol(bitmap, pt, blkSize);
+    final block = _sampleSymbol(bitmap, pt, blkSize);
     if (block == null) {
       return null; // "Sampling block failed"
     }
 
-    int startX = jabApPos[sideVerXIndex][rect[i].x] - 1;
-    int startY = jabApPos[sideVerYIndex][rect[i].y] - 1;
+    int startX = _jabApPos[sideVerXIndex][rect[i].x] - 1;
+    int startY = _jabApPos[sideVerYIndex][rect[i].y] - 1;
     if (rect[i].x == 0) startX = 0;
     if (rect[i].y == 0) startY = 0;
     final blkBytesPerPixel = block.bitsPerPixel ~/ 8;
@@ -2499,12 +2474,8 @@ JabBitmap? sampleSymbolByAlignmentPattern(
   return matrix;
 }
 
-// ---------------------------------------------------------------------------
-// Teil 8/n (letzter Teil): Master-/Slave-Erkennung, Gesamt-Pipeline
-// ---------------------------------------------------------------------------
-
 /// `void getAveragePixelValue(...)`
-List<double> getAveragePixelValue(JabBitmap bitmap, List<JabFinderPattern> fps) {
+List<double> _getAveragePixelValue(_JabBitmap bitmap, List<_JabFinderPattern> fps) {
   final rAve = [0.0, 0.0, 0.0, 0.0];
   final gAve = [0.0, 0.0, 0.0, 0.0];
   final bAve = [0.0, 0.0, 0.0, 0.0];
@@ -2564,34 +2535,34 @@ List<double> getAveragePixelValue(JabBitmap bitmap, List<JabFinderPattern> fps) 
 }
 
 /// `jab_boolean detectMaster(...)`
-bool detectMaster(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol masterSymbol) {
+bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol masterSymbol) {
   var chLocal = ch;
-  var fr = findMasterSymbol(bitmap, chLocal, JabDetectMode.intensive);
+  var fr = _findMasterSymbol(bitmap, chLocal, _JabDetectMode.intensive);
   int status = fr[0] as int;
-  List<JabFinderPattern> fps = fr[1] as List<JabFinderPattern>;
+  List<_JabFinderPattern> fps = fr[1] as List<_JabFinderPattern>;
 
-  if (status == fatalError) return false;
-  if (status == jabFailure) {
-    final rgbAve = getAveragePixelValue(bitmap, fps);
-    final newCh = binarizerRGB(bitmap, rgbAve);
+  if (status == _fatalError) return false;
+  if (status == _jabFailure) {
+    final rgbAve = _getAveragePixelValue(bitmap, fps);
+    final newCh = _binarizerRGB(bitmap, rgbAve);
     if (newCh == null) return false;
     chLocal = newCh;
 
-    fr = findMasterSymbol(bitmap, chLocal, JabDetectMode.intensive);
+    fr = _findMasterSymbol(bitmap, chLocal, _JabDetectMode.intensive);
     status = fr[0] as int;
-    fps = fr[1] as List<JabFinderPattern>;
-    if (status == jabFailure || status == fatalError) return false;
+    fps = fr[1] as List<_JabFinderPattern>;
+    if (status == _jabFailure || status == _fatalError) return false;
   }
 
-  final sideSize = calculateSideSize(fps);
+  final sideSize = _calculateSideSize(fps);
   if (sideSize.x == -1 || sideSize.y == -1) {
     return false; // "Calculating side size failed"
   }
 
-  var pt = getPerspectiveTransform(fps[0].center, fps[1].center, fps[2].center, fps[3].center, sideSize);
+  var pt = _getPerspectiveTransform(fps[0].center, fps[1].center, fps[2].center, fps[3].center, sideSize);
   if (pt == null) return false;
 
-  var matrix = sampleSymbol(bitmap, pt, sideSize);
+  var matrix = _sampleSymbol(bitmap, pt, sideSize);
   if (matrix == null) {
     return false; // "Sampling master symbol failed"
   }
@@ -2606,34 +2577,34 @@ bool detectMaster(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol masterS
   masterSymbol.patternPositions[2] = fps[2].center;
   masterSymbol.patternPositions[3] = fps[3].center;
 
-  int decodeResult = decodeMaster(matrix, masterSymbol);
-  if (decodeResult == jabSuccess) {
+  int decodeResult = _decodeMaster(matrix, masterSymbol);
+  if (decodeResult == _jabSuccess) {
     return true;
   } else if (decodeResult < 0) {
     return false;
   } else {
     // Versuch mit Alignment-Pattern-basierter Abtastung
-    masterSymbol.sideSize = JabVector2d(version2size(masterSymbol.metadata.sideVersion.x),
-        version2size(masterSymbol.metadata.sideVersion.y));
-    matrix = sampleSymbolByAlignmentPattern(bitmap, chLocal, masterSymbol, fps);
+    masterSymbol.sideSize = _JabVector2d(_version2size(masterSymbol.metadata.sideVersion.x),
+        _version2size(masterSymbol.metadata.sideVersion.y));
+    matrix = _sampleSymbolByAlignmentPattern(bitmap, chLocal, masterSymbol, fps);
     if (matrix == null) return false;
-    decodeResult = decodeMaster(matrix, masterSymbol);
-    return decodeResult == jabSuccess;
+    decodeResult = _decodeMaster(matrix, masterSymbol);
+    return decodeResult == _jabSuccess;
   }
 }
 
 /// `jab_bitmap* detectSlave(...)`
-JabBitmap? detectSlave(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol hostSymbol,
-    JabDecodedSymbol slaveSymbol, int dockedPosition) {
+_JabBitmap? _detectSlave(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol hostSymbol,
+    _JabDecodedSymbol slaveSymbol, int dockedPosition) {
   if (dockedPosition < 0 || dockedPosition > 3) {
     return null; // "Wrong docking position"
   }
 
-  if (!findSlaveSymbol(bitmap, ch, hostSymbol, slaveSymbol, dockedPosition)) {
+  if (!_findSlaveSymbol(bitmap, ch, hostSymbol, slaveSymbol, dockedPosition)) {
     return null; // "Slave symbol not found"
   }
 
-  final pt = getPerspectiveTransform(
+  final pt = _getPerspectiveTransform(
       slaveSymbol.patternPositions[0],
       slaveSymbol.patternPositions[1],
       slaveSymbol.patternPositions[2],
@@ -2641,7 +2612,7 @@ JabBitmap? detectSlave(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol ho
       slaveSymbol.sideSize);
   if (pt == null) return null;
 
-  final matrix = sampleSymbol(bitmap, pt, slaveSymbol.sideSize);
+  final matrix = _sampleSymbol(bitmap, pt, slaveSymbol.sideSize);
   if (matrix == null) {
     return null; // "Sampling slave symbol failed"
   }
@@ -2650,7 +2621,7 @@ JabBitmap? detectSlave(JabBitmap bitmap, List<JabBitmap> ch, JabDecodedSymbol ho
 
 /// `jab_boolean decodeDockedSlaves(...)`
 /// [totalRef] ist ein 1-elementiges Out-Array für `*total`.
-bool decodeDockedSlaves(JabBitmap bitmap, List<JabBitmap> ch, List<JabDecodedSymbol> symbols,
+bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecodedSymbol> symbols,
     int hostIndex, List<int> totalRef) {
   final dockedPositions = [
     symbols[hostIndex].metadata.dockedPosition & 0x08,
@@ -2660,13 +2631,13 @@ bool decodeDockedSlaves(JabBitmap bitmap, List<JabBitmap> ch, List<JabDecodedSym
   ];
 
   for (int j = 0; j < 4; j++) {
-    if (dockedPositions[j] > 0 && totalRef[0] < maxSymbolNumber) {
+    if (dockedPositions[j] > 0 && totalRef[0] < _maxSymbolNumber) {
       final idx = totalRef[0];
       symbols[idx].index = idx;
       symbols[idx].hostIndex = hostIndex;
       symbols[idx].metadata = symbols[hostIndex].slaveMetadata[j];
 
-      final matrix = detectSlave(bitmap, ch, symbols[hostIndex], symbols[idx], j);
+      final matrix = _detectSlave(bitmap, ch, symbols[hostIndex], symbols[idx], j);
       if (matrix == null) {
         return false; // "Detecting slave symbol failed"
       }
@@ -2682,24 +2653,24 @@ bool decodeDockedSlaves(JabBitmap bitmap, List<JabBitmap> ch, List<JabDecodedSym
 
 /// `jab_data* decodeJABCodeEx(...)`
 /// Rückgabe `[decodedData, status]` – `decodedData` ist `null` bei Fehler.
-List<dynamic> decodeJABCodeEx(JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
+List<dynamic> decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
   int status = 0;
-  final symbols = List<JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => JabDecodedSymbol());
+  final symbols = List<_JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => _JabDecodedSymbol());
 
-  balanceRGB(bitmap);
-  var ch = binarizerRGB(bitmap, null);
+  _balanceRGB(bitmap);
+  var ch = _binarizerRGB(bitmap, null);
   if (ch == null) return [null, status];
 
   final totalRef = [0];
   bool res = true;
 
-  if (detectMaster(bitmap, ch, symbols[0])) {
+  if (_detectMaster(bitmap, ch, symbols[0])) {
     totalRef[0]++;
   }
 
   if (totalRef[0] > 0) {
     for (int i = 0; i < totalRef[0] && totalRef[0] < maxSymbolNumberIn; i++) {
-      if (!decodeDockedSlaves(bitmap, ch, symbols, i, totalRef)) {
+      if (!_decodeDockedSlaves(bitmap, ch, symbols, i, totalRef)) {
         res = false;
         break;
       }
@@ -2710,7 +2681,7 @@ List<dynamic> decodeJABCodeEx(JabBitmap bitmap, int mode, int maxSymbolNumberIn)
     if (symbols[0].moduleSize > 0) status = 1;
     return [null, status];
   }
-  if (mode == compatibleDecode && !res) {
+  if (mode == _compatibleDecode && !res) {
     status = 2;
     res = true;
   }
@@ -2728,7 +2699,7 @@ List<dynamic> decodeJABCodeEx(JabBitmap bitmap, int mode, int maxSymbolNumberIn)
   }
   final decodedBits = JabData(totalDataLength, decodedBitsBytes);
 
-  final decodedData = decodeData(decodedBits);
+  final decodedData = _decodeData(decodedBits);
   if (decodedData == null) {
     status = 1;
     res = false;
@@ -2741,6 +2712,6 @@ List<dynamic> decodeJABCodeEx(JabBitmap bitmap, int mode, int maxSymbolNumberIn)
 
 /// `jab_data* decodeJABCode(jab_bitmap* bitmap, jab_int32 mode, jab_int32* status)`
 /// Rückgabe `[decodedData, status]`.
-List<dynamic> decodeJABCode(JabBitmap bitmap, int mode) {
-  return decodeJABCodeEx(bitmap, mode, maxSymbolNumber);
+List<dynamic> decodeJABCode(_JabBitmap bitmap, int mode) {
+  return decodeJABCodeEx(bitmap, mode, _maxSymbolNumber);
 }

@@ -8,7 +8,7 @@ const int minimumDimension = blockSize * 5;
 int _cap(int val, int min, int max) => val < min ? min : (val > max ? max : val);
 
 /// `jab_boolean isBiTrimodal(jab_float hist[], jab_int32 channel)`
-bool isBiTrimodal(Float64List hist, int channel) {
+bool _isBiTrimodal(Float64List hist, int channel) {
   final modalNumber = channel == 1 ? 3 : 2;
   int count = 0;
   for (int i = 1; i < 255; i++) {
@@ -21,7 +21,7 @@ bool isBiTrimodal(Float64List hist, int channel) {
 }
 
 /// `jab_int32 getMinimumThreshold(jab_int32 hist[], jab_int32 channel)`
-int getMinimumThreshold(List<int> hist, int channel) {
+int _getMinimumThreshold(List<int> hist, int channel) {
   final histC = Float64List(256);
   final histS = Float64List(256);
   for (int i = 0; i < 256; i++) {
@@ -30,7 +30,7 @@ int getMinimumThreshold(List<int> hist, int channel) {
   }
 
   int iter = 0;
-  while (!isBiTrimodal(histS, channel)) {
+  while (!_isBiTrimodal(histS, channel)) {
     histS[0] = (histC[0] + histC[0] + histC[1]) / 3;
     for (int i = 1; i < 255; i++) {
       histS[i] = (histC[i - 1] + histC[i] + histC[i + 1]) / 3;
@@ -53,8 +53,8 @@ int getMinimumThreshold(List<int> hist, int channel) {
 }
 
 /// `jab_bitmap* binarizerHist(jab_bitmap* bitmap, jab_int32 channel)`
-JabBitmap? binarizerHist(JabBitmap bitmap, int channel) {
-  final binary = JabBitmap(
+_JabBitmap? _binarizerHist(_JabBitmap bitmap, int channel) {
+  final binary = _JabBitmap(
     width: bitmap.width,
     height: bitmap.height,
     bitsPerChannel: 8,
@@ -99,7 +99,7 @@ JabBitmap? binarizerHist(JabBitmap bitmap, int channel) {
     hist[bitmap.pixel[i * bytesPerPixel + channel]]++;
   }
 
-  final ths = getMinimumThreshold(hist, channel);
+  final ths = _getMinimumThreshold(hist, channel);
 
   for (int i = 0; i < bitmap.width * bitmap.height; i++) {
     binary.pixel[i] = bitmap.pixel[i * bytesPerPixel + channel] > ths ? 255 : 0;
@@ -108,8 +108,8 @@ JabBitmap? binarizerHist(JabBitmap bitmap, int channel) {
 }
 
 /// `jab_bitmap* binarizerHard(jab_bitmap* bitmap, jab_int32 channel, jab_int32 threshold)`
-JabBitmap binarizerHard(JabBitmap bitmap, int channel, int threshold) {
-  final binary = JabBitmap(
+_JabBitmap _binarizerHard(_JabBitmap bitmap, int channel, int threshold) {
+  final binary = _JabBitmap(
     width: bitmap.width,
     height: bitmap.height,
     bitsPerChannel: 8,
@@ -124,8 +124,8 @@ JabBitmap binarizerHard(JabBitmap bitmap, int channel, int threshold) {
 }
 
 /// `void getBinaryBitmap(...)`
-void getBinaryBitmap(JabBitmap bitmap, int channel, int subWidth, int subHeight,
-    Uint8List blackPoints, JabBitmap binary) {
+void _getBinaryBitmap(_JabBitmap bitmap, int channel, int subWidth, int subHeight,
+    Uint8List blackPoints, _JabBitmap binary) {
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
@@ -165,8 +165,8 @@ void getBinaryBitmap(JabBitmap bitmap, int channel, int subWidth, int subHeight,
 }
 
 /// `void calculateBlackPoints(...)`
-void calculateBlackPoints(
-    JabBitmap bitmap, int channel, int subWidth, int subHeight, Uint8List blackPoints) {
+void _calculateBlackPoints(
+    _JabBitmap bitmap, int channel, int subWidth, int subHeight, Uint8List blackPoints) {
   const minDynamicRange = 24;
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
@@ -222,7 +222,7 @@ void calculateBlackPoints(
 }
 
 /// `void filterBinary(jab_bitmap* binary)`
-void filterBinary(JabBitmap binary) {
+void _filterBinary(_JabBitmap binary) {
   final width = binary.width;
   final height = binary.height;
   const filterSize = 5;
@@ -254,7 +254,7 @@ void filterBinary(JabBitmap binary) {
 }
 
 /// `jab_bitmap* binarizer(jab_bitmap* bitmap, jab_int32 channel)`
-JabBitmap? binarizer(JabBitmap bitmap, int channel) {
+_JabBitmap? _binarizer(_JabBitmap bitmap, int channel) {
   if (bitmap.width >= minimumDimension && bitmap.height >= minimumDimension) {
     int subWidth = bitmap.width >> blockSizePower;
     if ((subWidth & blockSizeMask) != 0) subWidth++;
@@ -262,25 +262,25 @@ JabBitmap? binarizer(JabBitmap bitmap, int channel) {
     if ((subHeight & blockSizeMask) != 0) subHeight++;
 
     final blackPoints = Uint8List(subWidth * subHeight);
-    calculateBlackPoints(bitmap, channel, subWidth, subHeight, blackPoints);
+    _calculateBlackPoints(bitmap, channel, subWidth, subHeight, blackPoints);
 
-    final binary = JabBitmap(
+    final binary = _JabBitmap(
       width: bitmap.width,
       height: bitmap.height,
       bitsPerChannel: 8,
       bitsPerPixel: 8,
       channelCount: 1,
     );
-    getBinaryBitmap(bitmap, channel, subWidth, subHeight, blackPoints, binary);
-    filterBinary(binary);
+    _getBinaryBitmap(bitmap, channel, subWidth, subHeight, blackPoints, binary);
+    _filterBinary(binary);
     return binary;
   } else {
-    return binarizerHist(bitmap, channel);
+    return _binarizerHist(bitmap, channel);
   }
 }
 
 /// `void getHistogram(jab_bitmap* bitmap, jab_int32 channel, jab_int32 hist[256])`
-void getHistogram(JabBitmap bitmap, int channel, List<int> hist) {
+void _getHistogram(_JabBitmap bitmap, int channel, List<int> hist) {
   for (int i = 0; i < 256; i++) {
     hist[i] = 0;
   }
@@ -291,7 +291,7 @@ void getHistogram(JabBitmap bitmap, int channel, List<int> hist) {
 }
 
 /// `void getHistMaxMin(...)` – [maxMin] ist `[max, min]` als Out-Array.
-void getHistMaxMin(List<int> hist, List<int> maxMin, int ths) {
+void _getHistMaxMin(List<int> hist, List<int> maxMin, int ths) {
   int min = 0;
   for (int i = 0; i < 256; i++) {
     if (hist[i] > ths) {
@@ -311,22 +311,22 @@ void getHistMaxMin(List<int> hist, List<int> maxMin, int ths) {
 }
 
 /// `void balanceRGB(jab_bitmap* bitmap)`
-void balanceRGB(JabBitmap bitmap) {
+void _balanceRGB(_JabBitmap bitmap) {
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
   final histR = List<int>.filled(256, 0);
   final histG = List<int>.filled(256, 0);
   final histB = List<int>.filled(256, 0);
-  getHistogram(bitmap, 0, histR);
-  getHistogram(bitmap, 1, histG);
-  getHistogram(bitmap, 2, histB);
+  _getHistogram(bitmap, 0, histR);
+  _getHistogram(bitmap, 1, histG);
+  _getHistogram(bitmap, 2, histB);
 
   const countThs = 20;
   final maxMinR = [0, 0], maxMinG = [0, 0], maxMinB = [0, 0];
-  getHistMaxMin(histR, maxMinR, countThs);
-  getHistMaxMin(histG, maxMinG, countThs);
-  getHistMaxMin(histB, maxMinB, countThs);
+  _getHistMaxMin(histR, maxMinR, countThs);
+  _getHistMaxMin(histG, maxMinG, countThs);
+  _getHistMaxMin(histB, maxMinB, countThs);
   final maxR = maxMinR[0], minR = maxMinR[1];
   final maxG = maxMinG[0], minG = maxMinG[1];
   final maxB = maxMinB[0], minB = maxMinB[1];
@@ -364,7 +364,7 @@ void balanceRGB(JabBitmap bitmap) {
 
 /// `void getAveVar(jab_byte* rgb, jab_double* ave, jab_double* var)`
 /// Rückgabe `[ave, var]`.
-List<double> getAveVar(List<int> rgb) {
+List<double> _getAveVar(List<int> rgb) {
   final ave = (rgb[0] + rgb[1] + rgb[2]) / 3;
   double sum = 0.0;
   for (int i = 0; i < 3; i++) {
@@ -375,7 +375,7 @@ List<double> getAveVar(List<int> rgb) {
 }
 
 /// `void getMinMax(...)` – Rückgabe `[min, mid, max, indexMin, indexMid, indexMax]`.
-List<int> getMinMax(List<int> rgb) {
+List<int> _getMinMax(List<int> rgb) {
   int indexMin = 0, indexMid = 1, indexMax = 2;
   if (rgb[indexMin] > rgb[indexMax]) {
     final t = indexMin;
@@ -399,10 +399,10 @@ List<int> getMinMax(List<int> rgb) {
 /// Gibt die 3 binarisierten Kanal-Bitmaps zurück (`null` bei Fehler).
 /// [blkThs] entspricht dem optionalen `jab_float* blk_ths` (3 Werte) – bei
 /// `null` wird die block-weise Mittelwertberechnung wie im Original genutzt.
-List<JabBitmap>? binarizerRGB(JabBitmap bitmap, List<double>? blkThs) {
-  final rgb = List<JabBitmap>.generate(
+List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
+  final rgb = List<_JabBitmap>.generate(
     3,
-    (_) => JabBitmap(
+    (_) => _JabBitmap(
       width: bitmap.width,
       height: bitmap.height,
       bitsPerChannel: 8,
@@ -479,9 +479,9 @@ List<JabBitmap>? binarizerRGB(JabBitmap bitmap, List<double>? blkThs) {
       }
 
       final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
-      final aveVar = getAveVar(pix);
+      final aveVar = _getAveVar(pix);
       final std = math.sqrt(aveVar[1]);
-      final minMidMax = getMinMax(pix);
+      final minMidMax = _getMinMax(pix);
       final max = minMidMax[2];
       final indexMin = minMidMax[3], indexMid = minMidMax[4], indexMax = minMidMax[5];
       final stdNorm = std / max;
@@ -503,8 +503,8 @@ List<JabBitmap>? binarizerRGB(JabBitmap bitmap, List<double>? blkThs) {
     }
   }
 
-  filterBinary(rgb[0]);
-  filterBinary(rgb[1]);
-  filterBinary(rgb[2]);
+  _filterBinary(rgb[0]);
+  _filterBinary(rgb[1]);
+  _filterBinary(rgb[2]);
   return rgb;
 }

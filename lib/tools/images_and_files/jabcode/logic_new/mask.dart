@@ -5,7 +5,7 @@ const int _w2 = 3;
 const int _w3 = 3;
 
 /// `jab_int32 applyRule1(...)`
-int applyRule1(List<int> matrix, int width, int height, int colorNumber) {
+int _applyRule1(List<int> matrix, int width, int height, int colorNumber) {
   int fp0c1, fp0c2, fp1c1, fp1c2, fp2c1, fp2c2, fp3c1, fp3c2;
   if (colorNumber == 2) {
     fp0c1 = 0; fp0c2 = 1;
@@ -18,10 +18,10 @@ int applyRule1(List<int> matrix, int width, int height, int colorNumber) {
     fp2c1 = 2; fp2c2 = 1;
     fp3c1 = 3; fp3c2 = 0;
   } else {
-    fp0c1 = fp0CoreColor; fp0c2 = 7 - fp0CoreColor;
-    fp1c1 = fp1CoreColor; fp1c2 = 7 - fp1CoreColor;
-    fp2c1 = fp2CoreColor; fp2c2 = 7 - fp2CoreColor;
-    fp3c1 = fp3CoreColor; fp3c2 = 7 - fp3CoreColor;
+    fp0c1 = _fp0CoreColor; fp0c2 = 7 - _fp0CoreColor;
+    fp1c1 = _fp1CoreColor; fp1c2 = 7 - _fp1CoreColor;
+    fp2c1 = _fp2CoreColor; fp2c2 = 7 - _fp2CoreColor;
+    fp3c1 = _fp3CoreColor; fp3c2 = 7 - _fp3CoreColor;
   }
 
   int score = 0;
@@ -80,7 +80,7 @@ int applyRule1(List<int> matrix, int width, int height, int colorNumber) {
 }
 
 /// `jab_int32 applyRule2(...)`
-int applyRule2(List<int> matrix, int width, int height) {
+int _applyRule2(List<int> matrix, int width, int height) {
   int score = 0;
   for (int i = 0; i < height - 1; i++) {
     for (int j = 0; j < width - 1; j++) {
@@ -100,7 +100,7 @@ int applyRule2(List<int> matrix, int width, int height) {
 }
 
 /// `jab_int32 applyRule3(...)`
-int applyRule3(List<int> matrix, int width, int height) {
+int _applyRule3(List<int> matrix, int width, int height) {
   int score = 0;
   for (int k = 0; k < 2; k++) {
     int maxi, maxj;
@@ -137,10 +137,10 @@ int applyRule3(List<int> matrix, int width, int height) {
 }
 
 /// `jab_int32 evaluateMask(...)`
-int evaluateMask(List<int> matrix, int width, int height, int colorNumber) {
-  return applyRule1(matrix, width, height, colorNumber) +
-      applyRule2(matrix, width, height) +
-      applyRule3(matrix, width, height);
+int _evaluateMask(List<int> matrix, int width, int height, int colorNumber) {
+  return _applyRule1(matrix, width, height, colorNumber) +
+      _applyRule2(matrix, width, height) +
+      _applyRule3(matrix, width, height);
 }
 
 /// Wendet die Masken-Formel für [maskType] auf den Farbindex an (aus dem
@@ -175,12 +175,12 @@ int _applyMaskFormula(int index, int maskType, int x, int y, int colorNumber) {
 /// `cp.codeSize.x * cp.codeSize.y`) geschrieben; sonst wird direkt in
 /// `enc.symbols[k].matrix` maskiert (entspricht dem `masked==NULL`-Zweig im
 /// Original).
-void maskSymbols(JabEncode enc, int maskType, List<int>? masked, JabCode? cp) {
+void _maskSymbols(_JabEncode enc, int maskType, List<int>? masked, _JabCode? cp) {
   for (int k = 0; k < enc.symbolNumber; k++) {
     int startx = 0, starty = 0;
     if (masked != null && cp != null) {
-      final col = jabSymbolPos[enc.symbolPositions[k]].x - cp.minX;
-      final row = jabSymbolPos[enc.symbolPositions[k]].y - cp.minY;
+      final col = _jabSymbolPos[enc.symbolPositions[k]].x - cp.minX;
+      final row = _jabSymbolPos[enc.symbolPositions[k]].y - cp.minY;
       for (int c = 0; c < col; c++) {
         startx += cp.colWidth[c];
       }
@@ -214,30 +214,30 @@ void maskSymbols(JabEncode enc, int maskType, List<int>? masked, JabCode? cp) {
 
 /// `jab_int32 maskCode(jab_encode* enc, jab_code* cp)`
 /// Gibt den gewählten Mask-Typ zurück (-1 bei Fehler, hier praktisch nie).
-int maskCode(JabEncode enc, JabCode cp) {
+int _maskCode(_JabEncode enc, _JabCode cp) {
   int maskType = 0;
   int minPenaltyScore = 10000;
 
   final masked = List<int>.filled(cp.codeSize.x * cp.codeSize.y, -1);
 
-  for (int t = 0; t < numberOfMaskPatterns; t++) {
+  for (int t = 0; t < _numberOfMaskPatterns; t++) {
     for (int i = 0; i < masked.length; i++) {
       masked[i] = -1;
     }
-    maskSymbols(enc, t, masked, cp);
-    final penaltyScore = evaluateMask(masked, cp.codeSize.x, cp.codeSize.y, enc.colorNumber);
+    _maskSymbols(enc, t, masked, cp);
+    final penaltyScore = _evaluateMask(masked, cp.codeSize.x, cp.codeSize.y, enc.colorNumber);
     if (penaltyScore < minPenaltyScore) {
       maskType = t;
       minPenaltyScore = penaltyScore;
     }
   }
 
-  maskSymbols(enc, maskType, null, null);
+  _maskSymbols(enc, maskType, null, null);
   return maskType;
 }
 
 /// `void demaskSymbol(jab_data* data, jab_byte* data_map, jab_vector2d symbol_size, jab_int32 mask_type, jab_int32 color_number)`
-void demaskSymbol(JabData data, Uint8List dataMap, JabVector2d symbolSize,
+void _demaskSymbol(JabData data, Uint8List dataMap, _JabVector2d symbolSize,
     int maskType, int colorNumber) {
   final symbolWidth = symbolSize.x;
   final symbolHeight = symbolSize.y;

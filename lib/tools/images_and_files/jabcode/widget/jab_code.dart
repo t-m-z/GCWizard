@@ -20,7 +20,7 @@ import 'package:gc_wizard/utils/ui_dependent_utils/file_widget_utils.dart';
 class JabCode extends StatefulWidget {
   final GCWFile? platformFile;
 
-  const JabCode({Key? key, this.platformFile}) : super(key: key);
+  const JabCode({super.key, this.platformFile});
 
   @override
   JabCodeState createState() => JabCodeState();

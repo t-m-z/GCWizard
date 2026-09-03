@@ -1,16 +1,16 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-const int crossAreaWidth = 14;
-const int sampleAreaWidth = crossAreaWidth ~/ 2 - 2;
-const int sampleAreaHeight = 20;
+const int _crossAreaWidth = 14;
+const int _sampleAreaWidth = _crossAreaWidth ~/ 2 - 2;
+const int _sampleAreaHeight = 20;
 
 /// `jab_bitmap* sampleSymbol(jab_bitmap* bitmap, jab_perspective_transform* pt, jab_vector2d side_size)`
 /// Gibt `null` zurück, wenn eine abgetastete Koordinate außerhalb des
 /// Toleranzbereichs liegt (entspricht `return NULL` im Original).
-JabBitmap? sampleSymbol(JabBitmap bitmap, JabPerspectiveTransform pt, JabVector2d sideSize) {
+_JabBitmap? _sampleSymbol(_JabBitmap bitmap, _JabPerspectiveTransform pt, _JabVector2d sideSize) {
   final mtxBytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final mtxBytesPerRow = sideSize.x * mtxBytesPerPixel;
-  final matrix = JabBitmap(
+  final matrix = _JabBitmap(
     width: sideSize.x,
     height: sideSize.y,
     channelCount: bitmap.channelCount,
@@ -21,13 +21,13 @@ JabBitmap? sampleSymbol(JabBitmap bitmap, JabPerspectiveTransform pt, JabVector2
   final bmpBytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bmpBytesPerRow = bitmap.width * bmpBytesPerPixel;
 
-  final points = List<JabPoint>.generate(sideSize.x, (_) => JabPoint(0, 0));
+  final points = List<_JabPoint>.generate(sideSize.x, (_) => _JabPoint(0, 0));
   for (int i = 0; i < sideSize.y; i++) {
     for (int j = 0; j < sideSize.x; j++) {
       points[j].x = j + 0.5;
       points[j].y = i + 0.5;
     }
-    warpPoints(pt, points, sideSize.x);
+    _warpPoints(pt, points, sideSize.x);
     for (int j = 0; j < sideSize.x; j++) {
       int mappedX = points[j].x.toInt();
       int mappedY = points[j].y.toInt();
@@ -69,12 +69,12 @@ JabBitmap? sampleSymbol(JabBitmap bitmap, JabPerspectiveTransform pt, JabVector2
 }
 
 /// `jab_bitmap* sampleCrossArea(jab_bitmap* bitmap, jab_perspective_transform* pt)`
-JabBitmap? sampleCrossArea(JabBitmap bitmap, JabPerspectiveTransform pt) {
+_JabBitmap? _sampleCrossArea(_JabBitmap bitmap, _JabPerspectiveTransform pt) {
   final mtxBytesPerPixel = bitmap.bitsPerPixel ~/ 8;
-  final mtxBytesPerRow = sampleAreaWidth * mtxBytesPerPixel;
-  final matrix = JabBitmap(
-    width: sampleAreaWidth,
-    height: sampleAreaHeight,
+  final mtxBytesPerRow = _sampleAreaWidth * mtxBytesPerPixel;
+  final matrix = _JabBitmap(
+    width: _sampleAreaWidth,
+    height: _sampleAreaHeight,
     channelCount: bitmap.channelCount,
     bitsPerChannel: bitmap.bitsPerChannel,
     bitsPerPixel: bitmap.bitsPerChannel * bitmap.channelCount,
@@ -83,14 +83,14 @@ JabBitmap? sampleCrossArea(JabBitmap bitmap, JabPerspectiveTransform pt) {
   final bmpBytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bmpBytesPerRow = bitmap.width * bmpBytesPerPixel;
 
-  final points = List<JabPoint>.generate(sampleAreaWidth, (_) => JabPoint(0, 0));
-  for (int i = 0; i < sampleAreaHeight; i++) {
-    for (int j = 0; j < sampleAreaWidth; j++) {
-      points[j].x = j + crossAreaWidth / 2 + 0.5;
+  final points = List<_JabPoint>.generate(_sampleAreaWidth, (_) => _JabPoint(0, 0));
+  for (int i = 0; i < _sampleAreaHeight; i++) {
+    for (int j = 0; j < _sampleAreaWidth; j++) {
+      points[j].x = j + _crossAreaWidth / 2 + 0.5;
       points[j].y = i + 0.5;
     }
-    warpPoints(pt, points, sampleAreaWidth);
-    for (int j = 0; j < sampleAreaWidth; j++) {
+    _warpPoints(pt, points, _sampleAreaWidth);
+    for (int j = 0; j < _sampleAreaWidth; j++) {
       int mappedX = points[j].x.toInt();
       int mappedY = points[j].y.toInt();
       if (mappedX < 0 || mappedX > bitmap.width - 1) {
