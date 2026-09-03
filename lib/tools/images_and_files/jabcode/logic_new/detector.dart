@@ -1479,7 +1479,8 @@ int _apCoreColor(int apType, int channel) {
 
 /// `jab_float crossCheckPatternDiagonalAP(...)`
 /// Rückgabe `[centery, dir]` (`centery == -1` bei Fehler).
-List<dynamic> _crossCheckPatternDiagonalAP(_JabBitmap image, int apType, double moduleSizeMax, _JabPoint center, int dirIn) {
+({double CenterY, int Dir}) _crossCheckPatternDiagonalAP(
+    _JabBitmap image, int apType, double moduleSizeMax, _JabPoint center, int dirIn) {
   int dir = dirIn;
   int offsetX, offsetY;
   bool fixDir = false;
@@ -1543,7 +1544,7 @@ List<dynamic> _crossCheckPatternDiagonalAP(_JabBitmap image, int apType, double 
         offsetX = -offsetX;
         dir = -dir;
       } else {
-        return [-1.0, dir];
+        return (CenterY: -1.0, Dir: dir);
       }
     }
 
@@ -1575,7 +1576,7 @@ List<dynamic> _crossCheckPatternDiagonalAP(_JabBitmap image, int apType, double 
           offsetX = -offsetX;
           dir = -dir;
         } else {
-          return [-1.0, dir];
+          return (CenterY: -1.0, Dir: dir);
         }
       }
     }
@@ -1585,7 +1586,7 @@ List<dynamic> _crossCheckPatternDiagonalAP(_JabBitmap image, int apType, double 
           stateCount[0] > 0.5 * stateCount[1] &&
           stateCount[2] > 0.5 * stateCount[1]) {
         final newCentery = (starty + i - stateCount[2]) - stateCount[1] / 2.0;
-        return [newCentery, dir];
+        return (CenterY: newCentery, Dir: dir);
       } else {
         flag = true;
         offsetX = -offsetX;
@@ -1594,7 +1595,7 @@ List<dynamic> _crossCheckPatternDiagonalAP(_JabBitmap image, int apType, double 
     }
   } while (flag && tryCount < 2 && !fixDir);
 
-  return [-1.0, dir];
+  return (CenterY: -1.0, Dir: dir);
 }
 
 /// `jab_float crossCheckPatternVerticalAP(...)` – Rückgabe `[centery, moduleSize]`.
@@ -1781,11 +1782,11 @@ List<double> crossCheckPatternHorizontalAP(List<int> row, int channel, int start
 
   final lDir = [0, 0, 0];
   var dr = _crossCheckPatternDiagonalAP(ch[0], apType, moduleSize * 2, center, 0);
-  if ((dr[0] as double) < 0) return (Success: false, CenterX: 0.0, CenterY: 0.0, ModuleSize: 0.0, Dir: 0);
-  lDir[0] = dr[1] as int;
+  if (dr.CenterY < 0) return (Success: false, CenterX: 0.0, CenterY: 0.0, ModuleSize: 0.0, Dir: 0);
+  lDir[0] = dr.Dir;
   dr = _crossCheckPatternDiagonalAP(ch[2], apType, moduleSize * 2, center, 0);
-  if ((dr[0] as double) < 0) return (Success: false, CenterX: 0.0, CenterY: 0.0, ModuleSize: 0.0, Dir: 0);
-  lDir[2] = dr[1] as int;
+  if (dr.CenterY < 0) return (Success: false, CenterX: 0.0, CenterY: 0.0, ModuleSize: 0.0, Dir: 0);
+  lDir[2] = dr.Dir;
   if (!_crossCheckColor(ch[1], coreColorInGreenChannel, moduleSize.toInt(), 3, center.x.toInt(), center.y.toInt(), 2)) {
     return (Success: false, CenterX: 0.0, CenterY: 0.0, ModuleSize: 0.0, Dir: 0);
   }
