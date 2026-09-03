@@ -364,18 +364,18 @@ void _balanceRGB(_JabBitmap bitmap) {
 
 /// `void getAveVar(jab_byte* rgb, jab_double* ave, jab_double* var)`
 /// Rückgabe `[ave, var]`.
-List<double> _getAveVar(List<int> rgb) {
+({double Ave, double Var}) _getAveVar(List<int> rgb) {
   final ave = (rgb[0] + rgb[1] + rgb[2]) / 3;
   double sum = 0.0;
   for (int i = 0; i < 3; i++) {
     sum += (rgb[i] - ave) * (rgb[i] - ave);
   }
   final vr = sum / 3;
-  return [ave, vr];
+  return (Ave: ave, Var: vr);
 }
 
 /// `void getMinMax(...)` – Rückgabe `[min, mid, max, indexMin, indexMid, indexMax]`.
-List<int> _getMinMax(List<int> rgb) {
+({int Min, int Middle, int Max, int IndexMin, int IndexMiddle, int IndexMax}) _getMinMax(List<int> rgb) {
   int indexMin = 0, indexMid = 1, indexMax = 2;
   if (rgb[indexMin] > rgb[indexMax]) {
     final t = indexMin;
@@ -392,7 +392,8 @@ List<int> _getMinMax(List<int> rgb) {
     indexMid = indexMax;
     indexMax = t;
   }
-  return [rgb[indexMin], rgb[indexMid], rgb[indexMax], indexMin, indexMid, indexMax];
+  return (Min: rgb[indexMin], Middle: rgb[indexMid], Max:rgb[indexMax],
+    IndexMin: indexMin, IndexMiddle: indexMid, IndexMax: indexMax);
 }
 
 /// `jab_boolean binarizerRGB(jab_bitmap* bitmap, jab_bitmap* rgb[3], jab_float* blk_ths)`
@@ -479,10 +480,10 @@ List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
 
       final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
       final aveVar = _getAveVar(pix);
-      final std = sqrt(aveVar[1]);
+      final std = sqrt(aveVar.Var);
       final minMidMax = _getMinMax(pix);
-      final max = minMidMax[2];
-      final indexMin = minMidMax[3], indexMid = minMidMax[4], indexMax = minMidMax[5];
+      final max = minMidMax.Max;
+      final indexMin = minMidMax.IndexMin, indexMid = minMidMax.IndexMiddle, indexMax = minMidMax.IndexMax;
       final stdNorm = std / max;
 
       if (stdNorm < thsStd &&

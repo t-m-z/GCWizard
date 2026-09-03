@@ -42,5 +42,3 @@ class _JabEncodeMode {
   static const int fnc1 = 8;
 }
 
-const int _decodeMetadataFailed = -1;
-const int _fatalError = -2;

@@ -11,7 +11,7 @@ void main() {
   group("jabcode.scanBytes:", () {
     var files = readSamples();
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input': files[0], 'expectedOutput' : (data: 'Mike', decode_status: '')},
+      {'input': files[0], 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
     ];
 
     for (var elem in _inputsToExpected) {

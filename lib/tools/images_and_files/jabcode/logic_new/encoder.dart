@@ -83,7 +83,7 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
 }
 
 /// `jab_encode* createEncode(jab_int32 color_number, jab_int32 symbol_number)`
-_JabEncode createEncode(int colorNumberIn, int symbolNumberIn) {
+_JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   int colorNumber = colorNumberIn;
   int symbolNumber = symbolNumberIn;
 
@@ -94,10 +94,10 @@ _JabEncode createEncode(int colorNumberIn, int symbolNumberIn) {
       colorNumber != 64 &&
       colorNumber != 128 &&
       colorNumber != 256) {
-    colorNumber = defaultColorNumber;
+    colorNumber = _defaultColorNumber;
   }
   if (symbolNumber < 1 || symbolNumber > _maxSymbolNumber) {
-    symbolNumber = defaultSymbolNumber;
+    symbolNumber = _defaultSymbolNumber;
   }
 
   final enc = _JabEncode(colorNumber: colorNumber, symbolNumber: symbolNumber);

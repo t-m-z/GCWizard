@@ -18,7 +18,7 @@ part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/decoder_tables.
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/decoder.dart';
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/detector.dart';
 
-Future<({String? data, String? decode_status})?> scanBytes(Uint8List bytes) async {
+Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
   //load image
   var bitmap = readImage(bytes);
 
@@ -27,21 +27,20 @@ Future<({String? data, String? decode_status})?> scanBytes(Uint8List bytes) asyn
   }
 
   //find and decode JABCode in the image
-  int? decode_status;
-  var result = decodeJABCode(bitmap, normalDecode);
+  var result = decodeJABCode(bitmap, _normalDecode);
   if (result.DecodedData?.data == null) {
     // reportError("Decoding JABCode failed");
-    return Future.value((data: null, decode_status: decode_status.toString())); //(symbols[0].module_size + 0.5).toInt();
+    return Future.value((Data: null, DecodeStatus: result.Status.toString())); //(symbols[0].module_size + 0.5).toInt();
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
   if(result.Status == 2) {
-    return Future.value((data: null,
-    decode_status: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
+    return Future.value((Data: null,
+    DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
     // JAB_REPORT_INFO(("The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
 
-  return Future.value((data: String.fromCharCodes(result.DecodedData!.data), decode_status: ''));
+  return Future.value((Data: String.fromCharCodes(result.DecodedData!.data), DecodeStatus: ''));
 }
 
 /// Generating Jab Code
@@ -49,7 +48,7 @@ Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   if (code == null || code == "") return null;
 
   final inputData = JabData.fromBytes(Uint8List.fromList(code.codeUnits));
-  var enc = createEncode(defaultColorNumber, defaultSymbolNumber);
+  var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, inputData);
   //print('Encoding fehlgeschlagen, Fehlercode: $result');
   if (result != 0) return null;

@@ -7,37 +7,32 @@ part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart
 const String _jabVersion = '2.0.0';
 
 const int _maxSymbolNumber = 61;
-const int _maxColorNumber = 256;
-const int _maxSizeEncodingMode = 256;
 const int _jabEncodingModes = 6;
 const int _encMax = 1000000;
 const int _numberOfMaskPatterns = 8; // NUMBER_OF_MASK_PATTERNS
 
-const int defaultSymbolNumber = 1;
+const int _defaultSymbolNumber = 1;
 const int _defaultModuleSize = 12;
-const int defaultColorNumber = 8;
+const int _defaultColorNumber = 8;
 const int _defaultModuleColorMode = 2;
 const int _defaultEccLevel = 3;
 const int _defaultMaskingReference = 7;
 
 const int _distanceToBorder = 4;
-const int _maxAlignmentNumber = 9;
 const int _colorPaletteNumber = 4;
 
 const int _bitmapBitsPerPixel = 32;
 const int _bitmapBitsPerChannel = 8;
 const int _bitmapChannelCount = 4;
 
-const int _jabSuccess = 1;
-const int _jabFailure = 0;
-enum Status {
+enum _Status {
   Failure,
   Success,
   DecodeMetadataFailed,
   FatalError
 }
 
-const int normalDecode = 0;
+const int _normalDecode = 0;
 const int _compatibleDecode = 1;
 
 /// `VERSION2SIZE(x) (x * 4 + 17)`
