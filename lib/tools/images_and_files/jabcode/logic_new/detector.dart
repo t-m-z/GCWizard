@@ -39,11 +39,11 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
 
 /// `jab_boolean checkPatternCross(...)` – [moduleSize] Out-Wert über
 /// Rückgabe `[success, moduleSize]`.
-List<dynamic> _checkPatternCross(List<int> stateCount) {
+({bool JabResult, double ModuleSize}) _checkPatternCross(List<int> stateCount) {
   const layerNumber = 3;
   int insideLayerSize = 0;
   for (int i = 1; i < layerNumber + 1; i++) {
-    if (stateCount[i] == 0) return [false, 0.0];
+    if (stateCount[i] == 0) return (JabResult: false, ModuleSize: 0.0);
     insideLayerSize += stateCount[i];
   }
 
@@ -58,7 +58,7 @@ List<dynamic> _checkPatternCross(List<int> stateCount) {
       stateCount[4] > 0.5 * layerTolerance &&
       (stateCount[1] - stateCount[3]).abs() < layerTolerance;
 
-  return [sizeCondition, moduleSize];
+  return (JabResult: sizeCondition, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean checkModuleSize3(...)`
@@ -136,8 +136,8 @@ List<dynamic> _seekPattern(_JabBitmap ch, int row, int col, int startIn, int end
             continue;
           }
           final chk = _checkPatternCross(stateCount);
-          moduleSize = chk[1] as double;
-          if (chk[0] as bool) {
+          moduleSize = chk.ModuleSize;
+          if (chk.JabResult) {
             end = p + 1;
             skip = stateCount[0];
             int endPos;
@@ -212,8 +212,8 @@ List<dynamic> _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
             continue;
           }
           final chk = _checkPatternCross(stateCount);
-          moduleSize = chk[1] as double;
-          if (chk[0] as bool) {
+          moduleSize = chk.ModuleSize;
+          if (chk.JabResult) {
             endx = j + 1;
             skip = stateCount[0];
             int end;
@@ -364,9 +364,8 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
 
     if (!flag) {
       final chk = _checkPatternCross(stateCount);
-      final ret = chk[0] as bool;
-      moduleSize = chk[1] as double;
-      if (ret && (moduleSize <= moduleSizeMax)) {
+      moduleSize = chk.ModuleSize;
+      if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
         if (tmpModuleSize > 0) {
           moduleSize = (moduleSize + tmpModuleSize) / 2.0;
         } else {
@@ -392,7 +391,7 @@ List<dynamic> _crossCheckPatternDiagonal(_JabBitmap image, int type, double modu
 
 /// `jab_boolean crossCheckPatternVertical(...)`
 /// Rückgabe `[success, centery, moduleSize]`.
-List<dynamic> _crossCheckPatternVertical(
+({bool JabResult, double CenterY, double ModuleSize}) _crossCheckPatternVertical(
     _JabBitmap image, double moduleSizeMax, double centerx, double centeryIn) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -423,7 +422,7 @@ List<dynamic> _crossCheckPatternVertical(
       }
     }
   }
-  if (stateIndex < stateMiddle) return [false, centery, moduleSize];
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
 
   stateIndex = 0;
   for (i = 1; (centeryInt + i) < image.height && stateIndex <= stateMiddle; i++) {
@@ -443,21 +442,20 @@ List<dynamic> _crossCheckPatternVertical(
       }
     }
   }
-  if (stateIndex < stateMiddle) return [false, centery, moduleSize];
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
-  final ret = chk[0] as bool;
-  moduleSize = chk[1] as double;
-  if (ret && (moduleSize <= moduleSizeMax)) {
+  moduleSize = chk.ModuleSize;
+  if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
     centery = (centeryInt + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return [true, centery, moduleSize];
+    return (JabResult: true, CenterY: centery, ModuleSize: moduleSize);
   }
-  return [false, centery, moduleSize];
+  return (JabResult: false, CenterY: centery, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean crossCheckPatternHorizontal(...)`
 /// Rückgabe `[success, centerx, moduleSize]`.
-List<dynamic> _crossCheckPatternHorizontal(
+({bool JabResult, double CenterX, double ModuleSize}) _crossCheckPatternHorizontal(
     _JabBitmap image, double moduleSizeMax, double centerxIn, double centery) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -487,7 +485,7 @@ List<dynamic> _crossCheckPatternHorizontal(
       }
     }
   }
-  if (stateIndex < stateMiddle) return [false, centerx, moduleSize];
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
 
   stateIndex = 0;
   for (i = 1; (startx + i) < image.width && stateIndex <= stateMiddle; i++) {
@@ -506,16 +504,15 @@ List<dynamic> _crossCheckPatternHorizontal(
       }
     }
   }
-  if (stateIndex < stateMiddle) return [false, centerx, moduleSize];
+  if (stateIndex < stateMiddle) return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
-  final ret = chk[0] as bool;
-  moduleSize = chk[1] as double;
-  if (ret && (moduleSize <= moduleSizeMax)) {
+  moduleSize = chk.ModuleSize;
+  if (chk.JabResult && (moduleSize <= moduleSizeMax)) {
     centerx = (startx + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return [true, centerx, moduleSize];
+    return (JabResult: true, CenterX: centery, ModuleSize: moduleSize);
   }
-  return [false, centerx, moduleSize];
+  return (JabResult: false, CenterX: centery, ModuleSize: moduleSize);
 }
 
 /// `jab_boolean crossCheckColor(...)`
@@ -596,14 +593,14 @@ List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double modul
   if (hV == 0) {
     bool vcc = false;
     final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-    if (vr[0] as bool) {
+    if (vr.JabResult) {
       vcc = true;
-      centery = vr[1] as double;
-      moduleSizeV = vr[2] as double;
+      centery = vr.CenterY;
+      moduleSizeV = vr.ModuleSize;
       final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-      if (!(hr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
-      centerx = hr[1] as double;
-      moduleSizeH = hr[2] as double;
+      if (!hr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      centerx = hr.CenterX;
+      moduleSizeH = hr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !vcc);
     dcc = dr[0] as int;
@@ -616,23 +613,23 @@ List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double modul
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
       final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-      if (!(hr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
-      centerx = hr[1] as double;
-      moduleSizeH = hr[2] as double;
+      if (!hr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      centerx = hr.CenterX;
+      moduleSizeH = hr.ModuleSize;
       moduleSize = (moduleSizeH + moduleSizeD * 2.0) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     }
   } else {
     bool hcc = false;
     final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
-    if (hr[0] as bool) {
+    if (hr.JabResult) {
       hcc = true;
-      centerx = hr[1] as double;
-      moduleSizeH = hr[2] as double;
+      centerx = hr.CenterX;
+      moduleSizeH = hr.ModuleSize;
       final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-      if (!(vr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
-      centery = vr[1] as double;
-      moduleSizeV = vr[2] as double;
+      if (!vr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      centery = vr.CenterY;
+      moduleSizeV = vr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !hcc);
     dcc = dr[0] as int;
@@ -645,9 +642,9 @@ List<dynamic> _crossCheckPatternCh(_JabBitmap ch, int type, int hV, double modul
       return [true, moduleSize, centerx, centery, dir, dcc];
     } else if (dcc == 2) {
       final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
-      if (!(vr[0] as bool)) return [false, moduleSize, centerx, centery, dir, dcc];
-      centery = vr[1] as double;
-      moduleSizeV = vr[2] as double;
+      if (!vr.JabResult) return [false, moduleSize, centerx, centery, dir, dcc];
+      centery = vr.CenterY;
+      moduleSizeV = vr.ModuleSize;
       moduleSize = (moduleSizeV + moduleSizeD * 2.0) / 3.0;
       return [true, moduleSize, centerx, centery, dir, dcc];
     }
@@ -963,9 +960,9 @@ void _scanPatternVertical(
         centeryB = centeryG;
 
         final bcr = _crossCheckPatternVertical(ch[2], moduleSizeG * 2, j.toDouble(), centeryB);
-        if (bcr[0] as bool) {
-          centeryB = bcr[1] as double;
-          moduleSizeB = bcr[2] as double;
+        if (bcr.JabResult) {
+          centeryB = bcr.CenterY;
+          moduleSizeB = bcr.ModuleSize;
           typeB = ch[2].pixel[centeryB.toInt() * ch[2].width + j] > 0 ? 255 : 0;
           moduleSizeR = moduleSizeG;
           final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
@@ -976,9 +973,9 @@ void _scanPatternVertical(
           }
         } else {
           final rcr = _crossCheckPatternVertical(ch[0], moduleSizeG * 2, j.toDouble(), centeryR);
-          if (rcr[0] as bool) {
-            centeryR = rcr[1] as double;
-            moduleSizeR = rcr[2] as double;
+          if (rcr.JabResult) {
+            centeryR = rcr.CenterY;
+            moduleSizeR = rcr.ModuleSize;
             typeR = ch[0].pixel[centeryR.toInt() * ch[0].width + j] > 0 ? 255 : 0;
             moduleSizeB = moduleSizeG;
             final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
@@ -1172,9 +1169,9 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           case 0:
           case 3:
             final bcr = _crossCheckPatternHorizontal(rgb[2], moduleSizeG * 2, centerxB, i.toDouble());
-            if (bcr[0] as bool) {
-              centerxB = bcr[1] as double;
-              moduleSizeB = bcr[2] as double;
+            if (bcr.JabResult) {
+              centerxB = bcr.CenterX;
+              moduleSizeB = bcr.ModuleSize;
               typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
               if (typeB != expTypeB) {
                 skipCandidate = true;
@@ -1200,9 +1197,9 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           case 1:
           case 2:
             final rcr = _crossCheckPatternHorizontal(rgb[0], moduleSizeG * 2, centerxR, i.toDouble());
-            if (rcr[0] as bool) {
-              centerxR = rcr[1] as double;
-              moduleSizeR = rcr[2] as double;
+            if (rcr.JabResult) {
+              centerxR = rcr.CenterX;
+              moduleSizeR = rcr.ModuleSize;
               typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
               if (typeR != expTypeR) {
                 skipCandidate = true;
@@ -1302,9 +1299,9 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
         centerxB = centerxG;
 
         final bcr = _crossCheckPatternHorizontal(ch[2], moduleSizeG * 2, centerxB, i.toDouble());
-        if (bcr[0] as bool) {
-          centerxB = bcr[1] as double;
-          moduleSizeB = bcr[2] as double;
+        if (bcr.JabResult) {
+          centerxB = bcr.CenterX;
+          moduleSizeB = bcr.ModuleSize;
           typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
           moduleSizeR = moduleSizeG;
           final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
@@ -1315,9 +1312,9 @@ List<dynamic> _findMasterSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, int mode
           }
         } else {
           final rcr = _crossCheckPatternHorizontal(ch[0], moduleSizeG * 2, centerxR, i.toDouble());
-          if (rcr[0] as bool) {
-            centerxR = rcr[1] as double;
-            moduleSizeR = rcr[2] as double;
+          if (rcr.JabResult) {
+            centerxR = rcr.CenterX;
+            moduleSizeR = rcr.ModuleSize;
             typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
             moduleSizeB = moduleSizeG;
             final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
