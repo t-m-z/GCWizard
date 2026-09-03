@@ -413,7 +413,7 @@ int _getSymbolCapacity(_JabEncode enc, int index) {
   final int numberOfApsX = _jabApNum[enc.symbolVersions[index].x - 1];
   final int numberOfApsY = _jabApNum[enc.symbolVersions[index].y - 1];
   final int nbModulesAp = (numberOfApsX * numberOfApsY - 4) * 7;
-  final int nbOfBpm = (math.log(enc.colorNumber) / math.log(2)).round();
+  final int nbOfBpm = (log(enc.colorNumber) / log(2)).round();
   int nbModulesMetadata = 0;
   if (index == 0) {
     final nbMetadataBits = _getMetadataLength(enc, index);
@@ -607,7 +607,7 @@ bool _encodeMasterMetadata(_JabEncode enc) {
   const eLength = 6;
   const mskLength = 3;
 
-  final nc = (math.log(enc.colorNumber) / math.log(2.0)).round() - 1;
+  final nc = (log(enc.colorNumber) / log(2.0)).round() - 1;
   final v = ((enc.symbolVersions[0].x - 1) << 5) + (enc.symbolVersions[0].y - 1);
   final e1 = enc.symbols[0].wcwr[0] - 3;
   final e2 = enc.symbols[0].wcwr[1] - 4;
@@ -694,11 +694,11 @@ void _getNextMetadataModuleInMaster(
 
 /// `void placeMasterMetadataPartII(jab_encode* enc)`
 void _placeMasterMetadataPartII(_JabEncode enc) {
-  final nbOfBitsPerMod = (math.log(enc.colorNumber) / math.log(2)).round();
+  final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).round();
   final xy = [_masterMetadataX, _masterMetadataY];
   int moduleCount = 0;
 
-  final colorPaletteSize = math.min(enc.colorNumber - 2, 64 - 2);
+  final colorPaletteSize = min(enc.colorNumber - 2, 64 - 2);
   final moduleOffset =
       _masterMetadataPart1ModuleNumber + colorPaletteSize * _colorPaletteNumber;
   for (int i = 0; i < moduleOffset; i++) {
@@ -788,7 +788,7 @@ bool _createMatrix(_JabEncode enc, int index, JabData eccEncodedData) {
   final matrix = symbol.matrix!;
   final dataMap = symbol.dataMap!;
 
-  final nc = (math.log(enc.colorNumber) / math.log(2.0)).round() - 1;
+  final nc = (log(enc.colorNumber) / log(2.0)).round() - 1;
   final apxCoreColorVal = _apxCoreColorIndex[nc];
   final apxPeriColorVal = _apnCoreColorIndex[nc];
   final sideVerXIndex = _size2version(width) - 1;
@@ -936,7 +936,7 @@ bool _createMatrix(_JabEncode enc, int index, JabData eccEncodedData) {
   }
 
   // Metadaten- und Farbpaletten-Platzierung
-  final nbOfBitsPerMod = (math.log(enc.colorNumber) / math.log(2)).toInt();
+  final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).toInt();
   int colorIndex;
   final paletteIndexSize = enc.colorNumber > 64 ? 64 : enc.colorNumber;
   final paletteIndex = _getColorPaletteIndex(paletteIndexSize, enc.colorNumber);
@@ -964,7 +964,7 @@ bool _createMatrix(_JabEncode enc, int index, JabData eccEncodedData) {
       }
     }
 
-    for (int i = 2; i < math.min(enc.colorNumber, 64); i++) {
+    for (int i = 2; i < min(enc.colorNumber, 64); i++) {
       matrix[xy[1] * width + xy[0]] =
           paletteIndex[_masterPalettePlacementIndex[0][i] % enc.colorNumber];
       dataMap[xy[1] * width + xy[0]] = 0;
@@ -1009,7 +1009,7 @@ bool _createMatrix(_JabEncode enc, int index, JabData eccEncodedData) {
       }
     }
   } else {
-    for (int i = 2; i < math.min(enc.colorNumber, 64); i++) {
+    for (int i = 2; i < min(enc.colorNumber, 64); i++) {
       final pos = _slavePalettePosition[i - 2];
       final val = paletteIndex[_slavePalettePlacementIndex[i] % enc.colorNumber];
       // left

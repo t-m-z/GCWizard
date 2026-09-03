@@ -6,9 +6,6 @@ const int _maxSymbolColumns = 3;
 const int _maxFinderPatterns = 500;
 const int _crossAreaWidthDet = 14;
 
-double _dist1(double x1, double y1, double x2, double y2) =>
-    math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
-
 /// `jab_detect_mode`
 class _JabDetectMode {
   static const int quick = 0;
@@ -1811,10 +1808,10 @@ _JabAlignmentPattern _findAlignmentPattern(List<_JabBitmap> ch, double x, double
   for (; radius < radiusMax; radius <<= 1) {
     final aps = <_JabAlignmentPattern>[];
 
-    final startx = math.max(0, x - radius).toInt();
-    final starty = math.max(0, y - radius).toInt();
-    final endx = math.min(ch[0].width - 1, x + radius).toInt();
-    final endy = math.min(ch[0].height - 1, y + radius).toInt();
+    final startx = max(0, x - radius).toInt();
+    final starty = max(0, y - radius).toInt();
+    final endx = min(ch[0].width - 1, x + radius).toInt();
+    final endy = min(ch[0].height - 1, y + radius).toInt();
     if (endx - startx < 3 * moduleSize || endy - starty < 3 * moduleSize) continue;
 
     for (int k = starty; k < endy; k++) {
@@ -1919,8 +1916,8 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
 
   switch (dockedPosition) {
     case 3:
-      alpha1 = math.atan2(disty01, distx01);
-      alpha2 = math.atan2(disty32, distx32);
+      alpha1 = atan2(disty01, distx01);
+      alpha2 = atan2(disty32, distx32);
       sign = 1;
       dockedSideSize = slaveSymbol.sideSize.y;
       undockedSideSize = slaveSymbol.sideSize.x;
@@ -1933,8 +1930,8 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
       slaveSymbol.hostPosition = 2;
       break;
     case 2:
-      alpha1 = math.atan2(disty32, distx32);
-      alpha2 = math.atan2(disty01, distx01);
+      alpha1 = atan2(disty32, distx32);
+      alpha2 = atan2(disty01, distx01);
       sign = -1;
       dockedSideSize = slaveSymbol.sideSize.y;
       undockedSideSize = slaveSymbol.sideSize.x;
@@ -1947,8 +1944,8 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
       slaveSymbol.hostPosition = 3;
       break;
     case 1:
-      alpha1 = math.atan2(disty12, distx12);
-      alpha2 = math.atan2(disty03, distx03);
+      alpha1 = atan2(disty12, distx12);
+      alpha2 = atan2(disty03, distx03);
       sign = 1;
       dockedSideSize = slaveSymbol.sideSize.x;
       undockedSideSize = slaveSymbol.sideSize.y;
@@ -1961,8 +1958,8 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
       slaveSymbol.hostPosition = 0;
       break;
     case 0:
-      alpha1 = math.atan2(disty03, distx03);
-      alpha2 = math.atan2(disty12, distx12);
+      alpha1 = atan2(disty03, distx03);
+      alpha2 = atan2(disty12, distx12);
       sign = -1;
       dockedSideSize = slaveSymbol.sideSize.x;
       undockedSideSize = slaveSymbol.sideSize.y;
@@ -1977,8 +1974,8 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
   }
 
   aps[apI1].center = _JabPoint(
-      hostSymbol.patternPositions[hp1].x + sign * 7 * hostSymbol.moduleSize * math.cos(alpha1),
-      hostSymbol.patternPositions[hp1].y + sign * 7 * hostSymbol.moduleSize * math.sin(alpha1));
+      hostSymbol.patternPositions[hp1].x + sign * 7 * hostSymbol.moduleSize * cos(alpha1),
+      hostSymbol.patternPositions[hp1].y + sign * 7 * hostSymbol.moduleSize * sin(alpha1));
   aps[apI1] =
       _findAlignmentPattern(ch, aps[apI1].center.x, aps[apI1].center.y, hostSymbol.moduleSize, apI1);
   if (aps[apI1].foundCount == 0) {
@@ -1986,27 +1983,27 @@ bool _findSlaveSymbol(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol 
   }
 
   aps[apI2].center = _JabPoint(
-      hostSymbol.patternPositions[hp2].x + sign * 7 * hostSymbol.moduleSize * math.cos(alpha2),
-      hostSymbol.patternPositions[hp2].y + sign * 7 * hostSymbol.moduleSize * math.sin(alpha2));
+      hostSymbol.patternPositions[hp2].x + sign * 7 * hostSymbol.moduleSize * cos(alpha2),
+      hostSymbol.patternPositions[hp2].y + sign * 7 * hostSymbol.moduleSize * sin(alpha2));
   aps[apI2] =
       _findAlignmentPattern(ch, aps[apI2].center.x, aps[apI2].center.y, hostSymbol.moduleSize, apI2);
   if (aps[apI2].foundCount == 0) {
     return false; // "The second alignment pattern in slave symbol not found"
   }
 
-  slaveSymbol.moduleSize = _dist1(aps[apI1].center.x, aps[apI1].center.y, aps[apI2].center.x,
+  slaveSymbol.moduleSize = _dist(aps[apI1].center.x, aps[apI1].center.y, aps[apI2].center.x,
           aps[apI2].center.y) /
       (dockedSideSize - 7);
 
   aps[apI3].center = _JabPoint(
-      aps[apI1].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.cos(alpha1),
-      aps[apI1].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.sin(alpha1));
+      aps[apI1].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * cos(alpha1),
+      aps[apI1].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * sin(alpha1));
   aps[apI3] = _findAlignmentPattern(
       ch, aps[apI3].center.x, aps[apI3].center.y, slaveSymbol.moduleSize, apI3);
 
   aps[apI4].center = _JabPoint(
-      aps[apI2].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.cos(alpha2),
-      aps[apI2].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * math.sin(alpha2));
+      aps[apI2].center.x + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * cos(alpha2),
+      aps[apI2].center.y + sign * (undockedSideSize - 7) * slaveSymbol.moduleSize * sin(alpha2));
   aps[apI4] = _findAlignmentPattern(
       ch, aps[apI4].center.x, aps[apI4].center.y, slaveSymbol.moduleSize, apI4);
 
@@ -2086,7 +2083,7 @@ int _chooseSideSize(int size1, int flag1, int size2, int flag2) {
   if (flag1 == -1 && flag2 == -1) {
     return -1;
   } else if (flag1 == flag2) {
-    return math.max(size1, size2);
+    return max(size1, size2);
   } else {
     return flag1 > flag2 ? size1 : size2;
   }
@@ -2094,9 +2091,8 @@ int _chooseSideSize(int size1, int flag1, int size2, int flag2) {
 
 /// `jab_int32 calculateModuleNumber(jab_finder_pattern fp1, jab_finder_pattern fp2)`
 int _calculateModuleNumber(_JabFinderPattern p1, _JabFinderPattern p2) {
-  final d = _dist1(p1.center.x, p1.center.y, p2.center.x, p2.center.y);
-  final cosTheta =
-      math.max((p2.center.x - p1.center.x).abs(), (p2.center.y - p1.center.y).abs()) / d;
+  final d = _dist(p1.center.x, p1.center.y, p2.center.x, p2.center.y);
+  final cosTheta = max((p2.center.x - p1.center.x).abs(), (p2.center.y - p1.center.y).abs()) / d;
   final mean = (p1.moduleSize + p2.moduleSize) * cosTheta / 2.0;
   return (d / mean + 0.5).toInt();
 }
@@ -2148,7 +2144,7 @@ int _detectFirstAP(
     List<_JabBitmap> ch, int sideVersion, _JabFinderPattern p1, _JabFinderPattern p2) {
   final distx = p2.center.x - p1.center.x;
   final disty = p2.center.y - p1.center.y;
-  final alpha = math.atan2(disty, distx);
+  final alpha = atan2(disty, distx);
 
   int nextVersion = sideVersion;
   int dir = 1;
@@ -2157,8 +2153,8 @@ int _detectFirstAP(
     final distance =
         p1.moduleSize * (_jabApPos[nextVersion - 1][1] - _jabApPos[nextVersion - 1][0]);
     var ap = _JabAlignmentPattern();
-    ap.center = _JabPoint(p1.center.x + distance * math.cos(alpha),
-        p1.center.y + distance * math.sin(alpha));
+    ap.center = _JabPoint(p1.center.x + distance * cos(alpha),
+        p1.center.y + distance * sin(alpha));
     ap.moduleSize = p1.moduleSize;
     ap.foundCount = 0;
     ap = _findAlignmentPattern(ch, ap.center.x, ap.center.y, ap.moduleSize, _apx);
@@ -2273,21 +2269,21 @@ _JabBitmap? _sampleSymbolByAlignmentPattern(
         if (i == 0) {
           final distx = fps[1].center.x - aps[j - 1].center.x;
           final disty = fps[1].center.y - aps[j - 1].center.y;
-          final alpha = math.atan2(disty, distx);
+          final alpha = atan2(disty, distx);
           final distance = aps[j - 1].moduleSize *
               (_jabApPos[sideVerXIndex][j] - _jabApPos[sideVerXIndex][j - 1]);
-          aps[index].center = _JabPoint(aps[j - 1].center.x + distance * math.cos(alpha),
-              aps[j - 1].center.y + distance * math.sin(alpha));
+          aps[index].center = _JabPoint(aps[j - 1].center.x + distance * cos(alpha),
+              aps[j - 1].center.y + distance * sin(alpha));
           aps[index].moduleSize = aps[j - 1].moduleSize;
         } else if (j == 0) {
           final distx = fps[3].center.x - aps[(i - 1) * numberOfApX].center.x;
           final disty = fps[3].center.y - aps[(i - 1) * numberOfApX].center.y;
-          final alpha = math.atan2(disty, distx);
+          final alpha = atan2(disty, distx);
           final distance = aps[(i - 1) * numberOfApX].moduleSize *
               (_jabApPos[sideVerYIndex][i] - _jabApPos[sideVerYIndex][i - 1]);
           aps[index].center = _JabPoint(
-              aps[(i - 1) * numberOfApX].center.x + distance * math.cos(alpha),
-              aps[(i - 1) * numberOfApX].center.y + distance * math.sin(alpha));
+              aps[(i - 1) * numberOfApX].center.x + distance * cos(alpha),
+              aps[(i - 1) * numberOfApX].center.y + distance * sin(alpha));
           aps[index].moduleSize = aps[(i - 1) * numberOfApX].moduleSize;
         } else {
           final indexAp0 = (i - 1) * numberOfApX + (j - 1);
@@ -2327,16 +2323,15 @@ _JabBitmap? _sampleSymbolByAlignmentPattern(
       for (int delta = 0;
           delta <= (numberOfApX - 2 + numberOfApY - 2) && flag;
           delta++) {
-        for (int dy = 0; dy <= math.min(delta, numberOfApY - 2) && flag; dy++) {
-          final dx = math.min(delta - dy, numberOfApX - 2);
+        for (int dy = 0; dy <= min(delta, numberOfApY - 2) && flag; dy++) {
+          final dx = min(delta - dy, numberOfApX - 2);
           for (int dy1 = 0; dy1 <= dy && flag; dy1++) {
             final dy2 = dy - dy1;
             for (int dx1 = 0; dx1 <= dx && flag; dx1++) {
               final dx2 = dx - dx1;
 
-              tl = _JabVector2d(math.max(j - dx1, 0), math.max(i - dy1, 0));
-              br = _JabVector2d(
-                  math.min(j + 1 + dx2, numberOfApX - 1), math.min(i + 1 + dy2, numberOfApY - 1));
+              tl = _JabVector2d(max(j - dx1, 0), max(i - dy1, 0));
+              br = _JabVector2d(min(j + 1 + dx2, numberOfApX - 1), min(i + 1 + dy2, numberOfApY - 1));
               if (aps[tl.y * numberOfApX + tl.x].foundCount > 0 &&
                   aps[tl.y * numberOfApX + br.x].foundCount > 0 &&
                   aps[br.y * numberOfApX + tl.x].foundCount > 0 &&
@@ -2645,13 +2640,13 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 
 /// `jab_data* decodeJABCodeEx(...)`
 /// Rückgabe `[decodedData, status]` – `decodedData` ist `null` bei Fehler.
-List<dynamic> decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
+({JabData? DecodedData, int Status}) decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
   int status = 0;
   final symbols = List<_JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => _JabDecodedSymbol());
 
   _balanceRGB(bitmap);
   var ch = _binarizerRGB(bitmap, null);
-  if (ch == null) return [null, status];
+  if (ch == null) return (DecodedData: null, Status: status);
 
   final totalRef = [0];
   bool res = true;
@@ -2671,7 +2666,7 @@ List<dynamic> decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn
 
   if (totalRef[0] == 0 || (mode == normalDecode && !res)) {
     if (symbols[0].moduleSize > 0) status = 1;
-    return [null, status];
+    return (DecodedData: null, Status: status);
   }
   if (mode == _compatibleDecode && !res) {
     status = 2;
@@ -2697,13 +2692,13 @@ List<dynamic> decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn
     res = false;
   }
 
-  if (!res) return [null, status];
+  if (!res) return (DecodedData: null, Status: status);
   if (status != 2) status = 3;
-  return [decodedData, status];
+  return (DecodedData:decodedData, Status: status);
 }
 
 /// `jab_data* decodeJABCode(jab_bitmap* bitmap, jab_int32 mode, jab_int32* status)`
 /// Rückgabe `[decodedData, status]`.
-List<dynamic> decodeJABCode(_JabBitmap bitmap, int mode) {
+({JabData? DecodedData, int Status}) decodeJABCode(_JabBitmap bitmap, int mode) {
   return decodeJABCodeEx(bitmap, mode, _maxSymbolNumber);
 }

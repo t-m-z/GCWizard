@@ -1,7 +1,6 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-double _dist(double x1, double y1, double x2, double y2) =>
-    math.sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
+double _dist(double x1, double y1, double x2, double y2) => sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
 
 /// `void copyAndInterpolateSubblockFrom16To32(...)`
 void _copyAndInterpolateSubblockFrom16To32(Uint8List palette, int dstOffset, int srcOffset) {
@@ -78,7 +77,7 @@ void _interpolatePalette(Uint8List palette, int colorNumber) {
 /// `void writeColorPalette(...)`
 void _writeColorPalette(
     _JabBitmap matrix, _JabDecodedSymbol symbol, int pIndex, int colorIndex, int x, int y) {
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   final mtxBytesPerPixel = matrix.bitsPerPixel ~/ 8;
   final mtxBytesPerRow = matrix.width * mtxBytesPerPixel;
 
@@ -119,7 +118,7 @@ List<_JabVector2d> getColorPalettePosInFP(int pIndex, int matrixWidth, int matri
 /// ein 1-elementiges Out-Array für `module_count`.
 int _readColorPaletteInMaster(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     List<int> moduleCountRef, List<int> xy) {
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   symbol.palette = Uint8List(colorNumber * 3 * _colorPaletteNumber);
 
   int colorIndex;
@@ -132,7 +131,7 @@ int _readColorPaletteInMaster(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8
   }
 
   int colorCounter = 2;
-  while (colorCounter < math.min(colorNumber, 64)) {
+  while (colorCounter < min(colorNumber, 64)) {
     colorIndex = _masterPalettePlacementIndex[0][colorCounter] % colorNumber;
     _writeColorPalette(matrix, symbol, 0, colorIndex, xy[0], xy[1]);
     dataMap[xy[1] * matrix.width + xy[0]] = 1;
@@ -168,7 +167,7 @@ int _readColorPaletteInMaster(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8
 
 /// `jab_int32 readColorPaletteInSlave(...)`
 int _readColorPaletteInSlave(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap) {
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   symbol.palette = Uint8List(colorNumber * 3 * _colorPaletteNumber);
 
   int colorIndex;
@@ -181,7 +180,7 @@ int _readColorPaletteInSlave(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8L
   }
 
   int colorCounter = 2;
-  while (colorCounter < math.min(colorNumber, 64)) {
+  while (colorCounter < min(colorNumber, 64)) {
     int px, py;
     final pos = _slavePalettePosition[colorCounter - 2];
 
@@ -266,7 +265,7 @@ int _decodeModuleHD(_JabBitmap matrix, Uint8List? palette, int colorNumber,
   }
 
   if (palette != null) {
-    final rgbMax = math.max(rgb[0], math.max(rgb[1], rgb[2])).toDouble();
+    final rgbMax = max(rgb[0], max(rgb[1], rgb[2])).toDouble();
     final r = rgb[0] / rgbMax;
     final g = rgb[1] / rgbMax;
     final b = rgb[2] / rgbMax;
@@ -317,7 +316,7 @@ int _decodeModuleNc(List<int> rgb) {
     return 0;
   }
   final aveVar = _getAveVar(rgb);
-  final std0 = math.sqrt(aveVar[1]);
+  final std0 = sqrt(aveVar[1]);
   final minMidMax = _getMinMax(rgb);
   final max = minMidMax[2];
   final indexMin = minMidMax[3], indexMid = minMidMax[4], indexMax = minMidMax[5];
@@ -341,22 +340,22 @@ List<double> _getPaletteThreshold(Uint8List palette, int paletteOffset, int colo
   final ths = [0.0, 0.0, 0.0];
   int p(int i) => palette[paletteOffset + i];
   if (colorNumber == 4) {
-    final cpr0 = math.max(p(0), p(3));
-    final cpr1 = math.min(p(6), p(9));
-    final cpg0 = math.max(p(1), p(7));
-    final cpg1 = math.min(p(4), p(10));
-    final cpb0 = math.max(p(8), p(11));
-    final cpb1 = math.min(p(2), p(5));
+    final cpr0 = max(p(0), p(3));
+    final cpr1 = min(p(6), p(9));
+    final cpg0 = max(p(1), p(7));
+    final cpg1 = min(p(4), p(10));
+    final cpb0 = max(p(8), p(11));
+    final cpb1 = min(p(2), p(5));
     ths[0] = (cpr0 + cpr1) / 2.0;
     ths[1] = (cpg0 + cpg1) / 2.0;
     ths[2] = (cpb0 + cpb1) / 2.0;
   } else if (colorNumber == 8) {
-    final cpr0 = math.max(math.max(math.max(p(0), p(3)), p(6)), p(9));
-    final cpr1 = math.min(math.min(math.min(p(12), p(15)), p(18)), p(21));
-    final cpg0 = math.max(math.max(math.max(p(1), p(4)), p(13)), p(16));
-    final cpg1 = math.min(math.min(math.min(p(7), p(10)), p(19)), p(22));
-    final cpb0 = math.max(math.max(math.max(p(2), p(8)), p(14)), p(20));
-    final cpb1 = math.min(math.min(math.min(p(5), p(11)), p(17)), p(23));
+    final cpr0 = max(max(max(p(0), p(3)), p(6)), p(9));
+    final cpr1 = min(min(min(p(12), p(15)), p(18)), p(21));
+    final cpg0 = max(max(max(p(1), p(4)), p(13)), p(16));
+    final cpg1 = min(min(min(p(7), p(10)), p(19)), p(22));
+    final cpb0 = max(max(max(p(2), p(8)), p(14)), p(20));
+    final cpb1 = min(min(min(p(5), p(11)), p(17)), p(23));
     ths[0] = (cpr0 + cpr1) / 2.0;
     ths[1] = (cpg0 + cpg1) / 2.0;
     ths[2] = (cpb0 + cpb1) / 2.0;
@@ -496,8 +495,8 @@ int _decodeMasterMetadataPartII(
   int part2BitCount = 0;
   const vLength = 10, eLength = 6;
 
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
-  final bitsPerModule = (math.log(colorNumber) / math.log(2)).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
+  final bitsPerModule = (log(colorNumber) / log(2)).toInt();
 
   while (part2BitCount < _masterMetadataPart2Length) {
     final bits =
@@ -565,7 +564,7 @@ int _decodeMasterMetadataPartII(
 /// `jab_data* readRawModuleData(...)`
 JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     Float64List normPalette, List<double> palThs) {
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   int moduleCount = 0;
   final data = Uint8List(matrix.width * matrix.height);
 
@@ -675,10 +674,8 @@ void _loadDefaultMasterMetadata(_JabBitmap matrix, _JabDecodedSymbol symbol) {
 Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {
   final normPalette = Float64List(colorNumber * 4 * _colorPaletteNumber);
   for (int i = 0; i < colorNumber * _colorPaletteNumber; i++) {
-    final rgbMax = math
-        .max(symbol.palette![i * 3 + 0],
-            math.max(symbol.palette![i * 3 + 1], symbol.palette![i * 3 + 2]))
-        .toDouble();
+    final rgbMax = max(symbol.palette![i * 3 + 0],
+        max(symbol.palette![i * 3 + 1], symbol.palette![i * 3 + 2])).toDouble();
     normPalette[i * 4 + 0] = symbol.palette![i * 3 + 0] / rgbMax;
     normPalette[i * 4 + 1] = symbol.palette![i * 3 + 1] / rgbMax;
     normPalette[i * 4 + 2] = symbol.palette![i * 3 + 2] / rgbMax;
@@ -698,7 +695,7 @@ Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List data
   final rawModuleData = _readRawModuleData(matrix, symbol, dataMap, normPalette, palThs);
 
   _demaskSymbol(rawModuleData, dataMap, symbol.sideSize, symbol.metadata.maskType,
-      math.pow(2, symbol.metadata.nc + 1).toInt());
+      pow(2, symbol.metadata.nc + 1).toInt());
 
   final rawData = _rawModuleData2RawData(rawModuleData, symbol.metadata.nc + 1);
 
@@ -769,7 +766,7 @@ Status _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
     return Status.Failure; // "Reading color palettes in master symbol failed"
   }
 
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   final normPalette = _normalizeColorPalette(symbol, colorNumber);
 
   final palThs = List<double>.filled(3 * _colorPaletteNumber, 0);
@@ -799,7 +796,7 @@ Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
     return Status.FatalError; // "Reading color palettes in slave symbol failed"
   }
 
-  final colorNumber = math.pow(2, symbol.metadata.nc + 1).toInt();
+  final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   final normPalette = _normalizeColorPalette(symbol, colorNumber);
 
   final palThs = List<double>.filled(3 * _colorPaletteNumber, 0);

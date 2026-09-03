@@ -329,7 +329,7 @@ bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
   final maxVal = Int32List(length);
   final equalMax = Int32List(length);
   final prevIndex = Int32List(length);
-  final rnd = math.Random();
+  final rnd = Random();
 
   bool isCorrect = true;
   int prevCount = 0;
@@ -569,7 +569,7 @@ bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
         } else if (denum == 0.0) {
           nu[j * length + idx] = 1;
         } else {
-          nu[j * length + idx] = math.log(num / denum);
+          nu[j * length + idx] = log(num / denum);
         }
       }
     }
@@ -610,9 +610,7 @@ bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
   return isCorrect;
 }
 
-double _tanh(double x) => math.exp(2 * x).isInfinite
-    ? 1.0
-    : (math.exp(2 * x) - 1) / (math.exp(2 * x) + 1);
+double _tanh(double x) => exp(2 * x).isInfinite ? 1.0 : (exp(2 * x) - 1) / (exp(2 * x) + 1);
 
 /// `jab_int32 decodeLDPC(jab_float* enc, jab_int32 length, jab_int32 wc, jab_int32 wr, jab_byte* dec)`
 /// Modifiziert [dec] in-place, gibt die dekodierte Länge zurück (0 = Fehler).

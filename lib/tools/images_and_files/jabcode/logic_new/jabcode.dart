@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
@@ -29,21 +29,19 @@ Future<({String? data, String? decode_status})?> scanBytes(Uint8List bytes) asyn
   //find and decode JABCode in the image
   int? decode_status;
   var result = decodeJABCode(bitmap, normalDecode);
-  var decoded_data = result[0] as JabData?;
-  decode_status = result[1] as int;
-  if(decoded_data == null) {
+  if (result.DecodedData?.data == null) {
     // reportError("Decoding JABCode failed");
     return Future.value((data: null, decode_status: decode_status.toString())); //(symbols[0].module_size + 0.5).toInt();
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(decode_status == 2) {
+  if(result.Status == 2) {
     return Future.value((data: null,
-    decode_status:"The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
+    decode_status: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
     // JAB_REPORT_INFO(("The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
 
-  return Future.value((data: String.fromCharCodes(decoded_data.data), decode_status: ''));
+  return Future.value((data: String.fromCharCodes(result.DecodedData!.data), decode_status: ''));
 }
 
 /// Generating Jab Code
