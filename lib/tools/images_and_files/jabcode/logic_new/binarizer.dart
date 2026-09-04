@@ -1,9 +1,9 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-const int blockSizePower = 5;
-const int blockSize = 1 << blockSizePower; // 32
-const int blockSizeMask = blockSize - 1;
-const int minimumDimension = blockSize * 5;
+const int _blockSizePower = 5;
+const int _blockSize = 1 << _blockSizePower; // 32
+const int _blockSizeMask = _blockSize - 1;
+const int _minimumDimension = _blockSize * 5;
 
 int _cap(int val, int min, int max) => val < min ? min : (val > max ? max : val);
 
@@ -130,13 +130,13 @@ void _getBinaryBitmap(_JabBitmap bitmap, int channel, int subWidth, int subHeigh
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
   for (int y = 0; y < subHeight; y++) {
-    int yoffset = y << blockSizePower;
-    final maxYoffset = bitmap.height - blockSize;
+    int yoffset = y << _blockSizePower;
+    final maxYoffset = bitmap.height - _blockSize;
     if (yoffset > maxYoffset) yoffset = maxYoffset;
 
     for (int x = 0; x < subWidth; x++) {
-      int xoffset = x << blockSizePower;
-      final maxXoffset = bitmap.width - blockSize;
+      int xoffset = x << _blockSizePower;
+      final maxXoffset = bitmap.width - _blockSize;
       if (xoffset > maxXoffset) xoffset = maxXoffset;
 
       final left = _cap(x, 2, subWidth - 3);
@@ -152,8 +152,8 @@ void _getBinaryBitmap(_JabBitmap bitmap, int channel, int subWidth, int subHeigh
       }
       final average = sum ~/ 25;
 
-      for (int yy = 0; yy < blockSize; yy++) {
-        for (int xx = 0; xx < blockSize; xx++) {
+      for (int yy = 0; yy < _blockSize; yy++) {
+        for (int xx = 0; xx < _blockSize; xx++) {
           final offset = (yoffset + yy) * bytesPerRow + (xoffset + xx) * bytesPerPixel;
           if (bitmap.pixel[offset + channel] > average) {
             binary.pixel[(yoffset + yy) * binary.width + (xoffset + xx)] = 255;
@@ -172,20 +172,20 @@ void _calculateBlackPoints(
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
   for (int y = 0; y < subHeight; y++) {
-    int yoffset = y << blockSizePower;
-    final maxYoffset = bitmap.height - blockSize;
+    int yoffset = y << _blockSizePower;
+    final maxYoffset = bitmap.height - _blockSize;
     if (yoffset > maxYoffset) yoffset = maxYoffset;
 
     for (int x = 0; x < subWidth; x++) {
-      int xoffset = x << blockSizePower;
-      final maxXoffset = bitmap.width - blockSize;
+      int xoffset = x << _blockSizePower;
+      final maxXoffset = bitmap.width - _blockSize;
       if (xoffset > maxXoffset) xoffset = maxXoffset;
 
       int sum = 0;
       int min = 0xFF;
       int max = 0;
-      for (int yy = 0; yy < blockSize; yy++) {
-        for (int xx = 0; xx < blockSize; xx++) {
+      for (int yy = 0; yy < _blockSize; yy++) {
+        for (int xx = 0; xx < _blockSize; xx++) {
           final offset = (yoffset + yy) * bytesPerRow + (xoffset + xx) * bytesPerPixel;
           final pixel = bitmap.pixel[offset + channel];
           sum += pixel;
@@ -193,8 +193,8 @@ void _calculateBlackPoints(
           if (pixel > max) max = pixel;
         }
         if (max - min > minDynamicRange) {
-          for (int yy2 = yy + 1; yy2 < blockSize; yy2++) {
-            for (int xx = 0; xx < blockSize; xx++) {
+          for (int yy2 = yy + 1; yy2 < _blockSize; yy2++) {
+            for (int xx = 0; xx < _blockSize; xx++) {
               final offset = (yoffset + yy2) * bytesPerRow + (xoffset + xx) * bytesPerPixel;
               sum += bitmap.pixel[offset + channel];
             }
@@ -203,7 +203,7 @@ void _calculateBlackPoints(
         }
       }
 
-      int average = sum >> (blockSizePower * 2);
+      int average = sum >> (_blockSizePower * 2);
       if (max - min <= minDynamicRange) {
         average = min ~/ 2;
         if (y > 0 && x > 0) {
@@ -255,11 +255,11 @@ void _filterBinary(_JabBitmap binary) {
 
 /// `jab_bitmap* binarizer(jab_bitmap* bitmap, jab_int32 channel)`
 _JabBitmap? _binarizer(_JabBitmap bitmap, int channel) {
-  if (bitmap.width >= minimumDimension && bitmap.height >= minimumDimension) {
-    int subWidth = bitmap.width >> blockSizePower;
-    if ((subWidth & blockSizeMask) != 0) subWidth++;
-    int subHeight = bitmap.height >> blockSizePower;
-    if ((subHeight & blockSizeMask) != 0) subHeight++;
+  if (bitmap.width >= _minimumDimension && bitmap.height >= _minimumDimension) {
+    int subWidth = bitmap.width >> _blockSizePower;
+    if ((subWidth & _blockSizeMask) != 0) subWidth++;
+    int subHeight = bitmap.height >> _blockSizePower;
+    if ((subHeight & _blockSizeMask) != 0) subHeight++;
 
     final blackPoints = Uint8List(subWidth * subHeight);
     _calculateBlackPoints(bitmap, channel, subWidth, subHeight, blackPoints);
@@ -480,11 +480,9 @@ List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
 
       final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
       final aveVar = _getAveVar(pix);
-      final std = sqrt(aveVar.Var);
       final minMidMax = _getMinMax(pix);
-      final max = minMidMax.Max;
       final indexMin = minMidMax.IndexMin, indexMid = minMidMax.IndexMiddle, indexMax = minMidMax.IndexMax;
-      final stdNorm = std / max;
+      final stdNorm = sqrt(aveVar.Var) / minMidMax.Max;
 
       if (stdNorm < thsStd &&
           (bitmap.pixel[offset + 0] > rgbThs[0] &&

@@ -316,11 +316,9 @@ int _decodeModuleNc(List<int> rgb) {
     return 0;
   }
   final aveVar = _getAveVar(rgb);
-  final std0 = sqrt(aveVar.Var);
   final minMidMax = _getMinMax(rgb);
-  final max = minMidMax.Max;
   final indexMin = minMidMax.IndexMin, indexMid = minMidMax.IndexMiddle, indexMax = minMidMax.IndexMax;
-  final std = std0 / max;
+  final std = sqrt(aveVar.Var) / minMidMax.Max;
 
   final bits = List<int>.filled(3, 0);
   if (std > thsStd) {
@@ -366,7 +364,7 @@ List<double> _getPaletteThreshold(Uint8List palette, int paletteOffset, int colo
 /// `jab_int32 decodeSlaveMetadata(...)`
 /// Gibt die gelesene Bitlänge zurück, oder [_decodeMetadataFailed].
 ({bool Success, int ReadBitLength}) _decodeSlaveMetadata(
-    _JabDecodedSymbol hostSymbol, int dockedPosition, JabData data, int offset) {
+    _JabDecodedSymbol hostSymbol, int dockedPosition, _JabData data, int offset) {
   hostSymbol.slaveMetadata[dockedPosition].nc = hostSymbol.metadata.nc;
   hostSymbol.slaveMetadata[dockedPosition].maskType = hostSymbol.metadata.maskType;
   hostSymbol.slaveMetadata[dockedPosition].dockedPosition = 0;
@@ -562,7 +560,7 @@ _Status _decodeMasterMetadataPartII(
 }
 
 /// `jab_data* readRawModuleData(...)`
-JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
+_JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     Float64List normPalette, List<double> palThs) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   int moduleCount = 0;
@@ -578,11 +576,11 @@ JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8Lis
       }
     }
   }
-  return JabData(moduleCount, data);
+  return _JabData(moduleCount, data);
 }
 
 /// `jab_data* rawModuleData2RawData(...)`
-JabData _rawModuleData2RawData(JabData rawModuleData, int bitsPerModule) {
+_JabData _rawModuleData2RawData(_JabData rawModuleData, int bitsPerModule) {
   final rawData = Uint8List(rawModuleData.length * bitsPerModule);
   for (int i = 0; i < rawModuleData.length; i++) {
     for (int j = 0; j < bitsPerModule; j++) {
@@ -590,7 +588,7 @@ JabData _rawModuleData2RawData(JabData rawModuleData, int bitsPerModule) {
           (rawModuleData.data[i] >> (bitsPerModule - 1 - j)) & 0x01;
     }
   }
-  return JabData(rawModuleData.length * bitsPerModule, rawData);
+  return _JabData(rawModuleData.length * bitsPerModule, rawData);
 }
 
 /// `void fillDataMap(...)`
@@ -736,7 +734,7 @@ _Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dat
   }
 
   final netDataLength = metadataOffset + 1;
-  symbol.data = JabData(netDataLength, Uint8List.sublistView(rawData.data, 0, netDataLength));
+  symbol.data = _JabData(netDataLength, Uint8List.sublistView(rawData.data, 0, netDataLength));
 
   return _Status.Success;
 }
@@ -810,17 +808,17 @@ _Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
 }
 
 /// `jab_int32 readData(...)` – Rückgabe `[gelesene Länge, Wert]`.
-List<int> _readData(JabData data, int start, int length) {
+({int Length, int Value}) _readData(_JabData data, int start, int length) {
   int i;
   int val = 0;
   for (i = start; i < (start + length) && i < data.length; i++) {
     val += data.data[i] << (length - 1 - (i - start));
   }
-  return [i - start, val];
+  return (Length: i - start, Value: val);
 }
 
 /// `jab_data* decodeData(jab_data* bits)`
-JabData? _decodeData(JabData bits) {
+_JabData? _decodeData(_JabData bits) {
   final decodedBytes = Uint8List(bits.length);
 
   int mode = _JabEncodeMode.upper;
@@ -834,8 +832,8 @@ JabData? _decodeData(JabData bits) {
     int n;
     if (mode != _JabEncodeMode.byte) {
       final r = _readData(bits, index, _characterSize[mode]);
-      n = r[0];
-      value = r[1];
+      n = r.Length;
+      value = r.Value;
       if (n < _characterSize[mode]) break;
       index += _characterSize[mode];
     }
@@ -865,12 +863,12 @@ JabData? _decodeData(JabData bits) {
               break;
             case 31:
               final r = _readData(bits, index, 2);
-              if (r[0] < 2) {
+              if (r.Length < 2) {
                 flag = true;
                 break;
               }
               index += 2;
-              value = r[1];
+              value = r.Value;
               switch (value) {
                 case 0:
                   mode = _JabEncodeMode.byte;
@@ -919,12 +917,12 @@ JabData? _decodeData(JabData bits) {
               break;
             case 31:
               final r = _readData(bits, index, 2);
-              if (r[0] < 2) {
+              if (r.Length < 2) {
                 flag = true;
                 break;
               }
               index += 2;
-              value = r[1];
+              value = r.Value;
               switch (value) {
                 case 0:
                   mode = _JabEncodeMode.byte;
@@ -966,12 +964,12 @@ JabData? _decodeData(JabData bits) {
               break;
             case 15:
               final r = _readData(bits, index, 2);
-              if (r[0] < 2) {
+              if (r.Length < 2) {
                 flag = true;
                 break;
               }
               index += 2;
-              value = r[1];
+              value = r.Value;
               switch (value) {
                 case 0:
                   mode = _JabEncodeMode.byte;
@@ -1035,12 +1033,12 @@ JabData? _decodeData(JabData bits) {
           if (preMode != _JabEncodeMode.none) mode = preMode;
         } else if (value == 63) {
           final r = _readData(bits, index, 2);
-          if (r[0] < 2) {
+          if (r.Length < 2) {
             flag = true;
             break;
           }
           index += 2;
-          value = r[1];
+          value = r.Value;
           switch (value) {
             case 0:
               mode = _JabEncodeMode.byte;
@@ -1067,27 +1065,27 @@ JabData? _decodeData(JabData bits) {
       case _JabEncodeMode.byte:
         {
           var r = _readData(bits, index, 4);
-          if (r[0] < 4) {
+          if (r.Length < 4) {
             return null; // "Not enough bits to decode"
           }
           index += 4;
-          value = r[1];
+          value = r.Value;
           if (value == 0) {
             r = _readData(bits, index, 13);
-            if (r[0] < 13) {
+            if (r.Length < 13) {
               return null;
             }
-            value = r[1] + 15 + 1;
+            value = r.Value + 15 + 1;
             index += 13;
           }
           final byteLength = value;
           for (int i = 0; i < byteLength; i++) {
             r = _readData(bits, index, 8);
-            if (r[0] < 8) {
+            if (r.Length < 8) {
               return null;
             }
             index += 8;
-            decodedBytes[count++] = r[1];
+            decodedBytes[count++] = r.Value;
           }
           mode = preMode;
           break;
@@ -1107,5 +1105,5 @@ JabData? _decodeData(JabData bits) {
     if (flag) break;
   }
 
-  return JabData(count, Uint8List.sublistView(decodedBytes, 0, count));
+  return _JabData(count, Uint8List.sublistView(decodedBytes, 0, count));
 }

@@ -32,6 +32,21 @@ enum _Status {
   FatalError
 }
 
+enum ResultEnc {
+  Success,
+  Failure,
+  NoInputData,
+  InvalidSymbolVersion,
+  InputDataToLong
+}
+
+enum ResultDec {
+  NotDetectable,
+  NotDecodable,
+  PartlyDecodedWithCompatibleDecodeMode,
+  FullyDecoded,
+}
+
 const int _normalDecode = 0;
 const int _compatibleDecode = 1;
 
@@ -63,13 +78,13 @@ class _JabPoint {
 }
 
 /// `jab_data` – Nutzdaten-Struktur (`length` + flexibles `char data[]`)
-class JabData {
+class _JabData {
   int length;
   Uint8List data;
 
-  JabData(this.length, this.data);
+  _JabData(this.length, this.data);
 
-  factory JabData.fromBytes(Uint8List bytes) => JabData(bytes.length, bytes);
+  factory _JabData.fromBytes(Uint8List bytes) => _JabData(bytes.length, bytes);
 }
 
 /// `jab_bitmap` – Code-Bitmap (RGBA-Pixelbuffer)
@@ -98,9 +113,9 @@ class _JabSymbol {
   int host = -1;
   List<int> slaves = List.filled(4, -1);
   List<int> wcwr = List.filled(2, 0);
-  JabData? data;
+  _JabData? data;
   Uint8List? dataMap;
-  JabData? metadata;
+  _JabData? metadata;
   Uint8List? matrix;
 }
 
@@ -146,5 +161,5 @@ class _JabDecodedSymbol {
   _JabMetadata metadata = _JabMetadata();
   List<_JabMetadata> slaveMetadata = List.generate(4, (_) => _JabMetadata());
   Uint8List? palette;
-  JabData? data;
+  _JabData? data;
 }

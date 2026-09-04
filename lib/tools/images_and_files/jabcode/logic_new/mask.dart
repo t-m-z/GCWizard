@@ -237,7 +237,7 @@ int _maskCode(_JabEncode enc, _JabCode cp) {
 }
 
 /// `void demaskSymbol(jab_data* data, jab_byte* data_map, jab_vector2d symbol_size, jab_int32 mask_type, jab_int32 color_number)`
-void _demaskSymbol(JabData data, Uint8List dataMap, _JabVector2d symbolSize,
+void _demaskSymbol(_JabData data, Uint8List dataMap, _JabVector2d symbolSize,
     int maskType, int colorNumber) {
   final symbolWidth = symbolSize.x;
   final symbolHeight = symbolSize.y;

@@ -4,7 +4,7 @@ const int _interleaveSeed = 226759;
 const int _uint32Max = 4294967295;
 
 /// `void interleaveData(jab_data* data)` – in-place Interleaving.
-void _interleaveData(JabData data) {
+void _interleaveData(_JabData data) {
   _setSeed(_interleaveSeed);
   final length = data.length;
   final buf = data.data;
@@ -17,7 +17,7 @@ void _interleaveData(JabData data) {
 }
 
 /// `void deinterleaveData(jab_data* data)` – in-place Deinterleaving.
-void _deinterleaveData(JabData data) {
+void _deinterleaveData(_JabData data) {
   final length = data.length;
   final index = List<int>.generate(length, (i) => i);
 

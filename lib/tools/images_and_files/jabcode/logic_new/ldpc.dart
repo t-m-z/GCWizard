@@ -241,7 +241,7 @@ Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
 }
 
 /// `jab_data *encodeLDPC(jab_data* data, jab_int32* coderate_params)`
-JabData _encodeLDPC(JabData data, List<int> coderateParams) {
+_JabData _encodeLDPC(_JabData data, List<int> coderateParams) {
   int matrixRank = 0;
   final wc = coderateParams[0];
   final wr = coderateParams[1];
@@ -319,7 +319,7 @@ JabData _encodeLDPC(JabData data, List<int> coderateParams) {
     }
   }
 
-  return JabData(Pg, eccData);
+  return _JabData(Pg, eccData);
 }
 
 /// `jab_int32 decodeMessage(...)` – Iterative Hard-Decision-Fehlerkorrektur.

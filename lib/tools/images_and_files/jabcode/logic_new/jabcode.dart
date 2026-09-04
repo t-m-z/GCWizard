@@ -30,11 +30,11 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   var result = decodeJABCode(bitmap, _normalDecode);
   if (result.DecodedData?.data == null) {
     // reportError("Decoding JABCode failed");
-    return Future.value((Data: null, DecodeStatus: result.Status.toString())); //(symbols[0].module_size + 0.5).toInt();
+    return Future.value((Data: null, DecodeStatus: result.Result.toString())); //(symbols[0].module_size + 0.5).toInt();
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(result.Status == 2) {
+  if(result.Result == ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
     return Future.value((Data: null,
     DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
     // JAB_REPORT_INFO(("The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
@@ -47,11 +47,11 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
 Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   if (code == null || code == "") return null;
 
-  final inputData = JabData.fromBytes(Uint8List.fromList(code.codeUnits));
+  final inputData = _JabData.fromBytes(Uint8List.fromList(code.codeUnits));
   var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, inputData);
   //print('Encoding fehlgeschlagen, Fehlercode: $result');
-  if (result != 0) return null;
+  if (result != ResultEnc.Success) return null;
 
 //print('Erfolgreich kodiert: ${enc.bitmap!.width}x${enc.bitmap!.height} Pixel');
 

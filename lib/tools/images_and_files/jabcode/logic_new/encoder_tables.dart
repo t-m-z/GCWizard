@@ -138,24 +138,24 @@ const List<List<int>> _jabEncodingTable = [
   [-1, -1, -1, -1, -1, -1],
 ];
 
-const int encMaxSwitch = _encMax; // ENC_MAX aus jab_types.dart
+const int _encMaxSwitch = _encMax; // ENC_MAX aus jab_types.dart
 
 /// `latch_shift_to[14][14]` – „First latch then shift“.
 const List<List<int>> _latchShiftTo = [
-  [0,5,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
-  [7,0,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
-  [4,6,0,encMaxSwitch,encMaxSwitch,9,encMaxSwitch,6,encMaxSwitch,encMaxSwitch,4,6,encMaxSwitch,10],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,encMaxSwitch,encMaxSwitch,0,encMaxSwitch],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,encMaxSwitch,encMaxSwitch,0,encMaxSwitch],
-  [8,13,13,encMaxSwitch,encMaxSwitch,0,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,8,8,encMaxSwitch,12],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,0,encMaxSwitch,encMaxSwitch,0,0],
-  [0,5,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
-  [7,0,5,encMaxSwitch,encMaxSwitch,5,encMaxSwitch,5,encMaxSwitch,encMaxSwitch,5,7,encMaxSwitch,11],
-  [4,6,0,encMaxSwitch,encMaxSwitch,9,encMaxSwitch,6,encMaxSwitch,encMaxSwitch,4,6,encMaxSwitch,10],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,encMaxSwitch,encMaxSwitch,0,encMaxSwitch],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,encMaxSwitch,encMaxSwitch,0,encMaxSwitch],
-  [8,13,13,encMaxSwitch,encMaxSwitch,0,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,8,8,encMaxSwitch,12],
-  [encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,encMaxSwitch,0,0,0,0,encMaxSwitch,encMaxSwitch,0,0],
+  [0,5,5,_encMaxSwitch,_encMaxSwitch,5,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,5,7,_encMaxSwitch,11],
+  [7,0,5,_encMaxSwitch,_encMaxSwitch,5,_encMaxSwitch,5,_encMaxSwitch,_encMaxSwitch,5,7,_encMaxSwitch,11],
+  [4,6,0,_encMaxSwitch,_encMaxSwitch,9,_encMaxSwitch,6,_encMaxSwitch,_encMaxSwitch,4,6,_encMaxSwitch,10],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch],
+  [8,13,13,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,8,8,_encMaxSwitch,12],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,0,_encMaxSwitch,_encMaxSwitch,0,0],
+  [0,5,5,_encMaxSwitch,_encMaxSwitch,5,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,5,7,_encMaxSwitch,11],
+  [7,0,5,_encMaxSwitch,_encMaxSwitch,5,_encMaxSwitch,5,_encMaxSwitch,_encMaxSwitch,5,7,_encMaxSwitch,11],
+  [4,6,0,_encMaxSwitch,_encMaxSwitch,9,_encMaxSwitch,6,_encMaxSwitch,_encMaxSwitch,4,6,_encMaxSwitch,10],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch],
+  [8,13,13,_encMaxSwitch,_encMaxSwitch,0,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,8,8,_encMaxSwitch,12],
+  [_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,_encMaxSwitch,0,0,0,0,_encMaxSwitch,_encMaxSwitch,0,0],
 ];
 
 /// Encoding-Reihenfolge: 1.upper 2.lower 3.numeric 4.punct 5.mixed 6.alphanumeric 7.byte

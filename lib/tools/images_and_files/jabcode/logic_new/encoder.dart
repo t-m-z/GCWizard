@@ -127,7 +127,7 @@ _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
 ///
 /// [encodedLength] wird als 1-elementige Liste übergeben (Out-Parameter,
 /// entspricht `jab_int32* encoded_length` im Original).
-List<int>? _analyzeInputData(JabData input, List<int> encodedLength) {
+List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   int encodeSeqLength = _encMax;
 
   final currSeqLen = Int32List((input.length + 2) * 14);
@@ -455,7 +455,7 @@ void _getOptimalECC(int capacity, int netDataLength, List<int> wcwr) {
 ///
 /// [encodeSeq] wird wie im Original streckenweise selbst modifiziert
 /// (Shift-back-Logik) – daher als veränderliche `List<int>` übergeben.
-JabData? _encodeData(JabData data, int encodedLength, List<int> encodeSeq) {
+_JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   final encodedData = Uint8List(encodedLength);
 
   int counter = 0;
@@ -596,7 +596,7 @@ JabData? _encodeData(JabData data, int encodedLength, List<int> encodeSeq) {
     }
     currentEncodedLength++;
   }
-  return JabData(encodedLength, encodedData);
+  return _JabData(encodedLength, encodedData);
 }
 
 /// `jab_boolean encodeMasterMetadata(jab_encode* enc)`
@@ -623,15 +623,15 @@ bool _encodeMasterMetadata(_JabEncode enc) {
   _convertDecToBin(msk, partII, vLength + eLength, mskLength);
 
   final wcwr = [2, -1];
-  final encodedPartI = _encodeLDPC(JabData(partILength, partI), wcwr);
-  final encodedPartII = _encodeLDPC(JabData(partIILength, partII), wcwr);
+  final encodedPartI = _encodeLDPC(_JabData(partILength, partI), wcwr);
+  final encodedPartII = _encodeLDPC(_JabData(partIILength, partII), wcwr);
 
   final encodedMetadataLength = encodedPartI.length + encodedPartII.length;
   final metadata = Uint8List(encodedMetadataLength);
   metadata.setRange(0, encodedPartI.length, encodedPartI.data);
   metadata.setRange(
       encodedPartI.length, encodedMetadataLength, encodedPartII.data);
-  enc.symbols[0].metadata = JabData(encodedMetadataLength, metadata);
+  enc.symbols[0].metadata = _JabData(encodedMetadataLength, metadata);
 
   return true;
 }
@@ -653,7 +653,7 @@ bool _updateMasterMetadataPartII(_JabEncode enc, int maskRef) {
   _convertDecToBin(maskRef, partII, vLength + eLength, mskLength);
 
   final wcwr = [2, -1];
-  final encodedPartII = _encodeLDPC(JabData(partIILength, partII), wcwr);
+  final encodedPartII = _encodeLDPC(_JabData(partIILength, partII), wcwr);
 
   final metadata = enc.symbols[0].metadata!;
   metadata.data.setRange(_masterMetadataPart1Length,
@@ -777,7 +777,7 @@ Uint8List _getColorPaletteIndex(int indexSize, int colorNumber) {
 }
 
 /// `jab_boolean createMatrix(jab_encode* enc, jab_int32 index, jab_data* ecc_encoded_data)`
-bool _createMatrix(_JabEncode enc, int index, JabData eccEncodedData) {
+bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final symbol = enc.symbols[index];
   final width = symbol.sideSize.x;
   final height = symbol.sideSize.y;
@@ -1282,7 +1282,7 @@ bool _checkDockedSymbolSize(_JabEncode enc) {
 }
 
 /// `jab_boolean setMasterSymbolVersion(jab_encode *enc, jab_data* encoded_data)`
-bool _setMasterSymbolVersion(_JabEncode enc, JabData encodedData) {
+bool _setMasterSymbolVersion(_JabEncode enc, _JabData encodedData) {
   final netDataLength = encodedData.length;
   final payloadLength = netDataLength + 5;
   if (enc.symbolEccLevels[0] == 0) enc.symbolEccLevels[0] = _defaultEccLevel;
@@ -1325,7 +1325,7 @@ bool _addE2SlaveMetadata(_JabSymbol slave) {
   final oldMetadata = slave.metadata!;
   final newData = Uint8List(newMetadataLength);
   newData.setRange(0, oldMetadataLength, oldMetadata.data);
-  slave.metadata = JabData(newMetadataLength, newData);
+  slave.metadata = _JabData(newMetadataLength, newData);
 
   slave.metadata!.data[1] = 1; // SE = 1
   final e1 = slave.wcwr[0] - 3;
@@ -1376,7 +1376,7 @@ void _updateSlaveMetadataE(_JabEncode enc, int hostIndex, int slaveIndex) {
 }
 
 /// `jab_boolean fitDataIntoSymbols(jab_encode* enc, jab_data* encoded_data)`
-bool _fitDataIntoSymbols(_JabEncode enc, JabData encodedData) {
+bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
   final capacity = List<int>.filled(enc.symbolNumber, 0);
   final netCapacity = List<int>.filled(enc.symbolNumber, 0);
   int totalNetCapacity = 0;
@@ -1471,7 +1471,7 @@ bool _fitDataIntoSymbols(_JabEncode enc, JabData encodedData) {
       }
     }
 
-    enc.symbols[i].data = JabData(pnLength, payload);
+    enc.symbols[i].data = _JabData(pnLength, payload);
   }
   return true;
 }
@@ -1577,7 +1577,7 @@ bool _setSlaveMetadata(_JabEncode enc) {
       _convertDecToBin(e1, metadata, startPos, 3);
       _convertDecToBin(e2, metadata, startPos + 3, 3);
     }
-    enc.symbols[i].metadata = JabData(metadataLength, metadata);
+    enc.symbols[i].metadata = _JabData(metadataLength, metadata);
   }
   return true;
 }
@@ -1585,41 +1585,41 @@ bool _setSlaveMetadata(_JabEncode enc) {
 /// `jab_int32 generateJABCode(jab_encode* enc, jab_data* data)`
 /// Rückgabe: 0 = Erfolg, 1 = interner Fehler, 2 = keine Eingabedaten,
 /// 3 = ungültige Symbolversion/-position, 4 = Eingabedaten zu lang.
-int generateJABCode(_JabEncode enc, JabData data) {
+ResultEnc generateJABCode(_JabEncode enc, _JabData data) {
   if (data.length == 0) {
-    return 2; // "No input data specified!"
+    return ResultEnc.NoInputData; // "No input data specified!"
   }
 
-  if (!_initSymbols(enc)) return 3;
+  if (!_initSymbols(enc)) return ResultEnc.InvalidSymbolVersion;
 
   final encodedLengthOut = [0];
   final encodeSeq = _analyzeInputData(data, encodedLengthOut);
   if (encodeSeq == null) {
-    return 1; // "Analyzing input data failed"
+    return ResultEnc.Failure; // "Analyzing input data failed"
   }
   final encodedData = _encodeData(data, encodedLengthOut[0], encodeSeq);
   if (encodedData == null) {
-    return 1;
+    return ResultEnc.Failure;
   }
 
   if (enc.symbolNumber == 1 &&
       (enc.symbolVersions[0].x == 0 || enc.symbolVersions[0].y == 0)) {
     if (!_setMasterSymbolVersion(enc, encodedData)) {
-      return 4;
+      return ResultEnc.InputDataToLong;
     }
   }
 
   if (!_setSlaveMetadata(enc)) {
-    return 1;
+    return ResultEnc.Failure;
   }
 
   if (!_fitDataIntoSymbols(enc, encodedData)) {
-    return 4;
+    return ResultEnc.InputDataToLong;
   }
 
   if (!_isDefaultMode(enc)) {
     if (!_encodeMasterMetadata(enc)) {
-      return 1;
+      return ResultEnc.Failure;
     }
   }
 
@@ -1628,20 +1628,20 @@ int generateJABCode(_JabEncode enc, JabData data) {
     _interleaveData(eccEncodedData);
     final cmFlag = _createMatrix(enc, i, eccEncodedData);
     if (!cmFlag) {
-      return 1;
+      return ResultEnc.Failure;
     }
   }
 
   final cp = _getCodePara(enc);
   if (cp == null) {
-    return 1;
+    return ResultEnc.Failure;
   }
   if (_isDefaultMode(enc)) {
     _maskSymbols(enc, _defaultMaskingReference, null, null);
   } else {
     final maskReference = _maskCode(enc, cp);
     if (maskReference < 0) {
-      return 1;
+      return ResultEnc.Failure;
     }
     if (maskReference != _defaultMaskingReference) {
       _updateMasterMetadataPartII(enc, maskReference);
@@ -1651,7 +1651,7 @@ int generateJABCode(_JabEncode enc, JabData data) {
 
   final cbFlag = _createBitmap(enc, cp);
   if (!cbFlag) {
-    return 1;
+    return ResultEnc.Failure;
   }
-  return 0;
+  return ResultEnc.Success;
 }
