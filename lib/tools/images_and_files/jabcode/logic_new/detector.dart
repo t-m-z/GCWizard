@@ -230,8 +230,8 @@ bool _checkModuleSize2(double size1, double size2) {
 
 /// `jab_int32 crossCheckPatternDiagonal(...)`
 /// Rückgabe: `[dcc, centerx, centery, moduleSize, dir]`.
-({double CenterX, double CenterY, double ModuleSize, int Dir, int Dcc}) _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
-    double centerxIn, double centeryIn, int dirIn, bool bothDir) {
+({double CenterX, double CenterY, double ModuleSize, int Dir, int Dcc}) _crossCheckPatternDiagonal(
+    _JabBitmap image, int type, double moduleSizeMax, double centerxIn, double centeryIn, int dirIn, bool bothDir) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
 
@@ -571,7 +571,7 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
 /// Rückgabe: `[success, moduleSize, centerx, centery, dir, dcc]`.
 ({bool Success, double ModuleSize, double CenterX, double CenterY, int Dir, int Dcc}) _crossCheckPatternCh(
     _JabBitmap ch, int type, int hV, double moduleSizeMax, double centerxIn, double centeryIn, int dirIn) {
-  double moduleSizeV = 0.0, moduleSizeH = 0.0, moduleSizeD = 0.0;
+  double moduleSizeV = 0.0, moduleSizeH = 0.0;
   double centerx = centerxIn;
   double centery = centeryIn;
   int dir = dirIn;
@@ -594,17 +594,16 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
     dcc = dr.Dcc;
     centerx = dr.CenterX;
     centery = dr.CenterY;
-    moduleSizeD = dr.ModuleSize;
     dir = dr.Dir;
     if (vcc && dcc > 0) {
-      moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
+      moduleSize = (moduleSizeV + moduleSizeH + dr.ModuleSize) / 3.0;
       return (Success: true, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
     } else if (dcc == 2) {
       final hr = _crossCheckPatternHorizontal(ch, moduleSizeMax, centerx, centery);
       if (!hr.Success) return (Success: false, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
       centerx = hr.CenterX;
       moduleSizeH = hr.ModuleSize;
-      moduleSize = (moduleSizeH + moduleSizeD * 2.0) / 3.0;
+      moduleSize = (moduleSizeH + dr.ModuleSize * 2.0) / 3.0;
       return (Success: true, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
     }
   } else {
@@ -625,10 +624,9 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
     dcc = dr.Dcc;
     centerx = dr.CenterX;
     centery = dr.CenterY;
-    moduleSizeD = dr.ModuleSize;
     dir = dr.Dir;
     if (hcc && dcc > 0) {
-      moduleSize = (moduleSizeV + moduleSizeH + moduleSizeD) / 3.0;
+      moduleSize = (moduleSizeV + moduleSizeH + dr.ModuleSize) / 3.0;
       return (Success: true, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
     } else if (dcc == 2) {
       final vr = _crossCheckPatternVertical(ch, moduleSizeMax, centerx, centery);
@@ -636,8 +634,7 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
         return (Success: false, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
       }
       centery = vr.CenterY;
-      moduleSizeV = vr.ModuleSize;
-      moduleSize = (moduleSizeV + moduleSizeD * 2.0) / 3.0;
+      moduleSize = (vr.ModuleSize + dr.ModuleSize * 2.0) / 3.0;
       return (Success: true, ModuleSize: moduleSize, CenterX: centerx, CenterY: centery, Dir: dir, Dcc: dcc);
     }
   }
@@ -651,24 +648,14 @@ bool crossCheckPattern(List<_JabBitmap> ch, _JabFinderPattern fp, int hV) {
 
   final gr = _crossCheckPatternCh(ch[1], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
   if (!gr.Success) return false;
-  final moduleSizeG = gr.ModuleSize;
-  final centerxG = gr.CenterX;
-  final centeryG = gr.CenterY;
-  final dirG = gr.Dir;
-  final dccG = gr.Dcc;
 
   if (fp.type == _fp1 || fp.type == _fp2) {
     final rr = _crossCheckPatternCh(ch[0], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
     if (!rr.Success) return false;
-    final moduleSizeR = rr.ModuleSize;
-    final centerxR = rr.CenterX;
-    final centeryR = rr.CenterY;
-    final dirR = rr.Dir;
-    final dccR = rr.Dcc;
 
-    if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) return false;
-    fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
-    fp.center = _JabPoint((centerxR + centerxG) / 2.0, (centeryR + centeryG) / 2.0);
+    if (!_checkModuleSize2(rr.ModuleSize, gr.ModuleSize)) return false;
+    fp.moduleSize = (rr.ModuleSize + gr.ModuleSize) / 2.0;
+    fp.center = _JabPoint((rr.CenterX + gr.CenterX) / 2.0, (rr.CenterY + gr.CenterY) / 2.0);
 
     final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
     if (!_crossCheckColor(ch[2], coreColorInBlueChannel, fp.moduleSize.toInt(), 5,
@@ -684,25 +671,20 @@ bool crossCheckPattern(List<_JabBitmap> ch, _JabFinderPattern fp, int hV) {
       return false;
     }
 
-    if (dccR == 2 || dccG == 2) {
+    if (rr.Dcc == 2 || gr.Dcc == 2) {
       fp.direction = 2;
     } else {
-      fp.direction = (dirR + dirG) > 0 ? 1 : -1;
+      fp.direction = (rr.Dir + gr.Dir) > 0 ? 1 : -1;
     }
   }
 
   if (fp.type == _fp0 || fp.type == _fp3) {
     final br = _crossCheckPatternCh(ch[2], fp.type, hV, moduleSizeMax, fp.center.x, fp.center.y, 0);
     if (!br.Success) return false;
-    final moduleSizeB = br.ModuleSize;
-    final centerxB = br.CenterX;
-    final centeryB = br.CenterY;
-    final dirB = br.Dir;
-    final dccB = br.Dcc;
 
-    if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) return false;
-    fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
-    fp.center = _JabPoint((centerxG + centerxB) / 2.0, (centeryG + centeryB) / 2.0);
+    if (!_checkModuleSize2(gr.ModuleSize, br.ModuleSize)) return false;
+    fp.moduleSize = (gr.ModuleSize + br.ModuleSize) / 2.0;
+    fp.center = _JabPoint((gr.CenterX + br.CenterX) / 2.0, (gr.CenterY + br.CenterY) / 2.0);
 
     final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
     if (!_crossCheckColor(ch[0], coreColorInRedChannel, fp.moduleSize.toInt(), 5,
@@ -718,13 +700,12 @@ bool crossCheckPattern(List<_JabBitmap> ch, _JabFinderPattern fp, int hV) {
       return false;
     }
 
-    if (dccG == 2 || dccB == 2) {
+    if (gr.Dcc == 2 || br.Dcc == 2) {
       fp.direction = 2;
     } else {
-      fp.direction = (dirG + dirB) > 0 ? 1 : -1;
+      fp.direction = (gr.Dir + br.Dir) > 0 ? 1 : -1;
     }
   }
-
   return true;
 }
 
@@ -1106,7 +1087,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
     do {
       final fp = _JabFinderPattern();
       int typeR = 0, typeG, typeB = 0;
-      double centerxR = 0, centerxG, centerxB = 0;
+      double centerxR = 0, centerxB = 0;
       double moduleSizeR = 0, moduleSizeG, moduleSizeB = 0;
       bool finderPatternFound = false;
 
@@ -1117,16 +1098,15 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
       final gFound = gr.Success;
       startx = gr.StartX;
       endx = gr.EndX;
-      centerxG = gr.CenterX;
       moduleSizeG = gr.ModuleSize;
       skip = gr.Skip ?? skip;
 
       if (gFound) {
-        typeG = rowG[centerxG.toInt()] > 0 ? 255 : 0;
+        typeG = rowG[gr.CenterX.toInt()] > 0 ? 255 : 0;
         if (typeG != expTypeG) continue;
 
-        centerxR = centerxG;
-        centerxB = centerxG;
+        centerxR = gr.CenterX;
+        centerxB = gr.CenterX;
         bool skipCandidate = false;
         switch (missFpIndex) {
           case 0:
@@ -1152,7 +1132,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
               if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) {
                 skipCandidate = true;
               } else {
-                fp.center = _JabPoint((centerxG + centerxB) / 2.0, 0);
+                fp.center = _JabPoint((gr.CenterX + centerxB) / 2.0, 0);
                 fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
               }
             }
@@ -1180,7 +1160,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
               if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) {
                 skipCandidate = true;
               } else {
-                fp.center = _JabPoint((centerxR + centerxG) / 2.0, 0);
+                fp.center = _JabPoint((centerxR + gr.CenterX) / 2.0, 0);
                 fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
               }
             }
@@ -1240,8 +1220,8 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
 
     do {
       int typeR = 0, typeG, typeB = 0;
-      double centerxR = 0, centerxG, centerxB = 0;
-      double moduleSizeR = 0, moduleSizeG, moduleSizeB = 0;
+      double centerxR = 0, centerxB = 0;
+      double moduleSizeR = 0, moduleSizeB = 0;
       bool finderPattern1Found = false;
       bool finderPattern2Found = false;
 
@@ -1249,24 +1229,21 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
       endx = ch[0].width;
 
       final gr = _seekPatternHorizontal(rowG, startx, endx);
-      final gFound = gr.Success;
       startx = gr.StartX;
       endx = gr.EndX;
-      centerxG = gr.CenterX;
-      moduleSizeG = gr.ModuleSize;
       skip = gr.Skip ?? skip;
 
-      if (gFound) {
-        typeG = rowG[centerxG.toInt()] > 0 ? 255 : 0;
-        centerxR = centerxG;
-        centerxB = centerxG;
+      if (gr.Success) {
+        typeG = rowG[gr.CenterX.toInt()] > 0 ? 255 : 0;
+        centerxR = gr.CenterX;
+        centerxB = gr.CenterX;
 
-        final bcr = _crossCheckPatternHorizontal(ch[2], moduleSizeG * 2, centerxB, i.toDouble());
+        final bcr = _crossCheckPatternHorizontal(ch[2], gr.ModuleSize * 2, centerxB, i.toDouble());
         if (bcr.Success) {
           centerxB = bcr.CenterX;
           moduleSizeB = bcr.ModuleSize;
           typeB = rowB[centerxB.toInt()] > 0 ? 255 : 0;
-          moduleSizeR = moduleSizeG;
+          moduleSizeR = gr.ModuleSize;
           final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
           if (_crossCheckColor(
               ch[0], coreColorInRedChannel, moduleSizeR.toInt(), 5, centerxR.toInt(), i, 0)) {
@@ -1274,12 +1251,12 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
             finderPattern1Found = true;
           }
         } else {
-          final rcr = _crossCheckPatternHorizontal(ch[0], moduleSizeG * 2, centerxR, i.toDouble());
+          final rcr = _crossCheckPatternHorizontal(ch[0], gr.ModuleSize * 2, centerxR, i.toDouble());
           if (rcr.Success) {
             centerxR = rcr.CenterX;
             moduleSizeR = rcr.ModuleSize;
             typeR = rowR[centerxR.toInt()] > 0 ? 255 : 0;
-            moduleSizeB = moduleSizeG;
+            moduleSizeB = gr.ModuleSize;
             final coreColorInBlueChannel = _jabDefaultPalette[_fp2CoreColor * 3 + 2];
             if (_crossCheckColor(
                 ch[2], coreColorInBlueChannel, moduleSizeB.toInt(), 5, centerxB.toInt(), i, 0)) {
@@ -1295,11 +1272,11 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           fp.foundCount = 1;
           bool skipCandidate = false;
           if (finderPattern1Found) {
-            if (!_checkModuleSize2(moduleSizeG, moduleSizeB)) {
+            if (!_checkModuleSize2(gr.ModuleSize, moduleSizeB)) {
               skipCandidate = true;
             } else {
-              fp.center = _JabPoint((centerxG + centerxB) / 2.0, i.toDouble());
-              fp.moduleSize = (moduleSizeG + moduleSizeB) / 2.0;
+              fp.center = _JabPoint((gr.CenterX + centerxB) / 2.0, i.toDouble());
+              fp.moduleSize = (gr.ModuleSize + moduleSizeB) / 2.0;
               if (typeR == _jabDefaultPalette[_fp0CoreColor * 3] &&
                   typeG == _jabDefaultPalette[_fp0CoreColor * 3 + 1] &&
                   typeB == _jabDefaultPalette[_fp0CoreColor * 3 + 2]) {
@@ -1313,11 +1290,11 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
               }
             }
           } else if (finderPattern2Found) {
-            if (!_checkModuleSize2(moduleSizeR, moduleSizeG)) {
+            if (!_checkModuleSize2(moduleSizeR, gr.ModuleSize)) {
               skipCandidate = true;
             } else {
-              fp.center = _JabPoint((centerxR + centerxG) / 2.0, i.toDouble());
-              fp.moduleSize = (moduleSizeR + moduleSizeG) / 2.0;
+              fp.center = _JabPoint((centerxR + gr.CenterX) / 2.0, i.toDouble());
+              fp.moduleSize = (moduleSizeR + gr.ModuleSize) / 2.0;
               if (typeR == _jabDefaultPalette[_fp1CoreColor * 3] &&
                   typeG == _jabDefaultPalette[_fp1CoreColor * 3 + 1] &&
                   typeB == _jabDefaultPalette[_fp1CoreColor * 3 + 2]) {
