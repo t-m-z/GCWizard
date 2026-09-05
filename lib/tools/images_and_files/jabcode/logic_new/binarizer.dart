@@ -339,24 +339,21 @@ void _balanceRGB(_JabBitmap bitmap) {
       } else if (bitmap.pixel[offset + 0] > maxR) {
         bitmap.pixel[offset + 0] = 255;
       } else {
-        bitmap.pixel[offset + 0] =
-            ((bitmap.pixel[offset + 0] - minR) / (maxR - minR) * 255.0).toInt() & 0xFF;
+        bitmap.pixel[offset + 0] = ((bitmap.pixel[offset + 0] - minR) / (maxR - minR) * 255.0).toInt() & 0xFF;
       }
       if (bitmap.pixel[offset + 1] < minG) {
         bitmap.pixel[offset + 1] = 0;
       } else if (bitmap.pixel[offset + 1] > maxG) {
         bitmap.pixel[offset + 1] = 255;
       } else {
-        bitmap.pixel[offset + 1] =
-            ((bitmap.pixel[offset + 1] - minG) / (maxG - minG) * 255.0).toInt() & 0xFF;
+        bitmap.pixel[offset + 1] = ((bitmap.pixel[offset + 1] - minG) / (maxG - minG) * 255.0).toInt() & 0xFF;
       }
       if (bitmap.pixel[offset + 2] < minB) {
         bitmap.pixel[offset + 2] = 0;
       } else if (bitmap.pixel[offset + 2] > maxB) {
         bitmap.pixel[offset + 2] = 255;
       } else {
-        bitmap.pixel[offset + 2] =
-            ((bitmap.pixel[offset + 2] - minB) / (maxB - minB) * 255.0).toInt() & 0xFF;
+        bitmap.pixel[offset + 2] = ((bitmap.pixel[offset + 2] - minB) / (maxB - minB) * 255.0).toInt() & 0xFF;
       }
     }
   }

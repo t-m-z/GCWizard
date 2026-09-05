@@ -229,8 +229,8 @@ bool _checkModuleSize2(double size1, double size2) {
 }
 
 /// `jab_int32 crossCheckPatternDiagonal(...)`
-/// Rückgabe: `[confirmed, centerx, centery, moduleSize, dir]`.
-({int Confirmed, double CenterX, double CenterY, double ModuleSize, int Dir}) _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
+/// Rückgabe: `[dcc, centerx, centery, moduleSize, dir]`.
+({double CenterX, double CenterY, double ModuleSize, int Dir, int Dcc}) _crossCheckPatternDiagonal(_JabBitmap image, int type, double moduleSizeMax,
     double centerxIn, double centeryIn, int dirIn, bool bothDir) {
   const stateNumber = 5;
   const stateMiddle = (stateNumber - 1) ~/ 2;
@@ -265,7 +265,7 @@ bool _checkModuleSize2(double size1, double size2) {
     }
   }
 
-  int confirmed = 0;
+  int dcc = 0;
   bool flag = false;
   int tryCount = 0;
   double tmpModuleSize = 0.0;
@@ -309,7 +309,7 @@ bool _checkModuleSize2(double size1, double size2) {
         offsetX = -offsetX;
         dir = -dir;
       } else {
-        return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
+        return (CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir, Dcc: dcc);
       }
     }
 
@@ -345,7 +345,7 @@ bool _checkModuleSize2(double size1, double size2) {
           offsetX = -offsetX;
           dir = -dir;
         } else {
-          return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
+          return (CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir, Dcc: dcc);
         }
       }
     }
@@ -362,10 +362,10 @@ bool _checkModuleSize2(double size1, double size2) {
 
         centerx = (startx + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
         centery = (starty + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-        confirmed++;
+        dcc++;
         if (!bothDir || tryCount == 2 || fixDir) {
-          if (confirmed == 2) dir = 2;
-          return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
+          if (dcc == 2) dir = 2;
+          return (CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir, Dcc: dcc);
         }
       } else {
         offsetX = -offsetX;
@@ -374,7 +374,7 @@ bool _checkModuleSize2(double size1, double size2) {
     }
   } while (tryCount < 2 && !fixDir);
 
-  return (Confirmed: confirmed, CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir);
+  return (CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir, Dcc: dcc);
 }
 
 /// `jab_boolean crossCheckPatternVertical(...)`
@@ -591,7 +591,7 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
       moduleSizeH = hr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !vcc);
-    dcc = dr.Confirmed;
+    dcc = dr.Dcc;
     centerx = dr.CenterX;
     centery = dr.CenterY;
     moduleSizeD = dr.ModuleSize;
@@ -622,7 +622,7 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
       moduleSizeV = vr.ModuleSize;
     }
     final dr = _crossCheckPatternDiagonal(ch, type, moduleSizeMax, centerx, centery, dir, !hcc);
-    dcc = dr.Confirmed;
+    dcc = dr.Dcc;
     centerx = dr.CenterX;
     centery = dr.CenterY;
     moduleSizeD = dr.ModuleSize;
