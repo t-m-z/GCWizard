@@ -12,6 +12,13 @@ void main() {
     var files = readSamples();
     List<Map<String, Object?>> _inputsToExpected = [
       {'input': files[0], 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
+      {'input': files[1], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': files[2], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': files[3], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': files[4], 'expectedOutput' : (Data: null, DecodeStatus: ResultDec.NotDetectable.toString())},
+      {'input': files[5], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': files[6], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': files[7], 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
     ];
 
     for (var elem in _inputsToExpected) {

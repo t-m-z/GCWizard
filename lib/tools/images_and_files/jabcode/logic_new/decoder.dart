@@ -678,9 +678,7 @@ Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {
     normPalette[i * 4 + 1] = symbol.palette![i * 3 + 1] / rgbMax;
     normPalette[i * 4 + 2] = symbol.palette![i * 3 + 2] / rgbMax;
     normPalette[i * 4 + 3] =
-        ((symbol.palette![i * 3 + 0] + symbol.palette![i * 3 + 1] + symbol.palette![i * 3 + 2]) /
-                3.0) /
-            255.0;
+        ((symbol.palette![i * 3 + 0] + symbol.palette![i * 3 + 1] + symbol.palette![i * 3 + 2]) / 3.0) / 255.0;
   }
   return normPalette;
 }

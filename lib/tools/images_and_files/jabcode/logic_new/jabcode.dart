@@ -22,7 +22,7 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   //load image
   var bitmap = readImage(bytes);
 
-  if(bitmap == null) {
+  if (bitmap == null) {
     return null;
   }
 

@@ -65,7 +65,8 @@ bool _checkModuleSize2(double size1, double size2) {
 
 /// `jab_boolean seekPattern(...)`
 /// Rückgabe: `[success, start, end, center, moduleSize, skip]`.
-({bool Success, int Start, int End, double Center, double ModuleSize, int? Skip}) _seekPattern(_JabBitmap ch, int row, int col, int startIn, int endIn) {
+({bool Success, int Start, int End, double Center, double ModuleSize, int? Skip}) _seekPattern(
+    _JabBitmap ch, int row, int col, int startIn, int endIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -152,7 +153,8 @@ bool _checkModuleSize2(double size1, double size2) {
 
 /// `jab_boolean seekPatternHorizontal(...)`
 /// Rückgabe: `[success, startx, endx, centerx, moduleSize, skip]`.
-({bool Success, int StartX, int EndX, double CenterX, double ModuleSize, int? Skip}) _seekPatternHorizontal(List<int> row, int startxIn, int endxIn) {
+({bool Success, int StartX, int EndX, double CenterX, double ModuleSize, int? Skip}) _seekPatternHorizontal(
+    List<int> row, int startxIn, int endxIn) {
   const stateNumber = 5;
   int curState = 0;
   final stateCount = List<int>.filled(5, 0);
@@ -735,13 +737,11 @@ int _saveAlignmentPattern(_JabAlignmentPattern ap, List<_JabAlignmentPattern> ap
       if ((ap.center.x - aps[i].center.x).abs() <= ap.moduleSize &&
           (ap.center.y - aps[i].center.y).abs() <= ap.moduleSize &&
           ((ap.moduleSize - aps[i].moduleSize).abs() <= aps[i].moduleSize ||
-              (ap.moduleSize - aps[i].moduleSize).abs() <= 1.0) &&
-          ap.type == aps[i].type) {
+          (ap.moduleSize - aps[i].moduleSize).abs() <= 1.0) && ap.type == aps[i].type) {
         aps[i].center = _JabPoint(
             (aps[i].foundCount * aps[i].center.x + ap.center.x) / (aps[i].foundCount + 1),
             (aps[i].foundCount * aps[i].center.y + ap.center.y) / (aps[i].foundCount + 1));
-        aps[i].moduleSize =
-            (aps[i].foundCount * aps[i].moduleSize + ap.moduleSize) / (aps[i].foundCount + 1);
+        aps[i].moduleSize = (aps[i].foundCount * aps[i].moduleSize + ap.moduleSize) / (aps[i].foundCount + 1);
         aps[i].foundCount++;
         return i;
       }
@@ -2658,7 +2658,7 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 
   if (!res) return (DecodedData: null, Result: status);
   if (status != ResultDec.PartlyDecodedWithCompatibleDecodeMode) status = ResultDec.FullyDecoded;
-  return (DecodedData:decodedData, Result: status);
+  return (DecodedData: decodedData, Result: status);
 }
 
 /// `jab_data* decodeJABCode(jab_bitmap* bitmap, jab_int32 mode, jab_int32* status)`
