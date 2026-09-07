@@ -6,9 +6,9 @@ const int _maxFinderPatterns = 500;
 
 /// jab_detect_mode
 class _JabDetectMode {
-  // ignore: unused_local_variable
+// ignore: unused_field
   static const int quick = 0;
-  // ignore: unused_local_variable
+// ignore: unused_field
   static const int normal = 1;
   static const int intensive = 2;
 }
@@ -2598,8 +2598,8 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 /// `jab_data* decodeJABCodeEx(...)`
 /// Rückgabe `[decodedData, status]` – `decodedData` ist `null` bei Fehler.
 /// * @param status the decoding status code (0: not detectable, 1: not decodable, 2: partly decoded with COMPATIBLE_DECODE mode, 3: fully decoded)
-({_JabData? DecodedData, ResultDec Result}) _decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
-  var status = ResultDec.NotDetectable;
+({_JabData? DecodedData, _ResultDec Result}) _decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
+  var status = _ResultDec.NotDetectable;
   final symbols = List<_JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => _JabDecodedSymbol());
 
   _balanceRGB(bitmap);
@@ -2623,11 +2623,11 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
   }
 
   if (totalRef[0] == 0 || (mode == _normalDecode && !res)) {
-    if (symbols[0].moduleSize > 0) status = ResultDec.NotDecodable;
+    if (symbols[0].moduleSize > 0) status = _ResultDec.NotDecodable;
     return (DecodedData: null, Result: status);
   }
   if (mode == _compatibleDecode && !res) {
-    status = ResultDec.PartlyDecodedWithCompatibleDecodeMode;
+    status = _ResultDec.PartlyDecodedWithCompatibleDecodeMode;
     res = true;
   }
 
@@ -2646,17 +2646,17 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 
   final decodedData = _decodeData(decodedBits);
   if (decodedData == null) {
-    status = ResultDec.NotDecodable;
+    status = _ResultDec.NotDecodable;
     res = false;
   }
 
   if (!res) return (DecodedData: null, Result: status);
-  if (status != ResultDec.PartlyDecodedWithCompatibleDecodeMode) status = ResultDec.FullyDecoded;
+  if (status != _ResultDec.PartlyDecodedWithCompatibleDecodeMode) status = _ResultDec.FullyDecoded;
   return (DecodedData:decodedData, Result: status);
 }
 
 /// `jab_data* decodeJABCode(jab_bitmap* bitmap, jab_int32 mode, jab_int32* status)`
 /// Rückgabe `[decodedData, status]`.
-({_JabData? DecodedData, ResultDec Result}) decodeJABCode(_JabBitmap bitmap, int mode) {
+({_JabData? DecodedData, _ResultDec Result}) decodeJABCode(_JabBitmap bitmap, int mode) {
   return _decodeJABCodeEx(bitmap, mode, _maxSymbolNumber);
 }
