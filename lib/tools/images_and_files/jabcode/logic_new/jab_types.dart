@@ -41,7 +41,7 @@ enum _ResultEnc {
   InputDataToLong
 }
 
-enum _ResultDec {
+enum ResultDec {
   NotDetectable,
   NotDecodable,
   PartlyDecodedWithCompatibleDecodeMode,

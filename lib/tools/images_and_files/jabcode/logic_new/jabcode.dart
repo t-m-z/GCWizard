@@ -23,7 +23,7 @@ part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/detector.dart';
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
   var bitmap = readImage(bytes);
 
-  if (bitmap == null) {
+  if(bitmap == null) {
     return null;
   }
 
@@ -35,7 +35,7 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(result.Result == _ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
+  if(result.Result == ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
     return Future.value((Data: null,
     DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
