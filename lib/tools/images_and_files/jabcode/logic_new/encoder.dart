@@ -109,9 +109,7 @@ _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   _setDefaultPalette(enc.colorNumber, enc.palette!);
 
   enc.symbolVersions = List.generate(symbolNumber, (_) => _JabVector2d(0, 0));
-  final eccLevels = Uint8List(symbolNumber);
-  _setDefaultEccLevels(enc.symbolNumber, eccLevels);
-  enc.symbolEccLevels = eccLevels.toList();
+  enc.symbolEccLevels = List<int>.filled(symbolNumber, 0);
   enc.symbolPositions = List.filled(symbolNumber, 0);
   enc.symbols = List.generate(symbolNumber, (_) => _JabSymbol());
 
@@ -1303,13 +1301,10 @@ bool _setMasterSymbolVersion(_JabEncode enc, _JabData encodedData) {
     }
   }
   if (!foundFlag) {
-    int level = -1;
     for (int j = enc.symbolEccLevels[0] - 1; j > 0; j--) {
       netCapacity = (capacity ~/ _ecclevel2wcwr[j][1]) * _ecclevel2wcwr[j][1] -
           (capacity ~/ _ecclevel2wcwr[j][1]) * _ecclevel2wcwr[j][0];
-      if (netCapacity >= payloadLength) level = j;
     }
-    // In beiden Fällen (level>0 oder nicht) schlägt die Funktion im Original fehl.
     return false;
   }
 

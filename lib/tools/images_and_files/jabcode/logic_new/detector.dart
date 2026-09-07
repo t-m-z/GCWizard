@@ -4,9 +4,11 @@ const int _maxModules = 145;
 const int _maxSymbolRows = 3;
 const int _maxFinderPatterns = 500;
 
-/// `jab_detect_mode`
+/// jab_detect_mode
 class _JabDetectMode {
+  // ignore: unused_local_variable
   static const int quick = 0;
+  // ignore: unused_local_variable
   static const int normal = 1;
   static const int intensive = 2;
 }
@@ -43,7 +45,6 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
   }
 
   final layerSize = insideLayerSize / 3.0;
-  final moduleSize = layerSize;
   final layerTolerance = layerSize / 2.0;
 
   final sizeCondition = (layerSize - stateCount[1]).abs() < layerTolerance &&
@@ -53,7 +54,7 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
       stateCount[4] > 0.5 * layerTolerance &&
       (stateCount[1] - stateCount[3]).abs() < layerTolerance;
 
-  return (Success: sizeCondition, ModuleSize: moduleSize);
+  return (Success: sizeCondition, ModuleSize: layerSize);
 }
 
 /// `jab_boolean checkModuleSize2(...)`
@@ -431,12 +432,11 @@ bool _checkModuleSize2(double size1, double size2) {
   if (stateIndex < stateMiddle) return (Success: false, CenterY: centery, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
-  moduleSize = chk.ModuleSize;
-  if (chk.Success && (moduleSize <= moduleSizeMax)) {
+  if (chk.Success && (chk.ModuleSize <= moduleSizeMax)) {
     centery = (centeryInt + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return (Success: true, CenterY: centery, ModuleSize: moduleSize);
+    return (Success: true, CenterY: centery, ModuleSize: chk.ModuleSize);
   }
-  return (Success: false, CenterY: centery, ModuleSize: moduleSize);
+  return (Success: false, CenterY: centery, ModuleSize: chk.ModuleSize);
 }
 
 /// `jab_boolean crossCheckPatternHorizontal(...)`
@@ -493,12 +493,11 @@ bool _checkModuleSize2(double size1, double size2) {
   if (stateIndex < stateMiddle) return (Success: false, CenterX: centerx, ModuleSize: moduleSize);
 
   final chk = _checkPatternCross(stateCount);
-  moduleSize = chk.ModuleSize;
-  if (chk.Success && (moduleSize <= moduleSizeMax)) {
+  if (chk.Success && (chk.ModuleSize <= moduleSizeMax)) {
     centerx = (startx + i - stateCount[4] - stateCount[3]) - stateCount[2] / 2.0;
-    return (Success: true, CenterX: centerx, ModuleSize: moduleSize);
+    return (Success: true, CenterX: centerx, ModuleSize: chk.ModuleSize);
   }
-  return (Success: false, CenterX: centerx, ModuleSize: moduleSize);
+  return (Success: false, CenterX: centerx, ModuleSize: chk.ModuleSize);
 }
 
 /// `jab_boolean crossCheckColor(...)`
@@ -2538,8 +2537,7 @@ bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol mas
         _version2size(masterSymbol.metadata.sideVersion.y));
     matrix = _sampleSymbolByAlignmentPattern(bitmap, chLocal, masterSymbol, fps);
     if (matrix == null) return false;
-    decodeResult = _decodeMaster(matrix, masterSymbol);
-    return decodeResult == _Status.Success;
+    return _decodeMaster(matrix, masterSymbol) == _Status.Success;
   }
 }
 
@@ -2562,11 +2560,7 @@ _JabBitmap? _detectSlave(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymb
       slaveSymbol.sideSize);
   if (pt == null) return null;
 
-  final matrix = _sampleSymbol(bitmap, pt, slaveSymbol.sideSize);
-  if (matrix == null) {
-    return null; // "Sampling slave symbol failed"
-  }
-  return matrix;
+  return _sampleSymbol(bitmap, pt, slaveSymbol.sideSize);
 }
 
 /// `jab_boolean decodeDockedSlaves(...)`

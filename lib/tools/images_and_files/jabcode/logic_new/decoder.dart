@@ -256,7 +256,7 @@ int _decodeModuleHD(_JabBitmap matrix, Uint8List? palette, int colorNumber,
     matrix.pixel[mtxOffset + 2],
   ];
 
-  int index1 = 0, index2 = 0;
+  int index1 = 0;
 
   if (rgb[0] < palThs[pIndex * 3 + 0] &&
       rgb[1] < palThs[pIndex * 3 + 1] &&
@@ -280,12 +280,10 @@ int _decodeModuleHD(_JabBitmap matrix, Uint8List? palette, int colorNumber,
 
       if (diff < min1) {
         min2 = min1;
-        index2 = index1;
         min1 = diff;
         index1 = i;
       } else if (diff < min2) {
         min2 = diff;
-        index2 = i;
       }
     }
 
@@ -1078,8 +1076,7 @@ _JabData? _decodeData(_JabData bits) {
             value = r.Value + 15 + 1;
             index += 13;
           }
-          final byteLength = value;
-          for (int i = 0; i < byteLength; i++) {
+          for (int i = 0; i < value; i++) {
             r = _readData(bits, index, 8);
             if (r.Length < 8) {
               return null;

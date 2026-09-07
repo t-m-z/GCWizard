@@ -1,3 +1,5 @@
+// ported from https://github.com/jabcode/jabcode
+
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -19,7 +21,6 @@ part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/decoder.dart';
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/detector.dart';
 
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
-  //load image
   var bitmap = readImage(bytes);
 
   if(bitmap == null) {
@@ -37,7 +38,6 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   if(result.Result == ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
     return Future.value((Data: null,
     DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
-    // JAB_REPORT_INFO(("The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
 
   return Future.value((Data: String.fromCharCodes(result.DecodedData!.data), DecodeStatus: ''));
@@ -50,17 +50,12 @@ Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   final inputData = _JabData.fromBytes(Uint8List.fromList(code.codeUnits));
   var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, inputData);
-  //print('Encoding fehlgeschlagen, Fehlercode: $result');
   if (result != ResultEnc.Success) return null;
-
-//print('Erfolgreich kodiert: ${enc.bitmap!.width}x${enc.bitmap!.height} Pixel');
 
   return _createImage(enc.bitmap!, border);
 }
 
 Future<Uint8List?> _createImage(_JabBitmap bitmap, double border) async {
-  //if (bitmap == null) return null;
-
   final image = Image.Image(width: bitmap.width, height: bitmap.height);
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   for (int y = 0; y < bitmap.height; y++) {
@@ -78,9 +73,7 @@ Future<Uint8List?> _createImage(_JabBitmap bitmap, double border) async {
   }
 
   var data = encodeTrimmedPng(image);
-  // if (border > 0) {
-  // 	data = await addBorder(data, border: border);
-  // }
+
   return Future.value(data);
 }
 

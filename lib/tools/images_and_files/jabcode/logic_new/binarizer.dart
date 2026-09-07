@@ -370,8 +370,7 @@ void _balanceRGB(_JabBitmap bitmap) {
   for (int i = 0; i < 3; i++) {
     sum += (rgb[i] - ave) * (rgb[i] - ave);
   }
-  final vr = sum / 3;
-  return (Ave: ave, Var: vr);
+  return (Ave: ave, Var: sum / 3);
 }
 
 /// `void getMinMax(...)` – Rückgabe `[min, mid, max, indexMin, indexMid, indexMax]`.
