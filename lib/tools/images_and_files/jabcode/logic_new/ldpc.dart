@@ -409,14 +409,13 @@ int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   int Pn, Pg;
   if (wr > 3) {
     Pg = wr * (length ~/ wr);
-    Pn = Pg * (wr - wc) ~/ wr;
+    Pn = Pg * (wr - wc) ~/ wr; //decodedDataLen
   } else {
     Pg = length;
-    Pn = length ~/ 2;
+    Pn = length ~/ 2; //decodedDataLen
     wc = 2;
     if (Pn > 36) wc = 3;
   }
-  final decodedDataLen = Pn;
 
   int nbSubBlocks = 0;
   for (int i = 1; i < 10000; i++) {
@@ -499,7 +498,7 @@ int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
       loop++;
     }
   }
-  return decodedDataLen;
+  return Pn;
 }
 
 /// `jab_int32 decodeMessageBP(...)` – Belief-Propagation (Log-Domain).
@@ -628,7 +627,6 @@ int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
     wc = 2;
     if (Pn > 36) wc = 3;
   }
-  final decodedDataLen = Pn;
 
   int nbSubBlocks = 0;
   for (int i = 1; i < 10000; i++) {
@@ -712,5 +710,5 @@ int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
       loop++;
     }
   }
-  return decodedDataLen;
+  return Pn;
 }

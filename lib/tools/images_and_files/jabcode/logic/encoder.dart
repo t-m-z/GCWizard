@@ -396,17 +396,14 @@ List<int>? _analyzeInputData(jab_data input, int encoded_length) {
   //check if byte mode is used more than 15 times in sequence
   //.>length will be increased by 13
   int counter=0;
-  int seq_len=0;
   int modeswitch=0;
   encode_seq[curr_seq_counter]=current_mode;//prev_mode[(curr_seq_counter)*14+current_mode];//prev_mode[(curr_seq_counter+is_shift-1)*14+current_mode];
-  seq_len += character_size[encode_seq[curr_seq_counter]%7];
   for (int i=curr_seq_counter; i>0; i--) {
     if (encode_seq[i]==13 || encode_seq[i]==6) {
       counter++;
     } else {
       if(counter>15) {
         encode_seq_length+=13;
-        seq_len+=13;
 
         //--------------------------------
         if(counter>8207) {//2^13+15
@@ -422,17 +419,13 @@ List<int>? _analyzeInputData(jab_data input, int encoded_length) {
           int remain_in_byte_mode=counter~/8207;
           int remain_in_byte_mode_residual=counter%8207;
           encode_seq_length+=(remain_in_byte_mode) * modeswitch;
-          seq_len+=(remain_in_byte_mode) * modeswitch;
           if(remain_in_byte_mode_residual<16) {
             encode_seq_length+=(remain_in_byte_mode-1) * 13;
-            seq_len+=(remain_in_byte_mode-1) * 13;
           } else {
             encode_seq_length+=remain_in_byte_mode * 13;
-            seq_len+=remain_in_byte_mode * 13;
           }
           if(remain_in_byte_mode_residual==0) {
             encode_seq_length-= modeswitch;
-            seq_len-= modeswitch;
           }
         }
         //--------------------------------
@@ -441,18 +434,14 @@ List<int>? _analyzeInputData(jab_data input, int encoded_length) {
     }
     if (encode_seq[i]<14 && i-1!=0) {
       encode_seq[i-1]=prev_mode[i*14+encode_seq[i]];
-      seq_len+=character_size[encode_seq[i-1]%7];
       if(encode_seq[i-1]!=encode_seq[i]) {
-        seq_len+=latch_shift_to[encode_seq[i-1]][encode_seq[i]];
       }
     } else if (i-1==0) {
       encode_seq[i-1]=0;
       if(encode_seq[i-1]!=encode_seq[i]) {
-        seq_len+=latch_shift_to[encode_seq[i-1]][encode_seq[i]];
       }
       if(counter>15) {
         encode_seq_length+=13;
-        seq_len+=13;
 
         //--------------------------------
         if(counter>8207) { //2^13+15
@@ -461,18 +450,14 @@ List<int>? _analyzeInputData(jab_data input, int encoded_length) {
           int remain_in_byte_mode=counter~/8207;
           int remain_in_byte_mode_residual=counter%8207;
           encode_seq_length+=remain_in_byte_mode * modeswitch;
-          seq_len+=remain_in_byte_mode * modeswitch;
           if(remain_in_byte_mode_residual<16)
           {
             encode_seq_length+=(remain_in_byte_mode-1) * 13;
-            seq_len+=(remain_in_byte_mode-1) * 13;
           } else {
             encode_seq_length+=remain_in_byte_mode * 13;
-            seq_len+=remain_in_byte_mode * 13;
           }
           if(remain_in_byte_mode_residual==0) {
             encode_seq_length-= modeswitch;
-            seq_len-= modeswitch;
           }
         }
         //--------------------------------

@@ -4,6 +4,7 @@ part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart
 // Constants (#define in jabcode.h)
 // ---------------------------------------------------------------------------
 
+// ignore: unused_element
 const String _jabVersion = '2.0.0';
 
 const int _maxSymbolNumber = 61;
@@ -32,7 +33,7 @@ enum _Status {
   FatalError
 }
 
-enum ResultEnc {
+enum _ResultEnc {
   Success,
   Failure,
   NoInputData,
@@ -50,10 +51,8 @@ enum ResultDec {
 const int _normalDecode = 0;
 const int _compatibleDecode = 1;
 
-/// `VERSION2SIZE(x) (x * 4 + 17)`
 int _version2size(int x) => x * 4 + 17;
 
-/// `SIZE2VERSION(x) ((x - 17) / 4)`
 int _size2version(int x) => (x - 17) ~/ 4;
 
 // ---------------------------------------------------------------------------

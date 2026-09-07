@@ -159,7 +159,6 @@ const List<List<int>> _latchShiftTo = [
 ];
 
 /// Encoding-Reihenfolge: 1.upper 2.lower 3.numeric 4.punct 5.mixed 6.alphanumeric 7.byte
-/// `character_size[7]`
 const List<int> _characterSize = [5, 5, 4, 4, 5, 6, 8];
 
 /// `mode_switch[7][16]` – erst latch, dann shift-to; letzte zwei: ECI und FNC1.
@@ -173,10 +172,6 @@ const List<List<int>> _modeSwitch = [
   [-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],
 ];
 
-/// `ecclevel2coderate[11]`
-const List<double> _ecclevel2coderate = [
-  0.55, 0.63, 0.57, 0.55, 0.50, 0.43, 0.34, 0.25, 0.20, 0.17, 0.14,
-];
 
 /// `ecclevel2wcwr[11][2]`
 const List<List<int>> _ecclevel2wcwr = [
