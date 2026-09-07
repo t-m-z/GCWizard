@@ -35,7 +35,7 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(result.Result == ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
+  if(result.Result == _ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
     return Future.value((Data: null,
     DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
@@ -50,7 +50,7 @@ Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   final inputData = _JabData.fromBytes(Uint8List.fromList(code.codeUnits));
   var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, inputData);
-  if (result != ResultEnc.Success) return null;
+  if (result != _ResultEnc.Success) return null;
 
   return _createImage(enc.bitmap!, border);
 }
