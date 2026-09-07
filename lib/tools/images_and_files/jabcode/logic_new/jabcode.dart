@@ -23,7 +23,7 @@ part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/detector.dart';
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
   var bitmap = readImage(bytes);
 
-  if(bitmap == null) {
+  if (bitmap == null) {
     return null;
   }
 
