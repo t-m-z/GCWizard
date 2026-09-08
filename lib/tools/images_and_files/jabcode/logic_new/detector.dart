@@ -2575,8 +2575,8 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 /// `jab_data* decodeJABCodeEx(...)`
 /// Rückgabe `[decodedData, status]` – `decodedData` ist `null` bei Fehler.
 /// * @param status the decoding status code (0: not detectable, 1: not decodable, 2: partly decoded with COMPATIBLE_DECODE mode, 3: fully decoded)
-({_JabData? DecodedData, ResultDec Result}) _decodeJABCodeEx(_JabBitmap bitmap, int mode, int maxSymbolNumberIn) {
-  var status = ResultDec.NotDetectable;
+({_JabData? DecodedData, DecodeResult Result}) _decodeJABCodeEx(_JabBitmap bitmap, _DecodeMode mode, int maxSymbolNumberIn) {
+  var status = DecodeResult.NotDetectable;
   final symbols = List<_JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => _JabDecodedSymbol());
 
   _balanceRGB(bitmap);
@@ -2599,12 +2599,12 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
     }
   }
 
-  if (totalRef[0] == 0 || (mode == _normalDecode && !res)) {
-    if (symbols[0].moduleSize > 0) status = ResultDec.NotDecodable;
+  if (totalRef[0] == 0 || (mode == _DecodeMode.Normal && !res)) {
+    if (symbols[0].moduleSize > 0) status = DecodeResult.NotDecodable;
     return (DecodedData: null, Result: status);
   }
-  if (mode == _compatibleDecode && !res) {
-    status = ResultDec.PartlyDecodedWithCompatibleDecodeMode;
+  if (mode == _DecodeMode.Compatible && !res) {
+    status = DecodeResult.PartlyDecodedWithCompatibleDecodeMode;
     res = true;
   }
 
@@ -2623,17 +2623,17 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
 
   final decodedData = _decodeData(decodedBits);
   if (decodedData == null) {
-    status = ResultDec.NotDecodable;
+    status = DecodeResult.NotDecodable;
     res = false;
   }
 
   if (!res) return (DecodedData: null, Result: status);
-  if (status != ResultDec.PartlyDecodedWithCompatibleDecodeMode) status = ResultDec.FullyDecoded;
+  if (status != DecodeResult.PartlyDecodedWithCompatibleDecodeMode) status = DecodeResult.FullyDecoded;
   return (DecodedData:decodedData, Result: status);
 }
 
 /// `jab_data* decodeJABCode(jab_bitmap* bitmap, jab_int32 mode, jab_int32* status)`
 /// Rückgabe `[decodedData, status]`.
-({_JabData? DecodedData, ResultDec Result}) decodeJABCode(_JabBitmap bitmap, int mode) {
+({_JabData? DecodedData, DecodeResult Result}) decodeJABCode(_JabBitmap bitmap, _DecodeMode mode) {
   return _decodeJABCodeEx(bitmap, mode, _maxSymbolNumber);
 }

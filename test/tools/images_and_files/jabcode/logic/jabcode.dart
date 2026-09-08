@@ -18,7 +18,10 @@ void main() {
       {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
       {'input': '2.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': '4.png', 'expectedOutput' : (Data: null, DecodeStatus: ResultDec.NotDetectable.toString())},
+      {'input': '4.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
+      {'input': 'JAB-code.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
+
+
     ];
 
     for (var elem in _inputsToExpected) {

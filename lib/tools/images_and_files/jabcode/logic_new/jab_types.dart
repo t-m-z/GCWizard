@@ -33,7 +33,7 @@ enum _Status {
   FatalError
 }
 
-enum _ResultEnc {
+enum _EncodeResult {
   Success,
   Failure,
   NoInputData,
@@ -41,15 +41,17 @@ enum _ResultEnc {
   InputDataToLong
 }
 
-enum ResultDec {
+enum DecodeResult {
   NotDetectable,
   NotDecodable,
   PartlyDecodedWithCompatibleDecodeMode,
   FullyDecoded,
 }
 
-const int _normalDecode = 0;
-const int _compatibleDecode = 1;
+enum _DecodeMode {
+  Normal,
+  Compatible
+}
 
 int _version2size(int x) => x * 4 + 17;
 
@@ -59,7 +61,6 @@ int _size2version(int x) => (x - 17) ~/ 4;
 // Structs
 // ---------------------------------------------------------------------------
 
-/// `jab_vector2d` – 2D-Integer-Vektor
 class _JabVector2d {
   int x;
   int y;
@@ -76,7 +77,6 @@ class _JabPoint {
   _JabPoint(this.x, this.y);
 }
 
-/// `jab_data` – Nutzdaten-Struktur (`length` + flexibles `char data[]`)
 class _JabData {
   int length;
   Uint8List data;
@@ -86,7 +86,6 @@ class _JabData {
   factory _JabData.fromBytes(Uint8List bytes) => _JabData(bytes.length, bytes);
 }
 
-/// `jab_bitmap` – Code-Bitmap (RGBA-Pixelbuffer)
 class _JabBitmap {
   int width;
   int height;
@@ -155,8 +154,7 @@ class _JabDecodedSymbol {
   int hostPosition = -1;
   _JabVector2d sideSize = _JabVector2d(0, 0);
   double moduleSize = 0;
-  List<_JabPoint> patternPositions =
-      List.generate(4, (_) => _JabPoint(0, 0));
+  List<_JabPoint> patternPositions = List.generate(4, (_) => _JabPoint(0, 0));
   _JabMetadata metadata = _JabMetadata();
   List<_JabMetadata> slaveMetadata = List.generate(4, (_) => _JabMetadata());
   Uint8List? palette;

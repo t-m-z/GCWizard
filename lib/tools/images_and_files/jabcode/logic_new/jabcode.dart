@@ -28,14 +28,20 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   }
 
   //find and decode JABCode in the image
-  var result = decodeJABCode(bitmap, _normalDecode);
+  var result = decodeJABCode(bitmap, _DecodeMode.Normal);
+  if (result.DecodedData?.data == null) {
+    var result1 = decodeJABCode(bitmap, _DecodeMode.Compatible);
+    if (result1.DecodedData?.data == null) {
+      result = result1;
+    }
+  }
   if (result.DecodedData?.data == null) {
     // reportError("Decoding JABCode failed");
-    return Future.value((Data: null, DecodeStatus: result.Result.toString())); //(symbols[0].module_size + 0.5).toInt();
+    return Future.value((Data: null, DecodeStatus: result.Result.toString()));
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(result.Result == ResultDec.PartlyDecodedWithCompatibleDecodeMode) {
+  if(result.Result == DecodeResult.PartlyDecodedWithCompatibleDecodeMode) {
     return Future.value((Data: null,
     DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
   }
@@ -50,7 +56,7 @@ Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   final inputData = _JabData.fromBytes(Uint8List.fromList(code.codeUnits));
   var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, inputData);
-  if (result != _ResultEnc.Success) return null;
+  if (result != _EncodeResult.Success) return null;
 
   return _createImage(enc.bitmap!, border);
 }

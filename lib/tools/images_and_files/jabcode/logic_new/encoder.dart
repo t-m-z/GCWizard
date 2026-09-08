@@ -1564,41 +1564,41 @@ bool _setSlaveMetadata(_JabEncode enc) {
 /// `jab_int32 generateJABCode(jab_encode* enc, jab_data* data)`
 /// Rückgabe: 0 = Erfolg, 1 = interner Fehler, 2 = keine Eingabedaten,
 /// 3 = ungültige Symbolversion/-position, 4 = Eingabedaten zu lang.
-_ResultEnc generateJABCode(_JabEncode enc, _JabData data) {
+_EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
   if (data.length == 0) {
-    return _ResultEnc.NoInputData; // "No input data specified!"
+    return _EncodeResult.NoInputData; // "No input data specified!"
   }
 
-  if (!_initSymbols(enc)) return _ResultEnc.InvalidSymbolVersion;
+  if (!_initSymbols(enc)) return _EncodeResult.InvalidSymbolVersion;
 
   final encodedLengthOut = [0];
   final encodeSeq = _analyzeInputData(data, encodedLengthOut);
   if (encodeSeq == null) {
-    return _ResultEnc.Failure; // "Analyzing input data failed"
+    return _EncodeResult.Failure; // "Analyzing input data failed"
   }
   final encodedData = _encodeData(data, encodedLengthOut[0], encodeSeq);
   if (encodedData == null) {
-    return _ResultEnc.Failure;
+    return _EncodeResult.Failure;
   }
 
   if (enc.symbolNumber == 1 &&
       (enc.symbolVersions[0].x == 0 || enc.symbolVersions[0].y == 0)) {
     if (!_setMasterSymbolVersion(enc, encodedData)) {
-      return _ResultEnc.InputDataToLong;
+      return _EncodeResult.InputDataToLong;
     }
   }
 
   if (!_setSlaveMetadata(enc)) {
-    return _ResultEnc.Failure;
+    return _EncodeResult.Failure;
   }
 
   if (!_fitDataIntoSymbols(enc, encodedData)) {
-    return _ResultEnc.InputDataToLong;
+    return _EncodeResult.InputDataToLong;
   }
 
   if (!_isDefaultMode(enc)) {
     if (!_encodeMasterMetadata(enc)) {
-      return _ResultEnc.Failure;
+      return _EncodeResult.Failure;
     }
   }
 
@@ -1607,20 +1607,20 @@ _ResultEnc generateJABCode(_JabEncode enc, _JabData data) {
     _interleaveData(eccEncodedData);
     final cmFlag = _createMatrix(enc, i, eccEncodedData);
     if (!cmFlag) {
-      return _ResultEnc.Failure;
+      return _EncodeResult.Failure;
     }
   }
 
   final cp = _getCodePara(enc);
   if (cp == null) {
-    return _ResultEnc.Failure;
+    return _EncodeResult.Failure;
   }
   if (_isDefaultMode(enc)) {
     _maskSymbols(enc, _defaultMaskingReference, null, null);
   } else {
     final maskReference = _maskCode(enc, cp);
     if (maskReference < 0) {
-      return _ResultEnc.Failure;
+      return _EncodeResult.Failure;
     }
     if (maskReference != _defaultMaskingReference) {
       _updateMasterMetadataPartII(enc, maskReference);
@@ -1630,7 +1630,7 @@ _ResultEnc generateJABCode(_JabEncode enc, _JabData data) {
 
   final cbFlag = _createBitmap(enc, cp);
   if (!cbFlag) {
-    return _ResultEnc.Failure;
+    return _EncodeResult.Failure;
   }
-  return _ResultEnc.Success;
+  return _EncodeResult.Success;
 }
