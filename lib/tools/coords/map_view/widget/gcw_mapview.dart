@@ -84,6 +84,7 @@ class GCWMapView extends StatefulWidget {
 }
 
 class _GCWMapViewState extends State<GCWMapView> {
+  static const double DIALOG_WIDTH = 250;
   late MapMarkerIcon _markerIcon;
 
   final MapController _mapController = MapController();
@@ -452,6 +453,7 @@ class _GCWMapViewState extends State<GCWMapView> {
             iconColor: themeColors().dialogText(),
             onPressed: () {
               if (child is GCWMapLine) {
+                Navigator.of(context, rootNavigator: true).pop();
                 Navigator.push(
                     context,
                     NoAnimationMaterialPageRoute<Object?>(
@@ -460,14 +462,15 @@ class _GCWMapViewState extends State<GCWMapView> {
                             toolName: i18n(context, 'coords_openmap_title') + ': ' + i18n(context, 'coords_openmap_lineeditor_title'),
                             id: 'coords_openmap_lineeditor'))).whenComplete(() {
                   setState(() {
-                    Navigator.pop(context);
                     if (widget.isEditable && _persistanceAdapter != null) {
                       _persistanceAdapter!.updateMapPolyline(child.parent, _mapPrecision());
                     }
+                    _popupLayerController.hidePopup();
                   });
                 });
               } else if (child is GCWMapCircle) {
                 var mapPoint = widget.points.firstWhere((element) => element.circle == child);
+                Navigator.of(context, rootNavigator: true).pop();
                 Navigator.push(
                     context,
                     NoAnimationMaterialPageRoute<Object?>(
@@ -488,14 +491,12 @@ class _GCWMapViewState extends State<GCWMapView> {
             icon: Icons.delete,
             iconColor: themeColors().dialogText(),
             onPressed: () {
-              Navigator.pop(context);
-
               if (child is GCWMapLine) {
                 showGCWDialog(
                     context,
                     i18n(context, 'coords_openmap_lineremove_dialog_title'),
                     SizedBox(
-                      width: 250,
+                      width: DIALOG_WIDTH,
                       height: 100,
                       child: GCWText(
                           text: i18n(context, 'coords_openmap_lineremove_dialog_text'), style: gcwDialogTextStyle()),
@@ -540,7 +541,7 @@ class _GCWMapViewState extends State<GCWMapView> {
         context,
         '',
         SizedBox(
-          width: 250,
+          width: DIALOG_WIDTH,
           height: output.length * 50.0,
           child: Column(
             children: output,
@@ -790,7 +791,7 @@ class _GCWMapViewState extends State<GCWMapView> {
               context,
               i18n(context, 'coords_openmap_removeeverything_title'),
               SizedBox(
-                width: 250,
+                width: DIALOG_WIDTH,
                 height: 100,
                 child: GCWText(
                   text: i18n(context, 'coords_openmap_removeeverything_text'),
@@ -1042,7 +1043,7 @@ class _GCWMapViewState extends State<GCWMapView> {
     height += defaultFontSize() * containerHeightMultiplier;
 
     return Container(
-        width: 250,
+        width: DIALOG_WIDTH,
         height: height,
         padding: const EdgeInsets.all(10),
         margin: const EdgeInsets.only(bottom: 5),
@@ -1084,9 +1085,12 @@ class _GCWMapViewState extends State<GCWMapView> {
                         transform: widget.isEditable && !_isOwnPosition(gcwMarker.mapPoint)
                             ? Matrix4.translationValues(-10.0, 0.0, 0.0)
                             : null,
-                        child: GCWText(
+                        child: SizedBox(
+                          width: DIALOG_WIDTH - 62,
+                          child: GCWText(
                             text: gcwMarker.coordinateDescription!,
-                            style: gcwDialogTextStyle().copyWith(fontWeight: FontWeight.bold)),
+                            style: gcwDialogTextStyle().copyWith(fontWeight: FontWeight.bold)
+                          )),
                       ),
               ],
             ),

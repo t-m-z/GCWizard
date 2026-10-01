@@ -85,6 +85,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/number_seque
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_taxicab_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_weirdnumbers_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/numeral_words_selection.dart';
+import 'package:gc_wizard/application/category_views/selector_lists/pau_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/periodic_table_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/phi_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/pi_selection.dart';
@@ -105,6 +106,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/sqrt2_select
 import 'package:gc_wizard/application/category_views/selector_lists/sqrt3_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/sqrt5_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/symbol_table_selection.dart';
+import 'package:gc_wizard/application/category_views/selector_lists/tau_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/telegraph_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/teletypewriter_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/toki_pona_selection.dart';
@@ -276,6 +278,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/polybios/widget/polybios.da
 import 'package:gc_wizard/tools/crypto_and_encodings/porta/widget/porta.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/predator/widget/predator.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/punycode/widget/punycode.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/rabbit/widget/rabbit.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/ragbaby/widget/ragbaby.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/rail_fence/widget/rail_fence.dart';
@@ -314,6 +317,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/universal_product_code/widg
 import 'package:gc_wizard/tools/crypto_and_encodings/upsidedown/widget/upsidedown.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/vigenere/widget/vigenere.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/wasd/widget/wasd.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/zalgo_text/widget/zalgo_text.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/zamonian_numbers/widget/zamonian_numbers.dart';
 import 'package:gc_wizard/tools/formula_solver/widget/formula_solver_formulagroups.dart';
 import 'package:gc_wizard/tools/games/bowling/widget/bowling.dart';
@@ -326,6 +330,7 @@ import 'package:gc_wizard/tools/games/scrabble/widget/scrabble.dart';
 import 'package:gc_wizard/tools/games/scrabble/widget/scrabble_overview.dart';
 import 'package:gc_wizard/tools/games/sudoku/widget/sudoku_solver.dart';
 import 'package:gc_wizard/tools/games/tower_of_hanoi/widget/tower_of_hanoi.dart';
+import 'package:gc_wizard/tools/games/tridoku/widget/tridoku_solver.dart';
 import 'package:gc_wizard/tools/games/verbal_arithmetic/widget/verbal_arithmetic.dart';
 import 'package:gc_wizard/tools/games/word_search/widget/word_search.dart';
 import 'package:gc_wizard/tools/games/wordoku/widget/wordoku_solver.dart';
@@ -439,12 +444,14 @@ import 'package:gc_wizard/tools/science_and_technology/ip_address/widget/ip_addr
 import 'package:gc_wizard/tools/science_and_technology/ip_address/widget/ip_address_minimumsubnet.dart';
 import 'package:gc_wizard/tools/science_and_technology/ip_codes/widget/ip_codes.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/e/widget/e.dart';
+import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/pau/widget/pau.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/phi/widget/phi.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/pi/widget/pi.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/silver_ratio/widget/silver_ratio.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt2/widget/sqrt2.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt3/widget/sqrt3.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt5/widget/sqrt5.dart';
+import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/tau/widget/tau.dart';
 import 'package:gc_wizard/tools/science_and_technology/kaprekar/widget/kaprekar.dart';
 import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_layout/widget/keyboard_layout.dart';
 import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart';
@@ -508,7 +515,6 @@ import 'package:gc_wizard/tools/science_and_technology/primes/primes_nearestprim
 import 'package:gc_wizard/tools/science_and_technology/primes/primes_nthprime/widget/primes_nthprime.dart';
 import 'package:gc_wizard/tools/science_and_technology/primes/primes_primeindex/widget/primes_primeindex.dart';
 import 'package:gc_wizard/tools/science_and_technology/projectiles/widget/projectiles.dart';
-import 'package:gc_wizard/tools/science_and_technology/punycode/widget/punycode.dart';
 import 'package:gc_wizard/tools/science_and_technology/quadratic_equation/widget/quadratic_equation.dart';
 import 'package:gc_wizard/tools/science_and_technology/recycling/widget/recycling.dart';
 import 'package:gc_wizard/tools/science_and_technology/regex/widget/regex.dart';
@@ -563,7 +569,6 @@ import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_words_list/
 import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_words_search/widget/vanity_words_search.dart';
 import 'package:gc_wizard/tools/science_and_technology/velocity_acceleration/widget/velocity_acceleration.dart';
 import 'package:gc_wizard/tools/science_and_technology/weather_symbols/widget/weather_symbols.dart';
-import 'package:gc_wizard/tools/science_and_technology/zalgo_text/widget/zalgo_text.dart';
 import 'package:gc_wizard/tools/symbol_tables/_common/widget/gcw_symbol_table_tool.dart';
 import 'package:gc_wizard/tools/symbol_tables/symbol_replacer/widget/symbol_replacer.dart';
 import 'package:gc_wizard/tools/symbol_tables/symbol_tables_examples_select/widget/symbol_tables_examples_select.dart';
@@ -1755,6 +1760,15 @@ void initializeRegistry(BuildContext context) {
     ], searchKeys: const [
       'paperformat',
     ]),
+    GCWTool(tool: const PauSelection(), id: 'pau_selection', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'pau',
+      'irrationalnumbers',
+    ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
     GCWTool(
         tool: const PeriodicTableSelection(),
         id: 'periodictable_selection',
@@ -1776,21 +1790,6 @@ void initializeRegistry(BuildContext context) {
       'music',
       'music_notes',
       'piano',
-    ]),
-    GCWTool(tool: const Postcode(), id: 'postcode', categories: const [
-      ToolCategory.SCIENCE_AND_TECHNOLOGY
-    ], searchKeys: const [
-      'postcode',
-      'barcodes',
-      'symbol_postcode01247',
-      'symbol_postcode8421',
-      'binary'
-    ], licenses: [
-      ToolLicenseOnlineArticle(
-          context: context,
-          author: 'de.wikipedia.org and contributors',
-          title: 'Zielcode',
-          sourceUrl: 'https://de.wikipedia.org/w/index.php?title=Zielcode&oldid=246247471')
     ]),
     GCWTool(tool: const PiSelection(), id: 'pi_selection', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
@@ -1846,6 +1845,21 @@ void initializeRegistry(BuildContext context) {
         day: 24,
       )
     ]),
+    GCWTool(tool: const Postcode(), id: 'postcode', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'postcode',
+      'barcodes',
+      'symbol_postcode01247',
+      'symbol_postcode8421',
+      'binary'
+    ], licenses: [
+      ToolLicenseOnlineArticle(
+          context: context,
+          author: 'de.wikipedia.org and contributors',
+          title: 'Zielcode',
+          sourceUrl: 'https://de.wikipedia.org/w/index.php?title=Zielcode&oldid=246247471')
+    ]),
     GCWTool(
         tool: const PredatorSelection(),
         id: 'predator_selection',
@@ -1881,7 +1895,7 @@ void initializeRegistry(BuildContext context) {
       'projectiles',
     ], licenses: []),
     GCWTool(tool: const Punycode(), id: 'punycode', categories: const [
-      ToolCategory.SCIENCE_AND_TECHNOLOGY
+      ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'punycode',
     ], licenses: [
@@ -2151,6 +2165,12 @@ void initializeRegistry(BuildContext context) {
         id: 'tapir',
         categories: const [ToolCategory.CRYPTOGRAPHY],
         searchKeys: const ['tapir', 'numbers']),
+    GCWTool(tool: const TauSelection(), id: 'tau_selection', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'tau',
+      'irrationalnumbers',
+    ], licenses: [stl._toolLicenseTauOEIS],),
     GCWTool(
         tool: const TelegraphSelection(),
         id: 'telegraph_selection',
@@ -2239,6 +2259,12 @@ void initializeRegistry(BuildContext context) {
                   'https://web.archive.org/web/20170504070744/https://www.sanfoundry.com/csharp-program-tower-of-hanoi/',
               licenseType: ToolLicenseType.FREE_TO_USE)
         ]),
+    GCWTool(tool: const TridokuSolver(), id: 'tridokusolver', categories: const [
+      ToolCategory.GAMES
+    ], searchKeys: const [
+      'games',
+      'games_tridokusolver',
+    ]),
     GCWTool(tool: const TTS(), id: 'tts', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
@@ -2405,7 +2431,7 @@ void initializeRegistry(BuildContext context) {
       'z22',
     ]),
     GCWTool(tool: const ZalgoText(), id: 'zalgo_text', categories: const [
-      ToolCategory.SCIENCE_AND_TECHNOLOGY
+      ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'zalgo_text',
     ]),
@@ -3232,6 +3258,16 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'color',
           'xkcd',
+        ], licenses: [
+          ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Randall Munroe (xkcd.com)',
+            title: 'XKCD RGB Colors',
+            licenseType: ToolLicenseType.PUBLIC_DOMAIN,
+            licenseUrl:
+              'https://web.archive.org/web/20260101000112/https://creativecommons.org/publicdomain/zero/1.0/',
+            sourceUrl:
+              'https://web.archive.org/web/20260702175112/https://xkcd.com/color/rgb.txt'),
         ]),
 
     //CombinatoricsSelection ***************************************************************************************
@@ -6772,6 +6808,41 @@ void initializeRegistry(BuildContext context) {
           'numbersequence_look_and_saynumbersselection'
         ]),
 
+    //PauSelection **********************************************************************************************
+    GCWTool(
+        tool: const PauNthDecimal(),
+        id: 'irrationalnumbers_nthdecimal',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'paunthdecimal',
+        ], licenses: [
+          stl._toolLicensePauXKCD,
+          stl._toolLicensePauSpektrum,
+        ]),
+    GCWTool(
+        tool: const PauDecimalRange(),
+        id: 'irrationalnumbers_decimalrange',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'paudecimalrange',
+        ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
+    GCWTool(
+        tool: const PauSearch(),
+        id: 'irrationalnumbers_search',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'pausearch',
+        ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
+
     //PeriodicTableSelection ***************************************************************************************
     GCWTool(
         tool: const PeriodicTable(),
@@ -6824,7 +6895,7 @@ void initializeRegistry(BuildContext context) {
           'phisearch',
         ]),
 
-    //Pi Selection **********************************************************************************************
+    //PiSelection **********************************************************************************************
     GCWTool(
         tool: const PiNthDecimal(),
         id: 'irrationalnumbers_nthdecimal',
@@ -8909,6 +8980,22 @@ void initializeRegistry(BuildContext context) {
               sourceUrl:
                   'https://web.archive.org/web/20240730050939/https://fontstruct.com/fontstructions/show/677781/gnommish_31',
               licenseType: ToolLicenseType.CCBYSA3)
+        ]),
+    GCWSymbolTableTool(
+        symbolKey: 'gorn',
+        symbolSearchStrings: const [
+          'symbol_gorn',
+          'morse',
+        ],
+        licenses: [
+          ToolLicenseFont(
+              context: context,
+              author: 'Memory Alpha Fandom TV Community.',
+              title: 'Gorn',
+              sourceUrl:
+              //TODO Webarchive
+              'https://memory-alpha.fandom.com/wiki/Gorn#Technology',
+              licenseType: ToolLicenseType.CCBYNC40)
         ]),
     GCWSymbolTableTool(symbolKey: 'greek_numerals', symbolSearchStrings: const [
       'symbol_greek_numerals',
@@ -11627,6 +11714,32 @@ void initializeRegistry(BuildContext context) {
           licenseType: ToolLicenseType.CCBYSA4)
     ]),
 
+    //TauSelection **********************************************************************************************
+    GCWTool(
+        tool: const TauNthDecimal(),
+        id: 'irrationalnumbers_nthdecimal',
+        id_prefix: 'tau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'taunthdecimal',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+    GCWTool(
+        tool: const TauDecimalRange(),
+        id: 'irrationalnumbers_decimalrange',
+        id_prefix: 'pi_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'taudecimalrange',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+    GCWTool(
+        tool: const TauSearch(),
+        id: 'irrationalnumbers_search',
+        id_prefix: 'tau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'tausearch',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+
     // TelegraphSelection *********************************************************************************************
     GCWTool(
         tool: const ChappeTelegraph(),
@@ -12141,6 +12254,15 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20240722202351/https://github.com/WFoundation/WF.Compiler',
           licenseType: ToolLicenseType.GITHUB_DEFAULT),
+      ToolLicensePortedCode(
+          context: context,
+          author: 'Hans Wessels',
+          title: 'unluac',
+          //TODO save to webarchive
+          sourceUrl:
+          'https://github.com/HansWessels/unluac',
+          licenseUrl: 'https://github.com/HansWessels/unluac?tab=License-1-ov-file',
+          licenseType: ToolLicenseType.FREE_TO_USE),
     ]),
     //UrwigoHashBreaker already inserted in section "Hashes"
     GCWTool(
