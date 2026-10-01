@@ -1,6 +1,5 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
-/// `void genColorPalette(jab_int32 color_number, jab_byte* palette)`
 void _genColorPalette(int colorNumber, Uint8List palette) {
   if (colorNumber < 8) return;
 
@@ -44,7 +43,6 @@ void _genColorPalette(int colorNumber, Uint8List palette) {
   }
 }
 
-/// `void setDefaultPalette(jab_int32 color_number, jab_byte* palette)`
 void _setDefaultPalette(int colorNumber, Uint8List palette) {
   if (colorNumber == 4) {
     // black 000 für 00
@@ -64,14 +62,12 @@ void _setDefaultPalette(int colorNumber, Uint8List palette) {
   }
 }
 
-/// `void setDefaultEccLevels(jab_int32 symbol_number, jab_byte* ecc_levels)`
 void _setDefaultEccLevels(int symbolNumber, Uint8List eccLevels) {
   for (int i = 0; i < symbolNumber; i++) {
     eccLevels[i] = 0;
   }
 }
 
-/// `void convert_dec_to_bin(jab_int32 dec, jab_char* bin, jab_int32 start_position, jab_int32 length)`
 void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
   int dec = decIn;
   if (dec < 0) dec += 256;
@@ -81,7 +77,6 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
   }
 }
 
-/// `jab_encode* createEncode(jab_int32 color_number, jab_int32 symbol_number)`
 _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   int colorNumber = colorNumberIn;
   int symbolNumber = symbolNumberIn;
@@ -115,15 +110,6 @@ _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   return enc;
 }
 
-/// `jab_int32* analyzeInputData(jab_data* input, jab_int32* encoded_length)`
-///
-/// Ermittelt die optimale Encoding-Mode-Sequenz für [input] (dynamische
-/// Programmierung über die 14 Zustände: 7 Latch-Modi + 7 Shift-Modi).
-/// Gibt `null` zurück, wenn im Original `NULL` zurückgegeben würde
-/// (interner Fehlerfall, sollte bei validen Eingaben nicht auftreten).
-///
-/// [encodedLength] wird als 1-elementige Liste übergeben (Out-Parameter,
-/// entspricht `jab_int32* encoded_length` im Original).
 List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   int encodeSeqLength = _encMax;
 
@@ -340,14 +326,10 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   return encodeSeq.toList();
 }
 
-/// Hilfsfunktion nur für den (seltenen) `j==13`-Zweig oben, in dem im
-/// Original derselbe Ausdruck sowohl gelesen als auch neu zugewiesen wird –
-/// als eigene Funktion, um den Zuweisungsausdruck lesbar zu halten.
 void _curr_seq_len_set(Int32List arr, int idx, int value) {
   arr[idx] = value;
 }
 
-/// `jab_boolean isDefaultMode(jab_encode* enc)`
 bool _isDefaultMode(_JabEncode enc) {
   if (enc.colorNumber == 8 &&
       (enc.symbolEccLevels[0] == 0 || enc.symbolEccLevels[0] == _defaultEccLevel)) {
@@ -360,7 +342,6 @@ const int _masterMetadataPart1Length = 6;
 const int _masterMetadataPart2Length = 38;
 const int _masterMetadataPart1ModuleNumber = 4;
 
-/// `jab_int32 getMetadataLength(jab_encode* enc, jab_int32 index)`
 int _getMetadataLength(_JabEncode enc, int index) {
   int length = 0;
   if (index == 0) {
@@ -384,7 +365,6 @@ int _getMetadataLength(_JabEncode enc, int index) {
   return length;
 }
 
-/// `jab_int32 getSymbolCapacity(jab_encode* enc, jab_int32 index)`
 int _getSymbolCapacity(_JabEncode enc, int index) {
   final int nbModulesFp = index == 0 ? 4 * 17 : 4 * 7;
   final int nbModulesPalette = enc.colorNumber > 64
@@ -433,10 +413,6 @@ void _getOptimalECC(int capacity, int netDataLength, List<int> wcwr) {
   }
 }
 
-/// `jab_data* encodeData(jab_data* data, jab_int32 encoded_length, jab_int32* encode_seq)`
-///
-/// [encodeSeq] wird wie im Original streckenweise selbst modifiziert
-/// (Shift-back-Logik) – daher als veränderliche `List<int>` übergeben.
 _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   final encodedData = Uint8List(encodedLength);
 
@@ -581,7 +557,6 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   return _JabData(encodedLength, encodedData);
 }
 
-/// `jab_boolean encodeMasterMetadata(jab_encode* enc)`
 bool _encodeMasterMetadata(_JabEncode enc) {
   const partILength = _masterMetadataPart1Length ~/ 2;
   const partIILength = _masterMetadataPart2Length ~/ 2;
@@ -618,7 +593,6 @@ bool _encodeMasterMetadata(_JabEncode enc) {
   return true;
 }
 
-/// `jab_boolean updateMasterMetadataPartII(jab_encode* enc, jab_int32 mask_ref)`
 bool _updateMasterMetadataPartII(_JabEncode enc, int maskRef) {
   const partIILength = _masterMetadataPart2Length ~/ 2;
   final partII = Uint8List(partIILength);
@@ -674,7 +648,6 @@ void _getNextMetadataModuleInMaster(
   }
 }
 
-/// `void placeMasterMetadataPartII(jab_encode* enc)`
 void _placeMasterMetadataPartII(_JabEncode enc) {
   final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).round();
   final xy = [_masterMetadataX, _masterMetadataY];
@@ -716,7 +689,6 @@ void _placeMasterMetadataPartII(_JabEncode enc) {
   }
 }
 
-/// `void getColorPaletteIndex(jab_byte* index, jab_int32 index_size, jab_int32 color_number)`
 Uint8List _getColorPaletteIndex(int indexSize, int colorNumber) {
   final index = Uint8List(indexSize);
   for (int i = 0; i < indexSize; i++) {
@@ -758,7 +730,6 @@ Uint8List _getColorPaletteIndex(int indexSize, int colorNumber) {
   return index;
 }
 
-/// `jab_boolean createMatrix(jab_encode* enc, jab_int32 index, jab_data* ecc_encoded_data)`
 bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final symbol = enc.symbols[index];
   final width = symbol.sideSize.x;
@@ -1040,7 +1011,6 @@ bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   return true;
 }
 
-/// `void swap_symbols(jab_encode* enc, jab_int32 index1, jab_int32 index2)`
 void _swapSymbols(_JabEncode enc, int index1, int index2) {
   final tmpPos = enc.symbolPositions[index1];
   enc.symbolPositions[index1] = enc.symbolPositions[index2];
@@ -1062,7 +1032,6 @@ void _swapSymbols(_JabEncode enc, int index1, int index2) {
   enc.symbols[index2] = s;
 }
 
-/// `jab_boolean assignDockedSymbols(jab_encode* enc)`
 bool _assignDockedSymbols(_JabEncode enc) {
   for (int i = 0; i < enc.symbolNumber; i++) {
     enc.symbols[i].host = -1;
@@ -1135,7 +1104,6 @@ bool _assignDockedSymbols(_JabEncode enc) {
   return true;
 }
 
-/// `jab_code* getCodePara(jab_encode* enc)`
 _JabCode? _getCodePara(_JabEncode enc) {
   final cp = _JabCode();
 
@@ -1192,7 +1160,6 @@ _JabCode? _getCodePara(_JabEncode enc) {
   return cp;
 }
 
-/// `jab_boolean createBitmap(jab_encode* enc, jab_code* cp)`
 bool _createBitmap(_JabEncode enc, _JabCode cp) {
   final width = cp.dimension * cp.codeSize.x;
   final height = cp.dimension * cp.codeSize.y;
@@ -1238,7 +1205,6 @@ bool _createBitmap(_JabEncode enc, _JabCode cp) {
   return true;
 }
 
-/// `jab_boolean checkDockedSymbolSize(jab_encode* enc)`
 bool _checkDockedSymbolSize(_JabEncode enc) {
   for (int i = 0; i < enc.symbolNumber; i++) {
     for (int j = 0; j < 4; j++) {
@@ -1263,7 +1229,6 @@ bool _checkDockedSymbolSize(_JabEncode enc) {
   return true;
 }
 
-/// `jab_boolean setMasterSymbolVersion(jab_encode *enc, jab_data* encoded_data)`
 bool _setMasterSymbolVersion(_JabEncode enc, _JabData encodedData) {
   final netDataLength = encodedData.length;
   final payloadLength = netDataLength + 5;
@@ -1297,7 +1262,6 @@ bool _setMasterSymbolVersion(_JabEncode enc, _JabData encodedData) {
   return true;
 }
 
-/// `jab_boolean addE2SlaveMetadata(jab_symbol* slave)`
 bool _addE2SlaveMetadata(_JabSymbol slave) {
   final oldMetadataLength = slave.metadata!.length;
   final newMetadataLength = oldMetadataLength + 6;
@@ -1314,7 +1278,6 @@ bool _addE2SlaveMetadata(_JabSymbol slave) {
   return true;
 }
 
-/// `void updateSlaveMetadataE(jab_encode* enc, jab_int32 host_index, jab_int32 slave_index)`
 void _updateSlaveMetadataE(_JabEncode enc, int hostIndex, int slaveIndex) {
   final host = enc.symbols[hostIndex];
   final slave = enc.symbols[slaveIndex];
@@ -1354,7 +1317,6 @@ void _updateSlaveMetadataE(_JabEncode enc, int hostIndex, int slaveIndex) {
   }
 }
 
-/// `jab_boolean fitDataIntoSymbols(jab_encode* enc, jab_data* encoded_data)`
 bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
   final capacity = List<int>.filled(enc.symbolNumber, 0);
   final netCapacity = List<int>.filled(enc.symbolNumber, 0);
@@ -1455,7 +1417,6 @@ bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
   return true;
 }
 
-/// `jab_boolean InitSymbols(jab_encode* enc)`
 bool _initSymbols(_JabEncode enc) {
   if (enc.symbolNumber > 1) {
     for (int i = 0; i < enc.symbolNumber; i++) {
@@ -1517,7 +1478,6 @@ bool _initSymbols(_JabEncode enc) {
   return true;
 }
 
-/// `jab_boolean setSlaveMetadata(jab_encode* enc)`
 bool _setSlaveMetadata(_JabEncode enc) {
   for (int i = 1; i < enc.symbolNumber; i++) {
     int ss, se, v = 0, e1 = 0, e2 = 0;
@@ -1561,9 +1521,6 @@ bool _setSlaveMetadata(_JabEncode enc) {
   return true;
 }
 
-/// `jab_int32 generateJABCode(jab_encode* enc, jab_data* data)`
-/// Rückgabe: 0 = Erfolg, 1 = interner Fehler, 2 = keine Eingabedaten,
-/// 3 = ungültige Symbolversion/-position, 4 = Eingabedaten zu lang.
 _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
   if (data.length == 0) {
     return _EncodeResult.NoInputData; // "No input data specified!"
