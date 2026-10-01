@@ -2,7 +2,6 @@ part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart
 
 double _dist(double x1, double y1, double x2, double y2) => sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
 
-/// `void copyAndInterpolateSubblockFrom16To32(...)`
 void _copyAndInterpolateSubblockFrom16To32(Uint8List palette, int dstOffset, int srcOffset) {
   palette.setRange(dstOffset + 84, dstOffset + 84 + 12, palette, srcOffset + 36);
   palette.setRange(dstOffset + 60, dstOffset + 60 + 12, palette, srcOffset + 24);
@@ -25,7 +24,6 @@ void _copyAndInterpolateSubblockFrom16To32(Uint8List palette, int dstOffset, int
   }
 }
 
-/// `void interpolatePalette(jab_byte* palette, jab_int32 color_number)`
 void _interpolatePalette(Uint8List palette, int colorNumber) {
   for (int i = 0; i < _colorPaletteNumber; i++) {
     final offset = colorNumber * 3 * i;
@@ -74,9 +72,7 @@ void _interpolatePalette(Uint8List palette, int colorNumber) {
   }
 }
 
-/// `void writeColorPalette(...)`
-void _writeColorPalette(
-    _JabBitmap matrix, _JabDecodedSymbol symbol, int pIndex, int colorIndex, int x, int y) {
+void _writeColorPalette(_JabBitmap matrix, _JabDecodedSymbol symbol, int pIndex, int colorIndex, int x, int y) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   final mtxBytesPerPixel = matrix.bitsPerPixel ~/ 8;
   final mtxBytesPerRow = matrix.width * mtxBytesPerPixel;
@@ -88,7 +84,6 @@ void _writeColorPalette(
   symbol.palette![paletteOffset + colorIndex * 3 + 2] = matrix.pixel[mtxOffset + 2];
 }
 
-/// `void getColorPalettePosInFP(...)` – Rückgabe `[p1, p2]`.
 List<_JabVector2d> getColorPalettePosInFP(int pIndex, int matrixWidth, int matrixHeight) {
   late _JabVector2d p1, p2;
   switch (pIndex) {
@@ -113,9 +108,6 @@ List<_JabVector2d> getColorPalettePosInFP(int pIndex, int matrixWidth, int matri
   return [p1, p2];
 }
 
-/// `jab_int32 readColorPaletteInMaster(...)`
-/// [xy] ist der veränderliche Out-Parameter `[x, y]`, [moduleCountRef]
-/// ein 1-elementiges Out-Array für `module_count`.
 bool _readColorPaletteInMaster(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     List<int> moduleCountRef, List<int> xy) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
@@ -165,7 +157,6 @@ bool _readColorPaletteInMaster(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint
   return true;
 }
 
-/// `jab_int32 readColorPaletteInSlave(...)`
 bool _readColorPaletteInSlave(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
   symbol.palette = Uint8List(colorNumber * 3 * _colorPaletteNumber);
@@ -181,11 +172,10 @@ bool _readColorPaletteInSlave(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8
 
   int colorCounter = 2;
   while (colorCounter < min(colorNumber, 64)) {
-    int px, py;
     final pos = _slavePalettePosition[colorCounter - 2];
 
-    px = pos.x;
-    py = pos.y;
+    int px = pos.x;
+    int py = pos.y;
     colorIndex = _slavePalettePlacementIndex[colorCounter] % colorNumber;
     _writeColorPalette(matrix, symbol, 0, colorIndex, px, py);
     dataMap[py * matrix.width + px] = 1;
@@ -217,7 +207,6 @@ bool _readColorPaletteInSlave(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8
   return true;
 }
 
-/// `jab_int32 getNearestPalette(...)`
 int _getNearestPalette(_JabBitmap matrix, int x, int y) {
   final px = List<int>.filled(_colorPaletteNumber, 0);
   final py = List<int>.filled(_colorPaletteNumber, 0);
@@ -242,7 +231,6 @@ int _getNearestPalette(_JabBitmap matrix, int x, int y) {
   return pIndex;
 }
 
-/// `jab_byte decodeModuleHD(...)`
 int _decodeModuleHD(_JabBitmap matrix, Uint8List? palette, int colorNumber,
     Float64List? normPalette, List<double> palThs, int x, int y) {
   final pIndex = _getNearestPalette(matrix, x, y);
@@ -306,7 +294,6 @@ int _decodeModuleHD(_JabBitmap matrix, Uint8List? palette, int colorNumber,
   return index1;
 }
 
-/// `jab_byte decodeModuleNc(jab_byte* rgb)`
 int _decodeModuleNc(List<int> rgb) {
   const thsBlack = 80;
   const thsStd = 0.08;
@@ -331,7 +318,6 @@ int _decodeModuleNc(List<int> rgb) {
   return (bits[0] << 2) + (bits[1] << 1) + bits[2];
 }
 
-/// `void getPaletteThreshold(...)`
 List<double> _getPaletteThreshold(Uint8List palette, int paletteOffset, int colorNumber) {
   final ths = [0.0, 0.0, 0.0];
   int p(int i) => palette[paletteOffset + i];
@@ -359,8 +345,6 @@ List<double> _getPaletteThreshold(Uint8List palette, int paletteOffset, int colo
   return ths;
 }
 
-/// `jab_int32 decodeSlaveMetadata(...)`
-/// Gibt die gelesene Bitlänge zurück, oder [_decodeMetadataFailed].
 ({bool Success, int ReadBitLength}) _decodeSlaveMetadata(
     _JabDecodedSymbol hostSymbol, int dockedPosition, _JabData data, int offset) {
   hostSymbol.slaveMetadata[dockedPosition].nc = hostSymbol.metadata.nc;
@@ -416,7 +400,6 @@ List<double> _getPaletteThreshold(Uint8List palette, int paletteOffset, int colo
   return (Success: offset - index > 0, ReadBitLength: offset - index);
 }
 
-/// `jab_byte decodeNcModuleColor(...)`
 int _decodeNcModuleColor(int module1Color, int module2Color) {
   for (int i = 0; i < 8; i++) {
     if (module1Color == _ncColorEncodeTable[i][0] && module2Color == _ncColorEncodeTable[i][1]) {
@@ -426,8 +409,6 @@ int _decodeNcModuleColor(int module1Color, int module2Color) {
   return 8;
 }
 
-/// `jab_int32 decodeMasterMetadataPartI(...)`
-/// [moduleCountRef] 1-elementiges Out-Array, [xy] `[x, y]`.
 _Status _decodeMasterMetadataPartI(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     List<int> moduleCountRef, List<int> xy) {
   final moduleColor = List<int>.filled(_masterMetadataPart1ModuleNumber, 0);
@@ -478,7 +459,6 @@ _Status _decodeMasterMetadataPartI(_JabBitmap matrix, _JabDecodedSymbol symbol, 
   return _Status.Success;
 }
 
-/// `jab_int32 decodeMasterMetadataPartII(...)`
 _Status _decodeMasterMetadataPartII(
     _JabBitmap matrix,
     _JabDecodedSymbol symbol,
@@ -557,7 +537,6 @@ _Status _decodeMasterMetadataPartII(
   return _Status.Success;
 }
 
-/// `jab_data* readRawModuleData(...)`
 _JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     Float64List normPalette, List<double> palThs) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();
@@ -577,7 +556,6 @@ _JabData _readRawModuleData(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8Li
   return _JabData(moduleCount, data);
 }
 
-/// `jab_data* rawModuleData2RawData(...)`
 _JabData _rawModuleData2RawData(_JabData rawModuleData, int bitsPerModule) {
   final rawData = Uint8List(rawModuleData.length * bitsPerModule);
   for (int i = 0; i < rawModuleData.length; i++) {
@@ -589,7 +567,6 @@ _JabData _rawModuleData2RawData(_JabData rawModuleData, int bitsPerModule) {
   return _JabData(rawModuleData.length * bitsPerModule, rawData);
 }
 
-/// `void fillDataMap(...)`
 void _fillDataMap(Uint8List dataMap, int width, int height, int type) {
   final sideVerXIndex = _size2version(width) - 1;
   final sideVerYIndex = _size2version(height) - 1;
@@ -654,7 +631,6 @@ void _fillDataMap(Uint8List dataMap, int width, int height, int type) {
   }
 }
 
-/// `void loadDefaultMasterMetadata(...)`
 void _loadDefaultMasterMetadata(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   symbol.metadata.defaultMode = true;
   symbol.metadata.nc = _defaultModuleColorMode;
@@ -666,7 +642,6 @@ void _loadDefaultMasterMetadata(_JabBitmap matrix, _JabDecodedSymbol symbol) {
       _JabVector2d(_size2version(matrix.width), _size2version(matrix.height));
 }
 
-/// `void normalizeColorPalette(...)`
 Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {
   final normPalette = Float64List(colorNumber * 4 * _colorPaletteNumber);
   for (int i = 0; i < colorNumber * _colorPaletteNumber; i++) {
@@ -681,7 +656,6 @@ Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {
   return normPalette;
 }
 
-/// `jab_int32 decodeSymbol(...)`
 _Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap,
     Float64List normPalette, List<double> palThs, int type) {
   _fillDataMap(dataMap, matrix.width, matrix.height, type);
@@ -735,7 +709,6 @@ _Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dat
   return _Status.Success;
 }
 
-/// `jab_int32 decodeMaster(jab_bitmap* matrix, jab_decoded_symbol* symbol)`
 _Status _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   final dataMap = Uint8List(matrix.width * matrix.height);
 
@@ -781,7 +754,6 @@ _Status _decodeMaster(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   return _decodeSymbol(matrix, symbol, dataMap, normPalette, palThs, 0);
 }
 
-/// `jab_int32 decodeSlave(jab_bitmap* matrix, jab_decoded_symbol* symbol)`
 _Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   final dataMap = Uint8List(matrix.width * matrix.height);
 
@@ -803,7 +775,6 @@ _Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   return _decodeSymbol(matrix, symbol, dataMap, normPalette, palThs, 1);
 }
 
-/// `jab_int32 readData(...)` – Rückgabe `[gelesene Länge, Wert]`.
 ({int Length, int Value}) _readData(_JabData data, int start, int length) {
   int i;
   int val = 0;
@@ -813,7 +784,6 @@ _Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   return (Length: i - start, Value: val);
 }
 
-/// `jab_data* decodeData(jab_data* bits)`
 _JabData? _decodeData(_JabData bits) {
   final decodedBytes = Uint8List(bits.length);
 

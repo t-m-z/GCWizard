@@ -4,7 +4,6 @@ const int _maxModules = 145;
 const int _maxSymbolRows = 3;
 const int _maxFinderPatterns = 500;
 
-/// jab_detect_mode
 class _JabDetectMode {
 // ignore: unused_field
   static const int quick = 0;
@@ -13,7 +12,6 @@ class _JabDetectMode {
   static const int intensive = 2;
 }
 
-/// `jab_finder_pattern` / `jab_alignment_pattern`
 class _JabFinderPattern {
   int type = 0;
   double moduleSize = 0;
@@ -34,8 +32,6 @@ class _JabFinderPattern {
 
 typedef _JabAlignmentPattern = _JabFinderPattern;
 
-/// `jab_boolean checkPatternCross(...)` – [moduleSize] Out-Wert über
-/// Rückgabe `[success, moduleSize]`.
 ({bool Success, double ModuleSize}) _checkPatternCross(List<int> stateCount) {
   const layerNumber = 3;
   int insideLayerSize = 0;
@@ -57,15 +53,12 @@ typedef _JabAlignmentPattern = _JabFinderPattern;
   return (Success: sizeCondition, ModuleSize: layerSize);
 }
 
-/// `jab_boolean checkModuleSize2(...)`
 bool _checkModuleSize2(double size1, double size2) {
   final mean = (size1 + size2) / 2.0;
   final tolerance = mean / 2.5;
   return (mean - size1).abs() < tolerance && (mean - size2).abs() < tolerance;
 }
 
-/// `jab_boolean seekPattern(...)`
-/// Rückgabe: `[success, start, end, center, moduleSize, skip]`.
 ({bool Success, int Start, int End, double Center, double ModuleSize, int? Skip}) _seekPattern(
     _JabBitmap ch, int row, int col, int startIn, int endIn) {
   const stateNumber = 5;
@@ -152,8 +145,6 @@ bool _checkModuleSize2(double size1, double size2) {
   return (Success: false, Start: start, End: end, Center: center, ModuleSize: moduleSize, Skip: skip);
 }
 
-/// `jab_boolean seekPatternHorizontal(...)`
-/// Rückgabe: `[success, startx, endx, centerx, moduleSize, skip]`.
 ({bool Success, int StartX, int EndX, double CenterX, double ModuleSize, int? Skip}) _seekPatternHorizontal(
     List<int> row, int startxIn, int endxIn) {
   const stateNumber = 5;
@@ -229,8 +220,6 @@ bool _checkModuleSize2(double size1, double size2) {
   return (Success: false, StartX: startx, EndX: endx, CenterX: centerx, ModuleSize: moduleSize, Skip: skip);
 }
 
-/// `jab_int32 crossCheckPatternDiagonal(...)`
-/// Rückgabe: `[dcc, centerx, centery, moduleSize, dir]`.
 ({double CenterX, double CenterY, double ModuleSize, int Dir, int Dcc}) _crossCheckPatternDiagonal(
     _JabBitmap image, int type, double moduleSizeMax, double centerxIn, double centeryIn, int dirIn, bool bothDir) {
   const stateNumber = 5;
@@ -378,8 +367,6 @@ bool _checkModuleSize2(double size1, double size2) {
   return (CenterX: centerx, CenterY: centery, ModuleSize: moduleSize, Dir: dir, Dcc: dcc);
 }
 
-/// `jab_boolean crossCheckPatternVertical(...)`
-/// Rückgabe `[success, centery, moduleSize]`.
 ({bool Success, double CenterY, double ModuleSize}) _crossCheckPatternVertical(
     _JabBitmap image, double moduleSizeMax, double centerx, double centeryIn) {
   const stateNumber = 5;
@@ -441,8 +428,6 @@ bool _checkModuleSize2(double size1, double size2) {
   return (Success: false, CenterY: centery, ModuleSize: chk.ModuleSize);
 }
 
-/// `jab_boolean crossCheckPatternHorizontal(...)`
-/// Rückgabe `[success, centerx, moduleSize]`.
 ({bool Success, double CenterX, double ModuleSize}) _crossCheckPatternHorizontal(
     _JabBitmap image, double moduleSizeMax, double centerxIn, double centery) {
   const stateNumber = 5;
@@ -502,7 +487,6 @@ bool _checkModuleSize2(double size1, double size2) {
   return (Success: false, CenterX: centerx, ModuleSize: chk.ModuleSize);
 }
 
-/// `jab_boolean crossCheckColor(...)`
 bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNumber, int centerx,
     int centery, int dir) {
   const tolerance = 3;
@@ -566,8 +550,7 @@ bool _crossCheckColor(_JabBitmap image, int color, int moduleSize, int moduleNum
   }
 }
 
-/// `jab_boolean crossCheckPatternCh(...)`
-/// Rückgabe: `[success, moduleSize, centerx, centery, dir, dcc]`.
+
 ({bool Success, double ModuleSize, double CenterX, double CenterY, int Dir, int Dcc}) _crossCheckPatternCh(
     _JabBitmap ch, int type, int hV, double moduleSizeMax, double centerxIn, double centeryIn, int dirIn) {
   double moduleSizeV = 0.0, moduleSizeH = 0.0;
