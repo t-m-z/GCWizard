@@ -1,28 +1,10 @@
-/// 1:1-Portierung von `ldpc.c` / `ldpc.h`.
-///
-/// Bit-gepackte Matrizen werden wie im Original als flache Int32-Arrays
-/// gehalten (ein Int32 = 32 Bits, MSB-first: Bit 0 der Zeile steht im
-/// höchstwertigsten Bit). `Int32List` in Dart hat exakt die Wrap-around-
-/// Semantik von `int32_t` in C, wodurch sich die Original-Bit-Tricks 1:1
-/// übertragen lassen.
-///
-/// Nicht portiert: `decodeMessageILL` – im Original toter Code, wird
-/// nirgends aufgerufen (per grep über den gesamten Quellbaum bestätigt).
-///
-/// Einzige bewusste Abweichung: In `decodeMessage()` nutzt das Original bei
-/// Länge < 36 ein ungeseedetes `rand()` zur zufälligen Auswahl unter
-/// gleich-wahrscheinlichen Bit-Kandidaten (reine Tie-Breaking-Heuristik ohne
-/// Einfluss auf Korrektheit). Dafür wird hier `dart:math`s `Random()`
-/// verwendet.
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
 
 const int _lpdcMetadataSeed = 38545;
 const int _lpdcMessageSeed = 785465;
-//const int _uint32Max = 4294967295;
 
 int _ceilDiv(int a, int b) => (a + b - 1) ~/ b;
 
-/// `jab_int32 *createMatrixA(jab_int32 wc, jab_int32 wr, jab_int32 capacity)`
 Int32List _createMatrixA(int wc, int wr, int capacity) {
   final int nbPcb = wr < 4 ? capacity ~/ 2 : capacity ~/ wr * wc;
   final int effwidth = _ceilDiv(capacity, 32) * 32;
@@ -57,7 +39,6 @@ Int32List _createMatrixA(int wc, int wr, int capacity) {
   return matrixA;
 }
 
-/// `jab_int32 *createMetadataMatrixA(jab_int32 wc, jab_int32 capacity)`
 Int32List _createMetadataMatrixA(int wc, int capacity) {
   final int nbPcb = capacity ~/ 2;
   final int offset = _ceilDiv(capacity, 32);
@@ -81,8 +62,6 @@ Int32List _createMetadataMatrixA(int wc, int capacity) {
   return matrixA;
 }
 
-/// `jab_int32 GaussJordan(...)` – arbeitet in-place auf [matrixA] wie im
-/// Original und gibt den Matrix-Rang zurück.
 int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
   final int nbPcb = wr < 4 ? capacity ~/ 2 : capacity ~/ wr * wc;
   final int offset = _ceilDiv(capacity, 32);
@@ -186,9 +165,7 @@ int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
   return matrixRank;
 }
 
-/// Gemeinsame Spalten-Swap-Logik aus `GaussJordan`.
-void _swapColumns(
-    Int32List m, Int32List swapCol, int loop, int nbPcb, int offset) {
+void _swapColumns(Int32List m, Int32List swapCol, int loop, int nbPcb, int offset) {
   for (int i = 0; i < loop; i++) {
     final colA = swapCol[2 * i];
     final colB = swapCol[2 * i + 1];
@@ -209,7 +186,6 @@ void _setBit(Int32List arr, int wordIndex, int bitPos, int value) {
   }
 }
 
-/// `jab_int32 *createGeneratorMatrix(jab_int32* matrixA, jab_int32 capacity, jab_int32 Pn)`
 Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
   final int effwidth = _ceilDiv(Pn, 32) * 32;
   final int offset = _ceilDiv(Pn, 32);
@@ -240,7 +216,6 @@ Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
   return g;
 }
 
-/// `jab_data *encodeLDPC(jab_data* data, jab_int32* coderate_params)`
 _JabData _encodeLDPC(_JabData data, List<int> coderateParams) {
   int matrixRank = 0;
   final wc = coderateParams[0];
@@ -322,8 +297,6 @@ _JabData _encodeLDPC(_JabData data, List<int> coderateParams) {
   return _JabData(Pg, eccData);
 }
 
-/// `jab_int32 decodeMessage(...)` – Iterative Hard-Decision-Fehlerkorrektur.
-/// Modifiziert [data] in-place. Gibt `is_correct` zurück.
 bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
     int maxIter, int startPos) {
   final maxVal = Int32List(length);
@@ -373,11 +346,9 @@ bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
     if (max > 0) {
       isCorrect = false;
       if (length < 36) {
-        final randTmp =
-            (rnd.nextDouble() * counter).toInt().clamp(0, counter - 1);
+        final randTmp = (rnd.nextDouble() * counter).toInt().clamp(0, counter - 1);
         prevIndex[0] = startPos + equalMax[randTmp];
-        data[startPos + equalMax[randTmp]] =
-            (data[startPos + equalMax[randTmp]] + 1) % 2;
+        data[startPos + equalMax[randTmp]] = (data[startPos + equalMax[randTmp]] + 1) % 2;
         prevCount = 1;
       } else {
         for (int j = 0; j < counter; j++) {
@@ -399,9 +370,6 @@ bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
   return isCorrect;
 }
 
-/// `jab_int32 decodeLDPChd(jab_byte* data, jab_int32 length, jab_int32 wc, jab_int32 wr)`
-/// Modifiziert [data] in-place, gibt die dekodierte Datenlänge zurück
-/// (0 = Fehler).
 int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   int wc = wcIn;
   const maxIter = 25;
@@ -501,10 +469,8 @@ int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   return Pn;
 }
 
-/// `jab_int32 decodeMessageBP(...)` – Belief-Propagation (Log-Domain).
-/// Modifiziert [dec] in-place ab `startPos`. Gibt `is_correct` zurück.
 bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
-    int checkbits, int height, int maxIter, int startPos, Uint8List dec) {
+ int checkbits, int height, int maxIter, int startPos, Uint8List dec) {
   final lambda = Float64List(length);
   final oldNuRow = Float64List(height);
   final nu = Float64List(length * height);
@@ -611,8 +577,6 @@ bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
 
 double _tanh(double x) => exp(2 * x).isInfinite ? 1.0 : (exp(2 * x) - 1) / (exp(2 * x) + 1);
 
-/// `jab_int32 decodeLDPC(jab_float* enc, jab_int32 length, jab_int32 wc, jab_int32 wr, jab_byte* dec)`
-/// Modifiziert [dec] in-place, gibt die dekodierte Länge zurück (0 = Fehler).
 int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
   int wc = wcIn;
   const maxIter = 25;
@@ -685,8 +649,7 @@ int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
     if (!isCorrect) {
       final startPos = iter * oldPgSub;
       final height = wr < 4 ? curPgSub ~/ 2 : curPgSub ~/ wr * wc;
-      isCorrect = _decodeMessageBP(
-          enc, curMatrix, curPgSub, curRank, height, maxIter, startPos, dec);
+      isCorrect = _decodeMessageBP(enc, curMatrix, curPgSub, curRank, height, maxIter, startPos, dec);
       isCorrect = true;
       for (int i = 0; i < curRank; i++) {
         int temp = 0;
