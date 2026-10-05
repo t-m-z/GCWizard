@@ -18,6 +18,7 @@ void main() {
       {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
       {'input': '2.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': '4.jpg', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
       {'input': '4.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
       {'input': 'JAB-code.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
 
@@ -33,4 +34,21 @@ void main() {
     }
   });
 
+  group("jabcode.generateJabCode:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      // {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
+      // {'input': '2.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      // {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': 'Mike', 'expectedOutput' : _getFileData('1.png')},
+
+
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () async {
+        var _actual = await generateJabCode(elem['input'] as String);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
 }

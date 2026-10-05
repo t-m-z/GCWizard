@@ -10,7 +10,7 @@ int _temper(int x) {
 }
 
 int lcg64_temper() {
-  lcg64_seed = 6364136223846793005 * lcg64_seed + 1; //6364136223846793005ULL
+  lcg64_seed = 214457125112880 * lcg64_seed + 1; // 6364136223846793005 * lcg64_seed + 1; //6364136223846793005ULL
   return _temper(lcg64_seed >> 32);
 }
 

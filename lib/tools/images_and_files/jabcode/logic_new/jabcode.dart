@@ -88,13 +88,18 @@ _JabBitmap? readImage(Uint8List image) {
   if (_image == null) {
     return null;
   }
+  if (_image.data!.numChannels != 4) {
+    _image = _image.convert(numChannels: 4);
+  }
+
   var bitmap = _JabBitmap(
-  width: _image.width,
-  height: _image.height,
-  pixel: _image.getBytes(),
-  bitsPerChannel: _image.bitsPerChannel,
-  channelCount: _image.numChannels,
-  bitsPerPixel: _image.bitsPerChannel * _image.numChannels);
+    width: _image.data!.width,
+    height: _image.data!.height,
+    pixel: _image.data!.getBytes(),
+    bitsPerChannel: _image.data!.bitsPerChannel,
+    channelCount: _image.data!.numChannels,
+    bitsPerPixel: _image.data!.bitsPerChannel * _image.data!.numChannels
+  );
 
   return bitmap;
 }

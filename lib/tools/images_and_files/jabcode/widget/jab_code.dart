@@ -135,18 +135,18 @@ class JabCodeState extends State<JabCode> {
   void _updateOutput() {
     try {
       if (_currentMode == GCWSwitchPosition.left) {
-        // var currentInput = _currentInput;
+        var currentInput = _currentInput;
         // if ((currentInput != null) && (currentInput.length > maxLength) && (lastCurrentInputLength <= maxLength)) {
         //   currentInput = currentInput.substring(0, maxLength);
         //   showToast(i18n(context, 'qr_code_length_limited', parameters: [maxLength.toString()]));
         // }
         lastCurrentInputLength = _currentInput.length;
 
-        // generateBarCode(currentInput, moduleSize: _currentModulSize, border: 2 * _currentModulSize).then((qr_code) {
-        //   setState(() {
-        //     _outDataEncrypt = qr_code;
-        //   });
-        // });
+        generateJabCode(currentInput, moduleSize: _currentModulSize, border: 2.0 * _currentModulSize).then((jabcode) {
+          setState(() {
+            _outDataEncrypt = jabcode;
+          });
+        });
       } else {
         if (_outData == null) return;
 
