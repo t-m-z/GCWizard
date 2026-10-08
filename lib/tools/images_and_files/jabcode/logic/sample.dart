@@ -1,8 +1,5 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
-/// Begrenzt eine abgetastete Koordinate auf den Bildbereich.
-/// Ein Überstand von genau einem Pixel wird toleriert; alles darüber hinaus
-/// ergibt `null` (entspricht `return NULL` im Original).
 int? _clampSamplePosition(int position, int size) {
   if (position >= 0 && position < size) return position;
   if (position == -1) return 0;
@@ -10,9 +7,6 @@ int? _clampSamplePosition(int position, int size) {
   return null;
 }
 
-/// `jab_bitmap* sampleSymbol(jab_bitmap* bitmap, jab_perspective_transform* pt, jab_vector2d side_size)`
-/// Gibt `null` zurück, wenn eine abgetastete Koordinate außerhalb des
-/// Toleranzbereichs liegt (entspricht `return NULL` im Original).
 _JabBitmap? _sampleSymbol(_JabBitmap bitmap, _JabPerspectiveTransform pt, _JabVector2d sideSize) {
   final matrix = _JabBitmap(
     width: sideSize.x,

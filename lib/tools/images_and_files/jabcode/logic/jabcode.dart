@@ -6,19 +6,21 @@ import 'dart:typed_data';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:image/image.dart' as Image;
 
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/jab_types.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/pseudo_random.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/interleave.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/ldpc.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder_tables.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/mask.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/transform.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/sample.dart';
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic/binarizer.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic/decoder_tables.dart';
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic/decoder.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/decoder_tables.dart';
 part 'package:gc_wizard/tools/images_and_files/jabcode/logic/detector.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder_tables.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/interleave.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/jab_types.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/ldpc.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/mask.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/pseudo_random.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/sample.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/transform.dart';
+
+
 
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
   final bitmap = readImage(bytes);
@@ -50,7 +52,7 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   return (Data: String.fromCharCodes(decodedBytes), DecodeStatus: '');
 }
 
-Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
+Future<Uint8List?> generateJabCode(String? code, {int moduleSize = 12, double border = 10}) async {
   if (code == null || code == "") return null;
 
   final enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);

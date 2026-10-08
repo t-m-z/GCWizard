@@ -1,4 +1,4 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
 final Uint8List _jabDecodingTableUpper = Uint8List.fromList(const [
   32, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82,

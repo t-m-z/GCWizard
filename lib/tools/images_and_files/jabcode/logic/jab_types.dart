@@ -1,8 +1,4 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
-
-// ---------------------------------------------------------------------------
-// Constants (#define in jabcode.h)
-// ---------------------------------------------------------------------------
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
 // ignore: unused_element
 const String _jabVersion = '2.0.0';
@@ -54,12 +50,7 @@ enum _DecodeMode {
 }
 
 int _version2size(int x) => x * 4 + 17;
-
 int _size2version(int x) => (x - 17) ~/ 4;
-
-// ---------------------------------------------------------------------------
-// Structs
-// ---------------------------------------------------------------------------
 
 class _JabVector2d {
   int x;
@@ -70,7 +61,6 @@ class _JabVector2d {
   String toString() => 'JabVector2d($x, $y)';
 }
 
-/// `jab_point` – 2D-Float-Vektor
 class _JabPoint {
   double x;
   double y;
@@ -103,12 +93,10 @@ class _JabBitmap {
     Uint8List? pixel,
   }) : pixel = pixel ?? Uint8List(width * height * channelCount);
 
-  /// Einkanaliges 8-Bit-Bitmap (Binär-/Graustufenbild).
   _JabBitmap.gray(int width, int height)
       : this(width: width, height: height, bitsPerChannel: 8, bitsPerPixel: 8, channelCount: 1);
 }
 
-/// `jab_symbol` – interne Repräsentation eines JAB-Code-Symbols
 class _JabSymbol {
   int index = 0;
   _JabVector2d sideSize = _JabVector2d(0, 0);
@@ -121,7 +109,6 @@ class _JabSymbol {
   Uint8List? matrix;
 }
 
-/// `jab_encode` – Encoder-Parameter (entspricht dem Rückgabewert von `createEncode`)
 class _JabEncode {
   int colorNumber;
   int symbolNumber;
@@ -129,7 +116,6 @@ class _JabEncode {
   int masterSymbolWidth = 0;
   int masterSymbolHeight = 0;
 
-  /// Palette der genutzten Modulfarben im Format RGB (3 Byte je Farbe)
   Uint8List? palette;
 
   List<_JabVector2d> symbolVersions = [];
@@ -141,7 +127,6 @@ class _JabEncode {
   _JabEncode({required this.colorNumber, required this.symbolNumber});
 }
 
-/// `jab_metadata` – dekodierte Metadaten eines Symbols
 class _JabMetadata {
   bool defaultMode = false;
   int nc = 0;
@@ -151,7 +136,6 @@ class _JabMetadata {
   _JabVector2d ecl = _JabVector2d(0, 0);
 }
 
-/// `jab_decoded_symbol` – Ergebnis der Dekodierung eines Symbols
 class _JabDecodedSymbol {
   int index = 0;
   int hostIndex = -1;

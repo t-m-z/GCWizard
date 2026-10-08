@@ -1,4 +1,4 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
 double _dist(double x1, double y1, double x2, double y2) => sqrt((x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2));
 

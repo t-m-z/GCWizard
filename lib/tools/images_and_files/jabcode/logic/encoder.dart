@@ -1,4 +1,4 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
 void _genColorPalette(int colorNumber, Uint8List palette) {
   if (colorNumber < 8) return;
@@ -95,8 +95,6 @@ _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   return enc;
 }
 
-/// Zusätzliche Bits, die ein Byte-Modus-Lauf der Länge [counter] (> 15) benötigt.
-/// [modeswitch] ist die Länge des Moduswechsels in den Byte-Modus.
 int _byteModeOverhead(int counter, int modeswitch) {
   int overhead = 13;
   if (counter > 8207) {
@@ -109,8 +107,6 @@ int _byteModeOverhead(int counter, int modeswitch) {
   return overhead;
 }
 
-/// Ermittelt die optimale Modusfolge für [input]. Gibt die Folge und die
-/// zugehörige Länge der kodierten Daten in Bit zurück, `null` bei Fehler.
 ({List<int> Sequence, int Length})? _analyzeInputData(_JabData input) {
   int encodeSeqLength = _encMax;
 
@@ -135,8 +131,6 @@ int _byteModeOverhead(int counter, int modeswitch) {
   for (int i = 0; i < endOfLoop; i++) {
     final tmp = input.data[nbChar];
     final tmp1 = nbChar + 1 < input.length ? input.data[nbChar + 1] : 0;
-    // Uint8List liefert bereits 0..255 – die C-Vorzeichenkorrektur
-    // (`if(tmp<0) tmp=256+tmp`) entfällt dadurch, ist aber äquivalent.
 
     currSeqCounter++;
     final curRow = i * 14;
@@ -244,7 +238,6 @@ int _byteModeOverhead(int counter, int modeswitch) {
     if (encodeSeq[i] == 13 || encodeSeq[i] == 6) {
       counter++;
     } else if (counter > 15) {
-      // `modeswitch` behält seinen Wert, wenn der Modus in keinem `case` vorkommt.
       if (counter > 8207) {
         switch (encodeSeq[i]) {
           case 0:
@@ -351,13 +344,8 @@ int _getSymbolCapacity(_JabEncode enc, int index) {
   return capacity;
 }
 
-/// `void getOptimalECC(jab_int32 capacity, jab_int32 net_data_length, jab_int32* wcwr)`
-/// [wcwr] ist ein 2-elementiges Out-Array (`[wc, wr]`).
-/// Nettokapazität (in Bit) bei [capacity] Modulbits und Coderate [wc]/[wr].
 int _netCapacity(int capacity, int wc, int wr) => (capacity ~/ wr) * wr - (capacity ~/ wr) * wc;
 
-/// Wählt die ECC-Stufe `(wc, wr)`, deren Nettokapazität [netDataLength] am
-/// knappsten umfasst; `null`, wenn keine Stufe die Daten aufnehmen kann.
 ({int Wc, int Wr})? _getOptimalECC(int capacity, int netDataLength) {
   ({int Wc, int Wr})? best;
   int minDist = capacity;
@@ -373,8 +361,6 @@ int _netCapacity(int capacity, int wc, int wr) => (capacity ~/ wr) * wr - (capac
   return best;
 }
 
-/// Setzt `symbol.wcwr` auf die optimale ECC-Stufe für [netDataLength] (bleibt
-/// unverändert, wenn keine passt) und gibt die resultierende Nettokapazität zurück.
 int _applyOptimalEcc(_JabSymbol symbol, int capacity, int netDataLength) {
   final best = _getOptimalECC(capacity, netDataLength);
   if (best != null) {
@@ -396,7 +382,6 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   int byteCounter = 0;
   int factor = 1;
 
-  /// Schreibt die Längenangabe des Byte-Modus (4 Bit, ab 16 Bytes zusätzlich 13 Bit).
   void writeByteCount() {
     _convertDecToBin(byteCounter > 15 ? 0 : byteCounter, encodedData, position, 4);
     position += 4;
@@ -474,7 +459,6 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
         }
         if (byteOffset - byteCounter == factor * 8207) {
           final refMode = encodeSeq[counter - (byteOffset - byteCounter)];
-          // Wiedereintritt in den Byte-Modus: Wert und Bitlänge je nach Ausgangsmodus
           switch (refMode) {
             case 0:
             case 1:
@@ -586,32 +570,22 @@ bool _updateMasterMetadataPartII(_JabEncode enc, int maskRef) {
   return true;
 }
 
-/// Läuft die Metadaten-Module des Master-Symbols in Spiralreihenfolge ab
-/// (`getNextMetadataModuleInMaster`; Original in `decoder.c`, wird von Encoder
-/// UND Decoder genutzt – hier zentral abgelegt).
 class _MasterMetadataCursor {
   _MasterMetadataCursor(this.width, this.height);
 
-  /// Breite und Höhe der Symbolmatrix.
   final int width, height;
-
   int x = _masterMetadataX;
   int y = _masterMetadataY;
 
-  /// Anzahl der Module, über die der Cursor bereits hinweggegangen ist.
   int moduleCount = 0;
-
-  /// Linearer Index des aktuellen Moduls in einer Matrix der Breite [width].
   int get index => y * width + x;
 
-  /// Setzt den Cursor auf das erste Metadaten-Modul zurück.
   void reset() {
     x = _masterMetadataX;
     y = _masterMetadataY;
     moduleCount = 0;
   }
 
-  /// Zählt das aktuelle Modul als bearbeitet und rückt zum nächsten vor.
   void advance() {
     moduleCount++;
     final n = moduleCount;
@@ -718,7 +692,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final matrix = symbol.matrix!;
   final dataMap = symbol.dataMap!;
 
-  /// Setzt ein Funktionsmodul (kein Datenmodul).
   void setModule(int x, int y, int colorIndex) {
     matrix[y * width + x] = colorIndex;
     dataMap[y * width + x] = 0;
@@ -728,7 +701,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final sideVerXIndex = _size2version(width) - 1;
   final sideVerYIndex = _size2version(height) - 1;
 
-  // Alignment-Pattern (außer in den vier Ecken, dort sitzen die Finder-/Alignment-Pattern der Ecken)
   final apCountX = _jabApNum[sideVerXIndex];
   final apCountY = _jabApNum[sideVerYIndex];
   for (int x = 0; x < apCountX; x++) {
@@ -737,7 +709,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
 
       final centerX = _jabApPos[sideVerXIndex][x] - 1;
       final centerY = _jabApPos[sideVerYIndex][y] - 1;
-      // Die beiden Diagonalmodule wechseln schachbrettartig die Richtung.
       final diagonal = (x + y) % 2 == 0 ? 1 : -1;
       for (final (dx, dy) in [(0, -1), (-1, 0), (1, 0), (0, 1), (-diagonal, -1), (diagonal, 1)]) {
         setModule(centerX + dx, centerY + dy, _apnCoreColorIndex[nc]);
@@ -746,7 +717,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
     }
   }
 
-  // Setzt Modul (i, j) der Eckmuster: je zwei Module (Innen-/Außenseite) in allen vier Ecken.
   void setCornerModules(int i, int j, List<int> colors) {
     final leftX = _distanceToBorder - j - 1;
     final leftX2 = _distanceToBorder + j - 1;
@@ -767,7 +737,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
     setModule(leftX2, bottomY2, colors[3]);
   }
 
-  // Finder-Pattern (Master) bzw. Alignment-Pattern (Slave) in den Ecken
   final cornerRings = index == 0 ? 3 : 2;
   for (int k = 0; k < cornerRings; k++) {
     final List<int> colors;
@@ -785,7 +754,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
     }
   }
 
-  // Metadaten- und Farbpaletten-Platzierung
   final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).toInt();
   final paletteIndexSize = enc.colorNumber > 64 ? 64 : enc.colorNumber;
   final paletteIndex = _getColorPaletteIndex(paletteIndexSize, enc.colorNumber);
@@ -840,7 +808,6 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
     }
   }
 
-  // Datenplatzierung
   int writtenMessPart = 0;
   int padding = 0;
   for (int startI = 0; startI < width; startI++) {
@@ -853,7 +820,7 @@ void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
         if (writtenMessPart < eccEncodedData.length) {
           bit = eccEncodedData.data[writtenMessPart];
         } else {
-          bit = padding; // Auffüllen mit abwechselnd 0 und 1
+          bit = padding;
           padding = 1 - padding;
         }
         writtenMessPart++;
@@ -984,7 +951,6 @@ _JabCode _getCodePara(_JabEncode enc) {
   cp.colWidth = List<int>.filled(cp.cols, 0);
   cp.rowHeight = List<int>.filled(cp.rows, 0);
 
-  // Breite einer Spalte bzw. Höhe einer Zeile = Größe des ersten Symbols darin.
   cp.codeSize = _JabVector2d(0, 0);
   for (int x = cp.minX; x <= maxX; x++) {
     final first = positions.indexWhere((pos) => pos.x == x);
@@ -1001,7 +967,6 @@ _JabCode _getCodePara(_JabEncode enc) {
   return cp;
 }
 
-/// Linke obere Ecke von Symbol [k] im Gesamtcode (in Modulen).
 ({int X, int Y}) _symbolOffsetInCode(_JabEncode enc, _JabCode cp, int k) {
   final pos = _jabSymbolPos[enc.symbolPositions[k]];
   return (
@@ -1032,7 +997,7 @@ void _createBitmap(_JabEncode enc, _JabCode cp) {
     for (int y = 0; y < symbol.sideSize.y; y++) {
       for (int x = 0; x < symbol.sideSize.x; x++) {
         final paletteOffset = symbol.matrix![y * symbol.sideSize.x + x] * 3;
-        // Jedes Modul wird als dimension x dimension große Pixelfläche gezeichnet.
+
         for (int i = (offset.Y + y) * cp.dimension; i < (offset.Y + y + 1) * cp.dimension; i++) {
           for (int j = (offset.X + x) * cp.dimension; j < (offset.X + x + 1) * cp.dimension; j++) {
             final pixelOffset = i * bytesPerRow + j * bytesPerPixel;
@@ -1166,7 +1131,6 @@ bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
       final prop = netCapacity[i] / totalNetCapacity;
       sDataLength = (prop * encodedData.length).toInt();
     }
-    // Nutzdaten + Flag-Bit + Slave-Flags (4 beim Master, sonst 3)
     int sPayloadLength = sDataLength + 1 + (i == 0 ? 4 : 3);
     for (int j = 0; j < 4; j++) {
       if (enc.symbols[i].slaves[j] > 0) {

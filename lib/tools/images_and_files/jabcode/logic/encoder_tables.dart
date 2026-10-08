@@ -1,6 +1,5 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
-/// `jab_default_palette[]` – Standardfarbpalette in RGB.
 final _jabDefaultPalette = Uint8List.fromList(const [
   0, 0, 0, // 0: black
   0, 0, 255, // 1: blue
@@ -22,36 +21,28 @@ final List<Uint8List> _masterPalettePlacementIndex = [
 /// `slave_palette_placement_index[8]`
 const List<int> _slavePalettePlacementIndex = [3, 6, 5, 0, 1, 2, 4, 7];
 
-/// Finder pattern core color index (Standardpalette)
 const int _fp0CoreColor = 0;
 const int _fp1CoreColor = 0;
 const int _fp2CoreColor = 6;
 const int _fp3CoreColor = 3;
 
-/// Alignment pattern core color index (Standardpalette)
 const int _ap0CoreColor = 3;
 const int _ap1CoreColor = 3;
 const int _ap2CoreColor = 3;
 const int _ap3CoreColor = 3;
 const int _apxCoreColor = 6;
 
-/// `fp0_core_color_index[]` .. `fp3_core_color_index[]`
 const List<int> _fp0CoreColorIndex = [0, 0, _fp0CoreColor, 0, 0, 0, 0, 0];
 const List<int> _fp1CoreColorIndex = [0, 0, _fp1CoreColor, 0, 0, 0, 0, 0];
 const List<int> _fp2CoreColorIndex = [0, 2, _fp2CoreColor, 14, 30, 60, 124, 252];
 const List<int> _fp3CoreColorIndex = [0, 3, _fp3CoreColor, 3, 7, 15, 15, 31];
 
-/// `apn_core_color_index[]` / `apx_core_color_index[]`
 const List<int> _apnCoreColorIndex = [0, 3, _ap0CoreColor, 3, 7, 15, 15, 31];
 const List<int> _apxCoreColorIndex = [0, 2, _apxCoreColor, 14, 30, 60, 124, 252];
 
-/// Finder-pattern-Typen
 const int _fp0 = 0, _fp1 = 1, _fp2 = 2, _fp3 = 3;
-
-/// Alignment-pattern-Typen
 const int _ap0 = 0, _ap1 = 1, _ap2 = 2, _ap3 = 3, _apx = 4;
 
-/// `jab_code` – Code-Parameter (Layout des Gesamtcodes über alle Symbole).
 class _JabCode {
   int dimension = 0;
   _JabVector2d codeSize = _JabVector2d(0, 0);
@@ -63,7 +54,6 @@ class _JabCode {
   List<int> colWidth = const [];
 }
 
-/// `jab_symbol_pos[MAX_SYMBOL_NUMBER]` – Dekodierreihenfolge kaskadierter Symbole.
 const List<List<int>> _jabSymbolPosRaw = [
   [0, 0],
   [0, -1], [0, 1], [-1, 0], [1, 0], [0, -2], [-1, -1], [1, -1], [0, 2], [-1, 1], [1, 1],
@@ -76,12 +66,10 @@ const List<List<int>> _jabSymbolPosRaw = [
 final List<_JabVector2d> _jabSymbolPos =
     _jabSymbolPosRaw.map((p) => _JabVector2d(p[0], p[1])).toList();
 
-/// `nc_color_encode_table[8][2]`
 const List<List<int>> _ncColorEncodeTable = [
   [0, 0], [0, 3], [0, 6], [3, 0], [3, 3], [3, 6], [6, 0], [6, 3],
 ];
 
-/// `jab_enconing_table[MAX_SIZE_ENCODING_MODE][JAB_ENCODING_MODES]`
 final List<Uint8List> _jabEncodingTable = [
   Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]),
   Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, -1, -1]), Uint8List.fromList(const [-1, -1, -1, -1, 16, -1]),

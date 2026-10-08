@@ -1,13 +1,11 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
-/// `jab_perspective_transform` – 3x3-Transformationsmatrix.
 class _JabPerspectiveTransform {
   double a11 = 0, a21 = 0, a31 = 0;
   double a12 = 0, a22 = 0, a32 = 0;
   double a13 = 0, a23 = 0, a33 = 0;
 }
 
-/// `jab_perspective_transform* square2Quad(...)`
 _JabPerspectiveTransform _square2Quad(double x0, double y0, double x1, double y1,
     double x2, double y2, double x3, double y3) {
   final pt = _JabPerspectiveTransform();
@@ -45,7 +43,6 @@ _JabPerspectiveTransform _square2Quad(double x0, double y0, double x1, double y1
     ..a33 = 1;
 }
 
-/// `jab_perspective_transform* quad2Square(...)`
 _JabPerspectiveTransform _quad2Square(double x0, double y0, double x1, double y1,
     double x2, double y2, double x3, double y3) {
   final s2q = _square2Quad(x0, y0, x1, y1, x2, y2, x3, y3);
@@ -75,7 +72,6 @@ _JabPerspectiveTransform _multiply(_JabPerspectiveTransform m1, _JabPerspectiveT
     ..a33 = m1.a31 * m2.a13 + m1.a32 * m2.a23 + m1.a33 * m2.a33;
 }
 
-/// `jab_perspective_transform* perspectiveTransform(...)`
 _JabPerspectiveTransform _perspectiveTransform(
     double x0,
     double y0,
@@ -99,9 +95,8 @@ _JabPerspectiveTransform _perspectiveTransform(
   );
 }
 
-/// `jab_perspective_transform* getPerspectiveTransform(...)`
 _JabPerspectiveTransform _getPerspectiveTransform(
-    _JabPoint p0, _JabPoint p1, _JabPoint p2, _JabPoint p3, _JabVector2d sideSize) {
+  _JabPoint p0, _JabPoint p1, _JabPoint p2, _JabPoint p3, _JabVector2d sideSize) {
   return _perspectiveTransform(
     3.5,
     3.5,
@@ -122,8 +117,6 @@ _JabPerspectiveTransform _getPerspectiveTransform(
   );
 }
 
-/// `void warpPoints(jab_perspective_transform* pt, jab_point* points, jab_int32 length)`
-/// Modifiziert [points] in-place.
 void _warpPoints(_JabPerspectiveTransform pt, List<_JabPoint> points) {
   for (final point in points) {
     final x = point.x;

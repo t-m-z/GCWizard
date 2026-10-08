@@ -1,4 +1,4 @@
-part of 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jabcode.dart';
+part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
 const int _blockSizePower = 5;
 const int _blockSize = 1 << _blockSizePower; // 32

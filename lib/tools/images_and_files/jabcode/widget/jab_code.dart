@@ -153,9 +153,9 @@ class JabCodeState extends State<JabCode> {
         scanBytes(_outData!).then((data) {
           setState(() {
             String text = '';
-            if (data?.data == null || data!.data!.isEmpty) {
+            if (data?.Data == null || data!.Data!.isEmpty) {
               text = i18n(context, 'jab_code_nothingfound');
-              if (data?.decode_status != null) text +="\n" + data!.decode_status!;
+              if (data?.DecodeStatus != null) text +="\n" + data!.DecodeStatus!;
             }
             _outDataDecrypt = text;
           });
