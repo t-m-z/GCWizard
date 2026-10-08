@@ -102,6 +102,10 @@ class _JabBitmap {
     this.channelCount = _bitmapChannelCount,
     Uint8List? pixel,
   }) : pixel = pixel ?? Uint8List(width * height * channelCount);
+
+  /// Einkanaliges 8-Bit-Bitmap (Binär-/Graustufenbild).
+  _JabBitmap.gray(int width, int height)
+      : this(width: width, height: height, bitsPerChannel: 8, bitsPerPixel: 8, channelCount: 1);
 }
 
 /// `jab_symbol` – interne Repräsentation eines JAB-Code-Symbols

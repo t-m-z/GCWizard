@@ -715,8 +715,8 @@ int _saveAlignmentPattern(_JabAlignmentPattern ap, List<_JabAlignmentPattern> ap
 }
 
 /// `void saveFinderPattern(...)`
-/// [fpTypeCount] hat Länge 4 (Index = `fp.type`).
-void _saveFinderPattern(_JabFinderPattern fp, List<_JabFinderPattern> fps, List<int> fpTypeCount) {
+/// Verschmilzt [fp] mit einem bereits gefundenen Pattern gleichen Typs oder hängt es an [fps] an.
+void _saveFinderPattern(_JabFinderPattern fp, List<_JabFinderPattern> fps) {
   for (int i = 0; i < fps.length; i++) {
     if (fps[i].foundCount > 0) {
       if ((fp.center.x - fps[i].center.x).abs() <= fp.moduleSize &&
@@ -736,7 +736,6 @@ void _saveFinderPattern(_JabFinderPattern fp, List<_JabFinderPattern> fps, List<
     }
   }
   fps.add(fp.clone());
-  fpTypeCount[fp.type]++;
 }
 
 /// `jab_finder_pattern getBestPattern(...)`
@@ -776,7 +775,7 @@ _JabFinderPattern _getBestPattern(List<_JabFinderPattern> fps) {
 /// `jab_int32 selectBestPatterns(...)`
 /// [fps] muss beim Aufruf mindestens 4 Elemente (Slots 0-3) haben; sie
 /// werden hier mit den besten FP0..FP3-Kandidaten überschrieben.
-int _selectBestPatterns(List<_JabFinderPattern> fps, List<int> fpTypeCount) {
+int _selectBestPatterns(List<_JabFinderPattern> fps) {
   final fps0 = <_JabFinderPattern>[];
   final fps1 = <_JabFinderPattern>[];
   final fps2 = <_JabFinderPattern>[];
@@ -852,9 +851,7 @@ int _selectBestPatterns(List<_JabFinderPattern> fps, List<int> fpTypeCount) {
   return missingFpCount;
 }
 
-/// `void scanPatternVertical(...)`
-/// [ch] = `[R, G, B]`. [fps]/[fpTypeCount] werden befüllt.
-void _scanPatternVertical(List<_JabBitmap> ch, int minModuleSize, List<_JabFinderPattern> fps, List<int> fpTypeCount) {
+void _scanPatternVertical(List<_JabBitmap> ch, int minModuleSize, List<_JabFinderPattern> fps) {
   bool done = false;
 
   for (int j = 0; j < ch[0].width && !done; j += minModuleSize) {
@@ -958,7 +955,7 @@ void _scanPatternVertical(List<_JabBitmap> ch, int minModuleSize, List<_JabFinde
 
           if (!skipCandidate) {
             if (crossCheckPattern(ch, fp, 1)) {
-              _saveFinderPattern(fp, fps, fpTypeCount);
+              _saveFinderPattern(fp, fps);
               if (fps.length >= (_maxFinderPatterns - 1)) {
                 done = true;
                 break;
@@ -971,7 +968,6 @@ void _scanPatternVertical(List<_JabBitmap> ch, int minModuleSize, List<_JabFinde
   }
 }
 
-/// `void seekMissingFinderPattern(...)` – aktualisiert `fps[missFpIndex]` in-place.
 void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, int missFpIndex) {
   final radius = fps[missFpIndex].moduleSize * 5;
   final startX = (fps[missFpIndex].center.x - radius) >= 0
@@ -1055,7 +1051,6 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
 
   final fpsMiss = <_JabFinderPattern>[];
   bool done = false;
-  final fpTypeCount = List<int>.filled(4, 0);
 
   for (int i = 0; i < areaHeight && !done; i++) {
     final rowR = List<int>.generate(rgb[0].width, (k) => rgb[0].pixel[i * rgb[0].width + k]);
@@ -1154,7 +1149,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
           fp.foundCount = 1;
           fp.type = missFpIndex;
           if (crossCheckPattern(rgb, fp, 0)) {
-            _saveFinderPattern(fp, fpsMiss, fpTypeCount);
+            _saveFinderPattern(fp, fpsMiss);
             if (fpsMiss.length >= (_maxFinderPatterns - 1)) {
               done = true;
               break;
@@ -1189,7 +1184,6 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
 
   final fps = <_JabFinderPattern>[];
   bool done = false;
-  final fpTypeCount = List<int>.filled(4, 0);
 
   for (int i = 0; i < ch[0].height && !done; i += minModuleSize) {
     final rowR = List<int>.generate(ch[0].width, (k) => ch[0].pixel[i * ch[0].width + k]);
@@ -1293,7 +1287,7 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
 
           if (!skipCandidate) {
             if (crossCheckPattern(ch, fp, 0)) {
-              _saveFinderPattern(fp, fps, fpTypeCount);
+              _saveFinderPattern(fp, fps);
               if (fps.length >= (_maxFinderPatterns - 1)) {
                 done = true;
                 break;
@@ -1305,16 +1299,18 @@ void _seekMissingFinderPattern(_JabBitmap bitmap, List<_JabFinderPattern> fps, i
     } while (startx < ch[0].width && endx < ch[0].width);
   }
 
-  if ((fpTypeCount[0] != 0 && fpTypeCount[1] != 0 && fpTypeCount[2] == 0 && fpTypeCount[3] == 0) ||
-      (fpTypeCount[0] == 0 && fpTypeCount[1] == 0 && fpTypeCount[2] != 0 && fpTypeCount[3] != 0)) {
-    _scanPatternVertical(ch, minModuleSize, fps, fpTypeCount);
+  // Nur die oberen (Typ 0/1) oder nur die unteren (Typ 2/3) Finder-Pattern gefunden:
+  // zusätzlich vertikal scannen.
+  bool found(int type) => fps.any((fp) => fp.type == type);
+  if ((found(0) && found(1) && !found(2) && !found(3)) || (!found(0) && !found(1) && found(2) && found(3))) {
+    _scanPatternVertical(ch, minModuleSize, fps);
   }
 
   for (int i = 0; i < fps.length; i++) {
     fps[i].direction = fps[i].direction >= 0 ? 1 : -1;
   }
 
-  final missingFpCount = _selectBestPatterns(fps, fpTypeCount);
+  final missingFpCount = _selectBestPatterns(fps);
 
   if (missingFpCount > 1) {
     return (Success: false, Fps: fps); // "Too few finder pattern found"
@@ -2359,7 +2355,6 @@ _JabBitmap? _sampleSymbolByAlignmentPattern(
         aps[rect[i + 1].y * numberOfApX + rect[i + 1].x].center.y,
         aps[rect[i + 1].y * numberOfApX + rect[i + 0].x].center.x,
         aps[rect[i + 1].y * numberOfApX + rect[i + 0].x].center.y);
-    if (pt == null) return null;
 
     final block = _sampleSymbol(bitmap, pt, blkSize);
     if (block == null) {
@@ -2455,9 +2450,7 @@ bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol mas
 
   if (!fr.Success) {
     final rgbAve = _getAveragePixelValue(bitmap, fps);
-    final newCh = _binarizerRGB(bitmap, rgbAve);
-    if (newCh == null) return false;
-    chLocal = newCh;
+    chLocal = _binarizerRGB(bitmap, rgbAve);
 
     fr = _findMasterSymbol(bitmap, chLocal, _JabDetectMode.intensive);
     fps = fr.Fps;
@@ -2469,10 +2462,10 @@ bool _detectMaster(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymbol mas
     return false; // "Calculating side size failed"
   }
 
-  var pt = _getPerspectiveTransform(fps[0].center, fps[1].center, fps[2].center, fps[3].center, sideSize);
-  if (pt == null) return false;
-
-  var matrix = _sampleSymbol(bitmap, pt, sideSize);
+  var matrix = _sampleSymbol(
+      bitmap,
+      _getPerspectiveTransform(fps[0].center, fps[1].center, fps[2].center, fps[3].center, sideSize),
+      sideSize);
   if (matrix == null) {
     return false; // "Sampling master symbol failed"
   }
@@ -2518,41 +2511,33 @@ _JabBitmap? _detectSlave(_JabBitmap bitmap, List<_JabBitmap> ch, _JabDecodedSymb
       slaveSymbol.patternPositions[2],
       slaveSymbol.patternPositions[3],
       slaveSymbol.sideSize);
-  if (pt == null) return null;
 
   return _sampleSymbol(bitmap, pt, slaveSymbol.sideSize);
 }
 
 /// `jab_boolean decodeDockedSlaves(...)`
-/// [totalRef] ist ein 1-elementiges Out-Array für `*total`.
-bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecodedSymbol> symbols,
-    int hostIndex, List<int> totalRef) {
-  final dockedPositions = [
-    symbols[hostIndex].metadata.dockedPosition & 0x08,
-    symbols[hostIndex].metadata.dockedPosition & 0x04,
-    symbols[hostIndex].metadata.dockedPosition & 0x02,
-    symbols[hostIndex].metadata.dockedPosition & 0x01,
-  ];
+/// [total] ist die Zahl der bereits dekodierten Symbole (`*total`); die Rückgabe
+/// enthält die aktualisierte Zahl – auch bei einem Fehlschlag, da bereits
+/// dekodierte Slaves im kompatiblen Modus weiterverwendet werden.
+({bool Success, int Total}) _decodeDockedSlaves(
+    _JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecodedSymbol> symbols, int hostIndex, int total) {
+  final dockedPosition = symbols[hostIndex].metadata.dockedPosition;
 
   for (int j = 0; j < 4; j++) {
-    if (dockedPositions[j] > 0 && totalRef[0] < _maxSymbolNumber) {
-      final idx = totalRef[0];
-      symbols[idx].index = idx;
-      symbols[idx].hostIndex = hostIndex;
-      symbols[idx].metadata = symbols[hostIndex].slaveMetadata[j];
+    if ((dockedPosition & (0x08 >> j)) > 0 && total < _maxSymbolNumber) {
+      final slave = symbols[total];
+      slave.index = total;
+      slave.hostIndex = hostIndex;
+      slave.metadata = symbols[hostIndex].slaveMetadata[j];
 
-      final matrix = _detectSlave(bitmap, ch, symbols[hostIndex], symbols[idx], j);
-      if (matrix == null) {
-        return false; // "Detecting slave symbol failed"
+      final matrix = _detectSlave(bitmap, ch, symbols[hostIndex], slave, j);
+      if (matrix == null || _decodeSlave(matrix, slave) != _Status.Success) {
+        return (Success: false, Total: total); // "Detecting/decoding slave symbol failed"
       }
-      if (_decodeSlave(matrix, symbols[idx]) == _Status.Success) {
-        totalRef[0]++;
-      } else {
-        return false;
-      }
+      total++;
     }
   }
-  return true;
+  return (Success: true, Total: total);
 }
 
 /// `jab_data* decodeJABCodeEx(...)`
@@ -2563,26 +2548,21 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
   final symbols = List<_JabDecodedSymbol>.generate(maxSymbolNumberIn, (_) => _JabDecodedSymbol());
 
   _balanceRGB(bitmap);
-  var ch = _binarizerRGB(bitmap, null);
-  if (ch == null) return (DecodedData: null, Result: status);
+  final ch = _binarizerRGB(bitmap, null);
 
-  final totalRef = [0];
+  int total = _detectMaster(bitmap, ch, symbols[0]) ? 1 : 0;
   bool res = true;
 
-  if (_detectMaster(bitmap, ch, symbols[0])) {
-    totalRef[0]++;
-  }
-
-  if (totalRef[0] > 0) {
-    for (int i = 0; i < totalRef[0] && totalRef[0] < maxSymbolNumberIn; i++) {
-      if (!_decodeDockedSlaves(bitmap, ch, symbols, i, totalRef)) {
-        res = false;
-        break;
-      }
+  for (int i = 0; i < total && total < maxSymbolNumberIn; i++) {
+    final docked = _decodeDockedSlaves(bitmap, ch, symbols, i, total);
+    total = docked.Total;
+    if (!docked.Success) {
+      res = false;
+      break;
     }
   }
 
-  if (totalRef[0] == 0 || (mode == _DecodeMode.Normal && !res)) {
+  if (total == 0 || (mode == _DecodeMode.Normal && !res)) {
     if (symbols[0].moduleSize > 0) status = DecodeResult.NotDecodable;
     return (DecodedData: null, Result: status);
   }
@@ -2592,12 +2572,12 @@ bool _decodeDockedSlaves(_JabBitmap bitmap, List<_JabBitmap> ch, List<_JabDecode
   }
 
   int totalDataLength = 0;
-  for (int i = 0; i < totalRef[0]; i++) {
+  for (int i = 0; i < total; i++) {
     totalDataLength += symbols[i].data!.length;
   }
   final decodedBitsBytes = Uint8List(totalDataLength);
   int offset = 0;
-  for (int i = 0; i < totalRef[0]; i++) {
+  for (int i = 0; i < total; i++) {
     final src = symbols[i].data!.data;
     decodedBitsBytes.setRange(offset, offset + src.length, src);
     offset += src.length;

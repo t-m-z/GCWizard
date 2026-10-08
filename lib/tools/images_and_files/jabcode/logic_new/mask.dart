@@ -6,74 +6,33 @@ const int _w3 = 3;
 
 /// `jab_int32 applyRule1(...)`
 int _applyRule1(List<int> matrix, int width, int height, int colorNumber) {
-  int fp0c1, fp0c2, fp1c1, fp1c2, fp2c1, fp2c2, fp3c1, fp3c2;
-  if (colorNumber == 2) {
-    fp0c1 = 0; fp0c2 = 1;
-    fp1c1 = 1; fp1c2 = 0;
-    fp2c1 = 1; fp2c2 = 0;
-    fp3c1 = 1; fp3c2 = 0;
-  } else if (colorNumber == 4) {
-    fp0c1 = 0; fp0c2 = 3;
-    fp1c1 = 1; fp1c2 = 2;
-    fp2c1 = 2; fp2c2 = 1;
-    fp3c1 = 3; fp3c2 = 0;
-  } else {
-    fp0c1 = _fp0CoreColor; fp0c2 = 7 - _fp0CoreColor;
-    fp1c1 = _fp1CoreColor; fp1c2 = 7 - _fp1CoreColor;
-    fp2c1 = _fp2CoreColor; fp2c2 = 7 - _fp2CoreColor;
-    fp3c1 = _fp3CoreColor; fp3c2 = 7 - _fp3CoreColor;
-  }
+  // Farbpaare (Kern, Nachbar) der vier Finder-Pattern
+  final List<(int, int)> fpColors = switch (colorNumber) {
+    2 => const [(0, 1), (1, 0), (1, 0), (1, 0)],
+    4 => const [(0, 3), (1, 2), (2, 1), (3, 0)],
+    _ => [
+        for (final core in [_fp0CoreColor, _fp1CoreColor, _fp2CoreColor, _fp3CoreColor]) (core, 7 - core)
+      ],
+  };
 
   int score = 0;
-  for (int i = 0; i < height; i++) {
-    for (int j = 0; j < width; j++) {
-      if (j >= 2 && j <= width - 3 && i >= 2 && i <= height - 3) {
-        if (matrix[i * width + j - 2] == fp0c1 &&
-            matrix[i * width + j - 1] == fp0c2 &&
-            matrix[i * width + j] == fp0c1 &&
-            matrix[i * width + j + 1] == fp0c2 &&
-            matrix[i * width + j + 2] == fp0c1 &&
-            matrix[(i - 2) * width + j] == fp0c1 &&
-            matrix[(i - 1) * width + j] == fp0c2 &&
-            matrix[i * width + j] == fp0c1 &&
-            matrix[(i + 1) * width + j] == fp0c2 &&
-            matrix[(i + 2) * width + j] == fp0c1) {
-          score++;
-        } else if (matrix[i * width + j - 2] == fp1c1 &&
-            matrix[i * width + j - 1] == fp1c2 &&
-            matrix[i * width + j] == fp1c1 &&
-            matrix[i * width + j + 1] == fp1c2 &&
-            matrix[i * width + j + 2] == fp1c1 &&
-            matrix[(i - 2) * width + j] == fp1c1 &&
-            matrix[(i - 1) * width + j] == fp1c2 &&
-            matrix[i * width + j] == fp1c1 &&
-            matrix[(i + 1) * width + j] == fp1c2 &&
-            matrix[(i + 2) * width + j] == fp1c1) {
-          score++;
-        } else if (matrix[i * width + j - 2] == fp2c1 &&
-            matrix[i * width + j - 1] == fp2c2 &&
-            matrix[i * width + j] == fp2c1 &&
-            matrix[i * width + j + 1] == fp2c2 &&
-            matrix[i * width + j + 2] == fp2c1 &&
-            matrix[(i - 2) * width + j] == fp2c1 &&
-            matrix[(i - 1) * width + j] == fp2c2 &&
-            matrix[i * width + j] == fp2c1 &&
-            matrix[(i + 1) * width + j] == fp2c2 &&
-            matrix[(i + 2) * width + j] == fp2c1) {
-          score++;
-        } else if (matrix[i * width + j - 2] == fp3c1 &&
-            matrix[i * width + j - 1] == fp3c2 &&
-            matrix[i * width + j] == fp3c1 &&
-            matrix[i * width + j + 1] == fp3c2 &&
-            matrix[i * width + j + 2] == fp3c1 &&
-            matrix[(i - 2) * width + j] == fp3c1 &&
-            matrix[(i - 1) * width + j] == fp3c2 &&
-            matrix[i * width + j] == fp3c1 &&
-            matrix[(i + 1) * width + j] == fp3c2 &&
-            matrix[(i + 2) * width + j] == fp3c1) {
-          score++;
-        }
-      }
+  for (int i = 2; i <= height - 3; i++) {
+    for (int j = 2; j <= width - 3; j++) {
+      final center = i * width + j;
+      // Ein Treffer pro Modul genügt, auch wenn mehrere Finder-Pattern passen.
+      final isFinderLike = fpColors.any((colors) {
+        final (c1, c2) = colors;
+        return matrix[center - 2] == c1 &&
+            matrix[center - 1] == c2 &&
+            matrix[center] == c1 &&
+            matrix[center + 1] == c2 &&
+            matrix[center + 2] == c1 &&
+            matrix[center - 2 * width] == c1 &&
+            matrix[center - width] == c2 &&
+            matrix[center + width] == c2 &&
+            matrix[center + 2 * width] == c1;
+      });
+      if (isFinderLike) score++;
     }
   }
   return _w1 * score;
@@ -84,15 +43,13 @@ int _applyRule2(List<int> matrix, int width, int height) {
   int score = 0;
   for (int i = 0; i < height - 1; i++) {
     for (int j = 0; j < width - 1; j++) {
-      if (matrix[i * width + j] != -1 &&
-          matrix[i * width + (j + 1)] != -1 &&
-          matrix[(i + 1) * width + j] != -1 &&
-          matrix[(i + 1) * width + (j + 1)] != -1) {
-        if (matrix[i * width + j] == matrix[i * width + (j + 1)] &&
-            matrix[i * width + j] == matrix[(i + 1) * width + j] &&
-            matrix[i * width + j] == matrix[(i + 1) * width + (j + 1)]) {
-          score++;
-        }
+      final color = matrix[i * width + j];
+      // `-1` markiert „kein Modul“; gleiche Farbe + `!= -1` schließt das für alle vier Felder ein.
+      if (color != -1 &&
+          color == matrix[i * width + j + 1] &&
+          color == matrix[(i + 1) * width + j] &&
+          color == matrix[(i + 1) * width + j + 1]) {
+        score++;
       }
     }
   }
@@ -101,36 +58,30 @@ int _applyRule2(List<int> matrix, int width, int height) {
 
 /// `jab_int32 applyRule3(...)`
 int _applyRule3(List<int> matrix, int width, int height) {
+  int runScore(int length) => length >= 5 ? _w3 + (length - 5) : 0;
+
   int score = 0;
   for (int k = 0; k < 2; k++) {
-    int maxi, maxj;
-    if (k == 0) {
-      maxi = height;
-      maxj = width;
-    } else {
-      maxi = width;
-      maxj = height;
-    }
-    for (int i = 0; i < maxi; i++) {
+    final lines = k == 0 ? height : width;
+    final cells = k == 0 ? width : height;
+    for (int i = 0; i < lines; i++) {
       int sameColorCount = 0;
       int preColor = -1;
-      for (int j = 0; j < maxj; j++) {
+      for (int j = 0; j < cells; j++) {
         final curColor = k == 0 ? matrix[i * width + j] : matrix[j * width + i];
-        if (curColor != -1) {
-          if (curColor == preColor) {
-            sameColorCount++;
-          } else {
-            if (sameColorCount >= 5) score += _w3 + (sameColorCount - 5);
-            sameColorCount = 1;
-            preColor = curColor;
-          }
-        } else {
-          if (sameColorCount >= 5) score += _w3 + (sameColorCount - 5);
+        if (curColor == -1) {
+          score += runScore(sameColorCount);
           sameColorCount = 0;
           preColor = -1;
+        } else if (curColor == preColor) {
+          sameColorCount++;
+        } else {
+          score += runScore(sameColorCount);
+          sameColorCount = 1;
+          preColor = curColor;
         }
       }
-      if (sameColorCount >= 5) score += _w3 + (sameColorCount - 5);
+      score += runScore(sameColorCount);
     }
   }
   return score;
@@ -170,46 +121,47 @@ int _applyMaskFormula(int index, int maskType, int x, int y, int colorNumber) {
 }
 
 /// `void maskSymbols(jab_encode* enc, jab_int32 mask_type, jab_int32* masked, jab_code* cp)`
-///
-/// Wenn [masked] und [cp] gegeben sind, wird in [masked] (Größe
-/// `cp.codeSize.x * cp.codeSize.y`) geschrieben; sonst wird direkt in
-/// `enc.symbols[k].matrix` maskiert (entspricht dem `masked==NULL`-Zweig im
-/// Original).
-void _maskSymbols(_JabEncode enc, int maskType, List<int>? masked, _JabCode? cp) {
+/// (Zweig `masked == NULL`): maskiert direkt in `enc.symbols[k].matrix`.
+void _maskSymbols(_JabEncode enc, int maskType) {
   for (int k = 0; k < enc.symbolNumber; k++) {
-    int startx = 0, starty = 0;
-    if (masked != null && cp != null) {
-      final col = _jabSymbolPos[enc.symbolPositions[k]].x - cp.minX;
-      final row = _jabSymbolPos[enc.symbolPositions[k]].y - cp.minY;
-      for (int c = 0; c < col; c++) {
-        startx += cp.colWidth[c];
-      }
-      for (int r = 0; r < row; r++) {
-        starty += cp.rowHeight[r];
-      }
-    }
     final symbol = enc.symbols[k];
     final symbolWidth = symbol.sideSize.x;
-    final symbolHeight = symbol.sideSize.y;
 
-    for (int y = 0; y < symbolHeight; y++) {
+    for (int y = 0; y < symbol.sideSize.y; y++) {
       for (int x = 0; x < symbolWidth; x++) {
-        int index = symbol.matrix![y * symbolWidth + x];
-        if (symbol.dataMap![y * symbolWidth + x] != 0) {
-          index = _applyMaskFormula(index, maskType, x, y, enc.colorNumber);
-          if (masked != null && cp != null) {
-            masked[(y + starty) * cp.codeSize.x + (x + startx)] = index;
-          } else {
-            symbol.matrix![y * symbolWidth + x] = index & 0xFF;
-          }
-        } else {
-          if (masked != null && cp != null) {
-            masked[(y + starty) * cp.codeSize.x + (x + startx)] = index; // copy non-data module
-          }
+        final i = y * symbolWidth + x;
+        if (symbol.dataMap![i] != 0) {
+          symbol.matrix![i] = _applyMaskFormula(symbol.matrix![i], maskType, x, y, enc.colorNumber) & 0xFF;
         }
       }
     }
   }
+}
+
+/// `void maskSymbols(jab_encode* enc, jab_int32 mask_type, jab_int32* masked, jab_code* cp)`
+/// (Zweig `masked != NULL`): liefert die maskierte Gesamtmatrix der Größe
+/// `cp.codeSize.x * cp.codeSize.y` zurück; Felder ohne Modul bleiben `-1`.
+/// Die Symbole selbst werden nicht verändert.
+List<int> _maskedCodeMatrix(_JabEncode enc, int maskType, _JabCode cp) {
+  final masked = List<int>.filled(cp.codeSize.x * cp.codeSize.y, -1);
+
+  for (int k = 0; k < enc.symbolNumber; k++) {
+    final offset = _symbolOffsetInCode(enc, cp, k);
+
+    final symbol = enc.symbols[k];
+    final symbolWidth = symbol.sideSize.x;
+
+    for (int y = 0; y < symbol.sideSize.y; y++) {
+      for (int x = 0; x < symbolWidth; x++) {
+        final i = y * symbolWidth + x;
+        // Datenmodule werden maskiert, alle anderen Module unverändert übernommen.
+        masked[(y + offset.Y) * cp.codeSize.x + (x + offset.X)] = symbol.dataMap![i] != 0
+            ? _applyMaskFormula(symbol.matrix![i], maskType, x, y, enc.colorNumber)
+            : symbol.matrix![i];
+      }
+    }
+  }
+  return masked;
 }
 
 /// `jab_int32 maskCode(jab_encode* enc, jab_code* cp)`
@@ -218,21 +170,15 @@ int _maskCode(_JabEncode enc, _JabCode cp) {
   int maskType = 0;
   int minPenaltyScore = 10000;
 
-  final masked = List<int>.filled(cp.codeSize.x * cp.codeSize.y, -1);
-
   for (int t = 0; t < _numberOfMaskPatterns; t++) {
-    for (int i = 0; i < masked.length; i++) {
-      masked[i] = -1;
-    }
-    _maskSymbols(enc, t, masked, cp);
-    final penaltyScore = _evaluateMask(masked, cp.codeSize.x, cp.codeSize.y, enc.colorNumber);
+    final penaltyScore = _evaluateMask(_maskedCodeMatrix(enc, t, cp), cp.codeSize.x, cp.codeSize.y, enc.colorNumber);
     if (penaltyScore < minPenaltyScore) {
       maskType = t;
       minPenaltyScore = penaltyScore;
     }
   }
 
-  _maskSymbols(enc, maskType, null, null);
+  _maskSymbols(enc, maskType);
   return maskType;
 }
 

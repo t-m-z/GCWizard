@@ -5,18 +5,46 @@ const int _lpdcMessageSeed = 785465;
 
 int _ceilDiv(int a, int b) => (a + b - 1) ~/ b;
 
+/// Liest Bit [bit] (0 = höchstwertiges Bit des ersten Wortes) einer MSB-first
+/// gepackten Bitmatrix. [wordOffset] ist der Index des ersten Wortes der Zeile.
+int _getBit(Int32List words, int wordOffset, int bit) => (words[wordOffset + bit ~/ 32] >> (31 - bit % 32)) & 1;
+
+/// Setzt oder löscht (je nach [value]) das Bit [bit]; Gegenstück zu [_getBit].
+void _setBit(Int32List words, int wordOffset, int bit, int value) {
+  final index = wordOffset + bit ~/ 32;
+  final mask = 1 << (31 - bit % 32);
+  words[index] = value != 0 ? words[index] | mask : words[index] & ~mask;
+}
+
+void _swap(List<int> list, int i, int j) {
+  final tmp = list[i];
+  list[i] = list[j];
+  list[j] = tmp;
+}
+
+/// Anzahl der Teilblöcke, sodass jeder Teilblock kürzer als 2700 Bit ist.
+int _subBlockCount(int pg) {
+  for (int i = 1; i < 10000; i++) {
+    if (pg ~/ i < 2700) return i;
+  }
+  return 0;
+}
+
+/// Paritätsmatrix: reguläre LDPC-Matrix für `wr > 0`, sonst Metadaten-Matrix.
+Int32List _createParityMatrix(int wc, int wr, int capacity) =>
+    wr > 0 ? _createMatrixA(wc, wr, capacity) : _createMetadataMatrixA(wc, capacity);
+
 Int32List _createMatrixA(int wc, int wr, int capacity) {
   final int nbPcb = wr < 4 ? capacity ~/ 2 : capacity ~/ wr * wc;
-  final int effwidth = _ceilDiv(capacity, 32) * 32;
   final int offset = _ceilDiv(capacity, 32);
+  final int effwidth = offset * 32;
 
-  final matrixA = Int32List(_ceilDiv(capacity, 32) * nbPcb);
+  final matrixA = Int32List(offset * nbPcb);
   final permutation = List<int>.generate(capacity, (i) => i);
 
   for (int i = 0; i < capacity ~/ wr; i++) {
     for (int j = 0; j < wr; j++) {
-      final idx = i * (effwidth + wr) + j;
-      matrixA[idx ~/ 32] |= 1 << (31 - (idx % 32));
+      _setBit(matrixA, 0, i * (effwidth + wr) + j, 1);
     }
   }
 
@@ -26,14 +54,9 @@ Int32List _createMatrixA(int wc, int wr, int capacity) {
     for (int j = 0; j < capacity; j++) {
       final pos = (_lcg64Temper() / _uint32Max * (capacity - j)).toInt();
       for (int k = 0; k < capacity ~/ wr; k++) {
-        final bit = (matrixA[permutation[pos] ~/ 32 + k * offset] >>
-                (31 - permutation[pos] % 32)) &
-            1;
-        matrixA[(offIndex + k) * offset + j ~/ 32] |= bit << (31 - j % 32);
+        _setBit(matrixA, (offIndex + k) * offset, j, _getBit(matrixA, k * offset, permutation[pos]));
       }
-      final tmp = permutation[capacity - 1 - j];
-      permutation[capacity - 1 - j] = permutation[pos];
-      permutation[pos] = tmp;
+      _swap(permutation, capacity - 1 - j, pos);
     }
   }
   return matrixA;
@@ -46,17 +69,13 @@ Int32List _createMetadataMatrixA(int wc, int capacity) {
   final permutation = List<int>.generate(capacity, (i) => i);
 
   _setSeed(_lpdcMetadataSeed);
-  int nbOnce = (capacity * nbPcb / wc + 3).toInt();
-  nbOnce = nbOnce ~/ nbPcb;
+  final nbOnce = (capacity * nbPcb / wc + 3).toInt() ~/ nbPcb;
 
   for (int i = 0; i < nbPcb; i++) {
     for (int j = 0; j < nbOnce; j++) {
       final pos = (_lcg64Temper() / _uint32Max * (capacity - j)).toInt();
-      matrixA[i * offset + permutation[pos] ~/ 32] |=
-          1 << (31 - permutation[pos] % 32);
-      final tmp = permutation[capacity - 1 - j];
-      permutation[capacity - 1 - j] = permutation[pos];
-      permutation[pos] = tmp;
+      _setBit(matrixA, i * offset, permutation[pos], 1);
+      _swap(permutation, capacity - 1 - j, pos);
     }
   }
   return matrixA;
@@ -78,8 +97,7 @@ int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
   for (int i = 0; i < nbPcb; i++) {
     int pivotColumn = capacity + 1;
     for (int j = 0; j < capacity; j++) {
-      final bitIdx = offset * 32 * i + j;
-      if ((matrixH[bitIdx ~/ 32] >> (31 - bitIdx % 32)) & 1 == 1) {
+      if (_getBit(matrixH, offset * i, j) == 1) {
         pivotColumn = j;
         break;
       }
@@ -92,11 +110,8 @@ int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
         loop++;
       }
 
-      final offIndex = pivotColumn ~/ 32;
-      final offIndex1 = pivotColumn % 32;
       for (int j = 0; j < nbPcb; j++) {
-        if (((matrixH[offIndex + j * offset] >> (31 - offIndex1)) & 1 == 1) &&
-            j != i) {
+        if (j != i && _getBit(matrixH, j * offset, pivotColumn) == 1) {
           for (int k = 0; k < offset; k++) {
             matrixH[k + offset * j] ^= matrixH[k + offset * i];
           }
@@ -115,7 +130,6 @@ int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
       for (int j = 0; j < nbPcb; j++) {
         if (processedColumn[j] == 0) {
           columnArrangement[j] = columnArrangement[i];
-          columnArrangement[i] = 0;
           processedColumn[j] = 1;
           processedColumn[i] = 0;
           swapCol[2 * loop] = i;
@@ -149,14 +163,12 @@ int _gaussJordan(Int32List matrixA, int wc, int wr, int capacity, bool encode) {
 
   if (encode) {
     for (int i = 0; i < nbPcb; i++) {
-      matrixA.setRange(
-          i * offset, i * offset + offset, matrixH, columnArrangement[i] * offset);
+      matrixA.setRange(i * offset, i * offset + offset, matrixH, columnArrangement[i] * offset);
     }
     _swapColumns(matrixA, swapCol, loop, nbPcb, offset);
   } else {
     for (int i = 0; i < nbPcb; i++) {
-      matrixH.setRange(
-          i * offset, i * offset + offset, matrixA, columnArrangement[i] * offset);
+      matrixH.setRange(i * offset, i * offset + offset, matrixA, columnArrangement[i] * offset);
     }
     _swapColumns(matrixH, swapCol, loop, nbPcb, offset);
     matrixA.setRange(0, offset * nbPcb, matrixH);
@@ -170,31 +182,23 @@ void _swapColumns(Int32List m, Int32List swapCol, int loop, int nbPcb, int offse
     final colA = swapCol[2 * i];
     final colB = swapCol[2 * i + 1];
     for (int j = 0; j < nbPcb; j++) {
-      final bitA = (m[colA ~/ 32 + j * offset] >> (31 - colA % 32)) & 1;
-      final bitB = (m[colB ~/ 32 + j * offset] >> (31 - colB % 32)) & 1;
-      _setBit(m, colA ~/ 32 + j * offset, 31 - colA % 32, bitB);
-      _setBit(m, colB ~/ 32 + j * offset, 31 - colB % 32, bitA);
+      final rowOffset = j * offset;
+      final bitA = _getBit(m, rowOffset, colA);
+      _setBit(m, rowOffset, colA, _getBit(m, rowOffset, colB));
+      _setBit(m, rowOffset, colB, bitA);
     }
   }
 }
 
-void _setBit(Int32List arr, int wordIndex, int bitPos, int value) {
-  if (value != 0) {
-    arr[wordIndex] |= (1 << bitPos);
-  } else {
-    arr[wordIndex] &= ~(1 << bitPos);
-  }
-}
-
 Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
-  final int effwidth = _ceilDiv(Pn, 32) * 32;
   final int offset = _ceilDiv(Pn, 32);
+  final int effwidth = offset * 32;
   final int offsetCap = _ceilDiv(capacity, 32);
 
   final g = Int32List(offset * capacity);
 
   for (int i = 0; i < Pn; i++) {
-    g[(capacity - Pn + i) * offset + i ~/ 32] |= 1 << (31 - i % 32);
+    _setBit(g, (capacity - Pn + i) * offset, i, 1);
   }
 
   int matrixIndex = capacity - Pn;
@@ -206,73 +210,52 @@ Int32List _createGeneratorMatrix(Int32List matrixA, int capacity, int Pn) {
       matrixIndex = capacity - Pn;
     }
     if (i % effwidth < Pn) {
-      final bit =
-          (matrixA[matrixIndex ~/ 32 + offsetCap * loop] >> (31 - matrixIndex % 32)) &
-              1;
-      _setBit(g, i ~/ 32, 31 - i % 32, bit);
+      _setBit(g, 0, i, _getBit(matrixA, offsetCap * loop, matrixIndex));
       matrixIndex++;
     }
   }
   return g;
 }
 
+/// Berechnet die [pgSubBlock] Paritätsbits eines Teilblocks: Bit `i` ist das
+/// XOR über `g[i][j - dataStart] & data[j]` für `j` in `[dataStart, dataEnd)`.
+void _encodeSubBlock(Uint8List eccData, int eccStart, Int32List g, int gWordsPerRow, int pgSubBlock,
+    Uint8List data, int dataStart, int dataEnd) {
+  for (int i = 0; i < pgSubBlock; i++) {
+    int parity = 0;
+    for (int j = dataStart; j < dataEnd; j++) {
+      parity ^= _getBit(g, gWordsPerRow * i, j - dataStart) & (data[j] & 1);
+    }
+    eccData[eccStart + i] = parity & 1;
+  }
+}
+
 _JabData _encodeLDPC(_JabData data, List<int> coderateParams) {
-  int matrixRank = 0;
   final wc = coderateParams[0];
   final wr = coderateParams[1];
   final Pn0 = data.length;
-  int Pg;
-  if (wr > 0) {
-    Pg = (Pn0 * wr / (wr - wc)).ceil();
-    Pg = wr * (Pg / wr).ceil();
-  } else {
-    Pg = Pn0 * 2;
-  }
+  final int Pg = wr > 0 ? wr * ((Pn0 * wr / (wr - wc)).ceil() / wr).ceil() : Pn0 * 2;
 
-  int nbSubBlocks = 0;
-  for (int i = 1; i < 10000; i++) {
-    if (Pg ~/ i < 2700) {
-      nbSubBlocks = i;
-      break;
-    }
-  }
-  int PgSubBlock, PnSubBlock;
-  if (wr > 0) {
-    PgSubBlock = (Pg ~/ nbSubBlocks) ~/ wr * wr;
-    PnSubBlock = PgSubBlock * (wr - wc) ~/ wr;
-  } else {
-    PgSubBlock = Pg;
-    PnSubBlock = Pn0;
-  }
-  int encodingIterations = Pg ~/ PgSubBlock;
-  nbSubBlocks = encodingIterations;
-  if (PnSubBlock * nbSubBlocks < Pn0) encodingIterations--;
+  final nbSubBlocks = _subBlockCount(Pg);
+  int PgSubBlock = wr > 0 ? (Pg ~/ nbSubBlocks) ~/ wr * wr : Pg;
+  int PnSubBlock = wr > 0 ? PgSubBlock * (wr - wc) ~/ wr : Pn0;
 
-  Int32List matrixA = wr > 0
-      ? _createMatrixA(wc, wr, PgSubBlock)
-      : _createMetadataMatrixA(wc, PgSubBlock);
+  final fullBlocks = Pg ~/ PgSubBlock;
+  final encodingIterations = PnSubBlock * fullBlocks < Pn0 ? fullBlocks - 1 : fullBlocks;
 
-  matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, true);
-  Int32List g = _createGeneratorMatrix(matrixA, PgSubBlock, PgSubBlock - matrixRank);
+  final matrixA = _createParityMatrix(wc, wr, PgSubBlock);
+  int matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, true);
+  final g = _createGeneratorMatrix(matrixA, PgSubBlock, PgSubBlock - matrixRank);
 
   final eccData = Uint8List(Pg);
 
-  int offset = _ceilDiv(PgSubBlock - matrixRank, 32);
+  final offset = _ceilDiv(PgSubBlock - matrixRank, 32);
   for (int iter = 0; iter < encodingIterations; iter++) {
-    for (int i = 0; i < PgSubBlock; i++) {
-      int temp = 0;
-      int loop = 0;
-      final offsetIndex = offset * i;
-      for (int j = iter * PnSubBlock; j < (iter + 1) * PnSubBlock; j++) {
-        final gBit = (g[offsetIndex + loop ~/ 32] >> (31 - loop % 32)) & 1;
-        temp ^= gBit & (data.data[j] & 1);
-        loop++;
-      }
-      eccData[i + iter * PgSubBlock] = temp & 1;
-    }
+    _encodeSubBlock(eccData, iter * PgSubBlock, g, offset, PgSubBlock, data.data, iter * PnSubBlock,
+        (iter + 1) * PnSubBlock);
   }
 
-  if (encodingIterations != nbSubBlocks) {
+  if (encodingIterations != fullBlocks) {
     final start = encodingIterations * PnSubBlock;
     final lastIndex = encodingIterations * PgSubBlock;
     PgSubBlock = Pg - encodingIterations * PgSubBlock;
@@ -280,50 +263,37 @@ _JabData _encodeLDPC(_JabData data, List<int> coderateParams) {
     final matrixA2 = _createMatrixA(wc, wr, PgSubBlock);
     matrixRank = _gaussJordan(matrixA2, wc, wr, PgSubBlock, true);
     final g2 = _createGeneratorMatrix(matrixA2, PgSubBlock, PgSubBlock - matrixRank);
-    offset = _ceilDiv(PgSubBlock - matrixRank, 32);
-    for (int i = 0; i < PgSubBlock; i++) {
-      int temp = 0;
-      int loop = 0;
-      final offsetIndex = offset * i;
-      for (int j = start; j < data.length; j++) {
-        final gBit = (g2[offsetIndex + loop ~/ 32] >> (31 - loop % 32)) & 1;
-        temp ^= gBit & (data.data[j] & 1);
-        loop++;
-      }
-      eccData[i + lastIndex] = temp & 1;
-    }
+    _encodeSubBlock(eccData, lastIndex, g2, _ceilDiv(PgSubBlock - matrixRank, 32), PgSubBlock, data.data, start,
+        data.length);
   }
 
   return _JabData(Pg, eccData);
 }
 
-bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
-    int maxIter, int startPos) {
+/// Bit-Flipping-Dekodierung eines Teilblocks. Korrigiert [data] ab [startPos]
+/// in-place; ob die Korrektur gelungen ist, prüft der Aufrufer anhand der
+/// Paritätsgleichungen ([_isParityValid]).
+void _decodeMessage(Uint8List data, Int32List matrix, int length, int height, int maxIter, int startPos) {
   final maxVal = Int32List(length);
   final equalMax = Int32List(length);
   final prevIndex = Int32List(length);
   final rnd = Random();
 
-  bool isCorrect = true;
   int prevCount = 0;
   final offset = _ceilDiv(length, 32);
+
+  void flip(int index) => data[index] = (data[index] + 1) % 2;
 
   for (int kl = 0; kl < maxIter; kl++) {
     int max = 0;
     for (int j = 0; j < height; j++) {
       int check = 0;
       for (int i = 0; i < length; i++) {
-        final bit = (matrix[j * offset + i ~/ 32] >> (31 - i % 32)) & 1;
-        if ((bit & (data[startPos + i] & 1)) == 1) {
-          check += 1;
-        }
+        check += _getBit(matrix, j * offset, i) & (data[startPos + i] & 1);
       }
-      check = check % 2;
-      if (check != 0) {
+      if (check % 2 != 0) {
         for (int k = 0; k < length; k++) {
-          if ((matrix[j * offset + k ~/ 32] >> (31 - k % 32)) & 1 == 1) {
-            maxVal[k]++;
-          }
+          if (_getBit(matrix, j * offset, k) == 1) maxVal[k]++;
         }
       }
     }
@@ -332,7 +302,10 @@ bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
     for (int j = 0; j < length; j++) {
       bool isUsed = false;
       for (int i = 0; i < prevCount; i++) {
-        if (prevIndex[i] == j) isUsed = true;
+        if (prevIndex[i] == j) {
+          isUsed = true;
+          break;
+        }
       }
       if (maxVal[j] >= max && !isUsed) {
         if (maxVal[j] != max) counter = 0;
@@ -343,130 +316,87 @@ bool _decodeMessage(Uint8List data, Int32List matrix, int length, int height,
       maxVal[j] = 0;
     }
 
-    if (max > 0) {
-      isCorrect = false;
-      if (length < 36) {
-        final randTmp = (rnd.nextDouble() * counter).toInt().clamp(0, counter - 1);
-        prevIndex[0] = startPos + equalMax[randTmp];
-        data[startPos + equalMax[randTmp]] = (data[startPos + equalMax[randTmp]] + 1) % 2;
-        prevCount = 1;
-      } else {
-        for (int j = 0; j < counter; j++) {
-          prevIndex[j] = startPos + equalMax[j];
-          data[startPos + equalMax[j]] = (data[startPos + equalMax[j]] + 1) % 2;
-        }
-        prevCount = counter;
-      }
-    } else {
-      isCorrect = true;
-    }
+    if (max == 0) break; // alle Paritätsgleichungen erfüllt
 
-    if (!isCorrect && kl + 1 < maxIter) {
-      isCorrect = true;
+    if (length < 36) {
+      final randTmp = (rnd.nextDouble() * counter).toInt().clamp(0, counter - 1);
+      prevIndex[0] = startPos + equalMax[randTmp];
+      flip(prevIndex[0]);
+      prevCount = 1;
     } else {
-      break;
+      for (int j = 0; j < counter; j++) {
+        prevIndex[j] = startPos + equalMax[j];
+        flip(prevIndex[j]);
+      }
+      prevCount = counter;
     }
   }
-  return isCorrect;
 }
 
-int _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
-  int wc = wcIn;
+/// Prüft, ob alle [rank] Paritätsgleichungen von [matrix] für den Block
+/// `data[startPos, startPos + length)` erfüllt sind.
+bool _isParityValid(Int32List matrix, int rank, int length, Uint8List data, int startPos) {
+  final offset = _ceilDiv(length, 32);
+  for (int i = 0; i < rank; i++) {
+    int parity = 0;
+    for (int j = 0; j < length; j++) {
+      parity ^= _getBit(matrix, i * offset, j) & (data[startPos + j] & 1);
+    }
+    if (parity != 0) return false;
+  }
+  return true;
+}
+
+/// LDPC-Dekodierung (Hard Decision).
+///
+/// Korrigiert [data] in-place und gibt die dekodierten Nutzdaten als View auf
+/// den Anfang von [data] zurück; `null`, wenn die Fehlerkorrektur scheitert.
+Uint8List? _decodeLDPChd(Uint8List data, int length, int wcIn, int wr) {
   const maxIter = 25;
-  int matrixRank = 0;
-  int Pn, Pg;
+  int wc = wcIn;
+  final int Pn, Pg;
   if (wr > 3) {
     Pg = wr * (length ~/ wr);
     Pn = Pg * (wr - wc) ~/ wr; //decodedDataLen
   } else {
     Pg = length;
     Pn = length ~/ 2; //decodedDataLen
-    wc = 2;
-    if (Pn > 36) wc = 3;
+    wc = Pn > 36 ? 3 : 2;
   }
 
-  int nbSubBlocks = 0;
-  for (int i = 1; i < 10000; i++) {
-    if (Pg ~/ i < 2700) {
-      nbSubBlocks = i;
-      break;
-    }
-  }
-  int PgSubBlock, PnSubBlock;
-  if (wr > 3) {
-    PgSubBlock = (Pg ~/ nbSubBlocks) ~/ wr * wr;
-    PnSubBlock = PgSubBlock * (wr - wc) ~/ wr;
-  } else {
-    PgSubBlock = Pg;
-    PnSubBlock = Pn;
-  }
-  int decodingIterations = Pg ~/ PgSubBlock;
-  nbSubBlocks = decodingIterations;
-  if (PnSubBlock * nbSubBlocks < Pn) decodingIterations--;
+  final int pgSubBlock = wr > 3 ? (Pg ~/ _subBlockCount(Pg)) ~/ wr * wr : Pg;
+  int pnSubBlock = wr > 3 ? pgSubBlock * (wr - wc) ~/ wr : Pn;
+  final int blockPnSub = pnSubBlock;
+  final int nbSubBlocks = Pg ~/ pgSubBlock;
+  final int decodingIterations = pnSubBlock * nbSubBlocks < Pn ? nbSubBlocks - 1 : nbSubBlocks;
 
-  Int32List matrixA = wr > 0
-      ? _createMatrixA(wc, wr, PgSubBlock)
-      : _createMetadataMatrixA(wc, PgSubBlock);
-  matrixRank = _gaussJordan(matrixA, wc, wr, PgSubBlock, false);
-
-  final oldPgSub = PgSubBlock;
-  final oldPnSub = PnSubBlock;
+  final matrixA = _createParityMatrix(wc, wr, pgSubBlock);
+  final matrixRank = _gaussJordan(matrixA, wc, wr, pgSubBlock, false);
 
   for (int iter = 0; iter < nbSubBlocks; iter++) {
     Int32List curMatrix = matrixA;
     int curRank = matrixRank;
-    int curPgSub = PgSubBlock;
+    int curPgSub = pgSubBlock;
 
     if (decodingIterations != nbSubBlocks && iter == decodingIterations) {
-      curPgSub = Pg - decodingIterations * PgSubBlock;
-      PnSubBlock = curPgSub * (wr - wc) ~/ wr;
-      final matrixA1 = _createMatrixA(wc, wr, curPgSub);
-      curRank = _gaussJordan(matrixA1, wc, wr, curPgSub, false);
-      curMatrix = matrixA1;
+      curPgSub = Pg - decodingIterations * pgSubBlock;
+      pnSubBlock = curPgSub * (wr - wc) ~/ wr;
+      curMatrix = _createMatrixA(wc, wr, curPgSub);
+      curRank = _gaussJordan(curMatrix, wc, wr, curPgSub, false);
     }
 
-    final offset = _ceilDiv(curPgSub, 32);
-    bool isCorrect = true;
-    for (int i = 0; i < curRank; i++) {
-      int temp = 0;
-      for (int j = 0; j < curPgSub; j++) {
-        final bit = (curMatrix[i * offset + j ~/ 32] >> (31 - j % 32)) & 1;
-        temp ^= bit & (data[iter * oldPgSub + j] & 1);
-      }
-      if (temp != 0) {
-        isCorrect = false;
-        break;
-      }
+    final startPos = iter * pgSubBlock;
+    if (!_isParityValid(curMatrix, curRank, curPgSub, data, startPos)) {
+      _decodeMessage(data, curMatrix, curPgSub, curRank, maxIter, startPos);
+      if (!_isParityValid(curMatrix, curRank, curPgSub, data, startPos)) return null;
     }
 
-    if (!isCorrect) {
-      final startPos = iter * oldPgSub;
-      isCorrect =
-          _decodeMessage(data, curMatrix, curPgSub, curRank, maxIter, startPos);
-      isCorrect = true;
-      for (int i = 0; i < curRank; i++) {
-        int temp = 0;
-        for (int j = 0; j < curPgSub; j++) {
-          final bit = (curMatrix[i * offset + j ~/ 32] >> (31 - j % 32)) & 1;
-          temp ^= bit & (data[iter * oldPgSub + j] & 1);
-        }
-        if (temp != 0) {
-          isCorrect = false;
-          break;
-        }
-      }
-      if (!isCorrect) {
-        return 0;
-      }
-    }
-
-    int loop = 0;
-    for (int i = iter * oldPgSub; i < iter * oldPgSub + PnSubBlock; i++) {
-      data[iter * oldPnSub + loop] = data[i + curRank];
-      loop++;
+    // Nutzdaten dieses Teilblocks nach vorne kopieren (Paritätsanteil überspringen)
+    for (int i = 0; i < pnSubBlock; i++) {
+      data[iter * blockPnSub + i] = data[startPos + i + curRank];
     }
   }
-  return Pn;
+  return Uint8List.sublistView(data, 0, Pn);
 }
 
 bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
@@ -575,7 +505,10 @@ bool _decodeMessageBP(Float64List enc, Int32List matrix, int length,
   return isCorrect;
 }
 
-double _tanh(double x) => exp(2 * x).isInfinite ? 1.0 : (exp(2 * x) - 1) / (exp(2 * x) + 1);
+double _tanh(double x) {
+  final e = exp(2 * x);
+  return e.isInfinite ? 1.0 : (e - 1) / (e + 1);
+}
 
 int _decodeLDPC(Float64List enc, int length, int wcIn, int wr, Uint8List dec) {
   int wc = wcIn;

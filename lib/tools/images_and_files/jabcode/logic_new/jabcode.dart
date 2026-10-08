@@ -6,56 +6,55 @@ import 'dart:typed_data';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:image/image.dart' as Image;
 
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/jab_types.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/pseudo_random.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/interleave.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/ldpc.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/encoder_tables.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/mask.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/encoder.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/transform.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/sample.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/binarizer.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/decoder_tables.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/decoder.dart';
-part 'package:gc_wizard/tools/images_and_files/jabcode/logic_new/detector.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/jab_types.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/pseudo_random.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/interleave.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/ldpc.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder_tables.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/mask.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/encoder.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/transform.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/sample.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/binarizer.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/decoder_tables.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/decoder.dart';
+part 'package:gc_wizard/tools/images_and_files/jabcode/logic/detector.dart';
 
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
-  var bitmap = readImage(bytes);
-
-  if(bitmap == null) {
-    return null;
-  }
+  final bitmap = readImage(bytes);
+  if (bitmap == null) return null;
 
   //find and decode JABCode in the image
   var result = decodeJABCode(bitmap, _DecodeMode.Normal);
   if (result.DecodedData?.data == null) {
-    var result1 = decodeJABCode(bitmap, _DecodeMode.Compatible);
-    if (result1.DecodedData?.data == null) {
-      result = result1;
+    final compatibleResult = decodeJABCode(bitmap, _DecodeMode.Compatible);
+    if (compatibleResult.DecodedData?.data == null) {
+      result = compatibleResult;
     }
   }
-  if (result.DecodedData?.data == null) {
+
+  final decodedBytes = result.DecodedData?.data;
+  if (decodedBytes == null) {
     // reportError("Decoding JABCode failed");
-    return Future.value((Data: null, DecodeStatus: result.Result.toString()));
+    return (Data: null, DecodeStatus: result.Result.toString());
   }
 
   //output warning if the code is only partly decoded with COMPATIBLE_DECODE mode
-  if(result.Result == DecodeResult.PartlyDecodedWithCompatibleDecodeMode) {
-    return Future.value((Data: null,
-    DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."));
+  if (result.Result == DecodeResult.PartlyDecodedWithCompatibleDecodeMode) {
+    return (
+      Data: null,
+      DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."
+    );
   }
 
-  return Future.value((Data: String.fromCharCodes(result.DecodedData!.data), DecodeStatus: ''));
+  return (Data: String.fromCharCodes(decodedBytes), DecodeStatus: '');
 }
 
-/// Generating Jab Code
 Future<Uint8List?> generateJabCode(String? code, {double border = 10}) async {
   if (code == null || code == "") return null;
 
-  final inputData = _JabData.fromBytes(Uint8List.fromList(code.codeUnits));
-  var enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
-  final result = generateJABCode(enc, inputData);
+  final enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
+  final result = generateJABCode(enc, _JabData.fromBytes(Uint8List.fromList(code.codeUnits)));
   if (result != _EncodeResult.Success) return null;
 
   return _createImage(enc.bitmap!, border);
@@ -67,39 +66,27 @@ Future<Uint8List?> _createImage(_JabBitmap bitmap, double border) async {
   for (int y = 0; y < bitmap.height; y++) {
     for (int x = 0; x < bitmap.width; x++) {
       final o = (y * bitmap.width + x) * bytesPerPixel;
-      image.setPixelRgba(
-        x,
-        y,
-        bitmap.pixel[o],
-        bitmap.pixel[o + 1],
-        bitmap.pixel[o + 2],
-        bitmap.pixel[o + 3],
-      );
+      image.setPixelRgba(x, y, bitmap.pixel[o], bitmap.pixel[o + 1], bitmap.pixel[o + 2], bitmap.pixel[o + 3]);
     }
   }
 
-  var data = encodeTrimmedPng(image);
-
-  return Future.value(data);
+  return encodeTrimmedPng(image);
 }
 
 _JabBitmap? readImage(Uint8List image) {
   var _image = Image.decodeImage(image);
-  if (_image == null) {
-    return null;
-  }
-  if (_image.data!.numChannels != 4) {
-    _image = _image.convert(numChannels: 4);
+  if (_image == null) return null;
+
+  if (_image.data!.numChannels < 3) {
+    _image = _image.convert(numChannels: 3);
   }
 
-  var bitmap = _JabBitmap(
-    width: _image.data!.width,
-    height: _image.data!.height,
-    pixel: _image.data!.getBytes(),
-    bitsPerChannel: _image.data!.bitsPerChannel,
-    channelCount: _image.data!.numChannels,
-    bitsPerPixel: _image.data!.bitsPerChannel * _image.data!.numChannels
+  return _JabBitmap(
+    width: _image.width,
+    height: _image.height,
+    pixel: _image.getBytes(),
+    bitsPerChannel: _image.bitsPerChannel,
+    channelCount: _image.numChannels,
+    bitsPerPixel: _image.bitsPerChannel * _image.numChannels,
   );
-
-  return bitmap;
 }

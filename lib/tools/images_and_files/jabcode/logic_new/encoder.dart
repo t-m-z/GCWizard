@@ -78,26 +78,11 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
 }
 
 _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
-  int colorNumber = colorNumberIn;
-  int symbolNumber = symbolNumberIn;
-
-  if (colorNumber != 4 &&
-      colorNumber != 8 &&
-      colorNumber != 16 &&
-      colorNumber != 32 &&
-      colorNumber != 64 &&
-      colorNumber != 128 &&
-      colorNumber != 256) {
-    colorNumber = _defaultColorNumber;
-  }
-  if (symbolNumber < 1 || symbolNumber > _maxSymbolNumber) {
-    symbolNumber = _defaultSymbolNumber;
-  }
+  final colorNumber = const [4, 8, 16, 32, 64, 128, 256].contains(colorNumberIn) ? colorNumberIn : _defaultColorNumber;
+  final symbolNumber =
+      symbolNumberIn < 1 || symbolNumberIn > _maxSymbolNumber ? _defaultSymbolNumber : symbolNumberIn;
 
   final enc = _JabEncode(colorNumber: colorNumber, symbolNumber: symbolNumber);
-  enc.masterSymbolWidth = 0;
-  enc.masterSymbolHeight = 0;
-  enc.moduleSize = _defaultModuleSize;
 
   enc.palette = Uint8List(colorNumber * 3);
   _setDefaultPalette(enc.colorNumber, enc.palette!);
@@ -110,23 +95,29 @@ _JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
   return enc;
 }
 
-List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
+/// Zusätzliche Bits, die ein Byte-Modus-Lauf der Länge [counter] (> 15) benötigt.
+/// [modeswitch] ist die Länge des Moduswechsels in den Byte-Modus.
+int _byteModeOverhead(int counter, int modeswitch) {
+  int overhead = 13;
+  if (counter > 8207) {
+    final remainInByteMode = counter ~/ 8207;
+    final remainInByteModeResidual = counter % 8207;
+    overhead += remainInByteMode * modeswitch;
+    overhead += remainInByteModeResidual < 16 ? (remainInByteMode - 1) * 13 : remainInByteMode * 13;
+    if (remainInByteModeResidual == 0) overhead -= modeswitch;
+  }
+  return overhead;
+}
+
+/// Ermittelt die optimale Modusfolge für [input]. Gibt die Folge und die
+/// zugehörige Länge der kodierten Daten in Bit zurück, `null` bei Fehler.
+({List<int> Sequence, int Length})? _analyzeInputData(_JabData input) {
   int encodeSeqLength = _encMax;
 
   final currSeqLen = Int32List((input.length + 2) * 14);
-  final prevMode = Int32List((2 * input.length + 2) * 14);
-  for (int i = 0; i < (2 * input.length + 2) * 14; i++) {
-    prevMode[i] = _encMax ~/ 2;
-  }
-
-  final switchMode = Int32List(28);
-  for (int i = 0; i < 28; i++) {
-    switchMode[i] = _encMax ~/ 2;
-  }
-  final tempSwitchMode = Int32List(28);
-  for (int i = 0; i < 28; i++) {
-    tempSwitchMode[i] = _encMax ~/ 2;
-  }
+  final prevMode = Int32List((2 * input.length + 2) * 14)..fillRange(0, (2 * input.length + 2) * 14, _encMax ~/ 2);
+  final switchMode = Int32List(28)..fillRange(0, 28, _encMax ~/ 2);
+  final tempSwitchMode = Int32List(28)..fillRange(0, 28, _encMax ~/ 2);
 
   for (int k = 0; k < 7; k++) {
     currSeqLen[k] = currSeqLen[k + 7] = _encMax;
@@ -142,62 +133,56 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   int prevModeIndex = 0;
 
   for (int i = 0; i < endOfLoop; i++) {
-    int tmp = input.data[nbChar];
-    int tmp1 = 0;
-    if (nbChar + 1 < input.length) tmp1 = input.data[nbChar + 1];
+    final tmp = input.data[nbChar];
+    final tmp1 = nbChar + 1 < input.length ? input.data[nbChar + 1] : 0;
     // Uint8List liefert bereits 0..255 – die C-Vorzeichenkorrektur
     // (`if(tmp<0) tmp=256+tmp`) entfällt dadurch, ist aber äquivalent.
 
     currSeqCounter++;
+    final curRow = i * 14;
+    final nextRow = (i + 1) * 14;
+    final seqRow = currSeqCounter * 14;
     for (int j = 0; j < _jabEncodingModes; j++) {
       if (_jabEncodingTable[tmp][j] > -1 && _jabEncodingTable[tmp][j] < 64) {
-        currSeqLen[(i + 1) * 14 + j] =
-            currSeqLen[(i + 1) * 14 + j + 7] = _characterSize[j];
+        currSeqLen[nextRow + j] = currSeqLen[nextRow + j + 7] = _characterSize[j];
       } else if ((_jabEncodingTable[tmp][j] == -18 && tmp1 == 10) ||
           (_jabEncodingTable[tmp][j] < -18 && tmp1 == 32)) {
-        currSeqLen[(i + 1) * 14 + j] =
-            currSeqLen[(i + 1) * 14 + j + 7] = _characterSize[j];
+        currSeqLen[nextRow + j] = currSeqLen[nextRow + j + 7] = _characterSize[j];
         jpToNxtChar = 1;
       } else {
-        currSeqLen[(i + 1) * 14 + j] = currSeqLen[(i + 1) * 14 + j + 7] = _encMax;
+        currSeqLen[nextRow + j] = currSeqLen[nextRow + j + 7] = _encMax;
       }
     }
-    currSeqLen[(i + 1) * 14 + 6] = currSeqLen[(i + 1) * 14 + 13] = _characterSize[6];
+    currSeqLen[nextRow + 6] = currSeqLen[nextRow + 13] = _characterSize[6];
     isShift = false;
 
     for (int j = 0; j < 14; j++) {
       int prev = -1;
-      int len = currSeqLen[(i + 1) * 14 + j] + currSeqLen[i * 14 + j] + _latchShiftTo[j][j];
-      prevMode[currSeqCounter * 14 + j] = j;
+      int len = currSeqLen[nextRow + j] + currSeqLen[curRow + j] + _latchShiftTo[j][j];
+      prevMode[seqRow + j] = j;
       for (int k = 0; k < 14; k++) {
-        if ((len >= currSeqLen[(i + 1) * 14 + j] + currSeqLen[i * 14 + k] + _latchShiftTo[k][j] &&
-                k < 13) ||
-            (k == 13 && prev == j)) {
-          len = currSeqLen[(i + 1) * 14 + j] + currSeqLen[i * 14 + k] + _latchShiftTo[k][j];
-          if (tempSwitchMode[2 * k] == k) {
-            prevMode[currSeqCounter * 14 + j] = tempSwitchMode[2 * k + 1];
-          } else {
-            prevMode[currSeqCounter * 14 + j] = k;
-          }
+        final candidate = currSeqLen[nextRow + j] + currSeqLen[curRow + k] + _latchShiftTo[k][j];
+        if ((len >= candidate && k < 13) || (k == 13 && prev == j)) {
+          len = candidate;
+          prevMode[seqRow + j] = tempSwitchMode[2 * k] == k ? tempSwitchMode[2 * k + 1] : k;
           if (k == 13 && prev == j) prev = -1;
         }
       }
-      currSeqLen[(i + 1) * 14 + j] = len;
+      currSeqLen[nextRow + j] = len;
 
       if (j > 6) {
-        if ((currSeqLen[(i + 1) * 14 + prevMode[currSeqCounter * 14 + j]] > len ||
-                (jpToNxtChar == 1 &&
-                    currSeqLen[(i + 1) * 14 + prevMode[currSeqCounter * 14 + j]] +
-                            _characterSize[prevMode[currSeqCounter * 14 + j] % 7] >
-                        len)) &&
-            j != 13) {
-          int index = prevMode[currSeqCounter * 14 + j];
+        final prevOfJ = prevMode[seqRow + j];
+        final needsSwitch = currSeqLen[nextRow + prevOfJ] > len ||
+            (jpToNxtChar == 1 && currSeqLen[nextRow + prevOfJ] + _characterSize[prevOfJ % 7] > len);
+
+        if (needsSwitch && j != 13) {
+          int index = prevOfJ;
           int loop = 1;
           while (index > 6 && currSeqCounter - loop >= 0) {
             index = prevMode[(currSeqCounter - loop) * 14 + index];
             loop++;
           }
-          currSeqLen[(i + 1) * 14 + index] = len;
+          currSeqLen[nextRow + index] = len;
           prevMode[(currSeqCounter + 1) * 14 + index] = j;
           switchMode[2 * index] = index;
           switchMode[2 * index + 1] = j;
@@ -206,34 +191,27 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
             confirm = 1;
             prevModeIndex = index;
           }
-        } else if ((currSeqLen[(i + 1) * 14 + prevMode[currSeqCounter * 14 + j]] > len ||
-                (jpToNxtChar == 1 &&
-                    currSeqLen[(i + 1) * 14 + prevMode[currSeqCounter * 14 + j]] +
-                            _characterSize[prevMode[currSeqCounter * 14 + j] % 7] >
-                        len)) &&
-            j == 13) {
-          _curr_seq_len_set(currSeqLen, (i + 1) * 14 + prevMode[currSeqCounter * 14 + j], len);
-          prevMode[(currSeqCounter + 1) * 14 + prevMode[currSeqCounter * 14 + j]] = j;
-          switchMode[2 * prevMode[currSeqCounter * 14 + j]] = prevMode[currSeqCounter * 14 + j];
-          switchMode[2 * prevMode[currSeqCounter * 14 + j] + 1] = j;
+        } else if (needsSwitch && j == 13) {
+          currSeqLen[nextRow + prevOfJ] = len;
+          prevMode[(currSeqCounter + 1) * 14 + prevOfJ] = j;
+          switchMode[2 * prevOfJ] = prevOfJ;
+          switchMode[2 * prevOfJ + 1] = j;
           isShift = true;
         }
         if (j != 13) {
-          currSeqLen[(i + 1) * 14 + j] = _encMax;
+          currSeqLen[nextRow + j] = _encMax;
         } else {
-          prev = prevMode[currSeqCounter * 14 + j];
+          prev = prevOfJ;
         }
       }
     }
 
-    for (int j = 0; j < 28; j++) {
-      tempSwitchMode[j] = switchMode[j];
-      switchMode[j] = _encMax ~/ 2;
-    }
+    tempSwitchMode.setAll(0, switchMode);
+    switchMode.fillRange(0, 28, _encMax ~/ 2);
 
     if (jpToNxtChar == 1 && confirm == 1) {
       for (int j = 0; j <= 2 * _jabEncodingModes + 1; j++) {
-        if (j != prevModeIndex) currSeqLen[(i + 1) * 14 + j] = _encMax;
+        if (j != prevModeIndex) currSeqLen[nextRow + j] = _encMax;
       }
       nbChar++;
       endOfLoop--;
@@ -244,9 +222,10 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   }
 
   int currentMode = 0;
+  final lastRow = (nbChar - (input.length - endOfLoop)) * 14;
   for (int j = 0; j <= 2 * _jabEncodingModes + 1; j++) {
-    if (encodeSeqLength > currSeqLen[(nbChar - (input.length - endOfLoop)) * 14 + j]) {
-      encodeSeqLength = currSeqLen[(nbChar - (input.length - endOfLoop)) * 14 + j];
+    if (encodeSeqLength > currSeqLen[lastRow + j]) {
+      encodeSeqLength = currSeqLen[lastRow + j];
       currentMode = j;
     }
   }
@@ -264,57 +243,37 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
   for (int i = currSeqCounter; i > 0; i--) {
     if (encodeSeq[i] == 13 || encodeSeq[i] == 6) {
       counter++;
-    } else {
-      if (counter > 15) {
-        encodeSeqLength += 13;
-
-        if (counter > 8207) {
-          if (encodeSeq[i] == 0 || encodeSeq[i] == 1 || encodeSeq[i] == 7 || encodeSeq[i] == 8) {
+    } else if (counter > 15) {
+      // `modeswitch` behält seinen Wert, wenn der Modus in keinem `case` vorkommt.
+      if (counter > 8207) {
+        switch (encodeSeq[i]) {
+          case 0:
+          case 1:
+          case 7:
+          case 8:
             modeswitch = 11;
-          }
-          if (encodeSeq[i] == 2 || encodeSeq[i] == 9) modeswitch = 10;
-          if (encodeSeq[i] == 5 || encodeSeq[i] == 12) modeswitch = 12;
-          final remainInByteMode = counter ~/ 8207;
-          final remainInByteModeResidual = counter % 8207;
-          encodeSeqLength += remainInByteMode * modeswitch;
-          if (remainInByteModeResidual < 16) {
-            encodeSeqLength += (remainInByteMode - 1) * 13;
-          } else {
-            encodeSeqLength += remainInByteMode * 13;
-          }
-          if (remainInByteModeResidual == 0) {
-            encodeSeqLength -= modeswitch;
-          }
+            break;
+          case 2:
+          case 9:
+            modeswitch = 10;
+            break;
+          case 5:
+          case 12:
+            modeswitch = 12;
+            break;
         }
-        counter = 0;
       }
+      encodeSeqLength += _byteModeOverhead(counter, modeswitch);
+      counter = 0;
     }
 
     if (encodeSeq[i] < 14 && i - 1 != 0) {
       encodeSeq[i - 1] = prevMode[i * 14 + encodeSeq[i]];
-      if (encodeSeq[i - 1] != encodeSeq[i]) {
-      }
     } else if (i - 1 == 0) {
       encodeSeq[i - 1] = 0;
-      if (encodeSeq[i - 1] != encodeSeq[i]) {
-      }
       if (counter > 15) {
-        encodeSeqLength += 13;
-
-        if (counter > 8207) {
-          modeswitch = 11;
-          final remainInByteMode = counter ~/ 8207;
-          final remainInByteModeResidual = counter % 8207;
-          encodeSeqLength += remainInByteMode * modeswitch;
-          if (remainInByteModeResidual < 16) {
-            encodeSeqLength += (remainInByteMode - 1) * 13;
-          } else {
-            encodeSeqLength += remainInByteMode * 13;
-          }
-          if (remainInByteModeResidual == 0) {
-            encodeSeqLength -= modeswitch;
-          }
-        }
+        modeswitch = 11;
+        encodeSeqLength += _byteModeOverhead(counter, modeswitch);
         counter = 0;
       }
     } else {
@@ -322,12 +281,7 @@ List<int>? _analyzeInputData(_JabData input, List<int> encodedLength) {
     }
   }
 
-  encodedLength[0] = encodeSeqLength;
-  return encodeSeq.toList();
-}
-
-void _curr_seq_len_set(Int32List arr, int idx, int value) {
-  arr[idx] = value;
+  return (Sequence: encodeSeq.toList(), Length: encodeSeqLength);
 }
 
 bool _isDefaultMode(_JabEncode enc) {
@@ -399,18 +353,35 @@ int _getSymbolCapacity(_JabEncode enc, int index) {
 
 /// `void getOptimalECC(jab_int32 capacity, jab_int32 net_data_length, jab_int32* wcwr)`
 /// [wcwr] ist ein 2-elementiges Out-Array (`[wc, wr]`).
-void _getOptimalECC(int capacity, int netDataLength, List<int> wcwr) {
-  double min = capacity.toDouble();
+/// Nettokapazität (in Bit) bei [capacity] Modulbits und Coderate [wc]/[wr].
+int _netCapacity(int capacity, int wc, int wr) => (capacity ~/ wr) * wr - (capacity ~/ wr) * wc;
+
+/// Wählt die ECC-Stufe `(wc, wr)`, deren Nettokapazität [netDataLength] am
+/// knappsten umfasst; `null`, wenn keine Stufe die Daten aufnehmen kann.
+({int Wc, int Wr})? _getOptimalECC(int capacity, int netDataLength) {
+  ({int Wc, int Wr})? best;
+  int minDist = capacity;
   for (int k = 3; k <= 6 + 2; k++) {
     for (int j = k + 1; j <= 6 + 3; j++) {
-      final dist = (capacity ~/ j) * j - (capacity ~/ j) * k - netDataLength;
-      if (dist < min && dist >= 0) {
-        wcwr[1] = j;
-        wcwr[0] = k;
-        min = dist.toDouble();
+      final dist = _netCapacity(capacity, k, j) - netDataLength;
+      if (dist < minDist && dist >= 0) {
+        best = (Wc: k, Wr: j);
+        minDist = dist;
       }
     }
   }
+  return best;
+}
+
+/// Setzt `symbol.wcwr` auf die optimale ECC-Stufe für [netDataLength] (bleibt
+/// unverändert, wenn keine passt) und gibt die resultierende Nettokapazität zurück.
+int _applyOptimalEcc(_JabSymbol symbol, int capacity, int netDataLength) {
+  final best = _getOptimalECC(capacity, netDataLength);
+  if (best != null) {
+    symbol.wcwr[0] = best.Wc;
+    symbol.wcwr[1] = best.Wr;
+  }
+  return _netCapacity(capacity, symbol.wcwr[0], symbol.wcwr[1]);
 }
 
 _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
@@ -425,10 +396,19 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   int byteCounter = 0;
   int factor = 1;
 
+  /// Schreibt die Längenangabe des Byte-Modus (4 Bit, ab 16 Bytes zusätzlich 13 Bit).
+  void writeByteCount() {
+    _convertDecToBin(byteCounter > 15 ? 0 : byteCounter, encodedData, position, 4);
+    position += 4;
+    if (byteCounter > 15) {
+      _convertDecToBin(byteCounter <= 8207 ? byteCounter - 15 - 1 : 8191, encodedData, position, 13);
+      position += 13;
+    }
+  }
+
   for (int i = 0; i < endOfLoop; i++) {
     final tmp = data.data[currentEncodedLength]; // bereits 0..255 (Uint8List)
     if (position < encodedLength) {
-      int decimalValue = 0;
       if (encodeSeq[counter] != encodeSeq[counter + 1]) {
         int length = _latchShiftTo[encodeSeq[counter]][encodeSeq[counter + 1]];
         if (encodeSeq[counter + 1] == 6 || encodeSeq[counter + 1] == 13) {
@@ -459,11 +439,10 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
           counter++;
         } else if (_jabEncodingTable[tmp][mode] < -1) {
           final tmp1 = data.data[currentEncodedLength + 1];
-          if ((tmp == 44 || tmp == 46 || tmp == 58) && tmp1 == 32) {
+          final int decimalValue;
+          if (((tmp == 44 || tmp == 46 || tmp == 58) && tmp1 == 32) || (tmp == 13 && tmp1 == 10)) {
             decimalValue = _jabEncodingTable[tmp][mode].abs();
-          } else if (tmp == 13 && tmp1 == 10) {
-            decimalValue = _jabEncodingTable[tmp][mode].abs();
-          } else if (tmp == 13 && tmp1 != 10) {
+          } else if (tmp == 13) {
             decimalValue = 18;
           } else {
             return null; // "Encoding data failed"
@@ -490,43 +469,32 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
               break;
             }
           }
-          _convertDecToBin(
-              byteCounter > 15 ? 0 : byteCounter, encodedData, position, 4);
-          position += 4;
-          if (byteCounter > 15) {
-            if (byteCounter <= 8207) {
-              _convertDecToBin(byteCounter - 15 - 1, encodedData, position, 13);
-            } else {
-              _convertDecToBin(8191, encodedData, position, 13);
-            }
-            position += 13;
-          }
+          writeByteCount();
           byteOffset = byteCounter;
         }
         if (byteOffset - byteCounter == factor * 8207) {
           final refMode = encodeSeq[counter - (byteOffset - byteCounter)];
-          if (refMode == 0 || refMode == 7 || refMode == 1 || refMode == 8) {
-            _convertDecToBin(124, encodedData, position, 7);
-            position += 7;
+          // Wiedereintritt in den Byte-Modus: Wert und Bitlänge je nach Ausgangsmodus
+          switch (refMode) {
+            case 0:
+            case 1:
+            case 7:
+            case 8:
+              _convertDecToBin(124, encodedData, position, 7);
+              position += 7;
+              break;
+            case 2:
+            case 9:
+              _convertDecToBin(60, encodedData, position, 5);
+              position += 5;
+              break;
+            case 5:
+            case 12:
+              _convertDecToBin(252, encodedData, position, 8);
+              position += 8;
+              break;
           }
-          if (refMode == 2 || refMode == 9) {
-            _convertDecToBin(60, encodedData, position, 5);
-            position += 5;
-          }
-          if (refMode == 5 || refMode == 12) {
-            _convertDecToBin(252, encodedData, position, 8);
-            position += 8;
-          }
-          _convertDecToBin(byteCounter > 15 ? 0 : byteCounter, encodedData, position, 4);
-          position += 4;
-          if (byteCounter > 15) {
-            if (byteCounter <= 8207) {
-              _convertDecToBin(byteCounter - 15 - 1, encodedData, position, 13);
-            } else {
-              _convertDecToBin(8191, encodedData, position, 13);
-            }
-            position += 13;
-          }
+          writeByteCount();
           factor++;
         }
         final mode = encodeSeq[counter + 1] % 7;
@@ -618,74 +586,83 @@ bool _updateMasterMetadataPartII(_JabEncode enc, int maskRef) {
   return true;
 }
 
-/// `void getNextMetadataModuleInMaster(...)` (Original in `decoder.c`, wird
-/// von Encoder UND Decoder genutzt – hier zentral abgelegt).
-/// [xy] ist `[x, y]` als 2-elementiges Out-Array.
-void _getNextMetadataModuleInMaster(
-    int matrixHeight, int matrixWidth, int nextModuleCount, List<int> xy) {
-  if (nextModuleCount % 4 == 0 || nextModuleCount % 4 == 2) {
-    xy[1] = matrixHeight - 1 - xy[1];
+/// Läuft die Metadaten-Module des Master-Symbols in Spiralreihenfolge ab
+/// (`getNextMetadataModuleInMaster`; Original in `decoder.c`, wird von Encoder
+/// UND Decoder genutzt – hier zentral abgelegt).
+class _MasterMetadataCursor {
+  _MasterMetadataCursor(this.width, this.height);
+
+  /// Breite und Höhe der Symbolmatrix.
+  final int width, height;
+
+  int x = _masterMetadataX;
+  int y = _masterMetadataY;
+
+  /// Anzahl der Module, über die der Cursor bereits hinweggegangen ist.
+  int moduleCount = 0;
+
+  /// Linearer Index des aktuellen Moduls in einer Matrix der Breite [width].
+  int get index => y * width + x;
+
+  /// Setzt den Cursor auf das erste Metadaten-Modul zurück.
+  void reset() {
+    x = _masterMetadataX;
+    y = _masterMetadataY;
+    moduleCount = 0;
   }
-  if (nextModuleCount % 4 == 1 || nextModuleCount % 4 == 3) {
-    xy[0] = matrixWidth - 1 - xy[0];
-  }
-  if (nextModuleCount % 4 == 0) {
-    if (nextModuleCount <= 20 ||
-        (nextModuleCount >= 44 && nextModuleCount <= 68) ||
-        (nextModuleCount >= 96 && nextModuleCount <= 124) ||
-        (nextModuleCount >= 156 && nextModuleCount <= 172)) {
-      xy[1] += 1;
-    } else if ((nextModuleCount > 20 && nextModuleCount < 44) ||
-        (nextModuleCount > 68 && nextModuleCount < 96) ||
-        (nextModuleCount > 124 && nextModuleCount < 156)) {
-      xy[0] -= 1;
+
+  /// Zählt das aktuelle Modul als bearbeitet und rückt zum nächsten vor.
+  void advance() {
+    moduleCount++;
+    final n = moduleCount;
+    if (n % 4 == 0 || n % 4 == 2) {
+      y = height - 1 - y;
     }
-  }
-  if (nextModuleCount == 44 || nextModuleCount == 96 || nextModuleCount == 156) {
-    final tmp = xy[0];
-    xy[0] = xy[1];
-    xy[1] = tmp;
+    if (n % 4 == 1 || n % 4 == 3) {
+      x = width - 1 - x;
+    }
+    if (n % 4 == 0) {
+      if (n <= 20 || (n >= 44 && n <= 68) || (n >= 96 && n <= 124) || (n >= 156 && n <= 172)) {
+        y += 1;
+      } else if ((n > 20 && n < 44) || (n > 68 && n < 96) || (n > 124 && n < 156)) {
+        x -= 1;
+      }
+    }
+    if (n == 44 || n == 96 || n == 156) {
+      final tmp = x;
+      x = y;
+      y = tmp;
+    }
   }
 }
 
 void _placeMasterMetadataPartII(_JabEncode enc) {
   final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).round();
-  final xy = [_masterMetadataX, _masterMetadataY];
-  int moduleCount = 0;
+  final symbol = enc.symbols[0];
+  final cursor = _MasterMetadataCursor(symbol.sideSize.x, symbol.sideSize.y);
 
   final colorPaletteSize = min(enc.colorNumber - 2, 64 - 2);
-  final moduleOffset =
-      _masterMetadataPart1ModuleNumber + colorPaletteSize * _colorPaletteNumber;
+  final moduleOffset = _masterMetadataPart1ModuleNumber + colorPaletteSize * _colorPaletteNumber;
   for (int i = 0; i < moduleOffset; i++) {
-    moduleCount++;
-    _getNextMetadataModuleInMaster(enc.symbols[0].sideSize.y,
-        enc.symbols[0].sideSize.x, moduleCount, xy);
+    cursor.advance();
   }
 
-  final partIIBitStart = _masterMetadataPart1Length;
   final partIIBitEnd = _masterMetadataPart1Length + _masterMetadataPart2Length;
-  int metadataIndex = partIIBitStart;
-  final matrix = enc.symbols[0].matrix!;
-  final width = enc.symbols[0].sideSize.x;
+  int metadataIndex = _masterMetadataPart1Length;
+  final matrix = symbol.matrix!;
   while (metadataIndex <= partIIBitEnd) {
-    int colorIndex = matrix[xy[1] * width + xy[0]];
-    for (int j = 0; j < nbOfBitsPerMod; j++) {
-      if (metadataIndex <= partIIBitEnd) {
-        final bit = enc.symbols[0].metadata!.data[metadataIndex];
-        if (bit == 0) {
-          colorIndex &= ~(1 << (nbOfBitsPerMod - 1 - j));
-        } else {
-          colorIndex |= 1 << (nbOfBitsPerMod - 1 - j);
-        }
-        metadataIndex++;
+    int colorIndex = matrix[cursor.index];
+    for (int j = 0; j < nbOfBitsPerMod && metadataIndex <= partIIBitEnd; j++) {
+      final bitMask = 1 << (nbOfBitsPerMod - 1 - j);
+      if (symbol.metadata!.data[metadataIndex] == 0) {
+        colorIndex &= ~bitMask;
       } else {
-        break;
+        colorIndex |= bitMask;
       }
+      metadataIndex++;
     }
-    matrix[xy[1] * width + xy[0]] = colorIndex & 0xFF;
-    moduleCount++;
-    _getNextMetadataModuleInMaster(
-        enc.symbols[0].sideSize.y, enc.symbols[0].sideSize.x, moduleCount, xy);
+    matrix[cursor.index] = colorIndex & 0xFF;
+    cursor.advance();
   }
 }
 
@@ -730,7 +707,7 @@ Uint8List _getColorPaletteIndex(int indexSize, int colorNumber) {
   return index;
 }
 
-bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
+void _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final symbol = enc.symbols[index];
   final width = symbol.sideSize.x;
   final height = symbol.sideSize.y;
@@ -741,242 +718,125 @@ bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   final matrix = symbol.matrix!;
   final dataMap = symbol.dataMap!;
 
+  /// Setzt ein Funktionsmodul (kein Datenmodul).
+  void setModule(int x, int y, int colorIndex) {
+    matrix[y * width + x] = colorIndex;
+    dataMap[y * width + x] = 0;
+  }
+
   final nc = (log(enc.colorNumber) / log(2.0)).round() - 1;
-  final apxCoreColorVal = _apxCoreColorIndex[nc];
-  final apxPeriColorVal = _apnCoreColorIndex[nc];
   final sideVerXIndex = _size2version(width) - 1;
   final sideVerYIndex = _size2version(height) - 1;
 
-  for (int x = 0; x < _jabApNum[sideVerXIndex]; x++) {
-    int left = (x % 2 == 1) ? 0 : 1;
-    for (int y = 0; y < _jabApNum[sideVerYIndex]; y++) {
-      final xOffset = _jabApPos[sideVerXIndex][x] - 1;
-      final yOffset = _jabApPos[sideVerYIndex][y] - 1;
+  // Alignment-Pattern (außer in den vier Ecken, dort sitzen die Finder-/Alignment-Pattern der Ecken)
+  final apCountX = _jabApNum[sideVerXIndex];
+  final apCountY = _jabApNum[sideVerYIndex];
+  for (int x = 0; x < apCountX; x++) {
+    for (int y = 0; y < apCountY; y++) {
+      if ((x == 0 || x == apCountX - 1) && (y == 0 || y == apCountY - 1)) continue;
 
-      if (left == 1 &&
-          (x != 0 || y != 0) &&
-          (x != 0 || y != _jabApNum[sideVerYIndex] - 1) &&
-          (x != _jabApNum[sideVerXIndex] - 1 || y != 0) &&
-          (x != _jabApNum[sideVerXIndex] - 1 || y != _jabApNum[sideVerYIndex] - 1)) {
-        matrix[(yOffset - 1) * width + xOffset - 1] =
-            matrix[(yOffset - 1) * width + xOffset] =
-                matrix[(yOffset) * width + xOffset - 1] =
-                    matrix[(yOffset) * width + xOffset + 1] =
-                        matrix[(yOffset + 1) * width + xOffset] =
-                            matrix[(yOffset + 1) * width + xOffset + 1] = apxPeriColorVal;
-        matrix[(yOffset) * width + xOffset] = apxCoreColorVal;
-
-        dataMap[(yOffset - 1) * width + xOffset - 1] =
-            dataMap[(yOffset - 1) * width + xOffset] =
-                dataMap[(yOffset) * width + xOffset - 1] =
-                    dataMap[(yOffset) * width + xOffset + 1] =
-                        dataMap[(yOffset + 1) * width + xOffset] =
-                            dataMap[(yOffset + 1) * width + xOffset + 1] =
-                                dataMap[(yOffset) * width + xOffset] = 0;
-      } else if (left == 0 &&
-          (x != 0 || y != 0) &&
-          (x != 0 || y != _jabApNum[sideVerYIndex] - 1) &&
-          (x != _jabApNum[sideVerXIndex] - 1 || y != 0) &&
-          (x != _jabApNum[sideVerXIndex] - 1 || y != _jabApNum[sideVerYIndex] - 1)) {
-        matrix[(yOffset - 1) * width + xOffset + 1] =
-            matrix[(yOffset - 1) * width + xOffset] =
-                matrix[(yOffset) * width + xOffset - 1] =
-                    matrix[(yOffset) * width + xOffset + 1] =
-                        matrix[(yOffset + 1) * width + xOffset] =
-                            matrix[(yOffset + 1) * width + xOffset - 1] = apxPeriColorVal;
-        matrix[(yOffset) * width + xOffset] = apxCoreColorVal;
-
-        dataMap[(yOffset - 1) * width + xOffset + 1] =
-            dataMap[(yOffset - 1) * width + xOffset] =
-                dataMap[(yOffset) * width + xOffset - 1] =
-                    dataMap[(yOffset) * width + xOffset + 1] =
-                        dataMap[(yOffset + 1) * width + xOffset] =
-                            dataMap[(yOffset + 1) * width + xOffset - 1] =
-                                dataMap[(yOffset) * width + xOffset] = 0;
+      final centerX = _jabApPos[sideVerXIndex][x] - 1;
+      final centerY = _jabApPos[sideVerYIndex][y] - 1;
+      // Die beiden Diagonalmodule wechseln schachbrettartig die Richtung.
+      final diagonal = (x + y) % 2 == 0 ? 1 : -1;
+      for (final (dx, dy) in [(0, -1), (-1, 0), (1, 0), (0, 1), (-diagonal, -1), (diagonal, 1)]) {
+        setModule(centerX + dx, centerY + dy, _apnCoreColorIndex[nc]);
       }
-      left = left == 0 ? 1 : 0;
+      setModule(centerX, centerY, _apxCoreColorIndex[nc]);
     }
   }
 
-  if (index == 0) {
-    for (int k = 0; k < 3; k++) {
-      for (int i = 0; i < k + 1; i++) {
-        for (int j = 0; j < k + 1; j++) {
-          if (i == k || j == k) {
-            final fp0ColorIndex =
-                (k % 2 != 0) ? _fp3CoreColorIndex[nc] : _fp0CoreColorIndex[nc];
-            final fp1ColorIndex =
-                (k % 2 != 0) ? _fp2CoreColorIndex[nc] : _fp1CoreColorIndex[nc];
-            final fp2ColorIndex =
-                (k % 2 != 0) ? _fp1CoreColorIndex[nc] : _fp2CoreColorIndex[nc];
-            final fp3ColorIndex =
-                (k % 2 != 0) ? _fp0CoreColorIndex[nc] : _fp3CoreColorIndex[nc];
+  // Setzt Modul (i, j) der Eckmuster: je zwei Module (Innen-/Außenseite) in allen vier Ecken.
+  void setCornerModules(int i, int j, List<int> colors) {
+    final leftX = _distanceToBorder - j - 1;
+    final leftX2 = _distanceToBorder + j - 1;
+    final rightX = width - (_distanceToBorder - 1) - j - 1;
+    final rightX2 = width - (_distanceToBorder - 1) + j - 1;
+    final topY = _distanceToBorder - (i + 1);
+    final topY2 = _distanceToBorder + (i - 1);
+    final bottomY = height - _distanceToBorder + i;
+    final bottomY2 = height - _distanceToBorder - i;
 
-            matrix[(_distanceToBorder - (i + 1)) * width + _distanceToBorder - j - 1] =
-                matrix[(_distanceToBorder + (i - 1)) * width + _distanceToBorder + j - 1] =
-                    fp0ColorIndex;
-            dataMap[(_distanceToBorder - (i + 1)) * width + _distanceToBorder - j - 1] =
-                dataMap[(_distanceToBorder + (i - 1)) * width + _distanceToBorder + j - 1] = 0;
+    setModule(leftX, topY, colors[0]);
+    setModule(leftX2, topY2, colors[0]);
+    setModule(rightX, topY, colors[1]);
+    setModule(rightX2, topY2, colors[1]);
+    setModule(rightX, bottomY, colors[2]);
+    setModule(rightX2, bottomY2, colors[2]);
+    setModule(leftX, bottomY, colors[3]);
+    setModule(leftX2, bottomY2, colors[3]);
+  }
 
-            matrix[(_distanceToBorder - (i + 1)) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                matrix[(_distanceToBorder + (i - 1)) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = fp1ColorIndex;
-            dataMap[(_distanceToBorder - (i + 1)) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                dataMap[(_distanceToBorder + (i - 1)) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = 0;
-
-            matrix[(height - _distanceToBorder + i) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                matrix[(height - _distanceToBorder - i) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = fp2ColorIndex;
-            dataMap[(height - _distanceToBorder + i) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                dataMap[(height - _distanceToBorder - i) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = 0;
-
-            matrix[(height - _distanceToBorder + i) * width + _distanceToBorder - j - 1] =
-                matrix[(height - _distanceToBorder - i) * width + _distanceToBorder + j - 1] =
-                    fp3ColorIndex;
-            dataMap[(height - _distanceToBorder + i) * width + _distanceToBorder - j - 1] =
-                dataMap[(height - _distanceToBorder - i) * width + _distanceToBorder + j - 1] = 0;
-          }
-        }
-      }
+  // Finder-Pattern (Master) bzw. Alignment-Pattern (Slave) in den Ecken
+  final cornerRings = index == 0 ? 3 : 2;
+  for (int k = 0; k < cornerRings; k++) {
+    final List<int> colors;
+    if (index == 0) {
+      final fp = [_fp0CoreColorIndex[nc], _fp1CoreColorIndex[nc], _fp2CoreColorIndex[nc], _fp3CoreColorIndex[nc]];
+      colors = k % 2 != 0 ? fp.reversed.toList() : fp;
+    } else {
+      final apColorIndex = k % 2 != 0 ? _apxCoreColorIndex[nc] : _apnCoreColorIndex[nc];
+      colors = [apColorIndex, apColorIndex, apColorIndex, apColorIndex];
     }
-  } else {
-    for (int k = 0; k < 2; k++) {
-      for (int i = 0; i < k + 1; i++) {
-        for (int j = 0; j < k + 1; j++) {
-          if (i == k || j == k) {
-            final apColorIndex =
-                (k % 2 != 0) ? _apxCoreColorIndex[nc] : _apnCoreColorIndex[nc];
-
-            matrix[(_distanceToBorder - (i + 1)) * width + _distanceToBorder - j - 1] =
-                matrix[(_distanceToBorder + (i - 1)) * width + _distanceToBorder + j - 1] =
-                    apColorIndex;
-            dataMap[(_distanceToBorder - (i + 1)) * width + _distanceToBorder - j - 1] =
-                dataMap[(_distanceToBorder + (i - 1)) * width + _distanceToBorder + j - 1] = 0;
-
-            matrix[(_distanceToBorder - (i + 1)) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                matrix[(_distanceToBorder + (i - 1)) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = apColorIndex;
-            dataMap[(_distanceToBorder - (i + 1)) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                dataMap[(_distanceToBorder + (i - 1)) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = 0;
-
-            matrix[(height - _distanceToBorder + i) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                matrix[(height - _distanceToBorder - i) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = apColorIndex;
-            dataMap[(height - _distanceToBorder + i) * width +
-                    width - (_distanceToBorder - 1) - j - 1] =
-                dataMap[(height - _distanceToBorder - i) * width +
-                        width - (_distanceToBorder - 1) + j - 1] = 0;
-
-            matrix[(height - _distanceToBorder + i) * width + _distanceToBorder - j - 1] =
-                matrix[(height - _distanceToBorder - i) * width + _distanceToBorder + j - 1] =
-                    apColorIndex;
-            dataMap[(height - _distanceToBorder + i) * width + _distanceToBorder - j - 1] =
-                dataMap[(height - _distanceToBorder - i) * width + _distanceToBorder + j - 1] = 0;
-          }
-        }
+    for (int i = 0; i < k + 1; i++) {
+      for (int j = 0; j < k + 1; j++) {
+        if (i == k || j == k) setCornerModules(i, j, colors);
       }
     }
   }
 
   // Metadaten- und Farbpaletten-Platzierung
   final nbOfBitsPerMod = (log(enc.colorNumber) / log(2)).toInt();
-  int colorIndex;
   final paletteIndexSize = enc.colorNumber > 64 ? 64 : enc.colorNumber;
   final paletteIndex = _getColorPaletteIndex(paletteIndexSize, enc.colorNumber);
 
   if (index == 0) {
-    final xy = [_masterMetadataX, _masterMetadataY];
-    int moduleCount = 0;
+    final cursor = _MasterMetadataCursor(width, height);
+    void placeNext(int colorIndex) {
+      setModule(cursor.x, cursor.y, colorIndex);
+      cursor.advance();
+    }
+
     int metadataIndex = 0;
 
     if (!_isDefaultMode(enc)) {
       final metadata = symbol.metadata!;
       while (metadataIndex < metadata.length && metadataIndex < _masterMetadataPart1Length) {
-        final bit1 = metadata.data[metadataIndex + 0];
-        final bit2 = metadata.data[metadataIndex + 1];
-        final bit3 = metadata.data[metadataIndex + 2];
-        final val = (bit1 << 2) + (bit2 << 1) + bit3;
+        final val = (metadata.data[metadataIndex] << 2) +
+            (metadata.data[metadataIndex + 1] << 1) +
+            metadata.data[metadataIndex + 2];
         for (int i = 0; i < 2; i++) {
-          colorIndex = _ncColorEncodeTable[val][i] % enc.colorNumber;
-          matrix[xy[1] * width + xy[0]] = colorIndex;
-          dataMap[xy[1] * width + xy[0]] = 0;
-          moduleCount++;
-          _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
+          placeNext(_ncColorEncodeTable[val][i] % enc.colorNumber);
         }
         metadataIndex += 3;
       }
     }
 
     for (int i = 2; i < min(enc.colorNumber, 64); i++) {
-      matrix[xy[1] * width + xy[0]] =
-          paletteIndex[_masterPalettePlacementIndex[0][i] % enc.colorNumber];
-      dataMap[xy[1] * width + xy[0]] = 0;
-      moduleCount++;
-      _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
-
-      matrix[xy[1] * width + xy[0]] =
-          paletteIndex[_masterPalettePlacementIndex[1][i] % enc.colorNumber];
-      dataMap[xy[1] * width + xy[0]] = 0;
-      moduleCount++;
-      _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
-
-      matrix[xy[1] * width + xy[0]] =
-          paletteIndex[_masterPalettePlacementIndex[2][i] % enc.colorNumber];
-      dataMap[xy[1] * width + xy[0]] = 0;
-      moduleCount++;
-      _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
-
-      matrix[xy[1] * width + xy[0]] =
-          paletteIndex[_masterPalettePlacementIndex[3][i] % enc.colorNumber];
-      dataMap[xy[1] * width + xy[0]] = 0;
-      moduleCount++;
-      _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
+      for (int palette = 0; palette < _colorPaletteNumber; palette++) {
+        placeNext(paletteIndex[_masterPalettePlacementIndex[palette][i] % enc.colorNumber]);
+      }
     }
 
     if (!_isDefaultMode(enc)) {
       final metadata = symbol.metadata!;
       while (metadataIndex < metadata.length) {
-        colorIndex = 0;
-        for (int j = 0; j < nbOfBitsPerMod; j++) {
-          if (metadataIndex < metadata.length) {
-            colorIndex += metadata.data[metadataIndex] << (nbOfBitsPerMod - 1 - j);
-            metadataIndex++;
-          } else {
-            break;
-          }
+        int colorIndex = 0;
+        for (int j = 0; j < nbOfBitsPerMod && metadataIndex < metadata.length; j++) {
+          colorIndex += metadata.data[metadataIndex] << (nbOfBitsPerMod - 1 - j);
+          metadataIndex++;
         }
-        matrix[xy[1] * width + xy[0]] = colorIndex;
-        dataMap[xy[1] * width + xy[0]] = 0;
-        moduleCount++;
-        _getNextMetadataModuleInMaster(height, width, moduleCount, xy);
+        placeNext(colorIndex);
       }
     }
   } else {
     for (int i = 2; i < min(enc.colorNumber, 64); i++) {
       final pos = _slavePalettePosition[i - 2];
       final val = paletteIndex[_slavePalettePlacementIndex[i] % enc.colorNumber];
-      // left
-      matrix[pos.y * width + pos.x] = val;
-      dataMap[pos.y * width + pos.x] = 0;
-      // top
-      matrix[pos.x * width + (width - 1 - pos.y)] = val;
-      dataMap[pos.x * width + (width - 1 - pos.y)] = 0;
-      // right
-      matrix[(height - 1 - pos.y) * width + (width - 1 - pos.x)] = val;
-      dataMap[(height - 1 - pos.y) * width + (width - 1 - pos.x)] = 0;
-      // bottom
-      matrix[(height - 1 - pos.x) * width + pos.y] = val;
-      dataMap[(height - 1 - pos.x) * width + pos.y] = 0;
+      setModule(pos.x, pos.y, val); // left
+      setModule(width - 1 - pos.y, pos.x, val); // top
+      setModule(width - 1 - pos.x, height - 1 - pos.y, val); // right
+      setModule(pos.y, height - 1 - pos.x, val); // bottom
     }
   }
 
@@ -985,30 +845,23 @@ bool _createMatrix(_JabEncode enc, int index, _JabData eccEncodedData) {
   int padding = 0;
   for (int startI = 0; startI < width; startI++) {
     for (int i = startI; i < width * height; i += width) {
-      if (dataMap[i] != 0 && writtenMessPart < eccEncodedData.length) {
-        colorIndex = 0;
-        for (int j = 0; j < nbOfBitsPerMod; j++) {
-          if (writtenMessPart < eccEncodedData.length) {
-            colorIndex += eccEncodedData.data[writtenMessPart] << (nbOfBitsPerMod - 1 - j);
-          } else {
-            colorIndex += padding << (nbOfBitsPerMod - 1 - j);
-            padding = padding == 0 ? 1 : 0;
-          }
-          writtenMessPart++;
+      if (dataMap[i] == 0) continue;
+
+      int colorIndex = 0;
+      for (int j = 0; j < nbOfBitsPerMod; j++) {
+        final int bit;
+        if (writtenMessPart < eccEncodedData.length) {
+          bit = eccEncodedData.data[writtenMessPart];
+        } else {
+          bit = padding; // Auffüllen mit abwechselnd 0 und 1
+          padding = 1 - padding;
         }
-        matrix[i] = colorIndex & 0xFF;
-      } else if (dataMap[i] != 0) {
-        colorIndex = 0;
-        for (int j = 0; j < nbOfBitsPerMod; j++) {
-          colorIndex += padding << (nbOfBitsPerMod - 1 - j);
-          padding = padding == 0 ? 1 : 0;
-        }
-        matrix[i] = colorIndex & 0xFF;
+        writtenMessPart++;
+        colorIndex += bit << (nbOfBitsPerMod - 1 - j);
       }
+      matrix[i] = colorIndex & 0xFF;
     }
   }
-
-  return true;
 }
 
 void _swapSymbols(_JabEncode enc, int index1, int index2) {
@@ -1104,63 +957,60 @@ bool _assignDockedSymbols(_JabEncode enc) {
   return true;
 }
 
-_JabCode? _getCodePara(_JabEncode enc) {
+_JabCode _getCodePara(_JabEncode enc) {
   final cp = _JabCode();
 
   if (enc.masterSymbolWidth != 0 || enc.masterSymbolHeight != 0) {
     final dimensionX = enc.masterSymbolWidth ~/ enc.symbols[0].sideSize.x;
     final dimensionY = enc.masterSymbolHeight ~/ enc.symbols[0].sideSize.y;
-    cp.dimension = dimensionX > dimensionY ? dimensionX : dimensionY;
-    if (cp.dimension < 1) cp.dimension = 1;
+    cp.dimension = max(max(dimensionX, dimensionY), 1);
   } else {
     cp.dimension = enc.moduleSize;
   }
 
+  final positions = List.generate(enc.symbolNumber, (i) => _jabSymbolPos[enc.symbolPositions[i]]);
   cp.minX = 0;
   cp.minY = 0;
   int maxX = 0, maxY = 0;
-  for (int i = 0; i < enc.symbolNumber; i++) {
-    final pos = _jabSymbolPos[enc.symbolPositions[i]];
-    if (pos.x < cp.minX) cp.minX = pos.x;
-    if (pos.y < cp.minY) cp.minY = pos.y;
-    if (pos.x > maxX) maxX = pos.x;
-    if (pos.y > maxY) maxY = pos.y;
+  for (final pos in positions) {
+    cp.minX = min(cp.minX, pos.x);
+    cp.minY = min(cp.minY, pos.y);
+    maxX = max(maxX, pos.x);
+    maxY = max(maxY, pos.y);
   }
 
   cp.rows = maxY - cp.minY + 1;
   cp.cols = maxX - cp.minX + 1;
-  final rowHeight = List<int>.filled(cp.rows, 0);
-  final colWidth = List<int>.filled(cp.cols, 0);
+  cp.colWidth = List<int>.filled(cp.cols, 0);
+  cp.rowHeight = List<int>.filled(cp.rows, 0);
 
+  // Breite einer Spalte bzw. Höhe einer Zeile = Größe des ersten Symbols darin.
   cp.codeSize = _JabVector2d(0, 0);
   for (int x = cp.minX; x <= maxX; x++) {
-    bool flag = false;
-    for (int i = 0; i < enc.symbolNumber; i++) {
-      if (_jabSymbolPos[enc.symbolPositions[i]].x == x) {
-        colWidth[x - cp.minX] = enc.symbols[i].sideSize.x;
-        cp.codeSize.x += colWidth[x - cp.minX];
-        flag = true;
-      }
-      if (flag) break;
-    }
+    final first = positions.indexWhere((pos) => pos.x == x);
+    if (first < 0) continue;
+    cp.colWidth[x - cp.minX] = enc.symbols[first].sideSize.x;
+    cp.codeSize.x += cp.colWidth[x - cp.minX];
   }
   for (int y = cp.minY; y <= maxY; y++) {
-    bool flag = false;
-    for (int i = 0; i < enc.symbolNumber; i++) {
-      if (_jabSymbolPos[enc.symbolPositions[i]].y == y) {
-        rowHeight[y - cp.minY] = enc.symbols[i].sideSize.y;
-        cp.codeSize.y += rowHeight[y - cp.minY];
-        flag = true;
-      }
-      if (flag) break;
-    }
+    final first = positions.indexWhere((pos) => pos.y == y);
+    if (first < 0) continue;
+    cp.rowHeight[y - cp.minY] = enc.symbols[first].sideSize.y;
+    cp.codeSize.y += cp.rowHeight[y - cp.minY];
   }
-  cp.rowHeight = rowHeight;
-  cp.colWidth = colWidth;
   return cp;
 }
 
-bool _createBitmap(_JabEncode enc, _JabCode cp) {
+/// Linke obere Ecke von Symbol [k] im Gesamtcode (in Modulen).
+({int X, int Y}) _symbolOffsetInCode(_JabEncode enc, _JabCode cp, int k) {
+  final pos = _jabSymbolPos[enc.symbolPositions[k]];
+  return (
+    X: cp.colWidth.take(pos.x - cp.minX).fold<int>(0, (sum, width) => sum + width),
+    Y: cp.rowHeight.take(pos.y - cp.minY).fold<int>(0, (sum, height) => sum + height),
+  );
+}
+
+void _createBitmap(_JabEncode enc, _JabCode cp) {
   final width = cp.dimension * cp.codeSize.x;
   final height = cp.dimension * cp.codeSize.y;
   const bytesPerPixel = _bitmapBitsPerPixel ~/ 8;
@@ -1176,33 +1026,25 @@ bool _createBitmap(_JabEncode enc, _JabCode cp) {
   enc.bitmap = bitmap;
 
   for (int k = 0; k < enc.symbolNumber; k++) {
-    int startx = 0, starty = 0;
-    final col = _jabSymbolPos[enc.symbolPositions[k]].x - cp.minX;
-    final row = _jabSymbolPos[enc.symbolPositions[k]].y - cp.minY;
-    for (int c = 0; c < col; c++) {
-      startx += cp.colWidth[c];
-    }
-    for (int r = 0; r < row; r++) {
-      starty += cp.rowHeight[r];
-    }
+    final symbol = enc.symbols[k];
+    final offset = _symbolOffsetInCode(enc, cp, k);
 
-    final symbolWidth = enc.symbols[k].sideSize.x;
-    final symbolHeight = enc.symbols[k].sideSize.y;
-    for (int x = startx; x < startx + symbolWidth; x++) {
-      for (int y = starty; y < starty + symbolHeight; y++) {
-        final pIndex = enc.symbols[k].matrix![(y - starty) * symbolWidth + (x - startx)];
-        for (int i = y * cp.dimension; i < y * cp.dimension + cp.dimension; i++) {
-          for (int j = x * cp.dimension; j < x * cp.dimension + cp.dimension; j++) {
-            bitmap.pixel[i * bytesPerRow + j * bytesPerPixel] = enc.palette![pIndex * 3];
-            bitmap.pixel[i * bytesPerRow + j * bytesPerPixel + 1] = enc.palette![pIndex * 3 + 1];
-            bitmap.pixel[i * bytesPerRow + j * bytesPerPixel + 2] = enc.palette![pIndex * 3 + 2];
-            bitmap.pixel[i * bytesPerRow + j * bytesPerPixel + 3] = 255;
+    for (int y = 0; y < symbol.sideSize.y; y++) {
+      for (int x = 0; x < symbol.sideSize.x; x++) {
+        final paletteOffset = symbol.matrix![y * symbol.sideSize.x + x] * 3;
+        // Jedes Modul wird als dimension x dimension große Pixelfläche gezeichnet.
+        for (int i = (offset.Y + y) * cp.dimension; i < (offset.Y + y + 1) * cp.dimension; i++) {
+          for (int j = (offset.X + x) * cp.dimension; j < (offset.X + x + 1) * cp.dimension; j++) {
+            final pixelOffset = i * bytesPerRow + j * bytesPerPixel;
+            bitmap.pixel[pixelOffset] = enc.palette![paletteOffset];
+            bitmap.pixel[pixelOffset + 1] = enc.palette![paletteOffset + 1];
+            bitmap.pixel[pixelOffset + 2] = enc.palette![paletteOffset + 2];
+            bitmap.pixel[pixelOffset + 3] = 255;
           }
         }
       }
     }
   }
-  return true;
 }
 
 bool _checkDockedSymbolSize(_JabEncode enc) {
@@ -1230,36 +1072,22 @@ bool _checkDockedSymbolSize(_JabEncode enc) {
 }
 
 bool _setMasterSymbolVersion(_JabEncode enc, _JabData encodedData) {
-  final netDataLength = encodedData.length;
-  final payloadLength = netDataLength + 5;
+  final payloadLength = encodedData.length + 5;
+  final master = enc.symbols[0];
   if (enc.symbolEccLevels[0] == 0) enc.symbolEccLevels[0] = _defaultEccLevel;
-  enc.symbols[0].wcwr[0] = _ecclevel2wcwr[enc.symbolEccLevels[0]][0];
-  enc.symbols[0].wcwr[1] = _ecclevel2wcwr[enc.symbolEccLevels[0]][1];
+  master.wcwr[0] = _ecclevel2wcwr[enc.symbolEccLevels[0]][0];
+  master.wcwr[1] = _ecclevel2wcwr[enc.symbolEccLevels[0]][1];
 
-  int capacity = 0, netCapacity;
-  bool foundFlag = false;
   for (int i = 1; i <= 32; i++) {
     enc.symbolVersions[0].x = i;
     enc.symbolVersions[0].y = i;
-    capacity = _getSymbolCapacity(enc, 0);
-    netCapacity = (capacity ~/ enc.symbols[0].wcwr[1]) * enc.symbols[0].wcwr[1] -
-        (capacity ~/ enc.symbols[0].wcwr[1]) * enc.symbols[0].wcwr[0];
-    if (netCapacity >= payloadLength) {
-      foundFlag = true;
-      break;
+    if (_netCapacity(_getSymbolCapacity(enc, 0), master.wcwr[0], master.wcwr[1]) >= payloadLength) {
+      master.sideSize.x = _version2size(i);
+      master.sideSize.y = _version2size(i);
+      return true;
     }
   }
-  if (!foundFlag) {
-    for (int j = enc.symbolEccLevels[0] - 1; j > 0; j--) {
-      netCapacity = (capacity ~/ _ecclevel2wcwr[j][1]) * _ecclevel2wcwr[j][1] -
-          (capacity ~/ _ecclevel2wcwr[j][1]) * _ecclevel2wcwr[j][0];
-    }
-    return false;
-  }
-
-  enc.symbols[0].sideSize.x = _version2size(enc.symbolVersions[0].x);
-  enc.symbols[0].sideSize.y = _version2size(enc.symbolVersions[0].y);
-  return true;
+  return false;
 }
 
 bool _addE2SlaveMetadata(_JabSymbol slave) {
@@ -1325,8 +1153,7 @@ bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
     capacity[i] = _getSymbolCapacity(enc, i);
     enc.symbols[i].wcwr[0] = _ecclevel2wcwr[enc.symbolEccLevels[i]][0];
     enc.symbols[i].wcwr[1] = _ecclevel2wcwr[enc.symbolEccLevels[i]][1];
-    netCapacity[i] = (capacity[i] ~/ enc.symbols[i].wcwr[1]) * enc.symbols[i].wcwr[1] -
-        (capacity[i] ~/ enc.symbols[i].wcwr[1]) * enc.symbols[i].wcwr[0];
+    netCapacity[i] = _netCapacity(capacity[i], enc.symbols[i].wcwr[0], enc.symbols[i].wcwr[1]);
     totalNetCapacity += netCapacity[i];
   }
 
@@ -1339,14 +1166,8 @@ bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
       final prop = netCapacity[i] / totalNetCapacity;
       sDataLength = (prop * encodedData.length).toInt();
     }
-    int sPayloadLength = sDataLength;
-
-    sPayloadLength++; // flag bit
-    if (i == 0) {
-      sPayloadLength += 4;
-    } else {
-      sPayloadLength += 3;
-    }
+    // Nutzdaten + Flag-Bit + Slave-Flags (4 beim Master, sonst 3)
+    int sPayloadLength = sDataLength + 1 + (i == 0 ? 4 : 3);
     for (int j = 0; j < 4; j++) {
       if (enc.symbols[i].slaves[j] > 0) {
         sPayloadLength += enc.symbols[enc.symbols[i].slaves[j]].metadata!.length;
@@ -1369,24 +1190,16 @@ bool _fitDataIntoSymbols(_JabEncode enc, _JabData encodedData) {
       j++;
     }
 
-    int pnLength = sPayloadLength;
+    final int pnLength;
     if (i == 0) {
-      if (!_isDefaultMode(enc)) {
-        final wcwr = enc.symbols[i].wcwr;
-        _getOptimalECC(capacity[i], sPayloadLength, wcwr);
-        pnLength = (capacity[i] ~/ wcwr[1]) * wcwr[1] - (capacity[i] ~/ wcwr[1]) * wcwr[0];
-      } else {
-        pnLength = netCapacity[i];
-      }
+      pnLength = _isDefaultMode(enc)
+          ? netCapacity[i]
+          : _applyOptimalEcc(enc.symbols[i], capacity[i], sPayloadLength);
+    } else if (enc.symbols[i].metadata!.data[1] == 1) {
+      pnLength = _applyOptimalEcc(enc.symbols[i], capacity[i], sPayloadLength);
+      _updateSlaveMetadataE(enc, enc.symbols[i].host, i);
     } else {
-      if (enc.symbols[i].metadata!.data[1] == 1) {
-        final wcwr = enc.symbols[i].wcwr;
-        _getOptimalECC(capacity[i], pnLength, wcwr);
-        pnLength = (capacity[i] ~/ wcwr[1]) * wcwr[1] - (capacity[i] ~/ wcwr[1]) * wcwr[0];
-        _updateSlaveMetadataE(enc, enc.symbols[i].host, i);
-      } else {
-        pnLength = netCapacity[i];
-      }
+      pnLength = netCapacity[i];
     }
 
     final payload = Uint8List(pnLength);
@@ -1528,12 +1341,11 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
 
   if (!_initSymbols(enc)) return _EncodeResult.InvalidSymbolVersion;
 
-  final encodedLengthOut = [0];
-  final encodeSeq = _analyzeInputData(data, encodedLengthOut);
-  if (encodeSeq == null) {
+  final analysis = _analyzeInputData(data);
+  if (analysis == null) {
     return _EncodeResult.Failure; // "Analyzing input data failed"
   }
-  final encodedData = _encodeData(data, encodedLengthOut[0], encodeSeq);
+  final encodedData = _encodeData(data, analysis.Length, analysis.Sequence);
   if (encodedData == null) {
     return _EncodeResult.Failure;
   }
@@ -1562,32 +1374,20 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
   for (int i = 0; i < enc.symbolNumber; i++) {
     final eccEncodedData = _encodeLDPC(enc.symbols[i].data!, enc.symbols[i].wcwr);
     _interleaveData(eccEncodedData);
-    final cmFlag = _createMatrix(enc, i, eccEncodedData);
-    if (!cmFlag) {
-      return _EncodeResult.Failure;
-    }
+    _createMatrix(enc, i, eccEncodedData);
   }
 
   final cp = _getCodePara(enc);
-  if (cp == null) {
-    return _EncodeResult.Failure;
-  }
   if (_isDefaultMode(enc)) {
-    _maskSymbols(enc, _defaultMaskingReference, null, null);
+    _maskSymbols(enc, _defaultMaskingReference);
   } else {
     final maskReference = _maskCode(enc, cp);
-    if (maskReference < 0) {
-      return _EncodeResult.Failure;
-    }
     if (maskReference != _defaultMaskingReference) {
       _updateMasterMetadataPartII(enc, maskReference);
       _placeMasterMetadataPartII(enc);
     }
   }
 
-  final cbFlag = _createBitmap(enc, cp);
-  if (!cbFlag) {
-    return _EncodeResult.Failure;
-  }
+  _createBitmap(enc, cp);
   return _EncodeResult.Success;
 }

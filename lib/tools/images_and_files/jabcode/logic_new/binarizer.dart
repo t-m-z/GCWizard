@@ -50,14 +50,7 @@ int _getMinimumThreshold(List<int> hist, int channel) {
   return -1;
 }
 
-_JabBitmap? _binarizerHist(_JabBitmap bitmap, int channel) {
-  final binary = _JabBitmap(
-    width: bitmap.width,
-    height: bitmap.height,
-    bitsPerChannel: 8,
-    bitsPerPixel: 8,
-    channelCount: 1,
-  );
+_JabBitmap _binarizerHist(_JabBitmap bitmap, int channel) {
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
 
   final hist = List<int>.filled(256, 0);
@@ -96,22 +89,11 @@ _JabBitmap? _binarizerHist(_JabBitmap bitmap, int channel) {
     hist[bitmap.pixel[i * bytesPerPixel + channel]]++;
   }
 
-  final ths = _getMinimumThreshold(hist, channel);
-
-  for (int i = 0; i < bitmap.width * bitmap.height; i++) {
-    binary.pixel[i] = bitmap.pixel[i * bytesPerPixel + channel] > ths ? 255 : 0;
-  }
-  return binary;
+  return _binarizerHard(bitmap, channel, _getMinimumThreshold(hist, channel));
 }
 
 _JabBitmap _binarizerHard(_JabBitmap bitmap, int channel, int threshold) {
-  final binary = _JabBitmap(
-    width: bitmap.width,
-    height: bitmap.height,
-    bitsPerChannel: 8,
-    bitsPerPixel: 8,
-    channelCount: 1,
-  );
+  final binary = _JabBitmap.gray(bitmap.width, bitmap.height);
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   for (int i = 0; i < bitmap.width * bitmap.height; i++) {
     binary.pixel[i] = bitmap.pixel[i * bytesPerPixel + channel] > threshold ? 255 : 0;
@@ -119,8 +101,9 @@ _JabBitmap _binarizerHard(_JabBitmap bitmap, int channel, int threshold) {
   return binary;
 }
 
-void _getBinaryBitmap(_JabBitmap bitmap, int channel, int subWidth, int subHeight,
-    Uint8List blackPoints, _JabBitmap binary) {
+_JabBitmap _getBinaryBitmap(
+    _JabBitmap bitmap, int channel, int subWidth, int subHeight, Uint8List blackPoints) {
+  final binary = _JabBitmap.gray(bitmap.width, bitmap.height);
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
@@ -157,10 +140,12 @@ void _getBinaryBitmap(_JabBitmap bitmap, int channel, int subWidth, int subHeigh
       }
     }
   }
+  return binary;
 }
 
-void _calculateBlackPoints(_JabBitmap bitmap, int channel, int subWidth, int subHeight, Uint8List blackPoints) {
+Uint8List _calculateBlackPoints(_JabBitmap bitmap, int channel, int subWidth, int subHeight) {
   const minDynamicRange = 24;
+  final blackPoints = Uint8List(subWidth * subHeight);
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
@@ -212,9 +197,10 @@ void _calculateBlackPoints(_JabBitmap bitmap, int channel, int subWidth, int sub
       blackPoints[y * subWidth + x] = average & 0xFF;
     }
   }
+  return blackPoints;
 }
 
-void _filterBinary(_JabBitmap binary) {
+_JabBitmap _filterBinary(_JabBitmap binary) {
   final width = binary.width;
   final height = binary.height;
   const filterSize = 5;
@@ -243,38 +229,25 @@ void _filterBinary(_JabBitmap binary) {
       binary.pixel[i * width + j] = sum > halfSize ? 255 : 0;
     }
   }
+  return binary;
 }
 
-_JabBitmap? _binarizer(_JabBitmap bitmap, int channel) {
-  if (bitmap.width >= _minimumDimension && bitmap.height >= _minimumDimension) {
-    int subWidth = bitmap.width >> _blockSizePower;
-    if ((subWidth & _blockSizeMask) != 0) subWidth++;
-    int subHeight = bitmap.height >> _blockSizePower;
-    if ((subHeight & _blockSizeMask) != 0) subHeight++;
-
-    final blackPoints = Uint8List(subWidth * subHeight);
-    _calculateBlackPoints(bitmap, channel, subWidth, subHeight, blackPoints);
-
-    final binary = _JabBitmap(
-      width: bitmap.width,
-      height: bitmap.height,
-      bitsPerChannel: 8,
-      bitsPerPixel: 8,
-      channelCount: 1,
-    );
-    _getBinaryBitmap(bitmap, channel, subWidth, subHeight, blackPoints, binary);
-    _filterBinary(binary);
-    return binary;
-  } else {
+_JabBitmap _binarizer(_JabBitmap bitmap, int channel) {
+  if (bitmap.width < _minimumDimension || bitmap.height < _minimumDimension) {
     return _binarizerHist(bitmap, channel);
   }
+
+  int subWidth = bitmap.width >> _blockSizePower;
+  if ((subWidth & _blockSizeMask) != 0) subWidth++;
+  int subHeight = bitmap.height >> _blockSizePower;
+  if ((subHeight & _blockSizeMask) != 0) subHeight++;
+
+  final blackPoints = _calculateBlackPoints(bitmap, channel, subWidth, subHeight);
+  return _filterBinary(_getBinaryBitmap(bitmap, channel, subWidth, subHeight, blackPoints));
 }
 
 List<int> _getHistogram(_JabBitmap bitmap, int channel) {
   final hist = List<int>.filled(256, 0);
-  for (int i = 0; i < 256; i++) {
-    hist[i] = 0;
-  }
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   for (int i = 0; i < bitmap.width * bitmap.height; i++) {
     hist[bitmap.pixel[i * bytesPerPixel + channel]]++;
@@ -303,44 +276,19 @@ List<int> _getHistogram(_JabBitmap bitmap, int channel) {
 
 void _balanceRGB(_JabBitmap bitmap) {
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
-  final bytesPerRow = bitmap.width * bytesPerPixel;
-
-  final histR = _getHistogram(bitmap, 0);
-  final histG = _getHistogram(bitmap, 1);
-  final histB = _getHistogram(bitmap, 2);
 
   const countThs = 20;
-  final maxMinR = _getHistMaxMin(histR,  countThs);
-  final maxMinG = _getHistMaxMin(histG,  countThs);
-  final maxMinB = _getHistMaxMin(histB,  countThs);
+  final ranges = List.generate(3, (channel) => _getHistMaxMin(_getHistogram(bitmap, channel), countThs));
 
-  for (int i = 0; i < bitmap.height; i++) {
-    for (int j = 0; j < bitmap.width; j++) {
-      final offset = i * bytesPerRow + j * bytesPerPixel;
-      if (bitmap.pixel[offset + 0] < maxMinR.Min) {
-        bitmap.pixel[offset + 0] = 0;
-      } else if (bitmap.pixel[offset + 0] > maxMinR.Max) {
-        bitmap.pixel[offset + 0] = 255;
-      } else {
-        bitmap.pixel[offset + 0] = ((bitmap.pixel[offset + 0] - maxMinR.Min) /
-            (maxMinR.Max - maxMinR.Min) * 255.0).toInt() & 0xFF;
-      }
-      if (bitmap.pixel[offset + 1] < maxMinG.Min) {
-        bitmap.pixel[offset + 1] = 0;
-      } else if (bitmap.pixel[offset + 1] > maxMinG.Max) {
-        bitmap.pixel[offset + 1] = 255;
-      } else {
-        bitmap.pixel[offset + 1] = ((bitmap.pixel[offset + 1] - maxMinG.Min) /
-            (maxMinG.Max - maxMinG.Min) * 255.0).toInt() & 0xFF;
-      }
-      if (bitmap.pixel[offset + 2] < maxMinB.Min) {
-        bitmap.pixel[offset + 2] = 0;
-      } else if (bitmap.pixel[offset + 2] > maxMinB.Max) {
-        bitmap.pixel[offset + 2] = 255;
-      } else {
-        bitmap.pixel[offset + 2] = ((bitmap.pixel[offset + 2] - maxMinB.Min) /
-            (maxMinB.Max - maxMinB.Min) * 255.0).toInt() & 0xFF;
-      }
+  for (int offset = 0; offset < bitmap.width * bitmap.height * bytesPerPixel; offset += bytesPerPixel) {
+    for (int channel = 0; channel < 3; channel++) {
+      final value = bitmap.pixel[offset + channel];
+      final range = ranges[channel];
+      bitmap.pixel[offset + channel] = value < range.Min
+          ? 0
+          : value > range.Max
+              ? 255
+              : ((value - range.Min) / (range.Max - range.Min) * 255.0).toInt() & 0xFF;
     }
   }
 }
@@ -375,108 +323,84 @@ void _balanceRGB(_JabBitmap bitmap) {
     IndexMin: indexMin, IndexMiddle: indexMid, IndexMax: indexMax);
 }
 
-List<_JabBitmap>? _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
-  final rgb = List<_JabBitmap>.generate(
-    3,
-    (_) => _JabBitmap(
-      width: bitmap.width,
-      height: bitmap.height,
-      bitsPerChannel: 8,
-      bitsPerPixel: 8,
-      channelCount: 1,
-    ),
-  );
+/// Mittelwert je Farbkanal für jeden der `blockNumX * blockNumY` Blöcke.
+List<List<double>> _calculateBlockAverages(
+    _JabBitmap bitmap, int blockNumX, int blockNumY, int blockSizeX, int blockSizeY) {
+  final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
+  final bytesPerRow = bitmap.width * bytesPerPixel;
+  final averages = List.generate(blockNumX * blockNumY, (_) => List<double>.filled(3, 0));
+
+  for (int i = 0; i < blockNumY; i++) {
+    for (int j = 0; j < blockNumX; j++) {
+      final average = averages[i * blockNumX + j];
+      final sx = j * blockSizeX;
+      final ex = (j == blockNumX - 1) ? bitmap.width : (sx + blockSizeX);
+      final sy = i * blockSizeY;
+      final ey = (i == blockNumY - 1) ? bitmap.height : (sy + blockSizeY);
+      for (int y = sy; y < ey; y++) {
+        for (int x = sx; x < ex; x++) {
+          for (int channel = 0; channel < 3; channel++) {
+            average[channel] += bitmap.pixel[y * bytesPerRow + x * bytesPerPixel + channel];
+          }
+        }
+      }
+      final counter = (ey - sy) * (ex - sx);
+      for (int channel = 0; channel < 3; channel++) {
+        average[channel] /= counter;
+      }
+    }
+  }
+  return averages;
+}
+
+List<_JabBitmap> _binarizerRGB(_JabBitmap bitmap, List<double>? blkThs) {
+  final rgb = List.generate(3, (_) => _JabBitmap.gray(bitmap.width, bitmap.height));
 
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
   final bytesPerRow = bitmap.width * bytesPerPixel;
 
   final maxBlockSize = max(bitmap.width, bitmap.height) ~/ 2;
-  final blockNumX = (bitmap.width % maxBlockSize) != 0
-      ? (bitmap.width ~/ maxBlockSize) + 1
-      : (bitmap.width ~/ maxBlockSize);
-  final blockNumY = (bitmap.height % maxBlockSize) != 0
-      ? (bitmap.height ~/ maxBlockSize) + 1
-      : (bitmap.height ~/ maxBlockSize);
+  final blockNumX = _ceilDiv(bitmap.width, maxBlockSize);
+  final blockNumY = _ceilDiv(bitmap.height, maxBlockSize);
   final blockSizeX = bitmap.width ~/ blockNumX;
   final blockSizeY = bitmap.height ~/ blockNumY;
 
-  final pixelAve = List.generate(blockNumX * blockNumY, (_) => List<double>.filled(3, 0));
-
-  if (blkThs == null) {
-    for (int i = 0; i < blockNumY; i++) {
-      for (int j = 0; j < blockNumX; j++) {
-        final blockIndex = i * blockNumX + j;
-        final sx = j * blockSizeX;
-        final ex = (j == blockNumX - 1) ? bitmap.width : (sx + blockSizeX);
-        final sy = i * blockSizeY;
-        final ey = (i == blockNumY - 1) ? bitmap.height : (sy + blockSizeY);
-        int counter = 0;
-        for (int y = sy; y < ey; y++) {
-          for (int x = sx; x < ex; x++) {
-            final offset = y * bytesPerRow + x * bytesPerPixel;
-            pixelAve[blockIndex][0] += bitmap.pixel[offset + 0];
-            pixelAve[blockIndex][1] += bitmap.pixel[offset + 1];
-            pixelAve[blockIndex][2] += bitmap.pixel[offset + 2];
-            counter++;
-          }
-        }
-        pixelAve[blockIndex][0] /= counter;
-        pixelAve[blockIndex][1] /= counter;
-        pixelAve[blockIndex][2] /= counter;
-      }
-    }
-  }
+  final pixelAve =
+      blkThs == null ? _calculateBlockAverages(bitmap, blockNumX, blockNumY, blockSizeX, blockSizeY) : null;
 
   const thsStd = 0.08;
-  final rgbThs = [0.0, 0.0, 0.0];
   for (int i = 0; i < bitmap.height; i++) {
     for (int j = 0; j < bitmap.width; j++) {
       final offset = i * bytesPerRow + j * bytesPerPixel;
-      if (blkThs == null) {
-        final int blockIndex = min(i ~/ blockSizeY, blockNumY - 1) * blockNumX + min(j ~/ blockSizeX, blockNumX - 1);
-        rgbThs[0] = pixelAve[blockIndex][0];
-        rgbThs[1] = pixelAve[blockIndex][1];
-        rgbThs[2] = pixelAve[blockIndex][2];
-      } else {
-        rgbThs[0] = blkThs[0];
-        rgbThs[1] = blkThs[1];
-        rgbThs[2] = blkThs[2];
-      }
+      final rgbThs = blkThs ??
+          pixelAve![min(i ~/ blockSizeY, blockNumY - 1) * blockNumX + min(j ~/ blockSizeX, blockNumX - 1)];
 
-      if (bitmap.pixel[offset + 0] < rgbThs[0] &&
-          bitmap.pixel[offset + 1] < rgbThs[1] &&
-          bitmap.pixel[offset + 2] < rgbThs[2]) {
-        rgb[0].pixel[i * bitmap.width + j] = 0;
-        rgb[1].pixel[i * bitmap.width + j] = 0;
-        rgb[2].pixel[i * bitmap.width + j] = 0;
+      final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
+      final pixelIndex = i * bitmap.width + j;
+
+      if (pix[0] < rgbThs[0] && pix[1] < rgbThs[1] && pix[2] < rgbThs[2]) {
+        for (final channel in rgb) {
+          channel.pixel[pixelIndex] = 0;
+        }
         continue;
       }
 
-      final pix = [bitmap.pixel[offset], bitmap.pixel[offset + 1], bitmap.pixel[offset + 2]];
-      final aveVar = _getAveVar(pix);
       final minMidMax = _getMinMax(pix);
-      final indexMin = minMidMax.IndexMin, indexMid = minMidMax.IndexMiddle, indexMax = minMidMax.IndexMax;
-      final stdNorm = sqrt(aveVar.Var) / minMidMax.Max;
+      final stdNorm = sqrt(_getAveVar(pix).Var) / minMidMax.Max;
 
-      if (stdNorm < thsStd &&
-          (bitmap.pixel[offset + 0] > rgbThs[0] &&
-              bitmap.pixel[offset + 1] > rgbThs[1] &&
-              bitmap.pixel[offset + 2] > rgbThs[2])) {
-        rgb[0].pixel[i * bitmap.width + j] = 255;
-        rgb[1].pixel[i * bitmap.width + j] = 255;
-        rgb[2].pixel[i * bitmap.width + j] = 255;
+      if (stdNorm < thsStd && pix[0] > rgbThs[0] && pix[1] > rgbThs[1] && pix[2] > rgbThs[2]) {
+        for (final channel in rgb) {
+          channel.pixel[pixelIndex] = 255;
+        }
       } else {
-        rgb[indexMax].pixel[i * bitmap.width + j] = 255;
-        rgb[indexMin].pixel[i * bitmap.width + j] = 0;
-        final r1 = bitmap.pixel[offset + indexMid] / bitmap.pixel[offset + indexMin];
-        final r2 = bitmap.pixel[offset + indexMax] / bitmap.pixel[offset + indexMid];
-        rgb[indexMid].pixel[i * bitmap.width + j] = r1 > r2 ? 255 : 0;
+        rgb[minMidMax.IndexMax].pixel[pixelIndex] = 255;
+        rgb[minMidMax.IndexMin].pixel[pixelIndex] = 0;
+        final r1 = pix[minMidMax.IndexMiddle] / pix[minMidMax.IndexMin];
+        final r2 = pix[minMidMax.IndexMax] / pix[minMidMax.IndexMiddle];
+        rgb[minMidMax.IndexMiddle].pixel[pixelIndex] = r1 > r2 ? 255 : 0;
       }
     }
   }
 
-  _filterBinary(rgb[0]);
-  _filterBinary(rgb[1]);
-  _filterBinary(rgb[2]);
-  return rgb;
+  return rgb.map(_filterBinary).toList();
 }
