@@ -30,7 +30,6 @@ final Uint8List _jabDecodingTableAlphanumeric = Uint8List.fromList(const [
   109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122
 ]);
 
-/// `jab_encode_mode` – Kodierungsmodus.
 class _JabEncodeMode {
   static const int none = -1;
   static const int upper = 0;

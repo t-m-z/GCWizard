@@ -5,6 +5,7 @@ import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
 import 'package:gc_wizard/common_widgets/dialogs/gcw_exported_file_dialog.dart';
+import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/gcw_openfile.dart';
 import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
@@ -28,7 +29,8 @@ class JabCode extends StatefulWidget {
 
 class JabCodeState extends State<JabCode> {
   var _currentInput = '';
-  var _currentModulSize = 5;
+  var _currentModulSize = 12;
+  var _currentColorCount = 8;
   Uint8List? _outData;
   Uint8List? _outDataEncrypt;
   String? _outDataDecrypt;
@@ -92,13 +94,14 @@ class JabCodeState extends State<JabCode> {
             : GCWIntegerSpinner(
                 title: i18n(context, 'qr_code_modulsize'),
                 value: _currentModulSize,
-                min: 1,
-                max: 100,
+                min: 8,
+                max: 16,
                 onChanged: (value) {
                   _currentModulSize = value;
                   _updateOutput();
                 },
               ),
+
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -123,6 +126,39 @@ class JabCodeState extends State<JabCode> {
     );
   }
 
+  Widget _encodeOptions() {
+    return Column(
+        children: <Widget>[
+          GCWIntegerSpinner(
+            title: i18n(context, 'qr_code_modulsize'),
+            value: _currentModulSize,
+            min: 8,
+            max: 16,
+            onChanged: (value) {
+              _currentModulSize = value;
+              _updateOutput();
+            },
+          ),
+          GCWDropDown<int>(
+            title: i18n(context, 'colors_title'),
+            flexValues: const [1, 1],
+            value: _currentColorCount,
+            onChanged: (value) {
+              setState(() {
+                _currentColorCount = value;
+                _updateOutput();
+              });
+            },
+            items: {4, 8, 16, 32, 64, 128, 256}.map((colorCount) {
+              return GCWDropDownMenuItem(
+                value: colorCount,
+                child: colorCount,
+                );
+              }).toList())
+        ]
+    );
+  }
+
   Widget _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
       if (_outDataEncrypt == null) return Container();
@@ -142,7 +178,8 @@ class JabCodeState extends State<JabCode> {
         // }
         lastCurrentInputLength = _currentInput.length;
 
-        generateJabCode(currentInput, moduleSize: _currentModulSize, border: 2.0 * _currentModulSize).then((jabcode) {
+        generateJabCode(currentInput, moduleSize: _currentModulSize, colorCount: _currentColorCount,
+            border: 2.0 * _currentModulSize).then((jabcode) {
           setState(() {
             _outDataEncrypt = jabcode;
           });

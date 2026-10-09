@@ -50,10 +50,10 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   return (Data: String.fromCharCodes(decodedBytes), DecodeStatus: '');
 }
 
-Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, double border = 10}) async {
+Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, int colorCount = _defaultColorNumber, double border = 10}) async {
   if (code.isEmpty) return null;
 
-  final enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
+  final enc = _createEncode(moduleSize, colorCount, _defaultSymbolNumber);
   final result = generateJABCode(enc, _JabData.fromBytes(Uint8List.fromList(code.codeUnits)));
   if (result != _EncodeResult.Success) return null;
 

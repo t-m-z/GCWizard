@@ -71,12 +71,12 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
   }
 }
 
-_JabEncode _createEncode(int colorNumberIn, int symbolNumberIn) {
+_JabEncode _createEncode(int moduleSize, int colorNumberIn, int symbolNumberIn) {
   final colorNumber = const [4, 8, 16, 32, 64, 128, 256].contains(colorNumberIn) ? colorNumberIn : _defaultColorNumber;
   final symbolNumber =
       symbolNumberIn < 1 || symbolNumberIn > _maxSymbolNumber ? _defaultSymbolNumber : symbolNumberIn;
 
-  final enc = _JabEncode(colorNumber: colorNumber, symbolNumber: symbolNumber);
+  final enc = _JabEncode(moduleSize: moduleSize, colorNumber: colorNumber, symbolNumber: symbolNumber);
 
   enc.palette = Uint8List(colorNumber * 3);
   _setDefaultPalette(enc.colorNumber, enc.palette!);

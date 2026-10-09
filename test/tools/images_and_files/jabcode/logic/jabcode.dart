@@ -15,12 +15,12 @@ void main() {
 
   group("jabcode.scanBytes:", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input': '1.png', 'expectedOutput': (Data: 'Mike', DecodeStatus: '')},
+      {'input': 'GC Wizard.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
+      {'input': 'GC Wizard1.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
       {'input': '2.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '3.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '4.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '4.jpg', 'expectedOutput': (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
-      {'input': 'JAB-code.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
     ];
 
     for (var elem in _inputsToExpected) {

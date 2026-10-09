@@ -108,7 +108,6 @@ List<_JabVector2d> getColorPalettePosInFP(int pIndex, int matrixWidth, int matri
   return [p1, p2];
 }
 
-/// Liest die Farbpaletten des Master-Symbols und setzt den [cursor] hinter die Palettenmodule.
 void _readColorPaletteInMaster(
     _JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dataMap, _MasterMetadataCursor cursor) {
   final colorNumber = pow(2, symbol.metadata.nc + 1).toInt();

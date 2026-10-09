@@ -112,7 +112,7 @@ class _JabSymbol {
 class _JabEncode {
   int colorNumber;
   int symbolNumber;
-  int moduleSize = _defaultModuleSize;
+  int moduleSize;
   int masterSymbolWidth = 0;
   int masterSymbolHeight = 0;
 
@@ -124,7 +124,7 @@ class _JabEncode {
   List<_JabSymbol> symbols = [];
   _JabBitmap? bitmap;
 
-  _JabEncode({required this.colorNumber, required this.symbolNumber});
+  _JabEncode({required this.colorNumber, required this.symbolNumber, this.moduleSize = _defaultModuleSize});
 }
 
 class _JabMetadata {
