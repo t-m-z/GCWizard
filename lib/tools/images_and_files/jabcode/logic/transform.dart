@@ -58,7 +58,6 @@ _JabPerspectiveTransform _quad2Square(double x0, double y0, double x1, double y1
     ..a33 = s2q.a11 * s2q.a22 - s2q.a12 * s2q.a21;
 }
 
-/// `jab_perspective_transform* multiply(...)`
 _JabPerspectiveTransform _multiply(_JabPerspectiveTransform m1, _JabPerspectiveTransform m2) {
   return _JabPerspectiveTransform()
     ..a11 = m1.a11 * m2.a11 + m1.a12 * m2.a21 + m1.a13 * m2.a31

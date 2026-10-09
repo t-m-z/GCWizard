@@ -15,11 +15,12 @@ void main() {
 
   group("jabcode.scanBytes:", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
-      {'input': '2.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': '4.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': '4.jpg', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
+      {'input': '1.png', 'expectedOutput': (Data: 'Mike', DecodeStatus: '')},
+      {'input': '2.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': '3.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': '4.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': '4.jpg', 'expectedOutput': (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
+      {'input': 'JAB-code.png', 'expectedOutput' : (Data: null, DecodeStatus: DecodeResult.NotDetectable.toString())},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -34,11 +35,9 @@ void main() {
   group("jabcode.generateJabCode:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       // {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
-      // {'input': '2.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
+      {'input': 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', 'expectedOutput': _getFileData('2.png')},
       // {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': 'Mike', 'expectedOutput' : _getFileData('1.png')},
-
-
+      {'input': 'Mike', 'expectedOutput': _getFileData('1.png')},
     ];
 
     for (var elem in _inputsToExpected) {

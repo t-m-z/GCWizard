@@ -62,12 +62,6 @@ void _setDefaultPalette(int colorNumber, Uint8List palette) {
   }
 }
 
-void _setDefaultEccLevels(int symbolNumber, Uint8List eccLevels) {
-  for (int i = 0; i < symbolNumber; i++) {
-    eccLevels[i] = 0;
-  }
-}
-
 void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
   int dec = decIn;
   if (dec < 0) dec += 256;
