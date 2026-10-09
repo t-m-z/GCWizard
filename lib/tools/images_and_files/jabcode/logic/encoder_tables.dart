@@ -18,7 +18,6 @@ final List<Uint8List> _masterPalettePlacementIndex = [
   Uint8List.fromList(const [3, 0, 5, 6, 1, 2, 4, 7]),
 ];
 
-/// `slave_palette_placement_index[8]`
 const List<int> _slavePalettePlacementIndex = [3, 6, 5, 0, 1, 2, 4, 7];
 
 const int _fp0CoreColor = 0;
@@ -125,7 +124,6 @@ final List<Uint8List> _jabEncodingTable = [
   Uint8List.fromList(const [-1, -1, -1, -1, -1, -1])
 ];
 
-/// `latch_shift_to[14][14]` – „First latch then shift“.
 const List<List<int>> _latchShiftTo = [
   [0,5,5,_encMax,_encMax,5,_encMax,_encMax,_encMax,_encMax,5,7,_encMax,11],
   [7,0,5,_encMax,_encMax,5,_encMax,5,_encMax,_encMax,5,7,_encMax,11],
@@ -143,10 +141,8 @@ const List<List<int>> _latchShiftTo = [
   [_encMax,_encMax,_encMax,_encMax,_encMax,_encMax,0,0,0,0,_encMax,_encMax,0,0],
 ];
 
-/// Encoding-Reihenfolge: 1.upper 2.lower 3.numeric 4.punct 5.mixed 6.alphanumeric 7.byte
 const List<int> _characterSize = [5, 5, 4, 4, 5, 6, 8];
 
-/// `mode_switch[7][16]` – erst latch, dann shift-to; letzte zwei: ECI und FNC1.
 const List<List<int>> _modeSwitch = [
   [-1,28,29,-1,-1,30,-1,-1,-1,-1,27,125,-1,124,126,-1],
   [126,-1,29,-1,-1,30,-1,28,-1,127,27,125,-1,124,-1,127],
@@ -162,7 +158,6 @@ const List<List<int>> _ecclevel2wcwr = [
   [4, 9], [3, 8], [3, 7], [4, 9], [3, 6], [4, 7], [4, 6], [3, 4], [4, 5], [5, 6], [6, 7],
 ];
 
-/// `jab_ap_pos[32][9]` – Positionen der Finder-/Alignment-Muster (Seitenversion 1–32)
 final List<Uint8List> _jabApPos = [
   Uint8List.fromList(const [4, 18, 0, 0, 0, 0, 0, 0, 0]),
   Uint8List.fromList(const [4, 22, 0, 0, 0, 0, 0, 0, 0]),
@@ -198,7 +193,6 @@ final List<Uint8List> _jabApPos = [
   Uint8List.fromList(const [4, 20, 38, 55, 73, 91, 108, 126, 142]),
 ];
 
-/// `jab_ap_num[32]`
 final Uint8List _jabApNum = Uint8List.fromList(const [
   2, 2, 2, 2, 2,
   3, 3, 3, 3,
@@ -210,12 +204,9 @@ final Uint8List _jabApNum = Uint8List.fromList(const [
   9, 9, 9,
 ]);
 
-/// `MASTER_METADATA_X` / `MASTER_METADATA_Y` (aus decoder.h, gemeinsam
-/// von Encoder und Decoder genutzt)
 const int _masterMetadataX = 6;
 const int _masterMetadataY = 1;
 
-/// `slave_palette_position[32]` (aus decoder.h)
 final List<_JabVector2d> _slavePalettePosition = [
   _JabVector2d(4, 5), _JabVector2d(4, 6), _JabVector2d(4, 7), _JabVector2d(4, 8),
   _JabVector2d(4, 9), _JabVector2d(4, 10), _JabVector2d(4, 11), _JabVector2d(4, 12),

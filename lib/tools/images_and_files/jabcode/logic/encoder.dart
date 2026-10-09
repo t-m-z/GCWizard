@@ -1314,8 +1314,7 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
     return _EncodeResult.Failure;
   }
 
-  if (enc.symbolNumber == 1 &&
-      (enc.symbolVersions[0].x == 0 || enc.symbolVersions[0].y == 0)) {
+  if (enc.symbolNumber == 1 && (enc.symbolVersions[0].x == 0 || enc.symbolVersions[0].y == 0)) {
     if (!_setMasterSymbolVersion(enc, encodedData)) {
       return _EncodeResult.InputDataToLong;
     }
@@ -1329,10 +1328,8 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
     return _EncodeResult.InputDataToLong;
   }
 
-  if (!_isDefaultMode(enc)) {
-    if (!_encodeMasterMetadata(enc)) {
+  if (!_isDefaultMode(enc) || !_encodeMasterMetadata(enc)) {
       return _EncodeResult.Failure;
-    }
   }
 
   for (int i = 0; i < enc.symbolNumber; i++) {

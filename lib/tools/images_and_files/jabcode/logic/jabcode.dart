@@ -23,10 +23,9 @@ part 'package:gc_wizard/tools/images_and_files/jabcode/logic/transform.dart';
 
 
 Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async {
-  final bitmap = readImage(bytes);
+  final bitmap = _readImage(bytes);
   if (bitmap == null) return null;
 
-  //find and decode JABCode in the image
   var result = decodeJABCode(bitmap, _DecodeMode.Normal);
   if (result.DecodedData?.data == null) {
     final compatibleResult = decodeJABCode(bitmap, _DecodeMode.Compatible);
@@ -48,12 +47,11 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
       DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."
     );
   }
-
   return (Data: String.fromCharCodes(decodedBytes), DecodeStatus: '');
 }
 
-Future<Uint8List?> generateJabCode(String? code, {int moduleSize = 12, double border = 10}) async {
-  if (code == null || code == "") return null;
+Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, double border = 10}) async {
+  if (code.isEmpty) return null;
 
   final enc = _createEncode(_defaultColorNumber, _defaultSymbolNumber);
   final result = generateJABCode(enc, _JabData.fromBytes(Uint8List.fromList(code.codeUnits)));
@@ -71,11 +69,10 @@ Future<Uint8List?> _createImage(_JabBitmap bitmap, double border) async {
       image.setPixelRgba(x, y, bitmap.pixel[o], bitmap.pixel[o + 1], bitmap.pixel[o + 2], bitmap.pixel[o + 3]);
     }
   }
-
   return encodeTrimmedPng(image);
 }
 
-_JabBitmap? readImage(Uint8List image) {
+_JabBitmap? _readImage(Uint8List image) {
   var _image = Image.decodeImage(image);
   if (_image == null) return null;
 

@@ -1,6 +1,6 @@
 part of 'package:gc_wizard/tools/images_and_files/jabcode/logic/jabcode.dart';
 
-int _lcg64Seed = 42;
+BigInt _lcg64Seed = BigInt.from(42);
 const int _mask64 = -1;
 const int _mask32 = 0xFFFFFFFF;
 
@@ -16,13 +16,13 @@ int _temper(int x) {
 }
 
 int _lcg64Temper() {
-  _lcg64Seed = (_mulWrap64(6364136223846793005, _lcg64Seed) + 1) & _mask64;
-  final upper32 = (_lcg64Seed >> 32) & _mask32;
+  _lcg64Seed = ((BigInt.from(6364136223846793216) - BigInt.from(211)) * _lcg64Seed + BigInt.from(1)); //6364136223846793005 not possible in Java
+  final upper32 = (_lcg64Seed.toUnsigned(64) >> 32).toUnsigned(32).toInt();
   return _temper(upper32);
 }
 
 void _setSeed(int seed) {
-  _lcg64Seed = seed;
+  _lcg64Seed = BigInt.from(seed);
 }
 
 int _mulWrap64(int a, int b) => a * b;
