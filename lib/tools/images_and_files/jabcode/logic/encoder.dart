@@ -1322,7 +1322,7 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
     return _EncodeResult.InputDataToLong;
   }
 
-  if (!_isDefaultMode(enc) || !_encodeMasterMetadata(enc)) {
+  if (!_encodeMasterMetadata(enc)) { //!_isDefaultMode(enc) ||
       return _EncodeResult.Failure;
   }
 

@@ -91,17 +91,7 @@ class JabCodeState extends State<JabCode> {
             : Container(),
         _currentMode == GCWSwitchPosition.right
             ? Container()
-            : GCWIntegerSpinner(
-                title: i18n(context, 'qr_code_modulsize'),
-                value: _currentModulSize,
-                min: 8,
-                max: 16,
-                onChanged: (value) {
-                  _currentModulSize = value;
-                  _updateOutput();
-                },
-              ),
-
+            : _encodeOptions(),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -141,7 +131,6 @@ class JabCodeState extends State<JabCode> {
           ),
           GCWDropDown<int>(
             title: i18n(context, 'colors_title'),
-            flexValues: const [1, 1],
             value: _currentColorCount,
             onChanged: (value) {
               setState(() {
