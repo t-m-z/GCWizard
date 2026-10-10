@@ -1363,9 +1363,16 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const ['ipcodes']),
     GCWTool(tool: const JabCode(), id: 'jab_code', isBeta: true,
         categories: const [ToolCategory.IMAGES_AND_FILES],
-        searchKeys: const [
-          'jabcode',
-    ]),
+        searchKeys: const ['jabcode'],
+        licenses: [
+          ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Fraunhofer SIT',
+            title: 'jabcode',
+            licenseType: ToolLicenseType.MIT,
+            licenseUrl: 'https://web.archive.org/web/20260916222148/https://github.com/jabcode/jabcode/blob/master/LICENSE',
+            sourceUrl: 'https://web.archive.org/web/20260916222137/https://github.com/jabcode/jabcode'),
+        ]),
     GCWTool(
         tool: Juno(),
         id: 'juno',

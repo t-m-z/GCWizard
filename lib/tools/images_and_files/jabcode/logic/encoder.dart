@@ -73,9 +73,7 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
 
 _JabEncode _createEncode(int moduleSize, int colorNumberIn, int symbolNumberIn) {
   final colorNumber = const [4, 8, 16, 32, 64, 128, 256].contains(colorNumberIn) ? colorNumberIn : _defaultColorNumber;
-  final symbolNumber =
-      symbolNumberIn < 1 || symbolNumberIn > _maxSymbolNumber ? _defaultSymbolNumber : symbolNumberIn;
-
+  final symbolNumber = symbolNumberIn < 1 || symbolNumberIn > _maxSymbolNumber ? _defaultSymbolNumber : symbolNumberIn;
   final enc = _JabEncode(moduleSize: moduleSize, colorNumber: colorNumber, symbolNumber: symbolNumber);
 
   enc.palette = Uint8List(colorNumber * 3);
@@ -1322,7 +1320,7 @@ _EncodeResult generateJABCode(_JabEncode enc, _JabData data) {
     return _EncodeResult.InputDataToLong;
   }
 
-  if (!_encodeMasterMetadata(enc)) { //!_isDefaultMode(enc) ||
+  if (!_isDefaultMode(enc) && !_encodeMasterMetadata(enc)) {
       return _EncodeResult.Failure;
   }
 

@@ -138,7 +138,7 @@ class JabCodeState extends State<JabCode> {
                 _updateOutput();
               });
             },
-            items: {4, 8, 16, 32, 64, 128, 256}.map((colorCount) {
+            items: {4, 8}.map((colorCount) {
               return GCWDropDownMenuItem(
                 value: colorCount,
                 child: colorCount,
