@@ -590,12 +590,10 @@ void _fillDataMap(Uint8List dataMap, int width, int height, int type) {
 void _loadDefaultMasterMetadata(_JabBitmap matrix, _JabDecodedSymbol symbol) {
   symbol.metadata.defaultMode = true;
   symbol.metadata.nc = _defaultModuleColorMode;
-  symbol.metadata.ecl =
-      _JabVector2d(_ecclevel2wcwr[_defaultEccLevel][0], _ecclevel2wcwr[_defaultEccLevel][1]);
+  symbol.metadata.ecl = _JabVector2d(_ecclevel2wcwr[_defaultEccLevel][0], _ecclevel2wcwr[_defaultEccLevel][1]);
   symbol.metadata.maskType = _defaultMaskingReference;
   symbol.metadata.dockedPosition = 0;
-  symbol.metadata.sideVersion =
-      _JabVector2d(_size2version(matrix.width), _size2version(matrix.height));
+  symbol.metadata.sideVersion = _JabVector2d(_size2version(matrix.width), _size2version(matrix.height));
 }
 
 Float64List _normalizeColorPalette(_JabDecodedSymbol symbol, int colorNumber) {

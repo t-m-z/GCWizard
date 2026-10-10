@@ -6,6 +6,7 @@ import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
 import 'package:gc_wizard/common_widgets/dialogs/gcw_exported_file_dialog.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
+import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
 import 'package:gc_wizard/common_widgets/gcw_openfile.dart';
 import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
@@ -29,8 +30,10 @@ class JabCode extends StatefulWidget {
 
 class JabCodeState extends State<JabCode> {
   var _currentInput = '';
+  var _currentExpanded = false;
   var _currentModulSize = 12;
   var _currentColorCount = 8;
+  var _currentEccLevel = 3;
   Uint8List? _outData;
   Uint8List? _outDataEncrypt;
   String? _outDataDecrypt;
@@ -89,9 +92,22 @@ class JabCodeState extends State<JabCode> {
                 child: Image.memory(_outData!),
               )
             : Container(),
+        _currentMode == GCWSwitchPosition.right ? Container() : _buildAdvancedWidget(),
         _currentMode == GCWSwitchPosition.right
             ? Container()
-            : _encodeOptions(),
+            : Column(children: [
+          GCWIntegerSpinner(
+            title: i18n(context, 'qr_code_modulsize'),
+            flexValues: const [1, 1],
+            value: _currentModulSize,
+            min: 1,
+            max: 100,
+            onChanged: (value) {
+              _currentModulSize = value;
+              _updateOutput();
+            },
+          ),
+        ]),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -116,38 +132,48 @@ class JabCodeState extends State<JabCode> {
     );
   }
 
-  Widget _encodeOptions() {
+  Widget _buildAdvancedWidget() {
     return Column(
-        children: <Widget>[
-          GCWIntegerSpinner(
-            title: i18n(context, 'qr_code_modulsize'),
-            value: _currentModulSize,
-            min: 8,
-            max: 16,
-            onChanged: (value) {
-              _currentModulSize = value;
-              _updateOutput();
-            },
-          ),
-          GCWDropDown<int>(
-            title: i18n(context, 'colors_title'),
-            value: _currentColorCount,
+        children: [
+          GCWExpandableTextDivider(
+            text: i18n(context, 'common_mode_advanced'),
+            expanded: _currentExpanded,
             onChanged: (value) {
               setState(() {
-                _currentColorCount = value;
-                _updateOutput();
-              });
-            },
-            items: {4, 8}.map((colorCount) {
-              return GCWDropDownMenuItem(
-                value: colorCount,
-                child: colorCount,
-                );
-              }).toList())
-        ]
-    );
+                _currentExpanded = value;
+                });
+              },
+            child: Column(children: [
+              GCWDropDown<int>(
+                title: i18n(context, 'colors_title'),
+                value: _currentColorCount,
+                onChanged: (value) {
+                  setState(() {
+                    _currentColorCount = value;
+                    _updateOutput();
+                  });
+                },
+                items: {4, 8}.map((colorCount) {
+                  return GCWDropDownMenuItem(
+                    value: colorCount,
+                    child: colorCount,
+                    );
+                  }).toList()),
+              GCWIntegerSpinner(
+                title: i18n(context, 'qr_code_error_correct_level'),
+                value: _currentEccLevel,
+                min: 0,
+                max: 10,
+                onChanged: (value) {
+                  _currentEccLevel = value;
+                  _updateOutput();
+                },
+              ),
+            ])
+          )
+      ]);
   }
-
+  
   Widget _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
       if (_outDataEncrypt == null) return Container();
@@ -168,7 +194,7 @@ class JabCodeState extends State<JabCode> {
         lastCurrentInputLength = _currentInput.length;
 
         generateJabCode(currentInput, moduleSize: _currentModulSize, colorCount: _currentColorCount,
-            border: 2.0 * _currentModulSize).then((jabcode) {
+            eccLevel: _currentEccLevel, border: 2.0 * _currentModulSize).then((jabcode) {
           setState(() {
             _outDataEncrypt = jabcode;
           });

@@ -71,16 +71,17 @@ void _convertDecToBin(int decIn, Uint8List bin, int startPosition, int length) {
   }
 }
 
-_JabEncode _createEncode(int moduleSize, int colorNumberIn, int symbolNumberIn) {
+_JabEncode _createEncode(int moduleSize, int colorNumberIn, int symbolNumberIn, int eccLevelIn) {
   final colorNumber = const [4, 8, 16, 32, 64, 128, 256].contains(colorNumberIn) ? colorNumberIn : _defaultColorNumber;
   final symbolNumber = symbolNumberIn < 1 || symbolNumberIn > _maxSymbolNumber ? _defaultSymbolNumber : symbolNumberIn;
+  final eccLevel = eccLevelIn < 0 || eccLevelIn > 10 ? _defaultEccLevel : eccLevelIn;
   final enc = _JabEncode(moduleSize: moduleSize, colorNumber: colorNumber, symbolNumber: symbolNumber);
 
   enc.palette = Uint8List(colorNumber * 3);
   _setDefaultPalette(enc.colorNumber, enc.palette!);
 
   enc.symbolVersions = List.generate(symbolNumber, (_) => _JabVector2d(0, 0));
-  enc.symbolEccLevels = List<int>.filled(symbolNumber, 0);
+  enc.symbolEccLevels = List<int>.filled(symbolNumber, eccLevel);
   enc.symbolPositions = List.filled(symbolNumber, 0);
   enc.symbols = List.generate(symbolNumber, (_) => _JabSymbol());
 
