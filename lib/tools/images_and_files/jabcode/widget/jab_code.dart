@@ -173,7 +173,7 @@ class JabCodeState extends State<JabCode> {
           )
       ]);
   }
-  
+
   Widget _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
       if (_outDataEncrypt == null) return Container();
@@ -197,6 +197,7 @@ class JabCodeState extends State<JabCode> {
             eccLevel: _currentEccLevel, border: 2.0 * _currentModulSize).then((jabcode) {
           setState(() {
             _outDataEncrypt = jabcode;
+            print('update jabcode');
           });
         });
       } else {
@@ -220,7 +221,7 @@ class JabCodeState extends State<JabCode> {
 
   Future<void> _exportFile(BuildContext context, Uint8List data) async {
     var fileType = getFileType(data);
-    await saveByteDataToFile(context, data, buildFileNameWithDate('hex_', fileType)).then((value) {
+    await saveByteDataToFile(context, data, buildFileNameWithDate('img_', fileType)).then((value) {
       var content = fileClass(fileType) == FileClass.IMAGE ? imageContent(context, data) : null;
       if (value) showExportedFileDialog(context, contentWidget: content);
     });

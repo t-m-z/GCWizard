@@ -320,8 +320,7 @@ int _getSymbolCapacity(_JabEncode enc, int index) {
   if (index == 0) {
     final nbMetadataBits = _getMetadataLength(enc, index);
     if (nbMetadataBits > 0) {
-      nbModulesMetadata =
-          (nbMetadataBits - _masterMetadataPart1Length) ~/ nbOfBpm;
+      nbModulesMetadata = (nbMetadataBits - _masterMetadataPart1Length) ~/ nbOfBpm;
       if ((nbMetadataBits - _masterMetadataPart1Length) % nbOfBpm != 0) {
         nbModulesMetadata++;
       }
@@ -385,7 +384,7 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
   }
 
   for (int i = 0; i < endOfLoop; i++) {
-    final tmp = data.data[currentEncodedLength]; // bereits 0..255 (Uint8List)
+    final tmp = data.data[currentEncodedLength];
     if (position < encodedLength) {
       if (encodeSeq[counter] != encodeSeq[counter + 1]) {
         int length = _latchShiftTo[encodeSeq[counter]][encodeSeq[counter + 1]];
@@ -393,8 +392,7 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
           length -= 4;
         }
         if (length < _encMax) {
-          _convertDecToBin(_modeSwitch[encodeSeq[counter]][encodeSeq[counter + 1]],
-              encodedData, position, length);
+          _convertDecToBin(_modeSwitch[encodeSeq[counter]][encodeSeq[counter + 1]], encodedData, position, length);
         } else {
           return null; // "Encoding data failed"
         }
@@ -411,8 +409,7 @@ _JabData? _encodeData(_JabData data, int encodedLength, List<int> encodeSeq) {
       if (encodeSeq[counter + 1] % 7 != 6) {
         final mode = encodeSeq[counter + 1] % 7;
         if (_jabEncodingTable[tmp][mode] > -1 && _characterSize[mode] < _encMax) {
-          _convertDecToBin(_jabEncodingTable[tmp][mode], encodedData, position,
-              _characterSize[mode]);
+          _convertDecToBin(_jabEncodingTable[tmp][mode], encodedData, position, _characterSize[mode]);
           position += _characterSize[mode];
           counter++;
         } else if (_jabEncodingTable[tmp][mode] < -1) {
@@ -531,8 +528,7 @@ bool _encodeMasterMetadata(_JabEncode enc) {
   final encodedMetadataLength = encodedPartI.length + encodedPartII.length;
   final metadata = Uint8List(encodedMetadataLength);
   metadata.setRange(0, encodedPartI.length, encodedPartI.data);
-  metadata.setRange(
-      encodedPartI.length, encodedMetadataLength, encodedPartII.data);
+  metadata.setRange(encodedPartI.length, encodedMetadataLength, encodedPartII.data);
   enc.symbols[0].metadata = _JabData(encodedMetadataLength, metadata);
 
   return true;
@@ -617,9 +613,9 @@ void _placeMasterMetadataPartII(_JabEncode enc) {
   final partIIBitEnd = _masterMetadataPart1Length + _masterMetadataPart2Length;
   int metadataIndex = _masterMetadataPart1Length;
   final matrix = symbol.matrix!;
-  while (metadataIndex <= partIIBitEnd) {
+  while (metadataIndex < partIIBitEnd) {
     int colorIndex = matrix[cursor.index];
-    for (int j = 0; j < nbOfBitsPerMod && metadataIndex <= partIIBitEnd; j++) {
+    for (int j = 0; j < nbOfBitsPerMod && metadataIndex < partIIBitEnd; j++) {
       final bitMask = 1 << (nbOfBitsPerMod - 1 - j);
       if (symbol.metadata!.data[metadataIndex] == 0) {
         colorIndex &= ~bitMask;

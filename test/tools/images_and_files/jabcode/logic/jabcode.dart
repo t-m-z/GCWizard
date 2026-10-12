@@ -11,12 +11,17 @@ Uint8List _getFileData(String name) {
   return file.readAsBytesSync();
 }
 
+void _saveFileData(String name, Uint8List bytes) {
+  io.File file = io.File(path.join(testDirPath, name));
+  file.writeAsBytes(bytes);
+}
+
 void main() {
 
   group("jabcode.scanBytes:", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input': 'GC Wizard.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
-      {'input': 'GC Wizard1.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
+      {'input': 'GC Wizard4.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
+      {'input': 'GC Wizard8.png', 'expectedOutput': (Data: 'GC Wizard', DecodeStatus: '')},
       {'input': '2.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '3.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
       {'input': '4.png', 'expectedOutput': (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
@@ -34,15 +39,14 @@ void main() {
 
   group("jabcode.generateJabCode:", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      // {'input': '1.png', 'expectedOutput' : (Data: 'Mike', DecodeStatus: '')},
-      {'input': 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', 'expectedOutput': _getFileData('2.png')},
-      // {'input': '3.png', 'expectedOutput' : (Data: 'Welcome to Wikipedia, the free encyclopedia that anyone can edit.', DecodeStatus: '')},
-      {'input': 'Mike', 'expectedOutput': _getFileData('1.png')},
+      {'input': 'GC Wizard', 'colors': 4, 'expectedOutput': _getFileData('GC Wizard4.png')},
+      {'input': 'GC Wizard', 'colors': 8, 'expectedOutput': _getFileData('GC Wizard8.png')},
     ];
 
     for (var elem in _inputsToExpected) {
-      test('input: ${elem['input']}', () async {
-        var _actual = await generateJabCode(elem['input'] as String);
+      test('input: ${elem['input']} ${elem['colors']}', () async {
+        var _actual = await generateJabCode(elem['input'] as String, colorCount:elem['colors'] as int);
+        _saveFileData("GC Wizarg" + elem['colors'].toString(),_actual!);
         expect(_actual, elem['expectedOutput']);
       });
     }
