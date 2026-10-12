@@ -51,23 +51,28 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
 }
 
 Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, int colorCount = _defaultColorNumber,
-  int eccLevel = _defaultEccLevel, double border = 10}) async {
+  int eccLevel = _defaultEccLevel, int border = 10}) async {
   if (code.isEmpty) return null;
 
   final enc = _createEncode(moduleSize, colorCount, _defaultSymbolNumber, eccLevel);
   final result = generateJABCode(enc, _JabData.fromBytes(Uint8List.fromList(code.codeUnits)));
   if (result != _EncodeResult.Success) return null;
+  border = max(border, 0);
 
   return _createImage(enc.bitmap!, border);
 }
 
-Future<Uint8List?> _createImage(_JabBitmap bitmap, double border) async {
-  final image = Image.Image(width: bitmap.width, height: bitmap.height);
+Future<Uint8List?> _createImage(_JabBitmap bitmap, int border) async {
+  const white = Image.ConstColorRgb8(255, 255, 255);
+  final image = Image.Image(width: bitmap.width + 2 * border, height: bitmap.height + 2 * border);
+  image.clear(white);
   final bytesPerPixel = bitmap.bitsPerPixel ~/ 8;
+
   for (int y = 0; y < bitmap.height; y++) {
     for (int x = 0; x < bitmap.width; x++) {
       final o = (y * bitmap.width + x) * bytesPerPixel;
-      image.setPixelRgba(x, y, bitmap.pixel[o], bitmap.pixel[o + 1], bitmap.pixel[o + 2], bitmap.pixel[o + 3]);
+      image.setPixelRgba(x + border, y + border,
+          bitmap.pixel[o], bitmap.pixel[o + 1], bitmap.pixel[o + 2], bitmap.pixel[o + 3]);
     }
   }
   return encodeTrimmedPng(image);

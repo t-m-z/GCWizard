@@ -146,6 +146,7 @@ class JabCodeState extends State<JabCode> {
             child: Column(children: [
               GCWDropDown<int>(
                 title: i18n(context, 'colors_title'),
+                flexValues: const [1, 1],
                 value: _currentColorCount,
                 onChanged: (value) {
                   setState(() {
@@ -161,6 +162,7 @@ class JabCodeState extends State<JabCode> {
                   }).toList()),
               GCWIntegerSpinner(
                 title: i18n(context, 'qr_code_error_correct_level'),
+                flexValues: const [1, 1],
                 value: _currentEccLevel,
                 min: 0,
                 max: 10,
@@ -194,10 +196,9 @@ class JabCodeState extends State<JabCode> {
         lastCurrentInputLength = _currentInput.length;
 
         generateJabCode(currentInput, moduleSize: _currentModulSize, colorCount: _currentColorCount,
-            eccLevel: _currentEccLevel, border: 2.0 * _currentModulSize).then((jabcode) {
+            eccLevel: _currentEccLevel, border: 2 * _currentModulSize).then((jabcode) {
           setState(() {
             _outDataEncrypt = jabcode;
-            print('update jabcode');
           });
         });
       } else {
