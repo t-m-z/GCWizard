@@ -873,8 +873,7 @@ void _scanPatternVertical(List<_JabBitmap> ch, int minModuleSize, List<_JabFinde
           typeB = ch[2].pixel[centeryB.toInt() * ch[2].width + j] > 0 ? 255 : 0;
           moduleSizeR = moduleSizeG;
           final coreColorInRedChannel = _jabDefaultPalette[_fp3CoreColor * 3 + 0];
-          if (_crossCheckColor(
-              ch[0], coreColorInRedChannel, moduleSizeR.toInt(), 5, j, centeryR.toInt(), 1)) {
+          if (_crossCheckColor(ch[0], coreColorInRedChannel, moduleSizeR.toInt(), 5, j, centeryR.toInt(), 1)) {
             typeR = 0;
             finderPattern1Found = true;
           }

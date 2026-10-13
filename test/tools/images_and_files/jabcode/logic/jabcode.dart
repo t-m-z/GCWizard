@@ -11,11 +11,6 @@ Uint8List _getFileData(String name) {
   return file.readAsBytesSync();
 }
 
-void _saveFileData(String name, Uint8List bytes) {
-  io.File file = io.File(path.join(testDirPath, name));
-  file.writeAsBytes(bytes);
-}
-
 void main() {
 
   group("jabcode.scanBytes:", () {
@@ -46,7 +41,6 @@ void main() {
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']} ${elem['colors']}', () async {
         var _actual = await generateJabCode(elem['input'] as String, colorCount:elem['colors'] as int, border:0);
-        _saveFileData("GC Wizarg" + elem['colors'].toString(),_actual!);
         expect(_actual, elem['expectedOutput']);
       });
     }

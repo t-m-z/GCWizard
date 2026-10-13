@@ -189,10 +189,6 @@ class JabCodeState extends State<JabCode> {
     try {
       if (_currentMode == GCWSwitchPosition.left) {
         var currentInput = _currentInput;
-        // if ((currentInput != null) && (currentInput.length > maxLength) && (lastCurrentInputLength <= maxLength)) {
-        //   currentInput = currentInput.substring(0, maxLength);
-        //   showToast(i18n(context, 'qr_code_length_limited', parameters: [maxLength.toString()]));
-        // }
         lastCurrentInputLength = _currentInput.length;
 
         generateJabCode(currentInput, moduleSize: _currentModulSize, colorCount: _currentColorCount,
