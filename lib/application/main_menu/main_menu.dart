@@ -4,6 +4,7 @@ import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/main_menu/about.dart';
 import 'package:gc_wizard/application/main_menu/call_for_contribution.dart';
 import 'package:gc_wizard/application/main_menu/changelog.dart';
+import 'package:gc_wizard/application/main_menu/nightly.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/settings/widget/settings_coordinates.dart';
 import 'package:gc_wizard/application/settings/widget/settings_general.dart';
@@ -54,6 +55,7 @@ Drawer buildMainMenu(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey)
 
   final otherMenuItems = [
     _CategoryMetaData(filterFirstTool(Changelog), Icons.show_chart),
+    _CategoryMetaData(filterFirstTool(Nightly), Icons.data_exploration),
     _CategoryMetaData(filterFirstTool(About), Icons.info)
   ];
 

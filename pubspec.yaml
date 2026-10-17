@@ -1,7 +1,7 @@
 name: gc_wizard
 
 description: GC Wizard nightly
-version: 3.8.666+025
+version: 3.8.666+026
 
 
 publish_to: none
