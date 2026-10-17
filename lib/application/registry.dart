@@ -174,6 +174,7 @@ import 'package:gc_wizard/tools/coords/triangles/special_points/napoleon/widget/
 import 'package:gc_wizard/tools/coords/triangles/special_points/orthocenter/widget/ellipsoidtriangle_orthocenter.dart';
 import 'package:gc_wizard/tools/coords/variable_coordinate/widget/variable_coordinate_formulas.dart';
 import 'package:gc_wizard/tools/coords/waypoint_projection/widget/waypoint_projection_geodetic.dart';
+import 'package:gc_wizard/tools/coords/what3words/widget/w3w.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/abaddon/widget/abaddon.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/adfgvx/widget/adfgvx.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/affine/widget/affine.dart';
@@ -3592,7 +3593,6 @@ void initializeRegistry(BuildContext context) {
                 'https://web.archive.org/web/20121102023141/http://www.moenk.de/index.php?serendipity[subpage]=downloadmanager&level=1&thiscat=4',
             licenseType: ToolLicenseType.PRIVATE_PERMISSION),
         ToolLicensePortedCode(
-            //TODO: When webarchive save working again: Store links in WebArchive
             context: context,
             author: 'Patrick \'PattuX\' Wienhöft (GitHub)',
             title: 'Auto Reverse Wherigo Solver',
@@ -3616,6 +3616,29 @@ void initializeRegistry(BuildContext context) {
             licenseUrl:
                 'https://web.archive.org/web/20240903110701/https://github.com/google/s2-geometry-library-java/tree/master?tab=Apache-2.0-1-ov-file'),
       ],
+    ),
+    GCWTool(
+        tool: const FormatConverterW3W(),
+        id: 'coords_formatconverter_w3w',
+        iconPath: 'lib/tools/coords/_common/assets/icons/icon_w3w.png',
+        categories: const [
+          ToolCategory.COORDINATES
+        ],
+        searchKeys: const [
+          'coordinates',
+          'coordinates_formatconverter',
+          'coordinates_w3w',
+        ],
+        licenses: [
+          ToolLicensePortedCode(
+              context: context,
+              author: 'what3words',
+              title: 'Dart',
+              sourceUrl:
+              'https://web.archive.org/web/20261017174843/https://developer.what3words.com/tutorial/dart#Troubleshooting',
+              licenseType: ToolLicenseType.FREE_TO_USE,
+              ),
+        ]
     ),
     GCWTool(
         tool: MapView(),
