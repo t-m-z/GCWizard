@@ -97,7 +97,9 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
                     },
                     value: _currentMode,
                   ),
-                  (_currentMode == GCWSwitchPosition.right) ? _buildDecode() : _buildEncode(),
+                  (_currentMode == GCWSwitchPosition.right)
+                      ? _buildDecode()
+                      : _buildEncode(),
                   GCWSubmitButton(
                     onPressed: () {
                       if (_currentMode == GCWSwitchPosition.right) {
@@ -138,7 +140,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
           Expanded(
             flex: 1,
             child: Container(
-              padding: const EdgeInsets.only(left: DEFAULT_MARGIN, right: DEFAULT_MARGIN),
+              padding: const EdgeInsets.only(
+                  left: DEFAULT_MARGIN, right: DEFAULT_MARGIN),
               child: GCWTextField(
                   hintText: i18n(context, 'coords_formatconverter_w3w_w2'),
                   controller: _ControllerW2,
@@ -211,7 +214,7 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
         },
       ),
       GCWTextDivider(
-          text: i18n(context, 'coords_formatconverter_w3w_language'),
+        text: i18n(context, 'coords_formatconverter_w3w_language'),
       ),
       GCWDropDown<CoordinateFormatKey>(
         value: _currentLanguage,
@@ -230,8 +233,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
     ]);
   }
 
-  Future<void> _exportCoordinates(
-      BuildContext context, List<GCWMapPoint> points, List<GCWMapPolyline> polylines) async {
+  Future<void> _exportCoordinates(BuildContext context,
+      List<GCWMapPoint> points, List<GCWMapPolyline> polylines) async {
     showCoordinatesExportDialog(context, points, polylines);
   }
 
@@ -254,7 +257,12 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   List<GCWMapPoint> _center() {
     return [
       GCWMapPoint(
-          uuid: 'Original Point ' + _currentW1 + '//' + _currentW2 + '//' + _currentW3,
+          uuid: 'Original Point ' +
+              _currentW1 +
+              '//' +
+              _currentW2 +
+              '//' +
+              _currentW3,
           markerText: _currentW1 + '//' + _currentW2 + '//' + _currentW3,
           point: _currentW3wToCoordinates.coordinates,
           color: Colors.red),
@@ -271,7 +279,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
     polyline.add(GCWMapPoint(
         uuid: 'Original Point ' + 'NW',
         markerText: 'NW',
-        point: LatLng(_currentW3wToCoordinates.square_ne.latitude, _currentW3wToCoordinates.square_sw.longitude),
+        point: LatLng(_currentW3wToCoordinates.square_ne.latitude,
+            _currentW3wToCoordinates.square_sw.longitude),
         color: Colors.black));
     polyline.add(GCWMapPoint(
         uuid: 'Original Point ' + 'SW',
@@ -281,7 +290,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
     polyline.add(GCWMapPoint(
         uuid: 'Original Point ' + 'SE',
         markerText: 'SE',
-        point: LatLng(_currentW3wToCoordinates.square_sw.latitude, _currentW3wToCoordinates.square_ne.longitude),
+        point: LatLng(_currentW3wToCoordinates.square_sw.latitude,
+            _currentW3wToCoordinates.square_ne.longitude),
         color: Colors.black));
     polyline.add(GCWMapPoint(
         uuid: 'Original Point ' + 'NE',
@@ -289,7 +299,10 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
         point: _currentW3wToCoordinates.square_ne,
         color: Colors.black));
     return [
-      GCWMapPolyline(uuid: _currentW1 + '//' + _currentW2 + '//' + _currentW3, points: polyline, color: Colors.black)
+      GCWMapPolyline(
+          uuid: _currentW1 + '//' + _currentW2 + '//' + _currentW3,
+          points: polyline,
+          color: Colors.black)
     ];
   }
 
@@ -300,10 +313,20 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
       child: GCWColumnedMultilineOutput(
         data: [
           [
+            i18n(context, 'coords_formatconverter_w3w_location'),
+            formatCoordOutput(_currentW3wToCoordinates.coordinates,
+                defaultCoordinateFormat, defaultEllipsoid)
+          ],
+          [
+            i18n(context, 'coords_formatconverter_w3w'),
+            _currentW3wToCoordinates.words
+          ],
+          [
             i18n(context, 'coords_formatconverter_w3w_square'),
             i18n(context, 'coords_formatconverter_w3w_square_ne'),
             formatCoordOutput(
-                LatLng(_currentW3wToCoordinates.square_ne.latitude, _currentW3wToCoordinates.square_ne.longitude),
+                LatLng(_currentW3wToCoordinates.square_ne.latitude,
+                    _currentW3wToCoordinates.square_ne.longitude),
                 defaultCoordinateFormat,
                 defaultEllipsoid)
           ],
@@ -311,15 +334,36 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
             '',
             i18n(context, 'coords_formatconverter_w3w_square_sw'),
             formatCoordOutput(
-                LatLng(_currentW3wToCoordinates.square_sw.latitude, _currentW3wToCoordinates.square_sw.longitude),
+                LatLng(_currentW3wToCoordinates.square_sw.latitude,
+                    _currentW3wToCoordinates.square_sw.longitude),
                 defaultCoordinateFormat,
                 defaultEllipsoid)
           ],
-          [i18n(context, 'coords_formatconverter_w3w_country'), '', _currentW3wToCoordinates.country],
-          [i18n(context, 'coords_formatconverter_w3w_nearest_place'), '', _currentW3wToCoordinates.nearestPlace],
-          [i18n(context, 'coords_formatconverter_w3w_locale'), '', _currentW3wToCoordinates.locale],
-          [i18n(context, 'coords_formatconverter_w3w_language'), '', _currentW3wToCoordinates.language],
-          [i18n(context, 'coords_formatconverter_w3w_map'), '', _currentW3wToCoordinates.map],
+          [
+            i18n(context, 'coords_formatconverter_w3w_country'),
+            '',
+            _currentW3wToCoordinates.country
+          ],
+          [
+            i18n(context, 'coords_formatconverter_w3w_nearest_place'),
+            '',
+            _currentW3wToCoordinates.nearestPlace
+          ],
+          [
+            i18n(context, 'coords_formatconverter_w3w_locale'),
+            '',
+            _currentW3wToCoordinates.locale
+          ],
+          [
+            i18n(context, 'coords_formatconverter_w3w_language'),
+            '',
+            _currentW3wToCoordinates.language
+          ],
+          [
+            i18n(context, 'coords_formatconverter_w3w_map'),
+            '',
+            _currentW3wToCoordinates.map
+          ],
         ],
         flexValues: const [2, 1, 3],
       ),
@@ -329,17 +373,41 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   Widget _outputSuggestions() {
     List<List<String>> suggestions = [];
     for (var suggestion in _currentW3wToCoordinates.suggestions) {
-      suggestions.add([suggestion.rank, i18n(context, 'coords_formatconverter_w3w_words'), suggestion.words]);
+      suggestions.add([
+        suggestion.rank,
+        i18n(context, 'coords_formatconverter_w3w_words'),
+        suggestion.words
+      ]);
       if (suggestion.country != 'null') {
-        suggestions.add(['', i18n(context, 'coords_formatconverter_w3w_country'), suggestion.country]);
+        suggestions.add([
+          '',
+          i18n(context, 'coords_formatconverter_w3w_country'),
+          suggestion.country
+        ]);
       }
-      suggestions.add(['', i18n(context, 'coords_formatconverter_w3w_nearest_place'), suggestion.nearestPlace]);
+      suggestions.add([
+        '',
+        i18n(context, 'coords_formatconverter_w3w_nearest_place'),
+        suggestion.nearestPlace
+      ]);
       if (suggestion.distanceToFocusKm != 'null') {
-        suggestions.add(['', i18n(context, 'coords_formatconverter_w3w_distance'), suggestion.distanceToFocusKm]);
+        suggestions.add([
+          '',
+          i18n(context, 'coords_formatconverter_w3w_distance'),
+          suggestion.distanceToFocusKm
+        ]);
       }
-      suggestions.add(['', i18n(context, 'coords_formatconverter_w3w_language'), suggestion.language]);
+      suggestions.add([
+        '',
+        i18n(context, 'coords_formatconverter_w3w_language'),
+        suggestion.language
+      ]);
       if (suggestion.locale != 'null') {
-        suggestions.add(['', i18n(context, 'coords_formatconverter_w3w_locale'), suggestion.locale]);
+        suggestions.add([
+          '',
+          i18n(context, 'coords_formatconverter_w3w_locale'),
+          suggestion.locale
+        ]);
       }
     }
     return GCWExpandableTextDivider(
@@ -388,7 +456,9 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
                 ? _outputW3WOrError()
                 : _outputCoordinatesOrError(),
             _outputDetails(),
-            _currentW3wToCoordinates.suggestions.isNotEmpty ? _outputSuggestions() : Container(),
+            _currentW3wToCoordinates.suggestions.isNotEmpty
+                ? _outputSuggestions()
+                : Container(),
           ],
         ),
       );
@@ -418,14 +488,14 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
     }
   }
 
-  Widget _outputCoordinatesOrError(){
+  Widget _outputCoordinatesOrError() {
     if (_currentW3wToCoordinates.statusCode != 200) {
       return GCWColumnedMultilineOutput(
         data: [
           ['Code', _currentW3wToCoordinates.errorCode],
           ['Message', _currentW3wToCoordinates.errorMessage],
         ],
-        flexValues: [1,3],
+        flexValues: [1, 3],
       );
     } else {
       return GCWColumnedMultilineOutput(
@@ -446,11 +516,15 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   }
 
   void _calculateOutput(BuildContext context) {
-    if (_currentMode == GCWSwitchPosition.right) { // decrypt - W3W to ???
+    if (_currentMode == GCWSwitchPosition.right) {
+      // decrypt - W3W to ???
       if (_currentOutputFormat.type == CoordinateFormatKey.ALL) {
         _currentAllOutput = _calculateAllOutput(context);
-      } else { // encrypt - ??? to W3W
-        _currentOutputs = [buildCoordinate(_currentOutputFormat, _currentCoordsLatLng)];
+      } else {
+        // encrypt - ??? to W3W
+        _currentOutputs = [
+          buildCoordinate(_currentOutputFormat, _currentCoordsLatLng)
+        ];
       }
     }
   }
@@ -459,22 +533,27 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
     var ellipsoid = defaultEllipsoid;
 
     List<List<String>> children = [];
-      children = _currentCoords.toLatLng() == null
-          ? []
-          : allCoordinateWidgetInfos.map((coordFormat) {
-        var format = CoordinateFormat(coordFormat.type);
-        var name = i18n(context, coordFormat.name, ifTranslationNotExists: coordFormat.name);
-        if (coordFormat is GCWCoordWidgetWithSubtypeInfo) {
-          format = CoordinateFormat(coordFormat.type, coordFormat.subtype);
-          var subtypeWidgetInfo = coordinateWidgetSubtypeInfoByType(coordFormat, coordFormat.subtype);
-          var subtypeName = i18n(context, subtypeWidgetInfo!.name);
-          if (subtypeName.isNotEmpty) {
-            name += '\n' + subtypeName;
-          }
-        }
+    children = _currentCoords.toLatLng() == null
+        ? []
+        : allCoordinateWidgetInfos.map((coordFormat) {
+            var format = CoordinateFormat(coordFormat.type);
+            var name = i18n(context, coordFormat.name,
+                ifTranslationNotExists: coordFormat.name);
+            if (coordFormat is GCWCoordWidgetWithSubtypeInfo) {
+              format = CoordinateFormat(coordFormat.type, coordFormat.subtype);
+              var subtypeWidgetInfo = coordinateWidgetSubtypeInfoByType(
+                  coordFormat, coordFormat.subtype);
+              var subtypeName = i18n(context, subtypeWidgetInfo!.name);
+              if (subtypeName.isNotEmpty) {
+                name += '\n' + subtypeName;
+              }
+            }
 
-        return [name, formatCoordOutput(_currentCoords.toLatLng()!, format, ellipsoid)];
-      }).toList();
+            return [
+              name,
+              formatCoordOutput(_currentCoords.toLatLng()!, format, ellipsoid)
+            ];
+          }).toList();
     return GCWDefaultOutput(child: GCWColumnedMultilineOutput(data: children));
   }
 
@@ -504,7 +583,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   }
 
   Future<GCWAsyncExecuterParameters?> _buildJobDataLatLonFromW3W() async {
-    return GCWAsyncExecuterParameters(LatLngFromW3WJobData(_currentW1 + '.' + _currentW2 + '.' + _currentW3, _APIKey));
+    return GCWAsyncExecuterParameters(LatLngFromW3WJobData(
+        _currentW1 + '.' + _currentW2 + '.' + _currentW3, _APIKey));
   }
 
   void _showW3WToCoordinatesResults(W3WResults output) {
@@ -541,7 +621,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   }
 
   Future<GCWAsyncExecuterParameters?> _buildJobDataW3WFromLatLng() async {
-    return GCWAsyncExecuterParameters(W3WFromLatLngJobData(_currentCoords.toLatLng()!, _currentLanguage, _APIKey));
+    return GCWAsyncExecuterParameters(W3WFromLatLngJobData(
+        _currentCoords.toLatLng()!, _currentLanguage, _APIKey));
   }
 }
 
@@ -551,12 +632,14 @@ class _GCWCoordsFormatSelectorAll extends GCWCoordsFormatSelector {
       : super(input: false);
 
   @override
-  List<GCWDropDownMenuItem<CoordinateFormatKey>> getDropDownItems(BuildContext context) {
+  List<GCWDropDownMenuItem<CoordinateFormatKey>> getDropDownItems(
+      BuildContext context) {
     var items = super.getDropDownItems(context);
     items.insert(
         0,
         GCWDropDownMenuItem(
-            value: CoordinateFormatKey.ALL, child: i18n(context, 'coords_formatconverter_all_formats')));
+            value: CoordinateFormatKey.ALL,
+            child: i18n(context, 'coords_formatconverter_all_formats')));
     return items;
   }
 }

@@ -3636,7 +3636,7 @@ void initializeRegistry(BuildContext context) {
               title: 'Dart',
               sourceUrl:
               'https://web.archive.org/web/20261017174843/https://developer.what3words.com/tutorial/dart#Troubleshooting',
-              licenseType: ToolLicenseType.FREE_TO_USE,
+              licenseType: ToolLicenseType.MIT,
               ),
         ]
     ),
