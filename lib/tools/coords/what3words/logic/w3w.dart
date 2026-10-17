@@ -1,8 +1,4 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-import 'dart:isolate';
-
+import 'package:what3words/what3words.dart';
 import 'package:latlong2/latlong.dart';
 
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
@@ -33,9 +29,9 @@ const Map<CoordinateFormatKey, String> WHAT3WORDS_LANGUAGE = {
   CoordinateFormatKey.WHAT3WORDS_NL: 'common_language_dutch',
   CoordinateFormatKey.WHAT3WORDS_SP: 'common_language_spanish',
   CoordinateFormatKey.WHAT3WORDS_KO: 'common_language_korean',
-  CoordinateFormatKey.WHAT3WORDS_JA:'common_language_japanese' ,
+  CoordinateFormatKey.WHAT3WORDS_JA: 'common_language_japanese',
   CoordinateFormatKey.WHAT3WORDS_ZH: 'common_language_chinese',
-  CoordinateFormatKey.WHAT3WORDS_DK:'common_language_danish' ,
+  CoordinateFormatKey.WHAT3WORDS_DK: 'common_language_danish',
   CoordinateFormatKey.WHAT3WORDS_CZ: 'common_language_czech',
   CoordinateFormatKey.WHAT3WORDS_PL: 'common_language_polish',
 };
@@ -66,12 +62,12 @@ class W3WSuggestion {
 
   W3WSuggestion(
       {required this.country,
-        required this.nearestPlace,
-        required this.words,
-        required this.distanceToFocusKm,
-        required this.rank,
-        required this.language,
-        required this.locale});
+      required this.nearestPlace,
+      required this.words,
+      required this.distanceToFocusKm,
+      required this.rank,
+      required this.language,
+      required this.locale});
 }
 
 class W3WResults {
@@ -122,10 +118,6 @@ final W3WRESULTS_EMPTY = W3WResults(
   suggestions: [],
 );
 
-const _URL_w3wToCoordinate = 'https://api.what3words.com/v3/convert-to-coordinates';
-const _URL_coordinates2w2w = 'https://api.what3words.com/v3/convert-to-3wa';
-const _URL_autosuggest = 'https://api.what3words.com/v3/autosuggest';
-
 String _convertLanguageFromFormatKey(CoordinateFormatKey formatKey) {
   switch (formatKey) {
     case CoordinateFormatKey.WHAT3WORDS_DE:
@@ -159,74 +151,16 @@ String _convertLanguageFromFormatKey(CoordinateFormatKey formatKey) {
   }
 }
 
-W3WResults _errorHandlingW3WResults(http.Response response, {http.Response? suggestionsW3W}) {
+W3WResults _decodeCoordinates(Map<String, dynamic> decodedData) {
 
-  var decodedData = json.decode(response.body);
-  String errorCode = decodedData['error']['code'] as String;
-  String errorMessage = decodedData['error']['message'] as String;
-  return W3WResults(
-    statusCode: response.statusCode,
-    errorCode: errorCode,
-    errorMessage: errorMessage,
-    country: '',
-    nearestPlace: '',
-    square_sw: const LatLng(0.0, 0.0),
-    square_ne: const LatLng(0.0, 0.0),
-    coordinates: const LatLng(0.0, 0.0),
-    words: '',
-    map: '',
-    locale: '',
-    language: '',
-    suggestions: suggestionsW3W != null ? _analyzeSuggestions(suggestionsW3W) : [],
-  );
-}
-
-List<W3WSuggestion> _analyzeSuggestions(http.Response suggestionsW3W) {
-  List<W3WSuggestion> result = [];
-  if (suggestionsW3W.statusCode == 200) {
-    String data = suggestionsW3W.body;
-    var decodedData = json.decode(data);
-    List<dynamic> suggestions = decodedData['suggestions'] as List<dynamic>;
-    for (var suggestion in suggestions) {
-      result.add(W3WSuggestion(
-        country: decodedData['country'].toString(),
-        nearestPlace: suggestion['nearestPlace'].toString(),
-        words: suggestion['words'].toString(),
-        distanceToFocusKm: suggestion['distanceToFocusKm'].toString(),
-        rank: suggestion['rank'].toString(),
-        language: suggestion['language'].toString(),
-        locale: suggestion['locale'].toString(),
-      ));
-    }
-  }
-  return result;
-}
-
-W3WResults _analyzeHttpResponse(http.Response? response, {http.Response? suggestionsW3W}) {
-  if (response == null) {
-    return W3WResults(
-      statusCode: 500,
-      errorCode: 'Server not found',
-      errorMessage: 'Are you connected to the internet?',
-      country: '',
-      nearestPlace: '',
-      square_sw: LatLng(0, 0),
-      square_ne: LatLng(0, 0),
-      coordinates: LatLng(0, 0),
-      words: '',
-      map: '',
-      locale: '',
-      language: '',
-      suggestions: [],
-    );
-  }
-  if (response.statusCode == 200) {
-    String data = response.body;
-    var decodedData = json.decode(data);
-    double sw_lat = double.parse(decodedData['square']['southwest']['lat'].toString());
-    double sw_lon = double.parse(decodedData['square']['southwest']['lng'].toString());
-    double ne_lat = double.parse(decodedData['square']['northeast']['lat'].toString());
-    double ne_lon = double.parse(decodedData['square']['northeast']['lng'].toString());
+    double sw_lat =
+    double.parse(decodedData['square']['southwest']['lat'].toString());
+    double sw_lon =
+    double.parse(decodedData['square']['southwest']['lng'].toString());
+    double ne_lat =
+    double.parse(decodedData['square']['northeast']['lat'].toString());
+    double ne_lon =
+    double.parse(decodedData['square']['northeast']['lng'].toString());
     double ct_lat = double.parse(decodedData['coordinates']['lat'].toString());
     double ct_lon = double.parse(decodedData['coordinates']['lng'].toString());
     return W3WResults(
@@ -242,76 +176,95 @@ W3WResults _analyzeHttpResponse(http.Response? response, {http.Response? suggest
       map: decodedData['map'].toString(),
       locale: decodedData['locale'].toString(),
       language: decodedData['language'].toString(),
-      suggestions: suggestionsW3W != null ? _analyzeSuggestions(suggestionsW3W) : [],
+      suggestions: [],
     );
-  } else {
-    return _errorHandlingW3WResults(response, suggestionsW3W: suggestionsW3W);
-  }
+
 }
 
-Future<W3WResults> convertLatLonFromW3Wasync(GCWAsyncExecuterParameters? jobData) async {
+Future<W3WResults> convertLatLonFromW3Wasync(
+    GCWAsyncExecuterParameters? jobData) async {
   if (jobData?.parameters is! LatLngFromW3WJobData) {
     return Future.value(W3WRESULTS_EMPTY);
   }
 
   var buildLatLonjob = jobData!.parameters as LatLngFromW3WJobData;
-  var output =
-  await _getLatLonFromW3W(buildLatLonjob.words, buildLatLonjob.APIKey, sendAsyncPort: jobData.sendAsyncPort!);
+
+  var api = What3WordsV3(buildLatLonjob.APIKey);
+
+  var coordinates =
+      await api.convertToCoordinates(buildLatLonjob.words).execute();
+
+  var output = W3WRESULTS_EMPTY;
+
+  if (coordinates.isSuccessful()) {
+    print('Coordinates ${coordinates.data()?.toJson()}');
+    output = _decodeCoordinates(coordinates.data()!.toJson());
+  } else {
+    var error = coordinates.error();
+
+    output =  W3WResults(
+      statusCode: 500,
+      errorCode: error!.code,
+      errorMessage: error.message!,
+      country: '',
+      nearestPlace: '',
+      square_sw: LatLng(0, 0),
+      square_ne: LatLng(0, 0),
+      coordinates: LatLng(0, 0),
+      words: '',
+      map: '',
+      locale: '',
+      language: '',
+      suggestions: [],
+    );
+  }
 
   jobData.sendAsyncPort?.send(output);
 
   return output;
 }
 
-Future<W3WResults> _getLatLonFromW3W(String words, String APIKey, {required SendPort sendAsyncPort}) async {
-  try {
-    String address = _URL_w3wToCoordinate + '?words=' + words + '&key=' + APIKey + '&format=json';
-    http.Response response = await http.get(Uri.parse(address));
-
-    address = _URL_autosuggest + '?input=' + words + '&key=' + APIKey + '&format=json';
-    http.Response suggestions = await http.get(Uri.parse(address));
-
-    return _analyzeHttpResponse(response, suggestionsW3W: suggestions);
-  } catch (e) {
-    return _analyzeHttpResponse(null, suggestionsW3W: null);
-  }
-
-
-}
-
-Future<W3WResults> convertW3WFromLatLngAsync(GCWAsyncExecuterParameters? jobData) async {
+Future<W3WResults> convertW3WFromLatLngAsync(
+    GCWAsyncExecuterParameters? jobData) async {
   if (jobData?.parameters is! W3WFromLatLngJobData) {
     return Future.value(W3WRESULTS_EMPTY);
   }
 
   var buildW3Wjob = jobData!.parameters as W3WFromLatLngJobData;
-  var output = await _getW3WFromLatLng(buildW3Wjob.coordinates, buildW3Wjob.APIKey, buildW3Wjob.language,
-      sendAsyncPort: jobData.sendAsyncPort!);
+
+  var api = What3WordsV3(buildW3Wjob.APIKey);
+
+  var words = await api
+      .convertTo3wa(Coordinates(51.508344, -0.12549900))
+      .language(_convertLanguageFromFormatKey(buildW3Wjob.language))
+      .execute();
+
+  var output = W3WRESULTS_EMPTY;
+
+  if (words.isSuccessful()) {
+    print('Words: ${words.data()?.toJson()}');
+    output = _decodeCoordinates(words.data()!.toJson());
+  } else {
+    var error = words.error();
+
+    output =  W3WResults(
+      statusCode: 500,
+      errorCode: error!.code,
+      errorMessage: error.message!,
+      country: '',
+      nearestPlace: '',
+      square_sw: LatLng(0, 0),
+      square_ne: LatLng(0, 0),
+      coordinates: LatLng(0, 0),
+      words: '',
+      map: '',
+      locale: '',
+      language: '',
+      suggestions: [],
+    );
+  }
 
   jobData.sendAsyncPort?.send(output);
 
   return output;
-}
-
-Future<W3WResults> _getW3WFromLatLng(LatLng coordinates, String APIKey, CoordinateFormatKey language,
-    {required SendPort sendAsyncPort}) async {
-  String address = _URL_coordinates2w2w +
-      '?key=' +
-      APIKey +
-      '&coordinates=' +
-      coordinates.latitude.toString() +
-      ',' +
-      coordinates.longitude.toString() +
-      '&language=' +
-      _convertLanguageFromFormatKey(language) +
-      '&format=json';
-  try {
-    http.Response response = await http.get(Uri.parse(address));
-    return _analyzeHttpResponse(
-      response,
-    );
-  } catch (e) {
-    return _analyzeHttpResponse(null,);
-  }
-
 }

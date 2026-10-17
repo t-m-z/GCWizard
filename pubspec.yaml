@@ -79,6 +79,7 @@ dependencies:
   url_launcher: ^6.3.2
   utility: ^1.0.3
   week_of_year: ^2.0.0
+  what3words: 3.2.0
   xml: ^7.0.1
   shelf: ^1.4.0
 
