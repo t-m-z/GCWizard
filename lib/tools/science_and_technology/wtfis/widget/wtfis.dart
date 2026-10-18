@@ -10,7 +10,7 @@ import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
-import 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf.dart';
+import 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis.dart';
 
 import 'package:prefs/prefs.dart';
 
@@ -91,7 +91,7 @@ class WTFIsState extends State<WTFIs> {
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_shodan'),
+                text: i18n(context, 'wtfis_data_shodan'),
                 child: GCWColumnedMultilineOutput(
                   data: _outputSHODAN,
                   flexValues: const [1, 1],
@@ -101,35 +101,35 @@ class WTFIsState extends State<WTFIs> {
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_vt'),
+                text: i18n(context, 'wtfis_data_vt'),
                 child: GCWColumnedMultilineOutput(data: _outputVT, flexValues: const [1, 1]),
               ),
         _getDataPT == false
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_pt'),
+                text: i18n(context, 'wtfis_data_pt'),
                 child: GCWColumnedMultilineOutput(data: _outputPT, flexValues: const [1, 1]),
               ),
         _getDataWhoIs == false
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_whois'),
+                text: i18n(context, 'wtfis_data_whois'),
                 child: GCWColumnedMultilineOutput(data: _outputWhoIs, flexValues: const [1, 1]),
               ),
         _getDataIPWhoIs == false
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_ipwhois'),
+                text: i18n(context, 'wtfis_data_ipwhois'),
                 child: GCWColumnedMultilineOutput(data: _outputIPWhoIs, flexValues: const [1, 1]),
               ),
         _getDataGreyNoise == false
             ? Container()
             : GCWExpandableTextDivider(
                 expanded: false,
-                text: i18n(context, 'wtf_data_greynoise'),
+                text: i18n(context, 'wtfis_data_greynoise'),
                 child: GCWColumnedMultilineOutput(data: _outputGreyNoise, flexValues: const [1, 1]),
               ),
       ]),
@@ -174,7 +174,7 @@ class WTFIsState extends State<WTFIs> {
   void _showWTFOutput(WTFoutput output) {
 
     if (output.result == WTFstatus.OK) {
-      showSnackBar(i18n(context, 'wtf_result_ok'), context);
+      showSnackBar(i18n(context, 'wtfis_result_ok'), context);
 
       _handleSHODAN(output.dataSHODAN);
       _handleVirusTotal(output.dataVirusTotal);
@@ -183,7 +183,7 @@ class WTFIsState extends State<WTFIs> {
       _handleIPWhoIs(output.dataIPWhoIs);
       _handleGreyNoise(output.dataGreyNoise);
     } else {
-      showSnackBar(i18n(context, 'wtf_result_error_2') + '\n' + output.httpCode + '\n' + output.httpMessage, context);
+      showSnackBar(i18n(context, 'wtfis_result_error_2') + '\n' + output.httpCode + '\n' + output.httpMessage, context);
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -228,13 +228,13 @@ class WTFIsState extends State<WTFIs> {
 
       case WTFstatus.ERROR:
         _getDataSHODAN = false;
-        showSnackBar(i18n(context, 'wtf_result_error_shodan') + '\n' + output.httpCode + '\n' + output.httpMessage,
+        showSnackBar(i18n(context, 'wtfis_result_error_shodan') + '\n' + output.httpCode + '\n' + output.httpMessage,
             context, duration: 15);
         break;
 
       case WTFstatus.NULL:
         _getDataSHODAN = false;
-        showSnackBar(i18n(context, 'wtf_result_null_shodan'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_shodan'), context, duration: 15);
         break;
     }
   }
@@ -250,12 +250,12 @@ class WTFIsState extends State<WTFIs> {
         break;
       case WTFstatus.ERROR:
         _getDataVT = false;
-        showSnackBar(i18n(context, 'wtf_result_error_vt') + '\n' + output.httpCode + '\n' + output.httpMessage,
+        showSnackBar(i18n(context, 'wtfis_result_error_vt') + '\n' + output.httpCode + '\n' + output.httpMessage,
             context, duration: 15);
         break;
       case WTFstatus.NULL:
         _getDataVT = false;
-        showSnackBar(i18n(context, 'wtf_result_null_vt'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_vt'), context, duration: 15);
         break;
     }
   }
@@ -271,12 +271,12 @@ class WTFIsState extends State<WTFIs> {
         break;
       case WTFstatus.ERROR:
         _getDataPT = false;
-        showSnackBar(i18n(context, 'wtf_result_error_pt') + '\n' + output.httpCode + '\n' + output.httpMessage,
+        showSnackBar(i18n(context, 'wtfis_result_error_pt') + '\n' + output.httpCode + '\n' + output.httpMessage,
             context, duration: 15);
         break;
       case WTFstatus.NULL:
         _getDataPT = false;
-        showSnackBar(i18n(context, 'wtf_result_null_pt'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_pt'), context, duration: 15);
         break;
     }
   }
@@ -301,12 +301,12 @@ class WTFIsState extends State<WTFIs> {
         break;
       case WTFstatus.ERROR:
         _getDataWhoIs = false;
-        showSnackBar(i18n(context, 'wtf_result_error_whois') + '\n' + output.httpCode + '\n' + output.httpMessage,
+        showSnackBar(i18n(context, 'wtfis_result_error_whois') + '\n' + output.httpCode + '\n' + output.httpMessage,
             context, duration: 15);
         break;
       case WTFstatus.NULL:
         _getDataWhoIs = false;
-        showSnackBar(i18n(context, 'wtf_result_null_whois'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_whois'), context, duration: 15);
         break;
     }
   }
@@ -331,13 +331,13 @@ class WTFIsState extends State<WTFIs> {
 
       case WTFstatus.ERROR:
         _getDataIPWhoIs = false;
-        showSnackBar(i18n(context, 'wtf_result_error_ipwhois') + '\n' + output.httpCode + '\n' + output.httpMessage, context,
+        showSnackBar(i18n(context, 'wtfis_result_error_ipwhois') + '\n' + output.httpCode + '\n' + output.httpMessage, context,
             duration: 15);
         break;
 
       case WTFstatus.NULL:
         _getDataIPWhoIs = false;
-        showSnackBar(i18n(context, 'wtf_result_null_ipwhois'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_ipwhois'), context, duration: 15);
         break;
     }
   }
@@ -355,7 +355,7 @@ class WTFIsState extends State<WTFIs> {
 
       case WTFstatus.NULL:
         _getDataGreyNoise = false;
-        showSnackBar(i18n(context, 'wtf_result_null_greynoise'), context, duration: 15);
+        showSnackBar(i18n(context, 'wtfis_result_null_greynoise'), context, duration: 15);
         break;
     }
   }

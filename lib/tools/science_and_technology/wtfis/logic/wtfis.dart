@@ -14,9 +14,9 @@ import 'dart:isolate';
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:http/http.dart' as http;
 
-part 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf_greynoise.dart';
-part 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf_ipwhois.dart';
-part 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf_whois.dart';
+part 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis_greynoise.dart';
+part 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis_ipwhois.dart';
+part 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis_whois.dart';
 
 enum WTFmode { DOMAIN, IPV4, IPV6, URL, NULL }
 
@@ -305,14 +305,14 @@ Future<WTFoutput> getWTFInformation(String address, WTFmode mode, String SHODAN_
             result: WTFstatus.OK,
             httpCode: httpCode,
             httpMessage: httpMessage,
-            toolSpecificMessage: 'wtf_result_greynoise_200',
+            toolSpecificMessage: 'wtfis_result_greynoise_200',
             data: json.decode(response.body) as Map<String, dynamic>);
       } else {
         detailsGreyNoise = WTFDetailedOutput(
             result: WTFstatus.ERROR,
             httpCode: httpCode,
             httpMessage: httpMessage,
-            toolSpecificMessage: 'wtf_result_greynoise_' + httpCode,
+            toolSpecificMessage: 'wtfis_result_greynoise_' + httpCode,
             data: json.decode(response.body) as Map<String, dynamic>);
       }
     } else {

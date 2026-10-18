@@ -584,6 +584,7 @@ import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_words_list/
 import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_words_search/widget/vanity_words_search.dart';
 import 'package:gc_wizard/tools/science_and_technology/velocity_acceleration/widget/velocity_acceleration.dart';
 import 'package:gc_wizard/tools/science_and_technology/weather_symbols/widget/weather_symbols.dart';
+import 'package:gc_wizard/tools/science_and_technology/wtfis/widget/wtfis.dart';
 import 'package:gc_wizard/tools/symbol_tables/_common/widget/gcw_symbol_table_tool.dart';
 import 'package:gc_wizard/tools/symbol_tables/symbol_replacer/widget/symbol_replacer.dart';
 import 'package:gc_wizard/tools/symbol_tables/symbol_tables_examples_select/widget/symbol_tables_examples_select.dart';
@@ -12410,6 +12411,33 @@ void initializeRegistry(BuildContext context) {
         tool: const EarwigoTextDeobfuscation(),
         id: 'earwigo_textdeobfuscation',
         searchKeys: const ['wherigo', 'earwigo', 'urwigo_textdeobfuscation']),
+    GCWTool(
+        tool: const WTFis(),
+        id: 'wtfis',
+        categories: [ToolCategory.SCIENCE_AND_TECHNOLOGY],
+        searchKeys: const ['wtfis'],
+        licenses: [
+          ToolLicensePortedCode(
+              context: context,
+              author: "Joon 'pirxthepilot",
+              title: 'wtfis: Passive FQDN and Domain Lookup Tool',
+              year: 2022,
+              month: 8,
+              day: 13,
+              sourceUrl:
+              'https://web.archive.org/web/20261018061636/https://github.com/pirxthepilot/wtfis',
+              licenseType: ToolLicenseType.MIT),
+          ToolLicenseOnlineArticle(
+              context: context,
+              author: 'Wilhelm Drehling',
+              title: 'WTF is ct.de?',
+              publisher: "c't",
+              year: 2022,
+              customComment: "c't 23/2022 S. 168",
+              sourceUrl:
+              'https://web.archive.org/web/20261018061239/https://www.heise.de/select/ct/2022/23/2226215025059009285'),
+        ],
+    ),
 
     // ZodiacSelection ******************************************************************************************
     GCWTool(tool: const Zodiac(), id: 'zodiac', searchKeys: const [

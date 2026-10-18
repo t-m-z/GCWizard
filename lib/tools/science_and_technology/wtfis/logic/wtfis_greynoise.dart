@@ -1,12 +1,12 @@
-part of 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf.dart';
+part of 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis.dart';
 
 Map<String, String> WTF_GREYNOISE_RESULT_CODES = {
-  '200' : "wtf_result_greynoise_200",
-  '400' : "wtf_result_greynoise_400",
-  '401' : "wtf_result_greynoise_401",
-  '404' : "wtf_result_greynoise_404",
-  '429' : "wtf_result_greynoise_429",
-  '500' : "wtf_result_greynoise_500",
+  '200' : "wtfis_result_greynoise_200",
+  '400' : "wtfis_result_greynoise_400",
+  '401' : "wtfis_result_greynoise_401",
+  '404' : "wtfis_result_greynoise_404",
+  '429' : "wtfis_result_greynoise_429",
+  '500' : "wtfis_result_greynoise_500",
 };
 
 class WTFGreyNoise200 {

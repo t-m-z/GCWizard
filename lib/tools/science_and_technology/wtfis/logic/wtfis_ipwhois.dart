@@ -1,4 +1,4 @@
-part of 'package:gc_wizard/tools/science_and_technology/wtf/logic/wtf.dart';
+part of 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis.dart';
 
 /*
 {
