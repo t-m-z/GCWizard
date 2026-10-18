@@ -350,6 +350,7 @@ import 'package:gc_wizard/tools/science_and_technology/teletypewriter/zc1/widget
 import 'package:gc_wizard/tools/science_and_technology/ufi/widget/ufi.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/widget/unit_converter.dart';
 import 'package:gc_wizard/tools/science_and_technology/velocity_acceleration/widget/velocity_acceleration.dart';
+import 'package:gc_wizard/tools/science_and_technology/wtfis/widget/wtfis.dart';
 import 'package:gc_wizard/tools/symbol_tables/symbol_replacer/widget/symbol_replacer.dart';
 import 'package:gc_wizard/tools/uncategorized/wedding_anniversaries/widget/wedding_anniversaries.dart';
 import 'package:gc_wizard/tools/uncategorized/zodiac/widget/zodiac.dart';
@@ -962,6 +963,7 @@ const Set<Type> _mainToolTypes = {
   WigWagSemaphoreTelegraph,
   Windchill,
   WordSearch,
+  WTFis,
   XKCDColorCodes,
   Z22,
   ZalgoText,

@@ -360,6 +360,7 @@ import 'package:gc_wizard/tools/general_tools/randomizer/widget/randomizer_passw
 import 'package:gc_wizard/tools/general_tools/randomizer/widget/randomizer_rockpaperscissors.dart';
 import 'package:gc_wizard/tools/general_tools/randomizer/widget/randomizer_selection.dart';
 import 'package:gc_wizard/tools/general_tools/randomizer/widget/randomizer_text.dart';
+import 'package:gc_wizard/tools/images_and_files/adventure_labs/widget/adventure_labs.dart';
 import 'package:gc_wizard/tools/images_and_files/animated_image/widget/animated_image.dart';
 import 'package:gc_wizard/tools/images_and_files/animated_image_morse_code/widget/animated_image_morse_code.dart';
 import 'package:gc_wizard/tools/images_and_files/binary2image/widget/binary2image.dart';
@@ -613,6 +614,11 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'adfgvx',
+    ]),
+    GCWTool(tool: const AdventureLabs(), id: 'adventure_labs', categories: const [
+      ToolCategory.IMAGES_AND_FILES
+    ], searchKeys: const [
+      'adventure_labs',
     ]),
     GCWTool(tool: const Affine(), id: 'affine', categories: const [
       ToolCategory.CRYPTOGRAPHY
@@ -4450,7 +4456,6 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20240722070830/https://github.com/Atomk/C-COW-Interpreter/blob/master/cow-interpreter.c',
           licenseType: ToolLicenseType.MIT),
-      // TODO: @Thomas: PortedCode richtig oder OnlineArticle?
       ToolLicensePortedCode(
           context: context,
           author: 'Frank Buß',
@@ -9130,6 +9135,21 @@ void initializeRegistry(BuildContext context) {
               sourceUrl:
                   'https://web.archive.org/web/20240730050939/https://fontstruct.com/fontstructions/show/677781/gnommish_31',
               licenseType: ToolLicenseType.CCBYSA3)
+        ]),
+    GCWSymbolTableTool(
+        symbolKey: 'gorn',
+        symbolSearchStrings: const [
+          'symbol_gorn',
+          'morse',
+        ],
+        licenses: [
+          ToolLicenseFont(
+              context: context,
+              author: 'Memory Alpha Fandom TV Community.',
+              title: 'Gorn',
+              sourceUrl:
+              'https://memory-alpha.fandom.com/wiki/Gorn#Technology',
+              licenseType: ToolLicenseType.CCBYNC40)
         ]),
     GCWSymbolTableTool(symbolKey: 'greek_numerals', symbolSearchStrings: const [
       'symbol_greek_numerals',

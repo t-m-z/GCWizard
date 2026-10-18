@@ -40,6 +40,9 @@ class AdventureLabsState extends State<AdventureLabs> {
   final List<String> _currentAdventureList = [];
   bool expertMode = false;
 
+  var _isClosingDialogShowing = false;
+  var _canClosePopReady = false;
+
   Adventures _outData = Adventures(
       AdventureList: [], resultCode: ANALYSE_RESULT_STATUS.NONE, httpCode: '', httpMessage: '', httpBody: '');
 
@@ -49,38 +52,49 @@ class AdventureLabsState extends State<AdventureLabs> {
     // https://stackoverflow.com/questions/77500680/willpopscope-is-deprecated-after-flutter-3-12
     // https://api.flutter.dev/flutter/widgets/PopScope-class.html
     return PopScope(
-      canPop: false,
-      onPopInvoked: (didPop)  {
+      canPop: _canClosePopReady,
+      onPopInvokedWithResult: (didPop, result) async {
         // show the confirm dialog
         if (didPop) {
           return;
         } else {
-          showDialog<bool>(
+          if (_isClosingDialogShowing) return;
+          _isClosingDialogShowing = true;
+
+          if (!context.mounted) return;
+
+          final bool? shouldExit = await showDialog<bool>(
               context: context,
-              builder: (_) => AlertDialog(
+              builder: (dialogContext) => AlertDialog(
                 title: Text(i18n(context, 'adventure_labs_exit_title')),
-                titleTextStyle: const TextStyle(
-                    color: Colors.black,
-                    fontSize: 16.0,
-                    fontWeight: FontWeight.bold),
+                titleTextStyle: const TextStyle(color: Colors.black, fontSize: 16.0, fontWeight: FontWeight.bold),
                 content: Text(i18n(context, 'adventure_labs_exit_message')),
-                contentTextStyle:
-                const TextStyle(color: Colors.black, fontSize: 16.0),
+                contentTextStyle: const TextStyle(color: Colors.black, fontSize: 16.0),
                 backgroundColor: themeColors().dialog(),
                 actions: [
                   TextButton(
                       onPressed: () {
-                        Navigator.pop(context);
-                        Navigator.pop(context);
+                        Navigator.pop(dialogContext, true);
                       },
                       child: Text(i18n(context, 'common_yes'))),
                   ElevatedButton(
                       onPressed: () {
-                        Navigator.pop(context);
+                        Navigator.pop(dialogContext, false);
                       },
                       child: Text(i18n(context, 'common_no')))
                 ],
               ));
+
+          _isClosingDialogShowing = false;
+
+          if (shouldExit == true) {
+            setState(() {
+              _canClosePopReady = true;
+            });
+
+            Navigator.pop(context);
+          }
+
           return;
         }
       },

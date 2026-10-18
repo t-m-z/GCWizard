@@ -14,14 +14,14 @@ import 'package:gc_wizard/tools/science_and_technology/wtfis/logic/wtfis.dart';
 
 import 'package:prefs/prefs.dart';
 
-class WTFIs extends StatefulWidget {
-  const WTFIs({super.key});
+class WTFis extends StatefulWidget {
+  const WTFis({super.key});
 
   @override
-  WTFIsState createState() => WTFIsState();
+  WTFisState createState() => WTFisState();
 }
 
-class WTFIsState extends State<WTFIs> {
+class WTFisState extends State<WTFis> {
   late TextEditingController _inputControllerAddress;
 
   var _currentInputAddress = '';
