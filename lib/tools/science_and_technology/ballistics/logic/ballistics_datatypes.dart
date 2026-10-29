@@ -24,11 +24,12 @@ Map<BALLISTICS_DATA_MODE, String> BALLISTICS_DATA_MODE_LIST = {
       'ballistics_data_mode_vd2at',
 };
 
-enum AIR_RESISTANCE { NONE, NEWTON }
+enum AIR_RESISTANCE { NONE, NEWTON, STOKES }
 
 Map<AIR_RESISTANCE, String> AIR_RESISTANCE_LIST = {
   AIR_RESISTANCE.NONE: 'ballistics_drag_none',
   AIR_RESISTANCE.NEWTON: 'ballistics_drag_newton',
+  AIR_RESISTANCE.STOKES: 'ballistics_drag_stokes',
 };
 
 class OutputBallistics {
