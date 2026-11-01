@@ -86,6 +86,7 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
           if (event is DoubleText && event.text == PROGRESS) {
             yield event.value;
           } else if (event is IntegerText && event.text == PROGRESS_COUNT) {
+            debugPrint('progress: ${event.value}');
             yield event.value;
           } else if (event is T) {
             _result = event;
