@@ -143,7 +143,8 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
                   CircularProgressIndicator(
                     value: snapshot.data as double,
                     backgroundColor: Colors.white,
-                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.amber),
+                    //valueColor: const AlwaysStoppedAnimation<Color>(Colors.amber),
+                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.blueAccent),
                     strokeWidth: 20,
                   ),
                   Positioned(
@@ -161,7 +162,8 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
                 child: Stack(fit: StackFit.expand, children: [
                   const CircularProgressIndicator(
                     backgroundColor: Colors.white,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    //valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.blueAccent),
                     strokeWidth: 20,
                   ),
                   Positioned(
@@ -178,7 +180,8 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
                 child: Stack(fit: StackFit.expand, children: [
                   CircularProgressIndicator(
                     backgroundColor: Colors.white,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    //valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.blueAccent),
                     strokeWidth: 20,
                   )
                 ])),

@@ -38,6 +38,8 @@ class _NightlyState extends State<Nightly> {
             [i18n(context, 'scienceandtechnology_selection_title'), 'Protocol Buffer'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'UTCI\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'WBGT\nApparent temperature'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'Ballistics iaw Stokes'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'Celestial Navigation'],
             [i18n(context, 'symboltables_selection_title'), 'Gorn'],
             ],
           flexValues: [3, 7],),
