@@ -12408,6 +12408,14 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20240722202351/https://github.com/WFoundation/WF.Compiler',
           licenseType: ToolLicenseType.GITHUB_DEFAULT),
+      ToolLicensePortedCode(
+          context: context,
+          author: 'Hans Wessels',
+          title: 'unluac',
+          sourceUrl:
+          'https://web.archive.org/web/20261017122406/https://github.com/HansWessels/unluac',
+          licenseUrl: 'https://web.archive.org/web/20261017122525/https://github.com/HansWessels/unluac?tab=License-1-ov-file',
+          licenseType: ToolLicenseType.FREE_TO_USE),
     ]),
     //UrwigoHashBreaker already inserted in section "Hashes"
     GCWTool(
