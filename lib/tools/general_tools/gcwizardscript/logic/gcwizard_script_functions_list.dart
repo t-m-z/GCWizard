@@ -64,7 +64,7 @@ class _GCWList {
   }
 
   void remove(
-    int index,
+    Object index,
   ) {
     _contents.remove(index);
   }
