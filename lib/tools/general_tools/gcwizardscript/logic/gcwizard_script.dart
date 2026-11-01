@@ -372,7 +372,9 @@ class _GCWizardSCriptInterpreter {
 
       iterations++;
       if (sendAsyncPort != null && iterations % PROGRESS_STEP == 0) {
-        sendAsyncPort?.send(DoubleText(PROGRESS, (iterations / MAXITERATIONS)));
+        // Progress as number of executed statements: a percentage of
+        // MAXITERATIONS stayed at 0 % for minutes in long-running scripts.
+        sendAsyncPort?.send(IntegerText(PROGRESS_COUNT, iterations));
       }
     } while (state.token != EOP && !state.halt && iterations < MAXITERATIONS);
 
@@ -390,9 +392,9 @@ class _GCWizardSCriptInterpreter {
       randomNumber: state.randomNumber,
 
       continueState: (state.errorMessage == _errorMessages[_INPUTMISSING] ||
-              state.errorMessage == _errorMessages[_FILEMISSING] ||
-              state.errorMessage == _errorMessages[_FILESAVING] ||
-              state.errorMessage == _errorMessages[_PRINTERROR])
+          state.errorMessage == _errorMessages[_FILEMISSING] ||
+          state.errorMessage == _errorMessages[_FILESAVING] ||
+          state.errorMessage == _errorMessages[_PRINTERROR])
           ? state
           : null, // state ans widget übergeben, damit es weis, das es noch weiter geht
 
@@ -578,9 +580,9 @@ class _GCWizardSCriptInterpreter {
       case CLS:
         executeCommandCLS();
         break;
-      //case BEEP:
-      //  executeCommandBEEP();
-      //  break;
+    //case BEEP:
+    //  executeCommandBEEP();
+    //  break;
       case SLEEP:
         executeCommandSLEEP();
         break;
@@ -640,13 +642,13 @@ class _GCWizardSCriptInterpreter {
   void executeCommandVERSION() {
     state.writeSTDOUT(
         '********** GC Wizard  Skript **********\n' +
-        '*      Version as of  2024.08.07      *\n' +
-        '*  based on the work of Herb Schildt  *\n' +
-        '*  The Art of C, 1991, © McGraw Hill  *\n' +
-        '* Enhancement for GC Wizard permitted *\n' +
-        '*                                     *\n' +
-        '*   Thanks linsty for heavy testing   *\n' +
-        '***************************************\n');
+            '*      Version as of  2024.08.07      *\n' +
+            '*  based on the work of Herb Schildt  *\n' +
+            '*  The Art of C, 1991, © McGraw Hill  *\n' +
+            '* Enhancement for GC Wizard permitted *\n' +
+            '*                                     *\n' +
+            '*   Thanks linsty for heavy testing   *\n' +
+            '***************************************\n');
   }
 
   void executeCommandNEWFILE() {
@@ -1588,14 +1590,14 @@ class _GCWizardSCriptInterpreter {
             state.graficOutput.graphics = [];
             state.graficOutput.graphic = true;
             state.graficOutput.GCWizardSCriptScreenWidth =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicWidthG] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicWidthG] as int;
             state.graficOutput.GCWizardSCriptScreenHeight =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicHeightG] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicHeightG] as int;
             state.graficOutput.GCWizardSCriptScreenColors =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicColors] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicColors] as int;
             break;
           case 2:
             state.graficOutput.GCWizardScriptScreenMode =
@@ -1603,14 +1605,14 @@ class _GCWizardSCriptInterpreter {
             state.graficOutput.graphics = [];
             state.graficOutput.graphic = true;
             state.graficOutput.GCWizardSCriptScreenWidth =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicWidthG] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicWidthG] as int;
             state.graficOutput.GCWizardSCriptScreenHeight =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicHeightG] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicHeightG] as int;
             state.graficOutput.GCWizardSCriptScreenColors =
-                SCREEN_MODES[double.parse(state.token).toInt()]![
-                    _GCWizardScriptGraphicColors] as int;
+            SCREEN_MODES[double.parse(state.token).toInt()]![
+            _GCWizardScriptGraphicColors] as int;
             break;
           default:
             _handleError(_INVALIDSCREEN);
@@ -1745,7 +1747,7 @@ class _GCWizardSCriptInterpreter {
           _handleError(_MISSINGPARAMETER);
           return;
         } else {
-         getToken();
+          getToken();
           partialResult2 = evaluateExpressionAddSubOperators();
           if (state.token == ')') {
             _handleError(_INVALIDNUMBEROFPARAMETER);
@@ -2040,7 +2042,7 @@ class _GCWizardSCriptInterpreter {
     return result;
   }
 
-    Object? evaluateExpressionRelationalOperation() {
+  Object? evaluateExpressionRelationalOperation() {
     Object? l_temp, r_temp, result;
     String op;
 
@@ -2243,7 +2245,7 @@ class _GCWizardSCriptInterpreter {
     result = evaluateExpressionUnaryFunctionOperator();
 
     while (
-        (op = state.token[0]) == '→' || op == '←' || op == '&' || op == '|' || op == '@') {
+    (op = state.token[0]) == '→' || op == '←' || op == '&' || op == '|' || op == '@') {
       getToken();
       partialResult = evaluateExpressionUnaryFunctionOperator();
       if (_isNotAInt(partialResult) && _isNotAInt(result)) {
@@ -2432,7 +2434,7 @@ class _GCWizardSCriptInterpreter {
   // Tokens whose scanning raised an error are not cached.
   // ---------------------------------------------------------------------------
   late final List<_GCWizardScriptToken?> _tokenCache =
-      List<_GCWizardScriptToken?>.filled(state.script.length + 1, null);
+  List<_GCWizardScriptToken?>.filled(state.script.length + 1, null);
 
   // numeric value of the current NUMBER token (parsed once while scanning)
   Object? _tokenNumber;
@@ -2549,21 +2551,21 @@ class _GCWizardSCriptInterpreter {
           }
           break;
         case '&':
-          //if (state.script[state.scriptIndex + 1] == '&') {
-          //  state.scriptIndex += 2;
-          //  state.token = AND.toString();
-          //} else {
-            state.scriptIndex++;
-            state.token = "&";
+        //if (state.script[state.scriptIndex + 1] == '&') {
+        //  state.scriptIndex += 2;
+        //  state.token = AND.toString();
+        //} else {
+          state.scriptIndex++;
+          state.token = "&";
           //}
           break;
         case '|':
-          //if (state.script[state.scriptIndex + 1] == '|') {
-          //  state.scriptIndex += 2;
-          //  state.token = OR.toString();
-          //} else {
-            state.scriptIndex++;
-            state.token = "|";
+        //if (state.script[state.scriptIndex + 1] == '|') {
+        //  state.scriptIndex += 2;
+        //  state.token = OR.toString();
+        //} else {
+          state.scriptIndex++;
+          state.token = "|";
           //}
           break;
       }
