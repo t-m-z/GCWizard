@@ -37,10 +37,7 @@ class _DecodedField {
         buffer.writeln('${pad}field $fieldNumber (fixed64) = $value');
       case _WireType.lengthDelimited:
         final bytes = value as Uint8List;
-        buffer.writeln(
-          '${pad}field $fieldNumber (length-delimited, ${bytes.length} '
-          'bytes) = ${_hex(bytes)}',
-        );
+        buffer.writeln('${pad}field $fieldNumber (length-delimited, ${bytes.length} bytes) = ${_hex(bytes)}');
         final text = this.text;
         if (text != null) {
           buffer.writeln('$pad  as string: ${jsonEncode(text)}');
@@ -68,29 +65,19 @@ class _DecodedField {
   String toString() => describe();
 }
 
-String _hex(List<int> bytes) =>
-    bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+String _hex(List<int> bytes) => bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
 
-List<_DecodedField> decodeProtocolBufferFields(
-  String input, {
-  _ByteInputFormat format = _ByteInputFormat.auto,
-}) {
+List<_DecodedField> decodeProtocolBufferFields(String input, {_ByteInputFormat format = _ByteInputFormat.auto}) {
   final bytes = _stringToBytes(input, format);
   return _decodeFields(_ProtoReader(bytes));
 }
 
-String describeProtocolBuffer(
-  String input, {
-  _ByteInputFormat format = _ByteInputFormat.auto,
-}) {
+String describeProtocolBuffer(String input, {_ByteInputFormat format = _ByteInputFormat.auto}) {
   final fields = decodeProtocolBufferFields(input, format: format);
   return fields.map((f) => f.describe()).join();
 }
 
-Map<String, String> _decodeProtocolBuffer(
-  String input, {
-  _ByteInputFormat format = _ByteInputFormat.auto,
-}) {
+Map<String, String> _decodeProtocolBuffer(String input, {_ByteInputFormat format = _ByteInputFormat.auto}) {
   final fields = decodeProtocolBufferFields(input, format: format);
   return {
     'json': _fieldsToPseudoJson(fields, 0),
@@ -103,9 +90,7 @@ String _fieldsToPseudoJson(List<_DecodedField> fields, int indent) {
   final innerPad = '  ' * (indent + 1);
   final buffer = StringBuffer('Message {\n');
   for (final field in fields) {
-    buffer.writeln(
-      '$innerPad${field.fieldNumber}: ${_pseudoJsonValue(field, indent + 1)}',
-    );
+    buffer.writeln('$innerPad${field.fieldNumber}: ${_pseudoJsonValue(field, indent + 1)}');
   }
   buffer.write('$outerPad}');
   return buffer.toString();

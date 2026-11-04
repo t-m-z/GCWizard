@@ -5,11 +5,8 @@ enum _ByteOutputFormat {
   base64,
 }
 
-Map<String, String> _encodeProtocolBuffer(
-  List<String> messages, {
-  int fieldNumber = 1,
-  _ByteOutputFormat format = _ByteOutputFormat.hex,
-}) {
+Map<String, String> _encodeProtocolBuffer(List<String> messages,
+    {int fieldNumber = 1, _ByteOutputFormat format = _ByteOutputFormat.hex}) {
   final writer = _ProtoWriter();
   for (final message in messages) {
     writer.writeString(fieldNumber, message);
@@ -31,11 +28,9 @@ Map<String, String> _encodeProtocolBuffer(
       inputFormat = _ByteInputFormat.base64;
   }
 
-  final detail =
-      bytes.isEmpty ? '' : describeProtocolBuffer(encoded, format: inputFormat);
+  final detail = bytes.isEmpty ? '' : describeProtocolBuffer(encoded, format: inputFormat);
 
   return {key: encoded, 'detail': detail};
 }
 
-String _bytesToHex(Uint8List bytes) =>
-    bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();
+String _bytesToHex(Uint8List bytes) => bytes.map((b) => b.toRadixString(16).padLeft(2, '0')).join();

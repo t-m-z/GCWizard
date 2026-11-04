@@ -5,29 +5,21 @@ class _ProtoWriter {
 
   int get length => _out.length;
 
-  void writeInt32(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, value);
+  void writeInt32(int fieldNumber, int value) => _writeVarintField(fieldNumber, value);
 
-  void writeInt64(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, value);
+  void writeInt64(int fieldNumber, int value) => _writeVarintField(fieldNumber, value);
 
-  void writeUint32(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, value.toUnsigned(32));
+  void writeUint32(int fieldNumber, int value) => _writeVarintField(fieldNumber, value.toUnsigned(32));
 
-  void writeUint64(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, value);
+  void writeUint64(int fieldNumber, int value) => _writeVarintField(fieldNumber, value);
 
-  void writeSint32(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, _zigZagEncode(value));
+  void writeSint32(int fieldNumber, int value) => _writeVarintField(fieldNumber, _zigZagEncode(value));
 
-  void writeSint64(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, _zigZagEncode(value));
+  void writeSint64(int fieldNumber, int value) => _writeVarintField(fieldNumber, _zigZagEncode(value));
 
-  void writeBool(int fieldNumber, bool value) =>
-      _writeVarintField(fieldNumber, value ? 1 : 0);
+  void writeBool(int fieldNumber, bool value) => _writeVarintField(fieldNumber, value ? 1 : 0);
 
-  void writeEnum(int fieldNumber, int value) =>
-      _writeVarintField(fieldNumber, value);
+  void writeEnum(int fieldNumber, int value) => _writeVarintField(fieldNumber, value);
 
   void _writeVarintField(int fieldNumber, int value) {
     writeTag(fieldNumber, _WireType.varint);
@@ -86,14 +78,9 @@ class _ProtoWriter {
     _out.add(value);
   }
 
-  void writeMessageField(int fieldNumber, List<int> encodedMessage) =>
-      writeBytesField(fieldNumber, encodedMessage);
+  void writeMessageField(int fieldNumber, List<int> encodedMessage) => writeBytesField(fieldNumber, encodedMessage);
 
-  void writePackedVarint(
-    int fieldNumber,
-    Iterable<int> values, {
-    int Function(int value) convert = _identity,
-  }) {
+  void writePackedVarint(int fieldNumber, Iterable<int> values, {int Function(int value) convert = _identity}) {
     final packed = BytesBuilder(copy: false);
     for (final v in values) {
       _writeVarint(packed, convert(v));
@@ -101,11 +88,7 @@ class _ProtoWriter {
     writeBytesField(fieldNumber, packed.toBytes());
   }
 
-  void writePackedFixed32(
-    int fieldNumber,
-    Iterable<num> values, {
-    required void Function(ByteData bd, num value) put,
-  }) {
+  void writePackedFixed32(int fieldNumber, Iterable<num> values, {required void Function(ByteData bd, num value) put}) {
     final list = values.toList(growable: false);
     final data = ByteData(4 * list.length);
     for (var i = 0; i < list.length; i++) {
@@ -114,11 +97,7 @@ class _ProtoWriter {
     writeBytesField(fieldNumber, data.buffer.asUint8List());
   }
 
-  void writePackedFixed64(
-    int fieldNumber,
-    Iterable<num> values, {
-    required void Function(ByteData bd, num value) put,
-  }) {
+  void writePackedFixed64(int fieldNumber, Iterable<num> values, {required void Function(ByteData bd, num value) put}) {
     final data = ByteData(8 * values.length);
     var offset = 0;
     for (final v in values) {
@@ -128,8 +107,7 @@ class _ProtoWriter {
     writeBytesField(fieldNumber, data.buffer.asUint8List());
   }
 
-  void writeTag(int fieldNumber, _WireType wireType) =>
-      _writeVarint(_out, _makeTag(fieldNumber, wireType));
+  void writeTag(int fieldNumber, _WireType wireType) => _writeVarint(_out, _makeTag(fieldNumber, wireType));
 
   void writeRawBytes(List<int> bytes) => _out.add(bytes);
 

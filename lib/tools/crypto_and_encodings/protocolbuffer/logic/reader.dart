@@ -108,9 +108,7 @@ class _ProtoReader {
   List<T> readPackedFixed32<T>(T Function(ByteData bd) get) {
     final bytes = readBytesField();
     if (bytes.length % 4 != 0) {
-      throw _ProtoDecodeException(
-        'Packed fixed32 field length ${bytes.length} is not a multiple of 4',
-      );
+      throw _ProtoDecodeException('Packed fixed32 field length ${bytes.length} is not a multiple of 4');
     }
     return [
       for (var i = 0; i < bytes.length; i += 4)
@@ -121,9 +119,7 @@ class _ProtoReader {
   List<T> readPackedFixed64<T>(T Function(ByteData bd) get) {
     final bytes = readBytesField();
     if (bytes.length % 8 != 0) {
-      throw _ProtoDecodeException(
-        'Packed fixed64 field length ${bytes.length} is not a multiple of 8',
-      );
+      throw _ProtoDecodeException('Packed fixed64 field length ${bytes.length} is not a multiple of 8');
     }
     return [
       for (var i = 0; i < bytes.length; i += 8)
@@ -165,9 +161,7 @@ class _ProtoReader {
 
   void _requireRemaining(int byteCount) {
     if (_pos + byteCount > _end) {
-      throw _ProtoDecodeException(
-        'Truncated message: need $byteCount bytes, only $remaining remain',
-      );
+      throw _ProtoDecodeException('Truncated message: need $byteCount bytes, only $remaining remain');
     }
   }
 

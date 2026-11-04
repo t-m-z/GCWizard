@@ -36,11 +36,7 @@ typedef _FieldTag = ({int fieldNumber, _WireType wireType});
 
 int _makeTag(int fieldNumber, _WireType wireType) {
   if (fieldNumber <= 0) {
-    throw ArgumentError.value(
-      fieldNumber,
-      'fieldNumber',
-      'Field numbers must be positive',
-    );
+    throw ArgumentError.value(fieldNumber, 'fieldNumber', 'Field numbers must be positive');
   }
   return (fieldNumber << 3) | wireType.value;
 }
