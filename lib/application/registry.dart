@@ -458,6 +458,7 @@ import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_layout/
 import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart';
 import 'package:gc_wizard/tools/science_and_technology/lcm/widget/lcm.dart';
 import 'package:gc_wizard/tools/science_and_technology/lueneburg_calculation_table/widget/lueneburg_calculation_table.dart';
+import 'package:gc_wizard/tools/science_and_technology/machine_identification_code/widget/machine_identification_code.dart';
 import 'package:gc_wizard/tools/science_and_technology/mathematical_constants/widget/mathematical_constants.dart';
 import 'package:gc_wizard/tools/science_and_technology/maya_calendar/widget/maya_calendar.dart';
 import 'package:gc_wizard/tools/science_and_technology/midi/midi_coding/widget/midi_coding.dart';
@@ -1483,6 +1484,23 @@ void initializeRegistry(BuildContext context) {
           'lueneburg_calculation_table',
           'roman_numbers'
         ]),
+    GCWTool(
+        tool: const MachineIdentificationCode(),
+        id: 'machine_identification_code',
+        categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
+      searchKeys: const [
+        'machine_identification_code'
+      ],
+      licenses: [
+        ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Electronic Frontier Foundation',
+            title: 'DocuColor Tracking Dot Decoding Guide',
+            licenseType: ToolLicenseType.GPL2,
+            sourceUrl:
+            'https://web.archive.org/web/20260930190056/https://w2.eff.org/Privacy/printers/docucolor/'),
+      ],
+    ),
     GCWTool(
         tool: const MagicEyeSolver(),
         id: 'magic_eye',
@@ -3503,6 +3521,7 @@ void initializeRegistry(BuildContext context) {
                 'https://web.archive.org/web/20121102023141/http://www.moenk.de/index.php?serendipity[subpage]=downloadmanager&level=1&thiscat=4',
             licenseType: ToolLicenseType.PRIVATE_PERMISSION),
         ToolLicensePortedCode(
+            //TODO: When webarchive save working again: Store links in WebArchive
             context: context,
             author: 'Patrick \'PattuX\' Wienhöft (GitHub)',
             title: 'Auto Reverse Wherigo Solver',
@@ -4336,6 +4355,7 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20240722070830/https://github.com/Atomk/C-COW-Interpreter/blob/master/cow-interpreter.c',
           licenseType: ToolLicenseType.MIT),
+      // TODO: @Thomas: PortedCode richtig oder OnlineArticle?
       ToolLicensePortedCode(
           context: context,
           author: 'Frank Buß',
@@ -12284,6 +12304,7 @@ void initializeRegistry(BuildContext context) {
           context: context,
           author: 'Hans Wessels',
           title: 'unluac',
+          //TODO save to webarchive
           sourceUrl:
           'https://web.archive.org/web/20261017122406/https://github.com/HansWessels/unluac',
           licenseUrl: 'https://web.archive.org/web/20261017122525/https://github.com/HansWessels/unluac?tab=License-1-ov-file',
