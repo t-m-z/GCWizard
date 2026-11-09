@@ -77,11 +77,9 @@ bool _isNotANumber(Object? value) {
 }
 
 bool _isAList(Object? value) {
-  if (value.toString().toLowerCase() == 'null') return false;
-  return (value.runtimeType.toString() == '_GCWList');
+  return value is _GCWList;
 }
 
 bool _isNotAList(Object? value) {
-  if (value.toString().toLowerCase() == 'null') return false;
   return !_isAList(value);
 }
