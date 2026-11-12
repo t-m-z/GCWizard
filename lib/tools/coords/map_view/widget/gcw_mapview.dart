@@ -169,8 +169,8 @@ class _GCWMapViewState extends State<GCWMapView> {
       }).listen((LocationData currentLocation) {
         setState(() {
           LatLng? newPosition;
-          if (currentLocation.latitude != null && currentLocation.longitude != null) {
-            newPosition = LatLng(currentLocation.latitude!, currentLocation.longitude!);
+          if (currentLocation.latitude != 0 && currentLocation.longitude != 0) {
+            newPosition = LatLng(currentLocation.latitude, currentLocation.longitude);
           }
 
           if (_currentPosition == null && (_manuallyToggledPosition || widget.points.isEmpty)) {

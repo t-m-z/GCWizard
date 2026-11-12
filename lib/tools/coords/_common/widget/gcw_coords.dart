@@ -294,10 +294,10 @@ class _GCWCoordsState extends State<GCWCoords> {
         }
 
         LatLng _coords;
-        if (locationData.latitude == null || locationData.longitude == null) {
+        if (locationData.latitude == 0 && locationData.longitude == 0) {
           _coords = defaultCoordinate;
         } else {
-          _coords = LatLng(locationData.latitude!, locationData.longitude!);
+          _coords = LatLng(locationData.latitude, locationData.longitude);
         }
         _currentCoords = buildCoordinate(_currentCoordinateFormat, _coords);
         _hasSetCoords = true;

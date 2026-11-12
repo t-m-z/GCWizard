@@ -16,6 +16,7 @@ import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/logic/default_units_getter.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/logic/length.dart';
+import 'package:gc_wizard/utils/coordinate_utils.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
@@ -210,13 +211,14 @@ class _CoordinateAveragingState extends State<CoordinateAveraging> {
    */
   //TODO Extract logic from widget
   void _addAveragedLocation(LocationData location) {
-    if (location.accuracy == null || location.latitude == null || location.longitude == null) return;
+    if (location.accuracy == null || !isValidLatLng(LatLng(location.latitude, location.longitude))) return;
+    if (location.latitude == 0 && location.longitude == 0) return;
 
-    _measuredValues.add(_MeasuredLocation(LatLng(location.latitude!, location.longitude!), location.accuracy!));
+    _measuredValues.add(_MeasuredLocation(LatLng(location.latitude, location.longitude), location.accuracy!));
 
     final double invertedAccuracy = 1 / (location.accuracy! == 0 ? 1 : location.accuracy!);
-    weightedLatSum += location.latitude! * invertedAccuracy;
-    weightedLonSum += location.longitude! * invertedAccuracy;
+    weightedLatSum += location.latitude * invertedAccuracy;
+    weightedLonSum += location.longitude * invertedAccuracy;
     invertedAccuracySum += invertedAccuracy;
 
     // calculating average coordinates (weighted by accuracy) and altitude
@@ -224,7 +226,7 @@ class _CoordinateAveragingState extends State<CoordinateAveraging> {
 
     // calculating accuracy improved by averaging
     double distance =
-        distanceBearing(LatLng(location.latitude!, location.longitude!), averagedCoord, defaultEllipsoid).distance;
+        distanceBearing(LatLng(location.latitude, location.longitude), averagedCoord, defaultEllipsoid).distance;
     if (distance == 0) {
       distance = (location.accuracy! == 0 ? 2 : location.accuracy!);
     }
