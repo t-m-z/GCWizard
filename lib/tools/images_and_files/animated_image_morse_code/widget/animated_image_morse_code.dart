@@ -214,6 +214,7 @@ class _AnimatedImageMorseCodeState extends State<AnimatedImageMorseCode> {
     return Column(children: <Widget>[
       GCWOpenFile(
         supportedFileTypes: SUPPORTED_IMAGE_TYPES,
+        multipleFiles: true,
         suppressGallery: false,
         onLoaded: (GCWFile? value) {
           if (value == null) {

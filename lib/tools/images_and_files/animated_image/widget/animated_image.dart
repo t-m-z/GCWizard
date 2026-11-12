@@ -249,6 +249,7 @@ class _AnimatedImageState extends State<AnimatedImage> {
       GCWOpenFile(
         key: Key('encode'),
         supportedFileTypes: SUPPORTED_IMAGE_TYPES,
+        multipleFiles: true,
         suppressGallery: false,
         onLoaded: (GCWFile? value) {
           if (value == null) {

@@ -36,6 +36,7 @@ class GCWOpenFile extends StatefulWidget {
   final GCWFile? file;
   final bool suppressHeader;
   final bool suppressGallery;
+  final bool multipleFiles;
 
   const GCWOpenFile(
       {super.key,
@@ -45,7 +46,8 @@ class GCWOpenFile extends StatefulWidget {
         this.isDialog = false,
         this.file,
         this.suppressHeader = false,
-        this.suppressGallery = true}
+        this.suppressGallery = true,
+        this.multipleFiles = false}
       );
 
   @override
@@ -75,28 +77,40 @@ class _GCWOpenFileState extends State<GCWOpenFile> {
     super.dispose();
   }
 
-  void _buildOpenFromDevice() {
+  Future<void> _buildOpenFromDevice() async {
     // todo: open only the filebrowser in android
-    openFileExplorer(allowedFileTypes: widget.supportedFileTypes)
-        .then((GCWFile? file) {
-      if (file != null) {
+    if (widget.multipleFiles) {
+      final files = await openFilesExplorer(allowedFileTypes: widget.supportedFileTypes);
+      if (files != null && files.isNotEmpty) {
+        final firstFile = await files.first;
         setState(() {
-          _loadedFile = file;
+          _loadedFile = firstFile;
           _currentExpanded = false;
         });
-        widget.onLoaded(file);
+        for (Future<GCWFile?> file in files) {
+          widget.onLoaded(await file);
+        }
       } else {
-        showSnackBar(
-            i18n(context, 'common_loadfile_exception_nofile'), context);
+        showSnackBar(i18n(context, 'common_loadfile_exception_nofile'), context);
       }
-    });
+    } else {
+      openFileExplorer(allowedFileTypes: widget.supportedFileTypes).then((GCWFile? file) {
+        if (file != null) {
+          setState(() {
+            _loadedFile = file;
+            _currentExpanded = false;
+          });
+          widget.onLoaded(file);
+        } else {
+          showSnackBar(i18n(context, 'common_loadfile_exception_nofile'), context);
+        }
+      });
+    }
   }
 
   void _buildOpenFromGallery() {
     final imagePicker.ImagePicker picker = imagePicker.ImagePicker();
-    picker
-        .pickImage(source: imagePicker.ImageSource.gallery)
-        .then((imagePicker.XFile? pickedFile) {
+    picker.pickImage(source: imagePicker.ImageSource.gallery).then((imagePicker.XFile? pickedFile) {
       if (pickedFile != null) {
         pickedFile.readAsBytes().then((Uint8List bytes) {
           setState(() {
