@@ -108,25 +108,35 @@ class _GCWOpenFileState extends State<GCWOpenFile> {
     }
   }
 
-  void _buildOpenFromGallery() {
+  Future<void> _buildOpenFromGallery() async {
     final imagePicker.ImagePicker picker = imagePicker.ImagePicker();
-    picker.pickImage(source: imagePicker.ImageSource.gallery).then((imagePicker.XFile? pickedFile) {
-      if (pickedFile != null) {
-        pickedFile.readAsBytes().then((Uint8List bytes) {
+    final List<imagePicker.XFile> files;
+    if (widget.multipleFiles) {
+      files = await picker.pickMultiImage();
+    } else {
+      final imagePicker.XFile? file = await picker.pickImage(source: imagePicker.ImageSource.gallery);
+      files = <imagePicker.XFile>[if (file != null) file];
+    }
+    if (files.isEmpty) {
+      showSnackBar(i18n(context, 'common_loadfile_exception_nofile'), context);
+      return;
+    }
+    for (var pickedFile in files) {
+      pickedFile.readAsBytes().then((Uint8List bytes) {
+        var file = GCWFile(
+          name: pickedFile.name,
+          path: pickedFile.path,
+          bytes: bytes,
+        );
+        if (pickedFile == files.first) {
           setState(() {
-            _loadedFile = GCWFile(
-              name: pickedFile.name,
-              path: pickedFile.path,
-              bytes: bytes,
-            );
+            _loadedFile = file;
+            _currentExpanded = false;
           });
-          widget.onLoaded(_loadedFile);
-        });
-      } else {
-        showSnackBar(
-            i18n(context, 'common_loadfile_exception_nofile'), context);
-      }
-    });
+        }
+        widget.onLoaded(file);
+      });
+    }
   }
 
   Widget _buildDownloadButton() {
