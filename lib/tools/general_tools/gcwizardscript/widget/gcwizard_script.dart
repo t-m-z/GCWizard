@@ -30,6 +30,7 @@ import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_export_dialog.d
 import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
+import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_beeper.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_help.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
@@ -51,6 +52,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
   String _currentInput = '';
 
   GCWizardScriptOutput _currentOutput = GCWizardScriptOutput.empty();
+  final GCWizardScriptBeeper _beeper = GCWizardScriptBeeper();
 
   Uint8List _outGraphicData = Uint8List.fromList([]);
   bool _loadFile = false;
@@ -78,6 +80,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
   void dispose() {
     _programController.dispose();
     _outputController.dispose();
+    _beeper.dispose();
     super.dispose();
   }
 
@@ -431,6 +434,12 @@ class GCWizardScriptState extends State<GCWizardScript> {
 
   void _showInterpreterOutput(GCWizardScriptOutput output) {
     _currentOutput = output;
+    // Web: kein Isolate, die BEEPs wurden gesammelt und werden jetzt abgespielt
+    if (output.Beeps.any((beep) => !beep.isPause)) {
+      for (var beep in output.Beeps) {
+        _beeper.enqueue(beep);
+      }
+    }
     _outputController.text = _currentOutput.STDOUT;
 
     if (output.continueState != null) {
@@ -499,6 +508,15 @@ class GCWizardScriptState extends State<GCWizardScript> {
               isolatedFunction: GCWizardScriptInterpretScriptAsync,
               parameter: _buildInterpreterJobData,
               onReady: (data) => _showInterpreterOutput(data),
+              onEvent: (event) {
+                if (event is GCWizardScriptBeep) {
+                  _beeper.enqueue(event);
+                } else if (event is GCWizardScriptLiveOutput && mounted) {
+                  setState(() {
+                    _outputController.text = event.STDOUT;
+                  });
+                }
+              },
               isOverlay: true,
             ),
           ),

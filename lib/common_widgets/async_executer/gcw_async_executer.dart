@@ -16,6 +16,7 @@ class GCWAsyncExecuter<T> extends StatefulWidget {
   final Future<T> Function(GCWAsyncExecuterParameters) isolatedFunction;
   final Future<GCWAsyncExecuterParameters?> Function() parameter;
   final void Function(T) onReady;
+  final void Function(Object? event)? onEvent; // other messages from the isolae
   final bool isOverlay;
 
   const GCWAsyncExecuter({
@@ -23,6 +24,7 @@ class GCWAsyncExecuter<T> extends StatefulWidget {
     required this.isolatedFunction,
     required this.parameter,
     required this.onReady,
+    this.onEvent,
     this.isOverlay = true,
   });
 
@@ -56,7 +58,7 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
 
   @override
   void dispose() {
-    _cancelProcess(); // Beende alle Ressourcen
+    _cancelProcess(); // stop and dispose all resources
     super.dispose();
   }
 
@@ -87,6 +89,8 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
             _result = event;
             _receivePort!.close();
             break;
+          } else {
+            widget.onEvent?.call(event);
           }
         }
       }

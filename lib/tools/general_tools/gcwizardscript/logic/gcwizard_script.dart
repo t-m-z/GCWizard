@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -125,11 +126,11 @@ part 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script
 // - use WRITETOFILE, READFROMFILE, DUMPFILE, EOF
 // - use NEWFILE, async OPENFILE, async SAVEFILE
 // - use VERSION
+// - use CHANGELOG
+// - use easter egg - GCWIZARD
 
 // TODO
 // Enhance Performance
-// async PRINT
-// BEEP
 // http://www.mopsos.net/Script.html => Dreiecke
 
 ScriptState? state;
@@ -166,6 +167,7 @@ Future<GCWizardScriptOutput> GCWizardScriptInterpretScript(
 class _GCWizardSCriptInterpreter {
   static const MAXITERATIONS = 1000000000;
   static const PROGRESS_STEP = 10000.0;
+  static const LIVE_OUTPUT_INTERVAL_MS = 100;
 
   // internal representation of loop types
   static const FORLOOP = 0;
@@ -199,7 +201,7 @@ class _GCWizardSCriptInterpreter {
   static const REPEAT = 13;
   static const UNTIL = 14;
   static const CLS = 15;
-  //static const BEEP = 16;
+  static const BEEP = 16;
   static const SLEEP = 17;
   static const RANDOMIZE = 18;
   static const RND = 19;
@@ -225,6 +227,8 @@ class _GCWizardSCriptInterpreter {
   static const OPENFILE = 39;
   static const SAVEFILE = 40;
   static const VERSION = 41;
+  static const CHANGELOG = 42;
+  static const GCWIZARD = 43;
 
   static const EOP = 'EOP';
   static const LF = '\n';
@@ -233,7 +237,6 @@ class _GCWizardSCriptInterpreter {
   static const LE = '1'; // <=
   static const GE = '2'; // >=
   static const NE = '3'; // !=
-
 
   static const Map<String, int> registeredKeywordsControls = {
     "if": IF,
@@ -264,7 +267,7 @@ class _GCWizardSCriptInterpreter {
     "print": PRINT,
     "input": INPUT,
     "cls": CLS,
-    //"beep": BEEP,
+    "beep": BEEP,
     "sleep": SLEEP,
     "randomize": RANDOMIZE,
     "rnd": RND,
@@ -278,6 +281,8 @@ class _GCWizardSCriptInterpreter {
     "openfile": OPENFILE,
     "savefile": SAVEFILE,
     "version": VERSION,
+    "changelog": CHANGELOG,
+    'gcwizard': GCWIZARD,
   };
   Map<String, int> registeredKeywords = {};
 
@@ -311,6 +316,10 @@ class _GCWizardSCriptInterpreter {
 
   SendPort? sendAsyncPort;
 
+  final Stopwatch _liveOutputStopwatch = Stopwatch();
+  String? _lastSentSTDOUT;
+  int _lastLiveOutputMs = -LIVE_OUTPUT_INTERVAL_MS;
+
   static const List<String> relationOperators = [
     GE,
     NE,
@@ -336,7 +345,7 @@ class _GCWizardSCriptInterpreter {
       state = continueState;
     }
 
-    _state = state; // for global routines
+    _state = state;
   }
 
   GCWizardScriptOutput run() {
@@ -346,14 +355,30 @@ class _GCWizardSCriptInterpreter {
     }
 
     if (!state.continueLoop) {
-      getLabels(); // find the labels in the program
-      getDATA(); // find the DATA in the program
+      getLabels();
+      getDATA();
     }
-    return scriptInterpreter(); // execute
+    return scriptInterpreter();
+  }
+
+  void _sendLiveOutput({bool force = false}) {
+    if (sendAsyncPort == null) return;
+    if (identical(state.STDOUT, _lastSentSTDOUT)) return;
+
+    var now = _liveOutputStopwatch.elapsedMilliseconds;
+    if (!force && now - _lastLiveOutputMs < LIVE_OUTPUT_INTERVAL_MS) return;
+
+    _lastLiveOutputMs = now;
+    _lastSentSTDOUT = state.STDOUT;
+    sendAsyncPort!.send(GCWizardScriptLiveOutput(state.STDOUT));
   }
 
   GCWizardScriptOutput scriptInterpreter() {
     int iterations = 0;
+    _liveOutputStopwatch.start();
+    _lastSentSTDOUT = state.STDOUT;
+    state.beeps
+        .clear();
     do {
       getToken();
       switch (state.tokenType) {
@@ -370,8 +395,14 @@ class _GCWizardSCriptInterpreter {
           executeCommand();
       }
 
+      if (!identical(state.STDOUT, _lastSentSTDOUT)) {
+        _sendLiveOutput();
+      }
+
       iterations++;
       if (sendAsyncPort != null && iterations % PROGRESS_STEP == 0) {
+        _sendLiveOutput(
+            force: true);
         sendAsyncPort?.send(DoubleText(PROGRESS, (iterations / MAXITERATIONS)));
       }
     } while (state.token != EOP && !state.halt && iterations < MAXITERATIONS);
@@ -388,17 +419,16 @@ class _GCWizardSCriptInterpreter {
       ErrorPosition: state.errorPosition,
       VariableDump: _variableDump(),
       randomNumber: state.randomNumber,
+      Beeps: List<GCWizardScriptBeep>.from(state.beeps),
 
       continueState: (state.errorMessage == _errorMessages[_INPUTMISSING] ||
               state.errorMessage == _errorMessages[_FILEMISSING] ||
               state.errorMessage == _errorMessages[_FILESAVING] ||
               state.errorMessage == _errorMessages[_PRINTERROR])
           ? state
-          : null, // state ans widget übergeben, damit es weis, das es noch weiter geht
+          : null,
 
       BreakType: BreakType,
-      //  continueState: state.errorMessage == _errorMessages[_INPUTMISSING] ? state : null
-      //  continueState: state.BreakType != GCWizardScriptBreakType.NULL ? state : null
     );
   }
 
@@ -493,7 +523,6 @@ class _GCWizardSCriptInterpreter {
       }
     }
     state.variables[variableName] = value;
-
   }
 
   void executeCommand() {
@@ -558,9 +587,9 @@ class _GCWizardSCriptInterpreter {
       case CLS:
         executeCommandCLS();
         break;
-      //case BEEP:
-      //  executeCommandBEEP();
-      //  break;
+      case BEEP:
+        executeCommandBEEP();
+        break;
       case SLEEP:
         executeCommandSLEEP();
         break;
@@ -611,6 +640,12 @@ class _GCWizardSCriptInterpreter {
       case VERSION:
         executeCommandVERSION();
         break;
+      case CHANGELOG:
+        executeCommandCHANGELOG();
+        break;
+      case GCWIZARD:
+        executeCommandGCWIZARD();
+        break;
       case END:
       case UNKNOWNCOMMAND:
         state.halt = true;
@@ -618,15 +653,52 @@ class _GCWizardSCriptInterpreter {
   }
 
   void executeCommandVERSION() {
-    state.STDOUT = state.STDOUT +
-        '********** GC Wizard  Skript **********\n' +
-        '*      Version as of  2024.08.07      *\n' +
-        '*  based on the work of Herb Schildt  *\n' +
-        '*  The Art of C, 1991, © McGraw Hill  *\n' +
-        '* Enhancement for GC Wizard permitted *\n' +
-        '*                                     *\n' +
-        '*   Thanks linsty for heavy testing   *\n' +
-        '***************************************\n';
+    state.STDOUT = state.STDOUT + '\n' +
+        '************** GC Wizard Script **************\n' +
+        '*                                            *\n' +
+        '*    based on the work of Herbert Schildt    *\n' +
+        '*      The Art of C, 1991, ©McGraw Hill      *\n' +
+        '*                                            *\n' +
+        '*    Usage and Enhancement for GC Wizard     *\n' +
+        '*    was permitted                           *\n' +
+        '*                                            *\n' +
+        '*          Version as of 2024.08.07          *\n' +
+        '*                                            *\n' +
+        '*         for Details see ChangeLog          *\n' +
+        '*                                            *\n' +
+        '*     Thanks linsty, for serious testing     *\n' +
+        '*                                            *\n' +
+        '**********************************************\n';
+  }
+
+  void executeCommandGCWIZARD() {
+    // https://coddy.tech/tools/de/ascii-art-generator
+    state.STDOUT = state.STDOUT + '\n' +
+        '                                               \n' +
+        '                :---------------               \n' +
+        '            ----################----           \n' +
+        '         ---########################---        \n' +
+        '       --+#######.*###################+--      \n' +
+        '      -=#######:-#.:####################=-     \n' +
+        '    --##########==#######+###*-*#######+=#--   \n' +
+        '   --#######--#######=######-+#############-:  \n' +
+        '  --##########=-*####=####--###.############-- \n' +
+        '  -#######+#####+-=##=##=-###################- \n' +
+        ' --#############.#####################=######--\n' +
+        ' -*########-:::::=###-#*#####################*-\n' +
+        ' -*##################----**####:==###########*-\n' +
+        ' -*#####.########-=####----=###-:#-##########*-\n' +
+        ' --############--####:###-#=-**##############--\n' +
+        '  -##########=-######:#####----**############- \n' +
+        '  --#################:###*###----**#########-- \n' +
+        '   :-##########################----**######--  \n' +
+        '    --####=######################----**###--   \n' +
+        '      -=##############==--#########----*=-     \n' +
+        '       --+###########*#.#############----      \n' +
+        '        :--########################--:        \n' +
+        '            ----################---:           \n' +
+        '                ---TB-MW7BPA---:               \n' +
+        '                                               ';
   }
 
   void executeCommandNEWFILE() {
@@ -645,7 +717,7 @@ class _GCWizardSCriptInterpreter {
       state.continueLoop = false;
     } else {
       _handleError(_FILEMISSING);
-      state.scriptIndex = scriptIndex_save; // continue entry point
+      state.scriptIndex = scriptIndex_save;
     }
   }
 
@@ -658,7 +730,7 @@ class _GCWizardSCriptInterpreter {
       state.continueLoop = false;
     } else {
       _handleError(_FILESAVING);
-      state.scriptIndex = scriptIndex_save; // continue entry point
+      state.scriptIndex = scriptIndex_save;
     }
   }
 
@@ -673,7 +745,7 @@ class _GCWizardSCriptInterpreter {
   void executeCommandREAD() {
     String vname = '';
     do {
-      getToken(); // get next list item
+      getToken();
       if (state.keywordToken == EOL ||
           state.token == EOP ||
           state.token == '\r\n' ||
@@ -682,9 +754,6 @@ class _GCWizardSCriptInterpreter {
       }
       if (state.token != ',') {
         vname = state.token;
-        //if (isNotAVariable(vname)) {
-        //  state.variables[vname] = 0;
-        //}
         if (state.pointerDATA < state.listDATA.length) {
           state.variables[vname] = state.listDATA[state.pointerDATA];
           state.pointerDATA++;
@@ -703,35 +772,87 @@ class _GCWizardSCriptInterpreter {
     state.STDOUT = '';
   }
 
-  void executeCommandBEEP() {
-    int maxBeep = 1;
+  void executeCommandCHANGELOG() {
+    state.STDOUT = state.STDOUT + '\n' +
+        '********* GC Wizard Skript ChangeLog *********\n' +
+        '*                                            *\n' +
+        '* 2026.xx.xx Enhance performance             *\n' +
+        '* 2026.11.xx Add SLEEP, BEEP, CHANGELOG      *\n' +
+        '* 2026.11.10 Bugfix/Enhance Lists            *\n' +
+        '* 2026.09.06 Bugfix WGS84                    *\n' +
+        '* 2025.06.08 Bugfix Line numbers DATA        *\n' +
+        '* 2024.08.05 Enhance Strings                 *\n' +
+        '* 2024.07.20 Bugfix CASE-, &-, ||-Expression *\n' +
+        '* 2024.05.23 Bugfix Evaluate Expression      *\n' +
+        '* 2023.09.24 Bugfix IF-Statement             *\n' +
+        '* 2023.08.10 Basic Version                   *\n' +
+        '*                                            *\n' +
+        '**********************************************\n';
+  }
+
+  int? _getOptionalIntParameter() {
     getToken();
-    if (state.token != '\n') {
-      if (int.tryParse(state.token) == null) {
+    if (state.keywordToken == EOL ||
+        state.token == EOP ||
+        state.token == '\n') {
+      return null;
+    }
+    putBack();
+    Object? value = evaluateExpression();
+    if (state.errorMessage.isNotEmpty) return null;
+    if (value is int) return value;
+    if (value is double && value == value.truncateToDouble()) {
+      return value.toInt();
+    }
+    _handleError(_INVALIDTYPECAST);
+    return null;
+  }
+
+  void executeCommandBEEP() {
+    int count = 1;
+    int? n = _getOptionalIntParameter();
+    if (state.errorMessage.isNotEmpty) return;
+    if (n != null) {
+      if (n < 1) {
         _handleError(_SYNTAXERROR);
         return;
-      } else {
-        maxBeep = int.parse(state.token);
       }
+      count = min(n, MAX_BEEPS);
     }
-    for (int i = 1; i < maxBeep; i++) {
-      SystemSound.play(SystemSoundType.click);
-      sleep(const Duration(seconds: 1));
+    var beep = GCWizardScriptBeep(count);
+    if (sendAsyncPort != null) {
+      sendAsyncPort!
+          .send(beep);
+    } else {
+      state.beeps.add(
+          beep);
     }
   }
 
   void executeCommandSLEEP() {
-    int maxSleep = 1;
-    getToken();
-    if (state.token != '\n') {
-      if (int.tryParse(state.token) == null) {
+    int milliseconds = 1000;
+    int? n = _getOptionalIntParameter();
+    if (state.errorMessage.isNotEmpty) return;
+    if (n != null) {
+      if (n < 0) {
         _handleError(_SYNTAXERROR);
         return;
-      } else {
-        maxSleep = int.parse(state.token);
       }
+      milliseconds = n;
     }
-    sleep(Duration(seconds: maxSleep));
+    if (milliseconds <= 0) return;
+
+    if (kIsWeb) {
+      if (state.beeps.isNotEmpty && state.beeps.last.isPause) {
+        var last = state.beeps.removeLast();
+        state.beeps.add(GCWizardScriptBeep.pause(last.pause + milliseconds));
+      } else {
+        state.beeps.add(GCWizardScriptBeep.pause(milliseconds));
+      }
+      return;
+    }
+
+    sleep(Duration(milliseconds: milliseconds));
   }
 
   void executeCommandRANDOMIZE() {}
@@ -766,8 +887,6 @@ class _GCWizardSCriptInterpreter {
     int spaces = 0;
     String lastDelimiter = "";
 
-    // wenn state.continueLoop dann wenn nötig mit der Sonderbehandlung auswerten oder den Codeblock überspringen, damit er nicht doppelt ausgewertet wird
-    //if (!state.continueLoop) {
     do {
       getToken();
       if (state.keywordToken == EOL || state.token == EOP) break;
@@ -783,7 +902,7 @@ class _GCWizardSCriptInterpreter {
         state.STDOUT += result.toString();
 
         var t = result;
-        len += t.toString().length; // save length
+        len += t.toString().length;
       }
       lastDelimiter = state.token;
 
@@ -804,9 +923,6 @@ class _GCWizardSCriptInterpreter {
       }
     } while (lastDelimiter == ";" || lastDelimiter == ",");
 
-    //state.continueLoop = true;
-    //}
-
     if (state.keywordToken == EOL || state.token == EOP) {
       if (lastDelimiter != ";" &&
           lastDelimiter != "," &&
@@ -816,16 +932,6 @@ class _GCWizardSCriptInterpreter {
     } else {
       _handleError(_SYNTAXERROR);
     }
-
-    //if (state.continueLoop) {
-    //  _handleError(_PRINTERROR); // Ablauf unterbrechen und zum widget zurück gehen (Error extr dafür erstellt)
-    //  int scriptIndex_save = state.scriptIndex; // - "print".length; // Wiedereinsprungspunkt werken
-
-    //  state.scriptIndex = scriptIndex_save; // continue entry point
-    //  state.continueLoop = false; // normaler Ablauf
-    //} else {
-    //  state.continueLoop = false; // normaler Ablauf
-    //}
   }
 
   void executeCommandGOTO() {
@@ -859,7 +965,6 @@ class _GCWizardSCriptInterpreter {
     state.executeElse = false;
 
     if (result != 0.0) {
-      // TRUE
       state.ifStack.push(true);
       getToken();
       if (state.keywordToken != THEN) {
@@ -868,13 +973,11 @@ class _GCWizardSCriptInterpreter {
       }
       findEOL();
     } else {
-      //FALSE => elseif or else - target statement will be executed
       state.ifStack.push(false);
       state.executeElse = true;
       findEOL();
       findCorrespondingELSE();
     }
-    // findEOL();
   }
 
   void executeCommandELSEIF() {
@@ -893,14 +996,13 @@ class _GCWizardSCriptInterpreter {
         if (state.keywordToken != THEN) {
           _handleError(_THENEXPECTED);
           return;
-        } // else, target statement will be executed
+        }
       } else {
         state.ifStack.push(false);
         state.executeElse = true;
         findEOL();
         findCorrespondingELSE();
       }
-      // findEOL();
     }
   }
 
@@ -931,7 +1033,6 @@ class _GCWizardSCriptInterpreter {
           doElseIf = true;
           break;
         } else {
-          //ifList.removeLast();
         }
       } else {
         if (state.script.substring(pc).toUpperCase().startsWith('ELSE')) {
@@ -939,7 +1040,6 @@ class _GCWizardSCriptInterpreter {
             result = pc + 4;
             break;
           } else {
-            //ifList.removeLast();
           }
         }
       }
@@ -1016,7 +1116,7 @@ class _GCWizardSCriptInterpreter {
 
     Object? exprResult = evaluateExpression();
 
-    if (!(_isANumber(exprResult) || _isAString(exprResult))){
+    if (!(_isANumber(exprResult) || _isAString(exprResult))) {
       _handleError(_INVALIDTYPECAST);
     }
     if (_isAString(exprResult)) {
@@ -1211,12 +1311,14 @@ class _GCWizardSCriptInterpreter {
       state.variables[stckvar.loopVariable] =
           (state.variables[stckvar.loopVariable] as num) + stckvar.stepValue;
       if (stckvar.descending) {
-        if ((state.variables[stckvar.loopVariable] as num) < stckvar.targetValue) {
+        if ((state.variables[stckvar.loopVariable] as num) <
+            stckvar.targetValue) {
           findEOL();
           return;
         }
       } else {
-        if ((state.variables[stckvar.loopVariable] as num) > stckvar.targetValue) {
+        if ((state.variables[stckvar.loopVariable] as num) >
+            stckvar.targetValue) {
           findEOL();
           return;
         }
@@ -1288,7 +1390,7 @@ class _GCWizardSCriptInterpreter {
     }
 
     double result;
-    result = evaluateExpression() as double; // get value of expression
+    result = evaluateExpression() as double;
     if (result != 0.0) {
       findEOL();
       state.controlStack.pop();
@@ -1394,9 +1496,6 @@ class _GCWizardSCriptInterpreter {
     state.continueLoop = false;
 
     variable = state.token;
-    //if (isNotAVariable(variable)) {
-    //  state.variables[variable] = 0;
-    //}
 
     if (state.STDIN.isNotEmpty) {
       input = state.STDIN[0];
@@ -1409,7 +1508,7 @@ class _GCWizardSCriptInterpreter {
       }
     } else {
       _handleError(_INPUTMISSING);
-      state.scriptIndex = scriptIndex_save; // continue entry point
+      state.scriptIndex = scriptIndex_save;
       return;
     }
   }
@@ -1619,7 +1718,7 @@ class _GCWizardSCriptInterpreter {
           _handleError(_MISSINGPARAMETER);
           return;
         } else {
-         getToken();
+          getToken();
           partialResult2 = evaluateExpressionAddSubOperators();
           if (state.token == ')') {
             _handleError(_INVALIDNUMBEROFPARAMETER);
@@ -1914,7 +2013,7 @@ class _GCWizardSCriptInterpreter {
     return result;
   }
 
-    Object? evaluateExpressionRelationalOperation() {
+  Object? evaluateExpressionRelationalOperation() {
     Object? l_temp, r_temp, result;
     String op;
 
@@ -1932,7 +2031,6 @@ class _GCWizardSCriptInterpreter {
       if ((_isANumber(l_temp) && _isANumber(r_temp)) ||
           (_isAString(l_temp) && _isAString(r_temp))) {
         if (_isAString(l_temp)) {
-          // String
           switch (op) {
             case '<':
             case LE:
@@ -2087,7 +2185,6 @@ class _GCWizardSCriptInterpreter {
     Object? partialResult;
     Object? base;
 
-    //result = evaluateExpressionUnaryFunctionOperator();
     result = evaluateExpressionBitwiseOperators();
 
     if (state.token == "^") {
@@ -2116,8 +2213,11 @@ class _GCWizardSCriptInterpreter {
 
     result = evaluateExpressionUnaryFunctionOperator();
 
-    while (
-        (op = state.token[0]) == '→' || op == '←' || op == '&' || op == '|' || op == '@') {
+    while ((op = state.token[0]) == '→' ||
+        op == '←' ||
+        op == '&' ||
+        op == '|' ||
+        op == '@') {
       getToken();
       partialResult = evaluateExpressionUnaryFunctionOperator();
       if (_isNotAInt(partialResult) && _isNotAInt(result)) {
@@ -2149,9 +2249,8 @@ class _GCWizardSCriptInterpreter {
   Object? evaluateExpressionUnaryFunctionOperator() {
     Object? result;
     String op = '';
-    if ((state.tokenType == DELIMITER) && (state.token == "+" ||
-        state.token == "-" ||
-        state.token == "~")) {
+    if ((state.tokenType == DELIMITER) &&
+        (state.token == "+" || state.token == "-" || state.token == "~")) {
       op = state.token;
       getToken();
       if (state.tokenType == 0) return op;
@@ -2339,22 +2438,12 @@ class _GCWizardSCriptInterpreter {
           }
           break;
         case '&':
-          //if (state.script[state.scriptIndex + 1] == '&') {
-          //  state.scriptIndex += 2;
-          //  state.token = AND.toString();
-          //} else {
-            state.scriptIndex++;
-            state.token = "&";
-          //}
+          state.scriptIndex++;
+          state.token = "&";
           break;
         case '|':
-          //if (state.script[state.scriptIndex + 1] == '|') {
-          //  state.scriptIndex += 2;
-          //  state.token = OR.toString();
-          //} else {
-            state.scriptIndex++;
-            state.token = "|";
-          //}
+          state.scriptIndex++;
+          state.token = "|";
           break;
       }
       state.tokenType = DELIMITER;
