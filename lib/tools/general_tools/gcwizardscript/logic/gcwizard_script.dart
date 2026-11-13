@@ -860,7 +860,7 @@ class _GCWizardSCriptInterpreter {
     state.writeSTDOUT('\n' +
         '********* GC Wizard Skript ChangeLog *********\n' +
         '*                                            *\n' +
-        '* 2026.11.xx Enhance performance             *\n' +
+        '* 2026.11.13 Enhance performance             *\n' +
         '* 2026.11.12 Add SLEEP, BEEP, CHANGELOG      *\n' +
         '* 2026.11.10 Bugfix/Enhance Lists            *\n' +
         '* 2026.09.06 Bugfix WGS84                    *\n' +
