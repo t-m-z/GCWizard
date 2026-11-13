@@ -61,6 +61,11 @@ class GCWizardScriptState extends State<GCWizardScript> {
   var _currentCoords = defaultBaseCoordinate;
 
   var _isClosingDialogShowing = false;
+
+  // Output text widget: gets the focus (is scrolled into view) when a script starts
+  final GlobalKey _outputTextKey = GlobalKey();
+
+  bool _focusOutputPending = false;
   var _canClosePopReady = false;
 
   @override
@@ -159,6 +164,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
                 onPressed: () {
                   _currentInput = '';
                   _currentOutput.continueState = null;
+                  _focusOutputText();
                   _interpretGCWScriptAsync();
                 },
               ),
@@ -259,6 +265,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
       if (_currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXT ||
           _currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXTGRAPHIC) {
         return GCWDefaultOutput(
+            key: _outputTextKey,
             trailing: Row(
               children: <Widget>[
                 GCWIconButton(
@@ -300,6 +307,28 @@ class GCWizardScriptState extends State<GCWizardScript> {
         return Container();
       }
     }
+  }
+
+  // Takes the focus away from the program editor (closes the keyboard) and
+  // scrolls the output text into view. As long as there is no output yet,
+  // the output widget does not exist; then it is focused as soon as the
+  // first (live) output arrives.
+  void _focusOutputText() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _focusOutputPending = true;
+    _ensureOutputTextVisible();
+  }
+
+  void _ensureOutputTextVisible() {
+    if (!_focusOutputPending) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_focusOutputPending) return;
+      var outputContext = _outputTextKey.currentContext;
+      if (outputContext == null) return; // no output yet
+      _focusOutputPending = false;
+      Scrollable.ensureVisible(outputContext,
+          duration: const Duration(milliseconds: 300), alignmentPolicy: ScrollPositionAlignmentPolicy.explicit);
+    });
   }
 
   Widget _builOutputGraphics() {
@@ -434,13 +463,13 @@ class GCWizardScriptState extends State<GCWizardScript> {
 
   void _showInterpreterOutput(GCWizardScriptOutput output) {
     _currentOutput = output;
-    // Web: kein Isolate, die BEEPs wurden gesammelt und werden jetzt abgespielt
     if (output.Beeps.any((beep) => !beep.isPause)) {
       for (var beep in output.Beeps) {
         _beeper.enqueue(beep);
       }
     }
     _outputController.text = _currentOutput.STDOUT;
+    _ensureOutputTextVisible();
 
     if (output.continueState != null) {
       switch (output.BreakType) {
@@ -515,6 +544,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
                   setState(() {
                     _outputController.text = event.STDOUT;
                   });
+                  _ensureOutputTextVisible();
                 }
               },
               isOverlay: true,

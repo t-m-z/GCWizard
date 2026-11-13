@@ -131,6 +131,16 @@ class _GCWizardScriptClassLabelStack {
   }
 }
 
+class _GCWizardScriptToken {
+  final String token;
+  final int tokenType;
+  final int keywordToken;
+  final int nextIndex;
+  final Object? number;
+
+  const _GCWizardScriptToken(this.token, this.tokenType, this.keywordToken, this.nextIndex, this.number);
+}
+
 class _GCWizardScriptClassForLoopInfo {
   late String loopVariable;
   late num targetValue;
@@ -154,7 +164,24 @@ class ScriptState {
   int scriptIndex = 0;
 
   List<Object?> STDIN = [];
-  String STDOUT = '';
+
+  // Performance: output is collected in a StringBuffer; repeated String
+  // concatenation (STDOUT += ...) was quadratic in the output size.
+  final StringBuffer _stdout = StringBuffer();
+  // Incremented on every change of STDOUT; lets the interpreter detect new
+  // output (asynchronous PRINT) without building the string.
+  int stdoutVersion = 0;
+  String get STDOUT => _stdout.toString();
+  set STDOUT(String value) {
+    _stdout.clear();
+    _stdout.write(value);
+    stdoutVersion++;
+  }
+
+  void writeSTDOUT(String text) {
+    _stdout.write(text);
+    stdoutVersion++;
+  }
   num step = 1.0;
 
   String token = '';
@@ -187,6 +214,7 @@ class ScriptState {
   datastack.Stack<int> controlStack = datastack.Stack<int>();
 
   bool halt = false;
+  int errorCount = 0; // incremented by every _handleError call
   String errorMessage = '';
   int errorPosition = 0;
 
