@@ -763,26 +763,10 @@ class _GCWizardSCriptInterpreter {
         '    --####=######################----**###--   \n' +
         '      -=##############==--#########----*=-     \n' +
         '       --+###########*#.#############----      \n' +
-        '        :--########################--:        \n' +
+        '        :--########################--:         \n' +
         '            ----################---:           \n' +
         '                ---TB-MW7BPA---:               \n' +
         '                                               ');
-    state.writeSTDOUT(
-        '************** GC Wizard Script **************\n' +
-        '*                                            *\n' +
-        '*    based on the work of Herbert Schildt    *\n' +
-        '*      The Art of C, 1991, ©McGraw Hill      *\n' +
-        '*                                            *\n' +
-        '*    Usage and Enhancement for GC Wizard     *\n' +
-        '*    was permitted                           *\n' +
-        '*                                            *\n' +
-        '*          Version as of 2024.08.07          *\n' +
-        '*                                            *\n' +
-        '*         for Details see ChangeLog          *\n' +
-        '*                                            *\n' +
-        '*     Thanks linsty, for serious testing     *\n' +
-        '*                                            *\n' +
-        '**********************************************\n');
   }
 
   void executeCommandNEWFILE() {
