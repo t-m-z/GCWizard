@@ -106,7 +106,7 @@ class _MultiDecoderState extends State<MultiDecoder> {
                         context,
                         NoAnimationMaterialPageRoute<Object?>(
                             builder: (context) =>
-                                GCWTool(tool: _MultiDecoderConfiguration(), id: 'multidecoder_configuration')))
+                                GCWTool(tool: _MultiDecoderConfiguration(), autoScroll: false, id: 'multidecoder_configuration')))
                     .whenComplete(() {
                   setState(() {
                     _currentOutput = Container();

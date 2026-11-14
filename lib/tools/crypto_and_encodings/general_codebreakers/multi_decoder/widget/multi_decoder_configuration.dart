@@ -97,22 +97,6 @@ class _MultiDecoderConfigurationState extends State<_MultiDecoderConfiguration> 
     }).toList();
   }
 
-  void _moveUp(int id) {
-    var oldIndex = moveMultiDecoderToolUp(id);
-    if (oldIndex > 0) {
-      var mdtTool = mdtTools.removeAt(oldIndex);
-      mdtTools.insert(oldIndex - 1, mdtTool);
-    }
-  }
-
-  void _moveDown(int id) {
-    var oldIndex = moveMultiDecoderToolDown(id);
-    if (oldIndex < mdtTools.length - 1) {
-      var mdtTool = mdtTools.removeAt(oldIndex);
-      mdtTools.insert(oldIndex + 1, mdtTool);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     if (mdtTools.isEmpty) {
@@ -128,70 +112,11 @@ class _MultiDecoderConfigurationState extends State<_MultiDecoderConfiguration> 
       }
     }
 
-    return Column(
-      children: <Widget>[
-        GCWButton(
-          text: i18n(context, 'multidecoder_configuration_reset'),
-          onPressed: () {
-            showGCWAlertDialog(context, i18n(context, 'multidecoder_configuration_reset_title'),
-                i18n(context, 'multidecoder_configuration_reset_text'), () {
-              _clearTools();
-              _initializeMultiToolDecoder(context);
-              setState(() {});
-            });
-          },
-        ),
-        GCWTextDivider(
-          text: i18n(context, 'multidecoder_configuration_addtool'),
-        ),
-        Row(children: [
-          Expanded(
-            child: Container(
-                padding: const EdgeInsets.only(right: DOUBLE_DEFAULT_MARGIN),
-                child: GCWDropDown<int>(
-                  value: _currentChosenTool ?? -1,
-                  onChanged: (value) {
-                    setState(() {
-                      _currentChosenTool = value;
-                    });
-                  },
-                  items: _sortedToolRegistry
-                      .asMap()
-                      .map((index, toolName) {
-                        return MapEntry(
-                            index,
-                            GCWDropDownMenuItem(
-                                value: index,
-                                child: i18n(context, toolName),
-                                subtitle: i18n(context, 'multidecoder_configuration_counttoolused',
-                                    parameters: [mdtTools.where((tool) => tool.internalToolName == toolName).length])));
-                      })
-                      .values
-                      .toList(),
-                )),
-          ),
-          GCWIconButton(
-              icon: Icons.add,
-              iconColor: _currentEditId == null ? null : themeColors().inactive(),
-              onPressed: () {
-                if (_currentEditId == null) {
-                  setState(() {
-                    _addNewTool();
-                  });
-                }
-              }),
-        ]),
-        GCWTextDivider(
-          text: i18n(context, 'multidecoder_configuration_configurecreated'),
-        ),
-        _buildToollist()
-      ],
-    );
-  }
-
-  Widget _buildToollist() {
     var odd = true;
-    var rows = mdtTools.map((tool) {
+    var rows = mdtTools.asMap().entries.map((entry) {
+      var index = entry.key;
+      var tool = entry.value;
+
       var row = Row(
         children: [
           Expanded(
@@ -274,41 +199,101 @@ class _MultiDecoderConfigurationState extends State<_MultiDecoderConfiguration> 
               )
             ],
           ),
-          Column(
-            children: [
-              GCWIconButton(
-                icon: Icons.arrow_drop_up,
-                onPressed: () {
-                  setState(() {
-                    _moveUp(tool.id);
-                  });
-                },
-              ),
-              GCWIconButton(
-                icon: Icons.arrow_drop_down,
-                onPressed: () {
-                  setState(() {
-                    _moveDown(tool.id);
-                  });
-                },
-              )
-            ],
+          ReorderableDragStartListener(
+            index: index,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                GCWIconButton(
+                  icon: Icons.drag_handle,
+                  onPressed: () {},
+                ),
+              ],
+            ),
           )
         ],
       );
 
       Widget output;
       if (odd) {
-        output = Container(color: themeColors().outputListOddRows(), child: row);
+        output = Container(key: ValueKey(tool.id), color: themeColors().outputListOddRows(), child: row);
       } else {
-        output = Container(child: row);
+        output = Container(key: ValueKey(tool.id), child: row);
       }
       odd = !odd;
 
       return output;
     }).toList();
 
-    return Column(
+    return ReorderableListView(
+      header: Column(
+        children: <Widget>[
+          GCWButton(
+            text: i18n(context, 'multidecoder_configuration_reset'),
+            onPressed: () {
+              showGCWAlertDialog(context, i18n(context, 'multidecoder_configuration_reset_title'),
+                  i18n(context, 'multidecoder_configuration_reset_text'), () {
+                _clearTools();
+                _initializeMultiToolDecoder(context);
+                setState(() {});
+              });
+            },
+          ),
+          GCWTextDivider(
+            text: i18n(context, 'multidecoder_configuration_addtool'),
+          ),
+          Row(children: [
+            Expanded(
+              child: Container(
+                  padding: const EdgeInsets.only(right: DOUBLE_DEFAULT_MARGIN),
+                  child: GCWDropDown<int>(
+                    value: _currentChosenTool ?? -1,
+                    onChanged: (value) {
+                      setState(() {
+                        _currentChosenTool = value;
+                      });
+                    },
+                    items: _sortedToolRegistry
+                        .asMap()
+                        .map((index, toolName) {
+                          return MapEntry(
+                              index,
+                              GCWDropDownMenuItem(
+                                  value: index,
+                                  child: i18n(context, toolName),
+                                  subtitle: i18n(context, 'multidecoder_configuration_counttoolused',
+                                      parameters: [mdtTools.where((tool) => tool.internalToolName == toolName).length])));
+                        })
+                        .values
+                        .toList(),
+                  )),
+            ),
+            GCWIconButton(
+                icon: Icons.add,
+                iconColor: _currentEditId == null ? null : themeColors().inactive(),
+                onPressed: () {
+                  if (_currentEditId == null) {
+                    setState(() {
+                      _addNewTool();
+                    });
+                  }
+                }),
+          ]),
+          GCWTextDivider(
+            text: i18n(context, 'multidecoder_configuration_configurecreated'),
+          ),
+        ],
+      ),
+      onReorderItem: (oldIndex, newIndex) {
+        setState(() {
+          var mdtTool = mdtTools.removeAt(oldIndex);
+          mdtTools.insert(newIndex, mdtTool);
+
+          var toolEntity = multiDecoderTools.removeAt(oldIndex);
+          multiDecoderTools.insert(newIndex, toolEntity);
+          updateMultiDecoderTools();
+        });
+      },
       children: rows,
     );
   }
