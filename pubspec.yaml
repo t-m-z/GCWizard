@@ -7,7 +7,7 @@ environment:
   sdk: ">=3.5.0 <4.0.0"
 
 dependencies:
-  archive: ^4.6.0
+  archive: ^4.7.1
   audio_decoder: ^0.8.1
   audioplayers: ^6.8.1
   auto_size_text: ^3.0.0
@@ -20,7 +20,7 @@ dependencies:
   diacritic: ^0.1.6
   encrypt: ^5.0.3
   exif: ^3.1.4
-  file_picker: ^13.3.3
+  file_picker: ^13.4.0
   file_picker_writable: ^2.2.0
   fixnum: ^1.1.1
   flutter:
@@ -33,13 +33,11 @@ dependencies:
     sdk: flutter
   flutter_map: 8.3.2
   flutter_map_marker_popup: ^8.1.2
-  flutter_midi_engine: #^0.1.5 Temporarily on URL due to Google 16K request
-    git:       # https://github.com/Brewnbeer/flutter_midi_engine/pull/1
-      url: https://github.com/cyber-pride/flutter_midi_engine.git
+  flutter_midi_engine: ^0.2.0
   highlight: ^0.7.0
   http: ^1.6.0
   http_parser: ^4.1.2
-  image: ^4.9.2
+  image: ^4.13.1
   image_picker: ^1.2.3
   intl: ^0.20.2
   latlong2: ^0.10.1
