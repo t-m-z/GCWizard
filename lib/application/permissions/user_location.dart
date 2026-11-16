@@ -2,18 +2,16 @@ import 'package:location/location.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 Future<bool> checkLocationPermission(Location location) async {
-  var permissionStatus = await Permission.locationWhenInUse.status;
+  var _permissionStatus = await Permission.locationWhenInUse.status;
 
-  if (permissionStatus.isPermanentlyDenied ||
-      permissionStatus.isRestricted) {
+  if (_permissionStatus.isPermanentlyDenied || _permissionStatus.isRestricted) {
     return false;
   }
 
-  if (!permissionStatus.isGranted) {
-    permissionStatus =
-    await Permission.locationWhenInUse.request();
+  if (!_permissionStatus.isGranted) {
+    _permissionStatus = await Permission.locationWhenInUse.request();
 
-    if (!permissionStatus.isGranted) {
+    if (!_permissionStatus.isGranted) {
       return false;
     }
   }
