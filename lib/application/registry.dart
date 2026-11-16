@@ -10958,6 +10958,38 @@ void initializeRegistry(BuildContext context) {
               'https://web.archive.org/web/20150424085318/https://www.dafont.com/surf.font',
           licenseType: ToolLicenseType.FREE_TO_USE)
     ]),
+    GCWSymbolTableTool(symbolKey: 'switch_keylock_groups', symbolSearchStrings: const [
+      'symbol_switch_keylock_groups', 'keyholes', 'railways',
+    ], licenses: [
+      ToolLicenseOfflineBook(
+          context: context,
+          author: 'Heinrich Warninghoff, Deutsche Bundesbahn',
+          title: 'Das mechanische Stellwerk',
+          publisher: 'Josef-Keller-Verlag',
+          year: 1972
+      ),
+      ToolLicenseOfflineArticle(
+          context: context,
+          author: 'Deutsche Bahn AG',
+          title: 'DB Ril 892.0225 Anhang 74'
+      )
+    ]),
+    GCWSymbolTableTool(symbolKey: 'switch_keylock_keys', symbolSearchStrings: const [
+      'symbol_switch_keylock_keys', 'keyholes', 'railways',
+    ], licenses: [
+      ToolLicenseOfflineBook(
+        context: context,
+        author: 'Heinrich Warninghoff, Deutsche Bundesbahn',
+        title: 'Das mechanische Stellwerk',
+        publisher: 'Josef-Keller-Verlag',
+        year: 1972
+      ),
+      ToolLicenseOfflineArticle(
+        context: context,
+        author: 'Deutsche Bahn AG',
+        title: 'DB Ril 892.0225 Anhang 73'
+      )
+    ]),
     GCWSymbolTableTool(symbolKey: 'tae', symbolSearchStrings: const [
       'symbol_tae',
     ], licenses: [

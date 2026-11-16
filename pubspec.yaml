@@ -421,6 +421,8 @@ flutter:
     - lib/tools/symbol_tables/_common/assets/suetterlin/
     - lib/tools/symbol_tables/_common/assets/sunuz/
     - lib/tools/symbol_tables/_common/assets/surf/
+    - lib/tools/symbol_tables/_common/assets/switch_keylock_groups/
+    - lib/tools/symbol_tables/_common/assets/switch_keylock_keys/
     - lib/tools/symbol_tables/_common/assets/tae/
     - lib/tools/symbol_tables/_common/assets/tamil_numerals/
     - lib/tools/symbol_tables/_common/assets/telegraph_pasley/
