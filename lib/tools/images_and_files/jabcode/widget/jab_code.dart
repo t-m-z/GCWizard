@@ -65,6 +65,7 @@ class JabCodeState extends State<JabCode> {
         _currentMode == GCWSwitchPosition.right
             ? GCWOpenFile(
                 supportedFileTypes: SUPPORTED_IMAGE_TYPES,
+                suppressGallery: false,
                 onLoaded: (_file) {
                   if (_file == null) {
                     showSnackBar(i18n(context, 'common_loadfile_exception_notloaded'), context);
