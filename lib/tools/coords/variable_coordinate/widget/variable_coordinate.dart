@@ -218,7 +218,7 @@ class _VariableCoordinateState extends State<VariableCoordinate> {
                 i18n(context, 'coords_variablecoordinate_manyresults_text', parameters: [countCombinations]),
                 () {
                   _calculateOutput(context);
-                }, cancelButton: false
+                }, cancelButton: true
               );
             } else {
               _calculateOutput(context);
