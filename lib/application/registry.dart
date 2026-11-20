@@ -1491,19 +1491,27 @@ void initializeRegistry(BuildContext context) {
           'games_logicalsupporter',
         ]),
     GCWTool(
-        tool: const LuenebuergCalculationTable(),
-        id: 'lueneburg_calculation_table',
-        categories: const [
-          ToolCategory.SCIENCE_AND_TECHNOLOGY
-        ],
-        searchKeys: const [
-          'lueneburg_calculation_table',
-          'roman_numbers'
-        ]),
+      tool: const LuenebuergCalculationTable(),
+      id: 'lueneburg_calculation_table',
+      categories: const [
+        ToolCategory.SCIENCE_AND_TECHNOLOGY
+      ],
+      searchKeys: const [
+        'lueneburg_calculation_table',
+        'roman_numbers'
+      ],
+      licenses: [
+        ToolLicenseOfflineArticle(
+          context: context,
+          author: 'Museum Lüneburg',
+          title: 'Münzrechentisch aus dem Lüneburger Rathaus',
+        )
+      ],
+    ),
     GCWTool(
-        tool: const MachineIdentificationCode(),
-        id: 'machine_identification_code',
-        categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
+      tool: const MachineIdentificationCode(),
+      id: 'machine_identification_code',
+      categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
       searchKeys: const [
         'machine_identification_code'
       ],
