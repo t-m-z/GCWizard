@@ -206,6 +206,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/zamonian_numbers/widget/zam
 import 'package:gc_wizard/tools/formula_solver/widget/formula_solver_formulagroups.dart';
 import 'package:gc_wizard/tools/games/bowling/widget/bowling.dart';
 import 'package:gc_wizard/tools/games/catan/widget/catan.dart';
+import 'package:gc_wizard/tools/games/dicenets/widget/dicenets.dart';
 import 'package:gc_wizard/tools/games/logical_supporter/widget/logical_supporter.dart';
 import 'package:gc_wizard/tools/games/nonogram/widget/nonogram_solver.dart';
 import 'package:gc_wizard/tools/games/number_pyramid/widget/number_pyramid_solver.dart';
@@ -701,6 +702,7 @@ const Set<Type> _mainToolTypes = {
   DayOfTheYear,
   Deadfish,
   Decabit,
+  DiceNets,
   DistanceBearingGeodetic,
   DistanceBearingRhumbline,
   Divisor,

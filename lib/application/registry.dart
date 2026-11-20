@@ -323,6 +323,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/zamonian_numbers/widget/zam
 import 'package:gc_wizard/tools/formula_solver/widget/formula_solver_formulagroups.dart';
 import 'package:gc_wizard/tools/games/bowling/widget/bowling.dart';
 import 'package:gc_wizard/tools/games/catan/widget/catan.dart';
+import 'package:gc_wizard/tools/games/dicenets/widget/dicenets.dart';
 import 'package:gc_wizard/tools/games/game_of_life/widget/game_of_life.dart';
 import 'package:gc_wizard/tools/games/logical_supporter/widget/logical_supporter.dart';
 import 'package:gc_wizard/tools/games/nonogram/widget/nonogram_solver.dart';
@@ -948,6 +949,21 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
       'decabit',
+    ]),
+    GCWTool(tool: const DiceNets(), id: 'dicenets', categories: const [
+      ToolCategory.GAMES
+    ], searchKeys: const [
+      'dicenets'
+    ], licenses: [
+      ToolLicenseOnlineArticle(
+        context: context,
+        author: 'en.wikipedia.org and contributors',
+        title: 'Dice: Arrangement',
+        sourceUrl:
+          'https://web.archive.org/web/20261112170109/https://en.wikipedia.org/wiki/Dice#Arrangement#Arrangement',
+        licenseUrl:
+          'https://en.wikipedia.org/w/index.php?title=Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License&oldid=1162946924',
+      )
     ]),
     GCWTool(tool: const Divisor(), id: 'divisor', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY

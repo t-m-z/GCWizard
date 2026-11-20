@@ -1,0 +1,1 @@
+enum DiceNets {D6_RIGHTHANDED, D6_LEFTHANDED}
