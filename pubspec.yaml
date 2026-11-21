@@ -1,6 +1,6 @@
 name: gc_wizard
 description: GC Wizard
-version: 3.7.1+369
+version: 3.7.104+378
 publish_to: none
 
 environment:
@@ -71,6 +71,8 @@ dependencies:
   xml: ^7.0.1
   shelf: ^1.4.3
 
+  material_ui: any
+  cupertino_ui: any
 dependency_overrides:
   meta: ^1.15.0
 
