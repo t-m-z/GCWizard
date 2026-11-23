@@ -1,10 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/numeral_words/_common/logic/numeral_words.dart';
 import 'package:gc_wizard/tools/science_and_technology/vanity/_common/logic/vanity_words.dart';
+import 'package:material_ui/material_ui.dart';
 
 class VanityWordsList extends StatefulWidget {
   const VanityWordsList({super.key});

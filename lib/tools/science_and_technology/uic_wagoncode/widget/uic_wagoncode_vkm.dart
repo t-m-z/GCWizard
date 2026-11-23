@@ -1,5 +1,4 @@
 import 'package:diacritic/diacritic.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_button.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
@@ -7,6 +6,7 @@ import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/science_and_technology/uic_wagoncode/logic/uic_wagoncode_vkm.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UICWagonCodeVKM extends StatefulWidget {
   const UICWagonCodeVKM({super.key});

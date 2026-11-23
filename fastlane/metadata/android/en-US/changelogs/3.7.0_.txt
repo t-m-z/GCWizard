@@ -1,0 +1,13 @@
+[new] Triangle Calculations
+[new] Coords: Ellipsoid Triangles
+[new] MIDI
+[new] Time Converter
+[new] Astronomy Times
+[new] Look and Say
+[new] Punycode
+[new] Zalgo Text
+[new] GeoJson import/ export
+[new] Grid: Draw Lines
+[new] Coords: Orthogonal Projection
+[new] Shuffle Texts
+[fix] Many bug fixes

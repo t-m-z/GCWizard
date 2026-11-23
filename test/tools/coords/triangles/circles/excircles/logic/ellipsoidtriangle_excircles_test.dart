@@ -5,8 +5,8 @@ import 'package:gc_wizard/tools/coords/orthogonal_projection/logic/orthogonal_pr
 import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangle.dart';
 import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangles.dart';
 import 'package:gc_wizard/tools/coords/triangles/circles/_common/logic/ellipsoidtriangle_circles.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
+import 'package:latlong2/latlong.dart';
 
 import '../../../_common/ellipsoid_triangles_test_utils.dart';
 

@@ -1,5 +1,6 @@
 part of 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
 
+// ignore: unused_element
 bool _isALetter(String vname) {
   if (vname.length != 1) return false;
   return _isALetterCode(vname.codeUnitAt(0));
@@ -18,6 +19,7 @@ bool _isADigitCode(int c) {
   return c >= 0x30 && c <= 0x39; // 0-9
 }
 
+// ignore: unused_element
 bool _isNotADouble(Object? value) {
   return value != null && value is! double;
 }

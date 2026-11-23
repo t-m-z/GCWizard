@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -6,6 +5,7 @@ import 'package:gc_wizard/common_widgets/outputs/gcw_output_text.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/tools/science_and_technology/alphabet_number_systems/_common/logic/alphabet_number_systems.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class AbstractAlphabetNumberSystem extends StatefulWidget {
   final ALPHABET_NUMBER_SYSTEMS alphabetNumberSystem;

@@ -2,9 +2,8 @@ import 'dart:io' as io;
 import 'dart:typed_data';
 
 import "package:flutter_test/flutter_test.dart";
-import 'package:path/path.dart' as path;
-
 import 'package:gc_wizard/tools/wherigo/wherigo_analyze/logic/unluac/unluac.dart';
+import 'package:path/path.dart' as path;
 
 String testDirPath = 'test/tools/wherigo/unluac/resources/';
 

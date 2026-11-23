@@ -1,5 +1,4 @@
 import 'package:collection/collection.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/fixed_colors.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -13,6 +12,7 @@ import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangl
 import 'package:gc_wizard/utils/coordinate_utils.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget ellipsoidTriangleSpecialPointOutput(BuildContext context, CoordinateFormat coordinateformat, EllipsoidTriangle triangle, SpecialPointsOfEllipsoidTriangle specialPoint) {
   const _MIN_ACCURACY = 5;

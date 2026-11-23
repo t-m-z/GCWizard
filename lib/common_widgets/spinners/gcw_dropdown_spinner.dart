@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:gc_wizard/common_widgets/spinners/spinner_constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GCWDropDownSpinner extends StatefulWidget {
   final void Function(int) onChanged;

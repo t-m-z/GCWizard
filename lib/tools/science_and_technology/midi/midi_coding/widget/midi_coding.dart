@@ -1,6 +1,5 @@
 import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_button.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
@@ -11,6 +10,7 @@ import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/science_and_technology/midi/midi_coding/logic/midi_coding.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MIDICoding extends StatefulWidget {
   const MIDICoding({super.key});

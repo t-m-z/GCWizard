@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_submit_button.dart';
@@ -13,6 +12,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/alphabet_values/logic/alpha
 import 'package:gc_wizard/tools/general_tools/randomizer/logic/randomizer.dart';
 import 'package:gc_wizard/tools/science_and_technology/cross_sums/widget/crosstotal_output.dart';
 import 'package:gc_wizard/utils/alphabets.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RandomizerLetter extends StatefulWidget {
   const RandomizerLetter({super.key});

@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/fixed_colors.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
@@ -10,6 +9,7 @@ import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_output/gcw_coor
 import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_output/gcw_coords_outputformat.dart';
 import 'package:gc_wizard/tools/coords/dmm_offset/logic/dmm_offset.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DMMOffset extends StatefulWidget {
   const DMMOffset({super.key});

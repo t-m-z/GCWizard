@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/main_menu/mainmenuentry_stub.dart';
 import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 final CHANGELOG = {
   '3.7.1': DateTime(2026, 9, 1), //Android Studio 2026.1.3 Patch 1, Android SDK 36.1.0, Flutter 3.47.2

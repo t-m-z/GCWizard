@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/language_games/pig_latin/logic/pig_latin.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PigLatin extends StatefulWidget {
   const PigLatin({super.key});

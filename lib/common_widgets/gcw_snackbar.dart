@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 void showSnackBar(String text, BuildContext context, {int duration = 3}) {
   const _MAX_LENGTH = 300;

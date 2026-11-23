@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/tools/symbol_tables/special_encryption_painters/symbol_table_encryption_default/widget/symbol_table_encryption_default.dart';
 import 'package:gc_wizard/tools/symbol_tables/special_encryption_painters/symbol_table_encryption_paint_data/widget/symbol_table_encryption_paint_data.dart';
 import 'package:gc_wizard/tools/symbol_tables/special_encryption_painters/symbol_table_encryption_sizes/widget/symbol_table_encryption_sizes.dart';
 import 'package:gc_wizard/utils/math_utils.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ColorTokkiSymbolTableEncryption extends SymbolTableEncryption {
   @override

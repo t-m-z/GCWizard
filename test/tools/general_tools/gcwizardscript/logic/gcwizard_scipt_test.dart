@@ -4,27 +4,27 @@ import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 
 part 'gcwizard_script_codes.dart';
+part 'gcwizard_script_commands_if.dart';
+part 'gcwizard_script_commands_loops.dart';
+part 'gcwizard_script_commands_nested_loop_case.dart';
+part 'gcwizard_script_commands_nested_loop_if.dart';
+part 'gcwizard_script_commands_nested_loops.dart';
+part 'gcwizard_script_commands_print.dart';
 part 'gcwizard_script_const.dart';
 part 'gcwizard_script_functions_codes_base.dart';
 part 'gcwizard_script_functions_codes_crypto.dart';
 part 'gcwizard_script_functions_codes_hash.dart';
 part 'gcwizard_script_functions_coordinates.dart';
 part 'gcwizard_script_functions_datetime.dart';
+part 'gcwizard_script_functions_files.dart';
 part 'gcwizard_script_functions_geocaching.dart';
 part 'gcwizard_script_functions_graphic.dart';
+part 'gcwizard_script_functions_lists.dart';
 part 'gcwizard_script_functions_math.dart';
 part 'gcwizard_script_functions_math_nested.dart';
 part 'gcwizard_script_functions_string.dart';
 part 'gcwizard_script_functions_waypoints.dart';
-part 'gcwizard_script_functions_files.dart';
-part 'gcwizard_script_commands_loops.dart';
-part 'gcwizard_script_commands_nested_loops.dart';
-part 'gcwizard_script_commands_print.dart';
-part 'gcwizard_script_commands_if.dart';
-part 'gcwizard_script_commands_nested_loop_if.dart';
-part 'gcwizard_script_commands_nested_loop_case.dart';
 part 'gcwizard_script_line_numbers.dart';
-part 'gcwizard_script_functions_lists.dart';
 
 void main() {
   group("gcwizard_script.interpretScript:", () {

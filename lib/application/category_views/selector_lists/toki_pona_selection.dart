@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/toki_pona/widget/toki_pona.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TokiPonaSelection extends GCWSelection {
   const TokiPonaSelection({super.key});

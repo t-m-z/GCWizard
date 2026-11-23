@@ -1,6 +1,5 @@
 import 'dart:core';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -18,6 +17,7 @@ import 'package:gc_wizard/tools/science_and_technology/colors/logic/colors.dart'
 import 'package:gc_wizard/tools/science_and_technology/colors/logic/colors_cmyk.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/logic/colors_rgb.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/xkcd_color_codes/logic/xkcd_color_codes.dart';
+import 'package:material_ui/material_ui.dart';
 
 class XKCDColorCodes extends StatefulWidget {
   const XKCDColorCodes({super.key});

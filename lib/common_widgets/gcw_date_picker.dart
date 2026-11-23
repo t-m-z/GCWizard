@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/spinners/spinner_constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GCWDatePicker extends StatefulWidget {
   final void Function(DateTime) onChanged;

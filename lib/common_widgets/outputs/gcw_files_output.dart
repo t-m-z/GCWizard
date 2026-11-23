@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
@@ -15,6 +14,7 @@ import 'package:gc_wizard/tools/images_and_files/hidden_data/logic/hidden_data.d
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/file_widget_utils.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GCWFilesOutput extends StatefulWidget {
   final List<GCWFile> files;

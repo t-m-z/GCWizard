@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
@@ -9,6 +8,7 @@ import 'package:gc_wizard/tools/science_and_technology/ieee754/logic/ieee754.dar
 import 'package:gc_wizard/utils/complex_return_types.dart';
 import 'package:gc_wizard/utils/constants.dart';
 import 'package:gc_wizard/utils/string_utils.dart';
+import 'package:material_ui/material_ui.dart';
 
 class IEEE754 extends StatefulWidget {
   const IEEE754({super.key});
