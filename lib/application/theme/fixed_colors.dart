@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const COLOR_MAP_POLYLINE = Colors.red;
 const COLOR_MAP_POLYLINE_TRIANGLE = Colors.black;

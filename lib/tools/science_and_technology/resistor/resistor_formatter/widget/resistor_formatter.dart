@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/text_widget_utils.dart';
 import 'package:intl/intl.dart';
 

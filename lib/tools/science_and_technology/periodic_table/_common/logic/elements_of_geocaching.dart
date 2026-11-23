@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/utils/constants.dart';
 
 enum ElementsOfGeocachingType { GEO_MAG, CONTAINERS, GPS, TYPES, INERT, GROUND_SPEAK, VARIATIONS }

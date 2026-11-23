@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker_writable/file_picker_writable.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/permissions/storage.dart';
 import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';

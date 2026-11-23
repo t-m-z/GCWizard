@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final Map<Locale, Map<String, Object>> SUPPORTED_LOCALES = {
   const Locale('cs'): {'name_native': '🇨🇿 Čeština', 'percent_translated': 10},
