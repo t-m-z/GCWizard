@@ -226,6 +226,8 @@ class _MultiDecoderConfigurationState extends State<_MultiDecoderConfiguration> 
     }).toList();
 
     return ReorderableListView(
+      shrinkWrap: true,
+      buildDefaultDragHandles: false,
       header: Column(
         children: <Widget>[
           GCWButton(
