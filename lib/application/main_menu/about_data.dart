@@ -6,7 +6,7 @@ const List<String> _ABOUT_DEVELOPMENT = [
   'Mike \'MikeBi\' B.', 'Thomas \'TMZ\' Z.', 'Mark \'S-Man42\' Lorenz', 'Olli \'Rinser\''
 ];
 
-const List<String> _ABOUT_CREATOR = ['Thomas \'TMZ\' Z.'];
+const List<String> _ABOUT_CREATOR = ['Mark \'S-Man42\' Lorenz'];
 
 const List<String> _ABOUT_SPECIALTHANKS = ['Daniel \'Eisbehr\' K. (Maintainer GCC)'];
 
@@ -72,6 +72,7 @@ const List<String> _ABOUT_TRANSLATORS = [
 const List<String> _ABOUT_TESTER = [
   '4-Everus',
   '83_Seth',
+  'AJSN',
   'Amelie2401',
   'Andreas E.',
   'Andreas L.',
@@ -110,9 +111,9 @@ const List<String> _ABOUT_TESTER = [
   'mgo',
   'MicDie',
   'Michael St.',
-  'Mondlinger',
-  'MrDosinger & MsDosinger',
   'mister-rage',
+  'Mondlinger',
+  'MsDosinger & MrDosinger',
   'musketon',
   'Niki R.',
   'Palk \'geogedoens.de\'',

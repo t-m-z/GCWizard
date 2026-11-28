@@ -4,9 +4,9 @@ import 'package:gc_wizard/tools/coords/centerpoint/center_two_points/logic/cente
 import 'package:gc_wizard/tools/coords/distance_and_bearing/logic/distance_and_bearing.dart';
 import 'package:gc_wizard/tools/coords/waypoint_projection/logic/projection.dart';
 import 'package:gc_wizard/utils/constants.dart';
+import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
 import 'package:gc_wizard/utils/math_utils.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
 
 class CrossBearingJobData {
   final LatLng coord1;

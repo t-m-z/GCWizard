@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
+import 'package:material_ui/material_ui.dart';
 
 WidgetSpan superscriptedTextForRichText(String text, {TextStyle? textStyle}) {
   var style = textStyle ?? gcwTextStyle();

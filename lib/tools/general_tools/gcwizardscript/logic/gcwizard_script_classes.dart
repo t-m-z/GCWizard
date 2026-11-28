@@ -10,6 +10,30 @@ class InterpreterJobData {
       {required this.jobDataScript, required this.jobDataInput, required this.jobDataCoords, this.continueState});
 }
 
+const int MAX_BEEPS = 20;
+
+class GCWizardScriptLiveOutput {
+  final String STDOUT;
+
+  const GCWizardScriptLiveOutput(this.STDOUT);
+}
+
+class GCWizardScriptBeep {
+  final int count;
+  final int frequency; // Hz
+  final int duration; // ms
+  final int pause; // ms
+
+  const GCWizardScriptBeep(this.count, {this.frequency = 880, this.duration = 200}) : pause = 0;
+
+  const GCWizardScriptBeep.pause(this.pause)
+      : count = 0,
+        frequency = 0,
+        duration = 0;
+
+  bool get isPause => pause > 0;
+}
+
 class GCWizardScriptOutput {
   final String STDOUT;
   final GraphicState Graphic;
@@ -22,6 +46,7 @@ class GCWizardScriptOutput {
   final List<int> FILE;
   final bool fileSaved;
   final double randomNumber;
+  final List<GCWizardScriptBeep> Beeps;
 
   GCWizardScriptOutput({
     required this.STDOUT,
@@ -34,6 +59,7 @@ class GCWizardScriptOutput {
     required this.FILE,
     required this.fileSaved,
     required this.randomNumber,
+    this.Beeps = const [],
     this.continueState,
   });
 
@@ -105,12 +131,22 @@ class _GCWizardScriptClassLabelStack {
   }
 }
 
+class _GCWizardScriptToken {
+  final String token;
+  final int tokenType;
+  final int keywordToken;
+  final int nextIndex;
+  final Object? number;
+
+  const _GCWizardScriptToken(this.token, this.tokenType, this.keywordToken, this.nextIndex, this.number);
+}
+
 class _GCWizardScriptClassForLoopInfo {
-  late String loopVariable; // counter variable
-  late num targetValue; // target value
+  late String loopVariable;
+  late num targetValue;
   late bool descending;
   late num stepValue;
-  late int loopStart; // index in source code to loop to
+  late int loopStart;
 }
 
 class ScriptState {
@@ -128,7 +164,24 @@ class ScriptState {
   int scriptIndex = 0;
 
   List<Object?> STDIN = [];
-  String STDOUT = '';
+
+  // Performance: output is collected in a StringBuffer; repeated String
+  // concatenation (STDOUT += ...) was quadratic in the output size.
+  final StringBuffer _stdout = StringBuffer();
+  // Incremented on every change of STDOUT; lets the interpreter detect new
+  // output (asynchronous PRINT) without building the string.
+  int stdoutVersion = 0;
+  String get STDOUT => _stdout.toString();
+  set STDOUT(String value) {
+    _stdout.clear();
+    _stdout.write(value);
+    stdoutVersion++;
+  }
+
+  void writeSTDOUT(String text) {
+    _stdout.write(text);
+    stdoutVersion++;
+  }
   num step = 1.0;
 
   String token = '';
@@ -147,6 +200,8 @@ class ScriptState {
   int FILEINDEX = 0;
   bool fileSaved = false;
 
+  List<GCWizardScriptBeep> beeps = [];
+
   double randomNumber = 0.0;
 
   _GCWizardScriptClassLabelStack labelTable = _GCWizardScriptClassLabelStack();
@@ -158,8 +213,8 @@ class ScriptState {
   datastack.Stack<bool> ifStack = datastack.Stack<bool>();
   datastack.Stack<int> controlStack = datastack.Stack<int>();
 
-  //errors
   bool halt = false;
+  int errorCount = 0; // incremented by every _handleError call
   String errorMessage = '';
   int errorPosition = 0;
 
@@ -167,13 +222,12 @@ class ScriptState {
   double GCWizardScript_LON = 0.0;
 
   ScriptState({LatLng? coords}) {
-    // Initialize for new program run.
     scriptIndex = 0;
     forStack = datastack.Stack<_GCWizardScriptClassForLoopInfo>();
     gosubStack = datastack.Stack<int>();
     repeatStack = datastack.Stack<int>();
     whileStack = datastack.Stack<int>();
-    variables = {}; //SCIENCE_CONST;
+    variables = {};
     STDOUT = '';
 
     randomNumber = 0.0;

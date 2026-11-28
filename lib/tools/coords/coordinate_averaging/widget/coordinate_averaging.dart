@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/permissions/user_location.dart';
 import 'package:gc_wizard/application/theme/fixed_colors.dart';
@@ -11,177 +10,92 @@ import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.d
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/default_coord_getter.dart';
 import 'package:gc_wizard/tools/coords/_common/widget/coordinate_text_formatter.dart';
-import 'package:gc_wizard/tools/coords/distance_and_bearing/logic/distance_and_bearing.dart';
-import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
+import 'package:gc_wizard/tools/coords/coordinate_averaging/logic/coordinate_averaging.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
+import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/logic/default_units_getter.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/logic/length.dart';
 import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:location/location.dart';
+import 'package:material_ui/material_ui.dart';
 
 class CoordinateAveraging extends StatefulWidget {
   const CoordinateAveraging({super.key});
 
   @override
-  _CoordinateAveragingState createState() => _CoordinateAveragingState();
+  State<CoordinateAveraging> createState() => _CoordinateAveragingState();
 }
 
 class _CoordinateAveragingState extends State<CoordinateAveraging> {
-  bool? _currentLocationPermissionGranted;
-  StreamSubscription<LocationData>? _locationSubscription;
+  final CoordinateAveragingLogic _logic = CoordinateAveragingLogic();
+
   final Location _currentLocation = Location();
 
-  final Length _DEFAULT_LENGTH_UNIT = defaultLengthUnit;
+  StreamSubscription<LocationData>? _locationSubscription;
 
-  var _isMeasuring = false;
+  bool? _currentLocationPermissionGranted;
+  bool _isMeasuring = false;
 
-  late List<_AveragedLocation> _averagedLocations;
-  late List<_MeasuredLocation> _measuredValues;
-  late double averageAccuracy;
-  late double weightedLatSum;
-  late double weightedLonSum;
-  late double invertedAccuracySum;
-  late double distanceFromAverageCoordsSum;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _clearMeasurements();
-  }
+  final Length _defaultLengthUnit = defaultLengthUnit;
 
   @override
   void dispose() {
     _cancelLocationSubscription();
-
     super.dispose();
   }
 
-  void _clearMeasurements() {
-    _averagedLocations = [];
-    _measuredValues = [];
-
-    averageAccuracy = 0.0;
-    weightedLatSum = 0.0;
-    weightedLonSum = 0.0;
-    invertedAccuracySum = 0.0;
-    distanceFromAverageCoordsSum = 0.0;
-  }
-
   void _cancelLocationSubscription() {
-    if (_locationSubscription != null) {
-      _locationSubscription!.cancel();
-      _locationSubscription = null;
-
-      _isMeasuring = false;
-    }
+    _locationSubscription?.cancel();
+    _locationSubscription = null;
+    _isMeasuring = false;
   }
 
   String _formatLength(double value) {
-    return NumberFormat('0.00').format(_DEFAULT_LENGTH_UNIT.fromMeter(value)) + ' ' + _DEFAULT_LENGTH_UNIT.symbol;
+    return '${NumberFormat('0.00').format(_defaultLengthUnit.fromMeter(value))} '
+        '${_defaultLengthUnit.symbol}';
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        GCWButton(
-          text: _isMeasuring ? i18n(context, 'coords_averaging_stop') : i18n(context, 'coords_averaging_start'),
-          onPressed: () {
-            setState(() {
-              if (_currentLocationPermissionGranted == null) {
-                checkLocationPermission(_currentLocation).then((value) {
-                  _currentLocationPermissionGranted = value;
-                  _toggleLocationListening();
-                });
-              } else {
-                _toggleLocationListening();
-              }
-            });
-          },
-        ),
-        GCWDefaultOutput(
-          trailing: _averagedLocations.isNotEmpty
-              ? GCWIconButton(
-                  icon: Icons.my_location,
-                  size: IconButtonSize.SMALL,
-                  onPressed: () {
-                    var mapPoints = _measuredValues.map((measured) {
-                      return GCWMapPoint(
-                          point: measured.coord,
-                          color: COLOR_MAP_POINT,
-                          isEditable: false,
-                          isVisible: true,
-                          markerText: i18n(context, 'coords_averaging_measurepoint'),
-                          circle: GCWMapCircle(
-                              centerPoint: measured.coord, radius: measured.accuracy, color: COLOR_MAP_POINT));
-                    }).toList();
+  Future<void> _startStopMeasurement() async {
+    if (_currentLocationPermissionGranted == null) {
+      final permissionGranted = await checkLocationPermission(_currentLocation);
 
-                    mapPoints.add(GCWMapPoint(
-                        point: _averagedLocations.last.coord,
-                        color: COLOR_MAP_CALCULATEDPOINT,
-                        isEditable: false,
-                        isVisible: true,
-                        markerText: i18n(context, 'coords_averaging_averaged'),
-                        circle: GCWMapCircle(
-                            centerPoint: _averagedLocations.last.coord,
-                            radius: _averagedLocations.last.accuracy,
-                            color: COLOR_MAP_CALCULATEDPOINT)));
+      if (!mounted) return;
 
-                    openInMap(context, mapPoints);
-                  })
-              : Container(),
-          child: GCWColumnedMultilineOutput(
-            data: [
-                  <Object?>[
-                    null,
-                    i18n(context, 'coords_averaging_averagedcoordinate', parameters: [_averagedLocations.length]),
-                    i18n(context, 'coords_averaging_calculatedaccuracy')
-                  ]
-                ] +
-                _averagedLocations
-                    .asMap()
-                    .map((index, location) {
-                      var coord = formatCoordOutput(location.coord, defaultCoordinateFormat, defaultEllipsoid);
-                      var accuracy = _formatLength(location.accuracy);
+      _currentLocationPermissionGranted = permissionGranted;
+    }
 
-                      return MapEntry(index, [index + 1, coord, accuracy]);
-                    })
-                    .values
-                    .toList()
-                    .reversed
-                    .toList(),
-            flexValues: const [1, 6, 4],
-            copyColumn: 1,
-            hasHeader: true,
-          ),
-        ),
-      ],
-    );
+    _toggleLocationListening();
   }
 
   void _toggleLocationListening() {
     if (_currentLocationPermissionGranted == false) {
-      showSnackBar(i18n(context, 'coords_common_location_permissiondenied'), context);
+      showSnackBar(
+        i18n(context, 'coords_common_location_permissiondenied'),
+        context,
+      );
       return;
     }
 
     if (_locationSubscription == null) {
-      _locationSubscription = _currentLocation.onLocationChanged.handleError((error) {
-        _cancelLocationSubscription();
-      }).listen((LocationData currentLocation) {
-        setState(() {
-          _addAveragedLocation(currentLocation);
-        });
-      });
+      _locationSubscription = _currentLocation.onLocationChanged
+          .listen(
+        _onLocationChanged,
+        onError: (error) {
+          if (!mounted) return;
+
+          setState(() {
+            _cancelLocationSubscription();
+          });
+        },
+      );
 
       _locationSubscription!.pause();
     }
 
     setState(() {
       if (_locationSubscription!.isPaused) {
-        _clearMeasurements();
+        _logic.clear();
         _isMeasuring = true;
         _locationSubscription!.resume();
       } else {
@@ -190,62 +104,107 @@ class _CoordinateAveragingState extends State<CoordinateAveraging> {
     });
   }
 
-  /*
-   * Ported from:
-   * https://github.com/davidvavra/GPS-Averaging/blob/master/app/src/main/java/org/destil/gpsaveraging/measure/Measurements.java
-   * *
-   * Copyright 2015 David Vávra
-   *
-   * Licensed under the Apache License, Version 2.0 (the "License");
-   * you may not use this file except in compliance with the License.
-   * You may obtain a copy of the License at
-   *
-   *     http://www.apache.org/licenses/LICENSE-2.0
-   *
-   * Unless required by applicable law or agreed to in writing, software
-   * distributed under the License is distributed on an "AS IS" BASIS,
-   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   * See the License for the specific language governing permissions and
-   * limitations under the License.
-   */
-  //TODO Extract logic from widget
-  void _addAveragedLocation(LocationData location) {
-    if (location.accuracy == null || location.latitude == null || location.longitude == null) return;
+  void _onLocationChanged(LocationData location) {
+    if (!mounted) return;
 
-    _measuredValues.add(_MeasuredLocation(LatLng(location.latitude!, location.longitude!), location.accuracy!));
+    final coord = LatLng(
+      location.latitude,
+      location.longitude,
+    );
 
-    final double invertedAccuracy = 1 / (location.accuracy! == 0 ? 1 : location.accuracy!);
-    weightedLatSum += location.latitude! * invertedAccuracy;
-    weightedLonSum += location.longitude! * invertedAccuracy;
-    invertedAccuracySum += invertedAccuracy;
-
-    // calculating average coordinates (weighted by accuracy) and altitude
-    var averagedCoord = LatLng(weightedLatSum / invertedAccuracySum, weightedLonSum / invertedAccuracySum);
-
-    // calculating accuracy improved by averaging
-    double distance =
-        distanceBearing(LatLng(location.latitude!, location.longitude!), averagedCoord, defaultEllipsoid).distance;
-    if (distance == 0) {
-      distance = (location.accuracy! == 0 ? 2 : location.accuracy!);
-    }
-
-    distanceFromAverageCoordsSum += distance;
-    averageAccuracy = distanceFromAverageCoordsSum / (_averagedLocations.length + 1);
-
-    _averagedLocations.add(_AveragedLocation(averagedCoord, averageAccuracy));
+    setState(() {
+      _logic.addMeasurement(coord, location.accuracy);
+    });
   }
-}
 
-class _AveragedLocation {
-  LatLng coord;
-  double accuracy;
+  void _openMap() {
+    final mapPoints = _logic.measuredValues.map((measured) {
+      return GCWMapPoint(
+        point: measured.coord,
+        color: COLOR_MAP_POINT,
+        isEditable: false,
+        isVisible: true,
+        markerText: i18n(context, 'coords_averaging_measurepoint'),
+        circle: GCWMapCircle(
+          centerPoint: measured.coord,
+          radius: measured.accuracy,
+          color: COLOR_MAP_POINT,
+        ),
+      );
+    }).toList();
 
-  _AveragedLocation(this.coord, this.accuracy);
-}
+    final averaged = _logic.averagedLocations.last;
 
-class _MeasuredLocation {
-  LatLng coord;
-  double accuracy;
+    mapPoints.add(
+      GCWMapPoint(
+        point: averaged.coord,
+        color: COLOR_MAP_CALCULATEDPOINT,
+        isEditable: false,
+        isVisible: true,
+        markerText: i18n(context, 'coords_averaging_averaged'),
+        circle: GCWMapCircle(
+          centerPoint: averaged.coord,
+          radius: averaged.accuracy,
+          color: COLOR_MAP_CALCULATEDPOINT,
+        ),
+      ),
+    );
 
-  _MeasuredLocation(this.coord, this.accuracy);
+    openInMap(context, mapPoints);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final averagedLocations = _logic.averagedLocations;
+
+    return Column(
+      children: <Widget>[
+        GCWButton(
+          text: _isMeasuring
+              ? i18n(context, 'coords_averaging_stop')
+              : i18n(context, 'coords_averaging_start'),
+          onPressed: _startStopMeasurement,
+        ),
+        GCWDefaultOutput(
+          trailing: _logic.hasMeasurements
+              ? GCWIconButton(
+            icon: Icons.my_location,
+            size: IconButtonSize.SMALL,
+            onPressed: _openMap,
+          )
+              : Container(),
+          child: GCWColumnedMultilineOutput(
+            data: [
+              <Object?>[
+                null,
+                i18n(
+                  context,
+                  'coords_averaging_averagedcoordinate',
+                  parameters: [averagedLocations.length],
+                ),
+                i18n(context, 'coords_averaging_calculatedaccuracy'),
+              ],
+              ...averagedLocations.asMap().entries.map((entry) {
+                final index = entry.key;
+                final location = entry.value;
+
+                final coord = formatCoordOutput(
+                  location.coord,
+                  defaultCoordinateFormat,
+                  defaultEllipsoid,
+                );
+
+                final accuracy = _formatLength(location.accuracy);
+
+                return [index + 1, coord, accuracy];
+              }).toList().reversed,
+            ],
+            flexValues: const [1, 6, 4],
+            copyColumn: 1,
+            hasHeader: true,
+          ),
+        ),
+      ],
+    );
+  }
 }

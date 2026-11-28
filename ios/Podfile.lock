@@ -1,15 +1,7 @@
 PODS:
   - ATBarSDK (1.4.1)
-  - file_picker_writable (0.0.1):
-    - Flutter
   - Flutter (1.0.0)
-  - flutter_dtmf (1.0.1):
-    - Flutter
-  - flutter_midi_engine (0.1.0):
-    - Flutter
-  - location (0.0.1):
-    - Flutter
-  - permission_handler_apple (9.3.0):
+  - flutter_midi_engine (0.2.0):
     - Flutter
   - r_scan (0.0.1):
     - ATBarSDK (~> 1.4.1)
@@ -26,12 +18,8 @@ PODS:
   - ZXingObjC/All (3.6.9)
 
 DEPENDENCIES:
-  - file_picker_writable (from `.symlinks/plugins/file_picker_writable/ios`)
   - Flutter (from `Flutter`)
-  - flutter_dtmf (from `.symlinks/plugins/flutter_dtmf/ios`)
   - flutter_midi_engine (from `.symlinks/plugins/flutter_midi_engine/ios`)
-  - location (from `.symlinks/plugins/location/ios`)
-  - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
   - r_scan (from `.symlinks/plugins/r_scan/ios`)
   - unrar_file (from `.symlinks/plugins/unrar_file/ios`)
 
@@ -42,18 +30,10 @@ SPEC REPOS:
     - ZXingObjC
 
 EXTERNAL SOURCES:
-  file_picker_writable:
-    :path: ".symlinks/plugins/file_picker_writable/ios"
   Flutter:
     :path: Flutter
-  flutter_dtmf:
-    :path: ".symlinks/plugins/flutter_dtmf/ios"
   flutter_midi_engine:
     :path: ".symlinks/plugins/flutter_midi_engine/ios"
-  location:
-    :path: ".symlinks/plugins/location/ios"
-  permission_handler_apple:
-    :path: ".symlinks/plugins/permission_handler_apple/ios"
   r_scan:
     :path: ".symlinks/plugins/r_scan/ios"
   unrar_file:
@@ -61,17 +41,13 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   ATBarSDK: b6aa2b6a120ac7d6b1ff041bd60b9edde6bb17c4
-  file_picker_writable: 70780ff58c76ff7cffb3fc8cbfaeaa219dc1a062
-  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  flutter_dtmf: d86aaec3002a172abba756dc179aaf786bb82215
-  flutter_midi_engine: 7e1b96750e479b26a235e9a80f1209e74f343764
-  location: d5cf8598915965547c3f36761ae9cc4f4e87d22e
-  permission_handler_apple: 9878588469a2b0d0fc1e048d9f43605f92e6cec2
-  r_scan: 5672d9b68f8cece3835895a6aaab12047acf65bd
-  unrar_file: ead248ffb2e777cb67f083bc1bb1fb45d4157dbd
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  flutter_midi_engine: 8122c8473965079c424be582bbf7a5d89d600390
+  r_scan: e6cbba58f599400adb718f8da1245e4e6a9f8ec6
+  unrar_file: f681dc2c7ea839fe0e7eccbd08d009d801e171cb
   UnrarKit: 62f535c7a34ec52d2514b9b148f33dcfa9a9dc39
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: ed651ab8c4d8a5b6b485f3e90ada8161828fa373
+PODFILE CHECKSUM: 40617a9bdcb78fd8cf5afd3ba0ece50a522298c6
 
 COCOAPODS: 1.16.2

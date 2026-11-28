@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/apparent_temperature_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/astronomy_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/babylon_numbers_selection.dart';
@@ -85,6 +85,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/number_seque
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_taxicab_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_weirdnumbers_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/numeral_words_selection.dart';
+import 'package:gc_wizard/application/category_views/selector_lists/pau_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/periodic_table_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/phi_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/pi_selection.dart';
@@ -105,6 +106,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/sqrt2_select
 import 'package:gc_wizard/application/category_views/selector_lists/sqrt3_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/sqrt5_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/symbol_table_selection.dart';
+import 'package:gc_wizard/application/category_views/selector_lists/tau_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/telegraph_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/teletypewriter_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/toki_pona_selection.dart';
@@ -276,6 +278,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/polybios/widget/polybios.da
 import 'package:gc_wizard/tools/crypto_and_encodings/porta/widget/porta.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/predator/widget/predator.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/protocolbuffer/widget/protocolbuffer.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/punycode/widget/punycode.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/rabbit/widget/rabbit.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/ragbaby/widget/ragbaby.dart';
@@ -320,6 +323,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/zamonian_numbers/widget/zam
 import 'package:gc_wizard/tools/formula_solver/widget/formula_solver_formulagroups.dart';
 import 'package:gc_wizard/tools/games/bowling/widget/bowling.dart';
 import 'package:gc_wizard/tools/games/catan/widget/catan.dart';
+import 'package:gc_wizard/tools/games/dicenets/widget/dicenets.dart';
 import 'package:gc_wizard/tools/games/game_of_life/widget/game_of_life.dart';
 import 'package:gc_wizard/tools/games/logical_supporter/widget/logical_supporter.dart';
 import 'package:gc_wizard/tools/games/nonogram/widget/nonogram_solver.dart';
@@ -328,6 +332,7 @@ import 'package:gc_wizard/tools/games/scrabble/widget/scrabble.dart';
 import 'package:gc_wizard/tools/games/scrabble/widget/scrabble_overview.dart';
 import 'package:gc_wizard/tools/games/sudoku/widget/sudoku_solver.dart';
 import 'package:gc_wizard/tools/games/tower_of_hanoi/widget/tower_of_hanoi.dart';
+import 'package:gc_wizard/tools/games/tridoku/widget/tridoku_solver.dart';
 import 'package:gc_wizard/tools/games/verbal_arithmetic/widget/verbal_arithmetic.dart';
 import 'package:gc_wizard/tools/games/word_search/widget/word_search.dart';
 import 'package:gc_wizard/tools/games/wordoku/widget/wordoku_solver.dart';
@@ -356,6 +361,7 @@ import 'package:gc_wizard/tools/images_and_files/hidden_data/widget/hidden_data.
 import 'package:gc_wizard/tools/images_and_files/image_colorcorrections/widget/image_colorcorrections.dart';
 import 'package:gc_wizard/tools/images_and_files/image_flip_rotate/widget/image_flip_rotate.dart';
 import 'package:gc_wizard/tools/images_and_files/image_stretch_shrink/widget/image_stretch_shrink.dart';
+import 'package:gc_wizard/tools/images_and_files/jabcode/widget/jab_code.dart';
 import 'package:gc_wizard/tools/images_and_files/magic_eye_solver/widget/magic_eye_solver.dart';
 import 'package:gc_wizard/tools/images_and_files/qr_code/widget/qr_code.dart';
 import 'package:gc_wizard/tools/images_and_files/stegano/widget/stegano.dart';
@@ -440,16 +446,20 @@ import 'package:gc_wizard/tools/science_and_technology/ip_address/widget/ip_addr
 import 'package:gc_wizard/tools/science_and_technology/ip_address/widget/ip_address_minimumsubnet.dart';
 import 'package:gc_wizard/tools/science_and_technology/ip_codes/widget/ip_codes.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/e/widget/e.dart';
+import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/pau/widget/pau.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/phi/widget/phi.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/pi/widget/pi.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/silver_ratio/widget/silver_ratio.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt2/widget/sqrt2.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt3/widget/sqrt3.dart';
 import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/sqrt5/widget/sqrt5.dart';
+import 'package:gc_wizard/tools/science_and_technology/irrational_numbers/tau/widget/tau.dart';
 import 'package:gc_wizard/tools/science_and_technology/kaprekar/widget/kaprekar.dart';
 import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_layout/widget/keyboard_layout.dart';
 import 'package:gc_wizard/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart';
 import 'package:gc_wizard/tools/science_and_technology/lcm/widget/lcm.dart';
+import 'package:gc_wizard/tools/science_and_technology/lueneburg_calculation_table/widget/lueneburg_calculation_table.dart';
+import 'package:gc_wizard/tools/science_and_technology/machine_identification_code/widget/machine_identification_code.dart';
 import 'package:gc_wizard/tools/science_and_technology/mathematical_constants/widget/mathematical_constants.dart';
 import 'package:gc_wizard/tools/science_and_technology/maya_calendar/widget/maya_calendar.dart';
 import 'package:gc_wizard/tools/science_and_technology/midi/midi_coding/widget/midi_coding.dart';
@@ -601,7 +611,7 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
       'alcoholmass',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(tool: const ALGOL(), id: 'algol', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
@@ -616,7 +626,7 @@ void initializeRegistry(BuildContext context) {
       'av',
       'buchstabenwerte',
       'bww'
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(tool: const Amsco(), id: 'amsco', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -631,7 +641,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'animated_images',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const AnimatedImageMorseCode(),
         id: 'animated_image_morse_code',
@@ -643,7 +653,7 @@ void initializeRegistry(BuildContext context) {
           'animated_images_morse_code',
           'animated_images',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const ApparentTemperatureSelection(),
         id: 'apparenttemperature_selection',
@@ -708,7 +718,7 @@ void initializeRegistry(BuildContext context) {
           title:
               'Polygraphiae libri sex, Ioannis Trithemii abbatis Peapolitani, quondam Spanheimensis, ad Maximilianum Caesarem',
           sourceUrl:
-              'https://www.loc.gov/resource/rbc0001.2009fabyan12345/?r=-0.956,-0.016,2.912,1.143,0')
+              'https://web.archive.org/web/20261017122804/https://www.loc.gov/resource/rbc.2009fabyan12345/')
     ]),
     GCWTool(
         tool: const BabylonNumbersSelection(),
@@ -754,7 +764,7 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'battleship',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const BloodAlcoholContent(),
         id: 'bloodalcoholcontent',
@@ -765,7 +775,7 @@ void initializeRegistry(BuildContext context) {
           'alcoholmass',
           'bloodalcoholcontent',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const BrailleSelection(),
         id: 'braille_selection',
@@ -809,12 +819,12 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'bookcipher',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(tool: const Bowling(), id: 'bowling', categories: const [
       ToolCategory.GAMES
     ], searchKeys: const [
       'bowling',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const BundeswehrTalkingBoardSelection(),
         id: 'bundeswehr_talkingboard_selection',
@@ -893,7 +903,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'complexnumbers',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const CompoundInterest(),
         id: 'compoundinterest',
@@ -903,7 +913,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'compoundinterest',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const CoordsSelection(),
         id: 'coords_selection',
@@ -939,6 +949,21 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
       'decabit',
+    ]),
+    GCWTool(tool: const DiceNets(), id: 'dicenets', categories: const [
+      ToolCategory.GAMES
+    ], searchKeys: const [
+      'dicenets'
+    ], licenses: [
+      ToolLicenseOnlineArticle(
+        context: context,
+        author: 'en.wikipedia.org and contributors',
+        title: 'Dice: Arrangement',
+        sourceUrl:
+          'https://web.archive.org/web/20261112170109/https://en.wikipedia.org/wiki/Dice#Arrangement#Arrangement',
+        licenseUrl:
+          'https://en.wikipedia.org/w/index.php?title=Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License&oldid=1162946924',
+      )
     ]),
     GCWTool(tool: const Divisor(), id: 'divisor', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
@@ -1051,7 +1076,7 @@ void initializeRegistry(BuildContext context) {
       searchKeys: const [
         'exif',
       ],
-      licenses: const [],
+      licenses: [],
     ),
     GCWTool(
         tool: FormulaSolverFormulaGroups(),
@@ -1059,7 +1084,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'formulasolver',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
       tool: const Fox(),
       id: 'fox',
@@ -1111,9 +1136,9 @@ void initializeRegistry(BuildContext context) {
           title: 'Game of Life pattern generator and tools',
           licenseType: ToolLicenseType.MIT,
           licenseUrl:
-              'https://github.com/tlrobinson/life-gen/commit/005f5cca4a10ab5884983755ddafab2617a90188',
+              'https://web.archive.org/web/20261017123440/https://github.com/tlrobinson/life-gen/commit/005f5cca4a10ab5884983755ddafab2617a90188',
           sourceUrl:
-              'https://github.com/tlrobinson/life-gen/'),
+              'https://web.archive.org/web/20261017123201/https://github.com/tlrobinson/life-gen/'),
       ToolLicenseCodeLibrary(
           context: context,
           author: 'NovaCrypto',
@@ -1161,7 +1186,7 @@ void initializeRegistry(BuildContext context) {
         licenseType: ToolLicenseType.FREE_TO_USE,
         licenseUrl:
             'https://web.archive.org/web/20240725231749/https://geohashing.site/index.php?title=Dow_Jones_Industrial_Average&type=revision&diff=21062&oldid=21061',
-        sourceUrl: 'http://geo.crox.net/djia',
+        sourceUrl: 'https://web.archive.org/web/20261017123616/http://geo.crox.net/djia',
       ),
     ]),
     GCWTool(tool: const Gray(), id: 'gray', categories: const [
@@ -1201,7 +1226,7 @@ void initializeRegistry(BuildContext context) {
           'music',
           'guitar',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const HashSelection(),
         id: 'hashes_selection',
@@ -1231,7 +1256,7 @@ void initializeRegistry(BuildContext context) {
           'hexadecimal',
           'hexstring2file',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(tool: const HexViewer(), id: 'hexviewer', categories: const [
       ToolCategory.IMAGES_AND_FILES
     ], searchKeys: const [
@@ -1248,7 +1273,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'hiddendata',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(tool: const Hill(), id: 'hill', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -1326,7 +1351,7 @@ void initializeRegistry(BuildContext context) {
           'color',
           'image_colorcorrections',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const ImageFlipRotate(),
         categories: const [ToolCategory.IMAGES_AND_FILES],
@@ -1335,7 +1360,7 @@ void initializeRegistry(BuildContext context) {
           'images',
           'image_fliprotate',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const ImageStretchShrink(),
         categories: const [ToolCategory.IMAGES_AND_FILES],
@@ -1344,7 +1369,7 @@ void initializeRegistry(BuildContext context) {
           'images',
           'image_stretchshrink',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const IPAddressSelection(),
         id: 'ipaddress_selection',
@@ -1355,6 +1380,18 @@ void initializeRegistry(BuildContext context) {
         id: 'ipcodes',
         categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
         searchKeys: const ['ipcodes']),
+    GCWTool(tool: const JabCode(), id: 'jab_code', isBeta: true,
+        categories: const [ToolCategory.IMAGES_AND_FILES],
+        searchKeys: const ['jabcode'],
+        licenses: [
+          ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Fraunhofer SIT',
+            title: 'jabcode',
+            licenseType: ToolLicenseType.MIT,
+            licenseUrl: 'https://web.archive.org/web/20260916222148/https://github.com/jabcode/jabcode/blob/master/LICENSE',
+            sourceUrl: 'https://web.archive.org/web/20260916222137/https://github.com/jabcode/jabcode'),
+        ]),
     GCWTool(
         tool: Juno(),
         id: 'juno',
@@ -1453,6 +1490,41 @@ void initializeRegistry(BuildContext context) {
           'games',
           'games_logicalsupporter',
         ]),
+    GCWTool(
+      tool: const LuenebuergCalculationTable(),
+      id: 'lueneburg_calculation_table',
+      categories: const [
+        ToolCategory.SCIENCE_AND_TECHNOLOGY
+      ],
+      searchKeys: const [
+        'lueneburg_calculation_table',
+        'roman_numbers'
+      ],
+      licenses: [
+        ToolLicenseOfflineArticle(
+          context: context,
+          author: 'Museum Lüneburg',
+          title: 'Münzrechentisch aus dem Lüneburger Rathaus',
+        )
+      ],
+    ),
+    GCWTool(
+      tool: const MachineIdentificationCode(),
+      id: 'machine_identification_code',
+      categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
+      searchKeys: const [
+        'machine_identification_code'
+      ],
+      licenses: [
+        ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Electronic Frontier Foundation',
+            title: 'DocuColor Tracking Dot Decoding Guide',
+            licenseType: ToolLicenseType.GPL2,
+            sourceUrl:
+            'https://web.archive.org/web/20260930190056/https://w2.eff.org/Privacy/printers/docucolor/'),
+      ],
+    ),
     GCWTool(
         tool: const MagicEyeSolver(),
         id: 'magic_eye',
@@ -1578,7 +1650,7 @@ void initializeRegistry(BuildContext context) {
       'music_notes',
       'piano',
       'midi',
-    ], licenses: const []
+    ], licenses: []
     ),
     GCWTool(
         tool: const MilesianNumberSystem(),
@@ -1605,13 +1677,13 @@ void initializeRegistry(BuildContext context) {
       'multidecoder',
     ], deeplinkAlias: const [
       'multitool'
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const MusicNotes(),
         id: 'music_notes',
         categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
         searchKeys: const ['music', 'music_notes'],
-        licenses: const []),
+        licenses: []),
     GCWTool(tool: const Navajo(), id: 'navajo', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -1749,6 +1821,15 @@ void initializeRegistry(BuildContext context) {
     ], searchKeys: const [
       'paperformat',
     ]),
+    GCWTool(tool: const PauSelection(), id: 'pau_selection', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'pau',
+      'irrationalnumbers',
+    ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
     GCWTool(
         tool: const PeriodicTableSelection(),
         id: 'periodictable_selection',
@@ -1770,21 +1851,6 @@ void initializeRegistry(BuildContext context) {
       'music',
       'music_notes',
       'piano',
-    ]),
-    GCWTool(tool: const Postcode(), id: 'postcode', categories: const [
-      ToolCategory.SCIENCE_AND_TECHNOLOGY
-    ], searchKeys: const [
-      'postcode',
-      'barcodes',
-      'symbol_postcode01247',
-      'symbol_postcode8421',
-      'binary'
-    ], licenses: [
-      ToolLicenseOnlineArticle(
-          context: context,
-          author: 'de.wikipedia.org and contributors',
-          title: 'Zielcode',
-          sourceUrl: 'https://de.wikipedia.org/w/index.php?title=Zielcode&oldid=246247471')
     ]),
     GCWTool(tool: const PiSelection(), id: 'pi_selection', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
@@ -1840,6 +1906,21 @@ void initializeRegistry(BuildContext context) {
         day: 24,
       )
     ]),
+    GCWTool(tool: const Postcode(), id: 'postcode', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'postcode',
+      'barcodes',
+      'symbol_postcode01247',
+      'symbol_postcode8421',
+      'binary'
+    ], licenses: [
+      ToolLicenseOnlineArticle(
+          context: context,
+          author: 'de.wikipedia.org and contributors',
+          title: 'Zielcode',
+          sourceUrl: 'https://de.wikipedia.org/w/index.php?title=Zielcode&oldid=246247471')
+    ]),
     GCWTool(
         tool: const PredatorSelection(),
         id: 'predator_selection',
@@ -1873,7 +1954,17 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
       'projectiles',
-    ], licenses: const []),
+    ], licenses: []),
+    GCWTool(tool: const ProtocolBuffer(), id: 'protocolbuffer', categories: const [
+      ToolCategory.CRYPTOGRAPHY
+    ], searchKeys: const [
+      'protocolbuffer',
+    ], licenses: [ToolLicenseOnlineArticle(
+        context: context,
+        author: '',
+        title: 'Protocol Buffers Documentation',
+        sourceUrl: 'https://protobuf.dev/',)
+    ]),
     GCWTool(tool: const Punycode(), id: 'punycode', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -1891,7 +1982,7 @@ void initializeRegistry(BuildContext context) {
     ], searchKeys: const [
       'qrcode',
       'barcodes',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const QuadraticEquation(),
         id: 'quadratic_equation',
@@ -1901,7 +1992,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'quadraticequation',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(tool: const Rabbit(), id: 'rabbit', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -2025,7 +2116,7 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
       'solitaire',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const Sort(),
         id: 'sort',
@@ -2070,7 +2161,7 @@ void initializeRegistry(BuildContext context) {
       ToolCategory.IMAGES_AND_FILES
     ], searchKeys: const [
       'stegano',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const StraddlingCheckerboard(),
         id: 'straddlingcheckerboard',
@@ -2108,10 +2199,10 @@ void initializeRegistry(BuildContext context) {
               author: 'Jens Guballa (guballa.de)',
               title: 'SubstitutionBreaker',
               sourceUrl:
-                  'https://gitlab.com/guballa/SubstitutionBreaker/-/tree/93dcc269efbfe6c62c3a93a6ce66077d6ff335fb',
+                  'https://web.archive.org/web/20261017124009/https://gitlab.com/guballa/SubstitutionBreaker/-/tree/93dcc269efbfe6c62c3a93a6ce66077d6ff335fb',
               licenseType: ToolLicenseType.MIT,
               licenseUrl:
-                  'https://gitlab.com/guballa/SubstitutionBreaker/-/blob/93dcc269efbfe6c62c3a93a6ce66077d6ff335fb/LICENSE'),
+                  'https://web.archive.org/web/20261017124257/https://gitlab.com/guballa/SubstitutionBreaker/-/blob/93dcc269efbfe6c62c3a93a6ce66077d6ff335fb/LICENSE'),
         ]),
     GCWTool(tool: const SudokuSolver(), id: 'sudokusolver', categories: const [
       ToolCategory.GAMES
@@ -2145,6 +2236,12 @@ void initializeRegistry(BuildContext context) {
         id: 'tapir',
         categories: const [ToolCategory.CRYPTOGRAPHY],
         searchKeys: const ['tapir', 'numbers']),
+    GCWTool(tool: const TauSelection(), id: 'tau_selection', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'tau',
+      'irrationalnumbers',
+    ], licenses: [stl._toolLicenseTauOEIS],),
     GCWTool(
         tool: const TelegraphSelection(),
         id: 'telegraph_selection',
@@ -2175,7 +2272,7 @@ void initializeRegistry(BuildContext context) {
           'symbol_murraybaudot',
           'symbol_baudot'
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const TextAnalysis(),
         id: 'textanalysis',
@@ -2233,6 +2330,12 @@ void initializeRegistry(BuildContext context) {
                   'https://web.archive.org/web/20170504070744/https://www.sanfoundry.com/csharp-program-tower-of-hanoi/',
               licenseType: ToolLicenseType.FREE_TO_USE)
         ]),
+    GCWTool(tool: const TridokuSolver(), id: 'tridokusolver', categories: const [
+      ToolCategory.GAMES
+    ], searchKeys: const [
+      'games',
+      'games_tridokusolver',
+    ]),
     GCWTool(tool: const TTS(), id: 'tts', categories: const [
       ToolCategory.SCIENCE_AND_TECHNOLOGY
     ], searchKeys: const [
@@ -2303,7 +2406,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'unitconverter',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const UniversalProductCode(),
         id: 'universalproductcode',
@@ -2332,13 +2435,13 @@ void initializeRegistry(BuildContext context) {
         id: 'velocity_acceleration',
         categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
         searchKeys: const ['velocity_acceleration'],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const VerbalArithmetic(),
         id: 'verbal_arithmetic',
         categories: const [ToolCategory.GAMES],
         searchKeys: const ['verbal_arithmetic'],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const VanitySelection(),
         id: 'vanity_selection',
@@ -2360,7 +2463,7 @@ void initializeRegistry(BuildContext context) {
           'visualcryptography',
           'images'
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(tool: const WASD(), id: 'wasd', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [
@@ -2537,7 +2640,7 @@ void initializeRegistry(BuildContext context) {
             context: context,
             author: 'The International Astronomical Union',
             title: 'The Constellations',
-            sourceUrl: 'https://www.iau.org/public/themes/constellations/',
+            sourceUrl: 'https://web.archive.org/web/20260720063547/https://www.iau.org/IAU/Iau/science/What-we-do/The-Constellations.aspx#charts',
             licenseType: ToolLicenseType.CCBY4,
             licenseUseType: ToolLicenseUseType.COPY,
           ),
@@ -2551,7 +2654,7 @@ void initializeRegistry(BuildContext context) {
             context: context,
             author: 'The International Astronomical Union',
             title: 'The Constellations',
-            sourceUrl: 'https://www.iau.org/public/themes/constellations/',
+            sourceUrl: 'https://web.archive.org/web/20260720063547/https://www.iau.org/IAU/Iau/science/What-we-do/The-Constellations.aspx#charts',
             licenseType: ToolLicenseType.CCBY4,
             licenseUseType: ToolLicenseUseType.COPY,
           ),
@@ -2685,7 +2788,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'babylonian_numerals',
         ],
-        licenses: const []),
+        licenses: []),
 
     //BaconSelection **************************************************************************************************
     GCWTool(tool: const Bacon(), id: 'bacon', searchKeys: const [
@@ -2708,7 +2811,7 @@ void initializeRegistry(BuildContext context) {
       'base32',
     ], deeplinkAlias: const [
       'base32'
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
       tool: Base58(),
       id: 'base_base58',
@@ -2902,7 +3005,7 @@ void initializeRegistry(BuildContext context) {
     // Beaufort Selection *******************************************************************************************
     GCWTool(tool: const Beaufort(), id: 'beaufort', searchKeys: const [
       'beaufort',
-    ], licenses: const []),
+    ], licenses: []),
 
     // BundeswehrTalkingBoard Selection *******************************************************************************************
     GCWTool(
@@ -3108,7 +3211,7 @@ void initializeRegistry(BuildContext context) {
             author: 'https://opengtindb.org/',
             title: 'Open EAN/GTIN Database API',
             licenseType: ToolLicenseType.GFDL,
-            sourceUrl: 'https://opengtindb.org/api.php',
+            sourceUrl: 'https://web.archive.org/web/20261017124552/https://opengtindb.org/api.php',
           )
         ]),
     GCWTool(
@@ -3199,13 +3302,13 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'cistercian',
         ],
-        licenses: const []),
+        licenses: []),
 
     //ColorsSelection **********************************************************************************************
     GCWTool(tool: const ColorTool(), id: 'colors', searchKeys: const [
       'color',
       'colorpicker',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(
         tool: const RALColorCodes(),
         id: 'ralcolorcodes',
@@ -3226,6 +3329,16 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'color',
           'xkcd',
+        ], licenses: [
+          ToolLicenseOnlineArticle(
+            context: context,
+            author: 'Randall Munroe (xkcd.com)',
+            title: 'XKCD RGB Colors',
+            licenseType: ToolLicenseType.PUBLIC_DOMAIN,
+            licenseUrl:
+              'https://web.archive.org/web/20260101000112/https://creativecommons.org/publicdomain/zero/1.0/',
+            sourceUrl:
+              'https://web.archive.org/web/20260702175112/https://xkcd.com/color/rgb.txt'),
         ]),
 
     //CombinatoricsSelection ***************************************************************************************
@@ -3502,7 +3615,7 @@ void initializeRegistry(BuildContext context) {
         'formulasolver',
         'coordinates_variablecoordinateformulas',
       ],
-      licenses: const [],
+      licenses: [],
     ),
     GCWTool(
         tool: const DMMOffset(),
@@ -3550,7 +3663,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_centertwopoints',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const CentroidArithmeticMean(),
         id: 'coords_centroid',
@@ -3626,7 +3739,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_segmentline',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const SegmentBearings(),
         id: 'coords_segmentbearings',
@@ -3639,7 +3752,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_segmentbearing',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const CrossBearing(),
         id: 'coords_crossbearing',
@@ -3652,7 +3765,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_crossbearing',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const IntersectBearings(),
         id: 'coords_intersectbearings',
@@ -3744,7 +3857,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_antipodes',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const OrthogonalProjectionBearing(),
         id: 'coords_orthogonalprojection_bearing',
@@ -3780,7 +3893,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_intersection',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const Resection(),
         id: 'coords_resection',
@@ -3792,7 +3905,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_resection',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const EquilateralTriangle(),
         id: 'coords_equilateraltriangle',
@@ -3805,7 +3918,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_equilateraltriangle',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const WaypointProjectionRhumbline(),
         id: 'coords_rhumbline_projection',
@@ -3850,7 +3963,7 @@ void initializeRegistry(BuildContext context) {
           'coordinates',
           'coordinates_ellipsoidtransform',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const EllipsoidTrianglePointsSelection(),
         id: 'triangle_ellipsoid_selection',
@@ -3906,7 +4019,7 @@ void initializeRegistry(BuildContext context) {
           'symbol_flags',
           'countries_flags',
         ],
-        licenses: const []),
+        licenses: []),
 
     //CrossSumSelection *******************************************************************************************
 
@@ -3920,7 +4033,7 @@ void initializeRegistry(BuildContext context) {
           'crosssums',
           'crossumrange',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const IteratedCrossSumRange(),
         id: 'crosssum_range_iterated',
@@ -3993,7 +4106,7 @@ void initializeRegistry(BuildContext context) {
           'dates',
           'dates_day_of_the_year',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
       tool: const Calendar(),
       id: 'dates_calendar',
@@ -4022,11 +4135,11 @@ void initializeRegistry(BuildContext context) {
     GCWTool(tool: const ExcelTime(), id: 'excel_time', searchKeys: const [
       'dates',
       'excel_time',
-    ], licenses: const []),
+    ], licenses: []),
     GCWTool(tool: const UnixTime(), id: 'unix_time', searchKeys: const [
       'dates',
       'unix_time',
-    ], licenses: const []),
+    ], licenses: []),
 
     //DNASelection ************************************************************************************************
     GCWTool(
@@ -4315,7 +4428,7 @@ void initializeRegistry(BuildContext context) {
           author: 'Esolang, the esoteric programming languages wiki',
           title: 'Deadfish',
           sourceUrl:
-              'https://esolangs.org/w/index.php?title=Deadfish&oldid=133382'),
+              'https://web.archive.org/web/20261017124946/https://esolangs.org/w/index.php?title=Deadfish&oldid=133382'),
       ToolLicensePortedCode(
           context: context,
           author: 'Jonathan Todd Skinner',
@@ -4416,7 +4529,7 @@ void initializeRegistry(BuildContext context) {
           context: context,
           author: 'David Morgan-Mar',
           title: 'Ook!',
-          sourceUrl: 'https://www.dangermouse.net/esoteric/ook.html',
+          sourceUrl: 'https://web.archive.org/web/20261017125148/https://www.dangermouse.net/esoteric/ook.html',
           licenseType: ToolLicenseType.FREE_TO_USE),
     ]),
     GCWTool(tool: const Piet(), id: 'piet', isBeta: true, searchKeys: const [
@@ -5191,12 +5304,12 @@ void initializeRegistry(BuildContext context) {
     GCWTool(tool: const MayaCalendar(), id: 'mayacalendar', searchKeys: const [
       'calendar',
       'maya_calendar',
-    ], licenses: const []),
+    ], licenses: []),
 
     //MayaNumbers Selection **************************************************************************************
     GCWTool(tool: const MayaNumbers(), id: 'mayanumbers', searchKeys: const [
       'mayanumbers',
-    ], licenses: const []),
+    ], licenses: []),
 
     //Morse Selection ****************************************************************
     GCWTool(tool: Morse(), id: 'morse', searchKeys: const [
@@ -6766,6 +6879,41 @@ void initializeRegistry(BuildContext context) {
           'numbersequence_look_and_saynumbersselection'
         ]),
 
+    //PauSelection **********************************************************************************************
+    GCWTool(
+        tool: const PauNthDecimal(),
+        id: 'irrationalnumbers_nthdecimal',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'paunthdecimal',
+        ], licenses: [
+          stl._toolLicensePauXKCD,
+          stl._toolLicensePauSpektrum,
+        ]),
+    GCWTool(
+        tool: const PauDecimalRange(),
+        id: 'irrationalnumbers_decimalrange',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'paudecimalrange',
+        ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
+    GCWTool(
+        tool: const PauSearch(),
+        id: 'irrationalnumbers_search',
+        id_prefix: 'pau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'pausearch',
+        ], licenses: [
+      stl._toolLicensePauXKCD,
+      stl._toolLicensePauSpektrum,
+    ]),
+
     //PeriodicTableSelection ***************************************************************************************
     GCWTool(
         tool: const PeriodicTable(),
@@ -6818,7 +6966,7 @@ void initializeRegistry(BuildContext context) {
           'phisearch',
         ]),
 
-    //Pi Selection **********************************************************************************************
+    //PiSelection **********************************************************************************************
     GCWTool(
         tool: const PiNthDecimal(),
         id: 'irrationalnumbers_nthdecimal',
@@ -6847,7 +6995,7 @@ void initializeRegistry(BuildContext context) {
     //Predator Selection **************************************************************************************
     GCWTool(tool: const Predator(), id: 'predator', searchKeys: const [
       'predator',
-    ], licenses: const []),
+    ], licenses: []),
 
     //PrimesSelection **********************************************************************************************
     GCWTool(tool: const NthPrime(), id: 'primes_nthprime', searchKeys: const [
@@ -6939,7 +7087,7 @@ void initializeRegistry(BuildContext context) {
           'color',
           'resistor_colorcode',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const ResistorEIA96(),
         id: 'resistor_eia96',
@@ -6947,7 +7095,7 @@ void initializeRegistry(BuildContext context) {
           'resistor',
           'resistoreia96',
         ],
-        licenses: const []),
+        licenses: []),
 
     //RomanNumbersSelection **********************************************************************************************
     GCWTool(
@@ -7130,7 +7278,7 @@ void initializeRegistry(BuildContext context) {
           'segments',
           'segments_seven',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const FourteenSegments(),
         id: 'segmentdisplay_14segments',
@@ -7140,7 +7288,7 @@ void initializeRegistry(BuildContext context) {
           'segments',
           'segments_fourteen',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const SixteenSegments(),
         id: 'segmentdisplay_16segments',
@@ -7150,7 +7298,7 @@ void initializeRegistry(BuildContext context) {
           'segments',
           'segments_sixteen',
         ],
-        licenses: const []),
+        licenses: []),
 
     //Shadoks Selection ******************************************************************************************
     GCWTool(
@@ -7159,7 +7307,7 @@ void initializeRegistry(BuildContext context) {
         searchKeys: const [
           'shadoksnumbers',
         ],
-        licenses: const []),
+        licenses: []),
 
     //Silver Ratio Selection **********************************************************************************************
     GCWTool(
@@ -7288,7 +7436,7 @@ void initializeRegistry(BuildContext context) {
           'symbol',
           'symboltablesexamples',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const SymbolReplacer(),
         id: 'symbol_replacer',
@@ -7608,7 +7756,7 @@ void initializeRegistry(BuildContext context) {
           title: "Essai sur divers procédés d'expéditive française",
           year: 1815,
           sourceUrl:
-              "https://books.google.de/books?id=lkVzrUr1RvEC&q=essai+sur+divers+proc%C3%A9d%C3%A9s+d%27exp%C3%A9ditive+fran%C3%A7aise&pg=PA1&redir_esc=y#v=snippet&q=essai%20sur%20divers%20proc%C3%A9d%C3%A9s%20d'exp%C3%A9ditive%20fran%C3%A7aise&f=false")
+              "https://web.archive.org/web/20261017125437/https://books.google.de/books?id=lkVzrUr1RvEC&q=essai+sur+divers+proc%C3%A9d%C3%A9s+d%27exp%C3%A9ditive+fran%C3%A7aise&pg=PA1&redir_esc=y#v=snippet&q=essai%20sur%20divers%20proc%C3%A9d%C3%A9s%20d'exp%C3%A9ditive%20fran%C3%A7aise&f=false")
     ]),
     GCWSymbolTableTool(symbolKey: 'barcode39', symbolSearchStrings: const [
       'barcodes',
@@ -7716,7 +7864,7 @@ void initializeRegistry(BuildContext context) {
           author: 'New Order (https://www.youtube.com/watch?v=c1GxjzHm5us)',
           title: 'Song Blue Monday',
           sourceUrl:
-              'https://geocachen.be/geocaching/geocache-puzzels-oplossen/blue-monday-kleurencode/',
+              'https://web.archive.org/web/20261017130047/https://geocachen.be/geocaching/geocache-puzzels-oplossen/blue-monday-kleurencode/',
           licenseType: ToolLicenseType.FREE_TO_USE)
     ]),
     GCWSymbolTableTool(
@@ -7856,7 +8004,7 @@ void initializeRegistry(BuildContext context) {
           author: 'Museum für Post und Telekommunikation',
           title:
               'Kupferstich: Optischer Telegraf auf dem Louvre in Paris mit Zeichenalphabet',
-          sourceUrl: '',
+          sourceUrl: 'https://web.archive.org/web/20261017130424/https://onlinesammlung.museumsstiftung.de/detail/collection/f7655ae6-a0a2-47ba-8f6b-7f9fa0022e88',
           customComment: 'Inventarnummer 4.2012.446')
     ]),
     GCWSymbolTableTool(
@@ -7973,13 +8121,13 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'clocks_2_1', symbolSearchStrings: const [
       'symbol_clocks',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'clocks_2_2', symbolSearchStrings: const [
       'symbol_clocks',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'clocks_3', symbolSearchStrings: const [
       'symbol_clocks',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'codescript', symbolSearchStrings: const [
       'symbol_codescript',
     ], licenses: [
@@ -8023,7 +8171,7 @@ void initializeRegistry(BuildContext context) {
     GCWSymbolTableTool(symbolKey: 'color_code', symbolSearchStrings: const [
       'color',
       'symbol_color_code',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'color_honey', symbolSearchStrings: const [
       'color',
       'symbol_color_honey',
@@ -8438,7 +8586,7 @@ void initializeRegistry(BuildContext context) {
         ]),
     GCWSymbolTableTool(symbolKey: 'elia', symbolSearchStrings: const [
       'elia',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'enn_agrammaton', symbolSearchStrings: const [
       'symbol_trithemius',
       'symbol_enn_agrammaton'
@@ -8458,7 +8606,7 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'eternity_code', symbolSearchStrings: const [
       'symbol_eternity_code',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'eurythmy', symbolSearchStrings: const [
       'symbol_eurythmy',
     ], licenses: [
@@ -8904,6 +9052,21 @@ void initializeRegistry(BuildContext context) {
                   'https://web.archive.org/web/20240730050939/https://fontstruct.com/fontstructions/show/677781/gnommish_31',
               licenseType: ToolLicenseType.CCBYSA3)
         ]),
+    GCWSymbolTableTool(
+        symbolKey: 'gorn',
+        symbolSearchStrings: const [
+          'symbol_gorn',
+          'morse',
+        ],
+        licenses: [
+          ToolLicenseFont(
+              context: context,
+              author: 'Memory Alpha Fandom TV Community.',
+              title: 'Gorn',
+              sourceUrl:
+              'https://web.archive.org/web/20261017122144/https://memory-alpha.fandom.com/wiki/Gorn',
+              licenseType: ToolLicenseType.CCBYNC40)
+        ]),
     GCWSymbolTableTool(symbolKey: 'greek_numerals', symbolSearchStrings: const [
       'symbol_greek_numerals',
     ], licenses: [
@@ -8955,13 +9118,13 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'hazard', symbolSearchStrings: const [
       'symbol_hazard',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'hebrew', symbolSearchStrings: const [
       'symbol_hebrew',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'hebrew_v2', symbolSearchStrings: const [
       'symbol_hebrew_v2',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'hexahue', symbolSearchStrings: const [
       'color',
       'symbol_hexahue',
@@ -9146,7 +9309,7 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'icecodes', symbolSearchStrings: const [
       'icecodes',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'iching', symbolSearchStrings: const [
       'symbol_iching',
     ], licenses: [
@@ -9167,7 +9330,7 @@ void initializeRegistry(BuildContext context) {
           author: 'Berlin Version Font',
           title: 'Illuminati Dirigens Cipher',
           sourceUrl:
-              'https://fontmeme.com/fonts/illuminati-dirigens-cipher-berlin-version-font/',
+              'https://web.archive.org/web/20261017130711/https://fontmeme.com/fonts/illuminati-dirigens-cipher-berlin-version-font/',
           licenseType: ToolLicenseType.FREE_TO_USE)
     ]),
     GCWSymbolTableTool(symbolKey: 'interlac', symbolSearchStrings: const [
@@ -9296,7 +9459,7 @@ void initializeRegistry(BuildContext context) {
     GCWSymbolTableTool(
         symbolKey: 'ita2_1931',
         symbolSearchStrings: const ['ccitt', 'symbol_murray', 'teletypewriter'],
-        licenses: const []),
+        licenses: []),
     GCWSymbolTableTool(
         symbolKey: 'jacobite',
         symbolSearchStrings: const [
@@ -9318,7 +9481,7 @@ void initializeRegistry(BuildContext context) {
         symbolSearchStrings: const [
           'japanese_numerals',
         ],
-        licenses: const []),
+        licenses: []),
     GCWSymbolTableTool(symbolKey: 'kabouter_abc', symbolSearchStrings: const [
       'symbol_kabouter_abc',
     ], licenses: [
@@ -9440,7 +9603,7 @@ void initializeRegistry(BuildContext context) {
           context: context,
           author: 'Jérémie Dupuis',
           title: 'Pigpen Cipher Font',
-          sourceUrl: 'https://fontmeme.com/fonts/pigpen-cipher-font/',
+          sourceUrl: 'https://web.archive.org/web/20261017131110/https://fontmeme.com/fonts/pigpen-cipher-font/',
           licenseType: ToolLicenseType.FREE_TO_USE),
     ]),
     GCWSymbolTableTool(
@@ -9454,14 +9617,14 @@ void initializeRegistry(BuildContext context) {
               context: context,
               author: 'Leitz',
               title: 'Buchstabensignale',
-              sourceUrl: 'https://www.bueromarkt-ag.de/buchstabensignale.html',
+              sourceUrl: 'https://web.archive.org/web/20261017131320/https://www.bueromarkt-ag.de/buchstabensignale.html',
               licenseType: ToolLicenseType.FREE_TO_USE),
           ToolLicenseOnlineArticle(
               context: context,
               author: 'Leitz',
               title: 'Ziffernsignale',
               sourceUrl:
-                  'https://www.bueromarkt-ag.de/buchstabensignale,b-ziffernsignale.html',
+                  'https://web.archive.org/web/20261017131526/https://www.bueromarkt-ag.de/buchstabensignale,b-ziffernsignale.html',
               licenseType: ToolLicenseType.FREE_TO_USE),
         ]),
     GCWSymbolTableTool(symbolKey: 'linear_b', symbolSearchStrings: const [
@@ -9662,12 +9825,12 @@ void initializeRegistry(BuildContext context) {
           author: 'Trackah',
           title: 'Medieval Runes',
           sourceUrl:
-              'https://fontstruct.com/fontstructions/show/491366/medieval_runes',
+              'https://web.archive.org/web/20261017131657/https://fontstruct.com/fontstructions/show/491366/medieval_runes',
           licenseType: ToolLicenseType.CCBYSA3)
     ]),
     GCWSymbolTableTool(symbolKey: 'minimoys', symbolSearchStrings: const [
       'symbol_minimoys',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'moon', symbolSearchStrings: const [
       'symbol_moon',
     ], licenses: [
@@ -9753,7 +9916,7 @@ void initializeRegistry(BuildContext context) {
               author: 'Taliaferro Preston Shaffner',
               title:
                   'The Telegraph Manual: A Complete History and Description of the Semaphoric, Electri and Magnetic Telegraphs of Europe, Asia, Africa, and America, Ancient and Modern',
-              sourceUrl: '',
+              sourceUrl: 'https://archive.org/details/telegraphmanualc00shafrich/page/n3/mode/2up',
               year: 1859,
               publisher: 'Pudney & Russell',
               customComment: 'Chapter XII, Page 178')
@@ -9856,7 +10019,7 @@ void initializeRegistry(BuildContext context) {
           context: context,
           author: 'WC Fonts',
           title: 'WC Musica Bta Font',
-          sourceUrl: 'https://fontmeme.com/fonts/wc-musica-bta-font/',
+          sourceUrl: 'https://web.archive.org/web/20261017132035/https://fontmeme.com/fonts/wc-musica-bta-font/',
           licenseType: ToolLicenseType.FREE_TO_USE)
     ]),
     GCWSymbolTableTool(symbolKey: 'nazcaan', symbolSearchStrings: const [
@@ -9878,7 +10041,7 @@ void initializeRegistry(BuildContext context) {
           'symbol_signlanguage',
           'symbol_new_zealand_sign_language',
         ],
-        licenses: const []),
+        licenses: []),
     GCWSymbolTableTool(symbolKey: 'niessen', symbolSearchStrings: const [
       'symbol_signlanguage',
       'symbol_niessen',
@@ -10181,7 +10344,7 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'pleiadian', symbolSearchStrings: const [
       'symbol_pleiadian',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'pokemon_unown', symbolSearchStrings: const [
       'pokemon',
       'symbol_pokemon_unown',
@@ -10369,7 +10532,7 @@ void initializeRegistry(BuildContext context) {
         symbolSearchStrings: const [
           'symbol_ravkan_extended',
         ],
-        licenses: const []),
+        licenses: []),
     GCWSymbolTableTool(symbolKey: 'reality', symbolSearchStrings: const [
       'symbol_reality',
     ], licenses: [
@@ -10583,7 +10746,7 @@ void initializeRegistry(BuildContext context) {
     ]),
     GCWSymbolTableTool(symbolKey: 'shoes', symbolSearchStrings: const [
       'symbol_shoes',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'siemens', symbolSearchStrings: const [
       'symbol_siemens',
       'teletypewriter'
@@ -10625,7 +10788,7 @@ void initializeRegistry(BuildContext context) {
           context: context,
           author: 'Googe',
           title: 'Skullz',
-          sourceUrl: 'https://fontmeme.com/schriftarten/skullz-schriftart/',
+          sourceUrl: 'https://web.archive.org/web/20261017140102/https://fontmeme.com/fonts/skullz-font/',
           licenseType: ToolLicenseType.FREE_TO_USE)
     ]),
     GCWSymbolTableTool(symbolKey: 'slash_and_pipe', symbolSearchStrings: const [
@@ -10763,14 +10926,14 @@ void initializeRegistry(BuildContext context) {
           author: 'Taliaferro Preston Shaffner',
           title:
               'The Telegraph Manual: A Complete History and Description of the Semaphoric, Electri and Magnetic Telegraphs of Europe, Asia, Africa, and America, Ancient and Modern',
-          sourceUrl: '',
+          sourceUrl: 'https://archive.org/details/telegraphmanualc00shafrich/page/n3/mode/2up',
           year: 1859,
           publisher: 'Pudney & Russell',
           customComment: 'Chapter XII, Page 178')
     ]),
     GCWSymbolTableTool(symbolKey: 'stenography', symbolSearchStrings: const [
       'symbol_stenography',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'stippelcode', symbolSearchStrings: const [
       'symbol_stippelcode',
       'circle'
@@ -10818,6 +10981,38 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20150424085318/https://www.dafont.com/surf.font',
           licenseType: ToolLicenseType.FREE_TO_USE)
+    ]),
+    GCWSymbolTableTool(symbolKey: 'switch_keylock_groups', symbolSearchStrings: const [
+      'symbol_switch_keylock_groups', 'keyholes', 'railways',
+    ], licenses: [
+      ToolLicenseOfflineBook(
+          context: context,
+          author: 'Heinrich Warninghoff, Deutsche Bundesbahn',
+          title: 'Das mechanische Stellwerk',
+          publisher: 'Josef-Keller-Verlag',
+          year: 1972
+      ),
+      ToolLicenseOfflineArticle(
+          context: context,
+          author: 'Deutsche Bahn AG',
+          title: 'DB Ril 892.0225 Anhang 74'
+      )
+    ]),
+    GCWSymbolTableTool(symbolKey: 'switch_keylock_keys', symbolSearchStrings: const [
+      'symbol_switch_keylock_keys', 'keyholes', 'railways',
+    ], licenses: [
+      ToolLicenseOfflineBook(
+        context: context,
+        author: 'Heinrich Warninghoff, Deutsche Bundesbahn',
+        title: 'Das mechanische Stellwerk',
+        publisher: 'Josef-Keller-Verlag',
+        year: 1972
+      ),
+      ToolLicenseOfflineArticle(
+        context: context,
+        author: 'Deutsche Bahn AG',
+        title: 'DB Ril 892.0225 Anhang 73'
+      )
     ]),
     GCWSymbolTableTool(symbolKey: 'tae', symbolSearchStrings: const [
       'symbol_tae',
@@ -10894,7 +11089,7 @@ void initializeRegistry(BuildContext context) {
               author: 'Museumsstiftung Post und Kommunikation',
               title:
                   'Lithografie: "Deutsche Volks-Telegraphie" mit der Darstellung des Zeichensystem des optischen Telegrafen von Schmidt',
-              sourceUrl: 'https://sammlungen.museumsstiftung.de/',
+              sourceUrl: 'https://web.archive.org/web/20261017140521/https://onlinesammlung.museumsstiftung.de/detail/collection/a4b88130-b7b2-4619-8a08-2ca2cb620743',
               licenseType: ToolLicenseType.CCBYSA4,
               customComment: 'Inventarnummer 4.2012.518')
         ]),
@@ -10989,7 +11184,7 @@ void initializeRegistry(BuildContext context) {
         ]),
     GCWSymbolTableTool(symbolKey: 'terzi', symbolSearchStrings: const [
       'symbol_terzi',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(
         symbolKey: 'tetragrammatique_v1',
         symbolSearchStrings: const [
@@ -11433,7 +11628,7 @@ void initializeRegistry(BuildContext context) {
         ]),
     GCWSymbolTableTool(symbolKey: 'window', symbolSearchStrings: const [
       'window',
-    ], licenses: const []),
+    ], licenses: []),
     GCWSymbolTableTool(symbolKey: 'wingdings', symbolSearchStrings: const [
       'symbol_wingdings',
     ], licenses: [
@@ -11501,7 +11696,7 @@ void initializeRegistry(BuildContext context) {
             author: 'Tommy of Escondido',
             title: "StarWars Yavin 4 temple font",
             sourceUrl:
-            'https://www.oocities.org/timessquare/4965/swyavin4.zip',
+            'https://web.archive.org/web/20261017140850/https://www.oocities.org/timessquare/4965/swyavin4.zip',
             licenseType: ToolLicenseType.CHARITYWARE,
           )
         ]),
@@ -11621,6 +11816,32 @@ void initializeRegistry(BuildContext context) {
           licenseType: ToolLicenseType.CCBYSA4)
     ]),
 
+    //TauSelection **********************************************************************************************
+    GCWTool(
+        tool: const TauNthDecimal(),
+        id: 'irrationalnumbers_nthdecimal',
+        id_prefix: 'tau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'taunthdecimal',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+    GCWTool(
+        tool: const TauDecimalRange(),
+        id: 'irrationalnumbers_decimalrange',
+        id_prefix: 'pi_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'taudecimalrange',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+    GCWTool(
+        tool: const TauSearch(),
+        id: 'irrationalnumbers_search',
+        id_prefix: 'tau_',
+        searchKeys: const [
+          'irrationalnumbers',
+          'tausearch',
+        ], licenses: [stl._toolLicenseTauOEIS],),
+
     // TelegraphSelection *********************************************************************************************
     GCWTool(
         tool: const ChappeTelegraph(),
@@ -11629,7 +11850,7 @@ void initializeRegistry(BuildContext context) {
           'telegraph',
           'telegraph_chappe',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
       tool: const EdelcrantzTelegraph(),
       id: 'telegraph_edelcrantz',
@@ -11828,7 +12049,7 @@ void initializeRegistry(BuildContext context) {
               author: 'Taliaferro Preston Shaffner',
               title:
                   'The Telegraph Manual: A Complete History and Description of the Semaphoric, Electri and Magnetic Telegraphs of Europe, Asia, Africa, and America, Ancient and Modern',
-              sourceUrl: '',
+              sourceUrl: 'https://archive.org/details/telegraphmanualc00shafrich/page/n3/mode/2up',
               year: 1859,
               publisher: 'Pudney & Russell',
               customComment: 'Chapter XII, Page 178')
@@ -12040,7 +12261,7 @@ void initializeRegistry(BuildContext context) {
           'vanity',
           'vanitysingletap',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const VanityMultitap(),
         id: 'vanity_multitap',
@@ -12048,7 +12269,7 @@ void initializeRegistry(BuildContext context) {
           'vanity',
           'vanitymultitap',
         ],
-        licenses: const []),
+        licenses: []),
     GCWTool(
         tool: const VanityWordsList(),
         id: 'vanity_words_list',
@@ -12135,6 +12356,15 @@ void initializeRegistry(BuildContext context) {
           sourceUrl:
               'https://web.archive.org/web/20240722202351/https://github.com/WFoundation/WF.Compiler',
           licenseType: ToolLicenseType.GITHUB_DEFAULT),
+      ToolLicensePortedCode(
+          context: context,
+          author: 'Hans Wessels',
+          title: 'unluac',
+          //TODO save to webarchive
+          sourceUrl:
+          'https://web.archive.org/web/20261017122406/https://github.com/HansWessels/unluac',
+          licenseUrl: 'https://web.archive.org/web/20261017122525/https://github.com/HansWessels/unluac?tab=License-1-ov-file',
+          licenseType: ToolLicenseType.FREE_TO_USE),
     ]),
     //UrwigoHashBreaker already inserted in section "Hashes"
     GCWTool(

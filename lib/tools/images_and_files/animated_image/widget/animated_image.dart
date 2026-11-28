@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -249,6 +249,7 @@ class _AnimatedImageState extends State<AnimatedImage> {
       GCWOpenFile(
         key: Key('encode'),
         supportedFileTypes: SUPPORTED_IMAGE_TYPES,
+        multipleFiles: true,
         suppressGallery: false,
         onLoaded: (GCWFile? value) {
           if (value == null) {
@@ -462,14 +463,15 @@ Widget buildEncodeList(Function setState, List<MapEntry<int, int>> encodeDuratio
       rowIndex = encodeDurations.length;
     }
     while (textEditingController.length <= rowIndex) {
-      textEditingController.add(TextEditingController());
+      textEditingController.add(TextEditingController(text: text == '0' ? '' : (text ?? '')));
     }
 
-    if (text != null) {
-      textEditingController[rowIndex]!.text = text;
+    var controller = textEditingController[rowIndex]!;
+    if (text != null && controller.text.isEmpty && text != '0') {
+      controller.text = text;
     }
 
-    return textEditingController[rowIndex]!;
+    return controller;
   }
 
   List<GCWDropDownMenuItem<int>> _buildDropDownMenuItems(int index) {
@@ -533,16 +535,13 @@ Widget buildEncodeList(Function setState, List<MapEntry<int, int>> encodeDuratio
                 children: [
                   GCWIntegerTextField(
                     min: 0,
-                    controller:  _newEncodeEntry(index)
+                    controller: _newEncodeEntry(index)
                         ? _getTextEditingController(index, null)
                         : _getTextEditingController(index, encodeDurations[index].value.toString()),
                     onChanged: (IntegerText ret) {
-                      setState(() {
-                        if (!_newEncodeEntry(index)) {
-                          var entry = MapEntry<int, int>(encodeDurations[index].key, ret.value);
-                          encodeDurations[index] = entry;
-                        }
-                      });
+                      if (!_newEncodeEntry(index)) {
+                        encodeDurations[index] = MapEntry<int, int>(encodeDurations[index].key, ret.value);
+                      }
                     },
                   ),
                 ]
@@ -554,57 +553,42 @@ Widget buildEncodeList(Function setState, List<MapEntry<int, int>> encodeDuratio
             : Container(),
         singleEntry
           ? Container()
-          : Column(
-            children: [
-              GCWIconButton(
-                icon: Icons.remove,
-                onPressed: () {
-                  setState(() {
-                    if (index >= 0 && index < encodeDurations.length) {
-                      encodeDurations.removeAt(index);
-                      textEditingController.removeAt(index);
-                    }
-                  });
-                },
-              ),
-            ],
-          ),
+          : (_newEncodeEntry(index)
+              ? SizedBox(width: 40)
+              : Column(
+                  children: [
+                    GCWIconButton(
+                      icon: Icons.remove,
+                      onPressed: () {
+                        setState(() {
+                          if (!_newEncodeEntry(index)) {
+                            encodeDurations.removeAt(index);
+                            textEditingController.removeAt(index);
+                          }
+                        });
+                      },
+                    ),
+                  ],
+                )),
         singleEntry
             ? Container()
-            : Column(
-              children: [
-                GCWIconButton(
-                  icon: Icons.arrow_drop_up,
-                  onPressed: () {
-                    setState(() {
-                      if (index > 0) {
-                        var entry = encodeDurations.removeAt(index);
-                        encodeDurations.insert(index - 1, entry);
-                      }
-                    });
-                  },
-                ),
-                GCWIconButton(
-                  icon: Icons.arrow_drop_down,
-                  onPressed: () {
-                    setState(() {
-                      if (index>= 0 && index < encodeDurations.length - 1) {
-                        var entry = encodeDurations.removeAt(index);
-                        encodeDurations.insert(index + 1, entry);
-                      }
-                    });
-                  },
-                )
-              ],
-            ),
+            : (_newEncodeEntry(index)
+                ? SizedBox(width: 40)
+                : ReorderableDragStartListener(
+                    index: index,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        GCWIconButton(
+                          icon: Icons.drag_handle,
+                          onPressed: () {},
+                        ),
+                      ],
+                    ),
+                  )),
         Expanded(child: Container()),
       ],
     );
-  }
-
-  var rows = encodeDurations.mapIndexed((index, data) => _buildEncodeRowEntry(index)).toList();
-  if (!singleEntry || encodeDurations.isEmpty ) {
-    rows.add(Container(child: _buildEncodeRowEntry(-1)));
   }
 
   var headerStyle = gcwTextStyle().copyWith(fontWeight: FontWeight.bold);
@@ -624,18 +608,41 @@ Widget buildEncodeList(Function setState, List<MapEntry<int, int>> encodeDuratio
         Expanded(child: Container()),
       ]
   );
-  rows.insert(0, Container(child: header));
 
   var odd = true;
+  var rows = encodeDurations.asMap().entries.map((entry) {
+    var index = entry.key;
+    var data = entry.value;
+    var row = _buildEncodeRowEntry(index);
+    odd = !odd;
+    if (odd) {
+      return Container(key: ObjectKey(data), color: themeColors().outputListOddRows(), child: row);
+    } else {
+      return Container(key: ObjectKey(data), child: row);
+    }
+  }).toList();
+
+  Widget newEntryRow = _buildEncodeRowEntry(-1);
+
   return Column(
-      children: rows.map((row) {
-        odd = !odd;
-        if (odd) {
-          return Container(color: themeColors().outputListOddRows(), child: row);
-        } else {
-          return Container(child: row);
-        }
-      }).toList()
+    children: [
+      header,
+      ReorderableListView(
+        shrinkWrap: true,
+        buildDefaultDragHandles: false,
+        onReorderItem: (oldIndex, newIndex) {
+          setState(() {
+            var entry = encodeDurations.removeAt(oldIndex);
+            encodeDurations.insert(newIndex, entry);
+            var controller = textEditingController.removeAt(oldIndex);
+            textEditingController.insert(newIndex, controller);
+          });
+        },
+        children: rows,
+      ),
+      if (!singleEntry || encodeDurations.isEmpty)
+        Container(child: newEntryRow),
+    ],
   );
 }
 

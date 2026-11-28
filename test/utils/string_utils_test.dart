@@ -459,6 +459,30 @@ void main() {
     }
   });
 
+  group("StringUtils.countOccurences:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'text' : '', 'pattern': '', 'expectedOutput' : 0},
+      {'text' : 'abc', 'pattern': '', 'expectedOutput' : 0},
+      {'text' : '', 'pattern': 'a', 'expectedOutput' : 0},
+
+      {'text' : 'abc', 'pattern': 'a', 'expectedOutput' : 1},
+      {'text' : 'abaac', 'pattern': 'a', 'expectedOutput' : 3},
+      {'text' : 'abaac', 'pattern': 'A', 'expectedOutput' : 0},
+      {'text' : 'abaac', 'pattern': 'aa', 'expectedOutput' : 1},
+      {'text' : 'abaaac', 'pattern': 'aa', 'expectedOutput' : 1},
+      {'text' : 'abaaaac', 'pattern': 'aa', 'expectedOutput' : 2},
+      {'text' : 'abaaaabc', 'pattern': 'ab', 'expectedOutput' : 2},
+      {'text' : 'abaaaa bc', 'pattern': 'ab', 'expectedOutput' : 1},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('text: ${elem['text']}, pattern: ${elem['pattern']}', () {
+        var _actual = countOccurences(elem['text'] as String, elem['pattern'] as String);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
+
   group("StringUtils.toUpperCaseWithSZ:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'input' : '', 'expectedOutput' : ''},

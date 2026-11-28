@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/_common/gcw_package_info.dart';
 import 'package:gc_wizard/application/app_builder.dart';
 import 'package:gc_wizard/application/i18n/logic/app_language.dart';
@@ -47,11 +46,9 @@ class App extends StatelessWidget {
                 title: GCWPackageInfo.getInstance().appName,
                 supportedLocales: SUPPORTED_LOCALES.keys,
                 locale: model.appLocal,
-                localizationsDelegates: const [
+                localizationsDelegates: [
                   AppLocalizations.delegate,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
+                  ...GlobalMaterialLocalizations.delegates,
                 ],
                 theme: buildTheme(),
                 debugShowCheckedModeBanner: false,

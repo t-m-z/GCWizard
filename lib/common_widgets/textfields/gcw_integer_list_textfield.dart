@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
@@ -27,12 +27,12 @@ class _GCWIntegerListTextFieldState extends State<GCWIntegerListTextField> {
       hintText: widget.hintText,
       onChanged: (text) {
         setState(() {
-          var list = textToIntList(text);
+          var list = textToIntList(text, allowNegativeValues: true);
           widget.onChanged(IntegerListText(text, list));
         });
       },
       controller: widget.controller,
-      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9\s]'))],
+      inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[-0-9\s]'))],
     );
   }
 }

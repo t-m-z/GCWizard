@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart' as colllection;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/substitution/logic/substitution.dart';
 import 'package:gc_wizard/tools/science_and_technology/cross_sums/logic/crosstotals.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';

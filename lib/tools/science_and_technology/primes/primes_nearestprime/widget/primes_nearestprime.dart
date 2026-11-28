@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_multiple_output.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/tools/science_and_technology/primes/_common/logic/primes.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NearestPrime extends StatefulWidget {
   const NearestPrime({super.key});

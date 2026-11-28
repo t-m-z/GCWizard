@@ -2530,7 +2530,7 @@ double _solarEclipseObscuration(_Vector hm, _Vector lo) {
   // Find the fraction of the Sun's apparent disc area that is covered by the Moon.
   final obscuration = _discObscuration(sunRadius, moonRadius, sunMoonSeparation);
 
-  // HACK: In marginal cases, we need to clamp obscuration to less than 1.0.
+  //_HACK: In marginal cases, we need to clamp obscuration to less than 1.0.
   // This function is never called for total eclipses, so it should never return 1.0.
   return math.min(0.9999, obscuration);
 }
@@ -2663,7 +2663,7 @@ _Vector _kmSpherical(_Vector v) =>
 _EclipseKind _eclipseKindFromUmbra(double k) => (
     // The umbra radius tells us what kind of eclipse the observer sees.
     // If the umbra radius is positive, this is a total eclipse. Otherwise, it's annular.
-    // HACK: I added a tiny bias (14 meters) to match Espenak test data.
+    //_HACK: I added a tiny bias (14 meters) to match Espenak test data.
     (k > 0.014)
         ? _EclipseKind.Total
         : _EclipseKind.Annular

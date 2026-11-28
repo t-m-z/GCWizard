@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/permissions/user_location.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -292,12 +292,12 @@ class _GeohashingState extends State<Geohashing> {
       }
 
       _location.getLocation().then((LocationData locationData) {
-        if (locationData.latitude == null || locationData.longitude == null) {
+        if (locationData.latitude == 0 && locationData.longitude == 0) {
           _currentLatitude.value = defaultCoordinate.latitude.truncate();
           _currentLongitude.value = defaultCoordinate.longitude.truncate();
         }
-        _currentLatitude.value = locationData.latitude!.truncate();
-        _currentLongitude.value = locationData.longitude!.truncate();
+        _currentLatitude.value = locationData.latitude.truncate();
+        _currentLongitude.value = locationData.longitude.truncate();
 
         _LongitudeController = TextEditingController(text: _currentLongitude.value.toString());
         _LatitudeController = TextEditingController(text: _currentLatitude.value.toString());
@@ -306,4 +306,6 @@ class _GeohashingState extends State<Geohashing> {
       });
     });
   }
+
+
 }

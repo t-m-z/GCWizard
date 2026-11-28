@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
@@ -12,6 +11,7 @@ import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/w
 import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/widget/segmentdisplay_output.dart';
 import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/widget/segmentdisplay_painter.dart';
 import 'package:gc_wizard/tools/science_and_technology/telegraphs/semaphore/logic/semaphore.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'package:gc_wizard/tools/science_and_technology/telegraphs/semaphore/widget/semaphore_segment_display.dart';
 

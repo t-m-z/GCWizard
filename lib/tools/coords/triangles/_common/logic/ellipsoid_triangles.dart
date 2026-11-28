@@ -5,9 +5,9 @@ import 'package:gc_wizard/tools/coords/centroid/centroid_center_of_gravity/logic
 import 'package:gc_wizard/tools/coords/distance_and_bearing/logic/distance_and_bearing.dart';
 import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangle.dart';
 import 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle.dart';
+import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
 import 'package:gc_wizard/utils/coordinate_utils.dart';
 import 'package:latlong2/latlong.dart';
-import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
 
 class SpecialPointConstructionLine {
   final LatLng start;

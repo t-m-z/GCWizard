@@ -1,0 +1,12 @@
+[new] Wherigo analysis offline
+[new] JAB code
+[new] GCW Script extension
+[new] Greatest Common Divisor list
+[new] Least Common Multiple list
+[new] Machine Identification Code
+[new] Multiple Tabs
+[new] Protocol Buffer
+[new] Calculation table
+[new] DiceNets
+[new] Symbol Table: Gorn, Keylocks
+[fix] Many bug fixes

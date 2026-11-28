@@ -8,11 +8,11 @@ import 'package:gc_wizard/tools/coords/segment_bearings/logic/segment_bearings.d
 import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangle.dart';
 import 'package:gc_wizard/tools/coords/triangles/_common/logic/ellipsoid_triangles.dart';
 import 'package:gc_wizard/tools/coords/waypoint_projection/logic/projection.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
+import 'package:latlong2/latlong.dart';
 
-part 'package:gc_wizard/tools/coords/triangles/circles/incircle/logic/ellipsoidtriangle_incircle.dart';
 part 'package:gc_wizard/tools/coords/triangles/circles/excircles/logic/ellipsoidtriangle_excircles.dart';
+part 'package:gc_wizard/tools/coords/triangles/circles/incircle/logic/ellipsoidtriangle_incircle.dart';
 
 enum EllipsoidTriangleCircleType {INCIRCLE, EXCIRCLE, CIRCUMCIRCLE}
 

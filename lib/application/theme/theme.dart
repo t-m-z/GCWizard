@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/_common/gcw_package_info.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/color_utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
 
 const FONT_SIZE_MIN = 10;

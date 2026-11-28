@@ -36,6 +36,10 @@ String encodeRomanNumbers(int number, {RomanNumberType type = RomanNumberType.US
 }
 
 int? decodeRomanNumbers(String input, {RomanNumberType type = RomanNumberType.USE_SUBTRACTION_RULE}) {
+  if (input.isEmpty) {
+    return 0;
+  }
+
   input = input.toUpperCase().replaceAll(RegExp(r'[^MDCLXVI]'), '');
   if (input.isEmpty) return null;
 

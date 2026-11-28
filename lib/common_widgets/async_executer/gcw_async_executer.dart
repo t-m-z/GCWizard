@@ -1,7 +1,8 @@
+import 'dart:async';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_button.dart';
@@ -16,6 +17,7 @@ class GCWAsyncExecuter<T> extends StatefulWidget {
   final Future<T> Function(GCWAsyncExecuterParameters) isolatedFunction;
   final Future<GCWAsyncExecuterParameters?> Function() parameter;
   final void Function(T) onReady;
+  final void Function(Object? event)? onEvent; // other messages from the isolate (or the web job)
   final bool isOverlay;
 
   const GCWAsyncExecuter({
@@ -23,6 +25,7 @@ class GCWAsyncExecuter<T> extends StatefulWidget {
     required this.isolatedFunction,
     required this.parameter,
     required this.onReady,
+    this.onEvent,
     this.isOverlay = true,
   });
 
@@ -48,52 +51,87 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
 
   _GCWAsyncExecuterState();
 
+  // Created once: build() can run several times (e.g. when the keyboard
+  // closes or the dialog animates). A stream created in build() started a new
+  // isolate on every rebuild; the old isolates were never killed and kept
+  // running, so no progress value ever reached the dialog.
+  late final Stream<num> _progressStream;
+
   @override
   void initState() {
     super.initState();
     isOverlay = widget.isOverlay;
+    _progressStream = _progress();
+  }
+
+  // Yields a double (0..1) for percentage progress (PROGRESS) or an int for
+  // counter progress (PROGRESS_COUNT).
+  Stream<num> _progress() async* {
+    var parameter = await widget.parameter();
+    if (!_cancel && parameter != null) {
+      if (kIsWeb) {
+        // No isolates on the web: run on the UI thread. Jobs that support
+        // it report progress via webProgress and yield in between.
+        final events = StreamController<Object>();
+        parameter.webProgress = (event) {
+          if (!events.isClosed) events.add(event);
+          return !_cancel;
+        };
+        widget.isolatedFunction(parameter).then((result) {
+          if (!_cancel) _result = result;
+          events.close();
+        }, onError: (Object error, StackTrace stackTrace) {
+          events.addError(error, stackTrace);
+          events.close();
+        });
+        await for (var event in events.stream) {
+          if (event is DoubleText && event.text == PROGRESS) {
+            yield event.value;
+          } else if (event is IntegerText && event.text == PROGRESS_COUNT) {
+            yield event.value;
+          } else {
+            widget.onEvent?.call(event);
+          }
+        }
+        return;
+      } else {
+        _receivePort = await _makeIsolate(widget.isolatedFunction, parameter);
+      }
+      if (_cancel) {
+        _cancelProcess();
+        return;
+      }
+
+      await for (var event in _receivePort!) {
+        if (_cancel) {
+          _cancelProcess();
+          break;
+        }
+        if (event is DoubleText && event.text == PROGRESS) {
+          yield event.value;
+        } else if (event is IntegerText && event.text == PROGRESS_COUNT) {
+          yield event.value;
+        } else if (event is T) {
+          _result = event;
+          _receivePort!.close();
+          break;
+        } else {
+          widget.onEvent?.call(event);
+        }
+      }
+    }
   }
 
   @override
   void dispose() {
-    _cancelProcess(); // Beende alle Ressourcen
+    _cancelProcess(); // stop and dispose all resources
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    Stream<double> progress() async* {
-      var parameter = await widget.parameter();
-      if (!_cancel && parameter != null) {
-        if (kIsWeb) {
-          _result = await widget.isolatedFunction(parameter);
-          return;
-        } else {
-          _receivePort = await _makeIsolate(widget.isolatedFunction, parameter);
-        }
-        if (_cancel) {
-          _cancelProcess();
-          return;
-        }
-
-        await for (var event in _receivePort!) {
-          if (_cancel) {
-            _cancelProcess();
-            break;
-          }
-          if (event is DoubleText && event.text == PROGRESS) {
-            yield event.value;
-          } else if (event is T) {
-            _result = event;
-            _receivePort!.close();
-            break;
-          }
-        }
-      }
-    }
-
     return StreamBuilder(
-        stream: progress(),
+        stream: _progressStream,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (widget.isOverlay) {
@@ -107,31 +145,49 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
           return Column(children: <Widget>[
             (snapshot.hasData && snapshot.data is double)
                 ? Expanded(
-                    child: Stack(fit: StackFit.expand, children: [
-                    CircularProgressIndicator(
-                      value: snapshot.data as double,
-                      backgroundColor: Colors.white,
-                      valueColor: const AlwaysStoppedAnimation<Color>(Colors.amber),
-                      strokeWidth: 20,
-                    ),
-                    Positioned(
-                      child: Center(
-                        child: Text(
-                          ((snapshot.data as double) * 100).toStringAsFixed(0).toString() + '%',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white, decoration: TextDecoration.none),
-                        ),
+                child: Stack(fit: StackFit.expand, children: [
+                  CircularProgressIndicator(
+                    value: snapshot.data as double,
+                    backgroundColor: Colors.white,
+                    valueColor: const AlwaysStoppedAnimation<Color>(Colors.amber),
+                    strokeWidth: 20,
+                  ),
+                  Positioned(
+                    child: Center(
+                      child: Text(
+                        ((snapshot.data as double) * 100).toStringAsFixed(0).toString() + '%',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white, decoration: TextDecoration.none),
                       ),
                     ),
-                  ]))
+                  ),
+                ]))
+                : (snapshot.hasData && snapshot.data is int)
+                ? Expanded(
+                child: Stack(fit: StackFit.expand, children: [
+                  const CircularProgressIndicator(
+                    backgroundColor: Colors.white,
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    strokeWidth: 20,
+                  ),
+                  Positioned(
+                    child: Center(
+                      child: Text(
+                        _formatCount(snapshot.data as int),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white, decoration: TextDecoration.none),
+                      ),
+                    ),
+                  ),
+                ]))
                 : const Expanded(
-                    child: Stack(fit: StackFit.expand, children: [
-                    CircularProgressIndicator(
-                      backgroundColor: Colors.white,
-                      valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
-                      strokeWidth: 20,
-                    )
-                  ])),
+                child: Stack(fit: StackFit.expand, children: [
+                  CircularProgressIndicator(
+                    backgroundColor: Colors.white,
+                    valueColor: AlwaysStoppedAnimation<Color>(Colors.amber),
+                    strokeWidth: 20,
+                  )
+                ])),
             const SizedBox(height: 10),
             GCWButton(
               text: i18n(context, 'common_cancel'),
@@ -142,6 +198,17 @@ class _GCWAsyncExecuterState<T> extends State<GCWAsyncExecuter<T>> {
             )
           ]);
         });
+  }
+
+  // 1234567 -> '1 234 567' (narrow no-break spaces, language-neutral)
+  String _formatCount(int count) {
+    final digits = count.toString();
+    final buffer = StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      if (i > 0 && (digits.length - i) % 3 == 0) buffer.write('\u202F');
+      buffer.write(digits[i]);
+    }
+    return buffer.toString();
   }
 
   void _cancelProcess() {

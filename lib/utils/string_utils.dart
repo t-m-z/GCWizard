@@ -256,3 +256,11 @@ String decompressString(String text) {
 bool hasLetters(String text) {
   return removeAccents(text).contains(RegExp(r'[A-Za-z]'));
 }
+
+int countOccurences(String text, String pattern) {
+  if (text.isEmpty || pattern.isEmpty) {
+    return 0;
+  }
+
+  return pattern.allMatches(text).length;
+}
