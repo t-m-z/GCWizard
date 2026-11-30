@@ -150,6 +150,7 @@ flutter:
     - lib/tools/symbol_tables/_common/assets/bibibinary/
     - lib/tools/symbol_tables/_common/assets/billiard_balls/
     - lib/tools/symbol_tables/_common/assets/birds_on_a_wire/
+    - lib/tools/symbol_tables/_common/assets/birkenbihl/
     - lib/tools/symbol_tables/_common/assets/blox/
     - lib/tools/symbol_tables/_common/assets/blue_monday/
     - lib/tools/symbol_tables/_common/assets/brahmi_numerals/
