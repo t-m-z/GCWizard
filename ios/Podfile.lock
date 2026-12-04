@@ -1,8 +1,6 @@
 PODS:
   - ATBarSDK (1.4.1)
   - Flutter (1.0.0)
-  - flutter_midi_engine (0.2.0):
-    - Flutter
   - r_scan (0.0.1):
     - ATBarSDK (~> 1.4.1)
     - Flutter
@@ -19,7 +17,6 @@ PODS:
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
-  - flutter_midi_engine (from `.symlinks/plugins/flutter_midi_engine/ios`)
   - r_scan (from `.symlinks/plugins/r_scan/ios`)
   - unrar_file (from `.symlinks/plugins/unrar_file/ios`)
 
@@ -32,8 +29,6 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
-  flutter_midi_engine:
-    :path: ".symlinks/plugins/flutter_midi_engine/ios"
   r_scan:
     :path: ".symlinks/plugins/r_scan/ios"
   unrar_file:
@@ -42,7 +37,6 @@ EXTERNAL SOURCES:
 SPEC CHECKSUMS:
   ATBarSDK: b6aa2b6a120ac7d6b1ff041bd60b9edde6bb17c4
   Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
-  flutter_midi_engine: 8122c8473965079c424be582bbf7a5d89d600390
   r_scan: e6cbba58f599400adb718f8da1245e4e6a9f8ec6
   unrar_file: f681dc2c7ea839fe0e7eccbd08d009d801e171cb
   UnrarKit: 62f535c7a34ec52d2514b9b148f33dcfa9a9dc39

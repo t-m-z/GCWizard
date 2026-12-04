@@ -1,0 +1,7 @@
+#include "../Debug.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = de.sman42.gcWizardGold
+APP_DISPLAY_NAME = GC Wizard Gold
+INFOPLIST_KEY_CFBundleName = GC Wizard Gold
+INFOPLIST_KEY_CFBundleDisplayName = GC Wizard Gold
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-gold

@@ -24,7 +24,9 @@
 		<string>pl</string>
 	</array>
 	<key>CFBundleName</key>
-	<string>GC Wizard</string>
+	<string>$(APP_DISPLAY_NAME)</string>
+	<key>CFBundleDisplayName</key>
+    	<string>$(APP_DISPLAY_NAME)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
