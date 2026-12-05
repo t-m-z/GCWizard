@@ -9,7 +9,6 @@ import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
 import 'package:gc_wizard/common_widgets/gcw_openfile.dart';
 import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
-import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
@@ -117,18 +116,7 @@ class JabCodeState extends State<JabCode> {
             });
           },
         ),
-        GCWDefaultOutput(
-            trailing: (_currentMode == GCWSwitchPosition.right)
-                ? null
-                : GCWIconButton(
-                    icon: Icons.save,
-                    size: IconButtonSize.SMALL,
-                    iconColor: _outDataEncrypt == null ? themeColors().inactive() : null,
-                    onPressed: () {
-                      _outDataEncrypt == null ? null : _exportFile(context, _outDataEncrypt!);
-                    },
-                  ),
-            child: _buildOutput())
+        _buildOutput()
       ],
     );
   }
@@ -179,10 +167,18 @@ class JabCodeState extends State<JabCode> {
 
   Widget _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
-      if (_outDataEncrypt == null) return Container();
-      return Image.memory(_outDataEncrypt!);
+      return GCWDefaultOutput(
+          trailing: GCWIconButton(
+            icon: Icons.save,
+            size: IconButtonSize.SMALL,
+            iconColor: _outDataEncrypt == null ? themeColors().inactive() : null,
+            onPressed: () {
+              _outDataEncrypt == null ? null : _exportFile(context, _outDataEncrypt!);
+            },
+          ),
+          child:(_outDataEncrypt == null) ? Container() : Image.memory(_outDataEncrypt!));
     } else {
-      return GCWText(text: _outDataDecrypt ?? '');
+      return GCWDefaultOutput(child: _outDataDecrypt ?? '');
     }
   }
 
