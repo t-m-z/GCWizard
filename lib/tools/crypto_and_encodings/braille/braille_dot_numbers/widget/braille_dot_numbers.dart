@@ -62,6 +62,27 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
             });
           },
         ),
+        if (_currentMode == GCWSwitchPosition.left)
+          GCWTextField(
+            title: i18n(context, 'common_plaintext'),
+            controller: _encodeController,
+            onChanged: (text) {
+              setState(() {
+                _currentEncodeInput = text;
+              });
+            },
+          ),
+        if (_currentMode == GCWSwitchPosition.right)
+          GCWTextField(
+            title: i18n(context, 'common_chiffretext'),
+            controller: _decodeController,
+            inputFormatters: [_decodeInputFormatter],
+            onChanged: (text) {
+              setState(() {
+                _currentDecodeInput = text;
+              });
+            },
+          ),
         GCWDropDown<BrailleLanguage>(
           value: _currentLanguage,
           onChanged: (value) {
@@ -74,25 +95,6 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
                 value: mode.key, child: i18n(context, mode.value.title), subtitle: i18n(context, mode.value.subtitle));
           }).toList(),
         ),
-        if (_currentMode == GCWSwitchPosition.left)
-          GCWTextField(
-            controller: _encodeController,
-            onChanged: (text) {
-              setState(() {
-                _currentEncodeInput = text;
-              });
-            },
-          ),
-        if (_currentMode == GCWSwitchPosition.right)
-          GCWTextField(
-            controller: _decodeController,
-            inputFormatters: [_decodeInputFormatter],
-            onChanged: (text) {
-              setState(() {
-                _currentDecodeInput = text;
-              });
-            },
-          ),
         _buildOutput()
       ],
     );

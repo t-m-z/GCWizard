@@ -114,7 +114,7 @@ class _RomanNumbersState extends State<RomanNumbers> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

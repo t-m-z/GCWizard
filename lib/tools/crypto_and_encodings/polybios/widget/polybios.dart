@@ -87,6 +87,7 @@ class _PolybiosState extends State<Polybios> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -95,6 +96,7 @@ class _PolybiosState extends State<Polybios> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

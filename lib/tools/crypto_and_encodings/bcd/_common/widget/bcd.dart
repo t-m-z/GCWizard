@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/text_input_formatters/wrapper_for_masktextinputformatter.dart';
@@ -70,6 +71,7 @@ class _AbstractBCDState extends State<AbstractBCD> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 inputFormatters: [_encodeMaskFormatter],
                 onChanged: (text) {

@@ -131,6 +131,7 @@ class _HomophoneState extends State<Homophone> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -139,6 +140,7 @@ class _HomophoneState extends State<Homophone> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

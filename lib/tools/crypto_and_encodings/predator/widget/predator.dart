@@ -56,7 +56,7 @@ class _PredatorState extends State<Predator> {
       ),
       (_currentMode == GCWSwitchPosition.left) // encrypt: input number => output segment
           ? GCWTextField(
-              title: i18n(context, 'common_input'),
+              title: i18n(context, 'common_plaintext'),
               controller: _encodeController,
               onChanged: (text) {
                 setState(() {

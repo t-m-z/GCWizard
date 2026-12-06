@@ -67,6 +67,7 @@ class _KennyState extends State<Kenny> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -75,6 +76,7 @@ class _KennyState extends State<Kenny> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

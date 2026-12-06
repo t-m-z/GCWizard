@@ -417,6 +417,7 @@ class _WASDState extends State<WASD> {
         ),
         if (_currentMode == GCWSwitchPosition.left) // encode
           GCWTextField(
+              title: i18n(context, 'common_plaintext'),
               controller: _encodeController,
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'\d')),
@@ -430,6 +431,7 @@ class _WASDState extends State<WASD> {
               })
         else // decode
           GCWTextField(
+              title: i18n(context, 'common_chiffretext'),
               controller: _decodeController,
               onChanged: (text) {
                 setState(() {

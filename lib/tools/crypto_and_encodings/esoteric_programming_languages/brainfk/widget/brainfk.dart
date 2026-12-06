@@ -19,7 +19,8 @@ class Brainfk extends StatefulWidget {
 }
 
 class _BrainfkState extends State<Brainfk> {
-  late TextEditingController _textController;
+  late TextEditingController _interpretController;
+  late TextEditingController _generateController;
   late TextEditingController _inputController;
   late TextEditingController _inputController_shiftRight;
   late TextEditingController _inputController_shiftLeft;
@@ -32,7 +33,8 @@ class _BrainfkState extends State<Brainfk> {
 
   BrainfkDerivatives _currentDerivative = BRAINFKDERIVATIVE_OOK;
 
-  String _currentText = '';
+  String _currentInterpretCode = '';
+  String _currentGenerateText = '';
   String _currentInput = '';
   String _currentInput_shiftRight = '';
   String _currentInput_shiftLeft = '';
@@ -49,7 +51,8 @@ class _BrainfkState extends State<Brainfk> {
   @override
   void initState() {
     super.initState();
-    _textController = TextEditingController(text: _currentText);
+    _interpretController = TextEditingController(text: _currentInterpretCode);
+    _generateController = TextEditingController(text: _currentGenerateText);
     _inputController = TextEditingController(text: _currentInput);
     _inputController_shiftRight = TextEditingController(text: _currentInput_shiftRight);
     _inputController_shiftLeft = TextEditingController(text: _currentInput_shiftLeft);
@@ -63,7 +66,8 @@ class _BrainfkState extends State<Brainfk> {
 
   @override
   void dispose() {
-    _textController.dispose();
+    _interpretController.dispose();
+    _generateController.dispose();
     _inputController.dispose();
     _inputController_shiftRight.dispose();
     _inputController_shiftLeft.dispose();
@@ -91,6 +95,36 @@ class _BrainfkState extends State<Brainfk> {
             });
           },
         ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _interpretController,
+                hintText: i18n(context, 'common_programming_hint_sourcecode'),
+                onChanged: (text) {
+                  setState(() {
+                    _currentInterpretCode = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _generateController,
+                hintText: i18n(context, 'common_programming_hint_output'),
+                onChanged: (text) {
+                  setState(() {
+                    _currentGenerateText = text;
+                  });
+                },
+              ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _inputController,
+                hintText: i18n(context, 'common_programming_hint_input'),
+                onChanged: (text) {
+                  setState(() {
+                    _currentInput = text;
+                  });
+                },
+              )
+            : Container(),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'brainfk_original'),
           rightValue: i18n(context, 'brainfk_substitition'),
@@ -201,28 +235,6 @@ class _BrainfkState extends State<Brainfk> {
                       ])
                     : Container(),
               ]),
-        GCWTextField(
-          controller: _textController,
-          hintText: _currentMode == GCWSwitchPosition.left
-              ? i18n(context, 'common_programming_hint_sourcecode')
-              : i18n(context, 'common_programming_hint_output'),
-          onChanged: (text) {
-            setState(() {
-              _currentText = text;
-            });
-          },
-        ),
-        _currentMode == GCWSwitchPosition.left
-            ? GCWTextField(
-                controller: _inputController,
-                hintText: i18n(context, 'common_programming_hint_input'),
-                onChanged: (text) {
-                  setState(() {
-                    _currentInput = text;
-                  });
-                },
-              )
-            : Container(),
         GCWDefaultOutput(child: _calculateOutput())
       ],
     );
@@ -233,8 +245,8 @@ class _BrainfkState extends State<Brainfk> {
       if (_currentOriginal == GCWSwitchPosition.left) {
         try {
           return widget.interpret == null
-              ? interpretBrainfk(_currentText, input: _currentInput)
-              : widget.interpret!(_currentText, input: _currentInput);
+              ? interpretBrainfk(_currentInterpretCode, input: _currentInput)
+              : widget.interpret!(_currentInterpretCode, input: _currentInput);
         } on FormatException catch (e) {
           return printErrorMessage(context, e.message);
         }
@@ -250,17 +262,17 @@ class _BrainfkState extends State<Brainfk> {
               inputInstruction: _currentInput_input,
               startLoopInstruction: _currentInput_startLoop,
               endLoopInstruction: _currentInput_endLoop,
-            ).interpretBrainfkDerivatives(_currentText, input: _currentInput);
+            ).interpretBrainfkDerivatives(_currentInterpretCode, input: _currentInput);
           } catch (e) {
             return printErrorMessage(context, 'brainfk_error_customundefined');
           }
         } else {
-          return _currentDerivative.interpretBrainfkDerivatives(_currentText, input: _currentInput);
+          return _currentDerivative.interpretBrainfkDerivatives(_currentInterpretCode, input: _currentInput);
         }
       }
     } else {
       if (_currentOriginal == GCWSwitchPosition.left) {
-        return widget.generate == null ? generateBrainfk(_currentText) : widget.generate!(_currentText);
+        return widget.generate == null ? generateBrainfk(_currentGenerateText) : widget.generate!(_currentGenerateText);
       } else {
         if (_currentDerivative == BRAINFKDERIVATIVE_CUSTOM) {
           try {
@@ -273,12 +285,12 @@ class _BrainfkState extends State<Brainfk> {
               inputInstruction: _currentInput_input,
               startLoopInstruction: _currentInput_startLoop,
               endLoopInstruction: _currentInput_endLoop,
-            ).generateBrainfkDerivative(_currentText);
+            ).generateBrainfkDerivative(_currentGenerateText);
           } catch (e) {
             return printErrorMessage(context, 'brainfk_error_customundefined');
           }
         } else {
-          return _currentDerivative.generateBrainfkDerivative(_currentText);
+          return _currentDerivative.generateBrainfkDerivative(_currentGenerateText);
         }
       }
     }

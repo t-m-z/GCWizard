@@ -153,6 +153,7 @@ class _OneTimePadState extends State<OneTimePad> {
             }),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 hintText: i18n(context, 'onetimepad_input'),
                 inputFormatters: [_inputMaskInputFormatter],
                 controller: _encodeController,
@@ -163,6 +164,7 @@ class _OneTimePadState extends State<OneTimePad> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 hintText: i18n(context, 'onetimepad_input'),
                 inputFormatters: [_inputMaskInputFormatter],
                 controller: _decodeController,

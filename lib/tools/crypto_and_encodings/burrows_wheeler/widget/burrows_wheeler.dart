@@ -65,6 +65,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
       ),
       _currentMode == GCWSwitchPosition.left // encrypt
           ? GCWTextField(
+              title: i18n(context, 'common_plaintext'),
               controller: plainController,
               hintText: i18n(context, 'burrowswheeler_inputplain'),
               onChanged: (text) {
@@ -79,6 +80,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
               },
             )
           : GCWTextField(
+              title: i18n(context, 'common_chiffretext'),
               controller: cipherController,
               hintText: i18n(context, 'burrowswheeler_inputcipher'),
               onChanged: (text) {

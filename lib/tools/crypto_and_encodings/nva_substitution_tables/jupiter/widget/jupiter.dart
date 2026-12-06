@@ -130,6 +130,7 @@ class _JupiterState extends State<Jupiter> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -138,6 +139,7 @@ class _JupiterState extends State<Jupiter> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

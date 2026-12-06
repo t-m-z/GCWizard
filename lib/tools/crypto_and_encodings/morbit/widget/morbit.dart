@@ -51,6 +51,7 @@ class _MorbitState extends State<Morbit> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -59,6 +60,7 @@ class _MorbitState extends State<Morbit> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

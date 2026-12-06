@@ -64,6 +64,26 @@ class _TomTomState extends State<TomTom> {
             });
           },
         ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
+                controller: _inputEncryptController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentInputEncrypt = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
+                controller: _inputDecryptController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentInputDecrypt = text;
+                  });
+                },
+              ),
+        _currentMode == GCWSwitchPosition.right ? _buildButtonBar() : Container(),
         GCWTextDivider(text: i18n(context, 'common_key')),
         Row(
           children: <Widget>[
@@ -95,25 +115,6 @@ class _TomTomState extends State<TomTom> {
             ),
           ],
         ),
-        GCWTextDivider(text: i18n(context, 'common_input')),
-        _currentMode == GCWSwitchPosition.right ? _buildButtonBar() : Container(),
-        _currentMode == GCWSwitchPosition.left
-            ? GCWTextField(
-                controller: _inputEncryptController,
-                onChanged: (text) {
-                  setState(() {
-                    _currentInputEncrypt = text;
-                  });
-                },
-              )
-            : GCWTextField(
-                controller: _inputDecryptController,
-                onChanged: (text) {
-                  setState(() {
-                    _currentInputDecrypt = text;
-                  });
-                },
-              ),
         GCWDefaultOutput(child: _buildOutput())
       ],
     );

@@ -53,7 +53,7 @@ class _TokiPonaState extends State<TokiPona> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _inputEncodeController,
                 onChanged: (text) {
                   setState(() {
@@ -62,7 +62,7 @@ class _TokiPonaState extends State<TokiPona> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _inputDecodeController,
                 onChanged: (text) {
                   setState(() {

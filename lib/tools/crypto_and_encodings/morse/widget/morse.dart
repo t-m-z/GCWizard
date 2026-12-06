@@ -114,6 +114,26 @@ class _MorseState extends State<Morse> {
             });
           },
         ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
+        _buildMorseButtons(context),
         GCWDropDown<MorseType>(
           value: _currentCode,
           items: MORSE_CODES.entries.map((mode) {
@@ -128,26 +148,6 @@ class _MorseState extends State<Morse> {
             });
           },
         ),
-        _buildMorseButtons(context),
-        _currentMode == GCWSwitchPosition.left
-            ? GCWTextField(
-                title: i18n(context, 'common_input'),
-                controller: _encodeController,
-                onChanged: (text) {
-                  setState(() {
-                    _currentEncodeInput = text;
-                  });
-                },
-              )
-            : GCWTextField(
-                title: i18n(context, 'common_input'),
-                controller: _decodeController,
-                onChanged: (text) {
-                  setState(() {
-                    _currentDecodeInput = text;
-                  });
-                },
-              ),
         GCWTextDivider(text: i18n(context, 'common_output')),
         _buildOutput(context)
       ],

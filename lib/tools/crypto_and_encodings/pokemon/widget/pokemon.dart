@@ -53,7 +53,7 @@ class _PokemonState extends State<Pokemon> {
         ),
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp(r'[a-z A-Z\s]')),
@@ -65,7 +65,7 @@ class _PokemonState extends State<Pokemon> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-z A-Z]')),

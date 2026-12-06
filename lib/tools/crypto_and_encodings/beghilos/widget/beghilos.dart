@@ -57,6 +57,7 @@ class _BeghilosState extends State<Beghilos> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _inputControllerDecode,
                 onChanged: (text) {
                   setState(() {

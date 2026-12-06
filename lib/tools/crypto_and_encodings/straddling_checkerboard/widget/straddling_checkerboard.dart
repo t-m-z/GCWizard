@@ -90,6 +90,7 @@ class _StraddlingCheckerboardState extends State<StraddlingCheckerboard> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _plainTextController,
                 hintText: i18n(context, 'straddlingcheckerboard_hint_plaintext'),
                 inputFormatters: [
@@ -102,6 +103,7 @@ class _StraddlingCheckerboardState extends State<StraddlingCheckerboard> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _chiffreTextController,
                 hintText: i18n(context, 'straddlingcheckerboard_hint_chiffretext'),
                 inputFormatters: [

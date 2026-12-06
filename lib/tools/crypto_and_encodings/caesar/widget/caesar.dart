@@ -120,7 +120,7 @@ class _CaesarState extends State<Caesar> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -129,7 +129,7 @@ class _CaesarState extends State<Caesar> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

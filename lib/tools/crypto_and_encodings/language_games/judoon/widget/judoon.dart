@@ -51,7 +51,7 @@ class _JudoonState extends State<Judoon> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -60,7 +60,7 @@ class _JudoonState extends State<Judoon> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

@@ -57,21 +57,9 @@ class _BrailleState extends State<Braille> {
           });
         },
       ),
-      GCWDropDown<BrailleLanguage>(
-        value: _currentLanguage,
-        onChanged: (value) {
-          setState(() {
-            _currentLanguage = value;
-          });
-        },
-        items: BRAILLE_LANGUAGES.entries.map((mode) {
-          return GCWDropDownMenuItem(
-              value: mode.key, child: i18n(context, mode.value.title), subtitle: i18n(context, mode.value.subtitle));
-        }).toList(),
-      ),
       if (_currentMode == GCWSwitchPosition.left) // encrypt: input number => output segment
         GCWTextField(
-          title: i18n(context, 'common_input'),
+          title: i18n(context, 'common_plaintext'),
           controller: _encodeController,
           onChanged: (text) {
             setState(() {
@@ -84,6 +72,18 @@ class _BrailleState extends State<Braille> {
           // decrpyt: input segment => output number
           children: <Widget>[_buildVisualDecryption()],
         ),
+      GCWDropDown<BrailleLanguage>(
+        value: _currentLanguage,
+        onChanged: (value) {
+          setState(() {
+            _currentLanguage = value;
+          });
+        },
+        items: BRAILLE_LANGUAGES.entries.map((mode) {
+          return GCWDropDownMenuItem(
+              value: mode.key, child: i18n(context, mode.value.title), subtitle: i18n(context, mode.value.subtitle));
+        }).toList(),
+      ),
       _buildOutput()
     ]);
   }

@@ -95,10 +95,10 @@ class _ChefState extends State<Chef> {
     return Column(
       children: <Widget>[
         _buildWidgetProgramMode(context),
-        _buildWidgetLanguageMode(context),
         _currentMode == GCWSwitchPosition.right // generate Chef-programm
             ? _buildWidgetGenerateChefProgram(context)
             : _buildWidgetInterpretChefProgram(context),
+        _buildWidgetLanguageMode(context),
         _buildOutput(context)
       ],
     );

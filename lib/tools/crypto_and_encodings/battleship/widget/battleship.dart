@@ -70,16 +70,6 @@ class BattleshipState extends State<Battleship> {
           });
         },
       ),
-      GCWTwoOptionsSwitch(
-        value: _currentNumberExcelMode,
-        leftValue: i18n(context, 'battleship_input_numbers'),
-        rightValue: i18n(context, 'battleship_input_excel'),
-        onChanged: (value) {
-          setState(() {
-            _currentNumberExcelMode = value;
-          });
-        },
-      ),
       _currentEncryptDecryptMode == GCWSwitchPosition.left // encrypt
           ? Column(children: <Widget>[
               GCWTwoOptionsSwitch(
@@ -95,6 +85,7 @@ class BattleshipState extends State<Battleship> {
               ),
               _currentTextGraphicMode == GCWSwitchPosition.left // text
                   ? GCWTextField(
+                      title: i18n(context, 'common_plaintext'),
                       controller: _encodeTextController,
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(RegExp(r'[0-9 a-zA-Z^°!"§$%&/()=?\\{}\[\]<>|,;.:-_#+~]')),
@@ -117,6 +108,7 @@ class BattleshipState extends State<Battleship> {
                     )
             ])
           : GCWTextField(
+              title: i18n(context, 'common_chiffretext'),
               controller: _decodeController,
               hintText: (_currentNumberExcelMode == GCWSwitchPosition.left) ? '12,45 36,12 3,6 ...' : 'B1 F1 J1 N1 T1 AA1 AB1 ...',
               onChanged: (text) {
@@ -125,6 +117,16 @@ class BattleshipState extends State<Battleship> {
                 });
               },
             ),
+      GCWTwoOptionsSwitch(
+        value: _currentNumberExcelMode,
+        leftValue: i18n(context, 'battleship_input_numbers'),
+        rightValue: i18n(context, 'battleship_input_excel'),
+        onChanged: (value) {
+          setState(() {
+            _currentNumberExcelMode = value;
+          });
+        },
+      ),
       GCWIconButton(
         icon: Icons.play_arrow,
         onPressed: () {

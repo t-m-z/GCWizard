@@ -72,6 +72,7 @@ class _TrifidState extends State<Trifid> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[A-Za-z+]')),
@@ -83,6 +84,7 @@ class _TrifidState extends State<Trifid> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[A-Za-z+]')),

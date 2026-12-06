@@ -63,7 +63,7 @@ class _CistercianNumbersState extends State<CistercianNumbers> {
       ),
       _currentMode == GCWSwitchPosition.left // encrypt: input number => output segment
           ? GCWTextField(
-              title: i18n(context, 'common_input'),
+              title: i18n(context, 'common_plaintext'),
               controller: _inputEncodeController,
               onChanged: (text) {
                 setState(() {

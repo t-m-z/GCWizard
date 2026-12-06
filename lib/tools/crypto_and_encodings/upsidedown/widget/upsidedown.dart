@@ -51,7 +51,7 @@ class UpsideDownState extends State<UpsideDown> {
         ),
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _inputControllerDecode,
                 onChanged: (text) {
                   setState(() {
@@ -61,7 +61,7 @@ class UpsideDownState extends State<UpsideDown> {
               style: const TextStyle(fontFamily: 'Noto'),
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _inputControllerEncode,
                 onChanged: (text) {
                   setState(() {

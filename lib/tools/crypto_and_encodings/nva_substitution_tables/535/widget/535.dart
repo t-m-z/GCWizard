@@ -130,6 +130,7 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -138,6 +139,7 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

@@ -59,6 +59,7 @@ class _RagbabyState extends State<Ragbaby> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_plaintext'),
                 hintText: i18n(context, 'common_programming_hint_input'),
                 controller: _encodeController,
                 onChanged: (text) {
@@ -68,6 +69,7 @@ class _RagbabyState extends State<Ragbaby> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_chiffretext'),
                 hintText: i18n(context, 'common_programming_hint_input'),
                 controller: _decodeController,
                 onChanged: (text) {

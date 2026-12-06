@@ -57,7 +57,7 @@ class _TapCodeState extends State<TapCode> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _encryptionController,
                 onChanged: (text) {
                   setState(() {
@@ -66,7 +66,7 @@ class _TapCodeState extends State<TapCode> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 inputFormatters: [_maskFormatter],
                 controller: _decryptionController,
                 onChanged: (text) {

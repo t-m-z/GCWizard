@@ -61,6 +61,27 @@ class _NumeralWordsConverterState extends State<NumeralWordsConverter> {
             });
           },
         ),
+        if (_currentMode == GCWSwitchPosition.right) // decode
+          GCWTextField(
+            title: i18n(context, 'common_chiffretext'),
+            controller: _decodeController,
+            onChanged: (text) {
+              setState(() {
+                _currentDecodeInput = text;
+              });
+            },
+          )
+        else // encode
+          GCWIntegerSpinner(
+            min: MIN_MAX_NUMBER[_currentLanguage]![0],
+            max: MIN_MAX_NUMBER[_currentLanguage]![1],
+            value: _currentNumber,
+            onChanged: (value) {
+              setState(() {
+                _currentNumber = value;
+              });
+            },
+          ),
         GCWDropDown<NumeralWordsLanguage>(
           value: _currentLanguage,
           onChanged: (value) {
@@ -85,27 +106,6 @@ class _NumeralWordsConverterState extends State<NumeralWordsConverter> {
             );
           }).toList(),
         ),
-        if (_currentMode == GCWSwitchPosition.right) // decode
-          GCWTextField(
-            title: i18n(context, 'common_input'),
-            controller: _decodeController,
-            onChanged: (text) {
-              setState(() {
-                _currentDecodeInput = text;
-              });
-            },
-          )
-        else // encode
-          GCWIntegerSpinner(
-            min: MIN_MAX_NUMBER[_currentLanguage]![0],
-            max: MIN_MAX_NUMBER[_currentLanguage]![1],
-            value: _currentNumber,
-            onChanged: (value) {
-              setState(() {
-                _currentNumber = value;
-              });
-            },
-          ),
         _buildOutput(context)
       ],
     );

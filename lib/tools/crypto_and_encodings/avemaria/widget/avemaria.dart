@@ -51,7 +51,7 @@ class AveMariaState extends State<AveMaria> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_plaintext'),
                 controller: _encodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z \n]')),
@@ -64,7 +64,7 @@ class AveMariaState extends State<AveMaria> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_chiffretext'),
                 controller: _decodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z \n]')),
