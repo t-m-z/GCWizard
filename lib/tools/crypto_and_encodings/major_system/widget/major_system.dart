@@ -41,6 +41,7 @@ class _MajorSystemState extends State<MajorSystem> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _inputController,
           onChanged: (text) {
             setState(() {

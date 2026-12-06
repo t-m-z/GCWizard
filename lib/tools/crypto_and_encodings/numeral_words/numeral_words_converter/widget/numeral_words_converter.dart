@@ -86,6 +86,7 @@ class _NumeralWordsConverterState extends State<NumeralWordsConverter> {
         ),
         if (_currentMode == GCWSwitchPosition.right) // decode
           GCWTextField(
+            title: i18n(context, 'common_input'),
             controller: _decodeController,
             onChanged: (text) {
               setState(() {

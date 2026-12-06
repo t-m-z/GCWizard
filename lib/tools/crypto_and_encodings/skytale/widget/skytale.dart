@@ -16,10 +16,12 @@ class Skytale extends StatefulWidget {
 }
 
 class _SkytaleState extends State<Skytale> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _columnController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   int _currentPerimeter = 2;
   int _currentCountColumns = 1;
   int _currentStripWidth = 1;
@@ -32,13 +34,15 @@ class _SkytaleState extends State<Skytale> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _columnController = TextEditingController(text: _currentCountColumns.toString());
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _columnController.dispose();
     super.dispose();
   }
@@ -47,14 +51,25 @@ class _SkytaleState extends State<Skytale> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWIntegerSpinner(
           title: i18n(context, "skytale_perimeter"),
           min: 1,
@@ -106,17 +121,17 @@ class _SkytaleState extends State<Skytale> {
   Widget _buildOutput(BuildContext context) {
     var _output = '';
 
-    _currentCountColumnsMin = ((_currentInput.length / _currentStripWidth).ceil() / _currentPerimeter).ceil();
+    _currentCountColumnsMin = (((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).length / _currentStripWidth).ceil() / _currentPerimeter).ceil();
     _currentCountColumns =
         _fromColumnSpinner ? max(_currentCountColumns, _currentCountColumnsMin) : _currentCountColumnsMin;
     _fromColumnSpinner = false;
     _columnController.text = _currentCountColumns.toString();
 
     if (_currentMode == GCWSwitchPosition.left) {
-      _output = encryptSkytale(_currentInput,
+      _output = encryptSkytale(_currentEncodeInput,
           countRows: _currentPerimeter, countColumns: _currentCountColumns, countLettersPerCell: _currentStripWidth);
     } else {
-      _output = decryptSkytale(_currentInput,
+      _output = decryptSkytale(_currentDecodeInput,
           countRows: _currentPerimeter, countColumns: _currentCountColumns, countLettersPerCell: _currentStripWidth);
     }
 

@@ -23,11 +23,14 @@ class _ChronogramState extends State<Chronogram> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(onChanged: (text) {
-          setState(() {
-            _currentInput = text;
-          });
-        }),
+        GCWTextField(
+          title: i18n(context, 'common_input'),
+          onChanged: (text) {
+            setState(() {
+              _currentInput = text;
+            });
+          },
+        ),
         GCWOnOffSwitch(
           title: i18n(context, 'chronogram_ju.to.iv'),
           value: _currentJUToIV,

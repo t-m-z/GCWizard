@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/gcw_letter_value_relation.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
@@ -17,10 +18,12 @@ class MexicanArmyCipherWheel extends StatefulWidget {
 }
 
 class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
-  late TextEditingController _controller;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _key4Controller;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   int _currentKey1 = 1;
   int _currentKey2 = 27;
   int _currentKey3 = 53;
@@ -34,13 +37,15 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _key4Controller = TextEditingController(text: _currentKey4Text);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _key4Controller.dispose();
     super.dispose();
   }
@@ -49,15 +54,27 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _controller,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-              _calculateOutput();
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                    _calculateOutput();
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                    _calculateOutput();
+                  });
+                },
+              ),
         GCWLetterValueRelation(
           onChanged: (value) {
             setState(() {
@@ -148,9 +165,9 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
     var keys = [_currentKey1, _currentKey2, _currentKey3, _currentKey4 - _currentLetterValue4 + 1];
 
     if (_currentMode == GCWSwitchPosition.right) {
-      _output = decryptMexicanArmyCipherWheel(_currentInput, keys);
+      _output = decryptMexicanArmyCipherWheel(_currentDecodeInput, keys);
     } else {
-      _output = encryptMexicanArmyCipherWheel(_currentInput, keys);
+      _output = encryptMexicanArmyCipherWheel(_currentEncodeInput, keys);
     }
   }
 }

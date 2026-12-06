@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/gcw_letter_value_relation.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
@@ -13,9 +14,11 @@ class CipherWheel extends StatefulWidget {
 }
 
 class _CipherWheelState extends State<CipherWheel> {
-  late TextEditingController _controller;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   int _currentKey = 1;
   String _output = '';
 
@@ -24,12 +27,14 @@ class _CipherWheelState extends State<CipherWheel> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -37,15 +42,27 @@ class _CipherWheelState extends State<CipherWheel> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _controller,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-              _calculateOutput();
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                    _calculateOutput();
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                    _calculateOutput();
+                  });
+                },
+              ),
         GCWLetterValueRelation(
           onChanged: (value) {
             setState(() {
@@ -70,14 +87,14 @@ class _CipherWheelState extends State<CipherWheel> {
 
   void _calculateOutput() {
     if (_currentMode == GCWSwitchPosition.right) {
-      var input = _currentInput
+      var input = _currentDecodeInput
           .split(RegExp(r'\D+'))
           .where((number) => number.isNotEmpty)
           .map((number) => int.tryParse(number)!)
           .toList();
       _output = decryptCipherWheel(input, _currentKey);
     } else {
-      _output = encryptCipherWheel(_currentInput, _currentKey).join(' ');
+      _output = encryptCipherWheel(_currentEncodeInput, _currentKey).join(' ');
     }
   }
 }

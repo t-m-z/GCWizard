@@ -14,23 +14,27 @@ class Cow extends StatefulWidget {
 }
 
 class _CowState extends State<Cow> {
-  late TextEditingController _textController;
+  late TextEditingController _interpretController;
+  late TextEditingController _generateController;
   late TextEditingController _inputController;
 
-  var _currentText = '';
+  String _currentInterpretCode = '';
+  String _currentGenerateText = '';
   var _currentInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.left;
 
   @override
   void initState() {
     super.initState();
-    _textController = TextEditingController(text: _currentText);
+    _interpretController = TextEditingController(text: _currentInterpretCode);
+    _generateController = TextEditingController(text: _currentGenerateText);
     _inputController = TextEditingController(text: _currentInput);
   }
 
   @override
   void dispose() {
-    _textController.dispose();
+    _interpretController.dispose();
+    _generateController.dispose();
     _inputController.dispose();
     super.dispose();
   }
@@ -49,17 +53,25 @@ class _CowState extends State<Cow> {
             });
           },
         ),
-        GCWTextField(
-          controller: _textController,
-          hintText: _currentMode == GCWSwitchPosition.left
-              ? i18n(context, 'common_programming_hint_sourcecode')
-              : i18n(context, 'common_programming_hint_output'),
-          onChanged: (text) {
-            setState(() {
-              _currentText = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _interpretController,
+                hintText: i18n(context, 'common_programming_hint_sourcecode'),
+                onChanged: (text) {
+                  setState(() {
+                    _currentInterpretCode = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _generateController,
+                hintText: i18n(context, 'common_programming_hint_output'),
+                onChanged: (text) {
+                  setState(() {
+                    _currentGenerateText = text;
+                  });
+                },
+              ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _inputController,
@@ -79,7 +91,7 @@ class _CowState extends State<Cow> {
   String _calculateOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
       try {
-        CowOutput output = interpretCow(_currentText, STDIN: _currentInput);
+        CowOutput output = interpretCow(_currentInterpretCode, STDIN: _currentInput);
         if (output.error.isEmpty) {
           return output.output;
         } else {
@@ -89,7 +101,7 @@ class _CowState extends State<Cow> {
         return printErrorMessage(context, e.message);
       }
     } else {
-      return generateCow(_currentText);
+      return generateCow(_currentGenerateText);
     }
   }
 }

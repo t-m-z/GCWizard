@@ -59,6 +59,7 @@ class _GeneralCharsetValuesState extends State<GeneralCharsetValues> {
       children: <Widget>[
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -67,6 +68,7 @@ class _GeneralCharsetValuesState extends State<GeneralCharsetValues> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decodeController,
                 onChanged: (value) {
                   setState(() {

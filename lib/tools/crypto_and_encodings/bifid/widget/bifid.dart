@@ -22,12 +22,14 @@ class Bifid extends StatefulWidget {
 }
 
 class _BifidState extends State<Bifid> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _alphabetController;
 
   var _currentMode = GCWSwitchPosition.right;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentAlphabet = '';
 
   PolybiosMode _currentBifidMode = PolybiosMode.AZ09;
@@ -40,13 +42,15 @@ class _BifidState extends State<Bifid> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _alphabetController = TextEditingController(text: _currentAlphabet);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _alphabetController.dispose();
 
     super.dispose();
@@ -62,14 +66,25 @@ class _BifidState extends State<Bifid> {
 
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
 
         GCWTwoOptionsSwitch(
           value: _currentMode,
@@ -135,14 +150,16 @@ class _BifidState extends State<Bifid> {
       key = "123456";
     }
 
-    if (_currentInput.isEmpty) return const GCWDefaultOutput(child: '');
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) {
+      return const GCWDefaultOutput(child: '');
+    }
 
     var _currentOutput = BifidOutput('', '', '');
     if (_currentMode == GCWSwitchPosition.left) {
-      _currentOutput = encryptBifid(_currentInput, key,
+      _currentOutput = encryptBifid(_currentEncodeInput, key,
           mode: _currentBifidMode, alphabet: _currentAlphabet, alphabetMode: _currentModificationMode);
     } else {
-      _currentOutput = decryptBifid(_currentInput, key,
+      _currentOutput = decryptBifid(_currentDecodeInput, key,
           mode: _currentBifidMode, alphabet: _currentAlphabet, alphabetMode: _currentModificationMode);
     }
 

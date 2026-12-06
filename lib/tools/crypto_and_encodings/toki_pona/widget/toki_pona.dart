@@ -44,6 +44,7 @@ class _TokiPonaState extends State<TokiPona> {
       children: <Widget>[
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _inputEncodeController,
                 onChanged: (text) {
                   setState(() {
@@ -52,6 +53,7 @@ class _TokiPonaState extends State<TokiPona> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _inputDecodeController,
                 onChanged: (text) {
                   setState(() {

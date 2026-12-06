@@ -70,6 +70,7 @@ class _BrailleState extends State<Braille> {
       ),
       if (_currentMode == GCWSwitchPosition.left) // encrypt: input number => output segment
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _encodeController,
           onChanged: (text) {
             setState(() {

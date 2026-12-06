@@ -16,10 +16,12 @@ class Gronsfeld extends StatefulWidget {
 }
 
 class _GronsfeldState extends State<Gronsfeld> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _keyController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
   int _currentAValue = 0;
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
@@ -28,13 +30,15 @@ class _GronsfeldState extends State<Gronsfeld> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _keyController = TextEditingController(text: _currentKey);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _keyController.dispose();
     super.dispose();
   }
@@ -43,14 +47,23 @@ class _GronsfeldState extends State<Gronsfeld> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWIntegerTextField(
           hintText: i18n(context, 'common_key'),
           controller: _keyController,
@@ -95,9 +108,9 @@ class _GronsfeldState extends State<Gronsfeld> {
     var output = '';
 
     if (_currentMode == GCWSwitchPosition.left) {
-      output = encryptGronsfeld(_currentInput, _currentKey, _currentAutokey, aValue: _currentAValue);
+      output = encryptGronsfeld(_currentEncodeInput, _currentKey, _currentAutokey, aValue: _currentAValue);
     } else {
-      output = decryptGronsfeld(_currentInput, _currentKey, _currentAutokey, aValue: _currentAValue);
+      output = decryptGronsfeld(_currentDecodeInput, _currentKey, _currentAutokey, aValue: _currentAValue);
     }
 
     return GCWDefaultOutput(child: output);

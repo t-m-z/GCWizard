@@ -18,12 +18,14 @@ class ADFGVX extends StatefulWidget {
 }
 
 class _ADFGVXState extends State<ADFGVX> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _substitutionKeyController;
   late TextEditingController _transpositionKeyController;
   late TextEditingController _alphabetController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentSubstitutionKey = '';
   String _currentTranspositionKey = '';
 
@@ -36,7 +38,8 @@ class _ADFGVXState extends State<ADFGVX> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _substitutionKeyController = TextEditingController(text: _currentSubstitutionKey);
     _transpositionKeyController = TextEditingController(text: _currentTranspositionKey);
     _alphabetController = TextEditingController(text: _currentAlphabet);
@@ -44,7 +47,8 @@ class _ADFGVXState extends State<ADFGVX> {
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _substitutionKeyController.dispose();
     _transpositionKeyController.dispose();
     _alphabetController.dispose();
@@ -63,14 +67,23 @@ class _ADFGVXState extends State<ADFGVX> {
 
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'adfgvx_mode_adfgx'),
           rightValue: i18n(context, 'adfgvx_mode_adfgvx'),
@@ -135,18 +148,18 @@ class _ADFGVXState extends State<ADFGVX> {
 
     if (_currentMode == GCWSwitchPosition.left) {
       if (_currentADFGVXMode == GCWSwitchPosition.left) {
-        output = encryptADFGX(_currentInput, _currentSubstitutionKey, _currentTranspositionKey,
+        output = encryptADFGX(_currentEncodeInput, _currentSubstitutionKey, _currentTranspositionKey,
             polybiosMode: _currentPolybiosMode, alphabet: _currentAlphabet);
       } else {
-        output = encryptADFGVX(_currentInput, _currentSubstitutionKey, _currentTranspositionKey,
+        output = encryptADFGVX(_currentEncodeInput, _currentSubstitutionKey, _currentTranspositionKey,
             polybiosMode: _currentPolybiosMode, alphabet: _currentAlphabet);
       }
     } else {
       if (_currentADFGVXMode == GCWSwitchPosition.left) {
-        output = decryptADFGX(_currentInput, _currentSubstitutionKey, _currentTranspositionKey,
+        output = decryptADFGX(_currentDecodeInput, _currentSubstitutionKey, _currentTranspositionKey,
             polybiosMode: _currentPolybiosMode, alphabet: _currentAlphabet);
       } else {
-        output = decryptADFGVX(_currentInput, _currentSubstitutionKey, _currentTranspositionKey,
+        output = decryptADFGVX(_currentDecodeInput, _currentSubstitutionKey, _currentTranspositionKey,
             polybiosMode: _currentPolybiosMode, alphabet: _currentAlphabet);
       }
     }

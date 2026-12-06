@@ -38,6 +38,7 @@ class _NumeralWordsIdentifyLanguagesState extends State<NumeralWordsIdentifyLang
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _decodeController,
           onChanged: (text) {
             setState(() {

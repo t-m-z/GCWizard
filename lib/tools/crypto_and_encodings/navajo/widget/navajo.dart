@@ -44,6 +44,7 @@ class _NavajoState extends State<Navajo> {
       children: <Widget>[
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z- .]')),
@@ -56,6 +57,7 @@ class _NavajoState extends State<Navajo> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z- .]')),

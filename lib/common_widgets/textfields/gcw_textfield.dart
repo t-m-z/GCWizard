@@ -72,6 +72,16 @@ class _GCWTextFieldState extends State<GCWTextField> {
   }
 
   @override
+  void didUpdateWidget(covariant GCWTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // e.g. switching between encode/decode controllers reuses this state
+    if (widget.controller != null && widget.controller != oldWidget.controller) {
+      _controller = widget.controller!;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     ThemeColors colors = themeColors();
     var textField = Container(

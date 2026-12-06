@@ -38,6 +38,7 @@ class _GCCodeState extends State<GCCode> {
       children: <Widget>[
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _gcCodeInputController,
                 onChanged: (text) {
                   setState(() {

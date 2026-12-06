@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
@@ -49,6 +50,7 @@ class LeetSpeakState extends State<LeetSpeak> {
         ),
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
+            title: i18n(context, 'common_input'),
             controller: _inputControllerDecode,
             onChanged: (text) {
               setState(() {
@@ -56,6 +58,7 @@ class LeetSpeakState extends State<LeetSpeak> {
               });
             })
             : GCWTextField(
+            title: i18n(context, 'common_input'),
             controller: _inputControllerEncode,
             onChanged: (text) {
               setState(() {

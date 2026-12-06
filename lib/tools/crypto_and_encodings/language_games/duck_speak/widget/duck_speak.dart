@@ -13,19 +13,51 @@ class DuckSpeak extends StatefulWidget {
 }
 
 class _DuckSpeakState extends State<DuckSpeak> {
-  var _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   var _currentMode = GCWSwitchPosition.right;
   var _currentDuckSpeakMode = GCWSwitchPosition.left;
+
+  @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(onChanged: (text) {
-          setState(() {
-            _currentInput = text;
-          });
-        }),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -52,10 +84,10 @@ class _DuckSpeakState extends State<DuckSpeak> {
 
   String _buildOutput() {
     if (_currentDuckSpeakMode == GCWSwitchPosition.left) {
-      return _currentMode == GCWSwitchPosition.left ? encodeDuckSpeak(_currentInput) : decodeDuckSpeak(_currentInput);
+      return _currentMode == GCWSwitchPosition.left ? encodeDuckSpeak(_currentEncodeInput) : decodeDuckSpeak(_currentDecodeInput);
     } else {
       if (_currentMode == GCWSwitchPosition.left) {
-        var numbers = _currentInput
+        var numbers = _currentEncodeInput
             .replaceAll(RegExp(r'\D'), '')
             .split('')
             .map((number) => int.tryParse(number))
@@ -63,7 +95,7 @@ class _DuckSpeakState extends State<DuckSpeak> {
             .toList();
         return encodeDuckSpeakNumbers(numbers);
       } else {
-        return decodeDuckSpeakNumbers(_currentInput).join();
+        return decodeDuckSpeakNumbers(_currentDecodeInput).join();
       }
     }
   }

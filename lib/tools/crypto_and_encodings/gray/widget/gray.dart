@@ -49,6 +49,7 @@ class _GrayState extends State<Gray> {
       children: <Widget>[
         _currentInputMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _inputDecimalController,
                 inputFormatters: [_decimalMaskFormatter],
                 onChanged: (text) {
@@ -57,6 +58,7 @@ class _GrayState extends State<Gray> {
                   });
                 })
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _inputBinaryController,
                 inputFormatters: [_binaryDigitsMaskFormatter],
                 onChanged: (text) {

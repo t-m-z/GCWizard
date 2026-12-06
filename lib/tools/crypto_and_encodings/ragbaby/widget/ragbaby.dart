@@ -16,10 +16,12 @@ class Ragbaby extends StatefulWidget {
 }
 
 class _RagbabyState extends State<Ragbaby> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _passwordController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentPassword = '';
   RagbabyType _currentOption = RagbabyType.NoJX;
 
@@ -29,13 +31,15 @@ class _RagbabyState extends State<Ragbaby> {
   void initState() {
     super.initState();
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _passwordController = TextEditingController(text: _currentPassword);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
@@ -44,15 +48,25 @@ class _RagbabyState extends State<Ragbaby> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          hintText: i18n(context, 'common_programming_hint_input'),
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                hintText: i18n(context, 'common_programming_hint_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                hintText: i18n(context, 'common_programming_hint_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextField(
           hintText: i18n(context, 'common_key'),
           controller: _passwordController,
@@ -88,7 +102,7 @@ class _RagbabyState extends State<Ragbaby> {
   }
 
   Widget _buildOutput(BuildContext context) {
-    if (_currentInput.isEmpty) {
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) {
       return const GCWDefaultOutput();
     }
 
@@ -96,13 +110,13 @@ class _RagbabyState extends State<Ragbaby> {
 
     if (_currentMode == GCWSwitchPosition.left) {
       output = encryptRagbaby(
-        _currentInput,
+        _currentEncodeInput,
         _currentPassword,
         type: _currentOption,
       );
     } else {
       output = decryptRagbaby(
-        _currentInput,
+        _currentDecodeInput,
         _currentPassword,
         type: _currentOption,
       );

@@ -18,8 +18,10 @@ class UniversalProductCode extends StatefulWidget {
 }
 
 class _UniversalProductCodeState extends State<UniversalProductCode> {
-  String _currentInput = '';
-  late TextEditingController _inputController;
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
 
@@ -27,12 +29,14 @@ class _UniversalProductCodeState extends State<UniversalProductCode> {
   void initState() {
     super.initState();
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -40,14 +44,25 @@ class _UniversalProductCodeState extends State<UniversalProductCode> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -65,14 +80,14 @@ class _UniversalProductCodeState extends State<UniversalProductCode> {
     if (_currentMode == GCWSwitchPosition.right) {
       var out = '';
       try {
-        out = decodeUPC_A(_currentInput);
+        out = decodeUPC_A(_currentDecodeInput);
       } catch (e) {
         out = i18n(context, 'universalproductcode_error_invalid');
       }
 
       return GCWDefaultOutput(child: out);
     } else {
-      var out = encodeUPC_A(_currentInput);
+      var out = encodeUPC_A(_currentEncodeInput);
 
       var data = <List<Object?>>[];
       if (out.pureNumbers.isNotEmpty) {

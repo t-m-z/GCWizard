@@ -19,7 +19,11 @@ class RSA extends StatefulWidget {
 }
 
 class _RSAState extends State<RSA> {
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentED = '';
   String _currentP = '';
   String _currentQ = '';
@@ -29,14 +33,36 @@ class _RSAState extends State<RSA> {
   Widget? _output;
 
   @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          onChanged: (text) {
-            _currentInput = text;
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  _currentEncodeInput = text;
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  _currentDecodeInput = text;
+                },
+              ),
         GCWTextDivider(text: i18n(context, 'rsa_rsa_key')),
         GCWTextField(
           inputFormatters: [_integerInputFormatter],
@@ -89,13 +115,13 @@ class _RSAState extends State<RSA> {
       var outputChildren = <Widget>[];
       if (ed != null && p != null && q != null) {
         if (_currentMode == GCWSwitchPosition.left) {
-          var inputAsText = _currentInput.split('').map((char) {
+          var inputAsText = _currentEncodeInput.split('').map((char) {
             return BigInt.from(char.codeUnits.first);
           }).toList();
 
-          if (_currentInput.replaceAll(RegExp(r'\s+'), '').replaceAll(RegExp(r'\d'), '').isEmpty) {
+          if (_currentEncodeInput.replaceAll(RegExp(r'\s+'), '').replaceAll(RegExp(r'\d'), '').isEmpty) {
             var inputAsInt =
-                _currentInput.split(RegExp(r'\s+')).map((chunk) => BigInt.tryParse(chunk) ?? BigInt.zero).toList();
+                _currentEncodeInput.split(RegExp(r'\s+')).map((chunk) => BigInt.tryParse(chunk) ?? BigInt.zero).toList();
 
             outputChildren.add(GCWOutput(
               child: (encryptRSA(inputAsInt, ed, p, q) ?? []).join(' '),
@@ -108,7 +134,7 @@ class _RSAState extends State<RSA> {
             title: i18n(context, 'common_output') + ' (${i18n(context, 'rsa_encryption_output_textasascii')})',
           ));
         } else {
-          var inputNumbers = _currentInput.split(RegExp(r'\s+')).map((number) {
+          var inputNumbers = _currentDecodeInput.split(RegExp(r'\s+')).map((number) {
             var n = number.replaceAll(RegExp(r'\D'), '');
             return BigInt.tryParse(n) ?? BigInt.zero;
           }).toList();

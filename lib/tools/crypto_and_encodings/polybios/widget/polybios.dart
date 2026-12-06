@@ -22,13 +22,15 @@ class Polybios extends StatefulWidget {
 }
 
 class _PolybiosState extends State<Polybios> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _rowLabelController;
   late TextEditingController _colLabelController;
   late TextEditingController _alphabetController;
   late TextEditingController _passwordController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentRowLabel = '12345';
   String _currentColLabel = '12345';
   String _currentPassword = '';
@@ -43,7 +45,8 @@ class _PolybiosState extends State<Polybios> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _rowLabelController = TextEditingController(text: _currentRowLabel);
     _colLabelController = TextEditingController(text: _currentColLabel);
     _alphabetController = TextEditingController(text: _currentAlphabet);
@@ -52,7 +55,8 @@ class _PolybiosState extends State<Polybios> {
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _rowLabelController.dispose();
     _colLabelController.dispose();
     _alphabetController.dispose();
@@ -72,14 +76,23 @@ class _PolybiosState extends State<Polybios> {
 
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -210,19 +223,19 @@ class _PolybiosState extends State<Polybios> {
   }
 
   Widget _buildOutput(BuildContext context) {
-    if (_currentInput.isEmpty || ![5, 6].contains(_currentRowLabel.length)) {
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty || ![5, 6].contains(_currentRowLabel.length)) {
       return const GCWDefaultOutput(); // TODO: Exception
     }
 
     PolybiosOutput? _currentOutput;
     if (_currentMode == GCWSwitchPosition.left) {
-      _currentOutput = encryptPolybios(_currentInput, _currentRowLabel,
+      _currentOutput = encryptPolybios(_currentEncodeInput, _currentRowLabel,
           colIndexes: _currentColLabel,
           mode: _currentPolybiosMode,
           modificationMode: _currentModificationMode,
           fillAlphabet: _currentAlphabet);
     } else {
-      _currentOutput = decryptPolybios(_currentInput, _currentRowLabel,
+      _currentOutput = decryptPolybios(_currentDecodeInput, _currentRowLabel,
           colIndexes: _currentColLabel,
           mode: _currentPolybiosMode,
           modificationMode: _currentModificationMode,

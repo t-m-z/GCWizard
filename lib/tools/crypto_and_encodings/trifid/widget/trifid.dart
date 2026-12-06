@@ -21,12 +21,14 @@ class Trifid extends StatefulWidget {
 }
 
 class _TrifidState extends State<Trifid> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _alphabetController;
 
   var _currentMode = GCWSwitchPosition.right;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentAlphabet = '';
   int _currentBlockSize = 4;
 
@@ -35,13 +37,15 @@ class _TrifidState extends State<Trifid> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _alphabetController = TextEditingController(text: _currentAlphabet);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _alphabetController.dispose();
 
     super.dispose();
@@ -65,17 +69,29 @@ class _TrifidState extends State<Trifid> {
             });
           },
         ),
-        GCWTextField(
-          controller: _inputController,
-          inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp('[A-Za-z+]')),
-          ],
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp('[A-Za-z+]')),
+                ],
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(RegExp('[A-Za-z+]')),
+                ],
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWIntegerSpinner(
           title: i18n(context, 'trifid_block_size'),
           value: _currentBlockSize,
@@ -119,15 +135,17 @@ class _TrifidState extends State<Trifid> {
 
   Widget _buildOutput() {
     String output = '';
-    if (_currentInput.isEmpty) return const GCWDefaultOutput(child: '');
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) {
+      return const GCWDefaultOutput(child: '');
+    }
 
     var _currentOutput = TrifidOutput('', '');
     if (_currentMode == GCWSwitchPosition.left) {
       _currentOutput =
-          encryptTrifid(_currentInput, _currentBlockSize, mode: _currentTrifidMode, alphabet: _currentAlphabet);
+          encryptTrifid(_currentEncodeInput, _currentBlockSize, mode: _currentTrifidMode, alphabet: _currentAlphabet);
     } else {
       _currentOutput =
-          decryptTrifid(_currentInput, _currentBlockSize, mode: _currentTrifidMode, alphabet: _currentAlphabet);
+          decryptTrifid(_currentDecodeInput, _currentBlockSize, mode: _currentTrifidMode, alphabet: _currentAlphabet);
     }
 
     if (_currentOutput.output.startsWith('trifid')) {

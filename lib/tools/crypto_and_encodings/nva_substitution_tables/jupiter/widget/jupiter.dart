@@ -63,10 +63,12 @@ class Jupiter extends GCWWebStatefulWidget {
 }
 
 class _JupiterState extends State<Jupiter> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _otpController;
 
-  var _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
   var _currentOneTimePadMode = false;
 
@@ -83,7 +85,14 @@ class _JupiterState extends State<Jupiter> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       var _otpKey = widget.getWebParameter('key');
       if (_otpKey != null && _otpKey.isNotEmpty) {
         _currentOneTimePad = _otpKey;
@@ -92,13 +101,15 @@ class _JupiterState extends State<Jupiter> {
       widget.webParameter = null;
     }
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _otpController = TextEditingController(text: _currentOneTimePad);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _otpController.dispose();
 
     super.dispose();
@@ -108,14 +119,23 @@ class _JupiterState extends State<Jupiter> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -152,10 +172,10 @@ class _JupiterState extends State<Jupiter> {
 
   String _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
-      return encryptJupiter(_currentInput, _currentOneTimePad);
+      return encryptJupiter(_currentEncodeInput, _currentOneTimePad);
     } else {
-      if (_currentInput.replaceAll(RegExp(r'\s'), '').length % 5 == 0) {
-        return decryptJupiter(_currentInput, _currentOneTimePad);
+      if (_currentDecodeInput.replaceAll(RegExp(r'\s'), '').length % 5 == 0) {
+        return decryptJupiter(_currentDecodeInput, _currentOneTimePad);
       } else {
         return i18n(context, 'common_error_invalid_length_5');
       }

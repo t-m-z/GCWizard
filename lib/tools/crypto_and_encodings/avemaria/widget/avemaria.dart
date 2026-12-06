@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -41,6 +42,7 @@ class AveMariaState extends State<AveMaria> {
       children: <Widget>[
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z \n]')),
@@ -53,6 +55,7 @@ class AveMariaState extends State<AveMaria> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decodeController,
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(RegExp('[a-zA-Z \n]')),

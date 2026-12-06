@@ -35,6 +35,7 @@ class _Rot123State extends State<Rot123> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _controller,
           onChanged: (text) {
             setState(() {

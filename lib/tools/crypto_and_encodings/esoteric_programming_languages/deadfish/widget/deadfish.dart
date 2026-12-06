@@ -13,19 +13,51 @@ class Deadfish extends StatefulWidget {
 }
 
 class _DeadfishState extends State<Deadfish> {
-  var _currentInput = '';
+  late TextEditingController _interpretController;
+  late TextEditingController _generateController;
+
+  String _currentInterpretCode = '';
+  String _currentGenerateText = '';
   var _currentMode = GCWSwitchPosition.left;
   var _currentDeadfishMode = GCWSwitchPosition.left;
+
+  @override
+  void initState() {
+    super.initState();
+    _interpretController = TextEditingController(text: _currentInterpretCode);
+    _generateController = TextEditingController(text: _currentGenerateText);
+  }
+
+  @override
+  void dispose() {
+    _interpretController.dispose();
+    _generateController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(onChanged: (text) {
-          setState(() {
-            _currentInput = text;
-          });
-        }),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _interpretController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentInterpretCode = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _generateController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentGenerateText = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'deadfish_mode_left'),
           rightValue: i18n(context, 'deadfish_mode_right'),
@@ -53,14 +85,14 @@ class _DeadfishState extends State<Deadfish> {
 
   String _buildOutput() {
     if (_currentMode == GCWSwitchPosition.right) {
-      var encoded = encodeDeadfish(_currentInput);
+      var encoded = encodeDeadfish(_currentGenerateText);
       if (_currentDeadfishMode == GCWSwitchPosition.right) {
         encoded = encoded.replaceAll('i', 'x').replaceAll('s', 'k').replaceAll('o', 'c');
       }
 
       return encoded;
     } else {
-      var decodeable = _currentInput;
+      var decodeable = _currentInterpretCode;
       if (_currentDeadfishMode == GCWSwitchPosition.right) {
         decodeable = decodeable
             .toLowerCase()

@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 // https://rosettacode.org/wiki/Cistercian_numerals
 // https://www.unicode.org/L2/L2020/20290-cistercian-digits.pdf
 
@@ -61,6 +62,7 @@ class _CistercianNumbersState extends State<CistercianNumbers> {
       ),
       _currentMode == GCWSwitchPosition.left // encrypt: input number => output segment
           ? GCWTextField(
+              title: i18n(context, 'common_input'),
               controller: _inputEncodeController,
               onChanged: (text) {
                 setState(() {

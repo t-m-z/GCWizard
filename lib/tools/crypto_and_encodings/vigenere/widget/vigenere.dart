@@ -79,10 +79,12 @@ class Vigenere extends GCWWebStatefulWidget {
 }
 
 class _VigenereState extends State<Vigenere> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _keyController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
   int _currentAValue = 0;
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
@@ -100,7 +102,14 @@ class _VigenereState extends State<Vigenere> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       _currentKey = widget.getWebParameter('key') ?? _currentKey;
 
       var a = widget.getWebParameter('a');
@@ -111,13 +120,15 @@ class _VigenereState extends State<Vigenere> {
 
     _currentAutokey = widget.autoKey;
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _keyController = TextEditingController(text: _currentKey);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _keyController.dispose();
     super.dispose();
   }
@@ -131,14 +142,23 @@ class _VigenereState extends State<Vigenere> {
 
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextField(
           hintText: i18n(context, 'common_key'),
           controller: _keyController,
@@ -212,7 +232,7 @@ class _VigenereState extends State<Vigenere> {
 
     if (_currentMode == GCWSwitchPosition.left) {
       output = encryptVigenere(
-        _currentInput,
+        _currentEncodeInput,
         _currentKey,
         _currentAutokey,
         aValue: _currentAValue,
@@ -221,7 +241,7 @@ class _VigenereState extends State<Vigenere> {
       );
     } else {
       output = decryptVigenere(
-        _currentInput,
+        _currentDecodeInput,
         _currentKey,
         _currentAutokey,
         aValue: _currentAValue,

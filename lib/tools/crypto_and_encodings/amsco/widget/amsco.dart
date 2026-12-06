@@ -19,10 +19,12 @@ class Amsco extends StatefulWidget {
 }
 
 class _AmscoState extends State<Amsco> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _keyController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
 
   var _currentMode = GCWSwitchPosition.right;
@@ -33,13 +35,15 @@ class _AmscoState extends State<Amsco> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _keyController = TextEditingController(text: _currentKey);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _keyController.dispose();
     super.dispose();
   }
@@ -48,14 +52,23 @@ class _AmscoState extends State<Amsco> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
           onChanged: (value) {
@@ -94,9 +107,9 @@ class _AmscoState extends State<Amsco> {
   Widget _buildOutput(BuildContext context) {
     AmscoOutput _currentOutput;
     if (_currentMode == GCWSwitchPosition.left) {
-      _currentOutput = encryptAmsco(_currentInput, _currentKey, _currentOneCharStart == GCWSwitchPosition.left);
+      _currentOutput = encryptAmsco(_currentEncodeInput, _currentKey, _currentOneCharStart == GCWSwitchPosition.left);
     } else {
-      _currentOutput = decryptAmsco(_currentInput, _currentKey, _currentOneCharStart == GCWSwitchPosition.left);
+      _currentOutput = decryptAmsco(_currentDecodeInput, _currentKey, _currentOneCharStart == GCWSwitchPosition.left);
     }
 
     if (_currentOutput.errorCode != ErrorCode.OK) {

@@ -63,9 +63,11 @@ class Caesar extends GCWWebStatefulWidget {
 }
 
 class _CaesarState extends State<Caesar> {
-  late TextEditingController _controller;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   int _currentKey = 13;
 
   var _currentMode = GCWSwitchPosition.right;
@@ -79,18 +81,27 @@ class _CaesarState extends State<Caesar> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       var key = widget.getWebParameter('key');
       if (key != null) _currentKey = int.tryParse(key) ?? 13;
       widget.webParameter = null;
     }
 
-    _controller = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -98,14 +109,25 @@ class _CaesarState extends State<Caesar> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _controller,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWABCSpinner(
           title: i18n(context, 'common_key'),
           value: _currentKey,
@@ -130,7 +152,7 @@ class _CaesarState extends State<Caesar> {
 
   Widget _buildOutput() {
     var _key = _currentMode == GCWSwitchPosition.right ? -_currentKey : _currentKey;
-    var _output = Rotator().rotate(_currentInput, _key);
+    var _output = Rotator().rotate(_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput, _key);
 
     return GCWDefaultOutput(child: _output);
   }

@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
@@ -54,6 +55,7 @@ class _PredatorState extends State<Predator> {
       ),
       (_currentMode == GCWSwitchPosition.left) // encrypt: input number => output segment
           ? GCWTextField(
+              title: i18n(context, 'common_input'),
               controller: _encodeController,
               onChanged: (text) {
                 setState(() {

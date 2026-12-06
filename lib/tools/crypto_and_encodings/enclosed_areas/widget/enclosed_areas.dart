@@ -23,11 +23,14 @@ class _EnclosedAreasState extends State<EnclosedAreas> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(onChanged: (text) {
-          setState(() {
-            _currentInput = text;
-          });
-        }),
+        GCWTextField(
+          title: i18n(context, 'common_input'),
+          onChanged: (text) {
+            setState(() {
+              _currentInput = text;
+            });
+          },
+        ),
         GCWTwoOptionsSwitch(
           value: _currentSimpleMode,
           leftValue: i18n(context, 'common_mode_simple'),
