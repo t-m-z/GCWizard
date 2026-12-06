@@ -259,6 +259,7 @@ import 'package:gc_wizard/tools/science_and_technology/ballistics/widget/ballist
 import 'package:gc_wizard/tools/science_and_technology/binary/widget/binary.dart';
 import 'package:gc_wizard/tools/science_and_technology/bingo_calls/widget/bingo_calls.dart';
 import 'package:gc_wizard/tools/science_and_technology/blood_alcohol_content/widget/blood_alcohol_content.dart';
+import 'package:gc_wizard/tools/science_and_technology/celestial_navigation/widget/celestial_navigation.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/color_tool/widget/color_tool.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/pantone_color_codes/widget/pantone_color_codes.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/ral_color_codes/widget/ral_color_codes.dart';
@@ -805,6 +806,7 @@ const Set<Type> _mainToolTypes = {
   Calendar,
   CalendarWeek,
   Catan,
+  CelestialNavigation,
   CenterThreePoints,
   CenterTwoPoints,
   CentroidArithmeticMean,
