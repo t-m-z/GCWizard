@@ -57,6 +57,7 @@ class _TomTomState extends State<TomTom> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;

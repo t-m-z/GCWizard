@@ -98,6 +98,15 @@ class _CaesarState extends State<Caesar> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _controller,
           onChanged: (text) {
@@ -112,14 +121,6 @@ class _CaesarState extends State<Caesar> {
           onChanged: (value) {
             setState(() {
               _currentKey = value;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
             });
           },
         ),

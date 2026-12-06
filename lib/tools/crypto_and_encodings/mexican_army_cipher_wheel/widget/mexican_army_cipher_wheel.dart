@@ -49,6 +49,15 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _controller,
           onChanged: (text) {
@@ -129,15 +138,6 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
               ),
             )
           ],
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-              _calculateOutput();
-            });
-          },
         ),
         GCWDefaultOutput(child: _output)
       ],

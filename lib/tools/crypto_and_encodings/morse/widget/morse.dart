@@ -105,6 +105,15 @@ class _MorseState extends State<Morse> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWDropDown<MorseType>(
           value: _currentCode,
           items: MORSE_CODES.entries.map((mode) {
@@ -116,14 +125,6 @@ class _MorseState extends State<Morse> {
           onChanged: (value) {
             setState(() {
               _currentCode = value;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
             });
           },
         ),

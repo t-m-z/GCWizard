@@ -42,6 +42,15 @@ class _TokiPonaState extends State<TokiPona> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _inputEncodeController,
@@ -59,14 +68,6 @@ class _TokiPonaState extends State<TokiPona> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
-            });
-          },
-        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTwoOptionsSwitch(
                 value: _currentCryptMode,

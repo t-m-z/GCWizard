@@ -23,7 +23,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
   late TextEditingController cipherController;
   late TextEditingController indexCharacterController;
 
-  var currentMode = GCWSwitchPosition.right;
+  var _currentMode = GCWSwitchPosition.right;
   var currentIndexType = GCWSwitchPosition.left;
 
   String currentInputPlain = '';
@@ -54,7 +54,16 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
   @override
   Widget build(BuildContext context) {
     return Column(children: <Widget>[
-      currentMode == GCWSwitchPosition.left // encrypt
+      GCWTwoOptionsSwitch(
+        value: _currentMode,
+        style: GCWSwitchstyle.button,
+        onChanged: (value) {
+          setState(() {
+            _currentMode = value;
+          });
+        },
+      ),
+      _currentMode == GCWSwitchPosition.left // encrypt
           ? GCWTextField(
               controller: plainController,
               hintText: i18n(context, 'burrowswheeler_inputplain'),
@@ -83,20 +92,12 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
                 });
               },
             ),
-      GCWTwoOptionsSwitch(
-        value: currentMode,
-        onChanged: (value) {
-          setState(() {
-            currentMode = value;
-          });
-        },
-      ),
       GCWTextDivider(
         text: i18n(context, 'burrowswheeler_index'),
       ),
       GCWTwoOptionsSwitch(
         title: i18n(context, 'burrowswheeler_index_type'),
-        leftValue: currentMode == GCWSwitchPosition.left
+        leftValue: _currentMode == GCWSwitchPosition.left
             ? i18n(context, 'burrowswheeler_index_type_number_automated')
             : i18n(context, 'burrowswheeler_index_type_number'),
         rightValue: i18n(context, 'burrowswheeler_index_type_symbol'),
@@ -117,7 +118,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
                   currentIndexSymbol = text;
                 });
               })
-          : currentMode == GCWSwitchPosition.right
+          : _currentMode == GCWSwitchPosition.right
               ? GCWIntegerSpinner(
                   min: 1,
                   max: currentInputLen,
@@ -136,7 +137,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
   Widget _buildOutput() {
     BWTOutput currentOutput;
 
-    if (currentMode == GCWSwitchPosition.left) {
+    if (_currentMode == GCWSwitchPosition.left) {
       // encrypt
       if (currentIndexType == GCWSwitchPosition.right) {
         // encoded index - symbol
@@ -166,7 +167,7 @@ class _BurrowsWheelerState extends State<BurrowsWheeler> {
 
     if (currentOutput.text.isEmpty) return const GCWDefaultOutput();
 
-    if (currentMode == GCWSwitchPosition.left && currentIndexType == GCWSwitchPosition.left) {
+    if (_currentMode == GCWSwitchPosition.left && currentIndexType == GCWSwitchPosition.left) {
       return GCWMultipleOutput(
         children: [
           currentOutput.text,

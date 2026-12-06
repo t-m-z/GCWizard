@@ -79,6 +79,15 @@ class _StraddlingCheckerboardState extends State<StraddlingCheckerboard> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _plainTextController,
@@ -104,14 +113,6 @@ class _StraddlingCheckerboardState extends State<StraddlingCheckerboard> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           value: _currentDigitMode,
           title: i18n(context, 'straddlingcheckerboard_digitmode'),

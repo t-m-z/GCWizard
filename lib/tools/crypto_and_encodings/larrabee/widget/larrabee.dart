@@ -99,6 +99,15 @@ class _LarrabeeState extends State<Larrabee> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _inputController,
           onChanged: (text) {
@@ -113,14 +122,6 @@ class _LarrabeeState extends State<Larrabee> {
           onChanged: (text) {
             setState(() {
               _currentKey = text;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
             });
           },
         ),

@@ -63,6 +63,7 @@ class BattleshipState extends State<Battleship> {
     return Column(children: <Widget>[
       GCWTwoOptionsSwitch(
         value: _currentEncryptDecryptMode,
+        style: GCWSwitchstyle.button,
         onChanged: (value) {
           setState(() {
             _currentEncryptDecryptMode = value;

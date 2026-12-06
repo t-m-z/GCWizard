@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/category_views/links/link_view_data.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -39,19 +39,6 @@ class _LinkViewState extends State<LinkView> {
   @override
   Widget build(BuildContext context) {
     return Column(children: [
-      Container(
-        margin: const EdgeInsets.symmetric(
-            horizontal: DEFAULT_MARGIN, vertical: DEFAULT_MARGIN),
-        padding: const EdgeInsets.fromLTRB(
-            DOUBLE_DEFAULT_MARGIN, DOUBLE_DEFAULT_MARGIN, DOUBLE_DEFAULT_MARGIN, DOUBLE_DEFAULT_MARGIN),
-        child: GCWText(
-          text: i18n(context, 'linkview_title'),
-          style: TextStyle(
-            fontWeight: FontWeight.normal,
-            fontSize: defaultFontSize() * 1.25,
-          ),
-        ),
-      ),
       Expanded(
         child: SingleChildScrollView(
           child: Container(
@@ -81,6 +68,7 @@ class _LinkViewState extends State<LinkView> {
                       _buildUrl('cipheridentifier'),
                       _buildUrl('guballasubstitution'),
                       _buildUrl('guballavigenere'),
+                      _buildUrl('onlinetools'),
                     ],
                   ),
                 ),

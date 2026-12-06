@@ -74,6 +74,12 @@ class _GCWTextFieldState extends State<GCWTextField> {
   @override
   Widget build(BuildContext context) {
     ThemeColors colors = themeColors();
+
+    const focusedSide = BorderSide(color: Colors.blue, width: 2);
+    final themeFocusedBorder = Theme.of(context).inputDecorationTheme.focusedBorder;
+    final focusedBorder = themeFocusedBorder?.copyWith(borderSide: focusedSide) ??
+        const UnderlineInputBorder(borderSide: focusedSide);
+
     var textField = Container(
         margin: const EdgeInsets.symmetric(vertical: DEFAULT_MARGIN),
         child: LayoutBuilder(builder: (context, constraints) {
@@ -118,7 +124,9 @@ class _GCWTextFieldState extends State<GCWTextField> {
                 ),
               )
                   : null,
-              counterText: '', // verhindert den unteren Zähler
+                focusedBorder: focusedBorder,
+                focusedErrorBorder: focusedBorder,
+                counterText: '' , // verhindert den unteren Zähler
             ),
             onChanged: widget.onChanged,
             controller: widget.controller ?? _controller,
@@ -141,14 +149,17 @@ class _GCWTextFieldState extends State<GCWTextField> {
 
     if (widget.title.isEmpty) return textField;
 
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Expanded(
-            flex: widget.flexValues.isNotEmpty ? widget.flexValues[0] : 1,
-            child: GCWText(
-              text: widget.title + ':',
-            )),
-        Expanded(flex: widget.flexValues.length > 1 ? widget.flexValues[1] : 3, child: textField)
+        Padding(
+          padding: const EdgeInsets.only(top: DEFAULT_MARGIN),
+          child: GCWText(
+            text: widget.title + ':',
+          ),
+        ),
+        textField,
       ],
     );
   }

@@ -47,6 +47,15 @@ class _SkytaleState extends State<Skytale> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _inputController,
           onChanged: (text) {
@@ -87,14 +96,6 @@ class _SkytaleState extends State<Skytale> {
           onChanged: (value) {
             setState(() {
               _currentStripWidth = (value == 0) ? 1 : value;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
             });
           },
         ),

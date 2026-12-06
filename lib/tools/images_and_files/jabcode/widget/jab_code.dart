@@ -62,6 +62,15 @@ class JabCodeState extends State<JabCode> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.right
             ? GCWOpenFile(
                 supportedFileTypes: SUPPORTED_IMAGE_TYPES,
@@ -109,14 +118,6 @@ class JabCodeState extends State<JabCode> {
             },
           ),
         ]),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWDefaultOutput(
             trailing: (_currentMode == GCWSwitchPosition.right)
                 ? null

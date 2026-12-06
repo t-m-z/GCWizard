@@ -1,7 +1,7 @@
 name: gc_wizard
 
 description: GC Wizard nightly
-version: 3.8.666+027
+version: 3.8.666+028
 
 
 publish_to: none
@@ -35,12 +35,14 @@ dependencies:
   flutter_dtmf:
     git:
       url: https://github.com/GCWizard/flutter_dtmf.git
+  flutter_email_sender: ^11.2.0
   flutter_highlight: ^0.7.0
   flutter_localizations:
     sdk: flutter
   flutter_map: 8.3.2
   flutter_map_marker_popup: ^8.1.2
   flutter_midi_engine: ^0.3.0
+  fluttermocklocation: ^0.0.5
   highlight: ^0.7.0
   http: ^1.6.0
   http_parser: ^4.1.2

@@ -14,6 +14,7 @@ const Map<String, List<String>> LINK = {
   'boxentriq': ['BOXENTRIQ Solve Ciphers, Codes & Hidden Clues', 'https://www.boxentriq.com/'],
   'guballasubstitution' : ['Guballa\'s Substitution solver','https://guballa.de/substitution-solver'],
   'guballavigenere' : ['Guballa\'s Vigenere solver','https://guballa.de/vigenere-solver'],
+  'onlinetools': ['emn178', 'https://emn178.github.io/online-tools/'],
 
   'steg01' : ['StegOnline', 'https://stegonline.georgeom.net/upload'],
   'steg02': ['Bergziege Steganography Solver', 'https://www.bergziege-owl.de/steganografie-solver/'],

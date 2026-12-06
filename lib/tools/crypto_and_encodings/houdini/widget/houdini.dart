@@ -23,18 +23,19 @@ class _HoudiniState extends State<Houdini> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           onChanged: (text) {
             setState(() {
               _currentInput = text;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
             });
           },
         ),

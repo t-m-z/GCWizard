@@ -42,13 +42,14 @@ class UpsideDownState extends State<UpsideDown> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
             });
           },
         ),
-         _currentMode == GCWSwitchPosition.right
+        _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
                 controller: _inputControllerDecode,
                 onChanged: (text) {

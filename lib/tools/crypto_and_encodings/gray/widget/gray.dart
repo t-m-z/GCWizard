@@ -47,6 +47,15 @@ class _GrayState extends State<Gray> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentInputMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _inputDecimalController,
@@ -64,14 +73,6 @@ class _GrayState extends State<Gray> {
                     _currentBinaryInput = text;
                   });
                 }),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'gray_mode_decimal'),
           rightValue: i18n(context, 'gray_mode_binary'),

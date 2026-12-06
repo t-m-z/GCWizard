@@ -63,11 +63,12 @@ class _ADFGVXState extends State<ADFGVX> {
 
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
             setState(() {
-              _currentInput = text;
+              _currentMode = value;
             });
           },
         ),
@@ -81,11 +82,11 @@ class _ADFGVXState extends State<ADFGVX> {
             });
           },
         ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
+        GCWTextField(
+          controller: _inputController,
+          onChanged: (text) {
             setState(() {
-              _currentMode = value;
+              _currentInput = text;
             });
           },
         ),

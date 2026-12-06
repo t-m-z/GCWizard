@@ -180,5 +180,6 @@ String applogoFilename() {
     }
   }
 
+  return 'assets/logo/circle_border_128_tmz_nightly.png';
   return 'assets/logo/circle_border_$resolution$logoId.png';
 }

@@ -46,6 +46,7 @@ class _PredatorState extends State<Predator> {
     return Column(children: <Widget>[
       GCWTwoOptionsSwitch(
         value: _currentMode,
+        style: GCWSwitchstyle.button,
         onChanged: (value) {
           setState(() {
             _currentMode = value;

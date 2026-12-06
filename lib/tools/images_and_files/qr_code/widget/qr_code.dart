@@ -65,6 +65,15 @@ class _QrCodeState extends State<QrCode> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.right
             ? GCWOpenFile(
                 supportedFileTypes: SUPPORTED_IMAGE_TYPES,
@@ -112,14 +121,6 @@ class _QrCodeState extends State<QrCode> {
                   },
                 ),
               ]),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWDefaultOutput(
             child: _buildOutput(),
             trailing: (_currentMode == GCWSwitchPosition.right)

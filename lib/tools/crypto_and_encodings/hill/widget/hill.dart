@@ -64,17 +64,18 @@ class _HillState extends State<Hill> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        _currentMode == GCWSwitchPosition.right
-            ? _buildDecodeInput()
-            : _buildEncodeInput() ,
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
             });
           },
         ),
+        _currentMode == GCWSwitchPosition.right
+            ? _buildDecodeInput()
+            : _buildEncodeInput() ,
         _buildOptions(),
         _buildOutput()
       ],

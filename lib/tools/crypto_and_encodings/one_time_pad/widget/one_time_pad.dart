@@ -132,6 +132,15 @@ class _OneTimePadState extends State<OneTimePad> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           hintText: i18n(context, 'onetimepad_input'),
           inputFormatters: [_inputMaskInputFormatter],
@@ -161,13 +170,6 @@ class _OneTimePadState extends State<OneTimePad> {
             });
           },
         ),
-        GCWTwoOptionsSwitch(
-            value: _currentMode,
-            onChanged: (value) {
-              setState(() {
-                _currentMode = value;
-              });
-            }),
         GCWDefaultOutput(child: _calculateOutput())
       ],
     );

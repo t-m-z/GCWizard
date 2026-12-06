@@ -46,6 +46,15 @@ class _BeghilosState extends State<Beghilos> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _inputControllerDecode,
@@ -62,14 +71,6 @@ class _BeghilosState extends State<Beghilos> {
                     _currentInputEncode = text;
                   });
                 }),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           value: _currentType,
           leftValue: 'Gg → 69; 6 ↔ 9',

@@ -48,6 +48,7 @@ class _ProtocolBufferState extends State<ProtocolBuffer> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;

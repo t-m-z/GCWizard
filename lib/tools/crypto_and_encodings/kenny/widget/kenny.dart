@@ -52,6 +52,15 @@ class _KennyState extends State<Kenny> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _inputController,
           onChanged: (text) {
@@ -100,14 +109,6 @@ class _KennyState extends State<Kenny> {
                   )),
             ),
           ],
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         GCWOnOffSwitch(
           title: i18n(context, 'common_case_sensitive'),

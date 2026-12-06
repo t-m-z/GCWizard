@@ -36,6 +36,15 @@ class _GCCodeState extends State<GCCode> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
                 controller: _gcCodeInputController,
@@ -54,14 +63,6 @@ class _GCCodeState extends State<GCCode> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWDefaultOutput(child: _buildOutput(context))
       ],
     );

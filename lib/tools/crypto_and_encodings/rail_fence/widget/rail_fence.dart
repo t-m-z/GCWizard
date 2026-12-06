@@ -28,6 +28,15 @@ class _RailFenceState extends State<RailFence> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           onChanged: (text) {
             setState(() {
@@ -68,13 +77,6 @@ class _RailFenceState extends State<RailFence> {
             });
           },
         ),
-        GCWTwoOptionsSwitch(
-            value: _currentMode,
-            onChanged: (value) {
-              setState(() {
-                _currentMode = value;
-              });
-            }),
         GCWDefaultOutput(child: _calculateOutput())
       ],
     );

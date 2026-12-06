@@ -42,6 +42,16 @@ class _NavajoState extends State<Navajo> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+              _calculateOutput();
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -67,15 +77,6 @@ class _NavajoState extends State<Navajo> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-              _calculateOutput();
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           value: _currentSource,
           title: i18n(context, 'navajo_source'),

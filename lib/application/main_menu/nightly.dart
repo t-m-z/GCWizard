@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/main_menu/mainmenuentry_stub.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
@@ -32,13 +32,8 @@ class _NightlyState extends State<Nightly> {
         const GCWTextDivider(text: 'Near Term Previews'),
         GCWColumnedMultilineOutput(
           data: [
-            [i18n(context, 'scienceandtechnology_selection_title'), 'JAB Code'],
-            [i18n(context, 'scienceandtechnology_selection_title'), 'Lüneburg Calculation Table'],
-            [i18n(context, 'scienceandtechnology_selection_title'), 'Machine Identification Code'],
-            [i18n(context, 'scienceandtechnology_selection_title'), 'Protocol Buffer'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'UTCI\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'WBGT\nApparent temperature'],
-            [i18n(context, 'symboltables_selection_title'), 'Gorn'],
             ],
           flexValues: [3, 7],),
         const GCWTextDivider(text: 'Long Term Previews'),
@@ -47,6 +42,7 @@ class _NightlyState extends State<Nightly> {
             [i18n(context, 'cryptography_selection_title'), 'Leet Speak'],
             [i18n(context, 'symboltables_selection_title'), 'Stratego Spielsteine'],
             const ['Enhancement', 'Morse\noutput tones'],
+            const ['Enhancement', 'UI 4.0.0'],
           ],
           flexValues: const [3, 7],),
       ],

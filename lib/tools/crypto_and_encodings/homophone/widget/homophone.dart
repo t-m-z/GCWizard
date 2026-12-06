@@ -112,6 +112,15 @@ class _HomophoneState extends State<Homophone> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           onChanged: (text) {
             setState(() {
@@ -191,14 +200,6 @@ class _HomophoneState extends State<Homophone> {
               subtitle: _generateItemDescription(alphabet.key),
             );
           }).toList(),
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         _buildOutput()
       ],

@@ -18,12 +18,14 @@ class Abaddon extends StatefulWidget {
 }
 
 class _AbaddonState extends State<Abaddon> {
-  late TextEditingController _inputController;
+  late TextEditingController _inputControllerEncode;
+  late TextEditingController _inputControllerDecode;
   late TextEditingController _aController;
   late TextEditingController _bController;
   late TextEditingController _cController;
 
-  var _currentInput = '';
+  var _currentInputDecode = '';
+  var _currentInputEncode = '';
   var _currentA = '¥';
   var _currentB = 'µ';
   var _currentC = 'þ';
@@ -34,7 +36,8 @@ class _AbaddonState extends State<Abaddon> {
   void initState() {
     super.initState();
 
-    _inputController = TextEditingController(text: _currentInput);
+    _inputControllerEncode = TextEditingController(text: _currentInputEncode);
+    _inputControllerDecode = TextEditingController(text: _currentInputDecode);
     _aController = TextEditingController(text: _currentA);
     _bController = TextEditingController(text: _currentB);
     _cController = TextEditingController(text: _currentC);
@@ -42,7 +45,8 @@ class _AbaddonState extends State<Abaddon> {
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _inputControllerEncode.dispose();
+    _inputControllerDecode.dispose();
     _aController.dispose();
     _bController.dispose();
     _cController.dispose();
@@ -54,11 +58,31 @@ class _AbaddonState extends State<Abaddon> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _inputController,
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
+        _currentMode == GCWSwitchPosition.left
+        ? GCWTextField(
+          title: i18n(context, 'common_plaintext'),
+          controller: _inputControllerEncode,
           onChanged: (text) {
             setState(() {
-              _currentInput = text;
+              _currentInputEncode = text;
+            });
+          },
+        )
+        : GCWTextField(
+          title: i18n(context, 'common_chiffretext'),
+          controller: _inputControllerDecode,
+          onChanged: (text) {
+            setState(() {
+              _currentInputDecode = text;
             });
           },
         ),
@@ -104,14 +128,6 @@ class _AbaddonState extends State<Abaddon> {
             ),
           ],
         ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWDefaultOutput(child: _buildOutput())
       ],
     );
@@ -149,7 +165,13 @@ class _AbaddonState extends State<Abaddon> {
         icon: Icons.backspace,
         onPressed: () {
           setState(() {
-            _currentInput = textControllerDoBackSpace(_currentInput, _inputController);
+            if (_currentMode == GCWSwitchPosition.left) {
+              _currentInputEncode =
+                  textControllerDoBackSpace(_currentInputEncode, _inputControllerEncode);
+            } else {
+              _currentInputDecode =
+                  textControllerDoBackSpace(_currentInputDecode, _inputControllerDecode);
+            }
           });
         },
       ),
@@ -157,15 +179,21 @@ class _AbaddonState extends State<Abaddon> {
   }
 
   void _addCharacter(String input) {
-    _currentInput = textControllerInsertText(input, _currentInput, _inputController);
+    if (_currentMode == GCWSwitchPosition.left) {
+      _currentInputEncode =
+          textControllerInsertText(input, _currentInputEncode, _inputControllerEncode);
+    } else {
+      _currentInputDecode =
+          textControllerInsertText(input, _currentInputDecode, _inputControllerDecode);
+    }
   }
 
   String _buildOutput() {
-    if (_currentInput.isEmpty || _currentA.isEmpty || _currentB.isEmpty || _currentC.isEmpty) return '';
+    if (_currentA.isEmpty || _currentB.isEmpty || _currentC.isEmpty) return '';
 
     var key = {YEN: _currentA, MY: _currentB, THORN: _currentC};
     return _currentMode == GCWSwitchPosition.left
-        ? encryptAbaddon(_currentInput, key)
-        : decryptAbaddon(_currentInput, key);
+        ? encryptAbaddon(_currentInputEncode, key)
+        : decryptAbaddon(_currentInputDecode, key);
   }
 }

@@ -43,6 +43,7 @@ class _PokemonState extends State<Pokemon> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;

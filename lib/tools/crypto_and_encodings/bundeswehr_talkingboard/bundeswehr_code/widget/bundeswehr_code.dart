@@ -763,6 +763,7 @@ class _BundeswehrTalkingBoardObfuscationState
   Widget _widgetSwitchMode(BuildContext context) {
     return GCWTwoOptionsSwitch(
       value: _currentMode,
+      style: GCWSwitchstyle.button,
       onChanged: (value) {
         setState(() {
           _currentMode = value;

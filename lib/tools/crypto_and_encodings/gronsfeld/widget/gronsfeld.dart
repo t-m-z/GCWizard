@@ -43,6 +43,15 @@ class _GronsfeldState extends State<Gronsfeld> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           controller: _inputController,
           onChanged: (text) {
@@ -75,14 +84,6 @@ class _GronsfeldState extends State<Gronsfeld> {
           onChanged: (value) {
             setState(() {
               _currentAutokey = value;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
             });
           },
         ),

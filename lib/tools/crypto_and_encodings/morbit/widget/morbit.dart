@@ -22,6 +22,15 @@ class _MorbitState extends State<Morbit> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWTextField(
           onChanged: (text) {
             setState(() {
@@ -35,14 +44,6 @@ class _MorbitState extends State<Morbit> {
           onChanged: (text) {
             setState(() {
               _currentKey = text;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
             });
           },
         ),

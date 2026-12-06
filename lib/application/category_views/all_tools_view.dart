@@ -54,6 +54,7 @@ import 'package:gc_wizard/application/navigation/no_animation_material_page_rout
 import 'package:gc_wizard/application/registry.dart';
 import 'package:gc_wizard/application/searchstrings/logic/search_strings.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
+import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
@@ -373,12 +374,13 @@ class MainView extends GCWWebStatefulWidget {
 }
 
 class _MainViewState extends State<MainView> {
-  var _isSearching = false;
+  //var _isSearching = false;
   late TextEditingController _searchController;
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _searchKey = GlobalKey<_MainViewState>();
   var _searchText = '';
   final _SHOW_SUPPORT_HINT_EVERY_N = 50;
+  int? _selectedNavIndex; // replaces DefaultTabController's index
 
   @override
   void initState() {
@@ -474,57 +476,76 @@ class _MainViewState extends State<MainView> {
     if (_mainToolList.isEmpty) _initStaticToolList();
     Favorites.initialize();
 
-    var toolList = (_isSearching && _searchText.isNotEmpty) ? _getSearchedList() : null;
+    /*var toolList = (_isSearching && _searchText.isNotEmpty) ? _getSearchedList() : null;
     if (!(_isSearching && _searchText.isNotEmpty)) {
+      _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
+          ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
+          : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB))
+          .clamp(0, 4);
+
       tabModel.setDefaultTab(
-        DefaultTabController(
-          length: 5,
-          initialIndex: Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
-            ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
-            : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB),
-          child: Scaffold(
-            key: _scaffoldKey,
-            appBar: AppBar(
-              bottom: TabBar(
-                onTap: (value) {
-                  Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, value);
-                },
-                tabs: [
-                  Tab(icon: Icon(Icons.category)),
-                  Tab(icon: Icon(Icons.list)),
-                  Tab(icon: Icon(Icons.link)),
-                  Tab(
-                    //text: 'GCC',
-                    child: Image.asset(
-                        'lib/application/category_views/gcc/icons/gcc-logo.png',
-                        width: 25,
-                        height: 25),
-                  ),
-                  Tab(icon: Icon(Icons.star)),
-                ],
-              ),
-              leading: _buildIcon(),
-              title: _buildTitleAndSearchTextField(),
-              actions: <Widget>[
-                _buildSearchActionButton(),
-                _isSearching ? Container() : GCWTabMenu()
-              ]),
-            drawer: buildMainMenu(context, _scaffoldKey),
-            body: SafeArea(
-              bottom: true,
-              top: false,
-              child: TabBarView(
-                children: [
-                  GCWToolList(toolList: toolList ?? _categoryList),
-                  GCWToolList(toolList: toolList ?? _mainToolList),
-                  const LinkView(),
-                  const GCCView(),
-                  GCWToolList(toolList: toolList ?? Favorites.favoritedGCWTools()),
-                ],
-              ),
+        Scaffold(
+          key: _scaffoldKey,
+          appBar: AppBar(
+            leading: _buildIcon(),
+            title: _buildTitleAndSearchTextField(),
+            actions: <Widget>[
+              _buildSearchActionButton(),
+              _isSearching ? Container() : GCWTabMenu()
+            ],
+          ),
+          drawer: buildMainMenu(context, _scaffoldKey),
+          body: SafeArea(
+            bottom: true,
+            top: false,
+            child: IndexedStack(
+              index: _selectedNavIndex!,
+              children: [
+                GCWToolList(toolList: toolList ?? _categoryList),
+                GCWToolList(toolList: toolList ?? _mainToolList),
+                const LinkView(),
+                const GCCView(),
+                GCWToolList(toolList: toolList ?? Favorites.favoritedGCWTools()),
+              ],
             ),
           ),
-        )
+          bottomNavigationBar: NavigationBarTheme(
+            data: NavigationBarThemeData(
+              indicatorColor: Colors.blueAccent.withValues(alpha: 0.2),
+              iconTheme: WidgetStateProperty.resolveWith((states) {
+                return IconThemeData(
+                  color: states.contains(WidgetState.selected)
+                      ? Colors.blueAccent
+                      : Colors.lightBlue.shade200,
+                );
+              }),
+            ),
+            child: NavigationBar(
+              height: 50,
+              backgroundColor: themeColors().primaryBackground(),
+              selectedIndex: _selectedNavIndex!,
+              labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+              onDestinationSelected: (value) {
+                Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, value);
+                setState(() => _selectedNavIndex = value);
+              },
+              destinations: [
+                const NavigationDestination(icon: Icon(Icons.category), label: 'Categories'),
+                const NavigationDestination(icon: Icon(Icons.list), label: 'All tools'),
+                const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
+                NavigationDestination(
+                icon: Image.asset(
+                  'lib/application/category_views/gcc/icons/gcc-logo.png',
+                  width: 25,
+                  height: 25,
+                ),
+                label: 'GCC',
+              ),
+              const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
+            ],
+          ),
+        ),
+        ),
       );
     } else {
       tabModel.setDefaultTab(
@@ -544,6 +565,46 @@ class _MainViewState extends State<MainView> {
         )
       );
     }
+*/
+
+    final isSearchActive = _searchText.isNotEmpty;
+
+    _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
+        ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
+        : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB))
+        .clamp(0, 4);
+
+    tabModel.setDefaultTab(
+      Scaffold(
+        key: _scaffoldKey,
+        appBar: AppBar(
+          leading: _buildIcon(),
+          title: _buildSearchTextField(),
+          actions: <Widget>[
+            if (isSearchActive) _buildClearSearchButton(),
+            GCWTabMenu(),
+          ],
+        ),
+        drawer: buildMainMenu(context, _scaffoldKey),
+        body: SafeArea(
+          bottom: true,
+          top: false,
+          child: isSearchActive
+              ? GCWToolList(toolList: _getSearchedList())
+              : IndexedStack(
+            index: _selectedNavIndex!,
+            children: [
+              GCWToolList(toolList: _categoryList),
+              GCWToolList(toolList: _mainToolList),
+              const LinkView(),
+              const GCCView(),
+              GCWToolList(toolList: Favorites.favoritedGCWTools()),
+            ],
+          ),
+        ),
+        bottomNavigationBar: isSearchActive ? null : _buildNavigationBar(),
+      ),
+    );
 
     return PopScope(
       canPop: false,
@@ -588,40 +649,99 @@ class _MainViewState extends State<MainView> {
     return null;
   }
 
-  IconButton _buildSearchActionButton() {
+  Widget _buildNavigationBar() {
+    return DecoratedBox(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.25),
+              blurRadius: 6,
+              offset: const Offset(0, -2), // negativ = Schatten nach oben
+            ),
+          ],
+        ),
+        child: NavigationBarTheme(
+      data: NavigationBarThemeData(
+        indicatorColor: Colors.blueAccent.withValues(alpha: 0.2),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          return IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? Colors.blueAccent
+                : Colors.lightBlue.shade200,
+          );
+        }),
+      ),
+      child: NavigationBar(
+        height: 60,
+        backgroundColor: themeColors().primaryBackground(),
+        selectedIndex: _selectedNavIndex!,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+        onDestinationSelected: (value) {
+          Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, value);
+          setState(() => _selectedNavIndex = value);
+        },
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.category), label: 'Categories'),
+          const NavigationDestination(icon: Icon(Icons.list), label: 'All tools'),
+          const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
+          NavigationDestination(
+            icon: Image.asset(
+              'lib/application/category_views/gcc/icons/gcc-logo.png',
+              width: 25,
+              height: 25,
+            ),
+            label: 'GCC',
+          ),
+          const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
+        ],
+      ),
+        ),
+    );
+  }
+
+  IconButton _buildClearSearchButton() {
     return IconButton(
-      icon: Icon(_isSearching ? Icons.close : Icons.search),
+      icon: const Icon(Icons.close),
       onPressed: () {
         setState(() {
           _searchController.clear();
           _searchText = '';
-          _isSearching = !_isSearching;
         });
+        FocusScope.of(context).unfocus();
       },
     );
   }
 
-  Widget _buildTitleAndSearchTextField() {
-    return _isSearching
-        ? GCWTextField(
-            key: _searchKey,
-            controller: _searchController,
-            autofocus: true,
-            icon: Icon(Icons.search, color: themeColors().mainFont()),
-            hintText: i18n(context, 'common_search') + '...',
-            onChanged: (text) {
-              setState(() {
-                _searchText = text;
-              });
-            })
-        : Text(i18n(context, 'common_app_title'));
+  Widget _buildSearchTextField() {
+    final theme = Theme.of(context);
+
+    return Theme(
+      data: theme.copyWith(
+        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8),
+            //borderSide: const BorderSide(color: Colors.blueAccent, width: 2),
+          ),
+        ),
+      ),
+      child: GCWTextField(
+        key: _searchKey,
+        controller: _searchController,
+        icon: Icon(Icons.search, color: themeColors().mainFont()),
+        hintText: i18n(context, 'common_search') + '...',
+        onChanged: (text) {
+          setState(() {
+            _searchText = text;
+          });
+        },
+      ),
+    );
   }
 
   IconButton _buildIcon() {
     return IconButton(
         icon: Image.asset(
-          'assets/logo/circle_border_128_tmz_nightly.png',
-          //applogoFilename(),
+          applogoFilename(),
           width: 35.0,
           height: 35.0,
         ),

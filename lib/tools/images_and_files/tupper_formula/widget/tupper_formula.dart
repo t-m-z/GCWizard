@@ -89,6 +89,7 @@ class _TupperFormulaState extends State<TupperFormula> {
   Widget _buildWidgetModeEncryptDecryt(){
     return GCWTwoOptionsSwitch(
       value: _currentMode,
+      style: GCWSwitchstyle.button,
       onChanged: (value) {
         setState(() {
           _currentMode = value;

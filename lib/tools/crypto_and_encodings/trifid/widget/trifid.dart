@@ -59,6 +59,7 @@ class _TrifidState extends State<Trifid> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
+          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;

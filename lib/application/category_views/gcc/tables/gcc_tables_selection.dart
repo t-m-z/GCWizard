@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/category_views/gcc/tables/table_ascii_set.dart';
 import 'package:gc_wizard/application/category_views/gcc/tables/table_morse.dart';
 import 'package:gc_wizard/application/category_views/gcc/tables/table_numeralbases.dart';
