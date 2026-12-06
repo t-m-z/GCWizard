@@ -154,6 +154,7 @@ class _PietState extends State<Piet> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_inputtogenerate'),
           controller: _inputGeneratorController,
           onChanged: (text) {
             setState(() {

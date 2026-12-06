@@ -85,6 +85,7 @@ class _BefungeState extends State<Befunge> {
               },
             )
           : GCWTextField(
+              title: i18n(context, 'common_inputtogenerate'),
               controller: _befungeGenerateController,
               hintText: i18n(context, 'common_programming_hint_output'),
               onChanged: (text) {

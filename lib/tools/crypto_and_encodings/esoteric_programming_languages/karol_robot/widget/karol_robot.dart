@@ -78,6 +78,7 @@ class _KarolRobotState extends State<KarolRobot> {
         ),
         _currentMode == GCWSwitchPosition.left //decode
             ? GCWTextField(
+                title: i18n(context, 'common_program'),
                 controller: _decodeController,
                 hintText: i18n(context, 'karol_robot_hint_decode'),
                 inputFormatters: [_MASKINPUTFORMATTER_DECODE],
@@ -104,6 +105,7 @@ class _KarolRobotState extends State<KarolRobot> {
                   }).toList(),
                 ),
                 GCWTextField(
+                  title: i18n(context, 'common_inputtogenerate'),
                   controller: _encodeController,
                   hintText: i18n(context, 'karol_robot_hint_encode'),
                   inputFormatters: [_MASKINPUTFORMATTER_ENCODE],
