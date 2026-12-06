@@ -24,11 +24,15 @@ subprojects {
 
 subprojects {
     afterEvaluate {
-        extensions.findByType<com.android.build.gradle.LibraryExtension>()?.apply {
-            compileSdk = 37
+        extensions.findByName("android")?.let { ext ->
+            if (plugins.hasPlugin("com.android.library")) {
+                ext.javaClass.getMethod("setCompileSdk", Integer::class.java)
+                    .invoke(ext, 37)
+            }
         }
     }
 }
+
 subprojects {
     project.evaluationDependsOn(":app")
 }

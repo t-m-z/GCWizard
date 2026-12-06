@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
@@ -11,6 +10,7 @@ import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_page_spinner.dart';
 import 'package:gc_wizard/tools/games/tridoku/logic/tridoku.dart';
 import 'package:gc_wizard/tools/games/tridoku/logic/tridoku_solver.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:touchable/touchable.dart';
 
 part 'package:gc_wizard/tools/games/tridoku/widget/tridoku_board.dart';

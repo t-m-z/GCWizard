@@ -1,7 +1,7 @@
 import 'dart:collection';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -39,7 +39,7 @@ class _TupperFormulaState extends State<TupperFormula> {
   String _currentInput = '';
   int _currentWidth = 106;
   int _currentHeight = 17;
-  int _currentColorIndex = 1;
+  int _currentColorIndex = 0;
   int _currentColors = 2;
   GCWSwitchPosition _currentFormulaMode = GCWSwitchPosition.left;
 
@@ -109,6 +109,7 @@ class _TupperFormulaState extends State<TupperFormula> {
             _currentHeight = 17;
             _currentWidth = 106;
             _currentColorIndex = 0;
+            _currentColors = 2;
           }
         });
       },
@@ -196,9 +197,7 @@ class _TupperFormulaState extends State<TupperFormula> {
             },
           ),
         ),
-        (_currentFormulaMode == GCWSwitchPosition.right) // custom
-            ? _buildWidgetColorSet()
-            : Container(),
+        _buildWidgetColorSet(),
         Row(children: [
           Expanded(
             child: GCWIconButton(

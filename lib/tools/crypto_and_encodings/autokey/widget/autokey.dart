@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/vigenere/widget/vigenere.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Autokey extends StatefulWidget {
   const Autokey({super.key});

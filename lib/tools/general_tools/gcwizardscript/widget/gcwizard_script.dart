@@ -2,7 +2,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:code_text_field/code_text_field.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
@@ -30,6 +30,7 @@ import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_export_dialog.d
 import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
+import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_beeper.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_help.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
@@ -51,6 +52,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
   String _currentInput = '';
 
   GCWizardScriptOutput _currentOutput = GCWizardScriptOutput.empty();
+  final GCWizardScriptBeeper _beeper = GCWizardScriptBeeper();
 
   Uint8List _outGraphicData = Uint8List.fromList([]);
   bool _loadFile = false;
@@ -59,6 +61,11 @@ class GCWizardScriptState extends State<GCWizardScript> {
   var _currentCoords = defaultBaseCoordinate;
 
   var _isClosingDialogShowing = false;
+
+  // Output text widget: gets the focus (is scrolled into view) when a script starts
+  final GlobalKey _outputTextKey = GlobalKey();
+
+  bool _focusOutputPending = false;
   var _canClosePopReady = false;
 
   @override
@@ -78,6 +85,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
   void dispose() {
     _programController.dispose();
     _outputController.dispose();
+    _beeper.dispose();
     super.dispose();
   }
 
@@ -156,6 +164,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
                 onPressed: () {
                   _currentInput = '';
                   _currentOutput.continueState = null;
+                  _focusOutputText();
                   _interpretGCWScriptAsync();
                 },
               ),
@@ -256,6 +265,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
       if (_currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXT ||
           _currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXTGRAPHIC) {
         return GCWDefaultOutput(
+            key: _outputTextKey,
             trailing: Row(
               children: <Widget>[
                 GCWIconButton(
@@ -297,6 +307,28 @@ class GCWizardScriptState extends State<GCWizardScript> {
         return Container();
       }
     }
+  }
+
+  // Takes the focus away from the program editor (closes the keyboard) and
+  // scrolls the output text into view. As long as there is no output yet,
+  // the output widget does not exist; then it is focused as soon as the
+  // first (live) output arrives.
+  void _focusOutputText() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _focusOutputPending = true;
+    _ensureOutputTextVisible();
+  }
+
+  void _ensureOutputTextVisible() {
+    if (!_focusOutputPending) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_focusOutputPending) return;
+      var outputContext = _outputTextKey.currentContext;
+      if (outputContext == null) return; // no output yet
+      _focusOutputPending = false;
+      Scrollable.ensureVisible(outputContext,
+          duration: const Duration(milliseconds: 300), alignmentPolicy: ScrollPositionAlignmentPolicy.explicit);
+    });
   }
 
   Widget _builOutputGraphics() {
@@ -431,7 +463,13 @@ class GCWizardScriptState extends State<GCWizardScript> {
 
   void _showInterpreterOutput(GCWizardScriptOutput output) {
     _currentOutput = output;
+    if (output.Beeps.any((beep) => !beep.isPause)) {
+      for (var beep in output.Beeps) {
+        _beeper.enqueue(beep);
+      }
+    }
     _outputController.text = _currentOutput.STDOUT;
+    _ensureOutputTextVisible();
 
     if (output.continueState != null) {
       switch (output.BreakType) {
@@ -499,6 +537,16 @@ class GCWizardScriptState extends State<GCWizardScript> {
               isolatedFunction: GCWizardScriptInterpretScriptAsync,
               parameter: _buildInterpreterJobData,
               onReady: (data) => _showInterpreterOutput(data),
+              onEvent: (event) {
+                if (event is GCWizardScriptBeep) {
+                  _beeper.enqueue(event);
+                } else if (event is GCWizardScriptLiveOutput && mounted) {
+                  setState(() {
+                    _outputController.text = event.STDOUT;
+                  });
+                  _ensureOutputTextVisible();
+                }
+              },
               isOverlay: true,
             ),
           ),

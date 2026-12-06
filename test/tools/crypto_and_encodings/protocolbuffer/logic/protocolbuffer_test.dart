@@ -47,6 +47,21 @@ void main() {
   2: "eule"
 }'''},
 
+      {'input' : '0a036c61740a014e0a0235320a0232370a033637380a036c6f6e0a01450a0231330a0231320a033334350a0445554c45',
+        'expectedOutput' : '''Message {
+  1: "lat"
+  1: "N"
+  1: "52"
+  1: "27"
+  1: "678"
+  1: "lon"
+  1: "E"
+  1: "13"
+  1: "12"
+  1: "345"
+  1: "EULE"
+}'''},
+
     ];
 
     for (var elem in _inputsToExpected) {
@@ -57,5 +72,25 @@ void main() {
     }
   });
 
+  group("Protocolbuffer.encrypt", () {
 
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input' : [''], 'expectedOutput' : '0a00'},
+
+      {'expectedOutput' : '0a014e0a0233370a0232310a033430370a01570a033132320a01330a033538330a2248616e6765722c20757020686967682c206e6f7420696e2076656765746174696f6e',
+        'input' : ['N', '37', '21', '407', 'W', '122', '3', '583', 'Hanger, up high, not in vegetation']},
+
+      {'expectedOutput' : '0a036c61740a014e0a0235320a0232370a033637380a036c6f6e0a01450a0231330a0231320a033334350a0445554c45',
+        'input' : ['lat', 'N', '52', '27', '678', 'lon', 'E', '13', '12', '345', 'EULE']
+  }
+
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () {
+        var _actual = encryptProtocolBuffer(elem['input'] as List<String>);
+        expect(_actual['hex'], elem['expectedOutput'] as String);
+      });
+    }
+  });
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/permissions/user_location.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -218,7 +218,7 @@ class _VariableCoordinateState extends State<VariableCoordinate> {
                 i18n(context, 'coords_variablecoordinate_manyresults_text', parameters: [countCombinations]),
                 () {
                   _calculateOutput(context);
-                }, cancelButton: false
+                }, cancelButton: true
               );
             } else {
               _calculateOutput(context);
@@ -455,10 +455,10 @@ class _VariableCoordinateState extends State<VariableCoordinate> {
         }
 
         LatLng _coords;
-        if (locationData.latitude == null || locationData.longitude == null) {
+        if (locationData.latitude == 0 && locationData.longitude == 0) {
           _coords = defaultCoordinate;
         } else {
-          _coords = LatLng(locationData.latitude!, locationData.longitude!);
+          _coords = LatLng(locationData.latitude, locationData.longitude);
         }
 
         var coords = buildDefaultCoordinateByCoordinates(_coords);

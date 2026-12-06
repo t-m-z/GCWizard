@@ -1,5 +1,5 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/permissions/user_location.dart';
@@ -296,10 +296,10 @@ class _GCWCoordsState extends State<GCWCoords> {
         }
 
         LatLng _coords;
-        if (locationData.latitude == null || locationData.longitude == null) {
+        if (locationData.latitude == 0 && locationData.longitude == 0) {
           _coords = defaultCoordinate;
         } else {
-          _coords = LatLng(locationData.latitude!, locationData.longitude!);
+          _coords = LatLng(locationData.latitude, locationData.longitude);
         }
         _currentCoords = buildCoordinate(_currentCoordinateFormat, _coords);
         _hasSetCoords = true;

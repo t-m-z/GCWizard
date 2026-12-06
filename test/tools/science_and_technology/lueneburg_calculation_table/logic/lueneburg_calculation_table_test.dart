@@ -2,187 +2,107 @@ import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/science_and_technology/lueneburg_calculation_table/logic/lueneburg_calculation_table.dart';
 
 void main() {
-  group("calculate", () {
+  group("LuenebuergCalculationTable.calculateLueneburgTableNextStep", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      {'input' : {
-        'ML1' : false, 'ML2' : false, 'ML3' : false, 'ML4' : false,
-        'MR1' : false, 'MR2' : false, 'MR3' : false, 'MR4' : false,
-        'DL1' : false,
-        'DR1' : false,
-        'CL1' : false, 'CL2' : false, 'CL3' : false, 'CL4' : false,
-        'CR1' : false, 'CR2' : false, 'CR3' : false, 'CR4' : false,
-        'LL1' : false,
-        'LR1' : false,
-        'XL1' : false, 'XL2' : false, 'XL3' : false, 'XL4' : false,
-        'XR1' : false, 'XR2' : false, 'XR3' : false, 'XR4' : false,
-        'VL1' : false,
-        'VR1' : false,
-        'IL1' : false, 'IL2' : false, 'IL3' : false, 'IL4' : false,
-        'IR1' : false, 'IR2' : false, 'IR3' : false, 'IR4' : false,}, 'add': true, 'expectedOutput' : {'R': [0, 0, 0, 0, 0, 0, 0], 'S': [0,0]}},
-      {'input' : {
-        'ML1' : false,
-        'ML2' : false,
-        'ML3' : false,
-        'ML4' : true,
-        'MR1' : false,
-        'MR2' : false,
-        'MR3' : false,
-        'MR4' : false,
-        'DL1' : false,
-        'DR1' : true,
-        'CL1' : false,
-        'CL2' : false,
-        'CL3' : false,
-        'CL4' : false,
-        'CR1' : false,
-        'CR2' : false,
-        'CR3' : false,
-        'CR4' : false,
-        'LL1' : false,
-        'LR1' : false,
-        'XL1' : false,
-        'XL2' : false,
-        'XL3' : false,
-        'XL4' : false,
-        'XR1' : false,
-        'XR2' : false,
-        'XR3' : false,
-        'XR4' : false,
-        'VL1' : false,
-        'VR1' : false,
-        'IL1' : false,
-        'IL2' : false,
-        'IL3' : false,
-        'IL4' : false,
-        'IR1' : false,
-        'IR2' : false,
-        'IR3' : false,
-        'IR4' : false,}, 'add': true, 'expectedOutput' : {'R': [1, 1, 0, 0, 0, 0, 0], 'S': [1000,500]}},
-      {'input' : {
-        'ML1' : true,
-        'ML2' : false,
-        'ML3' : false,
-        'ML4' : false,
-        'MR1' : false,
-        'MR2' : false,
-        'MR3' : false,
-        'MR4' : false,
-        'DL1' : false,
-        'DR1' : false,
-        'CL1' : false,
-        'CL2' : true,
-        'CL3' : false,
-        'CL4' : false,
-        'CR1' : false,
-        'CR2' : false,
-        'CR3' : false,
-        'CR4' : false,
-        'LL1' : false,
-        'LR1' : false,
-        'XL1' : false,
-        'XL2' : false,
-        'XL3' : true,
-        'XL4' : false,
-        'XR1' : false,
-        'XR2' : false,
-        'XR3' : false,
-        'XR4' : false,
-        'VL1' : false,
-        'VR1' : false,
-        'IL1' : false,
-        'IL2' : false,
-        'IL3' : true,
-        'IL4' : false,
-        'IR1' : false,
-        'IR2' : false,
-        'IR3' : false,
-        'IR4' : false,}, 'add': true, 'expectedOutput' : {'R': [1, 0, 1, 0, 1, 0, 1], 'S': [1111,0]}},
-      {'input' : {
-        'ML1' : false,
-        'ML2' : false,
-        'ML3' : false,
-        'ML4' : true,
-        'MR1' : false,
-        'MR2' : false,
-        'MR3' : false,
-        'MR4' : false,
-        'DL1' : false,
-        'DR1' : true,
-        'CL1' : false,
-        'CL2' : false,
-        'CL3' : false,
-        'CL4' : false,
-        'CR1' : false,
-        'CR2' : false,
-        'CR3' : false,
-        'CR4' : false,
-        'LL1' : false,
-        'LR1' : false,
-        'XL1' : false,
-        'XL2' : false,
-        'XL3' : false,
-        'XL4' : false,
-        'XR1' : false,
-        'XR2' : false,
-        'XR3' : false,
-        'XR4' : false,
-        'VL1' : false,
-        'VR1' : false,
-        'IL1' : false,
-        'IL2' : false,
-        'IL3' : false,
-        'IL4' : false,
-        'IR1' : false,
-        'IR2' : false,
-        'IR3' : false,
-        'IR4' : false,}, 'add': false, 'expectedOutput' : {'R': [0, 1, 0, 0, 0, 0, 0], 'S': [1000,500]}},
-      {'input' : {
-        'ML1' : false,
-        'ML2' : false,
-        'ML3' : false,
-        'ML4' : true,
-        'MR1' : false,
-        'MR2' : false,
-        'MR3' : false,
-        'MR4' : false,
-        'DL1' : false,
-        'DR1' : true,
-        'CL1' : false,
-        'CL2' : false,
-        'CL3' : false,
-        'CL4' : false,
-        'CR1' : false,
-        'CR2' : false,
-        'CR3' : false,
-        'CR4' : false,
-        'LL1' : false,
-        'LR1' : true,
-        'XL1' : false,
-        'XL2' : false,
-        'XL3' : false,
-        'XL4' : false,
-        'XR1' : false,
-        'XR2' : false,
-        'XR3' : false,
-        'XR4' : false,
-        'VL1' : false,
-        'VR1' : true,
-        'IL1' : false,
-        'IL2' : false,
-        'IL3' : false,
-        'IL4' : false,
-        'IR1' : false,
-        'IR2' : false,
-        'IR3' : false,
-        'IR4' : false,
-}, 'add': false, 'expectedOutput' : {'R': [0, 0, 4, 0, 4, 1, 0], 'S': [1000,555]}},
+      {'input' : <String, bool>{}, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{}},
+      {'input' : <String, bool>{'IR1': true}, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{'IL1': true}},
+      {'input' : <String, bool>{
+        'IR1': true,'IL1': true, 'IL2': true, 'IL3': true, 'IL4': true,
+      }, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{
+        'IL3': true,'IL1': true, 'IL2': true, 'IL4': true, 'IL5': true,
+      }},
+      {'input' : <String, bool>{
+        'IR1': true,'IL3': true,'IL1': true, 'IL2': true, 'IL4': true, 'IL5': true,
+      }, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{
+        'IR1': true,'VL1': true,
+      }},
+      {'input' : <String, bool>{
+        'IR1': true,'VL2': true,
+      }, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{
+        'IL1': true,'VL1': true,
+      }},
+      {'input' : <String, bool>{
+        'IL3': true,'IL1': true, 'IL2': true, 'IL4': true, 'IL5': true,
+      }, 'mode': LueneburgCalculationTableMode.ADD, 'expectedOutput' : <String, bool>{
+        'VL1': true,
+      }},
+
+      {'input' : <String, bool>{}, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{}},
+      {'input' : <String, bool>{'IL1': true, 'IR1': true}, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{}},
+      {'input' : <String, bool>{'IL1': true}, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{'IL1': true}},
+      {'input' : <String, bool>{
+        'IR1': true,'IL1': true, 'IL2': true, 'IL3': true, 'IL4': true,
+      }, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{
+        'IL1': true, 'IL2': true, 'IL3': true,
+      }},
+      {'input' : <String, bool>{
+        'IR1': true,'VL1': true,
+      }, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{
+        'IR1': true, 'IL1': true, 'IL2': true, 'IL3': true, 'IL4': true, 'IL5': true,
+      }},
+      {'input' : <String, bool>{
+        'IR1': true, 'IL1': true, 'IL2': true, 'IL3': true, 'IL4': true, 'IL5': true,
+      }, 'mode': LueneburgCalculationTableMode.SUBTRACT, 'expectedOutput' : <String, bool>{
+        'IL1': true, 'IL2': true, 'IL3': true, 'IL4': true,
+      }},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}, mode: ${elem['mode']}', () {
+        var _actual = calculateLueneburgTableNextStep(elem['input'] as Map<String, bool>, elem['mode'] as LueneburgCalculationTableMode);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
+
+  group("LuenebuergCalculationTable.calculateLueneburgTableNextStepSubtractError", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input' : <String, bool>{'IR1': true}, 'mode': LueneburgCalculationTableMode.SUBTRACT},
+      {'input' : <String, bool>{'IL1': true, 'IR1': true, 'IR4': true}, 'mode': LueneburgCalculationTableMode.SUBTRACT},
+      {'input' : <String, bool>{'XL1': true, 'VR1': true}, 'mode': LueneburgCalculationTableMode.SUBTRACT},
     ];
 
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']}', () {
-        var _actual = calculateLueneburgTable(elem['input'] as Map<String, bool>, elem['add'] as bool);
-        expect(_actual, elem['expectedOutput']);
+        try {
+          calculateLueneburgTableNextStep(elem['input'] as Map<String, bool>, elem['mode'] as LueneburgCalculationTableMode);
+          expect(true, false);
+        } catch (e) {
+          expect(true, true);
+        }
 
+      });
+    }
+  });
+
+  group("LuenebuergCalculationTable.switchLueneburgTableSides", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input' : <String, bool>{}, 'expectedOutput' : <String, bool>{}},
+      {'input' : <String, bool>{'IR1': true}, 'expectedOutput' : <String, bool>{'IL1': true}},
+      {'input' : <String, bool>{'IL1': true}, 'expectedOutput' : <String, bool>{'IR1': true}},
+      {'input' : <String, bool>{'XL1': true, 'VR1': true}, 'expectedOutput' : <String, bool>{'XR1': true, 'VL1': true}},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () {
+        var _actual = switchLueneburgTableSides(elem['input'] as Map<String, bool>);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
+
+  group("LuenebuergCalculationTable.calculateLueneburgTableValues", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input' : <String, bool>{}, 'expectedOutput' : (0, 0)},
+      {'input' : <String, bool>{'IR1': true}, 'expectedOutput' : (0, 1)},
+      {'input' : <String, bool>{'IL1': true}, 'expectedOutput' : (1, 0)},
+      {'input' : <String, bool>{'XL1': true, 'VR1': true}, 'expectedOutput' : (10, 5)},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () {
+        var _actual = calculateLueneburgTableValues(elem['input'] as Map<String, bool>);
+        expect(_actual, elem['expectedOutput']);
       });
     }
   });

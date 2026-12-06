@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_submit_button.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
@@ -19,29 +19,26 @@ class ProtocolBuffer extends StatefulWidget {
 
 class _ProtocolBufferState extends State<ProtocolBuffer> {
   late TextEditingController _controllerDecrypt;
-  late TextEditingController _controllerEncrypt;
 
   var _currentMode = GCWSwitchPosition.right;
 
   var _currentCountFields = 1;
   final _currentFields = [''];
 
-  String _currentInputEncrypt = '';
   String _currentInputDecrypt = '';
-  Map<String, String> _output = {'json' : '', 'detail': ''};
+  Map<String, String> _output = {'json': '', 'detail': ''};
 
   @override
   void initState() {
     super.initState();
 
     _controllerDecrypt = TextEditingController(text: _currentInputDecrypt);
-    _controllerEncrypt = TextEditingController(text: _currentInputEncrypt);
   }
 
   @override
   void dispose() {
     _controllerDecrypt.dispose();
-    _controllerEncrypt.dispose();
+
     super.dispose();
   }
 
@@ -58,14 +55,15 @@ class _ProtocolBufferState extends State<ProtocolBuffer> {
           },
         ),
         _currentMode == GCWSwitchPosition.right
-        ? _buildDecryptWidget()
-        : _buildEncryptWidget(),
-        GCWSubmitButton(onPressed: () {
+            ? _buildDecryptWidget()
+            : _buildEncryptWidget(),
+        GCWSubmitButton(
+          onPressed: () {
             setState(() {
               if (_currentMode == GCWSwitchPosition.right) {
                 _output = decryptProtocolBuffer(_currentInputDecrypt);
               } else {
-                _output = encryptProtolBuffer(_currentFields);
+                _output = encryptProtocolBuffer(_currentFields);
               }
             });
           },
@@ -75,7 +73,7 @@ class _ProtocolBufferState extends State<ProtocolBuffer> {
     );
   }
 
-  Widget _buildDecryptWidget(){
+  Widget _buildDecryptWidget() {
     return GCWTextField(
       controller: _controllerDecrypt,
       onChanged: (text) {
@@ -86,17 +84,19 @@ class _ProtocolBufferState extends State<ProtocolBuffer> {
     );
   }
 
-  Widget _buildEncryptWidget(){
+  Widget _buildEncryptWidget() {
     var fieldWidgets = List.generate(
         _currentCountFields,
-            (index) => GCWTextField(
-          title: i18n(context, 'protocolbuffer_datafield') + ' ' + (index + 1).toString(),
-          onChanged: (ret) {
-            setState(() {
-              _currentFields[index] = ret;
-            });
-          },
-        ));
+        (index) => GCWTextField(
+              title: i18n(context, 'protocolbuffer_datafield') +
+                  ' ' +
+                  (index + 1).toString(),
+              onChanged: (ret) {
+                setState(() {
+                  _currentFields[index] = ret;
+                });
+              },
+            ));
     return Column(
       children: <Widget>[
         GCWTextDivider(
@@ -157,6 +157,5 @@ class _ProtocolBufferState extends State<ProtocolBuffer> {
         ],
       );
     }
-
   }
 }

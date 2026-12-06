@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -13,6 +12,7 @@ import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/w
 import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/widget/segmentdisplay_output.dart';
 import 'package:gc_wizard/tools/science_and_technology/segment_display/_common/widget/segmentdisplay_painter.dart';
 import 'package:gc_wizard/tools/science_and_technology/telegraphs/foy_breguet/logic/foy_breguet.dart';
+import 'package:material_ui/material_ui.dart';
 
 part 'package:gc_wizard/tools/science_and_technology/telegraphs/foy_breguet/widget/foy_breguet_segment_display.dart';
 

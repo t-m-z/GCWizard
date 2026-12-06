@@ -1,47 +1,191 @@
-Map<String, List<int>> calculateLueneburgTable(Map<String, bool> data, bool add) {
-  Map<String, int> summands = _calculateSummands(data) ;
-  int a = summands['L']!;
-  int b = summands['R']!;
-  int r = add ? a + b : a - b;
-  return {'R':_roman(r), 'S':[a, b]};
+import 'package:collection/collection.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/roman_numbers/roman_numbers/logic/roman_numbers.dart';
+import 'package:gc_wizard/utils/collection_utils.dart';
+import 'package:gc_wizard/utils/string_utils.dart';
+
+enum LueneburgCalculationTableMode {ADD, SUBTRACT}
+
+const _LUENEBURG_TABLE_KEYS_LEFT = [
+  'ML5', 'ML6', 'ML7', 'ML8', 'ML9',
+  'ML1', 'ML2', 'ML3', 'ML4',
+
+  'DL2',
+  'DL1',
+
+  'CL5',
+  'CL1', 'CL2', 'CL3', 'CL4',
+
+  'LL2',
+  'LL1',
+
+  'XL5',
+  'XL1', 'XL2', 'XL3', 'XL4',
+
+  'VL2',
+  'VL1',
+
+  'IL5',
+  'IL1', 'IL2', 'IL3', 'IL4',
+];
+
+const _LUENEBURG_TABLE_KEYS_RIGHT = [
+  'MR1', 'MR2', 'MR3', 'MR4',
+  'DR1',
+  'CR1', 'CR2', 'CR3', 'CR4',
+  'LR1',
+  'XR1', 'XR2', 'XR3', 'XR4',
+  'VR1',
+  'IR1', 'IR2', 'IR3', 'IR4',
+];
+
+var _ROMAN_LETTERS = ['M', 'D', 'C', 'L', 'X', 'V', 'I'];
+var _OVERSHOOTS = {'DD': 'M', 'CCCCC': 'D', 'LL': 'C', 'XXXXX': 'L', 'VV': 'X', 'IIIII': 'V'};
+
+String _sortRomanLetterList(String romanLetters) {
+  var list = romanLetters.split('').toList();
+  list.sort((a, b) {
+    return (_ROMAN_LETTERS.indexOf(a) <= _ROMAN_LETTERS.indexOf(b)) ? -1 : 1;
+  });
+  return list.join();
 }
 
-const _letters = {
-  'M' : 1000,
-  'D' : 500,
-  'C' : 100,
-  'L' : 50,
-  'X' : 10,
-  'V' : 5,
-  'I' : 1,
-};
+(String newSummand1, String newSummand2) _tableAdd(String summand1, String summand2) {
 
-Map<String, int> _calculateSummands(Map<String, bool> data){
-  Map<String, int> summands = {'L': 0, 'R': 0};
-  String identifier = '';
-  for (String summand in ['L', 'R']) {
-    _letters.forEach((key, value) {
-      for (String digit in ['1', '2', '3', '4','5']) {
-        identifier = key + summand + digit;
-        if (data[identifier] != null) {
-          if (data[identifier]!) {
-            summands[summand] = summands[summand]! + value;
+  var hasOvershoot = false;
+  for (var overshoot in _OVERSHOOTS.entries) {
+    if (summand1.contains(overshoot.key)) {
+      summand1 = summand1.replaceFirst(overshoot.key, overshoot.value);
+      hasOvershoot = true;
+      break;
+    }
+  }
+
+  if (!hasOvershoot && summand2.isNotEmpty) {
+    var moveUpLetter = summand2[summand2.length - 1];
+    summand2 = summand2.replaceFirst(moveUpLetter, '');
+    summand1 += moveUpLetter;
+    summand1 = _sortRomanLetterList(summand1);
+  }
+
+  return (summand1, summand2);
+}
+
+(String newMinuend, String newSubtrahend) _tableSubtract(String minuend, String subtrahend) {
+  var roman1 = decodeRomanNumbers(minuend)!;
+  var roman2 = decodeRomanNumbers(subtrahend)!;
+
+  if (roman1 < roman2) {
+    throw Exception('minuend less than subtrahend');
+  }
+
+  var overshoots = switchMapKeyValue(_OVERSHOOTS);
+
+  for (var i = 0; i < _ROMAN_LETTERS.length; i++) {
+    var letter = _ROMAN_LETTERS[i];
+
+    var count2 = countOccurences(subtrahend, letter);
+    if (count2 > 0) {
+      var count1 = countOccurences(minuend, letter);
+      if (count1 > 0) {
+        minuend = minuend.replaceFirst(letter, '');
+        subtrahend = subtrahend.replaceFirst(letter, '');
+        break;
+      } else {
+        var moveDownLetter = '';
+        var j = i;
+        var countLetters = 0;
+        while (j >= 0 && countLetters == 0) {
+          moveDownLetter = _ROMAN_LETTERS[j];
+          countLetters = countOccurences(minuend, moveDownLetter);
+          if (countLetters > 0) {
+            break;
           }
+          j--;
+        }
+        if (countLetters > 0) {
+          var str = minuend.split('').reversed.join();
+          str = str.replaceFirst(moveDownLetter, overshoots[moveDownLetter]!);
+          minuend = str.split('').reversed.join();
+          break;
+        } else {
+          throw Exception('Unknown subtraction error');
         }
       }
-    });
+    }
   }
-  return summands;
+
+  return (minuend, subtrahend);
 }
 
-List<int> _roman(int r){
-  List<int> result = [0, 0, 0, 0, 0, 0, 0];
-  while (r >= 1000) { r = r - 1000; result[0]++; }
-  while (r >= 500) { r = r - 500; result[1]++; }
-  while (r >= 100) { r = r - 100; result[2]++; }
-  while (r >= 50) { r = r - 50; result[3]++; }
-  while (r >= 10) { r = r - 10; result[4]++; }
-  while (r >= 5) { r = r - 5; result[5]++; }
-  while (r >= 1) { r = r - 1; result[6]++; }
-  return result;
+String _romanValueFromData(Map<String, bool> data, bool left) {
+  var _keys = left ? _LUENEBURG_TABLE_KEYS_LEFT : _LUENEBURG_TABLE_KEYS_RIGHT;
+  var out = data.entries
+    .where((entry) => _keys.contains(entry.key))
+    .map((MapEntry<String, bool> entry) => entry.value ? entry.key[0] : '')
+    .join();
+
+  return _sortRomanLetterList(out);
+}
+
+Map<String, bool> _dataToTableData(String dataLeft, String dataRight) {
+  var output = <String, bool>{};
+  for (var letter in _ROMAN_LETTERS) {
+    var countLetters = countOccurences(dataLeft, letter);
+    for (int i = 1; i <= countLetters; i++) {
+      output.putIfAbsent(letter + 'L$i', () => true);
+    }
+  }
+
+  for (var letter in _ROMAN_LETTERS) {
+    var countLetters = countOccurences(dataRight, letter);
+    for (int i = 1; i <= countLetters; i++) {
+      output.putIfAbsent(letter + 'R$i', () => true);
+    }
+  }
+
+  return output;
+}
+
+Map<String, bool> calculateLueneburgTableNextStep(Map<String, bool> data, LueneburgCalculationTableMode mode) {
+  var dataStrLeft = _romanValueFromData(data, true);
+  var dataStrRight = _romanValueFromData(data, false);
+
+  switch (mode) {
+    case LueneburgCalculationTableMode.ADD:
+      (dataStrLeft, dataStrRight) = _tableAdd(dataStrLeft, dataStrRight); break;
+    case LueneburgCalculationTableMode.SUBTRACT:
+      (dataStrLeft, dataStrRight) = _tableSubtract(dataStrLeft, dataStrRight); break;
+  }
+
+  return _dataToTableData(dataStrLeft, dataStrRight);
+}
+
+(int left, int right) calculateLueneburgTableValues(Map<String, bool> data) {
+  int a = decodeRomanNumbers(_romanValueFromData(data, true))!;
+  int b = decodeRomanNumbers(_romanValueFromData(data, false))!;
+  return (a, b);
+}
+
+List<Map<String, bool>> calculateLueneburgTableAllSteps(Map<String, bool> data, LueneburgCalculationTableMode mode) {
+  var steps = [Map<String, bool>.from(data)];
+
+  var currentData = data;
+  var change = true;
+  while (change) {
+    var nextStep = Map<String, bool>.from(calculateLueneburgTableNextStep(currentData, mode));
+    if (MapEquality<String, bool>().equals(currentData, nextStep)) {
+      change = false;
+    } else {
+      currentData = nextStep;
+      steps.add(nextStep);
+    }
+  }
+
+  return steps;
+}
+
+Map<String, bool> switchLueneburgTableSides(Map<String, bool> data) {
+  var dataStrLeft = _romanValueFromData(data, true);
+  var dataStrRight = _romanValueFromData(data, false);
+  return _dataToTableData(dataStrRight, dataStrLeft);
 }

@@ -10,13 +10,15 @@ environment:
   sdk: ">=3.5.0 <4.0.0"
 
 dependencies:
-  archive: ^4.2.0
+  archive: ^4.7.1
   audio_decoder: ^0.8.1
   audioplayers: ^6.8.1
   auto_size_text: ^3.0.0
   base32: ^2.2.0
-  cached_network_image: ^4.0.0
-  code_text_field: ^1.1.0
+  cached_network_image: ^4.0.7
+  code_text_field:
+    git:
+      url: https://github.com/GCWizard/code_field.git #https://github.com/BertrandBev/code_field/pull/103
   collection: ^1.19.0
   dart_openai: ^5.1.0
   #dart_numerics: DO NOT USE! CURRENT VERSION 0.0.6 NOT WEB COMPATIBLE (02/2024)
@@ -25,34 +27,28 @@ dependencies:
   dio: ^5.3.3
   encrypt: ^5.0.3
   exif: ^3.1.4
-  file_picker: ^13.1.0
-  file_picker_writable:
-    git:
-      url: https://github.com/amake/file_picker_writable.git
+  file_picker: ^13.4.0
+  file_picker_writable: ^2.2.0
   fixnum: ^1.1.1
   flutter:
     sdk: flutter
-  flutter_dtmf: #^0.1.5 Temporarily on URL due to Google 16K request
-    git:       # https://github.com/Brewnbeer/flutter_midi_engine/pull/1
-      url: https://github.com/vaibhavdreambolix/flutter_dtmf.git
-  flutter_email_sender: ^6.0.2
+  flutter_dtmf:
+    git:
+      url: https://github.com/GCWizard/flutter_dtmf.git
   flutter_highlight: ^0.7.0
   flutter_localizations:
     sdk: flutter
   flutter_map: 8.3.2
   flutter_map_marker_popup: ^8.1.2
-  flutter_midi_engine:
-    git:
-      url: 'https://github.com/cyber-pride/flutter_midi_engine.git'
-  fluttermocklocation: ^0.0.5
+  flutter_midi_engine: ^0.3.0
   highlight: ^0.7.0
   http: ^1.6.0
   http_parser: ^4.1.2
-  image: ^4.9.2
+  image: ^4.13.1
   image_picker: ^1.2.3
   intl: ^0.20.2
   latlong2: ^0.10.1
-  location: ^8.0.1
+  location: ^10.2.0
   mask_text_input_formatter: ^2.5.0
   math_expressions: ^3.2.0
   package_info_plus: ^10.2.1
@@ -64,7 +60,7 @@ dependencies:
   prefs: ^4.2.0
   proj4dart: ^3.0.0
   provider: ^6.1.5+1
-  qr: ^4.0.0
+  qr: ^4.0.1
   r_scan:
     git:
       url: https://github.com/masewo/r_scan.git
@@ -81,8 +77,10 @@ dependencies:
   week_of_year: ^2.0.0
   what3words: 3.2.0
   xml: ^7.0.1
-  shelf: ^1.4.0
+  shelf: ^1.4.3
 
+  material_ui: any
+  cupertino_ui: any
 dependency_overrides:
   meta: ^1.15.0
 
@@ -123,6 +121,7 @@ flutter:
     - lib/application/searchstrings/assets/
     - lib/tools/coords/_common/assets/icons/
     - lib/tools/crypto_and_encodings/general_codebreakers/substitution_breaker/assets/quadgrams/
+    - lib/tools/games/dicenets/assets/
     - lib/tools/science_and_technology/astronomy/iau_constellation/assets/
     - lib/tools/science_and_technology/midi/assets/
     - lib/tools/science_and_technology/segment_display/7_segment_display/assets/
@@ -159,6 +158,7 @@ flutter:
     - lib/tools/symbol_tables/_common/assets/bibibinary/
     - lib/tools/symbol_tables/_common/assets/billiard_balls/
     - lib/tools/symbol_tables/_common/assets/birds_on_a_wire/
+    - lib/tools/symbol_tables/_common/assets/birkenbihl/
     - lib/tools/symbol_tables/_common/assets/blox/
     - lib/tools/symbol_tables/_common/assets/blue_monday/
     - lib/tools/symbol_tables/_common/assets/brahmi_numerals/
@@ -435,6 +435,8 @@ flutter:
     - lib/tools/symbol_tables/_common/assets/suetterlin/
     - lib/tools/symbol_tables/_common/assets/sunuz/
     - lib/tools/symbol_tables/_common/assets/surf/
+    - lib/tools/symbol_tables/_common/assets/switch_keylock_groups/
+    - lib/tools/symbol_tables/_common/assets/switch_keylock_keys/
     - lib/tools/symbol_tables/_common/assets/tae/
     - lib/tools/symbol_tables/_common/assets/tamil_numerals/
     - lib/tools/symbol_tables/_common/assets/telegraph_pasley/

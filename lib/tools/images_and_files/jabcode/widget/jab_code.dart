@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
@@ -65,6 +65,7 @@ class JabCodeState extends State<JabCode> {
         _currentMode == GCWSwitchPosition.right
             ? GCWOpenFile(
                 supportedFileTypes: SUPPORTED_IMAGE_TYPES,
+                suppressGallery: false,
                 onLoaded: (_file) {
                   if (_file == null) {
                     showSnackBar(i18n(context, 'common_loadfile_exception_notloaded'), context);
@@ -206,6 +207,8 @@ class JabCodeState extends State<JabCode> {
             if (data?.Data == null || data!.Data!.isEmpty) {
               text = i18n(context, 'jab_code_nothingfound');
               if (data?.DecodeStatus != null) text +="\n" + data!.DecodeStatus!;
+            } else {
+              text = data.Data!;
             }
             _outDataDecrypt = text;
           });

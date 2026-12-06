@@ -2,8 +2,8 @@ import 'package:gc_wizard/tools/coords/_common/logic/distance_bearing_data.dart'
 import 'package:gc_wizard/tools/coords/_common/logic/ellipsoid.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/external_libs/karney.geographic_lib/geographic_lib.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/external_libs/pkohut.geoformulas/geoformulas.dart';
-import 'package:latlong2/latlong.dart';
 import 'package:gc_wizard/utils/coordinate_utils.dart' as utils;
+import 'package:latlong2/latlong.dart';
 
 DistanceBearingData distanceBearing(LatLng coords1, LatLng coords2, Ellipsoid ellipsoid) {
   var data = geodeticInverse(coords1, coords2, ellipsoid);

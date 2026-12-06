@@ -1,5 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/_common/gcw_package_info.dart';
 import 'package:gc_wizard/application/category_views/favorites.dart';
@@ -207,6 +206,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/zamonian_numbers/widget/zam
 import 'package:gc_wizard/tools/formula_solver/widget/formula_solver_formulagroups.dart';
 import 'package:gc_wizard/tools/games/bowling/widget/bowling.dart';
 import 'package:gc_wizard/tools/games/catan/widget/catan.dart';
+import 'package:gc_wizard/tools/games/dicenets/widget/dicenets.dart';
 import 'package:gc_wizard/tools/games/logical_supporter/widget/logical_supporter.dart';
 import 'package:gc_wizard/tools/games/nonogram/widget/nonogram_solver.dart';
 import 'package:gc_wizard/tools/games/number_pyramid/widget/number_pyramid_solver.dart';
@@ -301,8 +301,8 @@ import 'package:gc_wizard/tools/science_and_technology/ip_address/widget/ip_addr
 import 'package:gc_wizard/tools/science_and_technology/ip_codes/widget/ip_codes.dart';
 import 'package:gc_wizard/tools/science_and_technology/kaprekar/widget/kaprekar.dart';
 import 'package:gc_wizard/tools/science_and_technology/lcm/widget/lcm.dart';
-import 'package:gc_wizard/tools/science_and_technology/machine_identification_code/widget/machine_identification_code.dart';
 import 'package:gc_wizard/tools/science_and_technology/lueneburg_calculation_table/widget/lueneburg_calculation_table.dart';
+import 'package:gc_wizard/tools/science_and_technology/machine_identification_code/widget/machine_identification_code.dart';
 import 'package:gc_wizard/tools/science_and_technology/mathematical_constants/widget/mathematical_constants.dart';
 import 'package:gc_wizard/tools/science_and_technology/midi/midi_coding/widget/midi_coding.dart';
 import 'package:gc_wizard/tools/science_and_technology/midi/midi_overview/widget/midi_overview.dart';
@@ -360,6 +360,7 @@ import 'package:gc_wizard/tools/wherigo/urwigo_text_deobfuscation/widget/urwigo_
 import 'package:gc_wizard/utils/constants.dart';
 import 'package:gc_wizard/utils/string_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
 import 'package:provider/provider.dart';
 
@@ -716,6 +717,7 @@ const Set<Type> _mainToolTypes = {
   DayOfTheYear,
   Deadfish,
   Decabit,
+  DiceNets,
   DistanceBearingGeodetic,
   DistanceBearingRhumbline,
   Divisor,
@@ -808,8 +810,8 @@ const Set<Type> _mainToolTypes = {
   LCM,
   LogicalSupporter,
   LookAndSayText,
-  MachineIdentificationCode,
   LuenebuergCalculationTable,
+  MachineIdentificationCode,
   MagicEyeSolver,
   MajorSystem,
   MathematicalConstants,
