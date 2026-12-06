@@ -40,6 +40,15 @@ class _PolluxState extends State<Pollux> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (mode) {
+            setState(() {
+              _currentMode = mode;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -63,14 +72,6 @@ class _PolluxState extends State<Pollux> {
           onChanged: (text) {
             setState(() {
               _currentKey = text;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
             });
           },
         ),

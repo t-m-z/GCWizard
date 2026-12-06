@@ -49,6 +49,17 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          leftValue: i18n(context, 'common_programming_mode_interpret'),
+          rightValue: i18n(context, 'common_programming_mode_generate'),
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _interpretController,
@@ -66,16 +77,6 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          leftValue: i18n(context, 'common_programming_mode_interpret'),
-          rightValue: i18n(context, 'common_programming_mode_generate'),
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWIconButton(
           icon: Icons.play_arrow,
           onPressed: () {

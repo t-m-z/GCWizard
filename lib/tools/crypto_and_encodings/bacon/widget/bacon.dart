@@ -45,6 +45,15 @@ class _BaconState extends State<Bacon> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -64,14 +73,6 @@ class _BaconState extends State<Bacon> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWExpandableTextDivider(
           text: i18n(context, 'common_options'),
           expanded: false,

@@ -41,6 +41,7 @@ class LeetSpeakState extends State<LeetSpeak> {
     return Column(
       children: <Widget>[
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
           value: _currentMode,
           onChanged: (value) {
             setState(() {

@@ -59,6 +59,15 @@ class _AbstractBCDState extends State<AbstractBCD> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -69,14 +78,6 @@ class _AbstractBCDState extends State<AbstractBCD> {
                   });
                 })
             : _buildDecode(context),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         _buildOutput(context)
       ],
     );

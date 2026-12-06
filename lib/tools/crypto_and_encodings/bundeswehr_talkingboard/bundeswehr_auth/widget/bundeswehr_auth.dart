@@ -408,6 +408,7 @@ class _BundeswehrTalkingBoardAuthentificationState
 
   GCWTwoOptionsSwitch _widgetInputMode(BuildContext context) {
     return GCWTwoOptionsSwitch(
+      style: GCWSwitchstyle.button,
       rightValue: i18n(context, 'bundeswehr_talkingboard_auth_mode_auth_check'),
       leftValue: i18n(context, 'bundeswehr_talkingboard_auth_mode_auth'),
       value: _currentMode,

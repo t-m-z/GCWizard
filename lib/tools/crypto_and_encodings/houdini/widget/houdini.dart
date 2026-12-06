@@ -41,6 +41,15 @@ class _HoudiniState extends State<Houdini> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (mode) {
+            setState(() {
+              _currentMode = mode;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -60,14 +69,6 @@ class _HoudiniState extends State<Houdini> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           value: _currentCryptMode,
           title: i18n(context, 'houdini_cryptmode'),

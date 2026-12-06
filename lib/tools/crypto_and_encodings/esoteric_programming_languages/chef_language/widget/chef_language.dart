@@ -94,8 +94,8 @@ class _ChefState extends State<Chef> {
     }
     return Column(
       children: <Widget>[
-        _buildWidgetLanguageMode(context),
         _buildWidgetProgramMode(context),
+        _buildWidgetLanguageMode(context),
         _currentMode == GCWSwitchPosition.right // generate Chef-programm
             ? _buildWidgetGenerateChefProgram(context)
             : _buildWidgetInterpretChefProgram(context),
@@ -124,6 +124,7 @@ class _ChefState extends State<Chef> {
 
   Widget _buildWidgetProgramMode(BuildContext context) {
     return GCWTwoOptionsSwitch(
+      style: GCWSwitchstyle.button,
       leftValue: i18n(context, 'common_programming_mode_interpret'),
       rightValue: i18n(context, 'common_programming_mode_generate'),
       value: _currentMode,

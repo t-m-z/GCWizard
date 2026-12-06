@@ -76,6 +76,7 @@ class _NEMAState extends State<NEMA> {
     return Column(
       children: <Widget>[
         GCWTwoOptionsSwitch(
+            style: GCWSwitchstyle.button,
             rightValue: i18n(context, 'nema_type_exer'),
             leftValue: i18n(context, 'nema_type_oper'),
             value: _currentMode,

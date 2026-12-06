@@ -39,6 +39,15 @@ class _DuckSpeakState extends State<DuckSpeak> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -58,14 +67,6 @@ class _DuckSpeakState extends State<DuckSpeak> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           value: _currentDuckSpeakMode,
           title: i18n(context, 'duckspeak_version'),

@@ -69,6 +69,7 @@ class _AtbashState extends State<Atbash> {
     return Column(
       children: <Widget>[
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
           value: _currentMode,
           leftValue: i18n(context, 'atbash_mode_original'),
           rightValue: i18n(context, 'atbash_mode_modern'),

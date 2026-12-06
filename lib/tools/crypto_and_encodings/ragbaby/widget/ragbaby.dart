@@ -48,6 +48,15 @@ class _RagbabyState extends State<Ragbaby> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 hintText: i18n(context, 'common_programming_hint_input'),
@@ -87,14 +96,6 @@ class _RagbabyState extends State<Ragbaby> {
               _currentOption = value;
             });
           }),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         _buildOutput(context),
 
       ],

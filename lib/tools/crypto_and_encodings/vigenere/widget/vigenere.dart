@@ -142,6 +142,15 @@ class _VigenereState extends State<Vigenere> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -213,14 +222,6 @@ class _VigenereState extends State<Vigenere> {
                     ) : Container(),
             ],
           ),
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         _buildOutput(context)
       ],

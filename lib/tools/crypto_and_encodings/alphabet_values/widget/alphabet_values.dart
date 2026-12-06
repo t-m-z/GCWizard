@@ -217,6 +217,17 @@ class _AlphabetValuesState extends State<AlphabetValues> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          leftValue: i18n(context, 'alphabetvalues_mode_left'),
+          rightValue: i18n(context, 'alphabetvalues_mode_right'),
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -271,16 +282,6 @@ class _AlphabetValuesState extends State<AlphabetValues> {
             ),
             _currentIsEditingAlphabet ? _buildEditingAlphabet() : Container(),
           ],
-        ),
-        GCWTwoOptionsSwitch(
-          leftValue: i18n(context, 'alphabetvalues_mode_left'),
-          rightValue: i18n(context, 'alphabetvalues_mode_right'),
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         GCWDefaultOutput(child: _calculateOutput()),
         _buildCrossTotals()

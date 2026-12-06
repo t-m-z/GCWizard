@@ -42,6 +42,15 @@ class _EchoState extends State<Echo> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (mode) {
+            setState(() {
+              _currentMode = mode;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -65,14 +74,6 @@ class _EchoState extends State<Echo> {
           onChanged: (text) {
             setState(() {
               _currentKey = text;
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (mode) {
-            setState(() {
-              _currentMode = mode;
             });
           },
         ),

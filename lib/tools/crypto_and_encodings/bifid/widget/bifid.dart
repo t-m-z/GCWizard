@@ -66,6 +66,15 @@ class _BifidState extends State<Bifid> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -85,15 +94,6 @@ class _BifidState extends State<Bifid> {
                   });
                 },
               ),
-
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
 
         GCWTextDivider(text: i18n(context, 'common_alphabet')),
 

@@ -53,6 +53,15 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWDropDown<BrailleLanguage>(
           value: _currentLanguage,
           onChanged: (value) {
@@ -84,14 +93,6 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
               });
             },
           ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         _buildOutput()
       ],
     );

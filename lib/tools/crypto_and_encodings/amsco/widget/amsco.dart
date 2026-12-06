@@ -52,6 +52,15 @@ class _AmscoState extends State<Amsco> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -69,14 +78,6 @@ class _AmscoState extends State<Amsco> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           title: i18n(context, 'amsco_mode'),
           leftValue: i18n(context, 'amsco_mode_left'),

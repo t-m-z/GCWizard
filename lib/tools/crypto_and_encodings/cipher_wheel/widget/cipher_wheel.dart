@@ -42,6 +42,16 @@ class _CipherWheelState extends State<CipherWheel> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+              _calculateOutput();
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -67,15 +77,6 @@ class _CipherWheelState extends State<CipherWheel> {
           onChanged: (value) {
             setState(() {
               _currentKey = value;
-              _calculateOutput();
-            });
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
               _calculateOutput();
             });
           },

@@ -405,6 +405,16 @@ class _WASDState extends State<WASD> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          // switch between encrypt and decrypt
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         if (_currentMode == GCWSwitchPosition.left) // encode
           GCWTextField(
               controller: _encodeController,
@@ -428,15 +438,6 @@ class _WASDState extends State<WASD> {
                 });
               }),
         _buildControlSet(),
-        GCWTwoOptionsSwitch(
-          // switch between encrypt and decrypt
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         if (_currentMode == GCWSwitchPosition.right) //decode
           GCWTwoOptionsSwitch(
             leftValue: i18n(context, 'wasd_output_mode_g'),

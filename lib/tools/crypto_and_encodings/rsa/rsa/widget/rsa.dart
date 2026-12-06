@@ -50,6 +50,16 @@ class _RSAState extends State<RSA> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+              _output = null;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -83,15 +93,6 @@ class _RSAState extends State<RSA> {
           hintText: i18n(context, 'rsa_primeq'),
           onChanged: (text) {
             _currentQ = text;
-          },
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-              _output = null;
-            });
           },
         ),
         GCWSubmitButton(

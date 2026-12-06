@@ -48,6 +48,15 @@ class _BrailleState extends State<Braille> {
   @override
   Widget build(BuildContext context) {
     return Column(children: <Widget>[
+      GCWTwoOptionsSwitch(
+        style: GCWSwitchstyle.button,
+        value: _currentMode,
+        onChanged: (value) {
+          setState(() {
+            _currentMode = value;
+          });
+        },
+      ),
       GCWDropDown<BrailleLanguage>(
         value: _currentLanguage,
         onChanged: (value) {
@@ -59,14 +68,6 @@ class _BrailleState extends State<Braille> {
           return GCWDropDownMenuItem(
               value: mode.key, child: i18n(context, mode.value.title), subtitle: i18n(context, mode.value.subtitle));
         }).toList(),
-      ),
-      GCWTwoOptionsSwitch(
-        value: _currentMode,
-        onChanged: (value) {
-          setState(() {
-            _currentMode = value;
-          });
-        },
       ),
       if (_currentMode == GCWSwitchPosition.left) // encrypt: input number => output segment
         GCWTextField(

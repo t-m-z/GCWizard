@@ -67,6 +67,15 @@ class _ChaoState extends State<Chao> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -86,14 +95,6 @@ class _ChaoState extends State<Chao> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTextDivider(text: i18n(context, 'chao_alphabet_cipher')),
         GCWAlphabetDropDown<ChaoAlphabet>(
           value: _currentAlphabetTypeChiffre,

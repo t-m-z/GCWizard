@@ -91,6 +91,17 @@ class _RomanNumbersState extends State<RomanNumbers> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          leftValue: i18n(context, 'romannumbers_numberstoroman'),
+          rightValue: i18n(context, 'romannumbers_romantonumbers'),
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWIntegerSpinner(
                 min: 1,
@@ -111,16 +122,6 @@ class _RomanNumbersState extends State<RomanNumbers> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          leftValue: i18n(context, 'romannumbers_numberstoroman'),
-          rightValue: i18n(context, 'romannumbers_romantonumbers'),
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         _buildOutput()
       ],
     );

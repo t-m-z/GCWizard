@@ -52,6 +52,15 @@ class _NumeralWordsConverterState extends State<NumeralWordsConverter> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWDropDown<NumeralWordsLanguage>(
           value: _currentLanguage,
           onChanged: (value) {
@@ -75,14 +84,6 @@ class _NumeralWordsConverterState extends State<NumeralWordsConverter> {
               child: mode.key,
             );
           }).toList(),
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         if (_currentMode == GCWSwitchPosition.right) // decode
           GCWTextField(

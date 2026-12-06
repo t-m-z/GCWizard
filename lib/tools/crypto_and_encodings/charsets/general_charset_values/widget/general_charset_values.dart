@@ -57,6 +57,17 @@ class _GeneralCharsetValuesState extends State<GeneralCharsetValues> {
 
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
+          value: _currentMode,
+          leftValue: 'A-Z → ' + (i18n(context, widget.charsetName, ifTranslationNotExists: '123')),
+          rightValue: (i18n(context, widget.charsetName, ifTranslationNotExists: '123')) + ' → A-Z',
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 title: i18n(context, 'common_input'),
@@ -76,16 +87,6 @@ class _GeneralCharsetValuesState extends State<GeneralCharsetValues> {
                   });
                 },
               ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          leftValue: 'A-Z → ' + (i18n(context, widget.charsetName, ifTranslationNotExists: '123')),
-          rightValue: (i18n(context, widget.charsetName, ifTranslationNotExists: '123')) + ' → A-Z',
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'common_mode_simple'),
           rightValue: i18n(context, 'common_mode_advanced'),
