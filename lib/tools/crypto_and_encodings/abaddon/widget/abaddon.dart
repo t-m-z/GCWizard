@@ -58,6 +58,15 @@ class _AbaddonState extends State<Abaddon> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
                 controller: _encodeController,
@@ -116,14 +125,6 @@ class _AbaddonState extends State<Abaddon> {
                   )),
             ),
           ],
-        ),
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
         ),
         GCWDefaultOutput(child: _buildOutput())
       ],
