@@ -1,4 +1,5 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
+import 'package:flutter/material.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
@@ -41,7 +42,6 @@ class LeetSpeakState extends State<LeetSpeak> {
       children: <Widget>[
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
@@ -50,6 +50,7 @@ class LeetSpeakState extends State<LeetSpeak> {
         ),
         _currentMode == GCWSwitchPosition.right
             ? GCWTextField(
+            title: i18n(context, 'common_input'),
             controller: _inputControllerDecode,
             onChanged: (text) {
               setState(() {
@@ -57,6 +58,7 @@ class LeetSpeakState extends State<LeetSpeak> {
               });
             })
             : GCWTextField(
+            title: i18n(context, 'common_input'),
             controller: _inputControllerEncode,
             onChanged: (text) {
               setState(() {

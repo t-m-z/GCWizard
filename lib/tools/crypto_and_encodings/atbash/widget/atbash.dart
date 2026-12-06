@@ -79,6 +79,7 @@ class _AtbashState extends State<Atbash> {
           },
         ),
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _controller,
           onChanged: (text) {
             setState(() {

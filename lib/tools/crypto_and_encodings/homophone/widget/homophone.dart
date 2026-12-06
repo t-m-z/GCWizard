@@ -36,7 +36,11 @@ class _HomophoneState extends State<Homophone> {
   late TextEditingController _currentRotationController;
   late TextEditingController _newKeyController;
   late GCWMaskTextInputFormatter _keyMaskInputFormatter;
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   Alphabet _currentAlphabet = alphabetGerman1;
   _KeyType _currentKeyType = _KeyType.GENERATED;
   int _currentRotation = 1;
@@ -51,6 +55,8 @@ class _HomophoneState extends State<Homophone> {
   @override
   void initState() {
     super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
 
     _currentRotationController = TextEditingController(text: _currentRotation.toString());
     _newKeyController = TextEditingController(text: _maxLetter());
@@ -59,6 +65,8 @@ class _HomophoneState extends State<Homophone> {
 
   @override
   void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
     _currentRotationController.dispose();
     _newKeyController.dispose();
 
@@ -112,22 +120,23 @@ class _HomophoneState extends State<Homophone> {
 
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWDropDown<_KeyType>(
           flexValues: [1, 2],
           title: i18n(context, 'homophone_keytype'),
@@ -201,13 +210,21 @@ class _HomophoneState extends State<Homophone> {
             );
           }).toList(),
         ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _buildOutput()
       ],
     );
   }
 
   Widget _buildOutput() {
-    if (_currentInput.isEmpty) return const GCWDefaultOutput(child: '');
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) return const GCWDefaultOutput(child: '');
     int _currentMultiplier = getMultipliers()[_currentMultiplierIndex];
 
     HomophoneOutput _currentOutput;
@@ -215,14 +232,14 @@ class _HomophoneState extends State<Homophone> {
       switch (_currentKeyType) {
         case _KeyType.GENERATED:
           _currentOutput =
-              encryptHomophoneWithGeneratedKey(_currentInput, _currentAlphabet, _currentRotation, _currentMultiplier);
+              encryptHomophoneWithGeneratedKey(_currentEncodeInput, _currentAlphabet, _currentRotation, _currentMultiplier);
           break;
         case _KeyType.CUSTOM_KEY_LIST:
           _currentOutput =
-              encryptHomophoneWithKeyList(_currentInput, _currentAlphabet, textToIntList(_currentCustomKeyList));
+              encryptHomophoneWithKeyList(_currentEncodeInput, _currentAlphabet, textToIntList(_currentCustomKeyList));
           break;
         case _KeyType.CUSTOM_KEY_MAP:
-          _currentOutput = encryptHomophoneWithKeyMap(_currentInput,
+          _currentOutput = encryptHomophoneWithKeyMap(_currentEncodeInput,
               Map.fromEntries(_currentSubstitutions.map((entry) => MapEntry(entry.key, textToIntList(entry.value)))));
           break;
       }
@@ -230,14 +247,14 @@ class _HomophoneState extends State<Homophone> {
       switch (_currentKeyType) {
         case _KeyType.GENERATED:
           _currentOutput =
-              decryptHomophoneWithGeneratedKey(_currentInput, _currentAlphabet, _currentRotation, _currentMultiplier);
+              decryptHomophoneWithGeneratedKey(_currentDecodeInput, _currentAlphabet, _currentRotation, _currentMultiplier);
           break;
         case _KeyType.CUSTOM_KEY_LIST:
           _currentOutput =
-              decryptHomophoneWithKeyList(_currentInput, _currentAlphabet, textToIntList(_currentCustomKeyList));
+              decryptHomophoneWithKeyList(_currentDecodeInput, _currentAlphabet, textToIntList(_currentCustomKeyList));
           break;
         case _KeyType.CUSTOM_KEY_MAP:
-          _currentOutput = decryptHomophoneWithKeyMap(_currentInput,
+          _currentOutput = decryptHomophoneWithKeyMap(_currentDecodeInput,
               Map.fromEntries(_currentSubstitutions.map((entry) => MapEntry(entry.key, textToIntList(entry.value)))));
           break;
       }

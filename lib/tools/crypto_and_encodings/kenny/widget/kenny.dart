@@ -15,12 +15,14 @@ class Kenny extends StatefulWidget {
 }
 
 class _KennyState extends State<Kenny> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _mController;
   late TextEditingController _pController;
   late TextEditingController _fController;
 
-  var _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   var _currentCaseSensitive = true;
   var _currentM = 'm';
   var _currentP = 'p';
@@ -32,7 +34,8 @@ class _KennyState extends State<Kenny> {
   void initState() {
     super.initState();
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _mController = TextEditingController(text: _currentM);
     _pController = TextEditingController(text: _currentP);
     _fController = TextEditingController(text: _currentF);
@@ -40,7 +43,8 @@ class _KennyState extends State<Kenny> {
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _mController.dispose();
     _pController.dispose();
     _fController.dispose();
@@ -52,23 +56,23 @@ class _KennyState extends State<Kenny> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextDivider(text: i18n(context, 'common_key')),
         Row(
           children: <Widget>[
@@ -110,6 +114,14 @@ class _KennyState extends State<Kenny> {
             ),
           ],
         ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWOnOffSwitch(
           title: i18n(context, 'common_case_sensitive'),
           value: _currentCaseSensitive,
@@ -125,11 +137,12 @@ class _KennyState extends State<Kenny> {
   }
 
   String _buildOutput() {
-    if (_currentInput.isEmpty || _currentM.isEmpty || _currentP.isEmpty || _currentF.isEmpty) return '';
+    var input = _currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput;
+    if (input.isEmpty || _currentM.isEmpty || _currentP.isEmpty || _currentF.isEmpty) return '';
 
     var key = [_currentM, _currentP, _currentF];
     return _currentMode == GCWSwitchPosition.left
-        ? encryptKenny(_currentInput, key, _currentCaseSensitive)
-        : decryptKenny(_currentInput, key, _currentCaseSensitive);
+        ? encryptKenny(input, key, _currentCaseSensitive)
+        : decryptKenny(input, key, _currentCaseSensitive);
   }
 }

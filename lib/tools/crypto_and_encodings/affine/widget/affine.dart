@@ -60,6 +60,7 @@ class _AffineState extends State<Affine> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -68,6 +69,7 @@ class _AffineState extends State<Affine> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {

@@ -14,28 +14,57 @@ class Houdini extends StatefulWidget {
 }
 
 class _HoudiniState extends State<Houdini> {
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
 
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
   GCWSwitchPosition _currentCryptMode = GCWSwitchPosition.left;
 
   @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
+          onChanged: (mode) {
             setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
+              _currentMode = mode;
             });
           },
         ),
@@ -62,9 +91,9 @@ class _HoudiniState extends State<Houdini> {
   Widget _buildOutput() {
     Map<int, String>? outputs;
     if (_currentMode == GCWSwitchPosition.left) {
-      outputs = encodeHoudini(_currentInput, _houdiniMode());
+      outputs = encodeHoudini(_currentEncodeInput, _houdiniMode());
     } else {
-      outputs = decodeHoudini(_currentInput, _houdiniMode());
+      outputs = decodeHoudini(_currentDecodeInput, _houdiniMode());
     }
 
     if (outputs == null) return const GCWDefaultOutput();

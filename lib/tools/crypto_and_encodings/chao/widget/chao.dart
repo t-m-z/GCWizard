@@ -17,13 +17,15 @@ class Chao extends StatefulWidget {
 }
 
 class _ChaoState extends State<Chao> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _alphabetControllerPlain;
   late TextEditingController _alphabetControllerChiffre;
 
   var _currentMode = GCWSwitchPosition.right;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentOutput = '';
   String _currentAlphabetPlain = '';
   String _currentAlphabetChiffre = '';
@@ -34,14 +36,16 @@ class _ChaoState extends State<Chao> {
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _alphabetControllerPlain = TextEditingController(text: _currentAlphabetPlain);
     _alphabetControllerChiffre = TextEditingController(text: _currentAlphabetChiffre);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _alphabetControllerPlain.dispose();
     _alphabetControllerChiffre.dispose();
 
@@ -63,20 +67,30 @@ class _ChaoState extends State<Chao> {
 
     return Column(
       children: <Widget>[
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
             });
           },
         ),
@@ -121,7 +135,9 @@ class _ChaoState extends State<Chao> {
   }
 
   Widget _buildOutput() {
-    if (_currentInput.isEmpty) return const GCWDefaultOutput();
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) {
+      return const GCWDefaultOutput();
+    }
 
     var alphabetChiffre = '';
     var alphabetPlain = '';
@@ -154,9 +170,9 @@ class _ChaoState extends State<Chao> {
     }
 
     if (_currentMode == GCWSwitchPosition.left) {
-      _currentOutput = encryptChao(_currentInput, alphabetPlain, alphabetChiffre);
+      _currentOutput = encryptChao(_currentEncodeInput, alphabetPlain, alphabetChiffre);
     } else {
-      _currentOutput = decryptChao(_currentInput, alphabetPlain, alphabetChiffre);
+      _currentOutput = decryptChao(_currentDecodeInput, alphabetPlain, alphabetChiffre);
     }
 
     return GCWDefaultOutput(

@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_alphabetmodification_dropdown.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -56,6 +57,7 @@ class _TapCodeState extends State<TapCode> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encryptionController,
                 onChanged: (text) {
                   setState(() {
@@ -64,6 +66,7 @@ class _TapCodeState extends State<TapCode> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 inputFormatters: [_maskFormatter],
                 controller: _decryptionController,
                 onChanged: (text) {

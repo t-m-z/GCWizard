@@ -62,10 +62,12 @@ class Larrabee extends GCWWebStatefulWidget {
 }
 
 class _LarrabeeState extends State<Larrabee> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _keyController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
 
@@ -78,19 +80,28 @@ class _LarrabeeState extends State<Larrabee> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       _currentKey = widget.getWebParameter('key') ?? _currentKey;
 
       widget.webParameter = null;
     }
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _keyController = TextEditingController(text: _currentKey);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _keyController.dispose();
     super.dispose();
   }
@@ -99,29 +110,37 @@ class _LarrabeeState extends State<Larrabee> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextField(
           hintText: i18n(context, 'common_key'),
           controller: _keyController,
           onChanged: (text) {
             setState(() {
               _currentKey = text;
+            });
+          },
+        ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
             });
           },
         ),
@@ -135,12 +154,12 @@ class _LarrabeeState extends State<Larrabee> {
 
     if (_currentMode == GCWSwitchPosition.left) {
       output = encryptLarrabee(
-        _currentInput,
+        _currentEncodeInput,
         _currentKey
       );
     } else {
       output = decryptLarrabee(
-        _currentInput,
+        _currentDecodeInput,
         _currentKey
       );
     }

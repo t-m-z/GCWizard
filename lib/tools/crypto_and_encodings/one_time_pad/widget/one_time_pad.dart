@@ -75,10 +75,12 @@ class OneTimePad extends GCWWebStatefulWidget {
 }
 
 class _OneTimePadState extends State<OneTimePad> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _keyController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
 
   var _currentOffset = 0;
@@ -109,20 +111,29 @@ class _OneTimePadState extends State<OneTimePad> {
         if (aInt != null) _currentOffset = aInt - 1;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       widget.webParameter = null;
     }
 
     _inputMaskInputFormatter = GCWMaskTextInputFormatter(mask: _mask, filter: _filter);
     _keyMaskInputFormatter = GCWMaskTextInputFormatter(mask: _mask, filter: _filter);
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _keyController = TextEditingController(text: _currentKey);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _keyController.dispose();
 
     super.dispose();
@@ -132,25 +143,27 @@ class _OneTimePadState extends State<OneTimePad> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          hintText: i18n(context, 'onetimepad_input'),
-          inputFormatters: [_inputMaskInputFormatter],
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                hintText: i18n(context, 'onetimepad_input'),
+                inputFormatters: [_inputMaskInputFormatter],
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                hintText: i18n(context, 'onetimepad_input'),
+                inputFormatters: [_inputMaskInputFormatter],
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextField(
           hintText: i18n(context, 'onetimepad_key'),
           inputFormatters: [_keyMaskInputFormatter],
@@ -170,6 +183,13 @@ class _OneTimePadState extends State<OneTimePad> {
             });
           },
         ),
+        GCWTwoOptionsSwitch(
+            value: _currentMode,
+            onChanged: (value) {
+              setState(() {
+                _currentMode = value;
+              });
+            }),
         GCWDefaultOutput(child: _calculateOutput())
       ],
     );
@@ -177,7 +197,7 @@ class _OneTimePadState extends State<OneTimePad> {
 
   String _calculateOutput() {
     return _currentMode == GCWSwitchPosition.left
-        ? encryptOneTimePad(_currentInput, _currentKey, keyOffset: _currentOffset)
-        : decryptOneTimePad(_currentInput, _currentKey, keyOffset: _currentOffset);
+        ? encryptOneTimePad(_currentEncodeInput, _currentKey, keyOffset: _currentOffset)
+        : decryptOneTimePad(_currentDecodeInput, _currentKey, keyOffset: _currentOffset);
   }
 }

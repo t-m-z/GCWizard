@@ -20,7 +20,11 @@ class WhitespaceLanguage extends StatefulWidget {
 class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
   WhitespaceResult? _currentOutput;
 
-  String _currentCode = '';
+  late TextEditingController _interpretController;
+  late TextEditingController _generateController;
+
+  String _currentInterpretCode = '';
+  String _currentGenerateText = '';
   String _currentInput = '';
   WhitespaceState? _continueState;
   var _isStarted = false;
@@ -28,16 +32,40 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
   var _currentMode = GCWSwitchPosition.left;
 
   @override
+  void initState() {
+    super.initState();
+    _interpretController = TextEditingController(text: _currentInterpretCode);
+    _generateController = TextEditingController(text: _currentGenerateText);
+  }
+
+  @override
+  void dispose() {
+    _interpretController.dispose();
+    _generateController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentCode = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _interpretController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentInterpretCode = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _generateController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentGenerateText = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           leftValue: i18n(context, 'common_programming_mode_interpret'),
           rightValue: i18n(context, 'common_programming_mode_generate'),
@@ -62,7 +90,7 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
   }
 
   Widget _buildOutput(BuildContext context) {
-    if (_currentCode.isEmpty && (_currentOutput == null)) return const GCWDefaultOutput();
+    if ((_currentMode == GCWSwitchPosition.left ? _currentInterpretCode : _currentGenerateText).isEmpty && (_currentOutput == null)) return const GCWDefaultOutput();
 
     if (_currentOutput == null) return const GCWDefaultOutput();
 
@@ -83,13 +111,13 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
   }
 
   void _calcOutput(BuildContext context) async {
-    if (_currentCode.isEmpty || _isStarted) return;
+    if ((_currentMode == GCWSwitchPosition.left ? _currentInterpretCode : _currentGenerateText).isEmpty || _isStarted) return;
 
     _isStarted = true;
     _currentOutput = null;
 
     if (_currentMode == GCWSwitchPosition.left) {
-      var currentOutputFuture = interpreterWhitespace(_currentCode, '', continueState: _continueState);
+      var currentOutputFuture = interpreterWhitespace(_currentInterpretCode, '', continueState: _continueState);
       _continueState = null;
 
       currentOutputFuture.then((output) {
@@ -104,7 +132,7 @@ class _WhitespaceLanguageState extends State<WhitespaceLanguage> {
         }
       });
     } else {
-      var currentOutputFuture = generateWhitespace(_currentCode);
+      var currentOutputFuture = generateWhitespace(_currentGenerateText);
       currentOutputFuture.then((output) {
         _currentOutput = output;
         _isStarted = false;

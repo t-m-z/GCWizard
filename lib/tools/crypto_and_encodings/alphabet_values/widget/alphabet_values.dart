@@ -80,9 +80,11 @@ class AlphabetValues extends GCWWebStatefulWidget {
 class _AlphabetValuesState extends State<AlphabetValues> {
   late List<Alphabet> _alphabets;
 
-  late TextEditingController _controller;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  var _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.left;
 
   late String _currentAlphabetKey;
@@ -106,11 +108,19 @@ class _AlphabetValuesState extends State<AlphabetValues> {
       if (widget.getWebParameter('mode') == 'decode') {
         _currentMode = GCWSwitchPosition.right;
       }
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       widget.webParameter = null;
     }
 
-    _controller = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
 
     _storedAlphabets = Prefs.getStringList(PREFERENCE_ALPHABET_CUSTOM_ALPHABETS);
     _alphabets = List<Alphabet>.from(ALL_ALPHABETS);
@@ -129,7 +139,8 @@ class _AlphabetValuesState extends State<AlphabetValues> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
 
     super.dispose();
   }
@@ -206,14 +217,25 @@ class _AlphabetValuesState extends State<AlphabetValues> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTextField(
-          controller: _controller,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         Column(
           children: [
             Row(
@@ -496,20 +518,20 @@ class _AlphabetValuesState extends State<AlphabetValues> {
     var alphabet = _getFinalAlphabet();
 
     if (_currentMode == GCWSwitchPosition.left) {
-      var alphabetValues = logic.AlphabetValues(alphabet: alphabet).textToValues(_currentInput, keepNumbers: true);
+      var alphabetValues = logic.AlphabetValues(alphabet: alphabet).textToValues(_currentEncodeInput, keepNumbers: true);
 
       return CrosstotalOutput(
-        text: _currentInput.toUpperCase(),
+        text: _currentEncodeInput.toUpperCase(),
         values: List<int?>.from(alphabetValues),
         textValidCharacters: alphabet.keys.join(),
       );
     } else {
-      var _currentDecodeInput = textToIntList(_currentInput);
+      var decodeInput = textToIntList(_currentDecodeInput);
 
-      var text = logic.AlphabetValues(alphabet: alphabet).valuesToText(_currentDecodeInput);
+      var text = logic.AlphabetValues(alphabet: alphabet).valuesToText(decodeInput);
       return CrosstotalOutput(
         text: text,
-        values: _currentDecodeInput,
+        values: decodeInput,
         suppressWordMode: true,
       );
     }
@@ -519,11 +541,11 @@ class _AlphabetValuesState extends State<AlphabetValues> {
     var alphabet = _getFinalAlphabet();
 
     if (_currentMode == GCWSwitchPosition.left) {
-      return intListToString(logic.AlphabetValues(alphabet: alphabet).textToValues(_currentInput, keepNumbers: true),
+      return intListToString(logic.AlphabetValues(alphabet: alphabet).textToValues(_currentEncodeInput, keepNumbers: true),
           delimiter: ' ');
     } else {
-      var _currentDecodeInput = textToIntList(_currentInput);
-      return logic.AlphabetValues(alphabet: alphabet).valuesToText(_currentDecodeInput);
+      var decodeInput = textToIntList(_currentDecodeInput);
+      return logic.AlphabetValues(alphabet: alphabet).valuesToText(decodeInput);
     }
   }
 

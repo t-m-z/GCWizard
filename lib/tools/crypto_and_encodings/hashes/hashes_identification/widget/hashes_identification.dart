@@ -20,6 +20,7 @@ class _HashIdentificationState extends State<HashIdentification> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           onChanged: (value) {
             setState(() {
               _currentValue = value;

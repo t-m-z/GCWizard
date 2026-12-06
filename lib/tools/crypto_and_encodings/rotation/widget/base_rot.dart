@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/common_widgets/gcw_web_statefulwidget.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -39,6 +40,7 @@ class _AbstractRotationState extends State<AbstractRotation> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _controller,
           onChanged: (text) {
             setState(() {

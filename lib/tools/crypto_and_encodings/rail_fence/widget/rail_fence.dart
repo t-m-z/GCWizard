@@ -15,7 +15,11 @@ class RailFence extends StatefulWidget {
 }
 
 class _RailFenceState extends State<RailFence> {
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   var _currentKey = 2;
   String _currentPassword = '';
   var _currentOffset = 0;
@@ -25,30 +29,45 @@ class _RailFenceState extends State<RailFence> {
   final _maskInputFormatter = GCWMaskTextInputFormatter(mask: '#' * 10000, filter: {"#": RegExp(r'[A-Za-z]')});
 
   @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWIntegerSpinner(
           title: i18n(context, 'railfence_key'),
           value: _currentKey,
           min: 2,
-          max: _currentInput.length,
+          max: (_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).length,
           onChanged: (value) {
             setState(() {
               _currentKey = value;
@@ -69,7 +88,7 @@ class _RailFenceState extends State<RailFence> {
         GCWIntegerSpinner(
           title: i18n(context, 'railfence_offset'),
           min: 0,
-          max: _currentInput.length,
+          max: (_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).length,
           value: _currentOffset,
           onChanged: (value) {
             setState(() {
@@ -77,6 +96,13 @@ class _RailFenceState extends State<RailFence> {
             });
           },
         ),
+        GCWTwoOptionsSwitch(
+            value: _currentMode,
+            onChanged: (value) {
+              setState(() {
+                _currentMode = value;
+              });
+            }),
         GCWDefaultOutput(child: _calculateOutput())
       ],
     );
@@ -84,7 +110,7 @@ class _RailFenceState extends State<RailFence> {
 
   String _calculateOutput() {
     return _currentMode == GCWSwitchPosition.left
-        ? encryptRailFence(_currentInput, _currentKey, offset: _currentOffset, password: _currentPassword)
-        : decryptRailFence(_currentInput, _currentKey, offset: _currentOffset, password: _currentPassword);
+        ? encryptRailFence(_currentEncodeInput, _currentKey, offset: _currentOffset, password: _currentPassword)
+        : decryptRailFence(_currentDecodeInput, _currentKey, offset: _currentOffset, password: _currentPassword);
   }
 }

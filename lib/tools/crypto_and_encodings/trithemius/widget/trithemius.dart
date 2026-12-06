@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
@@ -13,21 +14,25 @@ class Trithemius extends StatefulWidget {
 }
 
 class _TrithemiusState extends State<Trithemius> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   int _currentAValue = 0;
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
 
   @override
   void initState() {
     super.initState();
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -35,29 +40,39 @@ class _TrithemiusState extends State<Trithemius> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWIntegerSpinner(
           title: 'A',
           value: _currentAValue,
           onChanged: (value) {
             setState(() {
               _currentAValue = value;
+            });
+          },
+        ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
             });
           },
         ),
@@ -70,9 +85,9 @@ class _TrithemiusState extends State<Trithemius> {
     var output = '';
 
     if (_currentMode == GCWSwitchPosition.left) {
-      output = encryptTrithemius(_currentInput, aValue: _currentAValue);
+      output = encryptTrithemius(_currentEncodeInput, aValue: _currentAValue);
     } else {
-      output = decryptTrithemius(_currentInput, aValue: _currentAValue);
+      output = decryptTrithemius(_currentDecodeInput, aValue: _currentAValue);
     }
 
     return GCWDefaultOutput(child: output);

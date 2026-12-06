@@ -117,6 +117,7 @@ class _SubstitutionState extends State<Substitution> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           controller: _inputController,
           onChanged: (text) {
             _currentInput = text;

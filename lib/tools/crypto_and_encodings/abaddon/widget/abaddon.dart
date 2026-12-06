@@ -18,14 +18,14 @@ class Abaddon extends StatefulWidget {
 }
 
 class _AbaddonState extends State<Abaddon> {
-  late TextEditingController _inputControllerEncode;
-  late TextEditingController _inputControllerDecode;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _aController;
   late TextEditingController _bController;
   late TextEditingController _cController;
 
-  var _currentInputDecode = '';
-  var _currentInputEncode = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   var _currentA = '¥';
   var _currentB = 'µ';
   var _currentC = 'þ';
@@ -36,8 +36,8 @@ class _AbaddonState extends State<Abaddon> {
   void initState() {
     super.initState();
 
-    _inputControllerEncode = TextEditingController(text: _currentInputEncode);
-    _inputControllerDecode = TextEditingController(text: _currentInputDecode);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _aController = TextEditingController(text: _currentA);
     _bController = TextEditingController(text: _currentB);
     _cController = TextEditingController(text: _currentC);
@@ -45,8 +45,8 @@ class _AbaddonState extends State<Abaddon> {
 
   @override
   void dispose() {
-    _inputControllerEncode.dispose();
-    _inputControllerDecode.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _aController.dispose();
     _bController.dispose();
     _cController.dispose();
@@ -58,34 +58,23 @@ class _AbaddonState extends State<Abaddon> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
         _currentMode == GCWSwitchPosition.left
-        ? GCWTextField(
-          title: i18n(context, 'common_plaintext'),
-          controller: _inputControllerEncode,
-          onChanged: (text) {
-            setState(() {
-              _currentInputEncode = text;
-            });
-          },
-        )
-        : GCWTextField(
-          title: i18n(context, 'common_chiffretext'),
-          controller: _inputControllerDecode,
-          onChanged: (text) {
-            setState(() {
-              _currentInputDecode = text;
-            });
-          },
-        ),
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         _buildInputButtons(context),
         GCWTextDivider(text: i18n(context, 'common_key')),
         Row(
@@ -128,6 +117,14 @@ class _AbaddonState extends State<Abaddon> {
             ),
           ],
         ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         GCWDefaultOutput(child: _buildOutput())
       ],
     );
@@ -165,13 +162,7 @@ class _AbaddonState extends State<Abaddon> {
         icon: Icons.backspace,
         onPressed: () {
           setState(() {
-            if (_currentMode == GCWSwitchPosition.left) {
-              _currentInputEncode =
-                  textControllerDoBackSpace(_currentInputEncode, _inputControllerEncode);
-            } else {
-              _currentInputDecode =
-                  textControllerDoBackSpace(_currentInputDecode, _inputControllerDecode);
-            }
+            _currentDecodeInput = textControllerDoBackSpace(_currentDecodeInput, _decodeController);
           });
         },
       ),
@@ -179,21 +170,16 @@ class _AbaddonState extends State<Abaddon> {
   }
 
   void _addCharacter(String input) {
-    if (_currentMode == GCWSwitchPosition.left) {
-      _currentInputEncode =
-          textControllerInsertText(input, _currentInputEncode, _inputControllerEncode);
-    } else {
-      _currentInputDecode =
-          textControllerInsertText(input, _currentInputDecode, _inputControllerDecode);
-    }
+    _currentDecodeInput = textControllerInsertText(input, _currentDecodeInput, _decodeController);
   }
 
   String _buildOutput() {
-    if (_currentA.isEmpty || _currentB.isEmpty || _currentC.isEmpty) return '';
+    var input = _currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput;
+    if (input.isEmpty || _currentA.isEmpty || _currentB.isEmpty || _currentC.isEmpty) return '';
 
     var key = {YEN: _currentA, MY: _currentB, THORN: _currentC};
     return _currentMode == GCWSwitchPosition.left
-        ? encryptAbaddon(_currentInputEncode, key)
-        : decryptAbaddon(_currentInputDecode, key);
+        ? encryptAbaddon(input, key)
+        : decryptAbaddon(input, key);
   }
 }

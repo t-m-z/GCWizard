@@ -37,9 +37,11 @@ abstract class AbstractBase extends GCWWebStatefulWidget {
 class _AbstractBaseState extends State<AbstractBase> {
   final int _MAX_LENGTH_BASE_INPUT = 1000;
 
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  String _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
 
   _AsyncBaseDecodeReturn? _decodeAsyncBaseData;
@@ -54,16 +56,25 @@ class _AbstractBaseState extends State<AbstractBase> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       widget.webParameter = null;
     }
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -71,20 +82,30 @@ class _AbstractBaseState extends State<AbstractBase> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
             });
           },
         ),
@@ -114,7 +135,7 @@ class _AbstractBaseState extends State<AbstractBase> {
     late Widget outputWidget;
 
     if (_currentMode == GCWSwitchPosition.left) {
-      output = widget.encode(_currentInput);
+      output = widget.encode(_currentEncodeInput);
       outputWidget = GCWDefaultOutput(child: output);
     } else {
       if (_calcAsync()) {
@@ -137,7 +158,7 @@ class _AbstractBaseState extends State<AbstractBase> {
         }
       } else {
         _outData = null;
-        output = decodeBase(_currentInput, widget.decode);
+        output = decodeBase(_currentDecodeInput, widget.decode);
         outputWidget = GCWDefaultOutput(child: output);
       }
     }
@@ -148,7 +169,7 @@ class _AbstractBaseState extends State<AbstractBase> {
   bool _calcAsync() {
     return widget.searchMultimedia &&
         _currentMode == GCWSwitchPosition.right &&
-        _currentInput.length > _MAX_LENGTH_BASE_INPUT;
+        _currentDecodeInput.length > _MAX_LENGTH_BASE_INPUT;
   }
 
   Future<void> _exportFile(BuildContext context, Uint8List data) async {
@@ -160,8 +181,8 @@ class _AbstractBaseState extends State<AbstractBase> {
   }
 
   Future<GCWAsyncExecuterParameters?> _buildJobData() async {
-    if (_currentInput.isEmpty) return null;
-    return GCWAsyncExecuterParameters(_AsyncBaseDecodeParameters(widget.decode, _currentInput));
+    if (_currentDecodeInput.isEmpty) return null;
+    return GCWAsyncExecuterParameters(_AsyncBaseDecodeParameters(widget.decode, _currentDecodeInput));
   }
 
   void _showOutput(_AsyncBaseDecodeReturn? output) {

@@ -13,37 +13,64 @@ class Pollux extends StatefulWidget {
 }
 
 class _PolluxState extends State<Pollux> {
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
 
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
 
   @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextField(
           maxLength: 10,
           hintText: i18n(context, 'pollux_key_hint'),
           onChanged: (text) {
             setState(() {
               _currentKey = text;
+            });
+          },
+        ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (mode) {
+            setState(() {
+              _currentMode = mode;
             });
           },
         ),
@@ -59,9 +86,9 @@ class _PolluxState extends State<Pollux> {
 
     try {
       if (_currentMode == GCWSwitchPosition.left) {
-        out = polluxEncrypt(_currentInput, _currentKey);
+        out = polluxEncrypt(_currentEncodeInput, _currentKey);
       } else {
-        out = polluxDecrypt(_currentInput, _currentKey);
+        out = polluxDecrypt(_currentDecodeInput, _currentKey);
       }
     } on FormatException catch (e) {
       out = i18n(context, e.message);

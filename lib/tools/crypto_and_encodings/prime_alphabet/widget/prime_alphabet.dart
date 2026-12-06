@@ -59,6 +59,7 @@ class _PrimeAlphabetState extends State<PrimeAlphabet> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encryptInputController,
                 onChanged: (text) {
                   setState(() {
@@ -67,6 +68,7 @@ class _PrimeAlphabetState extends State<PrimeAlphabet> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decryptInputController,
                 onChanged: (text) {
                   setState(() {

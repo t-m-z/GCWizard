@@ -15,9 +15,11 @@ class Bacon extends StatefulWidget {
 }
 
 class _BaconState extends State<Bacon> {
-  late TextEditingController _controller;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
 
-  var _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
   GCWSwitchPosition _binaryMode = GCWSwitchPosition.left;
   GCWSwitchPosition _typeMode = GCWSwitchPosition.left;
@@ -28,12 +30,14 @@ class _BaconState extends State<Bacon> {
   @override
   void initState() {
     super.initState();
-    _controller = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     super.dispose();
   }
 
@@ -41,20 +45,30 @@ class _BaconState extends State<Bacon> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                title: i18n(context, 'common_input'),
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _controller,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
             });
           },
         ),
@@ -107,10 +121,10 @@ class _BaconState extends State<Bacon> {
 
     if (_currentMode == GCWSwitchPosition.left) {
       _output =
-          encodeBacon(_currentInput, inverse: _inversMode, binary: _binaryMode == GCWSwitchPosition.right, type: type);
+          encodeBacon(_currentEncodeInput, inverse: _inversMode, binary: _binaryMode == GCWSwitchPosition.right, type: type);
     } else {
       _output =
-          decodeBacon(_currentInput, inverse: _inversMode, binary: _binaryMode == GCWSwitchPosition.right, type: type);
+          decodeBacon(_currentDecodeInput, inverse: _inversMode, binary: _binaryMode == GCWSwitchPosition.right, type: type);
     }
 
     return GCWDefaultOutput(child: _output);

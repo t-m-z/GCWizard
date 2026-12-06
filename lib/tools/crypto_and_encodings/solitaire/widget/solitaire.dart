@@ -17,31 +17,50 @@ class Solitaire extends StatefulWidget {
 }
 
 class _SolitaireState extends State<Solitaire> {
-  String _currentInput = '';
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   String _currentKey = '';
 
   var _currentMode = GCWSwitchPosition.right;
 
   @override
+  void initState() {
+    super.initState();
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
-        GCWTwoOptionsSwitch(
-          value: _currentMode,
-          style: GCWSwitchstyle.button,
-          onChanged: (value) {
-            setState(() {
-              _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
-            });
-          },
-        ),
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTextDivider(text: i18n(context, 'common_key')),
         GCWTextField(
           hintText: i18n(context, 'common_key'),
@@ -51,19 +70,27 @@ class _SolitaireState extends State<Solitaire> {
             });
           },
         ),
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
         _buildOutput(context)
       ],
     );
   }
 
   Widget _buildOutput(BuildContext context) {
-    if (_currentInput.isEmpty) return const GCWDefaultOutput();
+    if ((_currentMode == GCWSwitchPosition.left ? _currentEncodeInput : _currentDecodeInput).isEmpty) return const GCWDefaultOutput();
 
     SolitaireOutput? _currentOutput;
     if (_currentMode == GCWSwitchPosition.left) {
-      _currentOutput = encryptSolitaire(_currentInput, _currentKey);
+      _currentOutput = encryptSolitaire(_currentEncodeInput, _currentKey);
     } else {
-      _currentOutput = decryptSolitaire(_currentInput, _currentKey);
+      _currentOutput = decryptSolitaire(_currentDecodeInput, _currentKey);
     }
 
     if (_currentOutput == null || _currentOutput.output.isEmpty) return const GCWDefaultOutput();

@@ -63,10 +63,12 @@ class Grenztruppen535 extends GCWWebStatefulWidget {
 }
 
 class _Grenztruppen535State extends State<Grenztruppen535> {
-  late TextEditingController _inputController;
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
   late TextEditingController _otpController;
 
-  var _currentInput = '';
+  String _currentEncodeInput = '';
+  String _currentDecodeInput = '';
   GCWSwitchPosition _currentMode = GCWSwitchPosition.right;
   var _currentOneTimePadMode = false;
 
@@ -83,7 +85,14 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
         _currentMode = GCWSwitchPosition.left;
       }
 
-      _currentInput = widget.getWebParameter('input') ?? _currentInput;
+      var input = widget.getWebParameter('input');
+      if (input != null) {
+        if (_currentMode == GCWSwitchPosition.left) {
+          _currentEncodeInput = input;
+        } else {
+          _currentDecodeInput = input;
+        }
+      }
       var _otpKey = widget.getWebParameter('key');
       if (_otpKey != null && _otpKey.isNotEmpty) {
         _currentOneTimePad = _otpKey;
@@ -92,13 +101,15 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
       widget.webParameter = null;
     }
 
-    _inputController = TextEditingController(text: _currentInput);
+    _encodeController = TextEditingController(text: _currentEncodeInput);
+    _decodeController = TextEditingController(text: _currentDecodeInput);
     _otpController = TextEditingController(text: _currentOneTimePad);
   }
 
   @override
   void dispose() {
-    _inputController.dispose();
+    _encodeController.dispose();
+    _decodeController.dispose();
     _otpController.dispose();
 
     super.dispose();
@@ -108,20 +119,28 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
   Widget build(BuildContext context) {
     return Column(
       children: <Widget>[
+        _currentMode == GCWSwitchPosition.left
+            ? GCWTextField(
+                controller: _encodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentEncodeInput = text;
+                  });
+                },
+              )
+            : GCWTextField(
+                controller: _decodeController,
+                onChanged: (text) {
+                  setState(() {
+                    _currentDecodeInput = text;
+                  });
+                },
+              ),
         GCWTwoOptionsSwitch(
           value: _currentMode,
-          style: GCWSwitchstyle.button,
           onChanged: (value) {
             setState(() {
               _currentMode = value;
-            });
-          },
-        ),
-        GCWTextField(
-          controller: _inputController,
-          onChanged: (text) {
-            setState(() {
-              _currentInput = text;
             });
           },
         ),
@@ -153,9 +172,9 @@ class _Grenztruppen535State extends State<Grenztruppen535> {
 
   String _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
-      return encrypt535(_currentInput, _currentOneTimePad);
+      return encrypt535(_currentEncodeInput, _currentOneTimePad);
     } else {
-      return decrypt535(_currentInput, _currentOneTimePad);
+      return decrypt535(_currentDecodeInput, _currentOneTimePad);
     }
   }
 }

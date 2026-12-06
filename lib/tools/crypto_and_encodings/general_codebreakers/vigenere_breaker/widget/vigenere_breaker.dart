@@ -63,6 +63,7 @@ class _VigenereBreakerState extends State<VigenereBreaker> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_input'),
           onChanged: (text) {
             setState(() {
               _currentInput = text;

@@ -131,6 +131,7 @@ class _MorseState extends State<Morse> {
         _buildMorseButtons(context),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _encodeController,
                 onChanged: (text) {
                   setState(() {
@@ -139,6 +140,7 @@ class _MorseState extends State<Morse> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_input'),
                 controller: _decodeController,
                 onChanged: (text) {
                   setState(() {
