@@ -52,7 +52,7 @@ class _DeadfishState extends State<Deadfish> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_program'),
                 controller: _interpretController,
                 onChanged: (text) {
                   setState(() {
@@ -61,7 +61,7 @@ class _DeadfishState extends State<Deadfish> {
                 },
               )
             : GCWTextField(
-                title: i18n(context, 'common_input'),
+                title: i18n(context, 'common_inputtogenerate'),
                 controller: _generateController,
                 onChanged: (text) {
                   setState(() {

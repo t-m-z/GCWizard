@@ -70,6 +70,7 @@ class _BeatnikState extends State<Beatnik> {
             ? Column(
                 children: <Widget>[
                   GCWTextField(
+                    title: i18n(context, 'common_inputtogenerate'),
                     controller: _outputController,
                     hintText: i18n(context, 'common_programming_hint_output'),
                     onChanged: (text) {
@@ -101,6 +102,7 @@ class _BeatnikState extends State<Beatnik> {
                     }).toList(),
                   ),
                   GCWTextField(
+                    title: i18n(context, 'common_program'),
                     controller: _programmController,
                     hintText: i18n(context, 'common_programming_hint_sourcecode'),
                     onChanged: (text) {

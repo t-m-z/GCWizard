@@ -97,6 +97,7 @@ class _BrainfkState extends State<Brainfk> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_program'),
                 controller: _interpretController,
                 hintText: i18n(context, 'common_programming_hint_sourcecode'),
                 onChanged: (text) {
@@ -106,6 +107,7 @@ class _BrainfkState extends State<Brainfk> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_inputtogenerate'),
                 controller: _generateController,
                 hintText: i18n(context, 'common_programming_hint_output'),
                 onChanged: (text) {

@@ -56,6 +56,7 @@ class _CowState extends State<Cow> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_program'),
                 controller: _interpretController,
                 hintText: i18n(context, 'common_programming_hint_sourcecode'),
                 onChanged: (text) {
@@ -65,6 +66,7 @@ class _CowState extends State<Cow> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_inputtogenerate'),
                 controller: _generateController,
                 hintText: i18n(context, 'common_programming_hint_output'),
                 onChanged: (text) {

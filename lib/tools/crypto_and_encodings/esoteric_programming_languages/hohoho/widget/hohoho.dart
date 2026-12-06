@@ -56,6 +56,7 @@ class _HohohoState extends State<Hohoho> {
         ),
         _currentMode == GCWSwitchPosition.left
             ? GCWTextField(
+                title: i18n(context, 'common_program'),
                 controller: _textDecodeController,
                 hintText: i18n(context, 'common_programming_hint_sourcecode'),
                 onChanged: (text) {
@@ -65,6 +66,7 @@ class _HohohoState extends State<Hohoho> {
                 },
               )
             : GCWTextField(
+                title: i18n(context, 'common_inputtogenerate'),
                 controller: _textEncodeController,
                 hintText: i18n(context, 'common_programming_hint_output'),
                 onChanged: (text) {

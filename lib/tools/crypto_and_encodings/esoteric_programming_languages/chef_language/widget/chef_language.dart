@@ -140,6 +140,7 @@ class _ChefState extends State<Chef> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_inputtogenerate'),
           controller: _outputToGenerateController,
           hintText: i18n(context, 'common_programming_hint_output'),
           onChanged: (text) {
@@ -236,6 +237,7 @@ class _ChefState extends State<Chef> {
     return Column(
       children: <Widget>[
         GCWTextField(
+          title: i18n(context, 'common_program'),
           controller: _recipeController,
           hintText: i18n(context, 'common_programming_hint_sourcecode'),
           onChanged: (text) {

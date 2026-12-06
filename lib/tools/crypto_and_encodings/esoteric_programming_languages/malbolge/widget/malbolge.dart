@@ -67,6 +67,7 @@ class _MalbolgeState extends State<Malbolge> {
             ? Column(
                 children: <Widget>[
                   GCWTextField(
+                    title: i18n(context, 'common_inputtogenerate'),
                     controller: _outputController,
                     hintText: i18n(context, 'common_programming_hint_output'),
                     onChanged: (text) {
@@ -90,6 +91,7 @@ class _MalbolgeState extends State<Malbolge> {
                     },
                   ),
                   GCWTextField(
+                    title: i18n(context, 'common_program'),
                     controller: _programmController,
                     hintText: i18n(context, 'common_programming_hint_sourcecode'),
                     onChanged: (text) {
