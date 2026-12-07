@@ -13,7 +13,7 @@ class LookAndSayNumberSequence extends BaseNumberSequence {
       if (index == 0) {
         numberString = '1';
       } else {
-        numberString = lookAndSay(numberString);
+        numberString = lookAndSay(numberString, false);
       }
       if (expr.hasMatch(numberString)) {
         int j = 0;
@@ -34,13 +34,13 @@ class LookAndSayNumberSequence extends BaseNumberSequence {
 
     while (numberString.length < digits + 1) {
       if (numberString.length == digits) numberList.add(BigInt.parse(numberString));
-      numberString = lookAndSay(numberString);
+      numberString = lookAndSay(numberString, false);
     }
     return numberList;
   }
 
   @override
-  List<BigInt> calculateRange(int start, int stop) {
+  List<BigInt> calculateRange(int start, int stop, {bool ignoreSpaces = true}) {
     var numberList = <BigInt>[];
     var numberString = '';
     int index = 0;
@@ -49,7 +49,7 @@ class LookAndSayNumberSequence extends BaseNumberSequence {
       if (index == 0) {
         numberString = '1';
       } else {
-        numberString = lookAndSay(numberString);
+        numberString = lookAndSay(numberString, ignoreSpaces);
       }
       if (index >= start) numberList.add(BigInt.parse(numberString));
       index++;
@@ -58,19 +58,33 @@ class LookAndSayNumberSequence extends BaseNumberSequence {
   }
 }
 
-String lookAndSay(String input) {
+String lookAndSay(String input, bool ignoreSpaces) {
   input = input.trim();
+  if (ignoreSpaces) {
+    input = input.replaceAll(RegExp(r'\s'), '');
+  }
   final regex = RegExp(r'(.)\1*');
   return input.replaceAllMapped(regex, (match) {
     final seq = match.group(0)!;
     final p1 = match.group(1)!;
-    return '${seq.length}$p1';
+    var remaining = seq.length;
+    final buffer = StringBuffer();
+
+    while (remaining > 0) {
+      final chunkLength = remaining > 9 ? 9 : remaining;
+      buffer.write('$chunkLength$p1');
+      remaining -= chunkLength;
+    }
+    return buffer.toString();
   });
 }
 
-List<String>? lookAndSayReverse(String input) {
+List<String>? lookAndSayReverse(String input, bool ignoreSpaces) {
   var current = input.trim();
   var result = <String>[];
+  if (ignoreSpaces) {
+    current = current.replaceAll(RegExp(r'\s'), '');
+  }
   if (current.isEmpty || current.length % 2 != 0) return null;
 
   while (true) {
@@ -79,7 +93,7 @@ List<String>? lookAndSayReverse(String input) {
     var next = _lookAndSayReverseHelper(current);
     if (next == null) break;
 
-    if (lookAndSay(next) != current) return result;
+    if (lookAndSay(next, ignoreSpaces) != current) return result;
     if (next == current) {
       if (result.isEmpty) result.add(current);
       break;
