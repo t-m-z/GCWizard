@@ -7,15 +7,20 @@ void main() {
       {'input' : '', 'expectedOutput' : ''},
       {'input' : 'AA', 'expectedOutput' : '2A'},
       {'input' : 'aaa', 'expectedOutput' : '3a'},
+      {'input' : 'aaaaaaaaaaaa', 'expectedOutput' : '9a3a'},
 
       {'input' : '333', 'expectedOutput' : '33'},
       {'input' : '222', 'expectedOutput' : '32'},
       {'input' : '22 ', 'expectedOutput' : '22'},
+
+      {'input' : 'aa a', 'expectedOutput' : '3a', 'ignoreSpaces' : true},
+      {'input' : 'aaaaaaaa aaaa', 'expectedOutput' : '9a3a', 'ignoreSpaces' : true},
     ];
 
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']}', () async {
-        var _actual = lookAndSay(elem['input'] as String);
+        var ignoreSpaces = elem['ignoreSpaces'] as bool? ?? false;
+        var _actual = lookAndSay(elem['input'] as String, ignoreSpaces);
         expect(_actual, elem['expectedOutput']);
       });
     }
@@ -37,11 +42,14 @@ void main() {
 
       {'input' : '2A', 'expectedOutput' : ['AA']},
       {'input' : '3A3B', 'expectedOutput' : ['AAABBB']},
+
+      {'input' : '9a 3a', 'expectedOutput' : ['aaaaaaaaaaaa'], 'ignoreSpaces' : true},
     ];
 
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']}', () async {
-        var _actual = lookAndSayReverse(elem['input'] as String);
+        var ignoreSpaces = elem['ignoreSpaces'] as bool? ?? false;
+        var _actual = lookAndSayReverse(elem['input'] as String, ignoreSpaces);
         expect(_actual, elem['expectedOutput']);
       });
     }

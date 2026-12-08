@@ -1,4 +1,5 @@
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
+import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
@@ -19,6 +20,8 @@ class _LookAndSayTextState extends State<LookAndSayText> {
 
   var _currentInput = '';
   var _currentReverse = false;
+  var _currentOptionsExpanded = false;
+  var _currentIgnoreSpaces = true;
 
   var _count = 1;
   Widget _currentOutput = const GCWDefaultOutput();
@@ -72,22 +75,47 @@ class _LookAndSayTextState extends State<LookAndSayText> {
                   _buildOutput();
                 });
               }),
+        _buildOptionWidget(),
         _currentOutput,
       ],
+    );
+  }
+
+  Widget _buildOptionWidget() {
+    return GCWExpandableTextDivider(
+      text: i18n(context, 'common_options'),
+      suppressTopSpace: false,
+      expanded: _currentOptionsExpanded,
+      onChanged: (value) {
+        setState(() {
+          _currentOptionsExpanded = value;
+        });
+      },
+      child: Column(children: <Widget>[
+        GCWOnOffSwitch(
+          title: i18n(context, 'common_ignore_spaces'),
+          value: _currentIgnoreSpaces,
+          onChanged: (value) {
+            setState(() {
+              _currentIgnoreSpaces = value;
+            });
+          },
+        ),
+      ]),
     );
   }
 
   void _buildOutput() {
     List<List<String>> columnData = [];
     if (_currentReverse) {
-      var result = lookAndSayReverse(_currentInput) ?? [i18n(context, 'common_invalid_input')];
+      var result = lookAndSayReverse(_currentInput, _currentIgnoreSpaces) ?? [i18n(context, 'common_invalid_input')];
       columnData = result.map((e) => [e]).toList();
     } else {
       var look_and_say = _currentInput;
 
       if (_currentInput.isNotEmpty) {
         for (var i = 0; i < _count; i++) {
-          look_and_say = lookAndSay(look_and_say);
+          look_and_say = lookAndSay(look_and_say, _currentIgnoreSpaces);
           columnData.add([look_and_say]);
         }
       }
