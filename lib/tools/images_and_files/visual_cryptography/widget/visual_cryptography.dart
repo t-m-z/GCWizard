@@ -399,7 +399,7 @@ class _VisualCryptographyState extends State<VisualCryptography> {
 
   Future<GCWAsyncExecuterParameters> _buildJobDataDecode() async {
     return GCWAsyncExecuterParameters((image1: _decodeImage1?.bytes ?? Uint8List(0),
-        image12: _decodeImage2?.bytes ?? Uint8List(0), offsetX: _decodeOffsetsX, offsetY: _decodeOffsetsY));
+        image2: _decodeImage2?.bytes ?? Uint8List(0), offsetX: _decodeOffsetsX, offsetY: _decodeOffsetsY));
   }
 
   void _saveOutputDecode(Uint8List? output) {
