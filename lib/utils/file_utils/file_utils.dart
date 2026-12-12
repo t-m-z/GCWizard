@@ -514,7 +514,7 @@ String buildFileNameWithDate(String name, FileType? type) {
   return name + DateFormat('yyyyMMdd_HHmmss').format(DateTime.now()) + (type == null ? '' : '.' + fileExtension(type));
 }
 
-Future<File> _createTmpFile(String extension, Uint8List bytes) async {
+Future<File> createTmpFile(String extension, Uint8List bytes) async {
   String tmpDir = (await getTemporaryDirectory()).path;
   var random = getRandom();
   String randomFileName = String.fromCharCodes(List.generate(20, (index) => random.nextInt(26) + 97));
@@ -541,7 +541,7 @@ Future<bool> _deleteDirectory(String directory) async {
   }
 }
 
-Future<bool> _deleteFile(String path) async {
+Future<bool> deleteFile(String path) async {
   try {
     File(path).delete();
     return true;
@@ -658,7 +658,7 @@ Archive extractTarArchive(Uint8List bytes) {
 
 Future<List<GCWFile>> _extractRarArchive(Uint8List bytes, {String? password}) async {
   final fileList = <GCWFile>[];
-  final tmpFile = await _createTmpFile('rar', bytes);
+  final tmpFile = await createTmpFile('rar', bytes);
   final directory = changeExtension(tmpFile.path, '');
 
   try {
@@ -695,7 +695,7 @@ Future<List<GCWFile>> _extractRarArchive(Uint8List bytes, {String? password}) as
   } catch (e) {
     // Fehler beim Entpacken ignorieren
   } finally {
-    await _deleteFile(tmpFile.path);
+    await deleteFile(tmpFile.path);
     await _deleteDirectory(directory);
   }
 
