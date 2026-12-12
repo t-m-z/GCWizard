@@ -27,7 +27,7 @@ Future<String?> scanBytes(Uint8List? bytes) async {
     imageFile = await createTmpFile('img', bytes);
 
     controller = scan.MobileScannerController(
-      formats: const [scan.BarcodeFormat.qrCode],
+      formats: const [],
     );
 
     final result = await controller.analyzeImage(imageFile.path);
