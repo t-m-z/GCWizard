@@ -82,7 +82,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 
 | Function | Description |
 |---|---|
-| `MAPDRAWPOINT(lat, lon, text)` | Point (filled circle, radius = max(4, STROKE) px), label right of the point |
+| `MAPDRAWPOINT(lat, lon, text, symbol)` | `symbol` = 0: point (filled circle, radius = max(4, STROKE) px), label right of the point. `symbol` = 1: `text` is interpreted as unicode and drawn as symbol (emoji, 32 px) centered at the coordinate instead of the point: the emoji itself (`"🏁"`), code points as `"U+1F600"` or `"0x1F600"` (several separated by blanks, e.g. flags `"U+1F1E9 U+1F1EA"`) or a decimal code point (`128512`) |
 | `MAPDRAWLINE(lat1, lon1, lat2, lon2, text, measure)` | Line between two coordinates, label above the middle of the line. `measure` ≠ 0 adds the geodetic length (WGS84) in meters as second label line, e.g. `1234 m` |
 | `MAPDRAWPOLYLINE(list, text, measure)` | Polyline through the coordinates of a list, either flat (`lat1, lon1, lat2, lon2, ...`) or a list of `[lat, lon]` lists; at least 2 points. Label above the middle segment, `measure` ≠ 0 adds the total length in meters |
 | `MAPDRAWCIRCLE(lat, lon, r, text)` | Circle with radius `r` in **meters** (geodetic, FILL is respected), label at the center |
@@ -94,7 +94,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 * Every element keeps the `COLOR`, `STROKE` and `FILL` that were set when it was added. After `MAPDRAW` the current style applies again, so further graphic commands draw on top of the map.
 * `SCREEN(...)` clears the virtual map as well.
 * The save icon in the graphics output divider (only shown when the virtual map has elements) exports the virtual map as **JSON**, **GeoJSON**, **KML** or **GPX**. Lines contain their length; in GPX points and texts become waypoints, lines and circles tracks.
-* Errors: no elements → `ERROR: THE MAP IS EMPTY`; no graphic mode → invalid screen mode; zoom outside 0–19, negative radius or an invalid point list → data out of range; no list for `MAPDRAWPOLYLINE` → no list to work with.
+* Errors: no elements → `ERROR: THE MAP IS EMPTY`; no graphic mode → invalid screen mode; zoom outside 0–19, negative radius, an invalid point list or an invalid code point → data out of range; no list for `MAPDRAWPOLYLINE` → no list to work with.
 * Map data © OpenStreetMap contributors; the attribution is shown on the rendered map.
 
 ```
@@ -113,7 +113,8 @@ LISTADD(ROUTE, 52.5186)
 LISTADD(ROUTE, 13.3762)
 MAPDRAWPOLYLINE(ROUTE, "Runde", 1)
 COLOR(0, 0, 255)
-MAPDRAWPOINT(52.5200, 13.4050, "Final")
+MAPDRAWPOINT(52.5200, 13.4050, "Final", 0)
+MAPDRAWPOINT(52.5186, 13.3762, "U+1F3C1", 1)
 MAPDRAWTEXT(52.5180, 13.3900, "Start hier")
 MAPDRAW(0)
 ```
