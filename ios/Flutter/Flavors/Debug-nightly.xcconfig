@@ -1,0 +1,7 @@
+#include "../Debug.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = de.sman42.gcWizardNightly
+APP_DISPLAY_NAME = GC Wizard Nightly
+INFOPLIST_KEY_CFBundleName = GC Wizard Nightly
+INFOPLIST_KEY_CFBundleDisplayName = GC Wizard Nightly
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon-nightly

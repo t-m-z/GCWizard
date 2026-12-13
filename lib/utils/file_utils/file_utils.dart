@@ -12,7 +12,7 @@ import 'package:image/image.dart' as Image;
 import 'package:intl/intl.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:unrar_file/unrar_file.dart';
+import 'package:flutter_rar/flutter_rar.dart';
 
 enum FileType {
   GCW, // GCWizard's own suffix. e.g. for settings
@@ -657,22 +657,47 @@ Archive extractTarArchive(Uint8List bytes) {
 }
 
 Future<List<GCWFile>> _extractRarArchive(Uint8List bytes, {String? password}) async {
-  var fileList = <GCWFile>[];
-  var tmpFile = await _createTmpFile('rar', bytes);
-  var directory = changeExtension(tmpFile.path, '');
+  final fileList = <GCWFile>[];
+  final tmpFile = await _createTmpFile('rar', bytes);
+  final directory = changeExtension(tmpFile.path, '');
 
   try {
     await _createDirectory(directory);
-    await UnrarFile.extract_rar(tmpFile.path, directory + '/', password: password);
 
-    Directory(directory).listSync(recursive: true).whereType<File>().map((entity) async {
-      fileList.add(
-          GCWFile(name: getFileBaseNameWithExtension(entity.path), bytes: await readByteDataFromFile(entity.path)));
-    }).toList();
-  } catch (e) {}
+    final result = await FlutterRar.extract(
+      rarFilePath: tmpFile.path,
+      destinationPath: directory,
+      password: password,
+    );
 
-  _deleteFile(tmpFile.path);
-  _deleteDirectory(directory);
+    if (!result.success) {
+      return fileList;
+    }
+
+    for (final entry in result.entries) {
+      if (entry.isDirectory ||
+          entry.skipped ||
+          entry.extractedPath.isEmpty) {
+        continue;
+      }
+
+      final file = File(entry.extractedPath);
+
+      if (await file.exists()) {
+        fileList.add(
+          GCWFile(
+            name: getFileBaseNameWithExtension(entry.extractedPath),
+            bytes: await file.readAsBytes(),
+          ),
+        );
+      }
+    }
+  } catch (e) {
+    // Fehler beim Entpacken ignorieren
+  } finally {
+    await _deleteFile(tmpFile.path);
+    await _deleteDirectory(directory);
+  }
 
   return fileList;
 }

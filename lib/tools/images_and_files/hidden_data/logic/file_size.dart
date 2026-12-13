@@ -321,8 +321,9 @@ int? _rarFileSize(Uint8List? data) {
         var nameLength = __rarVint(data, offset); // Name length
         offset += nameLength.index;
 
-        var nameArray = data.sublist(offset, offset + nameLength.value);
-        var name = utf8.decode(nameArray);
+        final nameArray = data.sublist(offset, offset + nameLength.value);
+        final name = utf8.decode(nameArray, allowMalformed: true);
+
         if (name.isNotEmpty) fileNames.add(name);
         offset += nameLength.value; //Name
 
