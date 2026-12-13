@@ -52,6 +52,7 @@ const _INVALIDTARGETVALUE = 47;
 const _UNKNOWNPARAMETER = 48;
 const _INVALIDALPHABET = 49;
 const _INVALIDLIST = 50;
+const _MAPEMPTY = 51;
 
 Map<int, String> _errorMessages = {
   _SYNTAXERROR: "gcwizard_script_syntax_error",
@@ -104,6 +105,7 @@ Map<int, String> _errorMessages = {
   _UNKNOWNPARAMETER: "gcwizard_script_unknown_parameter",
   _INVALIDALPHABET: "gcwizard_script_invalid_alphabet",
   _INVALIDLIST: "gcwizard_script_invalid_list",
+  _MAPEMPTY: "gcwizard_script_map_empty",
 };
 
 void _resetErrors() {
