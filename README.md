@@ -84,6 +84,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 |---|---|
 | `MAPDRAWPOINT(lat, lon, text)` | Point (filled circle, radius = max(4, STROKE) px), label right of the point |
 | `MAPDRAWLINE(lat1, lon1, lat2, lon2, text, measure)` | Line between two coordinates, label above the middle of the line. `measure` ≠ 0 adds the geodetic length (WGS84) in meters as second label line, e.g. `1234 m` |
+| `MAPDRAWPOLYLINE(list, text, measure)` | Polyline through the coordinates of a list, either flat (`lat1, lon1, lat2, lon2, ...`) or a list of `[lat, lon]` lists; at least 2 points. Label above the middle segment, `measure` ≠ 0 adds the total length in meters |
 | `MAPDRAWCIRCLE(lat, lon, r, text)` | Circle with radius `r` in **meters** (geodetic, FILL is respected), label at the center |
 | `MAPDRAWTEXT(lat, lon, text)` | Text starting at the coordinate |
 | `MAPDRAWCLEAR()` | Clears the virtual map |
@@ -93,7 +94,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 * Every element keeps the `COLOR`, `STROKE` and `FILL` that were set when it was added. After `MAPDRAW` the current style applies again, so further graphic commands draw on top of the map.
 * `SCREEN(...)` clears the virtual map as well.
 * The save icon in the graphics output divider (only shown when the virtual map has elements) exports the virtual map as **JSON**, **GeoJSON**, **KML** or **GPX**. Lines contain their length; in GPX points and texts become waypoints, lines and circles tracks.
-* Errors: no elements → `ERROR: THE MAP IS EMPTY`; no graphic mode → invalid screen mode; zoom outside 0–19 or negative radius → data out of range.
+* Errors: no elements → `ERROR: THE MAP IS EMPTY`; no graphic mode → invalid screen mode; zoom outside 0–19, negative radius or an invalid point list → data out of range; no list for `MAPDRAWPOLYLINE` → no list to work with.
 * Map data © OpenStreetMap contributors; the attribution is shown on the rendered map.
 
 ```
@@ -103,6 +104,14 @@ STROKE(3)
 FILL(0)
 MAPDRAWCIRCLE(52.5163, 13.3777, 500, "Brandenburger Tor")
 MAPDRAWLINE(52.5163, 13.3777, 52.5200, 13.4050, "Unter den Linden", 1)
+DIM ROUTE
+LISTADD(ROUTE, 52.5163)
+LISTADD(ROUTE, 13.3777)
+LISTADD(ROUTE, 52.5145)
+LISTADD(ROUTE, 13.3501)
+LISTADD(ROUTE, 52.5186)
+LISTADD(ROUTE, 13.3762)
+MAPDRAWPOLYLINE(ROUTE, "Runde", 1)
 COLOR(0, 0, 255)
 MAPDRAWPOINT(52.5200, 13.4050, "Final")
 MAPDRAWTEXT(52.5180, 13.3900, "Start hier")
