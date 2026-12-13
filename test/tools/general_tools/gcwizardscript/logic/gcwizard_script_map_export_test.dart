@@ -8,9 +8,9 @@ import 'package:xml/xml.dart';
 
 Future<List<GCWizardScriptMapElement>> _elements() async {
   var output = await GCWizardScriptInterpretScript(
-      'SCREEN(1)\nCOLOR(255, 0, 16)\nSTROKE(3)\nMAPDRAWPOINT(52.5, 13.4, "Final & <Cache>")\n'
+      'SCREEN(1)\nCOLOR(255, 0, 16)\nSTROKE(3)\nMAPDRAWPOINT(52.5, 13.4, "Final & <Cache>", 0)\n'
       'MAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "Weg", 1)\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 100, "Kreis")\n'
-      'MAPDRAWTEXT(52.55, 13.45, "Hier")\nDIM P\nLISTADD(P, 52.0)\nLISTADD(P, 13.0)\nLISTADD(P, 52.0)\nLISTADD(P, 13.01)\n'
+      'MAPDRAWPOINT(52.4, 13.3, "U+1F3C1", 1)\nMAPDRAWTEXT(52.55, 13.45, "Hier")\nDIM P\nLISTADD(P, 52.0)\nLISTADD(P, 13.0)\nLISTADD(P, 52.0)\nLISTADD(P, 13.01)\n'
       'LISTADD(P, 52.01)\nLISTADD(P, 13.01)\nMAPDRAWPOLYLINE(P, "Route", 1)',
       '',
       const LatLng(0.0, 0.0),
@@ -24,7 +24,7 @@ void main() {
     test('JSON', () async {
       var json = jsonDecode(exportGCWizardScriptMap(await _elements(), GCWizardScriptMapExportFormat.JSON));
       var elements = json['mapElements'] as List;
-      expect(elements.map((e) => e['type']).toList(), ['POINT', 'LINE', 'CIRCLE', 'TEXT', 'POLYLINE']);
+      expect(elements.map((e) => e['type']).toList(), ['POINT', 'LINE', 'CIRCLE', 'POINT', 'TEXT', 'POLYLINE']);
       expect(elements[0]['text'], 'Final & <Cache>');
       expect(elements[0]['color'], '#ff0010');
       expect(elements[0]['stroke'], 3.0);
@@ -34,8 +34,11 @@ void main() {
       ]);
       expect(elements[1]['measure'], true);
       expect((elements[1]['length'] as num).round(), 13032);
-      expect((elements[4]['coordinates'] as List).length, 3);
-      expect((elements[4]['length'] as num).round(), 1799);
+      expect((elements[5]['coordinates'] as List).length, 3);
+      expect((elements[5]['length'] as num).round(), 1799);
+      expect(elements[0]['symbol'], false);
+      expect(elements[3]['symbol'], true);
+      expect(elements[3]['text'], '🏁');
       expect(elements[2]['center'], {'lat': 52.5, 'lon': 13.4});
       expect(elements[2]['radius'], 100.0);
       expect(elements[2]['fill'], false);
@@ -45,20 +48,21 @@ void main() {
       var json = jsonDecode(exportGCWizardScriptMap(await _elements(), GCWizardScriptMapExportFormat.GEOJSON));
       expect(json['type'], 'FeatureCollection');
       var features = json['features'] as List;
-      expect(features.map((f) => f['geometry']['type']).toList(), ['Point', 'LineString', 'Polygon', 'Point', 'LineString']);
+      expect(features.map((f) => f['geometry']['type']).toList(), ['Point', 'LineString', 'Polygon', 'Point', 'Point', 'LineString']);
       expect(features[0]['geometry']['coordinates'], [13.4, 52.5]);
       expect(features[0]['properties']['name'], 'Final & <Cache>');
       var ring = features[2]['geometry']['coordinates'][0] as List;
       expect(ring.length, 73);
       expect(ring.first, ring.last);
-      expect(features[3]['properties']['type'], 'TEXT');
+      expect(features[3]['properties']['symbol'], true);
+      expect(features[4]['properties']['type'], 'TEXT');
     });
 
     test('KML', () async {
       var kml = exportGCWizardScriptMap(await _elements(), GCWizardScriptMapExportFormat.KML);
       var document = XmlDocument.parse(kml);
       var placemarks = document.findAllElements('Placemark').toList();
-      expect(placemarks.length, 5);
+      expect(placemarks.length, 6);
       expect(placemarks[0].getElement('name')!.innerText, 'Final & <Cache>');
       expect(placemarks[0].findAllElements('coordinates').first.innerText, '13.4,52.5,0');
       expect(document.findAllElements('LineStyle').first.getElement('color')!.innerText, 'ff1000ff');
@@ -69,7 +73,7 @@ void main() {
       var gpx = exportGCWizardScriptMap(await _elements(), GCWizardScriptMapExportFormat.GPX);
       var document = XmlDocument.parse(gpx);
       var waypoints = document.findAllElements('wpt').toList();
-      expect(waypoints.map((w) => w.getElement('name')!.innerText).toList(), ['Final & <Cache>', 'Hier']);
+      expect(waypoints.map((w) => w.getElement('name')!.innerText).toList(), ['Final & <Cache>', '🏁', 'Hier']);
       expect(waypoints[0].getAttribute('lat'), '52.5');
       var tracks = document.findAllElements('trk').toList();
       expect(tracks.map((t) => t.getElement('name')!.innerText).toList(), ['Weg', 'Kreis', 'Route']);

@@ -9,17 +9,17 @@ Future<GCWizardScriptOutput> _run(String code) {
 void main() {
   group("gcwizard_script.mapdraw.errors:", () {
     List<Map<String, Object?>> _inputsToExpected = [
-      {'code': 'MAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(10)', 'error': 'gcwizard_script_invalidscreen'},
+      {'code': 'MAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(10)', 'error': 'gcwizard_script_invalidscreen'},
       {'code': 'SCREEN(1)\nMAPDRAW(10)', 'error': 'gcwizard_script_map_empty'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(20)', 'error': 'gcwizard_script_data_outofrange'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(-1)', 'error': 'gcwizard_script_data_outofrange'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(10.5)', 'error': 'gcwizard_script_casting_error'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(95.0, 13.4, "")', 'error': 'gcwizard_script_invalid_lat'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 190.0, "")', 'error': 'gcwizard_script_invalid_lon'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT("52.5", 13.4, "")', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(20)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(-1)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(10.5)', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(95.0, 13.4, "", 0)', 'error': 'gcwizard_script_invalid_lat'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 190.0, "", 0)', 'error': 'gcwizard_script_invalid_lon'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT("52.5", 13.4, "", 0)', 'error': 'gcwizard_script_casting_error'},
       {'code': 'SCREEN(1)\nMAPDRAWLINE(52.5, 13.4, 52.6, "")', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
       {'code': 'SCREEN(1)\nMAPDRAWCIRCLE(52.5, 13.4, -10, "")', 'error': 'gcwizard_script_data_outofrange'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "")\nMAPDRAW(10)', 'error': ''},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "", 0)\nMAPDRAW(10)', 'error': ''},
       {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
       {'code': 'SCREEN(1)\nMAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "", "ja")', 'error': 'gcwizard_script_casting_error'},
       {'code': 'SCREEN(1)\nMAPDRAWPOLYLINE(52, "", 0)', 'error': 'gcwizard_script_invalid_list'},
@@ -27,11 +27,14 @@ void main() {
       {'code': 'SCREEN(1)\nDIM P\nLISTADD(P, 52)\nLISTADD(P, 13)\nLISTADD(P, 52)\nMAPDRAWPOLYLINE(P, "", 0)', 'error': 'gcwizard_script_data_outofrange'},
       {'code': 'SCREEN(1)\nDIM P\nLISTADD(P, 52)\nLISTADD(P, 13)\nLISTADD(P, 95)\nLISTADD(P, 13)\nMAPDRAWPOLYLINE(P, "", 0)', 'error': 'gcwizard_script_invalid_lat'},
       {'code': 'SCREEN(1)\nDIM P\nLISTADD(P, 52)\nLISTADD(P, 13)\nLISTADD(P, "x")\nLISTADD(P, 13)\nMAPDRAWPOLYLINE(P, "", 0)', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "U+110000", 1)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "", 1)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "x", "1")', 'error': 'gcwizard_script_casting_error'},
       {'code': 'SCREEN(1)\nMAPDRAWTEXT(52, 13)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
       {'code': 'SCREEN(1)\nMAPDRAWTEXT(52, 13, "Start")\nMAPDRAW(10)', 'error': ''},
       {'code': 'SCREEN(1)\nMAPDRAWCIRCLE(52, 13, 100)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, 4711)\nMAPDRAW(10)', 'error': ''},
-      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "")\nMAPDRAWCLEAR()\nMAPDRAW(10)', 'error': 'gcwizard_script_map_empty'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, 4711, 0)\nMAPDRAW(10)', 'error': ''},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "", 0)\nMAPDRAWCLEAR()\nMAPDRAW(10)', 'error': 'gcwizard_script_map_empty'},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -44,7 +47,7 @@ void main() {
 
   group("gcwizard_script.mapdraw.commands:", () {
     test('point is centered, tiles cover the canvas', () async {
-      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(10)');
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(10)');
       expect(_actual.ErrorMessage, '');
 
       var graphics = _actual.Graphic.graphics;
@@ -82,7 +85,7 @@ void main() {
     });
 
     test('labels are drawn after all elements in the color of the element', () async {
-      var _actual = await _run('SCREEN(1)\nCOLOR(255, 0, 0)\nMAPDRAWPOINT(52.5, 13.4, "Final Cache")\n'
+      var _actual = await _run('SCREEN(1)\nCOLOR(255, 0, 0)\nMAPDRAWPOINT(52.5, 13.4, "Final Cache", 0)\n'
           'COLOR(0, 128, 0)\nMAPDRAWLINE(52.5, 13.4, 52.5, 13.4, "Weg", 0)\nMAPDRAWCIRCLE(52.5, 13.4, 0, "")\nMAPDRAW(10)');
       expect(_actual.ErrorMessage, '');
 
@@ -123,6 +126,21 @@ void main() {
       expect(_actual.Graphic.graphics.where((command) => command.startsWith('TEXT ')).isEmpty, true);
     });
 
+    test('MAPDRAWPOINT with symbol draws the emoji instead of point and label', () async {
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, "U+1F600", 1)\nMAPDRAWPOINT(52.5, 13.4, "🏁", 1)\n'
+          'MAPDRAWPOINT(52.5, 13.4, 128512, 1)\nMAPDRAWPOINT(52.5, 13.4, "u+1f1e9 0x1F1EA", 1)\nMAPDRAW(10)');
+      expect(_actual.ErrorMessage, '');
+
+      var graphics = _actual.Graphic.graphics;
+      expect(graphics.where((command) => command.startsWith('MAPSYMBOL ')).toList(), [
+        'MAPSYMBOL 😀 960.00 540.00 32',
+        'MAPSYMBOL 🏁 960.00 540.00 32',
+        'MAPSYMBOL 😀 960.00 540.00 32',
+        'MAPSYMBOL 🇩🇪 960.00 540.00 32',
+      ]);
+      expect(graphics.where((command) => command.startsWith('CIRCLE ') || command.startsWith('TEXT ')).isEmpty, true);
+    });
+
     test('MAPDRAWTEXT draws only the text', () async {
       var _actual = await _run('SCREEN(1)\nCOLOR(0, 0, 0)\nMAPDRAWTEXT(52.5, 13.4, "Hier ist es")\nMAPDRAW(10)');
       expect(_actual.ErrorMessage, '');
@@ -133,7 +151,7 @@ void main() {
     });
 
     test('MAPDRAWCLEAR removes previous elements', () async {
-      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(10, 10, "")\nMAPDRAWCLEAR()\nMAPDRAWPOINT(52.5, 13.4, "")\nMAPDRAW(10)');
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(10, 10, "", 0)\nMAPDRAWCLEAR()\nMAPDRAWPOINT(52.5, 13.4, "", 0)\nMAPDRAW(10)');
       expect(_actual.ErrorMessage, '');
       var circles = _actual.Graphic.graphics.where((command) => command.startsWith('CIRCLE ')).toList();
       expect(circles, ['CIRCLE 960.00 540.00 4.00']);
