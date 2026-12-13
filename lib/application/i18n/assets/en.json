@@ -2951,6 +2951,7 @@
   "gcwizard_script_unknown_parameter": "ERROR: UNKNOWN PARAMETER VALUE",
   "gcwizard_script_invalid_alphabet": "ERROR: INVALID ALPHABET",
   "gcwizard_script_invalid_list": "ERROR: NO LIST TO WORK WITH",
+  "gcwizard_script_map_empty": "ERROR: THE MAP IS EMPTY",
   "gcwtool_weblink": "Web Link",
   "gcwtool_copyweblink": "Copy Web Link",
   "gcwtool_help": "Help",

@@ -2821,6 +2821,7 @@
   "gcwizard_script_unknown_parameter": "FEHLER: UNBEKANNTER PARAMETER WERT",
   "gcwizard_script_invalid_alphabet": "FEHLER: ALPHABET UNGÜLTIG",
   "gcwizard_script_invalid_list": "FEHLER: KEINE LISTE ZUM ARBEITEN VORHANDEN",
+  "gcwizard_script_map_empty": "FEHLER: DIE KARTE IST LEER",
   "gcwtool_weblink": "Web-Link",
   "gcwtool_copyweblink": "Kopiere Web-Link",
   "gcwtool_help": "Hilfe",

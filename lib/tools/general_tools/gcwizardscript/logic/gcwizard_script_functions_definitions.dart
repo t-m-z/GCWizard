@@ -124,6 +124,7 @@ const List<String> _Functions_7 = [
   'WPTSADD(',
   'WPTSLAT(',
   'WPTSLON(',
+  'MAPDRAW(',
 ];
 const List<String> _Functions_8 = [
   'AVEMARIA(',
@@ -166,6 +167,7 @@ const List<String> _Functions_10 = [
 const List<String> _Functions_11 = [
   'CONVERTBASE(',
   'CONVERTFROM(',
+  'MAPDRAWLINE(',
   'LISTSHUFFLE(',
   'LISTISEMPTY(',
   'WRITETOFILE(',
@@ -173,6 +175,8 @@ const List<String> _Functions_11 = [
 ];
 const List<String> _Functions_12 = [
   'LISTTOSTRING(',
+  'MAPDRAWCLEAR(',
+  'MAPDRAWPOINT(',
   'READFROMFILE(',
   'TEXTANALYSIS(',
   'LISTREMOVEAT(',
@@ -181,6 +185,7 @@ const List<String> _Functions_13 = [
   'BINARYTOFLOAT(',
   'ENCLOSEDAREAS(',
   'FLOATTOBINARY(',
+  'MAPDRAWCIRCLE(',
 ];
 const List<String> _Functions_14 = [
   'LISTISNOTEMPTY(',
@@ -207,6 +212,11 @@ const Map<String, _GCWizardScriptClassFunctionDefinition> _FUNCTIONS = {
   'BOX': _GCWizardScriptClassFunctionDefinition(_box, 4, functionReturn: false),
   'OVAL': _GCWizardScriptClassFunctionDefinition(_oval, 4, functionReturn: false),
   'ANTIALIAS': _GCWizardScriptClassFunctionDefinition(_antialias, 1, functionReturn: false),
+  'MAPDRAWPOINT': _GCWizardScriptClassFunctionDefinition(_mapDrawPoint, 2, functionReturn: false),
+  'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 4, functionReturn: false),
+  'MAPDRAWCIRCLE': _GCWizardScriptClassFunctionDefinition(_mapDrawCircle, 3, functionReturn: false),
+  'MAPDRAW': _GCWizardScriptClassFunctionDefinition(_mapDraw, 1, functionReturn: false),
+  'MAPDRAWCLEAR': _GCWizardScriptClassFunctionDefinition(_mapDrawClear, 0, functionReturn: false),
 
   // waypoints
   'WPTSADD': _GCWizardScriptClassFunctionDefinition(_wptsAdd, 2, functionReturn: false),
