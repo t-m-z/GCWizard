@@ -58,6 +58,10 @@ double _stroke(GCWizardScriptMapElement element) {
   return double.tryParse(element.stroke) ?? 1.0;
 }
 
+bool _isLine(GCWizardScriptMapElement element) {
+  return element.type == GCWizardScriptMapElementType.LINE || element.type == GCWizardScriptMapElementType.POLYLINE;
+}
+
 bool _filled(GCWizardScriptMapElement element) {
   return element.fill != '0';
 }
@@ -70,7 +74,7 @@ List<LatLng> _ring(GCWizardScriptMapElement element) {
 
 /// length of a measured line, e.g. "1234 m"
 String _lengthText(GCWizardScriptMapElement element, String prefix) {
-  if (element.type != GCWizardScriptMapElementType.LINE || !element.measure) return '';
+  if (!_isLine(element) || !element.measure) return '';
   return prefix + element.length.round().toString() + ' m';
 }
 
@@ -98,7 +102,7 @@ String _exportJson(List<GCWizardScriptMapElement> elements) {
         entry['coordinates'] =
             element.coordinates.map((coord) => {'lat': coord.latitude, 'lon': coord.longitude}).toList();
       }
-      if (element.type == GCWizardScriptMapElementType.LINE) {
+      if (_isLine(element)) {
         entry['measure'] = element.measure;
         entry['length'] = element.length;
       }
@@ -129,6 +133,7 @@ String _exportGeoJson(List<GCWizardScriptMapElement> elements) {
         properties['marker-color'] = _htmlColor(element);
         break;
       case GCWizardScriptMapElementType.LINE:
+      case GCWizardScriptMapElementType.POLYLINE:
         geometry = {'type': 'LineString', 'coordinates': element.coordinates.map(position).toList()};
         properties['stroke'] = _htmlColor(element);
         properties['stroke-width'] = _stroke(element);
@@ -185,6 +190,7 @@ String _exportKml(List<GCWizardScriptMapElement> elements) {
         buffer.writeln('      <Point><coordinates>${coordinates([element.coordinates.first])}</coordinates></Point>');
         break;
       case GCWizardScriptMapElementType.LINE:
+      case GCWizardScriptMapElementType.POLYLINE:
         buffer.writeln('      <LineString><coordinates>${coordinates(element.coordinates)}</coordinates></LineString>');
         break;
       case GCWizardScriptMapElementType.CIRCLE:
@@ -218,11 +224,11 @@ String _exportGpx(List<GCWizardScriptMapElement> elements) {
   }
 
   for (var element in elements.where((element) =>
-      element.type == GCWizardScriptMapElementType.LINE || element.type == GCWizardScriptMapElementType.CIRCLE)) {
+      _isLine(element) || element.type == GCWizardScriptMapElementType.CIRCLE)) {
     var coords = element.type == GCWizardScriptMapElementType.CIRCLE ? _ring(element) : element.coordinates;
     buffer.writeln('  <trk>');
     buffer.writeln('    <name>${_xml(element.label)}</name>');
-    if (element.type == GCWizardScriptMapElementType.LINE && element.measure) {
+    if (_isLine(element) && element.measure) {
       buffer.writeln('    <desc>${_lengthText(element, '')}</desc>');
     }
     buffer.writeln('    <type>${_typeName(element)}</type>');

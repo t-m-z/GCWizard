@@ -252,6 +252,56 @@ void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text) {
   _mapAddElement(GCWizardScriptMapElementType.CIRCLE, polygon, _mapToLabel(text), center: center, radius: _radius);
 }
 
+/// MAPDRAWPOLYLINE(list, text, measure)
+/// list: lat1, lon1, lat2, lon2, ... or a list of lists [lat, lon]
+void _mapDrawPolyline(Object? list, Object? text, Object? measure) {
+  if (_isNotAList(list)) {
+    _handleError(_INVALIDLIST);
+    return;
+  }
+  if (_mapIsNotALabel(text) || _mapIsNotANumber(measure)) {
+    _handleError(_INVALIDTYPECAST);
+    return;
+  }
+
+  var values = <Object>[];
+  for (var entry in (list as _GCWList)._contents) {
+    if (entry is _GCWList) {
+      if (entry.length() != 2) {
+        _handleError(_DATAOUTOFRANGE);
+        return;
+      }
+      values.addAll(entry._contents);
+    } else {
+      values.add(entry);
+    }
+  }
+  if (values.length < 4 || values.length.isOdd) {
+    _handleError(_DATAOUTOFRANGE);
+    return;
+  }
+
+  var coordinates = <LatLng>[];
+  for (int i = 0; i < values.length; i += 2) {
+    if (_mapIsNotANumber(values[i]) || _mapIsNotANumber(values[i + 1])) {
+      _handleError(_INVALIDTYPECAST);
+      return;
+    }
+    double lat = _mapToDouble(values[i]);
+    double lon = _mapToDouble(values[i + 1]);
+    if (_mapIsInvalidLatLon(lat, lon)) return;
+    coordinates.add(LatLng(lat, lon));
+  }
+
+  // geodetic length on WGS84
+  double length = 0.0;
+  for (int i = 0; i < coordinates.length - 1; i++) {
+    length += distanceBearing(coordinates[i], coordinates[i + 1], Ellipsoid.WGS84).distance;
+  }
+  _mapAddElement(GCWizardScriptMapElementType.POLYLINE, coordinates, _mapToLabel(text),
+      measure: (measure as num) != 0, length: length);
+}
+
 void _mapDrawText(Object? lat, Object? lon, Object? text) {
   if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
@@ -268,7 +318,8 @@ void _mapDrawText(Object? lat, Object? lon, Object? text) {
 String _mapLabelText(GCWizardScriptMapElement element) {
   var lines = <String>[];
   if (element.label.isNotEmpty) lines.add(element.label);
-  if (element.type == GCWizardScriptMapElementType.LINE && element.measure) {
+  if ((element.type == GCWizardScriptMapElementType.LINE || element.type == GCWizardScriptMapElementType.POLYLINE) &&
+      element.measure) {
     lines.add(element.length.round().toString() + ' m');
   }
   return lines.join('\n');
@@ -404,7 +455,10 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
         commands.add('CIRCLE ' + toCanvas(element.coordinates.first) + ' ' + _mapFormat(radius));
         break;
       case GCWizardScriptMapElementType.LINE:
-        commands.add('LINE ' + toCanvas(element.coordinates[0]) + ' ' + toCanvas(element.coordinates[1]));
+      case GCWizardScriptMapElementType.POLYLINE:
+        for (int i = 0; i < element.coordinates.length - 1; i++) {
+          commands.add('LINE ' + toCanvas(element.coordinates[i]) + ' ' + toCanvas(element.coordinates[i + 1]));
+        }
         break;
       case GCWizardScriptMapElementType.CIRCLE:
         commands.add('FILL ' + element.fill);
@@ -429,13 +483,15 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
         y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
         break;
       case GCWizardScriptMapElementType.LINE: // above the middle of the line
-        x = (_mapLonToPixelX(element.coordinates[0].longitude, zoom) +
-                    _mapLonToPixelX(element.coordinates[1].longitude, zoom)) /
+      case GCWizardScriptMapElementType.POLYLINE: // above the middle of the middle segment
+        var segment = (element.coordinates.length - 2) ~/ 2;
+        x = (_mapLonToPixelX(element.coordinates[segment].longitude, zoom) +
+                    _mapLonToPixelX(element.coordinates[segment + 1].longitude, zoom)) /
                 2 -
             originX +
             3;
-        y = (_mapLatToPixelY(element.coordinates[0].latitude, zoom) +
-                    _mapLatToPixelY(element.coordinates[1].latitude, zoom)) /
+        y = (_mapLatToPixelY(element.coordinates[segment].latitude, zoom) +
+                    _mapLatToPixelY(element.coordinates[segment + 1].latitude, zoom)) /
                 2 -
             originY -
             _MAP_LABEL_SIZE * 1.2 * labelLines -

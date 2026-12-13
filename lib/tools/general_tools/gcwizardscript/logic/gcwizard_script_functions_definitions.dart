@@ -190,6 +190,7 @@ const List<String> _Functions_14 = [
 ];
 const List<String> _Functions_15 = [
   'CENTERTWOPOINTS(',
+  'MAPDRAWPOLYLINE(',
 ];
 const List<String> _Functions_16 = [];
 const List<String> _Functions_17 = [
@@ -213,6 +214,7 @@ const Map<String, _GCWizardScriptClassFunctionDefinition> _FUNCTIONS = {
   'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 6, functionReturn: false),
   'MAPDRAWCIRCLE': _GCWizardScriptClassFunctionDefinition(_mapDrawCircle, 4, functionReturn: false),
   'MAPDRAW': _GCWizardScriptClassFunctionDefinition(_mapDraw, 1, functionReturn: false),
+  'MAPDRAWPOLYLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawPolyline, 3, functionReturn: false),
   'MAPDRAWTEXT': _GCWizardScriptClassFunctionDefinition(_mapDrawText, 3, functionReturn: false),
   'MAPDRAWCLEAR': _GCWizardScriptClassFunctionDefinition(_mapDrawClear, 0, functionReturn: false),
 

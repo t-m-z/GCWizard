@@ -77,7 +77,7 @@ class GraphicState {
   }
 }
 
-enum GCWizardScriptMapElementType { POINT, LINE, CIRCLE, TEXT }
+enum GCWizardScriptMapElementType { POINT, LINE, CIRCLE, TEXT, POLYLINE }
 
 class GCWizardScriptMapElement {
   final GCWizardScriptMapElementType type;
@@ -85,8 +85,8 @@ class GCWizardScriptMapElement {
   final String label; // empty: no label
   final LatLng? center; // only for CIRCLE
   final double radius; // meters, only for CIRCLE
-  final bool measure; // only for LINE: show the length as second label line
-  final double length; // meters, only for LINE
+  final bool measure; // only for LINE and POLYLINE: show the length as second label line
+  final double length; // meters, only for LINE and POLYLINE
   final String color;
   final String stroke;
   final String fill;
