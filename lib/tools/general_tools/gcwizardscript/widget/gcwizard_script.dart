@@ -31,6 +31,7 @@ import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_export_dialog.d
 import 'package:gc_wizard/tools/coords/map_view/logic/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
+import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script_map_export.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_help.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
@@ -253,7 +254,16 @@ class GCWizardScriptState extends State<GCWizardScript> {
       return Column(children: <Widget>[
         GCWTextDivider(
           suppressTopSpace: false,
-            text: i18n(context, 'gcwizard_script_help_graphics'),
+          text: i18n(context, 'gcwizard_script_help_graphics'),
+          trailing: _currentOutput.Graphic.mapElements.isNotEmpty
+              ? GCWIconButton(
+                  icon: Icons.save,
+                  size: IconButtonSize.SMALL,
+                  onPressed: () {
+                    _showMapExportDialog(context, _currentOutput.Graphic.mapElements);
+                  },
+                )
+              : null,
         ),
         GCWDefaultOutput(
           child: (_outGraphicData.isNotEmpty)
@@ -549,6 +559,36 @@ class GCWizardScriptState extends State<GCWizardScript> {
         showSnackBar(i18n(context, 'common_loadfile_exception_nofile'), context);
       }
     });
+  }
+
+  void _showMapExportDialog(BuildContext context, List<GCWizardScriptMapElement> elements) {
+    const formatNames = {
+      GCWizardScriptMapExportFormat.JSON: 'JSON',
+      GCWizardScriptMapExportFormat.GEOJSON: 'GeoJSON',
+      GCWizardScriptMapExportFormat.KML: 'KML',
+      GCWizardScriptMapExportFormat.GPX: 'GPX',
+    };
+
+    showGCWDialog(
+        context,
+        i18n(context, 'common_savefile'),
+        Text(i18n(context, 'coords_export_fileformat')),
+        formatNames.entries
+            .map((format) => GCWDialogButton(
+                  text: format.value,
+                  onPressed: () {
+                    _exportMap(context, elements, format.key);
+                  },
+                ))
+            .toList());
+  }
+
+  void _exportMap(BuildContext context, List<GCWizardScriptMapElement> elements,
+      GCWizardScriptMapExportFormat format) async {
+    var data = exportGCWizardScriptMap(elements, format);
+    var filename = buildFileNameWithDate('map_', null) + '.' + GCWizardScriptMapExportFileExtension[format]!;
+    var value = await saveStringToFile(context, data, filename);
+    if (value) showExportedFileDialog(context);
   }
 
   Future<bool> _exportCoordinates(BuildContext context, List<GCWMapPoint> points) async {
