@@ -83,7 +83,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 | Function | Description |
 |---|---|
 | `MAPDRAWPOINT(lat, lon, text)` | Point (filled circle, radius = max(4, STROKE) px), label right of the point |
-| `MAPDRAWLINE(lat1, lon1, lat2, lon2, text)` | Line between two coordinates, label above the middle of the line |
+| `MAPDRAWLINE(lat1, lon1, lat2, lon2, text, measure)` | Line between two coordinates, label above the middle of the line. `measure` ≠ 0 adds the geodetic length (WGS84) in meters as second label line, e.g. `1234 m` |
 | `MAPDRAWCIRCLE(lat, lon, r, text)` | Circle with radius `r` in **meters** (geodetic, FILL is respected), label at the center |
 | `MAPDRAWTEXT(lat, lon, text)` | Text starting at the coordinate |
 | `MAPDRAWCLEAR()` | Clears the virtual map |
@@ -92,6 +92,7 @@ The graphic functions of the GC Wizard Script can draw on a virtual map. The ele
 * `text` is mandatory; use `""` for no label. Labels have the color of their element and are drawn on top of all elements.
 * Every element keeps the `COLOR`, `STROKE` and `FILL` that were set when it was added. After `MAPDRAW` the current style applies again, so further graphic commands draw on top of the map.
 * `SCREEN(...)` clears the virtual map as well.
+* The save icon in the graphics output divider (only shown when the virtual map has elements) exports the virtual map as **JSON**, **GeoJSON**, **KML** or **GPX**. Lines contain their length; in GPX points and texts become waypoints, lines and circles tracks.
 * Errors: no elements → `ERROR: THE MAP IS EMPTY`; no graphic mode → invalid screen mode; zoom outside 0–19 or negative radius → data out of range.
 * Map data © OpenStreetMap contributors; the attribution is shown on the rendered map.
 
@@ -101,7 +102,7 @@ COLOR(255, 0, 0)
 STROKE(3)
 FILL(0)
 MAPDRAWCIRCLE(52.5163, 13.3777, 500, "Brandenburger Tor")
-MAPDRAWLINE(52.5163, 13.3777, 52.5200, 13.4050, "Unter den Linden")
+MAPDRAWLINE(52.5163, 13.3777, 52.5200, 13.4050, "Unter den Linden", 1)
 COLOR(0, 0, 255)
 MAPDRAWPOINT(52.5200, 13.4050, "Final")
 MAPDRAWTEXT(52.5180, 13.3900, "Start hier")
