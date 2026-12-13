@@ -103,18 +103,20 @@ class GraphicState {
   }
 }
 
-enum GCWizardScriptMapElementType { POINT, LINE, CIRCLE }
+enum GCWizardScriptMapElementType { POINT, LINE, CIRCLE, TEXT }
 
 class GCWizardScriptMapElement {
   final GCWizardScriptMapElementType type;
   final List<LatLng> coordinates;
+  final String label; // empty: no label
+  final LatLng? center; // only for CIRCLE
   final double radius; // meters, only for CIRCLE
   final String color;
   final String stroke;
   final String fill;
 
   GCWizardScriptMapElement(this.type, this.coordinates,
-      {this.radius = 0.0, required this.color, required this.stroke, required this.fill});
+      {this.label = '', this.center, this.radius = 0.0, required this.color, required this.stroke, required this.fill});
 }
 
 class _GCWizardScriptClassFunctionDefinition {
