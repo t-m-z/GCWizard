@@ -182,11 +182,13 @@ bool _mapIsInvalidLatLon(double lat, double lon) {
 }
 
 void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, String label,
-    {LatLng? center, double radius = 0.0}) {
+    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0}) {
   _state.graficOutput.mapElements.add(GCWizardScriptMapElement(type, coordinates,
       label: label,
       center: center,
       radius: radius,
+      measure: measure,
+      length: length,
       color: _state.graficOutput.currentColor,
       stroke: _state.graficOutput.currentStroke,
       fill: _state.graficOutput.currentFill));
@@ -204,12 +206,13 @@ void _mapDrawPoint(Object? lat, Object? lon, Object? text) {
   _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], _mapToLabel(text));
 }
 
-void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text) {
+void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure) {
   if (_mapIsNotANumber(lat1) ||
       _mapIsNotANumber(lon1) ||
       _mapIsNotANumber(lat2) ||
       _mapIsNotANumber(lon2) ||
-      _mapIsNotALabel(text)) {
+      _mapIsNotALabel(text) ||
+      _mapIsNotANumber(measure)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -219,7 +222,11 @@ void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object
   double _lon2 = _mapToDouble(lon2);
   if (_mapIsInvalidLatLon(_lat1, _lon1) || _mapIsInvalidLatLon(_lat2, _lon2)) return;
 
-  _mapAddElement(GCWizardScriptMapElementType.LINE, [LatLng(_lat1, _lon1), LatLng(_lat2, _lon2)], _mapToLabel(text));
+  // geodetic length on WGS84
+  double length =
+      distanceBearing(LatLng(_lat1, _lon1), LatLng(_lat2, _lon2), Ellipsoid.WGS84).distance;
+  _mapAddElement(GCWizardScriptMapElementType.LINE, [LatLng(_lat1, _lon1), LatLng(_lat2, _lon2)], _mapToLabel(text),
+      measure: (measure as num) != 0, length: length);
 }
 
 void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text) {
@@ -255,6 +262,16 @@ void _mapDrawText(Object? lat, Object? lon, Object? text) {
   if (_mapIsInvalidLatLon(_lat, _lon)) return;
 
   _mapAddElement(GCWizardScriptMapElementType.TEXT, [LatLng(_lat, _lon)], _mapToLabel(text));
+}
+
+/// label text of a map element; a measured line gets its length in meters as (second) line
+String _mapLabelText(GCWizardScriptMapElement element) {
+  var lines = <String>[];
+  if (element.label.isNotEmpty) lines.add(element.label);
+  if (element.type == GCWizardScriptMapElementType.LINE && element.measure) {
+    lines.add(element.length.round().toString() + ' m');
+  }
+  return lines.join('\n');
 }
 
 /// clears the virtual map (the drawing style and the graphic canvas are not changed)
@@ -400,7 +417,9 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
 
   // labels are drawn after all elements, so they are not covered by other elements
   for (var element in graphic.mapElements) {
-    if (element.label.isEmpty) continue;
+    var labelText = _mapLabelText(element);
+    if (labelText.isEmpty) continue;
+    var labelLines = '\n'.allMatches(labelText).length + 1;
 
     double x, y;
     switch (element.type) {
@@ -419,7 +438,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
                     _mapLatToPixelY(element.coordinates[1].latitude, zoom)) /
                 2 -
             originY -
-            _MAP_LABEL_SIZE -
+            _MAP_LABEL_SIZE * 1.2 * labelLines -
             3;
         break;
       case GCWizardScriptMapElementType.TEXT: // starts at the coordinate, vertically centered
@@ -433,7 +452,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
     }
     commands.add('COLOR ' + element.color);
     commands.add('TEXT ' +
-        element.label.replaceAll(' ', '⟳') +
+        labelText.replaceAll(' ', '⟳') +
         ' ' +
         _mapFormat(x) +
         ' ' +
