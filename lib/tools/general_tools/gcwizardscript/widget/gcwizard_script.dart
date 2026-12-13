@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'dart:ui';
 
 import 'package:code_text_field/code_text_field.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -35,6 +36,7 @@ import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/file_widget_utils.dart';
+import 'package:http/http.dart' as http;
 
 class GCWizardScript extends StatefulWidget {
   const GCWizardScript({Key? key}) : super(key: key);
@@ -609,6 +611,10 @@ class GCWizardScriptState extends State<GCWizardScript> {
       ..strokeWidth = pointsize.toDouble();
 
     canvas.drawRect(Rect.fromLTWH(0, 0, imageWidth, imageHeight), paint);
+
+    // load all OSM tiles needed by MAPDRAW before drawing (in parallel)
+    Map<String, ui.Image?> mapTiles = await _loadMapTiles(graphic.graphics);
+
     for (String command in graphic.graphics) {
       graphicCommand = command.split(' ');
       switch (graphicCommand[0]) {
@@ -705,6 +711,25 @@ class GCWizardScriptState extends State<GCWizardScript> {
         case 'STROKE':
           paint.strokeWidth = double.parse(graphicCommand[1]);
           break;
+        case 'MAPTILE': // MAPTILE Z X Y CANVASX CANVASY
+          var tileOffset = Offset(double.parse(graphicCommand[4]), double.parse(graphicCommand[5]));
+          var tile = mapTiles[_mapTileKey(graphicCommand)];
+          if (tile != null) {
+            canvas.drawImage(tile, tileOffset, Paint()..filterQuality = FilterQuality.medium);
+          } else {
+            canvas.drawRect(tileOffset & const Size(256, 256), Paint()..color = const Color(0xFFE0E0E0));
+          }
+          break;
+        case 'POLYGON': // POLYGON X1 Y1 X2 Y2 ...
+          var polygonPoints = <Offset>[];
+          for (int i = 1; i + 1 < graphicCommand.length; i += 2) {
+            polygonPoints.add(Offset(double.parse(graphicCommand[i]), double.parse(graphicCommand[i + 1])));
+          }
+          canvas.drawPath(Path()..addPolygon(polygonPoints, true), paint);
+          break;
+        case 'MAPATTRIBUTION':
+          _drawMapAttribution(canvas, imageWidth, imageHeight);
+          break;
       }
     }
 
@@ -714,6 +739,59 @@ class GCWizardScriptState extends State<GCWizardScript> {
       throw Exception('Image data not created.');
     }
     return trimNullBytes(data.buffer.asUint8List());
+  }
+
+  // OSM tiles are kept for the lifetime of the app to avoid loading them again on every script run
+  static final Map<String, ui.Image> _mapTileCache = {};
+  static const int _MAP_TILE_CACHE_SIZE = 256;
+
+  String _mapTileKey(List<String> graphicCommand) {
+    return graphicCommand[1] + '/' + graphicCommand[2] + '/' + graphicCommand[3];
+  }
+
+  Future<Map<String, ui.Image?>> _loadMapTiles(List<String> graphics) async {
+    var keys = <String>{};
+    for (String command in graphics) {
+      if (command.startsWith('MAPTILE ')) keys.add(_mapTileKey(command.split(' ')));
+    }
+
+    var tiles = <String, ui.Image?>{};
+    await Future.wait(keys.map((key) async {
+      tiles[key] = _mapTileCache[key] ?? await _loadMapTile(key);
+    }));
+    return tiles;
+  }
+
+  Future<ui.Image?> _loadMapTile(String key) async {
+    try {
+      var uri = Uri.parse('https://tile.openstreetmap.org/' + key + '.png');
+      // OSM tile usage policy requires an identifying user agent (browsers set their own one)
+      var response = await http.get(uri, headers: kIsWeb ? null : {'User-Agent': 'GC Wizard'});
+      if (response.statusCode != 200) return null;
+
+      var codec = await ui.instantiateImageCodec(response.bodyBytes);
+      var frame = await codec.getNextFrame();
+
+      if (_mapTileCache.length >= _MAP_TILE_CACHE_SIZE) _mapTileCache.remove(_mapTileCache.keys.first);
+      _mapTileCache[key] = frame.image;
+      return frame.image;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  void _drawMapAttribution(Canvas canvas, double imageWidth, double imageHeight) {
+    final paragraphBuilder = ui.ParagraphBuilder(ui.ParagraphStyle(textDirection: ui.TextDirection.ltr))
+      ..pushStyle(ui.TextStyle(color: Colors.black, fontSize: 12))
+      ..addText('© OpenStreetMap contributors');
+    final paragraph = paragraphBuilder.build();
+    paragraph.layout(const ui.ParagraphConstraints(width: 300));
+
+    var width = paragraph.maxIntrinsicWidth + 8;
+    var height = paragraph.height + 4;
+    canvas.drawRect(Rect.fromLTWH(imageWidth - width, imageHeight - height, width, height),
+        Paint()..color = const Color(0xB3FFFFFF));
+    canvas.drawParagraph(paragraph, Offset(imageWidth - width + 4, imageHeight - height + 2));
   }
 
   Map<String, TextStyle> _buildHiglightMap() {

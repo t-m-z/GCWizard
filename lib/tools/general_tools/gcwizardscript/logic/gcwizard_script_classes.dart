@@ -60,6 +60,35 @@ class GraphicState {
   int GCWizardSCriptScreenHeight = 0;
   int GCWizardSCriptScreenColors = 0;
   bool graphic = false;
+
+  // virtual map (MAPDRAWPOINT, MAPDRAWLINE, MAPDRAWCIRCLE, MAPDRAW)
+  List<GCWizardScriptMapElement> mapElements = [];
+
+  // current drawing style, tracked to give every map element the style that was active when it was created
+  String currentColor = '255 255 255';
+  String currentStroke = '1';
+  String currentFill = '1';
+
+  void resetMap() {
+    mapElements = [];
+    currentColor = '255 255 255';
+    currentStroke = '1';
+    currentFill = '1';
+  }
+}
+
+enum GCWizardScriptMapElementType { POINT, LINE, CIRCLE }
+
+class GCWizardScriptMapElement {
+  final GCWizardScriptMapElementType type;
+  final List<LatLng> coordinates;
+  final double radius; // meters, only for CIRCLE
+  final String color;
+  final String stroke;
+  final String fill;
+
+  GCWizardScriptMapElement(this.type, this.coordinates,
+      {this.radius = 0.0, required this.color, required this.stroke, required this.fill});
 }
 
 class _GCWizardScriptClassFunctionDefinition {

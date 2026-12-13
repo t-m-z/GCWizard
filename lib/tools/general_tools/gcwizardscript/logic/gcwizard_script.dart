@@ -1454,12 +1454,14 @@ class _GCWizardSCriptInterpreter {
             state.graficOutput.GCWizardScriptScreenMode =
                 GCWizardSCript_SCREENMODE.TEXT;
             state.graficOutput.graphics = [];
+            state.graficOutput.resetMap();
             state.graficOutput.graphic = false;
             break;
           case 1:
             state.graficOutput.GCWizardScriptScreenMode =
                 GCWizardSCript_SCREENMODE.GRAPHIC;
             state.graficOutput.graphics = [];
+            state.graficOutput.resetMap();
             state.graficOutput.graphic = true;
             state.graficOutput.GCWizardSCriptScreenWidth =
                 SCREEN_MODES[double.parse(state.token).toInt()]![
@@ -1475,6 +1477,7 @@ class _GCWizardSCriptInterpreter {
             state.graficOutput.GCWizardScriptScreenMode =
                 GCWizardSCript_SCREENMODE.TEXTGRAPHIC;
             state.graficOutput.graphics = [];
+            state.graficOutput.resetMap();
             state.graficOutput.graphic = true;
             state.graficOutput.GCWizardSCriptScreenWidth =
                 SCREEN_MODES[double.parse(state.token).toInt()]![

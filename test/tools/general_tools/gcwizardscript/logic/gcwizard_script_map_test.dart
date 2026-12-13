@@ -1,0 +1,80 @@
+import "package:flutter_test/flutter_test.dart";
+import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
+import 'package:latlong2/latlong.dart';
+
+Future<GCWizardScriptOutput> _run(String code) {
+  return GCWizardScriptInterpretScript(code, '', const LatLng(0.0, 0.0), null);
+}
+
+void main() {
+  group("gcwizard_script.mapdraw.errors:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'code': 'MAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(10)', 'error': 'gcwizard_script_invalidscreen'},
+      {'code': 'SCREEN(1)\nMAPDRAW(10)', 'error': 'gcwizard_script_map_empty'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(20)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(-1)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(10.5)', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(95.0, 13.4)', 'error': 'gcwizard_script_invalid_lat'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52.5, 190.0)', 'error': 'gcwizard_script_invalid_lon'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT("52.5", 13.4)', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWLINE(52.5, 13.4, 52.6)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
+      {'code': 'SCREEN(1)\nMAPDRAWCIRCLE(52.5, 13.4, -10)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13)\nMAPDRAW(10)', 'error': ''},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13)\nMAPDRAWCLEAR()\nMAPDRAW(10)', 'error': 'gcwizard_script_map_empty'},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('code: ${elem['code']}', () async {
+        var _actual = await _run(elem['code'] as String);
+        expect(_actual.ErrorMessage, elem['error']);
+      });
+    }
+  });
+
+  group("gcwizard_script.mapdraw.commands:", () {
+    test('point is centered, tiles cover the canvas', () async {
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(10)');
+      expect(_actual.ErrorMessage, '');
+
+      var graphics = _actual.Graphic.graphics;
+      var tiles = graphics.where((command) => command.startsWith('MAPTILE ')).toList();
+      expect(tiles.length, 48); // 8 x 6 tiles for 1920 x 1080
+      expect(tiles.first, 'MAPTILE 10 546 333 -93.58 -207.41');
+      expect(graphics.contains('CIRCLE 960.00 540.00 4.00'), true);
+      expect(graphics.contains('MAPATTRIBUTION'), true);
+      // tiles are drawn before the elements
+      expect(graphics.lastIndexOf(tiles.last) < graphics.indexOf('CIRCLE 960.00 540.00 4.00'), true);
+    });
+
+    test('line with automatic zoom', () async {
+      var _actual = await _run('SCREEN(1)\nMAPDRAWLINE(52.5, 13.4, 52.6, 13.5)\nMAPDRAW(0)');
+      expect(_actual.ErrorMessage, '');
+
+      var graphics = _actual.Graphic.graphics;
+      expect(graphics.firstWhere((command) => command.startsWith('MAPTILE ')).split(' ')[1], '13');
+      expect(graphics.contains('LINE 668.73 1019.01 1251.27 60.99'), true);
+    });
+
+    test('circle is drawn as polygon with the current style', () async {
+      var _actual = await _run('SCREEN(1)\nCOLOR(255, 0, 0)\nSTROKE(3)\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 1000)\nCOLOR(0, 0, 255)\nMAPDRAW(0)');
+      expect(_actual.ErrorMessage, '');
+
+      var graphics = _actual.Graphic.graphics;
+      expect(graphics.firstWhere((command) => command.startsWith('MAPTILE ')).split(' ')[1], '15');
+
+      var polygonIndex = graphics.indexWhere((command) => command.startsWith('POLYGON '));
+      expect(graphics[polygonIndex].split(' ').length, 1 + 2 * 72);
+      expect(graphics.sublist(polygonIndex - 3, polygonIndex), ['COLOR 255 0 0', 'STROKE 3', 'FILL 0']);
+
+      // current style is restored after the map
+      expect(graphics.sublist(graphics.length - 3), ['COLOR 0 0 255', 'STROKE 3', 'FILL 0']);
+    });
+
+    test('MAPDRAWCLEAR removes previous elements', () async {
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(10, 10)\nMAPDRAWCLEAR()\nMAPDRAWPOINT(52.5, 13.4)\nMAPDRAW(10)');
+      expect(_actual.ErrorMessage, '');
+      var circles = _actual.Graphic.graphics.where((command) => command.startsWith('CIRCLE ')).toList();
+      expect(circles, ['CIRCLE 960.00 540.00 4.00']);
+    });
+  });
+}
