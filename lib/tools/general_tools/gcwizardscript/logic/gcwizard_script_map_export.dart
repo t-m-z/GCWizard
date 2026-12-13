@@ -102,6 +102,7 @@ String _exportJson(List<GCWizardScriptMapElement> elements) {
         entry['coordinates'] =
             element.coordinates.map((coord) => {'lat': coord.latitude, 'lon': coord.longitude}).toList();
       }
+      if (element.type == GCWizardScriptMapElementType.POINT) entry['symbol'] = element.symbol;
       if (_isLine(element)) {
         entry['measure'] = element.measure;
         entry['length'] = element.length;
@@ -131,6 +132,7 @@ String _exportGeoJson(List<GCWizardScriptMapElement> elements) {
       case GCWizardScriptMapElementType.TEXT:
         geometry = {'type': 'Point', 'coordinates': position(element.coordinates.first)};
         properties['marker-color'] = _htmlColor(element);
+        if (element.symbol) properties['symbol'] = true;
         break;
       case GCWizardScriptMapElementType.LINE:
       case GCWizardScriptMapElementType.POLYLINE:

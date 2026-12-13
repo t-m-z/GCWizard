@@ -152,6 +152,7 @@ const double _MAP_MAX_LATITUDE = 85.0511287798;
 const int _MAP_CIRCLE_SEGMENTS = 72;
 const double _MAP_POINT_MIN_RADIUS = 4.0;
 const int _MAP_LABEL_SIZE = 16;
+const int _MAP_SYMBOL_SIZE = 32;
 
 bool _mapIsNotANumber(Object? value) {
   return value is! num;
@@ -182,20 +183,50 @@ bool _mapIsInvalidLatLon(double lat, double lon) {
 }
 
 void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, String label,
-    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0}) {
+    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0, bool symbol = false}) {
   _state.graficOutput.mapElements.add(GCWizardScriptMapElement(type, coordinates,
       label: label,
       center: center,
       radius: radius,
       measure: measure,
       length: length,
+      symbol: symbol,
       color: _state.graficOutput.currentColor,
       stroke: _state.graficOutput.currentStroke,
       fill: _state.graficOutput.currentFill));
 }
 
-void _mapDrawPoint(Object? lat, Object? lon, Object? text) {
-  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text)) {
+final RegExp _MAP_CODEPOINT = RegExp(r'^(U\+|0X)([0-9A-F]{1,6})$', caseSensitive: false);
+
+/// Interprets the text of a symbol as unicode:
+/// - a number is a (decimal) code point, e.g. 128512
+/// - code points as U+1F600 or 0x1F600, several separated by blanks (e.g. flags: U+1F1E9 U+1F1EA)
+/// - any other text is used as it is (e.g. the emoji itself)
+/// Returns null for invalid code points.
+String? _mapSymbolText(Object? text) {
+  List<int> codePoints = [];
+  if (text is num) {
+    if (text is! int) return null;
+    codePoints.add(text);
+  } else {
+    var tokens = text.toString().trim().split(RegExp(r'\s+'));
+    if (tokens.isNotEmpty && tokens.every((token) => _MAP_CODEPOINT.hasMatch(token))) {
+      for (var token in tokens) {
+        codePoints.add(int.parse(_MAP_CODEPOINT.firstMatch(token)!.group(2)!, radix: 16));
+      }
+    } else {
+      return text.toString();
+    }
+  }
+
+  for (var codePoint in codePoints) {
+    if (codePoint <= 0 || codePoint > 0x10FFFF || (codePoint >= 0xD800 && codePoint <= 0xDFFF)) return null;
+  }
+  return String.fromCharCodes(codePoints);
+}
+
+void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol) {
+  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text) || _mapIsNotANumber(symbol)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -203,7 +234,16 @@ void _mapDrawPoint(Object? lat, Object? lon, Object? text) {
   double _lon = _mapToDouble(lon);
   if (_mapIsInvalidLatLon(_lat, _lon)) return;
 
-  _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], _mapToLabel(text));
+  if ((symbol as num) == 1) {
+    var symbolText = _mapSymbolText(text);
+    if (symbolText == null || symbolText.isEmpty) {
+      _handleError(_DATAOUTOFRANGE);
+      return;
+    }
+    _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], symbolText, symbol: true);
+  } else {
+    _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], _mapToLabel(text));
+  }
 }
 
 void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure) {
@@ -450,6 +490,16 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
     commands.add('STROKE ' + element.stroke);
     switch (element.type) {
       case GCWizardScriptMapElementType.POINT:
+        if (element.symbol) {
+          // MAPSYMBOL text x y size: text centered at x, y
+          commands.add('MAPSYMBOL ' +
+              element.label.replaceAll(' ', '⟳') +
+              ' ' +
+              toCanvas(element.coordinates.first) +
+              ' ' +
+              _MAP_SYMBOL_SIZE.toString());
+          break;
+        }
         commands.add('FILL 1');
         double radius = max(_MAP_POINT_MIN_RADIUS, double.tryParse(element.stroke) ?? 1.0);
         commands.add('CIRCLE ' + toCanvas(element.coordinates.first) + ' ' + _mapFormat(radius));
@@ -471,6 +521,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
 
   // labels are drawn after all elements, so they are not covered by other elements
   for (var element in graphic.mapElements) {
+    if (element.symbol) continue; // the label is the symbol itself
     var labelText = _mapLabelText(element);
     if (labelText.isEmpty) continue;
     var labelLines = '\n'.allMatches(labelText).length + 1;

@@ -875,6 +875,17 @@ class GCWizardScriptState extends State<GCWizardScript> {
           }
           canvas.drawPath(Path()..addPolygon(polygonPoints, true), paint);
           break;
+        case 'MAPSYMBOL': // MAPSYMBOL T X Y S: symbol (emoji) centered at X, Y
+          final symbolBuilder = ui.ParagraphBuilder(ui.ParagraphStyle(textDirection: ui.TextDirection.ltr))
+            ..pushStyle(ui.TextStyle(color: paint.color, fontSize: double.parse(graphicCommand[4])))
+            ..addText(graphicCommand[1].replaceAll('⟳', ' '));
+          final symbolParagraph = symbolBuilder.build();
+          symbolParagraph.layout(const ui.ParagraphConstraints(width: 300));
+          canvas.drawParagraph(
+              symbolParagraph,
+              Offset(double.parse(graphicCommand[2]) - symbolParagraph.maxIntrinsicWidth / 2,
+                  double.parse(graphicCommand[3]) - symbolParagraph.height / 2));
+          break;
         case 'MAPATTRIBUTION':
           _drawMapAttribution(canvas, imageWidth, imageHeight);
           break;
