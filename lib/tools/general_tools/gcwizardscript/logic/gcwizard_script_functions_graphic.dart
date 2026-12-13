@@ -151,6 +151,7 @@ const int _MAP_MAX_ZOOM = 19;
 const double _MAP_MAX_LATITUDE = 85.0511287798;
 const int _MAP_CIRCLE_SEGMENTS = 72;
 const double _MAP_POINT_MIN_RADIUS = 4.0;
+const int _MAP_LABEL_SIZE = 16;
 
 bool _mapIsNotANumber(Object? value) {
   return value is! num;
@@ -158,6 +159,14 @@ bool _mapIsNotANumber(Object? value) {
 
 double _mapToDouble(Object? value) {
   return (value as num).toDouble();
+}
+
+bool _mapIsNotALabel(Object? value) {
+  return value is! String && value is! num;
+}
+
+String _mapToLabel(Object? value) {
+  return value.toString();
 }
 
 bool _mapIsInvalidLatLon(double lat, double lon) {
@@ -172,16 +181,19 @@ bool _mapIsInvalidLatLon(double lat, double lon) {
   return false;
 }
 
-void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, {double radius = 0.0}) {
+void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, String label,
+    {LatLng? center, double radius = 0.0}) {
   _state.graficOutput.mapElements.add(GCWizardScriptMapElement(type, coordinates,
+      label: label,
+      center: center,
       radius: radius,
       color: _state.graficOutput.currentColor,
       stroke: _state.graficOutput.currentStroke,
       fill: _state.graficOutput.currentFill));
 }
 
-void _mapDrawPoint(Object? lat, Object? lon) {
-  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon)) {
+void _mapDrawPoint(Object? lat, Object? lon, Object? text) {
+  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -189,11 +201,15 @@ void _mapDrawPoint(Object? lat, Object? lon) {
   double _lon = _mapToDouble(lon);
   if (_mapIsInvalidLatLon(_lat, _lon)) return;
 
-  _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)]);
+  _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], _mapToLabel(text));
 }
 
-void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2) {
-  if (_mapIsNotANumber(lat1) || _mapIsNotANumber(lon1) || _mapIsNotANumber(lat2) || _mapIsNotANumber(lon2)) {
+void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text) {
+  if (_mapIsNotANumber(lat1) ||
+      _mapIsNotANumber(lon1) ||
+      _mapIsNotANumber(lat2) ||
+      _mapIsNotANumber(lon2) ||
+      _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -203,11 +219,11 @@ void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2) {
   double _lon2 = _mapToDouble(lon2);
   if (_mapIsInvalidLatLon(_lat1, _lon1) || _mapIsInvalidLatLon(_lat2, _lon2)) return;
 
-  _mapAddElement(GCWizardScriptMapElementType.LINE, [LatLng(_lat1, _lon1), LatLng(_lat2, _lon2)]);
+  _mapAddElement(GCWizardScriptMapElementType.LINE, [LatLng(_lat1, _lon1), LatLng(_lat2, _lon2)], _mapToLabel(text));
 }
 
-void _mapDrawCircle(Object? lat, Object? lon, Object? radius) {
-  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotANumber(radius)) {
+void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text) {
+  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotANumber(radius) || _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -226,7 +242,19 @@ void _mapDrawCircle(Object? lat, Object? lon, Object? radius) {
   for (int i = 0; i < _MAP_CIRCLE_SEGMENTS; i++) {
     polygon.add(projection(center, 360.0 / _MAP_CIRCLE_SEGMENTS * i, _radius, Ellipsoid.WGS84));
   }
-  _mapAddElement(GCWizardScriptMapElementType.CIRCLE, polygon, radius: _radius);
+  _mapAddElement(GCWizardScriptMapElementType.CIRCLE, polygon, _mapToLabel(text), center: center, radius: _radius);
+}
+
+void _mapDrawText(Object? lat, Object? lon, Object? text) {
+  if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text)) {
+    _handleError(_INVALIDTYPECAST);
+    return;
+  }
+  double _lat = _mapToDouble(lat);
+  double _lon = _mapToDouble(lon);
+  if (_mapIsInvalidLatLon(_lat, _lon)) return;
+
+  _mapAddElement(GCWizardScriptMapElementType.TEXT, [LatLng(_lat, _lon)], _mapToLabel(text));
 }
 
 /// clears the virtual map (the drawing style and the graphic canvas are not changed)
@@ -365,7 +393,53 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
         commands.add('FILL ' + element.fill);
         commands.add('POLYGON ' + element.coordinates.map(toCanvas).join(' '));
         break;
+      case GCWizardScriptMapElementType.TEXT: // only a label, drawn below
+        break;
     }
+  }
+
+  // labels are drawn after all elements, so they are not covered by other elements
+  for (var element in graphic.mapElements) {
+    if (element.label.isEmpty) continue;
+
+    double x, y;
+    switch (element.type) {
+      case GCWizardScriptMapElementType.POINT: // right of the point
+        double radius = max(_MAP_POINT_MIN_RADIUS, double.tryParse(element.stroke) ?? 1.0);
+        x = _mapLonToPixelX(element.coordinates.first.longitude, zoom) - originX + radius + 3;
+        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        break;
+      case GCWizardScriptMapElementType.LINE: // above the middle of the line
+        x = (_mapLonToPixelX(element.coordinates[0].longitude, zoom) +
+                    _mapLonToPixelX(element.coordinates[1].longitude, zoom)) /
+                2 -
+            originX +
+            3;
+        y = (_mapLatToPixelY(element.coordinates[0].latitude, zoom) +
+                    _mapLatToPixelY(element.coordinates[1].latitude, zoom)) /
+                2 -
+            originY -
+            _MAP_LABEL_SIZE -
+            3;
+        break;
+      case GCWizardScriptMapElementType.TEXT: // starts at the coordinate, vertically centered
+        x = _mapLonToPixelX(element.coordinates.first.longitude, zoom) - originX;
+        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        break;
+      case GCWizardScriptMapElementType.CIRCLE: // at the center of the circle
+        x = _mapLonToPixelX(element.center!.longitude, zoom) - originX + 3;
+        y = _mapLatToPixelY(element.center!.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        break;
+    }
+    commands.add('COLOR ' + element.color);
+    commands.add('TEXT ' +
+        element.label.replaceAll(' ', '⟳') +
+        ' ' +
+        _mapFormat(x) +
+        ' ' +
+        _mapFormat(y) +
+        ' ' +
+        _MAP_LABEL_SIZE.toString());
   }
 
   // required attribution for OSM tiles
