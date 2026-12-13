@@ -34,6 +34,8 @@ class _NightlyState extends State<Nightly> {
           data: [
             [i18n(context, 'scienceandtechnology_selection_title'), 'UTCI\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'WBGT\nApparent temperature'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'Ballistics iaw Stokes'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'Celestial Navigation'],
             ],
           flexValues: [3, 7],),
         const GCWTextDivider(text: 'Long Term Previews'),

@@ -406,6 +406,7 @@ import 'package:gc_wizard/tools/science_and_technology/beaufort/widget/beaufort.
 import 'package:gc_wizard/tools/science_and_technology/binary/widget/binary.dart';
 import 'package:gc_wizard/tools/science_and_technology/bingo_calls/widget/bingo_calls.dart';
 import 'package:gc_wizard/tools/science_and_technology/blood_alcohol_content/widget/blood_alcohol_content.dart';
+import 'package:gc_wizard/tools/science_and_technology/celestial_navigation/widget/celestial_navigation.dart';
 import 'package:gc_wizard/tools/science_and_technology/checkdigits/widget/checkdigits_creditcard.dart';
 import 'package:gc_wizard/tools/science_and_technology/checkdigits/widget/checkdigits_de_taxid.dart';
 import 'package:gc_wizard/tools/science_and_technology/checkdigits/widget/checkdigits_ean.dart';
@@ -883,6 +884,13 @@ void initializeRegistry(BuildContext context) {
         id: 'ccitt_selection',
         categories: const [ToolCategory.CRYPTOGRAPHY],
         searchKeys: const []),
+    GCWTool(
+      tool: const CelestialNavigation(),
+      id: 'celestial_navigation',
+      categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
+      searchKeys: const ['celestial_navigation'],
+      licenses: const [],
+    ),
     GCWTool(tool: const Chao(), id: 'chao', categories: const [
       ToolCategory.CRYPTOGRAPHY
     ], searchKeys: const [

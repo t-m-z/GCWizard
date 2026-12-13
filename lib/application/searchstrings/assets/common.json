@@ -87,6 +87,7 @@
   "ccitt_4": "ccitt4 ita4",
   "ccitt_5": "ccitt5 ia5 iso646 itut50",
   "ccitt_ccir_476": "ccir476 amtor sitor navtex",
+  "celestial_navigation": "marcqsainthilaire",
   "changelog": "changelog",
   "chao": "chao john francis byrne",
   "checkdigits": "",

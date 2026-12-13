@@ -103,7 +103,17 @@ class BallisticsState extends State<Ballistics> {
             cw: _currentInputDrag,
             rho: _currentInputDensity,
             dataMode: _currentInputBallisticsDataMode);
-    }
+      case AIR_RESISTANCE.STOKES:
+        output = calculateBallisticsStokes(
+            V0: _currentInputVelocity,
+            Winkel: _currentInputAngle,
+            g: _currentInputAcceleration,
+            startHeight: _currentInputHeight,
+            Masse: _currentInputMass,
+            a: _currentInputDiameter,
+            cw: _currentInputDrag,
+            rho: _currentInputDensity,
+            dataMode: _currentInputBallisticsDataMode);}
 
     _outputAngleValue =
         _currentOutputAngleUnit.value.fromReference(output.Angle) /
