@@ -9,7 +9,7 @@ import 'package:xml/xml.dart';
 Future<List<GCWizardScriptMapElement>> _elements() async {
   var output = await GCWizardScriptInterpretScript(
       'SCREEN(1)\nCOLOR(255, 0, 16)\nSTROKE(3)\nMAPDRAWPOINT(52.5, 13.4, "Final & <Cache>")\n'
-      'MAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "Weg")\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 100, "Kreis")\n'
+      'MAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "Weg", 1)\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 100, "Kreis")\n'
       'MAPDRAWTEXT(52.55, 13.45, "Hier")',
       '',
       const LatLng(0.0, 0.0),
@@ -31,6 +31,8 @@ void main() {
         {'lat': 52.5, 'lon': 13.4},
         {'lat': 52.6, 'lon': 13.5}
       ]);
+      expect(elements[1]['measure'], true);
+      expect((elements[1]['length'] as num).round(), 13032);
       expect(elements[2]['center'], {'lat': 52.5, 'lon': 13.4});
       expect(elements[2]['radius'], 100.0);
       expect(elements[2]['fill'], false);
@@ -69,6 +71,7 @@ void main() {
       var tracks = document.findAllElements('trk').toList();
       expect(tracks.map((t) => t.getElement('name')!.innerText).toList(), ['Weg', 'Kreis']);
       expect(tracks[0].findAllElements('trkpt').length, 2);
+      expect(tracks[0].getElement('desc')!.innerText, '13032 m');
       expect(tracks[1].findAllElements('trkpt').length, 73);
     });
   });

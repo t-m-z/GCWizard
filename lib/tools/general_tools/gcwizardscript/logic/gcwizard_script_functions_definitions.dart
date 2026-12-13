@@ -210,7 +210,7 @@ const Map<String, _GCWizardScriptClassFunctionDefinition> _FUNCTIONS = {
   'OVAL': _GCWizardScriptClassFunctionDefinition(_oval, 4, functionReturn: false),
   'ANTIALIAS': _GCWizardScriptClassFunctionDefinition(_antialias, 1, functionReturn: false),
   'MAPDRAWPOINT': _GCWizardScriptClassFunctionDefinition(_mapDrawPoint, 3, functionReturn: false),
-  'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 5, functionReturn: false),
+  'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 6, functionReturn: false),
   'MAPDRAWCIRCLE': _GCWizardScriptClassFunctionDefinition(_mapDrawCircle, 4, functionReturn: false),
   'MAPDRAW': _GCWizardScriptClassFunctionDefinition(_mapDraw, 1, functionReturn: false),
   'MAPDRAWTEXT': _GCWizardScriptClassFunctionDefinition(_mapDrawText, 3, functionReturn: false),

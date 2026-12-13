@@ -68,6 +68,12 @@ List<LatLng> _ring(GCWizardScriptMapElement element) {
   return [...element.coordinates, element.coordinates.first];
 }
 
+/// length of a measured line, e.g. "1234 m"
+String _lengthText(GCWizardScriptMapElement element, String prefix) {
+  if (element.type != GCWizardScriptMapElementType.LINE || !element.measure) return '';
+  return prefix + element.length.round().toString() + ' m';
+}
+
 String _xml(String text) {
   return text
       .replaceAll('&', '&amp;')
@@ -91,6 +97,10 @@ String _exportJson(List<GCWizardScriptMapElement> elements) {
       } else {
         entry['coordinates'] =
             element.coordinates.map((coord) => {'lat': coord.latitude, 'lon': coord.longitude}).toList();
+      }
+      if (element.type == GCWizardScriptMapElementType.LINE) {
+        entry['measure'] = element.measure;
+        entry['length'] = element.length;
       }
       entry['color'] = _htmlColor(element);
       entry['stroke'] = _stroke(element);
@@ -122,6 +132,8 @@ String _exportGeoJson(List<GCWizardScriptMapElement> elements) {
         geometry = {'type': 'LineString', 'coordinates': element.coordinates.map(position).toList()};
         properties['stroke'] = _htmlColor(element);
         properties['stroke-width'] = _stroke(element);
+        properties['measure'] = element.measure;
+        properties['length'] = element.length;
         break;
       case GCWizardScriptMapElementType.CIRCLE:
         geometry = {
@@ -165,7 +177,7 @@ String _exportKml(List<GCWizardScriptMapElement> elements) {
 
     buffer.writeln('    <Placemark>');
     buffer.writeln('      <name>${_xml(element.label)}</name>');
-    buffer.writeln('      <description>${_typeName(element)}</description>');
+    buffer.writeln('      <description>${_typeName(element)}${_lengthText(element, ', ')}</description>');
     buffer.writeln('      <styleUrl>#$styleId</styleUrl>');
     switch (element.type) {
       case GCWizardScriptMapElementType.POINT:
@@ -210,6 +222,9 @@ String _exportGpx(List<GCWizardScriptMapElement> elements) {
     var coords = element.type == GCWizardScriptMapElementType.CIRCLE ? _ring(element) : element.coordinates;
     buffer.writeln('  <trk>');
     buffer.writeln('    <name>${_xml(element.label)}</name>');
+    if (element.type == GCWizardScriptMapElementType.LINE && element.measure) {
+      buffer.writeln('    <desc>${_lengthText(element, '')}</desc>');
+    }
     buffer.writeln('    <type>${_typeName(element)}</type>');
     buffer.writeln('    <trkseg>');
     for (var coord in coords) {

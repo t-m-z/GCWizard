@@ -85,12 +85,14 @@ class GCWizardScriptMapElement {
   final String label; // empty: no label
   final LatLng? center; // only for CIRCLE
   final double radius; // meters, only for CIRCLE
+  final bool measure; // only for LINE: show the length as second label line
+  final double length; // meters, only for LINE
   final String color;
   final String stroke;
   final String fill;
 
   GCWizardScriptMapElement(this.type, this.coordinates,
-      {this.label = '', this.center, this.radius = 0.0, required this.color, required this.stroke, required this.fill});
+      {this.label = '', this.center, this.radius = 0.0, this.measure = false, this.length = 0.0, required this.color, required this.stroke, required this.fill});
 }
 
 class _GCWizardScriptClassFunctionDefinition {
