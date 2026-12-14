@@ -132,7 +132,7 @@ String _exportGeoJson(List<GCWizardScriptMapElement> elements) {
       case GCWizardScriptMapElementType.TEXT:
         geometry = {'type': 'Point', 'coordinates': position(element.coordinates.first)};
         properties['marker-color'] = _htmlColor(element);
-        if (element.symbol) properties['symbol'] = true;
+        if (element.symbol != 0) properties['symbol'] = element.symbol;
         break;
       case GCWizardScriptMapElementType.LINE:
       case GCWizardScriptMapElementType.POLYLINE:

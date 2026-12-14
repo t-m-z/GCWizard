@@ -36,8 +36,8 @@ void main() {
       expect((elements[1]['length'] as num).round(), 13032);
       expect((elements[5]['coordinates'] as List).length, 3);
       expect((elements[5]['length'] as num).round(), 1799);
-      expect(elements[0]['symbol'], false);
-      expect(elements[3]['symbol'], true);
+      expect(elements[0]['symbol'], 0);
+      expect(elements[3]['symbol'], 1);
       expect(elements[3]['text'], '🏁');
       expect(elements[2]['center'], {'lat': 52.5, 'lon': 13.4});
       expect(elements[2]['radius'], 100.0);
@@ -54,7 +54,7 @@ void main() {
       var ring = features[2]['geometry']['coordinates'][0] as List;
       expect(ring.length, 73);
       expect(ring.first, ring.last);
-      expect(features[3]['properties']['symbol'], true);
+      expect(features[3]['properties']['symbol'], 1);
       expect(features[4]['properties']['type'], 'TEXT');
     });
 

@@ -183,7 +183,7 @@ bool _mapIsInvalidLatLon(double lat, double lon) {
 }
 
 void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, String label,
-    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0, bool symbol = false}) {
+    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0, int symbol = 0}) {
   _state.graficOutput.mapElements.add(GCWizardScriptMapElement(type, coordinates,
       label: label,
       center: center,
@@ -240,7 +240,15 @@ void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol) {
       _handleError(_DATAOUTOFRANGE);
       return;
     }
-    _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], symbolText, symbol: true);
+    _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], symbolText, symbol: 1);
+  } else if (symbol == 2) {
+    // text is the index of an image in the symbol list of the widget (drawn if it exists)
+    int? index = text is int ? text : (text is String ? int.tryParse(text.trim()) : null);
+    if (index == null || index < 0) {
+      _handleError(_DATAOUTOFRANGE);
+      return;
+    }
+    _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], index.toString(), symbol: 2);
   } else {
     _mapAddElement(GCWizardScriptMapElementType.POINT, [LatLng(_lat, _lon)], _mapToLabel(text));
   }
@@ -490,7 +498,12 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
     commands.add('STROKE ' + element.stroke);
     switch (element.type) {
       case GCWizardScriptMapElementType.POINT:
-        if (element.symbol) {
+        if (element.symbol == 2) {
+          // MAPIMAGE index x y: image of the symbol list centered at x, y
+          commands.add('MAPIMAGE ' + element.label + ' ' + toCanvas(element.coordinates.first));
+          break;
+        }
+        if (element.symbol == 1) {
           // MAPSYMBOL text x y size: text centered at x, y
           commands.add('MAPSYMBOL ' +
               element.label.replaceAll(' ', '⟳') +
@@ -521,7 +534,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
 
   // labels are drawn after all elements, so they are not covered by other elements
   for (var element in graphic.mapElements) {
-    if (element.symbol) continue; // the label is the symbol itself
+    if (element.symbol != 0) continue; // the label is the symbol itself
     var labelText = _mapLabelText(element);
     if (labelText.isEmpty) continue;
     var labelLines = '\n'.allMatches(labelText).length + 1;
