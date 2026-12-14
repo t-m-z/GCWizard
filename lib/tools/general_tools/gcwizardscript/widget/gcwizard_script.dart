@@ -76,7 +76,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
   final String _ASSET_PATH =
       'lib/tools/general_tools/gcwizardscript/assets/cache_symbols.zip';
 
-  List<Map<String, SymbolData>> _images = [];
+  List<Map<String, SymbolData>> _symbols = [];
 
   Future<ui.Image> _initializeImage(Uint8List bytes) async {
     return decodeImageFromList(bytes);
@@ -93,7 +93,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
     // Decode the Zip file
     final archive = extractZipArchive(bytes.buffer.asUint8List());
 
-    _images = [];
+    _symbols = [];
     for (var file in archive) {
       var key = file.name.split('.png')[0];
 
@@ -105,7 +105,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
         var standardImage = await _initializeImage(data);
         ui.Image? specialEncryptionImage;
 
-        _images.add({
+        _symbols.add({
           key: SymbolData(
               path: imagePath,
               bytes: data,
@@ -924,15 +924,22 @@ class GCWizardScriptState extends State<GCWizardScript> {
           }
           canvas.drawPath(Path()..addPolygon(polygonPoints, true), paint);
           break;
-        case 'MAPIMAGE': // MAPIMAGE I X Y: image I of the symbol list centered at X, Y
+        case 'MAPIMAGE': // MAPIMAGE I X Y S: image I of the symbol list scaled to height S, centered at X, Y
           var imageIndex = int.tryParse(graphicCommand[1]) ?? -1;
-          if (imageIndex >= 0 && imageIndex < _images.length && _images[imageIndex].isNotEmpty) {
-            var symbolImage = _images[imageIndex].values.first.standardImage;
-            if (symbolImage != null) {
-              canvas.drawImage(
+          if (imageIndex >= 0 && imageIndex < _symbols.length && _symbols[imageIndex].isNotEmpty) {
+            var symbolImage = _symbols[imageIndex].values.first.standardImage;
+            if (symbolImage != null && symbolImage.height > 0) {
+              var imageHeight = graphicCommand.length > 4
+                  ? double.tryParse(graphicCommand[4]) ?? symbolImage.height.toDouble()
+                  : symbolImage.height.toDouble();
+              var imageWidth = symbolImage.width * imageHeight / symbolImage.height;
+              canvas.drawImageRect(
                   symbolImage,
-                  Offset(double.parse(graphicCommand[2]) - symbolImage.width / 2,
-                      double.parse(graphicCommand[3]) - symbolImage.height / 2),
+                  Rect.fromLTWH(0, 0, symbolImage.width.toDouble(), symbolImage.height.toDouble()),
+                  Rect.fromCenter(
+                      center: Offset(double.parse(graphicCommand[2]), double.parse(graphicCommand[3])),
+                      width: imageWidth,
+                      height: imageHeight),
                   Paint()..filterQuality = FilterQuality.medium);
             }
           }

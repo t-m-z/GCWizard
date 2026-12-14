@@ -7366,7 +7366,7 @@ void initializeRegistry(BuildContext context) {
         licenses: [
           ToolLicenseOfflineBook(
               context: context,
-              author: 'Herbert SChildt',
+              author: 'Herbert Schildt',
               title: 'The art of C : elegant programming solutions',
               year: 1991,
               isbn: '978-0078816918',
@@ -7382,6 +7382,14 @@ void initializeRegistry(BuildContext context) {
               customComment: 'Page 296ff',
               sourceUrl:
                   'https://archive.org/details/artofcelegantpro0000schi/mode/2up'),
+          ToolLicensePortedCode(
+              context: context,
+              author: 'c:geo',
+              title: 'Symbols',
+              sourceUrl: 'https://github.com/cgeo/cgeo/main/src/main/res/drawable/',
+              licenseType: ToolLicenseType.APACHE2
+
+          ),
         ]),
 
     //Segments Display *******************************************************************************************
