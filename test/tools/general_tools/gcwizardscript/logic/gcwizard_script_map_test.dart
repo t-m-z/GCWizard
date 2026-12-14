@@ -30,6 +30,8 @@ void main() {
       {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "U+110000", 1)', 'error': 'gcwizard_script_data_outofrange'},
       {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "", 1)', 'error': 'gcwizard_script_data_outofrange'},
       {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "x", "1")', 'error': 'gcwizard_script_casting_error'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, -1, 2)', 'error': 'gcwizard_script_data_outofrange'},
+      {'code': 'SCREEN(1)\nMAPDRAWPOINT(52, 13, "Haus", 2)', 'error': 'gcwizard_script_data_outofrange'},
       {'code': 'SCREEN(1)\nMAPDRAWTEXT(52, 13)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
       {'code': 'SCREEN(1)\nMAPDRAWTEXT(52, 13, "Start")\nMAPDRAW(10)', 'error': ''},
       {'code': 'SCREEN(1)\nMAPDRAWCIRCLE(52, 13, 100)', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
@@ -138,6 +140,16 @@ void main() {
         'MAPSYMBOL 😀 960.00 540.00 32',
         'MAPSYMBOL 🇩🇪 960.00 540.00 32',
       ]);
+      expect(graphics.where((command) => command.startsWith('CIRCLE ') || command.startsWith('TEXT ')).isEmpty, true);
+    });
+
+    test('MAPDRAWPOINT with symbol 2 draws an image of the symbol list', () async {
+      var _actual = await _run('SCREEN(1)\nMAPDRAWPOINT(52.5, 13.4, 3, 2)\nMAPDRAWPOINT(52.5, 13.4, " 12 ", 2)\nMAPDRAW(10)');
+      expect(_actual.ErrorMessage, '');
+
+      var graphics = _actual.Graphic.graphics;
+      expect(graphics.where((command) => command.startsWith('MAPIMAGE ')).toList(),
+          ['MAPIMAGE 3 960.00 540.00', 'MAPIMAGE 12 960.00 540.00']);
       expect(graphics.where((command) => command.startsWith('CIRCLE ') || command.startsWith('TEXT ')).isEmpty, true);
     });
 
