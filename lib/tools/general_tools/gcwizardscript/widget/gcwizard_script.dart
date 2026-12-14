@@ -3,6 +3,8 @@ import 'dart:ui' as ui;
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:gc_wizard/tools/symbol_tables/_common/logic/symbol_table_data.dart';
+import 'package:gc_wizard/utils/data_type_utils/object_type_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -71,6 +73,46 @@ class GCWizardScriptState extends State<GCWizardScript> {
   bool _focusOutputPending = false;
   var _canClosePopReady = false;
 
+  final String _ASSET_PATH =
+      'lib/tools/general_tools/gcwizardscript/assets/cache_symbols.zip';
+
+  List<Map<String, SymbolData>> _images = [];
+
+  Future<ui.Image> _initializeImage(Uint8List bytes) async {
+    return decodeImageFromList(bytes);
+  }
+
+  Future<void> _initalizeImages() async {
+    // Read the Zip file from disk.
+    final bytes = await DefaultAssetBundle.of(context).load(_ASSET_PATH);
+    // Decode the Zip file
+    final archive = extractZipArchive(bytes.buffer.asUint8List());
+
+    _images = [];
+    for (var file in archive) {
+      var key = file.name.split('.png')[0];
+
+      var imagePath = (file.isFile && SymbolTableConstants.IMAGE_SUFFIXES.hasMatch(file.name)) ? file.name : null;
+      if (imagePath == null) continue;
+
+      var data = toUint8ListOrNull(file.content);
+      if (data != null) {
+        var standardImage = await _initializeImage(data);
+        ui.Image? specialEncryptionImage;
+
+        _images.add({
+          key: SymbolData(
+              path: imagePath,
+              bytes: data,
+              standardImage: standardImage,
+              specialEncryptionImage: specialEncryptionImage)
+        });
+      }
+    }
+
+    setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
@@ -82,6 +124,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
       language: getLanguage(CodeHighlightingLanguage.BASIC),
       stringMap: _buildHiglightMap(),
     );
+    _initalizeImages();
   }
 
   @override
