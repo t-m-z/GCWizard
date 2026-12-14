@@ -210,12 +210,12 @@ const Map<String, _GCWizardScriptClassFunctionDefinition> _FUNCTIONS = {
   'BOX': _GCWizardScriptClassFunctionDefinition(_box, 4, functionReturn: false),
   'OVAL': _GCWizardScriptClassFunctionDefinition(_oval, 4, functionReturn: false),
   'ANTIALIAS': _GCWizardScriptClassFunctionDefinition(_antialias, 1, functionReturn: false),
-  'MAPDRAWPOINT': _GCWizardScriptClassFunctionDefinition(_mapDrawPoint, 4, functionReturn: false),
-  'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 6, functionReturn: false),
-  'MAPDRAWCIRCLE': _GCWizardScriptClassFunctionDefinition(_mapDrawCircle, 4, functionReturn: false),
+  'MAPDRAWPOINT': _GCWizardScriptClassFunctionDefinition(_mapDrawPoint, 5, functionReturn: false),
+  'MAPDRAWLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawLine, 7, functionReturn: false),
+  'MAPDRAWCIRCLE': _GCWizardScriptClassFunctionDefinition(_mapDrawCircle, 5, functionReturn: false),
   'MAPDRAW': _GCWizardScriptClassFunctionDefinition(_mapDraw, 1, functionReturn: false),
-  'MAPDRAWPOLYLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawPolyline, 3, functionReturn: false),
-  'MAPDRAWTEXT': _GCWizardScriptClassFunctionDefinition(_mapDrawText, 3, functionReturn: false),
+  'MAPDRAWPOLYLINE': _GCWizardScriptClassFunctionDefinition(_mapDrawPolyline, 4, functionReturn: false),
+  'MAPDRAWTEXT': _GCWizardScriptClassFunctionDefinition(_mapDrawText, 4, functionReturn: false),
   'MAPDRAWCLEAR': _GCWizardScriptClassFunctionDefinition(_mapDrawClear, 0, functionReturn: false),
 
   // waypoints

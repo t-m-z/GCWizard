@@ -1864,6 +1864,39 @@ class _GCWizardSCriptInterpreter {
       }
     }
 
+    // functions with more than 6 parameters
+    void executeFunction_n_parameter(int count) {
+      var parameters = <Object?>[];
+      getToken();
+      if (state.token != "(") {
+        _handleError(_UNBALANCEDPARENTHESES);
+        return;
+      }
+      getToken();
+      for (int i = 0; i < count; i++) {
+        parameters.add(evaluateExpressionAddSubOperators());
+        if (i < count - 1) {
+          if (state.token == ')') {
+            _handleError(_INVALIDNUMBEROFPARAMETER);
+            return;
+          } else if (state.token != ",") {
+            _handleError(_MISSINGPARAMETER);
+            return;
+          }
+          getToken();
+        } else if (state.token != ")") {
+          _handleError(_UNBALANCEDPARENTHESES);
+          return;
+        }
+      }
+      if (_FUNCTIONS[command]!.functionReturn) {
+        result = Function.apply(_FUNCTIONS[command]!.functionName, parameters);
+      } else {
+        Function.apply(_FUNCTIONS[command]!.functionName, parameters);
+      }
+      getToken();
+    }
+
     try {
       switch (_FUNCTIONS[command]!.functionParamCount) {
         case 0:
@@ -1886,6 +1919,9 @@ class _GCWizardSCriptInterpreter {
           break;
         case 6:
           executeFunction_6_parameter();
+          break;
+        case 7:
+          executeFunction_n_parameter(7);
           break;
         default:
           _handleError(_INVALIDNUMBEROFPARAMETER);

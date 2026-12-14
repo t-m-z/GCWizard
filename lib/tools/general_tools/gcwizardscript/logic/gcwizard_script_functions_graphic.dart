@@ -151,8 +151,25 @@ const int _MAP_MAX_ZOOM = 19;
 const double _MAP_MAX_LATITUDE = 85.0511287798;
 const int _MAP_CIRCLE_SEGMENTS = 72;
 const double _MAP_POINT_MIN_RADIUS = 4.0;
-const int _MAP_LABEL_SIZE = 16;
-const int _MAP_SYMBOL_SIZE = 32;
+const double _MAP_MAX_TEXT_SIZE = 500.0;
+
+// text size of the map function that is currently executed (parameter textsize)
+double _mapCurrentTextSize = 16.0;
+
+/// validates the parameter textsize (pixels, > 0) of the map functions
+bool _mapSetTextSize(Object? textsize) {
+  if (_mapIsNotANumber(textsize)) {
+    _handleError(_INVALIDTYPECAST);
+    return false;
+  }
+  double size = _mapToDouble(textsize);
+  if (size <= 0 || size > _MAP_MAX_TEXT_SIZE) {
+    _handleError(_DATAOUTOFRANGE);
+    return false;
+  }
+  _mapCurrentTextSize = size;
+  return true;
+}
 
 bool _mapIsNotANumber(Object? value) {
   return value is! num;
@@ -191,6 +208,7 @@ void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates,
       measure: measure,
       length: length,
       symbol: symbol,
+      textSize: _mapCurrentTextSize,
       color: _state.graficOutput.currentColor,
       stroke: _state.graficOutput.currentStroke,
       fill: _state.graficOutput.currentFill));
@@ -225,7 +243,8 @@ String? _mapSymbolText(Object? text) {
   return String.fromCharCodes(codePoints);
 }
 
-void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol) {
+void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol, Object? textsize) {
+  if (!_mapSetTextSize(textsize)) return;
   if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text) || _mapIsNotANumber(symbol)) {
     _handleError(_INVALIDTYPECAST);
     return;
@@ -254,7 +273,9 @@ void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol) {
   }
 }
 
-void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure) {
+void _mapDrawLine(
+    Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure, Object? textsize) {
+  if (!_mapSetTextSize(textsize)) return;
   if (_mapIsNotANumber(lat1) ||
       _mapIsNotANumber(lon1) ||
       _mapIsNotANumber(lat2) ||
@@ -277,7 +298,8 @@ void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object
       measure: (measure as num) != 0, length: length);
 }
 
-void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text) {
+void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text, Object? textsize) {
+  if (!_mapSetTextSize(textsize)) return;
   if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotANumber(radius) || _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
     return;
@@ -302,7 +324,8 @@ void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text) {
 
 /// MAPDRAWPOLYLINE(list, text, measure)
 /// list: lat1, lon1, lat2, lon2, ... or a list of lists [lat, lon]
-void _mapDrawPolyline(Object? list, Object? text, Object? measure) {
+void _mapDrawPolyline(Object? list, Object? text, Object? measure, Object? textsize) {
+  if (!_mapSetTextSize(textsize)) return;
   if (_isNotAList(list)) {
     _handleError(_INVALIDLIST);
     return;
@@ -350,7 +373,8 @@ void _mapDrawPolyline(Object? list, Object? text, Object? measure) {
       measure: (measure as num) != 0, length: length);
 }
 
-void _mapDrawText(Object? lat, Object? lon, Object? text) {
+void _mapDrawText(Object? lat, Object? lon, Object? text, Object? textsize) {
+  if (!_mapSetTextSize(textsize)) return;
   if (_mapIsNotANumber(lat) || _mapIsNotANumber(lon) || _mapIsNotALabel(text)) {
     _handleError(_INVALIDTYPECAST);
     return;
@@ -499,8 +523,13 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
     switch (element.type) {
       case GCWizardScriptMapElementType.POINT:
         if (element.symbol == 2) {
-          // MAPIMAGE index x y: image of the symbol list centered at x, y
-          commands.add('MAPIMAGE ' + element.label + ' ' + toCanvas(element.coordinates.first));
+          // MAPIMAGE index x y size: image of the symbol list centered at x, y, scaled to the height size
+          commands.add('MAPIMAGE ' +
+              element.label +
+              ' ' +
+              toCanvas(element.coordinates.first) +
+              ' ' +
+              _mapFormat(element.textSize));
           break;
         }
         if (element.symbol == 1) {
@@ -510,7 +539,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
               ' ' +
               toCanvas(element.coordinates.first) +
               ' ' +
-              _MAP_SYMBOL_SIZE.toString());
+              _mapFormat(element.textSize));
           break;
         }
         commands.add('FILL 1');
@@ -544,7 +573,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
       case GCWizardScriptMapElementType.POINT: // right of the point
         double radius = max(_MAP_POINT_MIN_RADIUS, double.tryParse(element.stroke) ?? 1.0);
         x = _mapLonToPixelX(element.coordinates.first.longitude, zoom) - originX + radius + 3;
-        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - element.textSize / 2;
         break;
       case GCWizardScriptMapElementType.LINE: // above the middle of the line
       case GCWizardScriptMapElementType.POLYLINE: // above the middle of the middle segment
@@ -558,16 +587,16 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
                     _mapLatToPixelY(element.coordinates[segment + 1].latitude, zoom)) /
                 2 -
             originY -
-            _MAP_LABEL_SIZE * 1.2 * labelLines -
+            element.textSize * 1.2 * labelLines -
             3;
         break;
       case GCWizardScriptMapElementType.TEXT: // starts at the coordinate, vertically centered
         x = _mapLonToPixelX(element.coordinates.first.longitude, zoom) - originX;
-        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        y = _mapLatToPixelY(element.coordinates.first.latitude, zoom) - originY - element.textSize / 2;
         break;
       case GCWizardScriptMapElementType.CIRCLE: // at the center of the circle
         x = _mapLonToPixelX(element.center!.longitude, zoom) - originX + 3;
-        y = _mapLatToPixelY(element.center!.latitude, zoom) - originY - _MAP_LABEL_SIZE / 2;
+        y = _mapLatToPixelY(element.center!.latitude, zoom) - originY - element.textSize / 2;
         break;
     }
     commands.add('COLOR ' + element.color);
@@ -578,7 +607,7 @@ List<String> _mapBuildGraphicCommands(GraphicState graphic, int zoom) {
         ' ' +
         _mapFormat(y) +
         ' ' +
-        _MAP_LABEL_SIZE.toString());
+        _mapFormat(element.textSize));
   }
 
   // required attribution for OSM tiles

@@ -107,6 +107,7 @@ String _exportJson(List<GCWizardScriptMapElement> elements) {
         entry['measure'] = element.measure;
         entry['length'] = element.length;
       }
+      entry['textsize'] = element.textSize;
       entry['color'] = _htmlColor(element);
       entry['stroke'] = _stroke(element);
       entry['fill'] = _filled(element);
