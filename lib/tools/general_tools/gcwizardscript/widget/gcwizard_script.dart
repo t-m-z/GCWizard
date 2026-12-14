@@ -84,7 +84,12 @@ class GCWizardScriptState extends State<GCWizardScript> {
 
   Future<void> _initalizeImages() async {
     // Read the Zip file from disk.
-    final bytes = await DefaultAssetBundle.of(context).load(_ASSET_PATH);
+    ByteData bytes;
+    try {
+      bytes = await DefaultAssetBundle.of(context).load(_ASSET_PATH);
+    } catch (e) {
+      return; // asset missing: no symbols
+    }
     // Decode the Zip file
     final archive = extractZipArchive(bytes.buffer.asUint8List());
 
@@ -110,7 +115,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
       }
     }
 
-    setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override
@@ -124,7 +129,8 @@ class GCWizardScriptState extends State<GCWizardScript> {
       language: getLanguage(CodeHighlightingLanguage.BASIC),
       stringMap: _buildHiglightMap(),
     );
-    _initalizeImages();
+    // context lookups (DefaultAssetBundle.of) are not allowed during initState
+    WidgetsBinding.instance.addPostFrameCallback((_) => _initalizeImages());
   }
 
   @override
@@ -917,6 +923,19 @@ class GCWizardScriptState extends State<GCWizardScript> {
             polygonPoints.add(Offset(double.parse(graphicCommand[i]), double.parse(graphicCommand[i + 1])));
           }
           canvas.drawPath(Path()..addPolygon(polygonPoints, true), paint);
+          break;
+        case 'MAPIMAGE': // MAPIMAGE I X Y: image I of the symbol list centered at X, Y
+          var imageIndex = int.tryParse(graphicCommand[1]) ?? -1;
+          if (imageIndex >= 0 && imageIndex < _images.length && _images[imageIndex].isNotEmpty) {
+            var symbolImage = _images[imageIndex].values.first.standardImage;
+            if (symbolImage != null) {
+              canvas.drawImage(
+                  symbolImage,
+                  Offset(double.parse(graphicCommand[2]) - symbolImage.width / 2,
+                      double.parse(graphicCommand[3]) - symbolImage.height / 2),
+                  Paint()..filterQuality = FilterQuality.medium);
+            }
+          }
           break;
         case 'MAPSYMBOL': // MAPSYMBOL T X Y S: symbol (emoji) centered at X, Y
           final symbolBuilder = ui.ParagraphBuilder(ui.ParagraphStyle(textDirection: ui.TextDirection.ltr))
