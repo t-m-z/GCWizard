@@ -7386,7 +7386,7 @@ void initializeRegistry(BuildContext context) {
               context: context,
               author: 'c:geo',
               title: 'Symbols',
-              sourceUrl: 'https://github.com/cgeo/cgeo/main/src/main/res/drawable/',
+              sourceUrl: 'https://github.com/cgeo/cgeo/tree/master/main/src/main/res/drawable',
               licenseType: ToolLicenseType.APACHE2
 
           ),

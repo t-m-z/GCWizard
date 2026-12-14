@@ -926,7 +926,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
           break;
         case 'MAPIMAGE': // MAPIMAGE I X Y S: image I of the symbol list scaled to height S, centered at X, Y
           var imageIndex = int.tryParse(graphicCommand[1]) ?? -1;
-          if (imageIndex >= 0 && imageIndex < _images.length && _images[imageIndex].isNotEmpty) {
+          if (imageIndex >= 0 && imageIndex < _symbols.length && _symbols[imageIndex].isNotEmpty) {
             var symbolImage = _symbols[imageIndex].values.first.standardImage;
             if (symbolImage != null && symbolImage.height > 0) {
               var imageHeight = graphicCommand.length > 4
