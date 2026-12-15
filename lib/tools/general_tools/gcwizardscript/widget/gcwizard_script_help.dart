@@ -53,6 +53,7 @@ class _GCWizardScriptHelpState extends State<GCWizardScriptHelp> {
         _buildUrl(GCWIZARDSCRIPT_HELP_FILES),
         _buildUrl(GCWIZARDSCRIPT_HELP_DATE),
         _buildUrl(GCWIZARDSCRIPT_HELP_GRAPHIC),
+        _buildUrl(GCWIZARDSCRIPT_HELP_MAP),
         _buildUrl(GCWIZARDSCRIPT_HELP_WPTS),
         _buildUrl(GCWIZARDSCRIPT_HELP_COORD),
       ],

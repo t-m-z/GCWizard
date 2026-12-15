@@ -2895,6 +2895,7 @@
   "gcwizard_script_help_graphics": "Graphics",
   "gcwizard_script_help_waypoints": "Waypoints",
   "gcwizard_script_help_coordinates": "Coordinates",
+  "gcwizard_script_help_maps": "Maps",
   "gcwizard_script_coords": "Lat/Lon",
   "gcwizard_script_dump": "Memory dump",
   "gcwizard_script_dump_variable": "Variable",

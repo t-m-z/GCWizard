@@ -14,6 +14,7 @@ const GCWIZARDSCRIPT_HELP_DATE = 10;
 const GCWIZARDSCRIPT_HELP_GRAPHIC = 11;
 const GCWIZARDSCRIPT_HELP_WPTS = 12;
 const GCWIZARDSCRIPT_HELP_COORD = 13;
+const GCWIZARDSCRIPT_HELP_MAP = 14;
 
 Map<int, List<String>> GCW_SKRIPT_HELP_URLS = {
   GCWIZARDSCRIPT_HELP_EXAMPLES: [
@@ -65,5 +66,9 @@ Map<int, List<String>> GCW_SKRIPT_HELP_URLS = {
   GCWIZARDSCRIPT_HELP_COORD: [
     'gcwizard_script_help_coordinates',
     'https://blog.gcwizard.net/manual/de/46-koordinaten/046-gc-wizard-skript-funktionen-fur-koordinatenberechnungen/'
+  ],
+  GCWIZARDSCRIPT_HELP_MAP: [
+    'gcwizard_script_help_maps',
+    'https://blog.gcwizard.net/de/manual/de/karten/uebersicht/'
   ],
 };
