@@ -195,10 +195,11 @@ class _FormulaSolverFormulasState extends State<_FormulaSolverFormulas> {
               if (parserResult.formula.dmmLeadZeros && _isDMMCoord) {
                 var dmmLeftPad = DMMCoordinate.parse(result.result, leftPadMilliMinutes: true)!;
                 if (!equalsLatLng(_foundFormulaCoordinate.toLatLng()!, dmmLeftPad.toLatLng()!, tolerance: 10e-5)) {
+                  // after check for DMM, replace the millis in the original string (which might be different than the DMMCoordinates.toString() )
                   _foundFormulaCoordinate = dmmLeftPad;
 
                   final regex = RegExp(
-                    r'^(.*[,.].*?)(\d{1,3})(.*[,.].*?)(\d{1,3})(.*)$',
+                    r'^([\s\S]*[,.].*?)(\d{1,3})([\s\S]*[,.].*?)(\d{1,3})(.*)$', //Original was the DOT Operator. But this does not include Linebreaks, so [\s\S] is for all characters
                   );
                   result.result = result.result.replaceFirstMapped(regex, (m) {
                     var north = m.group(2)!.padLeft(3, '0');
@@ -413,6 +414,7 @@ class _FormulaSolverFormulasState extends State<_FormulaSolverFormulas> {
                                   action: (itemIndex) {
                                     setState(() {
                                       parserResult.formula.dmmLeadZeros = !parserResult.formula.dmmLeadZeros;
+                                      _updateFormula(parserResult.formula);
                                     });
                                   }),
                               GCWPopupMenuItem(
