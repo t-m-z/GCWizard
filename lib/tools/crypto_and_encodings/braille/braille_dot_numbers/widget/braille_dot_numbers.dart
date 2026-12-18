@@ -98,7 +98,7 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
   }
 
   Widget _buildOutput() {
-    if (_currentMode == GCWSwitchPosition.left) {
+    if (_currentMode == GCWSwitchPosition.left) { //encode
       if (_currentEncodeInput.isEmpty) {
         return const GCWDefaultOutput();
       }
@@ -110,7 +110,7 @@ class _BrailleDotNumbersState extends State<BrailleDotNumbers> {
           GCWDefaultOutput(child: segments.displays.map((segment) => segment.join()).join(' '))
         ],
       );
-    } else {
+    } else { // decode
       if (_currentDecodeInput.isEmpty) {
         return const GCWDefaultOutput();
       }

@@ -621,7 +621,6 @@ const Map<String, List<String>> _charsToSegmentsDigits = {
 };
 
 const _SWITCH_NUMBERFOLLOWS = ['3', '4', '5', '6'];
-const _SWITCH_ANTOINE = ['6'];
 const _SWITCH_LETTERFOLLOWS = ['6'];
 
 const Map<BrailleLanguage, List<String>> _Switches = {
@@ -655,19 +654,6 @@ const Map<BrailleLanguage, Map<String, List<String>>> _CharsToSegmentsSwitches =
     'ANTOINENUMBERFOLLOWS': ['6'],
     'BASE': ['5', '6']
   },
-};
-
-const Map<String, List<String>> _charsToSegmentsLettersAntoine = {
-  'â': ['1', '6'], // 1
-  'ê': ['1', '2', '6'], // 2
-  'î': ['1', '4', '6'], // 3
-  'ô': ['1', '4', '5', '6'], // 4
-  'û': ['1', '5', '6'], // 5
-  'ë': ['1', '2', '4', '6'], // 6
-  'ï': ['1', '2', '4', '5', '6'], // 7
-  'ü': ['1', '2', '5', '6'], // 8
-  'œ': ['2', '4', '6'], // 9
-  'NUMBERFOLLOWS': ['3', '4', '5', '6'], // 0
 };
 
 const Map<String, List<String>> _charsToSegmentsEUR = {
@@ -1075,23 +1061,14 @@ Segments _encodeBrailleSIMPLE(String input) {
   List<String> inputs = input.split('');
   var result = Segments.Empty();
 
-  bool numberFollows = false;
-
   Map<String, List<String>> _charsToSegments = <String, List<String>>{};
   _charsToSegments.addAll(_CharsToSegmentsLetters[BrailleLanguage.STD] ?? {});
   _charsToSegments.addAll(_charsToSegmentsDigits);
 
   for (int i = 0; i < inputs.length; i++) {
-    if (_isNumber(inputs[i])) {
-      if (!numberFollows) {
-        result.addSegment(_SWITCH_NUMBERFOLLOWS);
-        numberFollows = true;
-      }
-    } else {
-      if (_isNumberLetter(inputs[i]) && numberFollows) result.addSegment(_SWITCH_LETTERFOLLOWS);
-      numberFollows = false;
+    if (_charsToSegments[inputs[i].toLowerCase()] != null) {
+      result.addSegment(_charsToSegments[inputs[i].toLowerCase()]);
     }
-    if (_charsToSegments[inputs[i].toLowerCase()] != null) result.addSegment(_charsToSegments[inputs[i].toLowerCase()]);
   }
   return result;
 }
@@ -1357,12 +1334,7 @@ Segments encodeBraille(String input, BrailleLanguage language) {
 
 SegmentsChars _decodeBrailleBASIC(List<String> inputs, bool letters) {
   var displays = <List<String>>[];
-
-  var antoineMap = Map<String, List<String>>.from(_charsToSegmentsLettersAntoine);
-  antoineMap.remove('NUMBERFOLLOWS');
-
   var _segmentsToCharsBASICBraille = switchMapKeyValue(_CharsToSegmentsLetters[BrailleLanguage.STD] ?? {});
-  _segmentsToCharsBASICBraille.addAll(switchMapKeyValue(antoineMap));
 
   List<String> text = inputs.map((input) {
     var char = '';
@@ -1383,12 +1355,12 @@ SegmentsChars _decodeBrailleBASIC(List<String> inputs, bool letters) {
       if (letters) {
         char += charH;
       } else // digits
-      if ((_LetterToDigit[charH] == null) && (_AntoineToDigit[charH] == null)) {
+      if (_LetterToDigit[charH] == null) {
         char += UNKNOWN_ELEMENT;
       } else if (_LetterToDigit[charH] == null) {
-        char += (_AntoineToDigit[charH] ?? '');
+        char += UNKNOWN_ELEMENT;
       } else {
-        char += (_LetterToDigit[charH] ?? '');
+        char += (_LetterToDigit[charH] ?? UNKNOWN_ELEMENT);
       }
     }
 
@@ -1407,72 +1379,20 @@ SegmentsChars _decodeBrailleSIMPLE(List<String> inputs) {
   _segmentsToCharsSIMPLEBraille.addAll(switchMapKeyValue(_CharsToSegmentsLetters[BrailleLanguage.STD] ?? {}));
   _segmentsToCharsSIMPLEBraille.addAll({_SWITCH_NUMBERFOLLOWS: 'NUMBERFOLLOWS'});
 
-  Map<List<String>, String> _segmentsToCharsSIMPLEBrailleFrench = <List<String>, String>{};
-  _segmentsToCharsSIMPLEBrailleFrench.addAll(switchMapKeyValue(_CharsToSegmentsLetters[BrailleLanguage.STD] ?? {}));
-  _segmentsToCharsSIMPLEBrailleFrench.addAll({_SWITCH_NUMBERFOLLOWS: 'NUMBERFOLLOWS'});
-  _segmentsToCharsSIMPLEBrailleFrench.addAll({_SWITCH_ANTOINE: 'ANTOINENUMBERFOLLOWS'});
-  _segmentsToCharsSIMPLEBrailleFrench.addAll(switchMapKeyValue(_charsToSegmentsLettersAntoine));
-
-  bool _numberFollows = false;
-  bool _antoinenumberFollows = false;
-
   List<String> text = [];
 
-  // decode including french chiffre antoine
-  _numberFollows = false;
-  _antoinenumberFollows = false;
   text = inputs.map((input) {
     var char = '';
-    var charH = '';
     var display = <String>[];
     input.split('').forEach((element) {
       display.add(element);
     });
 
-    if (_segmentsToCharsSIMPLEBrailleFrench
-            .map((key, value) => MapEntry(key.join(), value.toString()))[input.split('').join()] ==
-        null) {
-      char += UNKNOWN_ELEMENT;
-    } else {
-      charH = _segmentsToCharsSIMPLEBrailleFrench
-              .map((key, value) => MapEntry(key.join(), value.toString()))[input.split('').join()] ??
-          '';
-      if (charH == 'NUMBERFOLLOWS') {
-        char += '<NUMBER FOLLOWS>';
-        _numberFollows = true;
-      } else if (charH == 'ANTOINENUMBERFOLLOWS') {
-        char += '<ANTOINE NUMBER FOLLOWS>';
-        _antoinenumberFollows = true;
-        _numberFollows = false;
-      } else if (charH == ' ') {
-        _numberFollows = false;
-        _antoinenumberFollows = false;
-        char += charH;
-      } else {
-        // no switch but char to analyze
-        if (_numberFollows) {
-          if (_LetterToDigit[charH] == null) {
-            _numberFollows = false;
-          } else {
-            charH = _LetterToDigit[charH] ?? '';
-          }
-        } else if (_antoinenumberFollows) {
-          if (_AntoineToDigit[charH] == null) {
-            _numberFollows = false;
-          } else {
-            charH = _AntoineToDigit[charH] ?? '';
-          }
-        } else if (_AntoineLetters.contains(charH)) {
-          charH = UNKNOWN_ELEMENT;
-        }
-
-        char += charH;
-      }
-    }
     displays.add(display);
 
     return char;
   }).toList();
+
   return SegmentsChars(displays: displays, chars: text);
 }
 
@@ -1711,12 +1631,11 @@ SegmentsChars _decodeBrailleDEU(List<String> inputs) {
       }
     }
   }
-
   return SegmentsChars(displays: displays, chars: text);
 }
 
 SegmentsChars _decodeBrailleENG(List<String> inputs) {
-// TO DO
+print(inputs);
   var displays = <List<String>>[];
 
   bool numberFollows = false;
@@ -1841,6 +1760,8 @@ SegmentsChars _decodeBrailleENG(List<String> inputs) {
                 case '2356':
                   text.add('"');
                   break;
+                default:
+                  text.add(BrailleToChar[inputs[i + 1]]!.toUpperCase());
               }
               var display = <String>[];
               inputs[i + 1].split('').forEach((element) {
@@ -2232,7 +2153,6 @@ SegmentsChars _decodeBrailleFRA(List<String> inputs) {
 
 SegmentsChars _decodeBrailleEUR(List<String> inputs) {
   var displays = <List<String>>[];
-
   List<String> text = inputs.map((input) {
     if (input == '') input = '0';
     var display = <String>[];
@@ -2254,7 +2174,6 @@ SegmentsChars _decodeBrailleEUR(List<String> inputs) {
 
     return char;
   }).toList();
-
   return SegmentsChars(displays: displays, chars: text);
 }
 
