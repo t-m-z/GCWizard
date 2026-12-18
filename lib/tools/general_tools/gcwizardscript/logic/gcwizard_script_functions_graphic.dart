@@ -200,13 +200,14 @@ bool _mapIsInvalidLatLon(double lat, double lon) {
 }
 
 void _mapAddElement(GCWizardScriptMapElementType type, List<LatLng> coordinates, String label,
-    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0, int symbol = 0}) {
+    {LatLng? center, double radius = 0.0, bool measure = false, double length = 0.0, bool orthodrome = false, int symbol = 0}) {
   _state.graficOutput.mapElements.add(GCWizardScriptMapElement(type, coordinates,
       label: label,
       center: center,
       radius: radius,
       measure: measure,
       length: length,
+      orthodrome: orthodrome,
       symbol: symbol,
       textSize: _mapCurrentTextSize,
       color: _state.graficOutput.currentColor,
@@ -273,15 +274,60 @@ void _mapDrawPoint(Object? lat, Object? lon, Object? text, Object? symbol, Objec
   }
 }
 
-void _mapDrawLine(
-    Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure, Object? textsize) {
+// same step lengths as the map view (map_geometries.dart, GCWMapLine)
+const double _MAP_GEODETIC_STEP = 500.0;
+const double _MAP_RHUMB_STEP = 10000.0;
+const int _MAP_MAX_LINE_POINTS = 2000;
+
+/// Shape of a line as list of coordinates (start, intermediate points, end), like GCWMapLine of the map view:
+/// orthodrome = geodetic line (great circle on the ellipsoid), otherwise loxodrome (rhumb line, constant bearing).
+/// Returns the shape and the length in meters.
+(List<LatLng>, double) _mapLineShape(LatLng start, LatLng end, bool orthodrome) {
+  var ellipsoid = Ellipsoid.WGS84;
+  double distance, bearing;
+  double stepLength;
+  LatLng Function(double) pointAt;
+
+  if (orthodrome) {
+    var distBear = distanceBearing(start, end, ellipsoid);
+    distance = distBear.distance;
+    bearing = distBear.bearingAToB;
+    stepLength = _MAP_GEODETIC_STEP;
+    pointAt = (double s) => projection(start, bearing, s, ellipsoid);
+  } else {
+    var rhumb = geographiclib.Rhumb(ellipsoid.a, ellipsoid.f);
+    var inverse = rhumb.inverse(start.latitude, start.longitude, end.latitude, end.longitude);
+    distance = inverse.s12;
+    bearing = inverse.azi12.isNaN ? 0.0 : inverse.azi12;
+    stepLength = _MAP_RHUMB_STEP;
+    pointAt = (double s) {
+      var direct = rhumb.direct(start.latitude, start.longitude, bearing, s);
+      return LatLng(direct.lat2, direct.lon2.isNaN ? 0.0 : direct.lon2);
+    };
+  }
+
+  // limit the number of points for very long lines
+  if (distance / stepLength > _MAP_MAX_LINE_POINTS) stepLength = distance / _MAP_MAX_LINE_POINTS;
+
+  var shape = <LatLng>[start];
+  var steps = (distance / stepLength).floor();
+  for (int i = 1; i < steps; i++) {
+    shape.add(pointAt(stepLength * i));
+  }
+  shape.add(end);
+  return (shape, distance);
+}
+
+void _mapDrawLine(Object? lat1, Object? lon1, Object? lat2, Object? lon2, Object? text, Object? measure,
+    Object? textsize, Object? orthodrome) {
   if (!_mapSetTextSize(textsize)) return;
   if (_mapIsNotANumber(lat1) ||
       _mapIsNotANumber(lon1) ||
       _mapIsNotANumber(lat2) ||
       _mapIsNotANumber(lon2) ||
       _mapIsNotALabel(text) ||
-      _mapIsNotANumber(measure)) {
+      _mapIsNotANumber(measure) ||
+      _mapIsNotANumber(orthodrome)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -291,11 +337,11 @@ void _mapDrawLine(
   double _lon2 = _mapToDouble(lon2);
   if (_mapIsInvalidLatLon(_lat1, _lon1) || _mapIsInvalidLatLon(_lat2, _lon2)) return;
 
-  // geodetic length on WGS84
-  double length =
-      distanceBearing(LatLng(_lat1, _lon1), LatLng(_lat2, _lon2), Ellipsoid.WGS84).distance;
-  _mapAddElement(GCWizardScriptMapElementType.LINE, [LatLng(_lat1, _lon1), LatLng(_lat2, _lon2)], _mapToLabel(text),
-      measure: (measure as num) != 0, length: length);
+  // orthodrome != 0: geodetic line, orthodrome = 0: rhumb line; length on WGS84 along the line
+  bool _orthodrome = (orthodrome as num) != 0;
+  var (shape, length) = _mapLineShape(LatLng(_lat1, _lon1), LatLng(_lat2, _lon2), _orthodrome);
+  _mapAddElement(GCWizardScriptMapElementType.LINE, shape, _mapToLabel(text),
+      measure: (measure as num) != 0, length: length, orthodrome: _orthodrome);
 }
 
 void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text, Object? textsize) {
@@ -322,15 +368,15 @@ void _mapDrawCircle(Object? lat, Object? lon, Object? radius, Object? text, Obje
   _mapAddElement(GCWizardScriptMapElementType.CIRCLE, polygon, _mapToLabel(text), center: center, radius: _radius);
 }
 
-/// MAPDRAWPOLYLINE(list, text, measure)
+/// MAPDRAWPOLYLINE(list, text, measure, textsize, orthodrome)
 /// list: lat1, lon1, lat2, lon2, ... or a list of lists [lat, lon]
-void _mapDrawPolyline(Object? list, Object? text, Object? measure, Object? textsize) {
+void _mapDrawPolyline(Object? list, Object? text, Object? measure, Object? textsize, Object? orthodrome) {
   if (!_mapSetTextSize(textsize)) return;
   if (_isNotAList(list)) {
     _handleError(_INVALIDLIST);
     return;
   }
-  if (_mapIsNotALabel(text) || _mapIsNotANumber(measure)) {
+  if (_mapIsNotALabel(text) || _mapIsNotANumber(measure) || _mapIsNotANumber(orthodrome)) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
@@ -364,13 +410,17 @@ void _mapDrawPolyline(Object? list, Object? text, Object? measure, Object? texts
     coordinates.add(LatLng(lat, lon));
   }
 
-  // geodetic length on WGS84
+  // every segment as orthodrome (orthodrome != 0) or loxodrome (orthodrome = 0); length along the segments
+  bool _orthodrome = (orthodrome as num) != 0;
   double length = 0.0;
+  var shape = <LatLng>[coordinates.first];
   for (int i = 0; i < coordinates.length - 1; i++) {
-    length += distanceBearing(coordinates[i], coordinates[i + 1], Ellipsoid.WGS84).distance;
+    var (segment, segmentLength) = _mapLineShape(coordinates[i], coordinates[i + 1], _orthodrome);
+    shape.addAll(segment.skip(1));
+    length += segmentLength;
   }
-  _mapAddElement(GCWizardScriptMapElementType.POLYLINE, coordinates, _mapToLabel(text),
-      measure: (measure as num) != 0, length: length);
+  _mapAddElement(GCWizardScriptMapElementType.POLYLINE, shape, _mapToLabel(text),
+      measure: (measure as num) != 0, length: length, orthodrome: _orthodrome);
 }
 
 void _mapDrawText(Object? lat, Object? lon, Object? text, Object? textsize) {

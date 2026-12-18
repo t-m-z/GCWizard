@@ -9,9 +9,9 @@ import 'package:xml/xml.dart';
 Future<List<GCWizardScriptMapElement>> _elements() async {
   var output = await GCWizardScriptInterpretScript(
       'SCREEN(1)\nCOLOR(255, 0, 16)\nSTROKE(3)\nMAPDRAWPOINT(52.5, 13.4, "Final & <Cache>", 0, 16)\n'
-      'MAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "Weg", 1, 16)\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 100, "Kreis", 16)\n'
+      'MAPDRAWLINE(52.5, 13.4, 52.6, 13.5, "Weg", 1, 16, 0)\nFILL(0)\nMAPDRAWCIRCLE(52.5, 13.4, 100, "Kreis", 16)\n'
       'MAPDRAWPOINT(52.4, 13.3, "U+1F3C1", 1, 16)\nMAPDRAWTEXT(52.55, 13.45, "Hier", 16)\nDIM P\nLISTADD(P, 52.0)\nLISTADD(P, 13.0)\nLISTADD(P, 52.0)\nLISTADD(P, 13.01)\n'
-      'LISTADD(P, 52.01)\nLISTADD(P, 13.01)\nMAPDRAWPOLYLINE(P, "Route", 1, 16)',
+      'LISTADD(P, 52.01)\nLISTADD(P, 13.01)\nMAPDRAWPOLYLINE(P, "Route", 1, 16, 0)',
       '',
       const LatLng(0.0, 0.0),
       null);

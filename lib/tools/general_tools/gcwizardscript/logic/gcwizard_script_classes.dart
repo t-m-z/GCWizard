@@ -113,6 +113,7 @@ class GCWizardScriptMapElement {
   final double radius; // meters, only for CIRCLE
   final bool measure; // only for LINE and POLYLINE: show the length as second label line
   final double length; // meters, only for LINE and POLYLINE
+  final bool orthodrome; // only for LINE and POLYLINE: true = orthodrome (geodetic), false = loxodrome (rhumb line)
   // only for POINT: 0 = point with label, 1 = label is drawn as unicode symbol (emoji),
   // 2 = label is the index of an image in the symbol list of the widget
   final int symbol;
@@ -122,7 +123,7 @@ class GCWizardScriptMapElement {
   final String fill;
 
   GCWizardScriptMapElement(this.type, this.coordinates,
-      {this.label = '', this.center, this.radius = 0.0, this.measure = false, this.length = 0.0, this.symbol = 0, this.textSize = 16.0, required this.color, required this.stroke, required this.fill});
+      {this.label = '', this.center, this.radius = 0.0, this.measure = false, this.length = 0.0, this.orthodrome = false, this.symbol = 0, this.textSize = 16.0, required this.color, required this.stroke, required this.fill});
 }
 
 class _GCWizardScriptClassFunctionDefinition {

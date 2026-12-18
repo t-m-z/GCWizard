@@ -41,6 +41,7 @@ import 'package:gc_wizard/tools/coords/centroid/centroid_center_of_gravity/logic
 import 'package:gc_wizard/tools/coords/distance_and_bearing/logic/distance_and_bearing.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/waypoint_projection/logic/projection.dart';
+import 'package:gc_wizard/tools/coords/_common/logic/external_libs/karney.geographic_lib/geographic_lib.dart' as geographiclib;
 import 'package:gc_wizard/tools/crypto_and_encodings/_common/logic/crypt_alphabet_modification.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/abaddon/logic/abaddon.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/alphabet_values/logic/alphabet_values.dart';
@@ -2180,6 +2181,9 @@ class _GCWizardSCriptInterpreter {
           break;
         case 7:
           executeFunction_n_parameter(7);
+          break;
+        case 8:
+          executeFunction_n_parameter(8);
           break;
         default:
           _handleError(_INVALIDNUMBEROFPARAMETER);
