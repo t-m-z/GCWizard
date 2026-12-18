@@ -1025,25 +1025,38 @@ class GCWizardScriptState extends State<GCWizardScript> {
   Map<String, TextStyle> _buildHiglightMap() {
     var highlightMap = <String, TextStyle>{};
 
-    GCWizardScriptFunctions().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.purple)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.purple)});
-    });
-    GCWizardScriptConsts().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.purpleAccent)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.purpleAccent)});
-    });
-    GCWizardScriptCommands().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.blue)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.blue)});
-    });
-    GCWizardScriptControls().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.red)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.red)});
-    });
+    // The keys of the stringMap are used as regular expressions by the CodeController
+    // (wrapped in \b...\b). To highlight keywords in any letter case (e.g. PRINT, print, Print, pRiNt)
+    // every key is built as a case insensitive pattern: PRINT -> [pP][rR][iI][nN][tT]
+    for (var entry in GCWizardScriptFunctions()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.purple);
+    }
+    for (var entry in GCWizardScriptConsts()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.purpleAccent);
+    }
+    for (var entry in GCWizardScriptCommands()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.blue);
+    }
+    for (var entry in GCWizardScriptControls()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.red);
+    }
     for (var entry in GCWizardScriptParantheses) {
       highlightMap.addAll({entry: const TextStyle(color: Colors.orange)});
     }
     return highlightMap;
+  }
+
+  String _caseInsensitivePattern(String keyword) {
+    var pattern = StringBuffer();
+    for (var char in keyword.split('')) {
+      var lower = char.toLowerCase();
+      var upper = char.toUpperCase();
+      if (lower != upper) {
+        pattern.write('[$lower$upper]');
+      } else {
+        pattern.write(RegExp.escape(char));
+      }
+    }
+    return pattern.toString();
   }
 }
