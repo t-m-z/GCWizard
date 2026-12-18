@@ -388,6 +388,11 @@ _GCWList _convertTo(Object target) {
   return targetData;
 }
 
+int? _hemisphereSign(Object? value, String positive) {
+  if (value is! String) return null;
+  return value.trim().toUpperCase() == positive ? 1 : -1;
+}
+
 void _convertFrom(Object source, _GCWList parameter) {
   if (_isNotANumber(source)) {
     _handleError(_INVALIDTYPECAST);
@@ -404,65 +409,59 @@ void _convertFrom(Object source, _GCWList parameter) {
 
   switch (source as num) {
     case _COORD_DMM: //= 1;
-      if (_listLength(parameter) != 6) _handleError(_INVALIDNUMBEROFPARAMETER);
-      parameter_1 = _listGet(parameter, 0)!;
-      if ((parameter_1 as String).toUpperCase() == 'N') {
-        parameter_1 = 1;
-      } else {
-        parameter_1 = -1;
+      if (_listLength(parameter) != 6) {
+        _handleError(_INVALIDNUMBEROFPARAMETER);
+        return;
       }
+      var latSign = _hemisphereSign(_listGet(parameter, 0), 'N');
+      var lonSign = _hemisphereSign(_listGet(parameter, 3), 'E');
       parameter_2 = _listGet(parameter, 1)!;
       parameter_3 = _listGet(parameter, 2)!;
-      parameter_4 = _listGet(parameter, 3)!;
-      if ((parameter_4 as String).toUpperCase() == 'E') {
-        parameter_4 = 1;
-      } else {
-        parameter_4 = -1;
-      }
       parameter_5 = _listGet(parameter, 4)!;
       parameter_6 = _listGet(parameter, 5)!;
-      if (_isNotAString(parameter_1)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAInt(parameter_2)) _handleError(_INVALIDTYPECAST);
-      if (_isNotANumber(parameter_3)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAString(parameter_4)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAInt(parameter_5)) _handleError(_INVALIDTYPECAST);
-      if (_isNotANumber(parameter_6)) _handleError(_INVALIDTYPECAST);
+      if (latSign == null ||
+          lonSign == null ||
+          _isNotAInt(parameter_2) ||
+          _isNotANumber(parameter_3) ||
+          _isNotAInt(parameter_5) ||
+          _isNotANumber(parameter_6)) {
+        _handleError(_INVALIDTYPECAST);
+        return;
+      }
       DMMCoordinate result = DMMCoordinate(
-        DMMLatitude(parameter_1 as int, parameter_2 as int, parameter_3 as double),
-        DMMLongitude(parameter_4 as int, parameter_5 as int, parameter_6 as double),
+        DMMLatitude(latSign, parameter_2 as int, (parameter_3 as num).toDouble()),
+        DMMLongitude(lonSign, parameter_5 as int, (parameter_6 as num).toDouble()),
       );
       coord = result.toLatLng();
       break;
 
     case _COORD_DMS: //= 2;
-      if (_listLength(parameter) != 8) _handleError(_INVALIDNUMBEROFPARAMETER);
-      parameter_1 = _listGet(parameter, 0)!;
-      if ((parameter_1 as String).toUpperCase() == 'N') {
-        parameter_1 = 1;
-      } else {
-        parameter_1 = -1;
+      if (_listLength(parameter) != 8) {
+        _handleError(_INVALIDNUMBEROFPARAMETER);
+        return;
       }
+      var latSign = _hemisphereSign(_listGet(parameter, 0), 'N');
+      var lonSign = _hemisphereSign(_listGet(parameter, 4), 'E');
       parameter_2 = _listGet(parameter, 1)!;
       parameter_3 = _listGet(parameter, 2)!;
       parameter_4 = _listGet(parameter, 3)!;
-      parameter_5 = _listGet(parameter, 4)!;
-      if ((parameter_5 as String).toUpperCase() == 'E') {
-        parameter_5 = 1;
-      } else {
-        parameter_5 = -1;
-      }
       parameter_6 = _listGet(parameter, 5)!;
       parameter_7 = _listGet(parameter, 6)!;
       parameter_8 = _listGet(parameter, 7)!;
-      if (_isNotAString(parameter_1)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAInt(parameter_2)) _handleError(_INVALIDTYPECAST);
-      if (_isNotANumber(parameter_3)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAString(parameter_4)) _handleError(_INVALIDTYPECAST);
-      if (_isNotAInt(parameter_5)) _handleError(_INVALIDTYPECAST);
-      if (_isNotANumber(parameter_6)) _handleError(_INVALIDTYPECAST);
+      if (latSign == null ||
+          lonSign == null ||
+          _isNotAInt(parameter_2) ||
+          _isNotAInt(parameter_3) ||
+          _isNotANumber(parameter_4) ||
+          _isNotAInt(parameter_6) ||
+          _isNotAInt(parameter_7) ||
+          _isNotANumber(parameter_8)) {
+        _handleError(_INVALIDTYPECAST);
+        return;
+      }
       DMSCoordinate result = DMSCoordinate(
-        DMSLatitude(parameter_1 as int, parameter_2 as int, parameter_3 as int, parameter_7 as double),
-        DMSLongitude(parameter_5 as int, parameter_6 as int, parameter_7 as int, parameter_8 as double),
+        DMSLatitude(latSign, parameter_2 as int, parameter_3 as int, (parameter_4 as num).toDouble()),
+        DMSLongitude(lonSign, parameter_6 as int, parameter_7 as int, (parameter_8 as num).toDouble()),
       );
       coord = result.toLatLng();
       break;
