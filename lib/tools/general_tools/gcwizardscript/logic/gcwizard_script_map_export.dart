@@ -105,6 +105,7 @@ String _exportJson(List<GCWizardScriptMapElement> elements) {
       if (element.type == GCWizardScriptMapElementType.POINT) entry['symbol'] = element.symbol;
       if (_isLine(element)) {
         entry['measure'] = element.measure;
+        entry['orthodrome'] = element.orthodrome;
         entry['length'] = element.length;
       }
       entry['textsize'] = element.textSize;
