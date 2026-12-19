@@ -47,7 +47,7 @@ void main() {
    // _inputsToExpected.addAll(_inputsMathNestedFunctionsToExpected); // passed 05.05.2024
    // _inputsToExpected.addAll(_inputsNestedLoopsToExpected); // passed 05.05.2024
    // _inputsToExpected.addAll(_inputsConstToExpected); // passed 05.05.2024
-   // _inputsToExpected.addAll(_inputsCoordinatesToExpected); // passed 05.05.2024
+   // _inputsToExpected.addAll(_inputsCoordinatesToExpected); // passed 19.12.2026
    // _inputsToExpected.addAll(_inputsCommandsPRINTToExpected); // passed 22.05.2024
    // _inputsToExpected.addAll(_inputsCommandsIFToExpected); // passed 20.07.2024
    // _inputsToExpected.addAll(_inputsCommandsFORIFToExpected); // passed 20.07.2024
