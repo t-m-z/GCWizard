@@ -20,7 +20,7 @@ List<Map<String, Object?>> _inputsWaypoinsToExpected = [
   {'code' : 'WPTSLON("1")', 'expectedOutput' : '', 'error': 'gcwizard_script_casting_error'},
   {'code' : 'WPTSLON(4)', 'expectedOutput' : '', 'error': 'gcwizard_script_range_error'},
 
-  {'code' : 'WPTSCENTER(4)', 'expectedOutput' : ''},
+  {'code' : 'WPTSCENTER(4)', 'expectedOutput' : '', 'error': 'gcwizard_script_range_error'},
   {'code' : 'WPTSCENTER()', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
 
   {'code' : 'WPTSADD(10.0, 10.0)\nPRINT WPTSCOUNT()', 'expectedOutput' : '1', },
@@ -28,5 +28,10 @@ List<Map<String, Object?>> _inputsWaypoinsToExpected = [
   {'code' : 'WPTSADD(10.0, 20.0)\nPRINT WPTSCOUNT()\nPRINT WPTSLON(1)', 'expectedOutput' : '1\n20.0', },
 
   {'code' : 'WPTSADD(0.0, 0.0)\nWPTSADD(10.0, 0.0)\nWPTSADD(0.0, 10.0)\nPRINT WPTSCOUNT()\nWPTSCENTER(0)\nPRINT GETLAT(), GETLON()', 'expectedOutput' : '3\n3.3333333333333335      3.3333333333333335', },
+
+  {'code' : 'WPTSADD(52, 13)\nPRINT WPTSCOUNT()\nPRINT WPTSLAT(1)', 'expectedOutput' : '1\n52.0'},
+  {'code' : 'WPTSCENTER(0)', 'expectedOutput' : '', 'error': 'gcwizard_script_range_error'},
+  {'code' : 'WPTSADD(52.0, 13.0)\nPRINT WPTSLAT(0)', 'expectedOutput' : '0.0', 'error': 'gcwizard_script_range_error'},
+  {'code' : 'WPTSADD(52.0, 13.0)\nPRINT WPTSLON(2)', 'expectedOutput' : '0.0', 'error': 'gcwizard_script_range_error'},
 
 ];

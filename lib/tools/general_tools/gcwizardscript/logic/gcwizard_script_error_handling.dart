@@ -115,6 +115,11 @@ void _resetErrors() {
 }
 
 void _handleError(int error) {
+  // keep the first error: follow-up errors of the same run would hide the real cause
+  if (_state.halt) {
+    _state.scriptIndex = _state.script.length - 1;
+    return;
+  }
   _state.halt = true;
   _state.errorMessage = _errorMessages[error] ?? '';
   _state.errorPosition = _state.scriptIndex;

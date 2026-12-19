@@ -11,6 +11,7 @@ import 'package:gc_wizard/tools/coords/_common/formats/mapcode/logic/external_li
 import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format_constants.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/ellipsoid.dart';
+import 'package:gc_wizard/tools/coords/centerpoint/center_three_points/logic/center_three_points.dart';
 import 'package:gc_wizard/tools/coords/centerpoint/center_two_points/logic/center_two_points.dart';
 import 'package:gc_wizard/tools/coords/centerpoint/logic/centerpoint_distance.dart';
 import 'package:gc_wizard/tools/coords/centroid/centroid_arithmetic_mean/logic/centroid_arithmetic_mean.dart';

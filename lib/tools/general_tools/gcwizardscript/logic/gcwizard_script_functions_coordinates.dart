@@ -5,8 +5,21 @@ String _wgs84(Object x, Object y) {
     _handleError(_INVALIDTYPECAST);
     return '';
   }
+  if (_invalidLatLon(x, y)) return '';
   var coord = LatLng(_toDouble(x), _toDouble(y));
   return coord.latitude.toString() + ' ' + coord.longitude.toString();
+}
+
+bool _invalidLatLon(Object lat, Object lon) {
+  if ((lat as num).abs() > 90) {
+    _handleError(_INVALIDLATITUDE);
+    return true;
+  }
+  if ((lon as num).abs() > 180) {
+    _handleError(_INVALIDLONGITUDE);
+    return true;
+  }
+  return false;
 }
 
 double _getLon() {
@@ -856,6 +869,7 @@ double _distance(Object lat1, Object lon1, Object lat2, Object lon2) {
     _handleError(_INVALIDTYPECAST);
     return 0.0;
   }
+  if (_invalidLatLon(lat1, lon1) || _invalidLatLon(lat2, lon2)) return 0.0;
   return distanceBearing(LatLng(_toDouble(lat1), _toDouble(lon1)), LatLng(_toDouble(lat2), _toDouble(lon2)),
           const Ellipsoid(ELLIPSOID_NAME_WGS84, 6378137.0, 298.257223563))
       .distance;
@@ -866,6 +880,7 @@ double _bearing(Object lat1, Object lon1, Object lat2, Object lon2) {
     _handleError(_INVALIDTYPECAST);
     return 0.0;
   }
+  if (_invalidLatLon(lat1, lon1) || _invalidLatLon(lat2, lon2)) return 0.0;
   return distanceBearing(
           LatLng(_toDouble(lat1), _toDouble(lon1)), LatLng(_toDouble(lat2), _toDouble(lon2)), Ellipsoid.WGS84)
       .bearingAToB;
@@ -876,6 +891,7 @@ void _projection(Object lat, Object lon, Object distance, Object bearing) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
+  if (_invalidLatLon(lat, lon)) return;
   LatLng _currentValues =
       projection(LatLng(_toDouble(lat), _toDouble(lon)), _toDouble(bearing), _toDouble(distance), Ellipsoid.WGS84);
   _state.GCWizardScript_LAT = _currentValues.latitude;
@@ -892,28 +908,28 @@ void _centerThreePoints(Object lat1, Object lon1, Object lat2, Object lon2, Obje
     _handleError(_INVALIDTYPECAST);
     return;
   }
+  if (_invalidLatLon(lat1, lon1) || _invalidLatLon(lat2, lon2) || _invalidLatLon(lat3, lon3)) return;
 
-  double latitude1 = _toDouble(lat1);
-  double longitude1 = _toDouble(lon1);
-  double latitude2 = _toDouble(lat2);
-  double longitude2 = _toDouble(lon2);
-  double latitude3 = _toDouble(lat3);
-  double longitude3 = _toDouble(lon3);
-
-  double yDelta_a = latitude2 - latitude1;
-  double xDelta_a = longitude2 - longitude1;
-  double yDelta_b = latitude3 - latitude2;
-  double xDelta_b = longitude3 - longitude2;
-
-  double aSlope = yDelta_a / xDelta_a;
-  double bSlope = yDelta_b / xDelta_b;
-
-  _state.GCWizardScript_LON = (aSlope * bSlope * (latitude1 - latitude3) +
-          bSlope * (longitude1 + longitude2) -
-          aSlope * (longitude2 + longitude3)) /
-      (2 * (bSlope - aSlope));
-  _state.GCWizardScript_LAT =
-      -1 * (_state.GCWizardScript_LON - (longitude1 + longitude2) / 2) / aSlope + (latitude1 + latitude2) / 2;
+  var p1 = LatLng(_toDouble(lat1), _toDouble(lon1));
+  var p2 = LatLng(_toDouble(lat2), _toDouble(lon2));
+  var p3 = LatLng(_toDouble(lat3), _toDouble(lon3));
+  CenterPointDistance center;
+  if (p1 == p2 && p1 == p3) {
+    center = CenterPointDistance(p1, 0.0);
+  } else if (p1 == p2 || p1 == p3) {
+    // only two different points: the center lies in the middle of them
+    center = centerPointTwoPoints(p1, p1 == p2 ? p3 : p2, Ellipsoid.WGS84);
+  } else if (p2 == p3) {
+    center = centerPointTwoPoints(p1, p2, Ellipsoid.WGS84);
+  } else {
+    center = centerPointThreePoints(p1, p2, p3, Ellipsoid.WGS84);
+  }
+  if (center.centerPoint.latitude.isNaN || center.centerPoint.longitude.isNaN) {
+    _handleError(_RANGEERROR);
+    return;
+  }
+  _state.GCWizardScript_LAT = center.centerPoint.latitude;
+  _state.GCWizardScript_LON = center.centerPoint.longitude;
 }
 
 void _centerTwoPoints(Object lat1, Object lon1, Object lat2, Object lon2) {
@@ -921,6 +937,7 @@ void _centerTwoPoints(Object lat1, Object lon1, Object lat2, Object lon2) {
     _handleError(_INVALIDTYPECAST);
     return;
   }
+  if (_invalidLatLon(lat1, lon1) || _invalidLatLon(lat2, lon2)) return;
   CenterPointDistance coord = centerPointTwoPoints(
       LatLng(_toDouble(lat1), _toDouble(lon1)), LatLng(_toDouble(lat2), _toDouble(lon2)), Ellipsoid.WGS84);
   _state.GCWizardScript_LAT = coord.centerPoint.latitude;
@@ -932,7 +949,15 @@ double _dmmtodec(Object? dec, Object? min) {
     _handleError(_INVALIDTYPECAST);
     return 0.0;
   }
-  return (dec as int) + _toDouble(min) / 60;
+  int degrees = dec as int;
+  double minutes = _toDouble(min);
+  if (minutes.abs() >= 60) {
+    _handleError(_RANGEERROR);
+    return 0.0;
+  }
+  // the sign of the value is the sign of the degrees (or of the minutes for 0 degrees)
+  int sign = (degrees < 0 || (degrees == 0 && minutes < 0)) ? -1 : 1;
+  return sign * (degrees.abs() + minutes.abs() / 60);
 }
 
 double _dmstodec(Object? dec, Object? min, Object? sec) {
@@ -940,7 +965,16 @@ double _dmstodec(Object? dec, Object? min, Object? sec) {
     _handleError(_INVALIDTYPECAST);
     return 0.0;
   }
-  return (dec as int) + (min as int) / 60 + _toDouble(sec) / 3600;
+  int degrees = dec as int;
+  int minutes = min as int;
+  double seconds = _toDouble(sec);
+  if (minutes.abs() >= 60 || seconds.abs() >= 60) {
+    _handleError(_RANGEERROR);
+    return 0.0;
+  }
+  // the sign of the value is the sign of the first part that is not 0
+  int sign = (degrees < 0 || (degrees == 0 && (minutes < 0 || (minutes == 0 && seconds < 0)))) ? -1 : 1;
+  return sign * (degrees.abs() + minutes.abs() / 60 + seconds.abs() / 3600);
 }
 
 String _dectodmm(Object? dec) {
@@ -949,14 +983,13 @@ String _dectodmm(Object? dec) {
     return '';
   }
   double value = _toDouble(dec);
-  String result = '';
-  double ms = 0.0;
+  // thousandths of a minute, rounded once to avoid 60.000'
+  int milliMinutes = (value.abs() * 60000).round();
+  int degrees = milliMinutes ~/ 60000;
+  double minutes = (milliMinutes % 60000) / 1000;
+  String sign = (value < 0 && milliMinutes > 0) ? '-' : '';
 
-  result = (value.truncate()).toString() + '° ';
-  ms = (value - value.truncate()) * 60;
-  result += ms.toStringAsFixed(3) + "' ";
-
-  return result;
+  return sign + degrees.toString() + '° ' + minutes.toStringAsFixed(3) + "' ";
 }
 
 String _dectodms(Object? dec) {
@@ -965,17 +998,14 @@ String _dectodms(Object? dec) {
     return '';
   }
   double value = _toDouble(dec);
-  String result = '';
-  double ms = 0.0;
+  // thousandths of a second, rounded once to avoid 60.000"
+  int milliSeconds = (value.abs() * 3600000).round();
+  int degrees = milliSeconds ~/ 3600000;
+  int minutes = (milliSeconds % 3600000) ~/ 60000;
+  double seconds = (milliSeconds % 60000) / 1000;
+  String sign = (value < 0 && milliSeconds > 0) ? '-' : '';
 
-  result = (value.truncate()).toString() + '° ';
-  ms = (value - value.truncate()) * 60;
-  result += ms.truncate().toString() + "' ";
-
-  ms = (ms - ms.truncate()) * 60;
-  result += ms.toStringAsFixed(3) + '"';
-
-  return result;
+  return sign + degrees.toString() + '° ' + minutes.toString() + "' " + seconds.toStringAsFixed(3) + '"';
 }
 
 String _dmmtodms(Object? dec, Object? min) {
@@ -983,7 +1013,9 @@ String _dmmtodms(Object? dec, Object? min) {
     _handleError(_INVALIDTYPECAST);
     return '';
   }
-  return (_dectodms(_dmmtodec(dec, min)));
+  double value = _dmmtodec(dec, min);
+  if (_state.halt) return '';
+  return _dectodms(value);
 }
 
 String _dmstodmm(Object? dec, Object? min, Object? sec) {
@@ -991,7 +1023,9 @@ String _dmstodmm(Object? dec, Object? min, Object? sec) {
     _handleError(_INVALIDTYPECAST);
     return '';
   }
-  return (_dectodmm(_dmstodec(dec, min, sec)));
+  double value = _dmstodec(dec, min, sec);
+  if (_state.halt) return '';
+  return _dectodmm(value);
 }
 
 String _latSign(int sign) {

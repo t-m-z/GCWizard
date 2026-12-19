@@ -8,8 +8,8 @@ List<Map<String, Object?>> _inputsHashToExpected = [
   {'code' : 'print HASH("MD2", 0, "0", "testkey", "test")', 'expectedOutput' : '', 'error': 'gcwizard_script_casting_error'},
   {'code' : 'print HASH("MD2", 0, "0", 0, "test")', 'expectedOutput' : '', 'error': 'gcwizard_script_casting_error'},
   {'code' : 'print HASH("MD2", 0, 0, 0, "test")', 'expectedOutput' : '', 'error': 'gcwizard_script_casting_error'},
-  {'code' : 'print HASH("MD2", 0, 0, "testkey", "test", 0)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print HASH("MD2", 0, 0, "testkey")', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print HASH("MD2", 0, 0, "testkey", "test", 0)', 'expectedOutput' : '', 'error': 'gcwizard_script_unbalanced_parentheses'},
+  {'code' : 'print HASH("MD2", 0, 0, "testkey")', 'expectedOutput' : '', 'error': 'gcwizard_script_unbalanced_parentheses'},
 
   {'code' : 'print HASH("MD2", 0, 0, "testkey", "test")', 'expectedOutput' : 'dd34716876364a02d0195e2fb9ae2d1b'},
   {'code' : 'print HASH("MD2", 0, 1, "testkey", "test")', 'expectedOutput' : '1085c46a71db0553315b7e6a6e8f3573'},
