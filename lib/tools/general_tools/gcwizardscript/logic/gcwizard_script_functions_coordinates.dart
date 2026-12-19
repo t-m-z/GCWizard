@@ -912,8 +912,20 @@ void _centerThreePoints(Object lat1, Object lon1, Object lat2, Object lon2, Obje
   }
   if (_invalidLatLon(lat1, lon1) || _invalidLatLon(lat2, lon2) || _invalidLatLon(lat3, lon3)) return;
 
-  CenterPointDistance center = centerPointThreePoints(LatLng(_toDouble(lat1), _toDouble(lon1)),
-      LatLng(_toDouble(lat2), _toDouble(lon2)), LatLng(_toDouble(lat3), _toDouble(lon3)), Ellipsoid.WGS84);
+  var p1 = LatLng(_toDouble(lat1), _toDouble(lon1));
+  var p2 = LatLng(_toDouble(lat2), _toDouble(lon2));
+  var p3 = LatLng(_toDouble(lat3), _toDouble(lon3));
+  CenterPointDistance center;
+  if (p1 == p2 && p1 == p3) {
+    center = CenterPointDistance(p1, 0.0);
+  } else if (p1 == p2 || p1 == p3) {
+    // only two different points: the center lies in the middle of them
+    center = centerPointTwoPoints(p1, p1 == p2 ? p3 : p2, Ellipsoid.WGS84);
+  } else if (p2 == p3) {
+    center = centerPointTwoPoints(p1, p2, Ellipsoid.WGS84);
+  } else {
+    center = centerPointThreePoints(p1, p2, p3, Ellipsoid.WGS84);
+  }
   if (center.centerPoint.latitude.isNaN || center.centerPoint.longitude.isNaN) {
     _handleError(_RANGEERROR);
     return;

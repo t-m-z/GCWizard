@@ -309,5 +309,6 @@ List<Map<String, Object?>> _inputsCoordinatesToExpected = [
   {'code' : 'CENTERTHREEPOINTS(52.0, 13.0, 53.0, 13.0, 52.0, 14.0)\nPRINT ROUND(GETLAT(), 5)\nPRINT ROUND(GETLON(), 5)', 'expectedOutput' : '52.49896\n13.5'},
   {'code' : 'CENTERTHREEPOINTS(52.0, 13.0, 52.1, 13.2, 52.2, 13.0)\nPRINT ROUND(GETLAT(), 5)\nPRINT ROUND(GETLON(), 5)', 'expectedOutput' : '52.1\n13.03408'},
   {'code' : 'CENTERTHREEPOINTS(52.0, 13.0, 52.0, 13.0, 52.0, 13.0)\nPRINT GETLAT()\nPRINT GETLON()', 'expectedOutput' : '52.0\n13.0'},
+  {'code' : 'CENTERTHREEPOINTS(52.0, 13.0, 52.0, 13.0, 54.0, 13.0)\nPRINT ROUND(GETLAT(), 3)\nPRINT ROUND(GETLON(), 3)', 'expectedOutput' : '53.0\n13.0'},
   {'code' : 'CENTERTHREEPOINTS(52.0, 13.0, 53.0, 13.0, 95.0, 14.0)', 'expectedOutput' : '', 'error': 'gcwizard_script_invalid_lat'},
 ];
