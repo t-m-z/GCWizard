@@ -57,6 +57,7 @@ class _FormulaSolverFormulaValuesState extends State<_FormulaSolverFormulaValues
     }
 
     var value = entry.value;
+    entry.key = _newKeyController.text; //MAL, 12/2026: No idea, why this is necessary, but otherwise the Keys will be repeated for some strange reasons...
 
     if (!hasLetters(value)) {
       _doInsertEntry(entry);

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -7,21 +8,46 @@ import 'package:gc_wizard/tools/images_and_files/binary2image/logic/binary2image
 import 'package:gc_wizard/utils/string_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/color_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/image_utils/drawable_image_data.dart';
+import 'package:mobile_scanner/mobile_scanner.dart' as scan;
+import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:qr/qr.dart' as qr;
-import 'package:r_scan/r_scan.dart' as scan;
 import 'package:utility/utility.dart';
 
 const defaultErrorCorrectLevel = qr.QrErrorCorrectLevel.low;
 const inputTooLongException = 'InputTooLongException';
 
-/// Parse to code string with Uint8list
+/// Parse image bytes to code string.
 Future<String?> scanBytes(Uint8List? bytes) async {
-  if (bytes == null) return null;
+  if (bytes == null || bytes.isEmpty) return null;
+
+  File? imageFile;
+  scan.MobileScannerController? controller;
+
   try {
-    var codes = await scan.RScan.scanImageMemory(bytes);
-    return codes.message;
-  } catch (e) {}
-  return null;
+    imageFile = await createTmpFile('img', bytes);
+
+    controller = scan.MobileScannerController(
+      formats: const [],
+    );
+
+    final result = await controller.analyzeImage(imageFile.path);
+
+    if (result == null || result.barcodes.isEmpty) {
+      return null;
+    }
+
+    return result.barcodes.first.rawValue;
+  } catch (e) {
+    return null;
+  } finally {
+    if (controller != null) {
+      await controller.dispose();
+    }
+
+    if (imageFile != null) {
+      await deleteFile(imageFile.path);
+    }
+  }
 }
 
 Map<qr.QrErrorCorrectLevel, String> errorCorrectLevel() {
@@ -67,7 +93,7 @@ List<String>? _createQrCode(qr.QrCode qrCode) {
   for (int y = 0; y < qrCode.moduleCount; y++) {
     var line = '';
     for (int x = 0; x < qrCode.moduleCount; x++) {
-      line += (qrImage.isDark(y, x)) ? '1' : '0';
+      line += qrImage.isDark(y, x) ? '1' : '0';
     }
     lines.add(line);
   }
