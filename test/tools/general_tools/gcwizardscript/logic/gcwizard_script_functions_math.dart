@@ -23,9 +23,9 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print MOD(11, X)', 'expectedOutput' : '0', 'error': 'gcwizard_script_division_by_zero'},
   {'code' : 'print MOD(, X)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
   {'code' : 'print MOD(11, )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print MOD(11)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print MOD(11)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
   {'code' : 'print MOD(11, 0)', 'expectedOutput' : '0', 'error': 'gcwizard_script_division_by_zero'},
-  {'code' : 'print MOD(11, 3, 2)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print MOD(11, 3, 2)', 'expectedOutput' : '', 'error': 'gcwizard_script_unbalanced_parentheses'},
 
   {'code' : 'print SGN(11)', 'expectedOutput' : '1'},
   {'code' : 'print SGN(11.0)', 'expectedOutput' : '1'},
@@ -56,7 +56,7 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print GGT(0, 3)', 'expectedOutput' : '3'},
   {'code' : 'print GGT(12, 0)', 'expectedOutput' : '12'},
   {'code' : 'print GGT( )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print GGT(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print GGT(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
   {'code' : 'print GGT(X, 3)', 'expectedOutput' : '3'},
   {'code' : 'print GGT(11, X)', 'expectedOutput' : '11'},
   {'code' : 'print GGT(X, X)', 'expectedOutput' : '0'},
@@ -71,17 +71,17 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print KGV(0, 3)', 'expectedOutput' : '0.0'},
   {'code' : 'print KGV(12, 0)', 'expectedOutput' : '0.0'},
   {'code' : 'print KGV( )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print KGV(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print KGV(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
   {'code' : 'print KGV(X, 3)', 'expectedOutput' : '0.0'},
   {'code' : 'print KGV(11, X)', 'expectedOutput' : '0.0'},
   {'code' : 'print KGV(X, X)', 'expectedOutput' : 'NaN'},
   {'code' : 'print KGV(11, )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
 
   {'code' : 'print FAC(3)', 'expectedOutput' : '6'},
-  {'code' : 'print FAC(3.6)', 'expectedOutput' : '0', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print FAC(3.6)', 'expectedOutput' : '0', 'error': 'gcwizard_script_casting_error'},
   {'code' : 'print FAC(-2)', 'expectedOutput' : '1'},
-  {'code' : 'print FAC(-2.6)', 'expectedOutput' : '0', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print FAC(-2.6, 5)', 'expectedOutput' : '0', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print FAC(-2.6)', 'expectedOutput' : '0', 'error': 'gcwizard_script_casting_error'},
+  {'code' : 'print FAC(-2.6, 5)', 'expectedOutput' : '0', 'error': 'gcwizard_script_unbalanced_parentheses'},
   {'code' : 'print FAC( )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
   {'code' : 'print FAC(X)', 'expectedOutput' : '1'},
 
@@ -263,11 +263,11 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print POW(0, 3)', 'expectedOutput' : '0'},
   {'code' : 'print POW(12, 0)', 'expectedOutput' : '1'},
   {'code' : 'print POW( )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print POW(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print POW(3 )', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
   {'code' : 'print POW(X, 3)', 'expectedOutput' : '0.0'},
   {'code' : 'print POW(11, X)', 'expectedOutput' : '1.0'},
   {'code' : 'print POW(X, X)', 'expectedOutput' : '1.0'},
-  {'code' : 'print POW(11, )', 'expectedOutput' : '0', 'error': 'gcwizard_script_casting_error'},
+  {'code' : 'print POW(11, )', 'expectedOutput' : '0', 'error': 'gcwizard_script_syntax_error'},
 
   {'code' : 'print QSUM(0)', 'expectedOutput' : '0'},
   {'code' : 'print QSUM(1)', 'expectedOutput' : '1'},
@@ -311,4 +311,4 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print issqr(4)', 'expectedOutput' : '1'},
   {'code' : 'print issqr(14)', 'expectedOutput' : '0'},
 
-];
+];
