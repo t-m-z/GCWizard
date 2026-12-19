@@ -2,11 +2,11 @@ part of 'gcwizard_scipt_test.dart';
 
 // ignore: unused_element
 List<Map<String, Object?>> _inputsBaseToExpected = [
-  {'code' : 'print BASE(16.0, 0, "30")', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print BASE(16.0, 0, "30")', 'expectedOutput' : '', 'error': 'gcwizard_script_casting_error'},
   {'code' : 'print BASE(16, test, "30")', 'expectedOutput' : '0'},
-  {'code' : 'print BASE(15, 0, "30")', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print BASE(16, 0, "30", 5)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
-  {'code' : 'print BASE(16, 0)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
+  {'code' : 'print BASE(15, 0, "30")', 'expectedOutput' : '', 'error': 'gcwizard_script_invalid_basetype'},
+  {'code' : 'print BASE(16, 0, "30", 5)', 'expectedOutput' : '', 'error': 'gcwizard_script_unbalanced_parentheses'},
+  {'code' : 'print BASE(16, 0)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
 
   {'code' : 'print BASE(16, 0, "30")', 'expectedOutput' : '0'},
   {'code' : 'print BASE(16, 0, "3A")', 'expectedOutput' : ':'},

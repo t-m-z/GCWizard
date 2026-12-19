@@ -13,13 +13,10 @@ void _wptsAdd(Object lat, Object lon) {
     _handleError(_INVALIDLONGITUDE);
     return;
   }
-  lat = lat as double;
-  lon = lon as double;
-
   var wpt = GCWMapPoint(
       uuid: 'wpt',
       markerText: 'wpt',
-      point: LatLng(lat, lon),
+      point: LatLng(lat.toDouble(), lon.toDouble()),
       coordinateFormat: CoordinateFormat(CoordinateFormatKey.DEC),
       color: Colors.black,
       isEditable: false,
@@ -63,6 +60,10 @@ double _wptsLon(Object i) {
 void _wptsCenter(Object x) {
   if (!_isANumber(x)) {
     _handleError(_INVALIDTYPECAST);
+    return;
+  }
+  if (_state.waypoints.isEmpty) {
+    _handleError(_RANGEERROR);
     return;
   }
   List<LatLng> coords = [];
