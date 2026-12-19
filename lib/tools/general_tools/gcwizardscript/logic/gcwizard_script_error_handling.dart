@@ -115,6 +115,7 @@ void _resetErrors() {
 }
 
 void _handleError(int error) {
+  _state.errorCount++;
   // keep the first error: follow-up errors of the same run would hide the real cause
   if (_state.halt) {
     _state.scriptIndex = _state.script.length - 1;

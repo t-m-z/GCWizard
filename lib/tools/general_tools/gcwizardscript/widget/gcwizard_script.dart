@@ -1,12 +1,15 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'dart:ui';
 
 import 'package:code_text_field/code_text_field.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:gc_wizard/tools/symbol_tables/_common/logic/symbol_table_data.dart';
+import 'package:gc_wizard/utils/data_type_utils/object_type_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
+import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer.dart';
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
@@ -17,7 +20,6 @@ import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
 import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
 import 'package:gc_wizard/common_widgets/gcw_openfile.dart';
 import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
-import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/common_widgets/image_viewers/gcw_imageview.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
@@ -32,6 +34,7 @@ import 'package:gc_wizard/tools/coords/map_view/logic/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/gcw_mapview.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script_map_export.dart';
+import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_beeper.dart';
 import 'package:gc_wizard/tools/general_tools/gcwizardscript/widget/gcwizard_script_help.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/file_utils/file_utils.dart';
@@ -40,7 +43,7 @@ import 'package:gc_wizard/utils/ui_dependent_utils/file_widget_utils.dart';
 import 'package:http/http.dart' as http;
 
 class GCWizardScript extends StatefulWidget {
-  const GCWizardScript({Key? key}) : super(key: key);
+  const GCWizardScript({super.key});
 
   @override
   GCWizardScriptState createState() => GCWizardScriptState();
@@ -54,12 +57,66 @@ class GCWizardScriptState extends State<GCWizardScript> {
   String _currentInput = '';
 
   GCWizardScriptOutput _currentOutput = GCWizardScriptOutput.empty();
+  final GCWizardScriptBeeper _beeper = GCWizardScriptBeeper();
 
   Uint8List _outGraphicData = Uint8List.fromList([]);
   bool _loadFile = false;
 
   bool _loadCoords = false;
   var _currentCoords = defaultBaseCoordinate;
+
+  var _isClosingDialogShowing = false;
+
+  // Output text widget: gets the focus (is scrolled into view) when a script starts
+  final GlobalKey _outputTextKey = GlobalKey();
+
+  bool _focusOutputPending = false;
+  var _canClosePopReady = false;
+
+  final String _ASSET_PATH =
+      'lib/tools/general_tools/gcwizardscript/assets/cache_symbols.zip';
+
+  List<Map<String, SymbolData>> _symbols = [];
+
+  Future<ui.Image> _initializeImage(Uint8List bytes) async {
+    return decodeImageFromList(bytes);
+  }
+
+  Future<void> _initalizeImages() async {
+    // Read the Zip file from disk.
+    ByteData bytes;
+    try {
+      bytes = await DefaultAssetBundle.of(context).load(_ASSET_PATH);
+    } catch (e) {
+      return; // asset missing: no symbols
+    }
+    // Decode the Zip file
+    final archive = extractZipArchive(bytes.buffer.asUint8List());
+
+    _symbols = [];
+    for (var file in archive) {
+      var key = file.name.split('.png')[0];
+
+      var imagePath = (file.isFile && SymbolTableConstants.IMAGE_SUFFIXES.hasMatch(file.name)) ? file.name : null;
+      if (imagePath == null) continue;
+
+      var data = toUint8ListOrNull(file.content);
+      if (data != null) {
+        var standardImage = await _initializeImage(data);
+        ui.Image? specialEncryptionImage;
+
+        _symbols.add({
+          key: SymbolData(
+              path: imagePath,
+              bytes: data,
+              standardImage: standardImage,
+              specialEncryptionImage: specialEncryptionImage)
+        });
+      }
+    }
+
+    if (mounted) setState(() {});
+  }
 
   @override
   void initState() {
@@ -72,117 +129,172 @@ class GCWizardScriptState extends State<GCWizardScript> {
       language: getLanguage(CodeHighlightingLanguage.BASIC),
       stringMap: _buildHiglightMap(),
     );
+    // context lookups (DefaultAssetBundle.of) are not allowed during initState
+    WidgetsBinding.instance.addPostFrameCallback((_) => _initalizeImages());
   }
 
   @override
   void dispose() {
     _programController.dispose();
     _outputController.dispose();
+    _beeper.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        GCWCodeTextField(
-          lineNumbers: false,
-          lineNumberStyle: const GCWCodeTextFieldLineNumberStyle(width: 48),
-          controller: _programController,
-          language: CodeHighlightingLanguage.BASIC,
-          readOnly: false,
-          onChanged: (text) {
-            setState(() {
-              _currentProgram = text;
-            });
-          },
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: <Widget>[
-            GCWIconButton(
-              icon: Icons.run_circle_outlined,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                _currentInput = '';
-                _currentOutput.continueState = null;
-                _interpretGCWScriptAsync();
-              },
-            ),
-            GCWIconButton(
-              icon: Icons.file_open,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                setState(() {
-                  _loadFile = !_loadFile;
-                });
-              },
-            ),
-            GCWIconButton(
-              icon: Icons.save,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                _exportFile(context, Uint8List.fromList(_currentProgram.codeUnits), GCWizardScriptFileType.PROGRAM);
-              },
-            ),
-            GCWIconButton(
-              icon: Icons.clear,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                setState(() {
-                  _programController.text = '';
-                  _currentProgram = '';
-                  _currentOutput = GCWizardScriptOutput.empty();
-                });
-              },
-            ),
-            GCWIconButton(
-              icon: Icons.help_outline,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                _openHelpWidget(context);
-              },
-            ),
-            GCWIconButton(
-              icon: Icons.location_on,
-              size: IconButtonSize.SMALL,
-              onPressed: () {
-                setState(() {
-                  _loadCoords = !_loadCoords;
-                });
-              },
-            ),
-          ],
-        ),
-        if (_loadFile)
-          GCWOpenFile(
-            onLoaded: (_file) {
-              if (_file == null) {
-                showSnackBar(i18n(context, 'common_loadfile_exception_notloaded'), context);
-                _loadFile = !_loadFile;
-                return;
-              }
+    // https://www.kindacode.com/article/flutter-ask-for-confirmation-when-back-button-pressed/
+    // https://stackoverflow.com/questions/77500680/willpopscope-is-deprecated-after-flutter-3-12
+    // https://api.flutter.dev/flutter/widgets/PopScope-class.html
+    return PopScope(
+      canPop: _canClosePopReady,
+      onPopInvokedWithResult: (didPop, result) async {
+        // show the confirm dialog
+        if (didPop) {
+          return;
+        } else {
+          if (_isClosingDialogShowing) return;
+          _isClosingDialogShowing = true;
 
-              _currentProgram = String.fromCharCodes(_file.bytes);
-              _programController.text = _currentProgram;
-              _loadFile = !_loadFile;
-              setState(() {});
-            },
-          ),
-        if (_loadCoords)
-          GCWCoords(
-            title: i18n(context, 'gcwizard_script_coords'),
-            coordsFormat: _currentCoords.format,
-            onChanged: (ret) {
+          if (!context.mounted) return;
+
+          final bool? shouldExit = await showDialog<bool>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                title: Text(i18n(context, 'gcwizard_script_exit_title')),
+                titleTextStyle: const TextStyle(color: Colors.black, fontSize: 16.0, fontWeight: FontWeight.bold),
+                content: Text(i18n(context, 'gcwizard_script_exit_message')),
+                contentTextStyle: const TextStyle(color: Colors.black, fontSize: 16.0),
+                backgroundColor: themeColors().dialog(),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext, true);
+                    },
+                    child: Text(i18n(context, 'common_yes'))),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.pop(dialogContext, false);
+                    },
+                    child: Text(i18n(context, 'common_no')))
+                ],
+              ));
+
+          _isClosingDialogShowing = false;
+
+          if (shouldExit == true) {
+            setState(() {
+              _canClosePopReady = true;
+            });
+
+            Navigator.pop(context);
+          }
+
+          return;
+        }
+      },
+      child: Column(
+        children: <Widget>[
+          GCWCodeTextField(
+            lineNumbers: false,
+            lineNumberStyle: const GCWCodeTextFieldLineNumberStyle(width: 48),
+            controller: _programController,
+            language: CodeHighlightingLanguage.BASIC,
+            readOnly: false,
+            onChanged: (text) {
               setState(() {
-                if (ret != null) {
-                  _currentCoords = ret;
-                }
+                _currentProgram = text;
               });
             },
           ),
-        _buildOutput(context),
-      ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: <Widget>[
+              GCWIconButton(
+                icon: Icons.run_circle_outlined,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  _currentInput = '';
+                  _currentOutput.continueState = null;
+                  _focusOutputText();
+                  _interpretGCWScriptAsync();
+                },
+              ),
+              GCWIconButton(
+                icon: Icons.file_open,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  setState(() {
+                    _loadFile = !_loadFile;
+                  });
+                },
+              ),
+              GCWIconButton(
+                icon: Icons.save,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  _exportFile(context, Uint8List.fromList(_currentProgram.codeUnits), GCWizardScriptFileType.PROGRAM);
+                },
+              ),
+              GCWIconButton(
+                icon: Icons.clear,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  setState(() {
+                    _programController.text = '';
+                    _currentProgram = '';
+                    _currentOutput = GCWizardScriptOutput.empty();
+                  });
+                },
+              ),
+              GCWIconButton(
+                icon: Icons.help_outline,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  _openHelpWidget(context);
+                },
+              ),
+              GCWIconButton(
+                icon: Icons.location_on,
+                size: IconButtonSize.SMALL,
+                onPressed: () {
+                  setState(() {
+                    _loadCoords = !_loadCoords;
+                  });
+                },
+              ),
+            ],
+          ),
+          if (_loadFile)
+            GCWOpenFile(
+              onLoaded: (GCWFile? value) {
+                if (value == null) {
+                  showSnackBar(i18n(context, 'common_loadfile_exception_notloaded'), context);
+                  _loadFile = !_loadFile;
+                  return;
+                }
+
+                _currentProgram = String.fromCharCodes(value.bytes);
+                _programController.text = _currentProgram;
+                _loadFile = !_loadFile;
+                setState(() {});
+              },
+            ),
+          if (_loadCoords)
+            GCWCoords(
+              title: i18n(context, 'gcwizard_script_coords'),
+              coordsFormat: _currentCoords.format,
+              onChanged: (ret) {
+                setState(() {
+                  if (ret != null) {
+                    _currentCoords = ret;
+                  }
+                });
+              },
+            ),
+          _buildOutput(context),
+        ],
+      ),
     );
   }
 
@@ -205,6 +317,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
       if (_currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXT ||
           _currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXTGRAPHIC) {
         return GCWDefaultOutput(
+            key: _outputTextKey,
             trailing: Row(
               children: <Widget>[
                 GCWIconButton(
@@ -248,13 +361,33 @@ class GCWizardScriptState extends State<GCWizardScript> {
     }
   }
 
+  // Takes the focus away from the program editor (closes the keyboard) and
+  // scrolls the output text into view. As long as there is no output yet,
+  // the output widget does not exist; then it is focused as soon as the
+  // first (live) output arrives.
+  void _focusOutputText() {
+    FocusManager.instance.primaryFocus?.unfocus();
+    _focusOutputPending = true;
+    _ensureOutputTextVisible();
+  }
+
+  void _ensureOutputTextVisible() {
+    if (!_focusOutputPending) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_focusOutputPending) return;
+      var outputContext = _outputTextKey.currentContext;
+      if (outputContext == null) return; // no output yet
+      _focusOutputPending = false;
+      Scrollable.ensureVisible(outputContext,
+          duration: const Duration(milliseconds: 300), alignmentPolicy: ScrollPositionAlignmentPolicy.explicit);
+    });
+  }
+
   Widget _builOutputGraphics() {
     if (_currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.GRAPHIC ||
         _currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXTGRAPHIC) {
       return Column(children: <Widget>[
-        GCWTextDivider(
-          suppressTopSpace: false,
-          text: i18n(context, 'gcwizard_script_help_graphics'),
+        GCWDefaultOutput(
           trailing: _currentOutput.Graphic.mapElements.isNotEmpty
               ? GCWIconButton(
                   icon: Icons.save,
@@ -264,8 +397,6 @@ class GCWizardScriptState extends State<GCWizardScript> {
                   },
                 )
               : null,
-        ),
-        GCWDefaultOutput(
           child: (_outGraphicData.isNotEmpty)
               ? GCWImageView(
                   imageData: GCWImageViewData(GCWFile(bytes: _outGraphicData)),
@@ -353,23 +484,30 @@ class GCWizardScriptState extends State<GCWizardScript> {
           ),
           GCWOutputText(
             style: gcwMonotypeTextStyle(),
-            text: i18n(context, _currentOutput.ErrorMessage) +
-                '\n' +
-                i18n(context, 'gcwizard_script_error_position') +
-                ': ' +
-                _currentOutput.ErrorPosition.toString() +
-                '\n' +
-                i18n(context, 'gcwizard_script_error_line') +
-                ': ' +
-                _printFaultyLine(_currentProgram, _currentOutput.ErrorPosition) +
-                '\n' +
-                '=> ' +
-                _printFaultyProgram(_currentProgram, _currentOutput.ErrorPosition),
+            text: _errorMessage(),
             isMonotype: true,
           ),
         ],
       );
     }
+  }
+
+  String _errorMessage(){
+    String errorPosition = i18n(context, 'gcwizard_script_error_position');
+    String errorLine = i18n(context, 'gcwizard_script_error_line');
+
+    if (errorLine.length > errorPosition.length) {
+      errorPosition = errorPosition.padRight(errorLine.length, ' ');
+    } else {
+      errorLine = errorLine.padRight(errorPosition.length, ' ');
+    }
+
+    String errorHint = '=>'.padLeft(errorPosition.length, ' ');
+
+    return i18n(context, _currentOutput.ErrorMessage) + '\n' +
+        errorPosition + ': ' + _currentOutput.ErrorPosition.toString() + '\n' +
+        errorLine + ': ' + _printFaultyLine(_currentProgram, _currentOutput.ErrorPosition) + '\n' +
+        errorHint + '  ' + _printFaultyProgram(_currentProgram, _currentOutput.ErrorPosition, errorHint.length - 1);
   }
 
   Future<GCWAsyncExecuterParameters?> _buildInterpreterJobData() async {
@@ -382,7 +520,13 @@ class GCWizardScriptState extends State<GCWizardScript> {
 
   void _showInterpreterOutput(GCWizardScriptOutput output) {
     _currentOutput = output;
+    if (output.Beeps.any((beep) => !beep.isPause)) {
+      for (var beep in output.Beeps) {
+        _beeper.enqueue(beep);
+      }
+    }
     _outputController.text = _currentOutput.STDOUT;
+    _ensureOutputTextVisible();
 
     if (output.continueState != null) {
       switch (output.BreakType) {
@@ -450,6 +594,16 @@ class GCWizardScriptState extends State<GCWizardScript> {
               isolatedFunction: GCWizardScriptInterpretScriptAsync,
               parameter: _buildInterpreterJobData,
               onReady: (data) => _showInterpreterOutput(data),
+              onEvent: (event) {
+                if (event is GCWizardScriptBeep) {
+                  _beeper.enqueue(event);
+                } else if (event is GCWizardScriptLiveOutput && mounted) {
+                  setState(() {
+                    _outputController.text = event.STDOUT;
+                  });
+                  _ensureOutputTextVisible();
+                }
+              },
               isOverlay: true,
             ),
           ),
@@ -463,19 +617,18 @@ class GCWizardScriptState extends State<GCWizardScript> {
     int pc = position >= program.length ? program.length - 1 : position;
     if (program.isNotEmpty) {
       while (pc > 0 && program[pc] != '\n') {
-        line = program[pc] + line;
         pc--;
       }
-      pc = position + 1;
-      while (pc < program.length && program[pc] != '\n') {
-        line = line + program[pc];
-        pc++;
+      pc--;
+      while (pc > 0 && program[pc] != '\n') {
+        line = program[pc] + line;
+        pc--;
       }
     }
     return line;
   }
 
-  String _printFaultyProgram(String program, int position) {
+  String _printFaultyProgram(String program, int position, int padding) {
     String result = '';
 
     if (program.isNotEmpty) {
@@ -483,10 +636,10 @@ class GCWizardScriptState extends State<GCWizardScript> {
         result = (position < program.length) ? program[position - 1] : program[program.length - 1];
       }
       for (int i = position; (i < program.length && i < position + 6); i++) {
-        result = result + program[i];
+        result += program[i];
       }
     }
-    return result.replaceAll('\n', '↩') + '\n' + '   ^';
+    return result.replaceAll('\n', '↩') + '\n' + '   ^'.padLeft(4 + padding, ' ');
   }
 
   void _showDialogBoxInput(BuildContext context, String text) {
@@ -700,7 +853,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
             ..isAntiAlias = paint.isAntiAlias
             ..style = PaintingStyle.stroke
             ..strokeWidth = paint.strokeWidth;
-            canvas.drawPoints(PointMode.points, [Offset(double.parse(graphicCommand[1]), double.parse(graphicCommand[2]))], _paint);
+            canvas.drawPoints(ui.PointMode.points, [Offset(double.parse(graphicCommand[1]), double.parse(graphicCommand[2]))], _paint);
           break;
         case 'COLOR':
           paint.color = Color.fromARGB(
@@ -766,6 +919,26 @@ class GCWizardScriptState extends State<GCWizardScript> {
             polygonPoints.add(Offset(double.parse(graphicCommand[i]), double.parse(graphicCommand[i + 1])));
           }
           canvas.drawPath(Path()..addPolygon(polygonPoints, true), paint);
+          break;
+        case 'MAPIMAGE': // MAPIMAGE I X Y S: image I of the symbol list scaled to height S, centered at X, Y
+          var imageIndex = int.tryParse(graphicCommand[1]) ?? -1;
+          if (imageIndex >= 0 && imageIndex < _symbols.length && _symbols[imageIndex].isNotEmpty) {
+            var symbolImage = _symbols[imageIndex].values.first.standardImage;
+            if (symbolImage != null && symbolImage.height > 0) {
+              var imageHeight = graphicCommand.length > 4
+                  ? double.tryParse(graphicCommand[4]) ?? symbolImage.height.toDouble()
+                  : symbolImage.height.toDouble();
+              var imageWidth = symbolImage.width * imageHeight / symbolImage.height;
+              canvas.drawImageRect(
+                  symbolImage,
+                  Rect.fromLTWH(0, 0, symbolImage.width.toDouble(), symbolImage.height.toDouble()),
+                  Rect.fromCenter(
+                      center: Offset(double.parse(graphicCommand[2]), double.parse(graphicCommand[3])),
+                      width: imageWidth,
+                      height: imageHeight),
+                  Paint()..filterQuality = FilterQuality.medium);
+            }
+          }
           break;
         case 'MAPSYMBOL': // MAPSYMBOL T X Y S: symbol (emoji) centered at X, Y
           final symbolBuilder = ui.ParagraphBuilder(ui.ParagraphStyle(textDirection: ui.TextDirection.ltr))
@@ -848,25 +1021,38 @@ class GCWizardScriptState extends State<GCWizardScript> {
   Map<String, TextStyle> _buildHiglightMap() {
     var highlightMap = <String, TextStyle>{};
 
-    GCWizardScriptFunctions().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.purple)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.purple)});
-    });
-    GCWizardScriptConsts().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.purpleAccent)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.purpleAccent)});
-    });
-    GCWizardScriptCommands().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.blue)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.blue)});
-    });
-    GCWizardScriptControls().forEach((entry) {
-      highlightMap.addAll({entry.toLowerCase(): const TextStyle(color: Colors.red)});
-      highlightMap.addAll({entry.toUpperCase(): const TextStyle(color: Colors.red)});
-    });
+    // The keys of the stringMap are used as regular expressions by the CodeController
+    // (wrapped in \b...\b). To highlight keywords in any letter case (e.g. PRINT, print, Print, pRiNt)
+    // every key is built as a case insensitive pattern: PRINT -> [pP][rR][iI][nN][tT]
+    for (var entry in GCWizardScriptFunctions()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.purple);
+    }
+    for (var entry in GCWizardScriptConsts()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.purpleAccent);
+    }
+    for (var entry in GCWizardScriptCommands()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.blue);
+    }
+    for (var entry in GCWizardScriptControls()) {
+      highlightMap[_caseInsensitivePattern(entry)] = const TextStyle(color: Colors.red);
+    }
     for (var entry in GCWizardScriptParantheses) {
       highlightMap.addAll({entry: const TextStyle(color: Colors.orange)});
     }
     return highlightMap;
+  }
+
+  String _caseInsensitivePattern(String keyword) {
+    var pattern = StringBuffer();
+    for (var char in keyword.split('')) {
+      var lower = char.toLowerCase();
+      var upper = char.toUpperCase();
+      if (lower != upper) {
+        pattern.write('[$lower$upper]');
+      } else {
+        pattern.write(RegExp.escape(char));
+      }
+    }
+    return pattern.toString();
   }
 }

@@ -1,5 +1,27 @@
 part of 'package:gc_wizard/tools/general_tools/gcwizardscript/logic/gcwizard_script.dart';
 
+Map<String, int> _GCWIZARDSCRIPT_MAPS_CONST = {
+  'FINAL': 0,
+  'PARKING': 2,
+  'PUZZLE': 3,
+  'STAGE': 4,
+  'TRAILHEAD': 5,
+  'REFERENCE': 6,
+  'LAB': 7,
+  'EARTH': 11,
+  'EVENT': 12,
+  'GIGA': 15,
+  'LETTERBOX': 18,
+  'MAZE': 19,
+  'MEGA': 20,
+  'MULTI': 21,
+  'MYSTERY': 22,
+  'TRADITIONAL': 24,
+  'VIRTUAL': 26,
+  'WEBCAM': 27,
+  'WHERIGO': 28,
+};
+
 String _wgs84(Object x, Object y) {
   if (_isNotANumber(x) || _isNotANumber(y)) {
     _handleError(_INVALIDTYPECAST);
@@ -7,7 +29,9 @@ String _wgs84(Object x, Object y) {
   }
   if (_invalidLatLon(x, y)) return '';
   var coord = LatLng(_toDouble(x), _toDouble(y));
-  return coord.latitude.toString() + ' ' + coord.longitude.toString();
+  DMMCoordinate result = DMMCoordinate.fromLatLon(coord);
+
+  return result.toString();
 }
 
 bool _invalidLatLon(Object lat, Object lon) {

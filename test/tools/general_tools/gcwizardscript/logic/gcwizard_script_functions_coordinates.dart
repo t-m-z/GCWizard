@@ -23,6 +23,10 @@ CONVERTFROM(11, C)
 PRINT GETLAT()
 PRINT GETLON()''';
 
+String _wgs84 = '''LAT = 52.47270
+LON = 13.13836
+K = WGS84(LAT, LON)
+PRINT K''';
 String _convertFrom_1 = '''DIM C
 LISTADD(C, "N")
 LISTADD(C, 52)
@@ -242,6 +246,9 @@ List<Map<String, Object?>> _inputsCoordinatesToExpected = [
 
   {'code' : _convertFrom_3, 'expectedOutput' : '52.34567800325836\n13.456788999833897'},
   {'code' : _convertFrom_11, 'expectedOutput' : '52.34567795138889\n13.456788917824042'},
+
+  {'code' : _wgs84, 'expectedOutput' : 'N 52° 28.362\'\n'
+      'E 013° 08.3016\''},
   {'code' : _convertFrom_1, 'expectedOutput' : '52.4955\n13.41595'},
   {'code' : _convertFrom_1_south_west, 'expectedOutput' : '-52.5\n-13.25'},
   {'code' : _convertFrom_1_wrong_count, 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
@@ -271,7 +278,7 @@ List<Map<String, Object?>> _inputsCoordinatesToExpected = [
   {'code' : 'SETLAT(52)\nPRINT GETLAT()', 'expectedOutput' : '52.0'},
   {'code' : 'SETLON(13)\nPRINT GETLON()', 'expectedOutput' : '13.0'},
   {'code' : 'SETLON(200.0)\nPRINT GETLON()', 'expectedOutput' : '', 'error': 'gcwizard_script_invalid_lon'},
-  {'code' : 'PRINT WGS84(52, 13)', 'expectedOutput' : '52.0 13.0'},
+  {'code' : 'PRINT WGS84(52, 13)', 'expectedOutput' : 'N 52° 00.000\'\nE 013° 00.000\''},
   {'code' : 'PRINT ROUND(DISTANCE(54, 13, 52, 11), 3)', 'expectedOutput' : '259914.307'},
   {'code' : 'PRINT ROUND(BEARING(54, 13, 52, 11), 6)', 'expectedOutput' : '211.904512'},
   {'code' : 'PRINT DECTODMM(54)', 'expectedOutput' : '54° 0.000\''},

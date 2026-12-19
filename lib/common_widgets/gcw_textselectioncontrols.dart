@@ -207,7 +207,7 @@ class _GCWTextSelectionToolbarState extends State<_GCWTextSelectionToolbar> {
         ),
       GCWPasteButton(
           isTextSelectionToolBarButton: true,
-          textSelectionToolBarButtonPadding: TextSelectionToolbarTextButton.getPadding(2, 4),
+          textSelectionToolBarButtonPadding: TextSelectionToolbarTextButton.getPadding(2, 4) as EdgeInsets,
           textSelectionToolBarButtonLabel: localizations.pasteButtonLabel,
           onBeforePressed: () {
             start = widget.delegate?.textEditingValue.selection.start;
