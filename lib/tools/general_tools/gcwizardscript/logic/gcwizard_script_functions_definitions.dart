@@ -391,7 +391,9 @@ List<String> GCWizardScriptFunctions() {
 }
 
 List<String> GCWizardScriptConsts() {
-  return _GCWIZARDSCRIPT_SCIENCE_CONST.keys.toList();
+  List<String> result = _GCWIZARDSCRIPT_SCIENCE_CONST.keys.toList();
+  result.addAll(_GCWIZARDSCRIPT_MAPS_CONST.keys.toList());
+  return result;
 }
 
 List<String> GCWizardScriptCommands() {

@@ -192,6 +192,7 @@ class ScriptState {
   late String inputData;
   GCWizardScriptBreakType BreakType = GCWizardScriptBreakType.NULL;
   Map<String, Object?> variables = _GCWIZARDSCRIPT_SCIENCE_CONST;
+
   List<String> get graphics {
     return graficOutput.graphics;
   }

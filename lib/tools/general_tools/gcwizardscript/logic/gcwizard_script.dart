@@ -847,6 +847,8 @@ class _GCWizardSCriptInterpreter {
     state.writeSTDOUT('\n' +
         '********* GC Wizard Skript ChangeLog *********\n' +
         '*                                            *\n' +
+        '* 2026.12.20 Enhance Maps                    *\n' +
+        '* 2026.12.19 Bugfix Coordinates              *\n' +
         '* 2026.11.13 Enhance performance             *\n' +
         '* 2026.11.12 Add SLEEP, BEEP, CHANGELOG      *\n' +
         '* 2026.11.10 Bugfix/Enhance Lists            *\n' +
@@ -2530,15 +2532,16 @@ class _GCWizardSCriptInterpreter {
     return result;
   }
 
-  final Map<String, double?> _scienceConstCache = {};
+  final Map<String, num?> _constCache = {};
 
   Object? getValueOfVariable(String variableName) {
-    double? constValue;
-    if (_scienceConstCache.containsKey(variableName)) {
-      constValue = _scienceConstCache[variableName];
+    num? constValue;
+    if (_constCache.containsKey(variableName)) {
+      constValue = _constCache[variableName];
     } else {
-      constValue = _GCWIZARDSCRIPT_SCIENCE_CONST[variableName.toUpperCase()];
-      _scienceConstCache[variableName] = constValue;
+      var upperName = variableName.toUpperCase();
+      constValue = _GCWIZARDSCRIPT_SCIENCE_CONST[upperName] ?? _GCWIZARDSCRIPT_MAPS_CONST[upperName];
+      _constCache[variableName] = constValue;
     }
     if (constValue != null) {
       return constValue;

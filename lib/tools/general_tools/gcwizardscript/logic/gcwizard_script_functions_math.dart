@@ -18,7 +18,8 @@ Map<String, double> _GCWIZARDSCRIPT_SCIENCE_CONST = {
   'SQRT2': _getValueFromMathConstant(MATHEMATICAL_CONSTANTS['mathematical_constants_pythagoras']!),
   'SQRT3': _getValueFromMathConstant(MATHEMATICAL_CONSTANTS['mathematical_constants_theodorus']!),
   'SQRT5': _getValueFromMathConstant(MATHEMATICAL_CONSTANTS['mathematical_constants_sqrt5']!),
-
+  'TAU': _getValueFromMathConstant(MATHEMATICAL_CONSTANTS['mathematical_constants_tau']!),
+  'PAU': _getValueFromMathConstant(MATHEMATICAL_CONSTANTS['mathematical_constants_pau']!),
   'STEFANBOLTZMANN':
       _getValueFromPhysicalConstant(PHYSICAL_CONSTANTS['physical_constants_stefan_boltzmann']!), //5.670374419e-8,
   'BOLTZMANN': _getValueFromPhysicalConstant(PHYSICAL_CONSTANTS['physical_constants_boltzmann']!), //1.380649e-23,

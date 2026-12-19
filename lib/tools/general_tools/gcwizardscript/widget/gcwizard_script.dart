@@ -387,9 +387,7 @@ class GCWizardScriptState extends State<GCWizardScript> {
     if (_currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.GRAPHIC ||
         _currentOutput.Graphic.GCWizardScriptScreenMode == GCWizardSCript_SCREENMODE.TEXTGRAPHIC) {
       return Column(children: <Widget>[
-        GCWTextDivider(
-          suppressTopSpace: false,
-          text: i18n(context, 'gcwizard_script_help_graphics'),
+        GCWDefaultOutput(
           trailing: _currentOutput.Graphic.mapElements.isNotEmpty
               ? GCWIconButton(
                   icon: Icons.save,
@@ -399,8 +397,6 @@ class GCWizardScriptState extends State<GCWizardScript> {
                   },
                 )
               : null,
-        ),
-        GCWDefaultOutput(
           child: (_outGraphicData.isNotEmpty)
               ? GCWImageView(
                   imageData: GCWImageViewData(GCWFile(bytes: _outGraphicData)),
