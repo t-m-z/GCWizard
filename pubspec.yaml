@@ -8,11 +8,11 @@ environment:
 
 dependencies:
   archive: ^4.7.1
-  audio_decoder: ^0.8.1
+  audio_decoder: ^0.9.4
   audioplayers: ^6.8.1
   auto_size_text: ^3.0.0
   base32: ^2.2.0
-  cached_network_image: ^4.0.7
+  cached_network_image: ^4.1.2
   code_text_field:
     git:
       url: https://github.com/GCWizard/code_field.git #https://github.com/BertrandBev/code_field/pull/103
@@ -22,8 +22,8 @@ dependencies:
   diacritic: ^0.1.6
   encrypt: ^5.0.3
   exif: ^3.1.4
-  file_picker: ^13.4.0
-  file_picker_writable: ^2.2.0
+  file_picker: ^13.6.3
+  file_picker_writable: ^2.3.0
   fixnum: ^1.1.1
   flutter:
     sdk: flutter
@@ -33,41 +33,40 @@ dependencies:
   flutter_highlight: ^0.7.0
   flutter_localizations:
     sdk: flutter
-  flutter_map: 8.3.2
+  flutter_map: 8.4.0
   flutter_map_marker_popup: ^8.1.2
   flutter_midi_engine: ^0.3.0
   flutter_rar: ^0.2.1
   highlight: ^0.7.0
-  http: ^1.6.0
-  http_parser: ^4.1.2
+  http: ^1.7.0
+  http_parser: ^4.1.3
   image: ^4.13.1
   image_picker: ^1.2.3
   intl: ^0.20.2
   latlong2: ^0.10.1
   location: ^10.2.0
   mask_text_input_formatter: ^2.5.0
-  math_expressions: ^3.2.0
+  math_expressions: ^3.2.1
   package_info_plus: ^10.2.1
   path: ^1.9.0
-  path_provider: ^2.1.6
-  permission_handler: ^13.0.2
+  path_provider: ^2.1.7
+  permission_handler: ^13.1.1
   photo_view: ^0.15.0
   pointycastle: ^3.9.1
   prefs: ^4.2.0
-  proj4dart: ^3.0.0
-  provider: ^6.1.5+1
+  proj4dart: ^3.0.1
+  provider: ^6.1.6
   qr: ^4.0.1
   qr_code_dart_decoder: ^0.3.0
   scrollable_positioned_list: ^0.3.7
   shared_preferences: ^2.5.4
   touchable: ^1.0.2
   universal_html: ^2.3.0
-  uuid: ^4.6.0
+  uuid: ^4.7.0
   url_launcher: ^6.3.2
   utility: ^1.0.3
-
   week_of_year: ^2.0.0
-  xml: ^7.0.1
+  xml: ^7.2.0
   shelf: ^1.4.3
 
   material_ui: any
