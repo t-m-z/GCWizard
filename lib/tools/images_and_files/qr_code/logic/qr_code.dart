@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -8,8 +7,7 @@ import 'package:gc_wizard/tools/images_and_files/binary2image/logic/binary2image
 import 'package:gc_wizard/utils/string_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/color_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/image_utils/drawable_image_data.dart';
-import 'package:mobile_scanner/mobile_scanner.dart' as scan;
-import 'package:gc_wizard/utils/file_utils/file_utils.dart';
+import 'package:qr_code_dart_decoder/qr_code_dart_decoder.dart' as scan;
 import 'package:qr/qr.dart' as qr;
 import 'package:utility/utility.dart';
 
@@ -20,33 +18,17 @@ const inputTooLongException = 'InputTooLongException';
 Future<String?> scanBytes(Uint8List? bytes) async {
   if (bytes == null || bytes.isEmpty) return null;
 
-  File? imageFile;
-  scan.MobileScannerController? controller;
-
   try {
-    imageFile = await createTmpFile('img', bytes);
+    final decoder = scan.QrCodeDartDecoder();
+    final result = await decoder.decodeFile(bytes);
 
-    controller = scan.MobileScannerController(
-      formats: const [],
-    );
-
-    final result = await controller.analyzeImage(imageFile.path);
-
-    if (result == null || result.barcodes.isEmpty) {
+    if (result == null || result.text.isEmpty) {
       return null;
     }
 
-    return result.barcodes.first.rawValue;
+    return result.text;
   } catch (e) {
     return null;
-  } finally {
-    if (controller != null) {
-      await controller.dispose();
-    }
-
-    if (imageFile != null) {
-      await deleteFile(imageFile.path);
-    }
   }
 }
 
@@ -69,9 +51,9 @@ DrawableImageData? generateBarCode(String code, {int moduleSize = 5, int border 
   }
 
   var qrCode = qr.QrCode(
-    payload: qr.QrPayload.fromString(code),
-    errorCorrectLevel: errorCorrectLevel,
-    minTypeNumber: typeNumber);
+      payload: qr.QrPayload.fromString(code),
+      errorCorrectLevel: errorCorrectLevel,
+      minTypeNumber: typeNumber);
 
   moduleSize = max(1, moduleSize);
   var _colorMap = {'0': colorValue(COLOR_QR_BACKGROUND), '1': colorMap.values.elementAt(1)};
