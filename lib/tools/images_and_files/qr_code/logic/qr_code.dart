@@ -18,7 +18,12 @@ const inputTooLongException = 'InputTooLongException';
 const invalidBarcodeInputException = 'InvalidBarcodeInputException';
 
 /// 2D barcodes (matrix codes), all others are rendered as 1D bar codes
-const _barcodeTypes2D = {BarcodeType.QrCode, BarcodeType.PDF417, BarcodeType.DataMatrix, BarcodeType.Aztec};
+const _barcodeTypes2D = {
+  BarcodeType.QrCode,
+  BarcodeType.PDF417,
+  BarcodeType.DataMatrix,
+  BarcodeType.Aztec
+};
 
 /// Parse image bytes to code string.
 Future<String?> scanBytes(Uint8List? bytes) async {
@@ -53,8 +58,8 @@ Future<String?> scanBytes(Uint8List? bytes) async {
 }
 
 Map<int, String> errorCorrectLevel() {
-  return Map.fromEntries(
-      qr.QrErrorCorrectLevel.levels.map((level) => MapEntry(level, qr.QrErrorCorrectLevel.getName(level))));
+  return Map.fromEntries(qr.QrErrorCorrectLevel.levels
+      .map((level) => MapEntry(level, qr.QrErrorCorrectLevel.getName(level))));
 }
 
 /// All barcode types supported by package barcode, with their display name
@@ -78,7 +83,10 @@ DrawableImageData? generateBarCode(String code,
   if (code == '') return null;
 
   moduleSize = max(1, moduleSize);
-  var _colorMap = {'0': colorValue(COLOR_QR_BACKGROUND), '1': colorMap.values.elementAt(1)};
+  var _colorMap = {
+    '0': colorValue(COLOR_QR_BACKGROUND),
+    '1': colorMap.values.elementAt(1)
+  };
 
   try {
     List<String>? lines;
@@ -88,11 +96,15 @@ DrawableImageData? generateBarCode(String code,
       lines = _createBarcode(code, barcodeType);
     }
     if (lines == null || lines.isEmpty) return null;
-    return DrawableImageData(lines, _colorMap, bounds: border, pointSize: moduleSize.toDouble());
+    return DrawableImageData(lines, _colorMap,
+        bounds: border, pointSize: moduleSize.toDouble());
   } on qr.InputTooLongException catch (e) {
-    return DrawableImageData([inputTooLongException, code + ' > ' + e.inputLimit.toString()], {});
+    return DrawableImageData(
+        [inputTooLongException, code + ' > ' + e.inputLimit.toString()], {});
   } on BarcodeException catch (e) {
-    return DrawableImageData([invalidBarcodeInputException, ..._barcodeErrorToI18n(e.message, code)], {});
+    return DrawableImageData(
+        [invalidBarcodeInputException, ..._barcodeErrorToI18n(e.message, code)],
+        {});
   } catch (e) {}
   return null;
 }
@@ -103,20 +115,31 @@ List<String> _barcodeErrorToI18n(String message, String code) {
   RegExpMatch? match;
 
   match = RegExp(r'maximum length is (\d+)').firstMatch(message);
-  if (match != null) return ['qr_code_barcode_error_maxlength', match.group(1)!];
+  if (match != null) {
+    return ['qr_code_barcode_error_maxlength', match.group(1)!];
+  }
 
   match = RegExp(r'minimum length is (\d+)').firstMatch(message);
-  if (match != null) return ['qr_code_barcode_error_minlength', match.group(1)!];
+  if (match != null) {
+    return ['qr_code_barcode_error_minlength', match.group(1)!];
+  }
 
   match = RegExp(r'it is not (\d+) digits').firstMatch(message);
-  if (match != null) return ['qr_code_barcode_error_digits', match.group(1)!];
+  if (match != null) {
+    return ['qr_code_barcode_error_digits', match.group(1)!];
+  }
 
   match = RegExp(r'checksum "(.*)" should be "(.*)"').firstMatch(message);
-  if (match != null) return ['qr_code_barcode_error_checksum', match.group(1)!, match.group(2)!];
+  if (match != null) {
+    return ['qr_code_barcode_error_checksum', match.group(1)!, match.group(2)!];
+  }
 
-  if (message.contains('even number of digits')) return ['qr_code_barcode_error_even_digits'];
+  if (message.contains('even number of digits')) {
+    return ['qr_code_barcode_error_even_digits'];
+  }
 
-  if (message.contains('start and/or stop chars') || message.contains('invalid start char')) {
+  if (message.contains('start and/or stop chars') ||
+      message.contains('invalid start char')) {
     return ['qr_code_barcode_error_startstop'];
   }
 
@@ -128,12 +151,15 @@ List<String> _barcodeErrorToI18n(String message, String code) {
 
   // single invalid character (ITF: pair of characters)
   match = RegExp(r'Unable to encode "(.*)" to ').firstMatch(message);
-  if (match != null && match.group(1)!.isNotEmpty && match.group(1)!.length <= 2) {
+  if (match != null &&
+      match.group(1)!.isNotEmpty &&
+      match.group(1)!.length <= 2) {
     var char = match.group(1)!;
     // package barcode reports the first UTF-8 byte of non ASCII characters (e.g. 'Ã' instead of 'ä')
     if (!code.contains(char)) {
-      char = code.runes.map((rune) => String.fromCharCode(rune)).firstWhere((c) => c.codeUnitAt(0) > 127,
-          orElse: () => char);
+      char = code.runes
+          .map((rune) => String.fromCharCode(rune))
+          .firstWhere((c) => c.codeUnitAt(0) > 127, orElse: () => char);
     }
     return ['qr_code_barcode_error_invalid_char', char];
   }
@@ -141,13 +167,15 @@ List<String> _barcodeErrorToI18n(String message, String code) {
   return ['qr_code_barcode_invalid_input'];
 }
 
-List<String>? _createQrCode(String code, int errorCorrectLevel, int typeNumber) {
+List<String>? _createQrCode(
+    String code, int errorCorrectLevel, int typeNumber) {
   if (!qr.QrErrorCorrectLevel.levels.contains(errorCorrectLevel)) {
     errorCorrectLevel = defaultErrorCorrectLevel;
   }
 
   // typeNumber is the minimal version, a bigger version is used if necessary
-  var qrCode = qr.QrCode.fromData(data: code, errorCorrectLevel: errorCorrectLevel);
+  var qrCode =
+      qr.QrCode.fromData(data: code, errorCorrectLevel: errorCorrectLevel);
   if (typeNumber > qrCode.typeNumber && typeNumber <= 40) {
     qrCode = qr.QrCode(typeNumber, errorCorrectLevel)..addData(code);
   }
@@ -173,7 +201,10 @@ List<String>? _createBarcode(String code, BarcodeType barcodeType) {
 
   const probeSize = 10000.0;
   const epsilon = 1e-6;
-  final bars = barcode.make(code, width: probeSize, height: probeSize).whereType<BarcodeBar>().toList();
+  final bars = barcode
+      .make(code, width: probeSize, height: probeSize)
+      .whereType<BarcodeBar>()
+      .toList();
   if (bars.isEmpty) return null;
 
   var left = bars.map((bar) => bar.left).reduce(min);
@@ -182,7 +213,10 @@ List<String>? _createBarcode(String code, BarcodeType barcodeType) {
   var bottom = bars.map((bar) => bar.bottom).reduce(max);
 
   // smallest bar = one module
-  var moduleWidth = bars.map((bar) => bar.width).where((width) => width > epsilon).reduce(min);
+  var moduleWidth = bars
+      .map((bar) => bar.width)
+      .where((width) => width > epsilon)
+      .reduce(min);
   var columns = ((right - left) / moduleWidth).round();
   if (columns <= 0) return null;
 
@@ -202,8 +236,8 @@ List<String>? _createBarcode(String code, BarcodeType barcodeType) {
   return _rasterize(bars, left, top, moduleWidth, moduleWidth, columns, rows);
 }
 
-List<String> _rasterize(
-    List<BarcodeBar> bars, double left, double top, double cellWidth, double cellHeight, int columns, int rows) {
+List<String> _rasterize(List<BarcodeBar> bars, double left, double top,
+    double cellWidth, double cellHeight, int columns, int rows) {
   var grid = List.generate(rows, (_) => List<bool>.filled(columns, false));
 
   for (var bar in bars.where((bar) => bar.black)) {

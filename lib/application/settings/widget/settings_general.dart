@@ -7,6 +7,7 @@ import 'package:gc_wizard/application/i18n/logic/supported_locales.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:gc_wizard/application/welcome/logic/welcome_profile.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
@@ -103,6 +104,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         ]),
         GCWTextDivider(text: i18n(context, 'settings_general_theme')),
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.slider,
           title: i18n(context, 'settings_general_theme_color'),
           value: Prefs.getString(PREFERENCE_THEME_COLOR) == ThemeType.DARK.toString()
               ? GCWSwitchPosition.left
@@ -159,6 +161,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           },
         ),
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.slider,
           value: Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT) ? GCWSwitchPosition.left : GCWSwitchPosition.right,
           leftValue: i18n(context, 'settings_general_toollist_toolcount_sort_on'),
           rightValue: i18n(context, 'settings_general_toollist_toolcount_sort_off'),
@@ -173,6 +176,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         ),
         GCWTextDivider(text: i18n(context, 'settings_general_defaulttab')),
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.slider,
           title: i18n(context, 'settings_general_defaulttab_atstart'),
           value: Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB) ? GCWSwitchPosition.right : GCWSwitchPosition.left,
           leftValue: i18n(context, 'settings_general_defaulttab_uselasttab'),
@@ -186,6 +190,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
             ? GCWDropDown<int>(
                 value: Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB),
+                // keys must match the tab order of the navigation bar in MainView
                 items: {
                   0: Row(children: [
                     Icon(Icons.category, color: themeColors().mainFont()),
@@ -198,6 +203,16 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                     Text(i18n(context, 'common_tabs_all'))
                   ]),
                   2: Row(children: [
+                    Icon(Icons.link, color: themeColors().mainFont()),
+                    Container(width: 10),
+                    const Text('Links')
+                  ]),
+                  3: Row(children: [
+                    Image.asset('lib/application/category_views/gcc/icons/gcc-logo.png', width: 24, height: 24),
+                    Container(width: 10),
+                    const Text('GCC')
+                  ]),
+                  4: Row(children: [
                     Icon(Icons.star, color: themeColors().mainFont()),
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_favorites'))
@@ -215,6 +230,33 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                 },
               )
             : Container(),
+        GCWTextDivider(text: i18n(context, 'settings_general_welcome')),
+        GCWTwoOptionsSwitch(
+          title: i18n(context, 'welcome_profile'),
+          style: GCWSwitchstyle.slider,
+          suppressTopSpace: true,
+          value: Prefs.getString(PREFERENCE_WELCOME_PROFILE) == WELCOME_PROFILE_EXPERIENCED
+              ? GCWSwitchPosition.right
+              : GCWSwitchPosition.left,
+          leftValue: i18n(context, 'welcome_profile_rookie'),
+          rightValue: i18n(context, 'welcome_profile_experienced'),
+          onChanged: (value) {
+            setState(() {
+              setWelcomeProfile(
+                  value == GCWSwitchPosition.left ? WELCOME_PROFILE_ROOKIE : WELCOME_PROFILE_EXPERIENCED);
+              AppBuilder.of(context).rebuild();
+            });
+          },
+        ),
+        GCWOnOffSwitch(
+          value: !Prefs.getBool(PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN),
+          title: i18n(context, 'settings_general_welcome_showatstart'),
+          onChanged: (value) {
+            setState(() {
+              Prefs.setBool(PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN, !value);
+            });
+          },
+        ),
         GCWTextDivider(text: i18n(context, 'settings_general_clipboard')),
         GCWIntegerSpinner(
           title: i18n(context, 'settings_general_clipboard_maxitems'),

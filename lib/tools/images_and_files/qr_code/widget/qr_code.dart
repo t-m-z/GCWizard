@@ -82,7 +82,9 @@ class _QrCodeState extends State<QrCode> {
                 suppressGallery: false,
                 onLoaded: (GCWFile? value) {
                   if (value == null) {
-                    showSnackBar(i18n(context, 'common_loadfile_exception_notloaded'), context);
+                    showSnackBar(
+                        i18n(context, 'common_loadfile_exception_notloaded'),
+                        context);
                     return;
                   }
 
@@ -93,7 +95,19 @@ class _QrCodeState extends State<QrCode> {
                 },
               )
             : Column(children: [
+                GCWTextField(
+                  title: i18n(context, 'common_plaintext'),
+                  controller: _inputController,
+                  onChanged: (value) {
+                    setState(() {
+                      _currentInput = value;
+                      _updateOutput();
+                    });
+                  },
+                ),
                 GCWDropDown<BarcodeType>(
+                  suppressTopSpace: false,
+                  title: i18n(context, 'qr_code_types'),
                   value: _currentBarcodeType,
                   onChanged: (BarcodeType value) {
                     setState(() {
@@ -108,17 +122,9 @@ class _QrCodeState extends State<QrCode> {
                     );
                   }).toList(),
                 ),
-                GCWTextField(
-                  controller: _inputController,
-                  onChanged: (value) {
-                    setState(() {
-                      _currentInput = value;
-                      _updateOutput();
-                    });
-                  },
-                ),
               ]),
-        (_currentMode == GCWSwitchPosition.right || _currentBarcodeType != BarcodeType.QrCode)
+        (_currentMode == GCWSwitchPosition.right ||
+                _currentBarcodeType != BarcodeType.QrCode)
             ? Container()
             : _buildAdvancedWidget(),
         ((_currentMode == GCWSwitchPosition.right) && (_outData != null))
@@ -151,9 +157,13 @@ class _QrCodeState extends State<QrCode> {
                 : GCWIconButton(
                     icon: Icons.save,
                     size: IconButtonSize.SMALL,
-                    iconColor: _outDataEncrypt == null ? themeColors().inactive() : null,
+                    iconColor: _outDataEncrypt == null
+                        ? themeColors().inactive()
+                        : null,
                     onPressed: () {
-                      _outDataEncrypt == null ? null : _exportFile(context, _outDataEncrypt!);
+                      _outDataEncrypt == null
+                          ? null
+                          : _exportFile(context, _outDataEncrypt!);
                     },
                   ))
       ],
@@ -164,6 +174,7 @@ class _QrCodeState extends State<QrCode> {
     return Column(
       children: [
         GCWExpandableTextDivider(
+            suppressTopSpace: false,
             text: i18n(context, 'common_mode_advanced'),
             expanded: _currentExpanded,
             onChanged: (value) {
@@ -201,8 +212,8 @@ class _QrCodeState extends State<QrCode> {
                   );
                 }).toList(),
               ),
-            ])
-        )],
+            ]))
+      ],
     );
   }
 
@@ -229,7 +240,8 @@ class _QrCodeState extends State<QrCode> {
       // show the image in its real size (pixel size), don't scale it down to the screen width
       return SingleChildScrollView(
         scrollDirection: Axis.horizontal,
-        child: Image.memory(_outDataEncrypt!, filterQuality: FilterQuality.none),
+        child:
+            Image.memory(_outDataEncrypt!, filterQuality: FilterQuality.none),
       );
     } else {
       if (_outDataDecrypt == null) return null;
@@ -245,7 +257,10 @@ class _QrCodeState extends State<QrCode> {
             (currentInput.length > maxLength) &&
             (lastCurrentInputLength <= maxLength)) {
           currentInput = currentInput.substring(0, maxLength);
-          showSnackBar(i18n(context, 'qr_code_length_limited', parameters: [maxLength.toString()]), context);
+          showSnackBar(
+              i18n(context, 'qr_code_length_limited',
+                  parameters: [maxLength.toString()]),
+              context);
         }
         lastCurrentInputLength = _currentInput.length;
 
@@ -258,13 +273,19 @@ class _QrCodeState extends State<QrCode> {
             errorCorrectLevel: _currentErrorCorrectLevel,
             typeNumber: _currentSize);
         if (qrCode == null) return;
-        if (qrCode.lines.length == 2 && qrCode.lines.first == inputTooLongException) {
-          _outDataEncryptText = i18n(context, 'qr_code_size_error') + ' (' + qrCode.lines[1] + ')';
+        if (qrCode.lines.length == 2 &&
+            qrCode.lines.first == inputTooLongException) {
+          _outDataEncryptText = i18n(context, 'qr_code_size_error') +
+              ' (' +
+              qrCode.lines[1] +
+              ')';
           return;
         }
-        if (qrCode.lines.length >= 2 && qrCode.lines.first == invalidBarcodeInputException) {
+        if (qrCode.lines.length >= 2 &&
+            qrCode.lines.first == invalidBarcodeInputException) {
           // lines: [invalidBarcodeInputException, i18n key, parameters...]
-          _outDataEncryptText = i18n(context, qrCode.lines[1], parameters: qrCode.lines.sublist(2));
+          _outDataEncryptText = i18n(context, qrCode.lines[1],
+              parameters: qrCode.lines.sublist(2));
           return;
         }
         input2Image(qrCode).then((qr_code) {
@@ -277,7 +298,9 @@ class _QrCodeState extends State<QrCode> {
 
         scanBytes(_outData).then((text) {
           setState(() {
-            if (text == null || text!.isEmpty) text = i18n(context, 'qr_code_nothingfound');
+            if (text == null || text!.isEmpty) {
+              text = i18n(context, 'qr_code_nothingfound');
+            }
 
             _outDataDecrypt = text!;
           });
@@ -290,8 +313,12 @@ class _QrCodeState extends State<QrCode> {
 
   Future<void> _exportFile(BuildContext context, Uint8List data) async {
     var fileType = getFileType(data);
-    await saveByteDataToFile(context, data, buildFileNameWithDate('img_', fileType)).then((value) {
-      var content = fileClass(fileType) == FileClass.IMAGE ? imageContent(context, data) : null;
+    await saveByteDataToFile(
+            context, data, buildFileNameWithDate('img_', fileType))
+        .then((value) {
+      var content = fileClass(fileType) == FileClass.IMAGE
+          ? imageContent(context, data)
+          : null;
       if (value) showExportedFileDialog(context, contentWidget: content);
     });
   }

@@ -36,6 +36,18 @@ enum ToolCategory {
   MISCELLANEOUS,
 }
 
+const Map<ToolCategory, IconData> TOOL_CATEGORY_ICONS = {
+  ToolCategory.CRYPTOGRAPHY: Icons.lock,
+  ToolCategory.COORDINATES: Icons.location_on,
+  ToolCategory.FORMULA_SOLVER: Icons.functions,
+  ToolCategory.GAMES: Icons.sports_esports,
+  ToolCategory.GENERAL_CODEBREAKERS: Icons.key,
+  ToolCategory.IMAGES_AND_FILES: Icons.perm_media,
+  ToolCategory.SCIENCE_AND_TECHNOLOGY: Icons.science,
+  ToolCategory.SYMBOL_TABLES: Icons.emoji_symbols,
+  ToolCategory.MISCELLANEOUS: Icons.more_horiz,
+};
+
 final _MANUAL_SEARCH_BLACKLIST = {
   'code',
   'chiffre',

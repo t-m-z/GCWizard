@@ -14,44 +14,27 @@ import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
-import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:provider/provider.dart';
 
-Drawer buildMainMenu(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey) {
-  var header = SizedBox(
-    height: 120.0,
-    child: DrawerHeader(
-      decoration: BoxDecoration(
-        color: themeColors().dialog(),
-      ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            padding: const EdgeInsets.all(2.5),
-            width: 50.0,
-            height: 50.0,
-            decoration: BoxDecoration(
-              color: themeColors().dialogText(),
-              shape: BoxShape.circle,
-            ),
-            child: Image.asset(
-              applogoFilename(),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 20),
-            child: GCWText(
-              text: i18n(context, 'common_app_title'),
-              style: TextStyle(color: themeColors().dialogText(), fontSize: 22.0),
-            ),
-          )
-        ],
-      ),
+/// Shows the main menu as a modal bottom sheet.
+Future<void> showMainMenu(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true, // the sheet may grow when the settings are expanded
+    useSafeArea: true,
+    showDragHandle: true,
+    backgroundColor: themeColors().primaryBackground(),
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
     ),
+    clipBehavior: Clip.antiAlias,
+    builder: (context) => _buildMainMenu(context),
   );
+}
 
+Widget _buildMainMenu(BuildContext context) {
   var menuEntries = <Widget>[];
-  menuEntries.add(_buildSettingsItem(context, scaffoldKey));
+  menuEntries.add(_buildSettingsItem(context));
 
   final otherMenuItems = [
     _CategoryMetaData(filterFirstTool(Changelog), Icons.show_chart),
@@ -60,65 +43,45 @@ Drawer buildMainMenu(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey)
   ];
 
   menuEntries.addAll(otherMenuItems.map((_CategoryMetaData item) {
-    return _buildMenuItem(context, scaffoldKey, item);
+    return _buildMenuItem(context, item);
   }).toList());
 
-  var footer = Column(
-    children: <Widget>[
-      InkWell(
-          child: Container(
-              color: themeColors().dialog(),
-              width: double.infinity,
-              height: 50,
-              child: Row(
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.only(left: 15, right: 15),
-                    child: Icon(Icons.group, color: themeColors().dialogText()),
-                  ),
-                  Text(
-                    i18n(context, 'mainmenu_callforcontribution_title'),
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, color: themeColors().dialogText(), fontSize: defaultFontSize()),
-                  ),
-                ],
-              )),
-          onTap: () {
-            var tool = filterFirstTool(CallForContribution);
-
-            closeDrawerOpenTool(context, scaffoldKey, tool);
-          })
-    ],
+  var footer = ListTile(
+    tileColor: themeColors().dialog(),
+    leading: Icon(Icons.group, color: themeColors().dialogText()),
+    title: Text(
+      i18n(context, 'mainmenu_callforcontribution_title'),
+      style: TextStyle(fontWeight: FontWeight.bold, color: themeColors().dialogText(), fontSize: defaultFontSize()),
+    ),
+    onTap: () => _closeMenuOpenTool(context, filterFirstTool(CallForContribution)),
   );
 
-  return Drawer(
-      child: Column(
-    children: <Widget>[
-      header,
-      Expanded(
-        child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: EdgeInsets.zero, // Remove any padding from the ListView.
-            children: menuEntries),
-      ),
-      footer,
-    ],
-  ));
+  return SafeArea(
+    top: false,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Flexible(
+          child: SingleChildScrollView(
+            child: Column(children: menuEntries),
+          ),
+        ),
+        footer,
+      ],
+    ),
+  );
 }
 
-void closeDrawerOpenTool(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey, GCWTool tool) {
-  scaffoldKey.currentState?.closeDrawer();
-
+void _closeMenuOpenTool(BuildContext context, GCWTool tool) {
   final model = context.read<TabsModel>();
-  final activeTab = model.tabs[model.currentTabIndex];
-  if (activeTab.navKey.currentState != null) {
-    activeTab.navKey.currentState!.push(
-      NoAnimationMaterialPageRoute<Object?>(
-        settings: RouteSettings(name: Uri.encodeComponent(tool.toolName ?? '')),
-        builder: (context) => tool,
-      ),
-    );
-  }
+  Navigator.pop(context);
+
+  model.tabs[model.currentTabIndex].navKey.currentState?.push(
+    NoAnimationMaterialPageRoute<Object?>(
+      settings: RouteSettings(name: Uri.encodeComponent(tool.toolName ?? '')),
+      builder: (context) => tool,
+    ),
+  );
 }
 
 class _CategoryMetaData {
@@ -129,7 +92,7 @@ class _CategoryMetaData {
   _CategoryMetaData(this.tool, this.icon, [this.toolName]);
 }
 
-ExpansionTile _buildSettingsItem(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey) {
+ExpansionTile _buildSettingsItem(BuildContext context) {
   // TODO class type
   final settingsItems = [
     _CategoryMetaData(
@@ -163,11 +126,11 @@ ExpansionTile _buildSettingsItem(BuildContext context, GlobalKey<ScaffoldState> 
         color: themeColors().mainFont(),
       ),
       children: settingsItems.map((item) {
-        return Padding(padding: const EdgeInsets.only(left: 25), child: _buildMenuItem(context, scaffoldKey, item));
+        return Padding(padding: const EdgeInsets.only(left: 25), child: _buildMenuItem(context, item));
       }).toList());
 }
 
-ListTile _buildMenuItem(BuildContext context, GlobalKey<ScaffoldState> scaffoldKey, _CategoryMetaData item) {
+ListTile _buildMenuItem(BuildContext context, _CategoryMetaData item) {
   return ListTile(
       leading: Icon(
         item.icon,
@@ -175,7 +138,7 @@ ListTile _buildMenuItem(BuildContext context, GlobalKey<ScaffoldState> scaffoldK
       ),
       title: Text(item.toolName ?? item.tool.toolName ?? '', style: _menuItemStyle()),
       onTap: () {
-        closeDrawerOpenTool(context, scaffoldKey, item.tool);
+        _closeMenuOpenTool(context, item.tool);
       });
 }
 

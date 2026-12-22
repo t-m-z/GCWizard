@@ -25,6 +25,8 @@ class GCWTextField extends StatefulWidget {
   final String title;
   final TextStyle? style;
   final List<int> flexValues;
+  final bool? suppressTopSpace;
+  final bool? suppressBottomSpace;
 
   const GCWTextField({
     super.key,
@@ -46,6 +48,8 @@ class GCWTextField extends StatefulWidget {
     this.fontSize,
     this.style,
     this.flexValues = const [],
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
   });
 
   @override
@@ -62,8 +66,8 @@ class _GCWTextFieldState extends State<GCWTextField> {
     if (widget.focusNode != null && widget.controller != null) {
       widget.focusNode?.addListener(() {
         if (widget.focusNode?.hasFocus == true) {
-          widget.controller?.selection =
-              TextSelection(baseOffset: 0, extentOffset: widget.controller?.text.length ?? 0);
+          widget.controller?.selection = TextSelection(
+              baseOffset: 0, extentOffset: widget.controller?.text.length ?? 0);
         }
       });
     }
@@ -76,7 +80,8 @@ class _GCWTextFieldState extends State<GCWTextField> {
     super.didUpdateWidget(oldWidget);
 
     // e.g. switching between encode/decode controllers reuses this state
-    if (widget.controller != null && widget.controller != oldWidget.controller) {
+    if (widget.controller != null &&
+        widget.controller != oldWidget.controller) {
       _controller = widget.controller!;
     }
   }
@@ -86,9 +91,11 @@ class _GCWTextFieldState extends State<GCWTextField> {
     ThemeColors colors = themeColors();
 
     const focusedSide = BorderSide(color: Colors.blue, width: 2);
-    final themeFocusedBorder = Theme.of(context).inputDecorationTheme.focusedBorder;
-    final focusedBorder = themeFocusedBorder?.copyWith(borderSide: focusedSide) ??
-        const UnderlineInputBorder(borderSide: focusedSide);
+    final themeFocusedBorder =
+        Theme.of(context).inputDecorationTheme.focusedBorder;
+    final focusedBorder =
+        themeFocusedBorder?.copyWith(borderSide: focusedSide) ??
+            const UnderlineInputBorder(borderSide: focusedSide);
 
     var textField = Container(
         margin: const EdgeInsets.symmetric(vertical: DEFAULT_MARGIN),
@@ -97,46 +104,51 @@ class _GCWTextFieldState extends State<GCWTextField> {
             autocorrect: false,
             decoration: InputDecoration(
               hintText: widget.hintText,
-              hintStyle: gcwTextStyle().copyWith(color: widget.hintColor ?? themeColors().textFieldHintText()),
+              hintStyle: gcwTextStyle().copyWith(
+                  color: widget.hintColor ?? themeColors().textFieldHintText()),
               labelText: widget.labelText,
               fillColor: widget.filled == true ? colors.textFieldFill() : null,
               filled: widget.filled,
               prefixIcon: widget.icon,
               isDense: true,
-              suffixIconConstraints: const BoxConstraints(minWidth: 2, minHeight: 2),
+              suffixIconConstraints:
+                  const BoxConstraints(minWidth: 2, minHeight: 2),
               suffixIcon: constraints.maxWidth > 100
                   ? InkWell(
-                child: Container(
-                  padding: const EdgeInsets.only(right: 5, top: 5, bottom: 5),
-                  child: Icon(Icons.clear, color: colors.mainFont()),
-                ),
-                onTap: () {
-                  widget.controller?.clear();
-                  _controller.clear();
-                  widget.onChanged?.call('');
-                  widget.inputFormatters?.forEach((f) {
-                    if (f is GCWMaskTextInputFormatter) f.clear();
-                  });
-                },
-              )
+                      child: Container(
+                        padding:
+                            const EdgeInsets.only(right: 5, top: 5, bottom: 5),
+                        child: Icon(Icons.clear, color: colors.mainFont()),
+                      ),
+                      onTap: () {
+                        widget.controller?.clear();
+                        _controller.clear();
+                        widget.onChanged?.call('');
+                        widget.inputFormatters?.forEach((f) {
+                          if (f is GCWMaskTextInputFormatter) f.clear();
+                        });
+                      },
+                    )
                   : null,
               suffix: widget.maxLength != null
                   ? Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _controller,
-                  builder: (context, value, _) {
-                    return Text(
-                      '${value.text.length}/${widget.maxLength}',
-                      style: TextStyle(color: colors.textFieldHintText(), fontSize: 12),
-                    );
-                  },
-                ),
-              )
+                      padding: const EdgeInsets.only(right: 8),
+                      child: ValueListenableBuilder<TextEditingValue>(
+                        valueListenable: _controller,
+                        builder: (context, value, _) {
+                          return Text(
+                            '${value.text.length}/${widget.maxLength}',
+                            style: TextStyle(
+                                color: colors.textFieldHintText(),
+                                fontSize: 12),
+                          );
+                        },
+                      ),
+                    )
                   : null,
-                focusedBorder: focusedBorder,
-                focusedErrorBorder: focusedBorder,
-                counterText: '' , // verhindert den unteren Zähler
+              focusedBorder: focusedBorder,
+              focusedErrorBorder: focusedBorder,
+              counterText: '', // verhindert den unteren Zähler
             ),
             onChanged: widget.onChanged,
             controller: widget.controller ?? _controller,
@@ -150,7 +162,9 @@ class _GCWTextFieldState extends State<GCWTextField> {
             style: widget.style ??
                 TextStyle(
                     fontSize: widget.fontSize ?? defaultFontSize(),
-                    color: widget.filled == true ? colors.textFieldFillText() : colors.mainFont()),
+                    color: widget.filled == true
+                        ? colors.textFieldFillText()
+                        : colors.mainFont()),
             maxLengthEnforcement: MaxLengthEnforcement.enforced,
             maxLength: widget.maxLength,
             selectionControls: GCWTextSelectionControls(),
@@ -159,18 +173,26 @@ class _GCWTextFieldState extends State<GCWTextField> {
 
     if (widget.title.isEmpty) return textField;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: DEFAULT_MARGIN),
-          child: GCWText(
-            text: widget.title + ':',
-          ),
-        ),
-        textField,
-      ],
-    );
+    return Container(
+        margin: EdgeInsets.only(
+            top: (widget.suppressTopSpace ?? false
+                ? 0.0
+                : 2 * DEFAULT_DESCRIPTION_MARGIN),
+            bottom: (widget.suppressBottomSpace ?? false
+                ? 0.0
+                : DEFAULT_DESCRIPTION_MARGIN)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: DEFAULT_MARGIN),
+              child: GCWText(
+                text: widget.title + ':',
+              ),
+            ),
+            textField,
+          ],
+        ));
   }
 }

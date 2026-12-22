@@ -291,13 +291,13 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
   if (reinitSinglePreference == PREFERENCE_TABS_DEFAULT_TAB ||
       _reinitAll ||
       Prefs.get(PREFERENCE_TABS_DEFAULT_TAB) == null) {
-      Prefs.setInt(PREFERENCE_TABS_DEFAULT_TAB, kIsWeb ? 0: 2);
+      Prefs.setInt(PREFERENCE_TABS_DEFAULT_TAB, kIsWeb ? 0 : 4);
   }
 
   if (reinitSinglePreference == PREFERENCE_TABS_LAST_VIEWED_TAB ||
       _reinitAll ||
       Prefs.get(PREFERENCE_TABS_LAST_VIEWED_TAB) == null) {
-    Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, _favorites.isEmpty ? 0 : 2);
+    Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, 0);
   }
 
   if (reinitSinglePreference == PREFERENCE_THEME_COLOR || _reinitAll ||
@@ -339,6 +339,19 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
       _reinitAll ||
       Prefs.get(PREFERENCE_TOOLLIST_SHOW_EXAMPLES) == null) {
     Prefs.setBool(PREFERENCE_TOOLLIST_SHOW_EXAMPLES, true);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN) == null) {
+    Prefs.setBool(PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN, false);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WELCOME_PROFILE ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WELCOME_PROFILE) == null ||
+      Prefs.getString(PREFERENCE_WELCOME_PROFILE).isEmpty) {
+    Prefs.setString(PREFERENCE_WELCOME_PROFILE, WELCOME_PROFILE_ROOKIE);
   }
 
   if (reinitSinglePreference == PREFERENCE_WHERIGOANALYZER_EXPERTMODE ||

@@ -2020,7 +2020,27 @@ void initializeRegistry(BuildContext context) {
     ], searchKeys: const [
       'qrcode',
       'barcodes',
-    ], licenses: []),
+    ], licenses: [
+      ToolLicensePortedCode(
+          context: context,
+          author: 'Julian Steenbakker',
+          title: 'mobile scanner',
+          licenseType: ToolLicenseType.BSD3,
+          licenseUrl:
+          'https://pub.dev/packages/mobile_scanner/license',
+          sourceUrl:
+          'https://github.com/juliansteenbakker/mobile_scanner'),
+      ToolLicensePortedCode(
+          context: context,
+          author: 'Davide Pham-van',
+          title: 'barcode',
+          licenseType: ToolLicenseType.APACHE2,
+          licenseUrl:
+          'https://pub.dev/packages/mobile_scanner/license',
+          sourceUrl:
+          'https://github.com/DavBfr/dart_barcode'),
+
+    ]),
     GCWTool(
         tool: const QuadraticEquation(),
         id: 'quadratic_equation',

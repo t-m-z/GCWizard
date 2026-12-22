@@ -4,6 +4,7 @@ import 'package:gc_wizard/application/navigation/no_animation_material_page_rout
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:gc_wizard/application/welcome/logic/welcome_profile.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_button.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_switch.dart';
@@ -77,7 +78,7 @@ class _WelcomePageState extends State<WelcomePage> {
             side: BorderSide(color: themeColors().secondary()),
             padding: const EdgeInsets.all(DEFAULT_DESCRIPTION_MARGIN),
           ),
-          onPressed: () => _selectProfile(profile),
+          onPressed: () => setState(() => setWelcomeProfile(profile)),
           child: Row(
             children: <Widget>[
               Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: textColor),
@@ -97,19 +98,6 @@ class _WelcomePageState extends State<WelcomePage> {
         ),
       ),
     );
-  }
-
-  void _selectProfile(String profile) {
-    if (Prefs.getString(PREFERENCE_WELCOME_PROFILE) == profile) return;
-
-    setState(() {
-      Prefs.setString(PREFERENCE_WELCOME_PROFILE, profile);
-
-      // Rookies get the hints in the tool lists, experienced users do not
-      var showHints = profile == WELCOME_PROFILE_ROOKIE;
-      Prefs.setBool(PREFERENCE_TOOLLIST_SHOW_DESCRIPTIONS, showHints);
-      Prefs.setBool(PREFERENCE_TOOLLIST_SHOW_EXAMPLES, showHints);
-    });
   }
 
   Widget _buildSwitch(
