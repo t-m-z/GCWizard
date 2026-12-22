@@ -6,9 +6,11 @@ import 'package:gc_wizard/application/category_views/all_tools_view.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/registry.dart';
+import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
+import 'package:gc_wizard/application/welcome/widget/welcome_page.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_iconbutton.dart';
 import 'package:gc_wizard/common_widgets/clipboard/gcw_clipboard.dart';
 import 'package:gc_wizard/common_widgets/gcw_expandable.dart';
@@ -20,6 +22,7 @@ import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.d
 import 'package:gc_wizard/common_widgets/textfields/gcw_code_textfield.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/deeplink_utils.dart';
+import 'package:prefs/prefs.dart';
 
 part 'package:gc_wizard/application/webapi/deeplinks/deeplinks_toolinfo.dart';
 part 'package:gc_wizard/application/webapi/deeplinks/deeplinks_toolinfo_codecolorscheme.dart';
@@ -41,10 +44,14 @@ NoAnimationMaterialPageRoute<Object?>? createRoute(BuildContext context, RouteSe
 }
 
 List<Route<Object?>> startMainView(BuildContext context, String route) {
+  var webParameter = _parseUrl(RouteSettings(name: route), initRoute: true)?.arguments;
+
+  // Deep links open their tool directly, without the welcome page
+  var showWelcomePage = webParameter == null && !Prefs.getBool(PREFERENCE_WELCOME_DO_NOT_SHOW_AGAIN);
+
   return [
     NoAnimationMaterialPageRoute<Object?>(
-        builder: (context) =>
-            MainView(webParameter: _parseUrl(RouteSettings(name: route), initRoute: true)?.arguments)),
+        builder: (context) => showWelcomePage ? const WelcomePage() : MainView(webParameter: webParameter)),
   ];
 }
 

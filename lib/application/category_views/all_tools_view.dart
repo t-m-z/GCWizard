@@ -377,7 +377,6 @@ class MainView extends GCWWebStatefulWidget {
 class _MainViewState extends State<MainView> {
   //var _isSearching = false;
   late TextEditingController _searchController;
-  final _scaffoldKey = GlobalKey<ScaffoldState>();
   final _searchKey = GlobalKey<_MainViewState>();
   var _searchText = '';
   final _SHOW_SUPPORT_HINT_EVERY_N = 50;
@@ -577,29 +576,38 @@ class _MainViewState extends State<MainView> {
 
     tabModel.setDefaultTab(
       Scaffold(
-        key: _scaffoldKey,
         appBar: AppBar(
+          elevation: 0,
           leading: _buildIcon(),
-          title: _buildSearchTextField(),
+          title: Text(i18n(context, 'common_app_title')),
           actions: <Widget>[
-            if (isSearchActive) _buildClearSearchButton(),
-            GCWTabMenu(),
+            const GCWTabMenu(),
+            _buildMainMenuButton(),
           ],
         ),
-        drawer: buildMainMenu(context, _scaffoldKey),
         body: SafeArea(
           bottom: true,
           top: false,
-          child: isSearchActive
-              ? GCWToolList(toolList: _getSearchedList())
-              : IndexedStack(
-            index: _selectedNavIndex!,
+          child: Column(
             children: [
-              GCWToolList(toolList: _categoryList),
-              GCWToolList(toolList: _mainToolList),
-              const LinkView(),
-              const GCCView(),
-              GCWToolList(toolList: Favorites.favoritedGCWTools()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: _buildSearchTextField(),
+              ),
+              Expanded(
+                child: isSearchActive
+                    ? GCWToolList(toolList: _getSearchedList())
+                    : IndexedStack(
+                        index: _selectedNavIndex!,
+                        children: [
+                          GCWToolList(toolList: _categoryList, fallbackIcon: _categoryIcon),
+                          GCWToolList(toolList: _mainToolList),
+                          const LinkView(),
+                          const GCCView(),
+                          GCWToolList(toolList: Favorites.favoritedGCWTools()),
+                        ],
+                      ),
+              ),
             ],
           ),
         ),
@@ -700,19 +708,6 @@ class _MainViewState extends State<MainView> {
     );
   }
 
-  IconButton _buildClearSearchButton() {
-    return IconButton(
-      icon: const Icon(Icons.close),
-      onPressed: () {
-        setState(() {
-          _searchController.clear();
-          _searchText = '';
-        });
-        FocusScope.of(context).unfocus();
-      },
-    );
-  }
-
   Widget _buildSearchTextField() {
     final theme = Theme.of(context);
 
@@ -739,14 +734,25 @@ class _MainViewState extends State<MainView> {
     );
   }
 
-  IconButton _buildIcon() {
+  Widget _buildIcon() {
+    return Center(
+      child: Image.asset(
+        applogoFilename(),
+        width: 35.0,
+        height: 35.0,
+      ),
+    );
+  }
+
+  IconButton _buildMainMenuButton() {
     return IconButton(
-        icon: Image.asset(
-          applogoFilename(),
-          width: 35.0,
-          height: 35.0,
-        ),
-        onPressed: () => _scaffoldKey.currentState?.openDrawer());
+      icon: Icon(Icons.menu, color: themeColors().mainFont()),
+      tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+      onPressed: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        showMainMenu(context);
+      },
+    );
   }
 
   Iterable<GCWTool> _getSearchedList() {
@@ -1097,17 +1103,19 @@ const Set<Type> _mainToolTypes = {
   Zodiac
 };
 
-const Set<Type> _categoryToolTypes = {
-  CoordsSelection,
-  CryptographySelection,
-  FormulaSolverFormulaGroups,
-  GamesSelection,
-  GeneralCodebreakersSelection,
-  ImagesAndFilesSelection,
-  ScienceAndTechnologySelection,
-  SymbolTableSelection,
-  MiscellaneousSelection
+const Map<Type, ToolCategory> _categoryToolTypes = {
+  CoordsSelection: ToolCategory.COORDINATES,
+  CryptographySelection: ToolCategory.CRYPTOGRAPHY,
+  FormulaSolverFormulaGroups: ToolCategory.FORMULA_SOLVER,
+  GamesSelection: ToolCategory.GAMES,
+  GeneralCodebreakersSelection: ToolCategory.GENERAL_CODEBREAKERS,
+  ImagesAndFilesSelection: ToolCategory.IMAGES_AND_FILES,
+  ScienceAndTechnologySelection: ToolCategory.SCIENCE_AND_TECHNOLOGY,
+  SymbolTableSelection: ToolCategory.SYMBOL_TABLES,
+  MiscellaneousSelection: ToolCategory.MISCELLANEOUS,
 };
+
+IconData? _categoryIcon(GCWTool tool) => TOOL_CATEGORY_ICONS[_categoryToolTypes[tool.tool.runtimeType]];
 
 List<GCWTool> _categoryList = [];
 List<GCWTool> _mainToolList = [];
@@ -1119,5 +1127,5 @@ void refreshToolLists() {
 
 void _initStaticToolList() {
   _mainToolList = sortTools(filterTools(_mainToolTypes));
-  _categoryList = sortTools(filterTools(_categoryToolTypes));
+  _categoryList = sortTools(filterTools(_categoryToolTypes.keys));
 }

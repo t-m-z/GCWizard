@@ -12,16 +12,21 @@ class GCWDropDown<T> extends StatefulWidget {
   final bool alternativeColor;
   final List<int> flexValues;
   static const _flexValues = [1, 3];
+  final bool? suppressTopSpace;
+  final bool? suppressBottomSpace;
 
-  const GCWDropDown(
-      {super.key,
-        required this.value,
-        required this.items,
-        required this.onChanged,
-        this.selectedItemBuilder,
-        this.title,
-        this.alternativeColor = false,
-        this.flexValues = _flexValues});
+  const GCWDropDown({
+    super.key,
+    required this.value,
+    required this.items,
+    required this.onChanged,
+    this.selectedItemBuilder,
+    this.title,
+    this.alternativeColor = false,
+    this.flexValues = _flexValues,
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
+  });
 
   @override
   _GCWDropDownState<T> createState() => _GCWDropDownState<T>();
@@ -37,9 +42,11 @@ class _GCWDropDownState<T> extends State<GCWDropDown<T>> {
     ThemeColors colors = themeColors();
 
     var textStyle = gcwTextStyle();
-    if (widget.alternativeColor) textStyle = textStyle.copyWith(color: colors.dialogText());
+    if (widget.alternativeColor) {
+      textStyle = textStyle.copyWith(color: colors.dialogText());
+    }
 
-    return Row(
+    /*return Row(
       children: [
         if (widget.title != null && widget.title!.isNotEmpty)
           Expanded(
@@ -96,7 +103,78 @@ class _GCWDropDownState<T> extends State<GCWDropDown<T>> {
                               },
                         )))))
       ],
-    );
+    );*/
+    return Container(
+        margin: EdgeInsets.only(
+            top: (widget.suppressTopSpace ?? false
+                ? 0.0
+                : 2 * DEFAULT_DESCRIPTION_MARGIN),
+            bottom: (widget.suppressBottomSpace ?? false
+                ? 0.0
+                : DEFAULT_DESCRIPTION_MARGIN)),
+        child: Column(
+          children: [
+            if (widget.title != null && widget.title!.isNotEmpty)
+              GCWText(
+                text: widget.title! + ':',
+              ),
+            ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 39),
+                child: Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 10.0, vertical: 0.0),
+                    margin:
+                        const EdgeInsets.symmetric(vertical: DEFAULT_MARGIN),
+                    decoration: BoxDecoration(
+                      borderRadius:
+                          BorderRadius.circular(ROUNDED_BORDER_RADIUS),
+                      border: Border.all(
+                          color: widget.alternativeColor
+                              ? colors.dialogText()
+                              : colors.secondary(),
+                          style: BorderStyle.solid,
+                          width: 1.0),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                        child: DropdownButton<T?>(
+                      itemHeight: null,
+                      isExpanded: true,
+                      icon: Icon(
+                        Icons.arrow_drop_down,
+                        size: 30,
+                        color: widget.alternativeColor
+                            ? colors.dialogText()
+                            : colors.secondary(),
+                      ),
+                      value: _currentValue, // ?? widget.items[0].value,
+                      items: widget.items.map((item) {
+                        return DropdownMenuItem<T>(
+                            value: item._internalValue,
+                            child: _buildMenuItemChild<T>(item));
+                      }).toList(),
+                      onChanged: (value) {
+                        if (value != null) {
+                          widget.onChanged(value);
+                        }
+                      },
+                      style: textStyle,
+                      selectedItemBuilder: widget.selectedItemBuilder ??
+                          (context) {
+                            return widget.items.map((item) {
+                              return Align(
+                                alignment: Alignment.centerLeft,
+                                child: item.child is Widget
+                                    ? item.child as Widget
+                                    : Text(
+                                        item.child.toString(),
+                                        style: textStyle,
+                                      ),
+                              );
+                            }).toList();
+                          },
+                    ))))
+          ],
+        ));
   }
 }
 
@@ -107,9 +185,9 @@ Widget _buildMenuItemChild<T>(GCWDropDownMenuItem<T> item) {
     return item.child is Widget
         ? item.child as Widget
         : Text(
-      item.child.toString(),
-      style: item.style ?? gcwTextStyle(),
-    );
+            item.child.toString(),
+            style: item.style ?? gcwTextStyle(),
+          );
   } else {
     return Container(
       padding: const EdgeInsets.only(bottom: 10),
@@ -142,7 +220,12 @@ class GCWDropDownMenuItem<T> {
 
   late T? _internalValue;
 
-  GCWDropDownMenuItem({required this.value, required this.child, this.subtitle, this.style, this.maxSubtitleLines}) {
+  GCWDropDownMenuItem(
+      {required this.value,
+      required this.child,
+      this.subtitle,
+      this.style,
+      this.maxSubtitleLines}) {
     _internalValue = value;
   }
 }

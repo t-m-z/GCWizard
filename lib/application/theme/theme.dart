@@ -107,7 +107,7 @@ ThemeData buildTheme() {
           surfaceContainerHighest: colors.gridBackground(),
           onSurface: colors.mainFont()),
       dividerTheme: const DividerThemeData().copyWith(thickness: 0, color: colors.gridBackground()),
-      drawerTheme: const DrawerThemeData().copyWith(backgroundColor: base.scaffoldBackgroundColor));
+      bottomSheetTheme: BottomSheetThemeData(dragHandleColor: colors.inactive()));
 }
 
 // https://medium.com/@morgenroth/using-flutters-primary-swatch-with-a-custom-materialcolor-c5e0f18b95b0

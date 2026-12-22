@@ -36,6 +36,7 @@ class _NightlyState extends State<Nightly> {
             [i18n(context, 'scienceandtechnology_selection_title'), 'WBGT\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'Ballistics iaw Stokes'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'Celestial Navigation'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'QR/Bar Code - schreiben von Bar Codes'],
             ],
           flexValues: [3, 7],),
         const GCWTextDivider(text: 'Long Term Previews'),

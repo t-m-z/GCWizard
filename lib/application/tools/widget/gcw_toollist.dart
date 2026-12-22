@@ -23,7 +23,10 @@ import 'package:provider/provider.dart';
 class GCWToolList extends StatefulWidget {
   final Iterable<GCWTool> toolList;
 
-  const GCWToolList({super.key, required this.toolList});
+  /// Optional fallback icon for tools which have no own icon, e.g. for the category list
+  final IconData? Function(GCWTool tool)? fallbackIcon;
+
+  const GCWToolList({super.key, required this.toolList, this.fallbackIcon});
 
   @override
   _GCWToolListState createState() => _GCWToolListState();
@@ -106,7 +109,7 @@ class _GCWToolListState extends State<GCWToolList> {
           AppBuilder.of(context).rebuild();
         });
       },
-      leading: tool.icon,
+      leading: tool.icon ?? _buildFallbackIcon(tool),
       trailing: IconButton(
         icon: tool.isFavorite ? const Icon(Icons.star) : const Icon(Icons.star_border),
         color: themeColors().mainFont(),
@@ -129,6 +132,13 @@ class _GCWToolListState extends State<GCWToolList> {
         },
       ),
     );
+  }
+
+  Widget? _buildFallbackIcon(GCWTool tool) {
+    final iconData = widget.fallbackIcon?.call(tool);
+    if (iconData == null) return null;
+
+    return Icon(iconData, size: 32, color: themeColors().mainFont());
   }
 
   Widget? _buildDescription(BuildContext context, GCWTool tool) {

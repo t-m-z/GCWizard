@@ -1,6 +1,7 @@
 import 'dart:collection';
 import 'dart:math';
 
+import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
@@ -88,6 +89,7 @@ class _TupperFormulaState extends State<TupperFormula> {
 
   Widget _buildWidgetModeEncryptDecryt(){
     return GCWTwoOptionsSwitch(
+      suppressTopSpace: true,
       value: _currentMode,
       style: GCWSwitchstyle.button,
       onChanged: (value) {
@@ -100,6 +102,8 @@ class _TupperFormulaState extends State<TupperFormula> {
 
   Widget _buildWidgetModeOriginalCustomFormula(){
     return GCWTwoOptionsSwitch(
+      suppressTopSpace: true,
+      style: GCWSwitchstyle.button,
       leftValue: i18n(context, 'common_original'),
       rightValue: i18n(context, 'common_custom'),
       value: _currentFormulaMode,
@@ -118,9 +122,16 @@ class _TupperFormulaState extends State<TupperFormula> {
   }
 
   Widget _buildWidgetCustomSettings(){
-    return Column(children: [
+    return Container(
+        margin: EdgeInsets.only(
+            top: 25.0,
+            bottom: 0.0),
+        child: Column(children: [
       Row(
         children: [
+          GCWText(
+            text: i18n(context, 'common_parameter'),
+          ),
           Expanded(
             child: GCWIntegerSpinner(
                 title: i18n(context, 'common_width'),
@@ -178,7 +189,7 @@ class _TupperFormulaState extends State<TupperFormula> {
             });
           },
           value: _currentColors),
-    ]);
+    ]));
   }
 
   Widget _buildWidgetEncrypt(){
@@ -281,9 +292,11 @@ class _TupperFormulaState extends State<TupperFormula> {
     return Column(
       children: [
         GCWTextField(
+          title: i18n(context, 'common_chiffretext'),
           inputFormatters: [
             FilteringTextInputFormatter.allow(RegExp('[0-9]')),
           ],
+          suppressTopSpace: false,
           controller: _inputController,
           onChanged: (value) {
             setState(() {

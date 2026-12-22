@@ -18,6 +18,8 @@ class GCWTwoOptionsSwitch extends StatefulWidget {
   final bool alternativeColor;
   final bool notitle;
   final GCWSwitchstyle style;
+  final bool? suppressTopSpace;
+  final bool? suppressBottomSpace;
 
   const GCWTwoOptionsSwitch({
     super.key,
@@ -29,6 +31,8 @@ class GCWTwoOptionsSwitch extends StatefulWidget {
     this.alternativeColor = false,
     this.notitle = false,
     this.style = GCWSwitchstyle.slider,
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
   });
 
   @override
@@ -59,8 +63,8 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
 
   String get _titleText => (widget.title ?? i18n(context, 'common_mode')) + ':';
 
-  String _defaultLabel(GCWSwitchPosition position) =>
-      i18n(context, position == GCWSwitchPosition.left ? 'common_encrypt' : 'common_decrypt');
+  String _defaultLabel(GCWSwitchPosition position) => i18n(context,
+      position == GCWSwitchPosition.left ? 'common_encrypt' : 'common_decrypt');
 
   Object? _valueFor(GCWSwitchPosition position) =>
       position == GCWSwitchPosition.left ? widget.leftValue : widget.rightValue;
@@ -70,14 +74,30 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
     final colors = themeColors();
 
     var textStyle = gcwTextStyle();
-    if (widget.alternativeColor) textStyle = textStyle.copyWith(color: colors.dialogText());
-
-    switch (widget.style) {
-      case GCWSwitchstyle.slider:
-        return _buildSlider(colors, textStyle);
-      case GCWSwitchstyle.button:
-        return _buildSegmentedButton(colors, textStyle);
+    if (widget.alternativeColor) {
+      textStyle = textStyle.copyWith(color: colors.dialogText());
     }
+
+    // switch (widget.style) {
+    //   case GCWSwitchstyle.slider:
+    //     return _buildSlider(colors, textStyle);
+    //     break;
+    //   case GCWSwitchstyle.button:
+    //     return _buildSegmentedButton(colors, textStyle);
+    //     break;
+    // }
+
+    return Container(
+        margin: EdgeInsets.only(
+            top: (widget.suppressTopSpace ?? false
+                ? 0.0
+                : 2 * DEFAULT_DESCRIPTION_MARGIN),
+            bottom: (widget.suppressBottomSpace ?? false
+                ? 0.0
+                : DEFAULT_DESCRIPTION_MARGIN)),
+        child: (widget.style == GCWSwitchstyle.slider)
+            ? _buildSlider(colors, textStyle)
+            : _buildSegmentedButton(colors, textStyle));
   }
 
   // ---------------------------------------------------------------------------
@@ -97,8 +117,10 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
   }
 
   Widget _buildSlider(ThemeColors colors, TextStyle textStyle) {
-    final thumb = widget.alternativeColor ? colors.switchThumb1() : colors.switchThumb2();
-    final track = widget.alternativeColor ? colors.switchTrack1() : colors.switchTrack2();
+    final thumb =
+        widget.alternativeColor ? colors.switchThumb1() : colors.switchThumb2();
+    final track =
+        widget.alternativeColor ? colors.switchTrack1() : colors.switchTrack2();
 
     return Row(
       children: <Widget>[
@@ -114,7 +136,8 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
               Expanded(child: _sliderLabel(GCWSwitchPosition.left, textStyle)),
               GCWSwitch(
                 value: _currentValue == GCWSwitchPosition.right,
-                onChanged: (value) => _setValue(value ? GCWSwitchPosition.right : GCWSwitchPosition.left),
+                onChanged: (value) => _setValue(
+                    value ? GCWSwitchPosition.right : GCWSwitchPosition.left),
                 activeThumbColor: thumb,
                 activeTrackColor: track,
                 inactiveThumbColor: thumb,
@@ -155,7 +178,8 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
       selectedForegroundColor: Colors.black,
       side: BorderSide(color: selectedBackground, width: 1),
       textStyle: TextStyle(fontSize: defaultFontSize()),
-      padding: const EdgeInsets.symmetric(horizontal: DOUBLE_DEFAULT_MARGIN, vertical: DEFAULT_MARGIN),
+      padding: const EdgeInsets.symmetric(
+          horizontal: DOUBLE_DEFAULT_MARGIN, vertical: DEFAULT_MARGIN),
       minimumSize: const Size.fromHeight(40), // M3 standard height
       shape: const StadiumBorder(), // fully rounded outer corners (M3)
     );
@@ -185,7 +209,8 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
             emptySelectionAllowed: false,
             showSelectedIcon: true,
             selectedIcon: const Icon(Icons.check),
-            expandedInsets: EdgeInsets.zero, // stretch to full width, equal-size segments
+            expandedInsets:
+                EdgeInsets.zero, // stretch to full width, equal-size segments
             style: _segmentedStyle(colors),
           ),
         ),
