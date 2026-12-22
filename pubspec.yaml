@@ -47,6 +47,7 @@ dependencies:
   location: ^10.2.0
   mask_text_input_formatter: ^2.5.0
   math_expressions: ^3.2.1
+  mobile_scanner: ^7.5.0
   package_info_plus: ^10.2.1
   path: ^1.9.0
   path_provider: ^2.1.7
@@ -57,7 +58,6 @@ dependencies:
   proj4dart: ^3.0.1
   provider: ^6.1.6
   qr: ^4.0.1
-  qr_code_dart_decoder: ^0.3.0
   scrollable_positioned_list: ^0.3.7
   shared_preferences: ^2.5.4
   touchable: ^1.0.2
