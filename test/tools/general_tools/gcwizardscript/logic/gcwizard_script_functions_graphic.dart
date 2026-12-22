@@ -29,4 +29,4 @@ List<Map<String, Object?>> _inputsGraphicToExpected = [
   {'code' : 'print OVAL(10)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error_invalid_number_of_parameters'},
   {'code' : 'print OVAL("10", 10, 20, 20)', 'expectedOutput' : '', 'error': 'gcwizard_script_syntax_error'},
   {'code' : 'print OVAL(10, 10, 20, 20)', 'expectedOutput' : ''},
-];
+];

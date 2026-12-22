@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:barcode/barcode.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
@@ -18,7 +19,6 @@ import 'package:gc_wizard/utils/file_utils/file_utils.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/file_widget_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/image_utils/image_utils.dart';
-import 'package:qr/qr.dart' as qr;
 
 class QrCode extends StatefulWidget {
   final GCWFile? file;
@@ -43,6 +43,8 @@ class _QrCodeState extends State<QrCode> {
   var _currentExpanded = false;
   var _currentSize = 0;
   var _currentErrorCorrectLevel = defaultErrorCorrectLevel;
+  var _currentBarcodeType = defaultBarcodeType;
+  final _barcodeTypes = barcodeTypes();
 
   @override
   void initState() {
@@ -90,16 +92,35 @@ class _QrCodeState extends State<QrCode> {
                   });
                 },
               )
-            : GCWTextField(
-                controller: _inputController,
-                onChanged: (value) {
-                  setState(() {
-                    _currentInput = value;
-                    _updateOutput();
-                  });
-                },
-              ),
-        _currentMode == GCWSwitchPosition.right ? Container() : _buildAdvancedWidget(),
+            : Column(children: [
+                GCWDropDown<BarcodeType>(
+                  value: _currentBarcodeType,
+                  onChanged: (BarcodeType value) {
+                    setState(() {
+                      _currentBarcodeType = value;
+                      _updateOutput();
+                    });
+                  },
+                  items: _barcodeTypes.entries.map((type) {
+                    return GCWDropDownMenuItem(
+                      value: type.key,
+                      child: type.value,
+                    );
+                  }).toList(),
+                ),
+                GCWTextField(
+                  controller: _inputController,
+                  onChanged: (value) {
+                    setState(() {
+                      _currentInput = value;
+                      _updateOutput();
+                    });
+                  },
+                ),
+              ]),
+        (_currentMode == GCWSwitchPosition.right || _currentBarcodeType != BarcodeType.QrCode)
+            ? Container()
+            : _buildAdvancedWidget(),
         ((_currentMode == GCWSwitchPosition.right) && (_outData != null))
             ? Container(
                 padding: const EdgeInsets.symmetric(vertical: 20),
@@ -116,8 +137,10 @@ class _QrCodeState extends State<QrCode> {
                   min: 1,
                   max: 100,
                   onChanged: (value) {
-                    _currentModulSize = value;
-                    _updateOutput();
+                    setState(() {
+                      _currentModulSize = value;
+                      _updateOutput();
+                    });
                   },
                 ),
               ]),
@@ -161,11 +184,11 @@ class _QrCodeState extends State<QrCode> {
                 },
                 items: buildSizeList(),
               ),
-              GCWDropDown<qr.QrErrorCorrectLevel>(
+              GCWDropDown<int>(
                 title: i18n(context, 'qr_code_error_correct_level'),
                 flexValues: const [1, 1],
                 value: _currentErrorCorrectLevel,
-                onChanged: (qr.QrErrorCorrectLevel value) {
+                onChanged: (int value) {
                   setState(() {
                     _currentErrorCorrectLevel = value;
                     _updateOutput();
@@ -203,7 +226,11 @@ class _QrCodeState extends State<QrCode> {
     if (_currentMode == GCWSwitchPosition.left) {
       if (_outDataEncrypt == null && _outDataEncryptText == null) return null;
       if (_outDataEncryptText != null) return _outDataEncryptText;
-      return Image.memory(_outDataEncrypt!);
+      // show the image in its real size (pixel size), don't scale it down to the screen width
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Image.memory(_outDataEncrypt!, filterQuality: FilterQuality.none),
+      );
     } else {
       if (_outDataDecrypt == null) return null;
       return _outDataDecrypt!;
@@ -214,7 +241,9 @@ class _QrCodeState extends State<QrCode> {
     try {
       if (_currentMode == GCWSwitchPosition.left) {
         var currentInput = _currentInput;
-        if ((currentInput.length > maxLength) && (lastCurrentInputLength <= maxLength)) {
+        if ((_currentBarcodeType == BarcodeType.QrCode) &&
+            (currentInput.length > maxLength) &&
+            (lastCurrentInputLength <= maxLength)) {
           currentInput = currentInput.substring(0, maxLength);
           showSnackBar(i18n(context, 'qr_code_length_limited', parameters: [maxLength.toString()]), context);
         }
@@ -223,6 +252,7 @@ class _QrCodeState extends State<QrCode> {
         _outDataEncrypt = null;
         _outDataEncryptText = null;
         var qrCode = generateBarCode(currentInput,
+            barcodeType: _currentBarcodeType,
             moduleSize: _currentModulSize,
             border: 2 * _currentModulSize,
             errorCorrectLevel: _currentErrorCorrectLevel,
@@ -230,6 +260,11 @@ class _QrCodeState extends State<QrCode> {
         if (qrCode == null) return;
         if (qrCode.lines.length == 2 && qrCode.lines.first == inputTooLongException) {
           _outDataEncryptText = i18n(context, 'qr_code_size_error') + ' (' + qrCode.lines[1] + ')';
+          return;
+        }
+        if (qrCode.lines.length >= 2 && qrCode.lines.first == invalidBarcodeInputException) {
+          // lines: [invalidBarcodeInputException, i18n key, parameters...]
+          _outDataEncryptText = i18n(context, qrCode.lines[1], parameters: qrCode.lines.sublist(2));
           return;
         }
         input2Image(qrCode).then((qr_code) {

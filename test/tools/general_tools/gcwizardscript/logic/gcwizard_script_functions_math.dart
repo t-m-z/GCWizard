@@ -311,4 +311,4 @@ List<Map<String, Object?>> _inputsMathToExpected = [
   {'code' : 'print issqr(4)', 'expectedOutput' : '1'},
   {'code' : 'print issqr(14)', 'expectedOutput' : '0'},
 
-];
+];

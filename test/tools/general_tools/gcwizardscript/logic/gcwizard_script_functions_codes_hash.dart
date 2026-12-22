@@ -81,4 +81,4 @@ List<Map<String, Object?>> _inputsHashToExpected = [
 
   {'code' : 'print HASH("WHIRLPOOL", 0, 0, "test", "testkey")', 'expectedOutput' : '0f60dbaeb4be897a4ffffe85ca56d831eb5fc8222e63b4588ff6b7946c94927955a47a231612174ba614e8f3016f58455aae26feaa4a05a1090ad0ced1bc6193'},
   {'code' : 'print HASH("WHIRLPOOL", 0, 1, "test", "testkey")', 'expectedOutput' : '63646cacdd6d6e2bcc3d296306701758c0605718bb2da04429dcdccacc5db6dd54de01187316ef2f5eec7a1b83ec98101bb8bb3b511255ec5e5c42d9bb984a2b'},
-];
+];

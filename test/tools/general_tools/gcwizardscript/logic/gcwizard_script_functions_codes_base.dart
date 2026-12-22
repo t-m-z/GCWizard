@@ -41,4 +41,4 @@ List<Map<String, Object?>> _inputsBaseToExpected = [
 
   {'code' : 'print BASE(122, 0, " MFc1Tl4")', 'expectedOutput' : 'A666564'},
   {'code' : 'print BASE(122, 1, "A666564")', 'expectedOutput' : ' MFc1Tl4'},
-];
+];

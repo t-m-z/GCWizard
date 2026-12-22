@@ -21,4 +21,4 @@ List<Map<String, Object?>> _inputsStringToExpected = [
   {'code' : 'print PADRIGHT("PADTEST-R", "-", 12)', 'expectedOutput' : 'PADTEST-R---'},
   {'code' : 'print PADCENTER("PADTEST-C", "-", 12)', 'expectedOutput' : '--PADTEST-C-'},
 
-];
+];

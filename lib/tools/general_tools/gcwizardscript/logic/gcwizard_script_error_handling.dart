@@ -125,4 +125,4 @@ void _handleError(int error) {
   _state.errorMessage = _errorMessages[error] ?? '';
   _state.errorPosition = _state.scriptIndex;
   _state.scriptIndex = _state.script.length - 1;
-}
+}
