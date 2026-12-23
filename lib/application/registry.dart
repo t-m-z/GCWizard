@@ -2033,18 +2033,18 @@ void initializeRegistry(BuildContext context) {
           title: 'mobile scanner',
           licenseType: ToolLicenseType.BSD3,
           licenseUrl:
-          'https://pub.dev/packages/mobile_scanner/license',
+          'https://web.archive.org/web/20261223182401/https://pub.dev/packages/mobile_scanner/license',
           sourceUrl:
-          'https://github.com/juliansteenbakker/mobile_scanner'),
+          'https://web.archive.org/web/20261223182501/https://github.com/juliansteenbakker/mobile_scanner'),
       ToolLicensePortedCode(
           context: context,
           author: 'Davide Pham-van',
           title: 'barcode',
           licenseType: ToolLicenseType.APACHE2,
           licenseUrl:
-          'https://pub.dev/packages/mobile_scanner/license',
+          'https://web.archive.org/web/20261223183425/https://github.com/DavBfr/dart_barcode?tab=Apache-2.0-1-ov-file',
           sourceUrl:
-          'https://github.com/DavBfr/dart_barcode'),
+          'https://web.archive.org/web/20261223183559/https://github.com/DavBfr/dart_barcode'),
 
     ]),
     GCWTool(
