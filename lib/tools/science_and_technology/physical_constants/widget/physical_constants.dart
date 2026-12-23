@@ -80,6 +80,7 @@ class _PhysicalConstantsState extends State<PhysicalConstants> {
     if (exponent == null) return Container();
 
     return RichText(
+        textScaler: MediaQuery.textScalerOf(context),
         text: TextSpan(
             style: gcwTextStyle(),
             children: [const TextSpan(text: ' × 10'), superscriptedTextForRichText(exponent.toString())]));

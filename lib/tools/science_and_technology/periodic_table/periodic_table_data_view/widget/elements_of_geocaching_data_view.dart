@@ -175,7 +175,7 @@ class _ElementsOfGeocachingDataViewState extends State<ElementsOfGeocachingDataV
         child: category == ElementsOfGeocachingCategory.TYPE
             ? Row (
                 children: [
-                  Container(color: elementsOfGeocachingTypeToColor[entry.value]!.color, width: 50, height: defaultFontSize() * 2),
+                  Container(color: elementsOfGeocachingTypeToColor[entry.value]!.color, width: 50, height: scaledDefaultFontSize(context) * 2),
                   Container(width: 2* DOUBLE_DEFAULT_MARGIN),
                   Text(entry.key.toString()),
                 ],
@@ -244,7 +244,7 @@ class _ElementsOfGeocachingDataViewState extends State<ElementsOfGeocachingDataV
           i18n(context, 'common_color'),
           Row(
             children: [
-              Container(color: elementsOfGeocachingTypeToColor[eoge.type]!.color, width: 50, height: defaultFontSize() * 2),
+              Container(color: elementsOfGeocachingTypeToColor[eoge.type]!.color, width: 50, height: scaledDefaultFontSize(context) * 2),
               Container(width: 2* DOUBLE_DEFAULT_MARGIN),
               GCWText(text: i18n(context, elementsOfGeocachingTypeToColor[eoge.type]!.name))
             ],

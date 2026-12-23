@@ -173,7 +173,7 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
 
     return SegmentedButton.styleFrom(
       backgroundColor: background,
-      foregroundColor: Colors.white,
+      foregroundColor: colors.mainFont(),
       selectedBackgroundColor: selectedBackground,
       selectedForegroundColor: Colors.black,
       side: BorderSide(color: selectedBackground, width: 1),

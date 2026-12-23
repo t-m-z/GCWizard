@@ -1,14 +1,11 @@
 import 'dart:math';
 
 import 'package:gc_wizard/application/_common/gcw_package_info.dart';
-import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/color_utils.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:prefs/prefs.dart';
 
-const FONT_SIZE_MIN = 10;
-const FONT_SIZE_MAX = 30;
+const DEFAULT_FONT_SIZE = 16.0;
 const AUTO_FONT_SIZE_MIN = 6.0;
 
 const DEFAULT_MARGIN = 2.0;
@@ -137,20 +134,15 @@ int _shadeValue(double value, double factor) => max(0, min((value - (value * fac
 Color _shadeColor(Color color, double factor) => Color.fromRGBO(
     _shadeValue(color.r, factor), _shadeValue(color.g, factor), _shadeValue(color.b, factor), 1);
 
+/// Unscaled base font size. The size chosen by the user and the system font size
+/// are applied by the text scaler of the app, see [gcwTextScaler].
 double defaultFontSize() {
-  var fontSize = Prefs.getDouble(PREFERENCE_THEME_FONT_SIZE);
+  return DEFAULT_FONT_SIZE;
+}
 
-  if (fontSize < FONT_SIZE_MIN) {
-    Prefs.setDouble(PREFERENCE_THEME_FONT_SIZE, FONT_SIZE_MIN.toDouble());
-    return FONT_SIZE_MIN.toDouble();
-  }
-
-  if (fontSize > FONT_SIZE_MAX) {
-    Prefs.setDouble(PREFERENCE_THEME_FONT_SIZE, FONT_SIZE_MAX.toDouble());
-    return FONT_SIZE_MAX.toDouble();
-  }
-
-  return fontSize;
+/// Default font size as it is displayed, for layout dimensions which depend on the text size.
+double scaledDefaultFontSize(BuildContext context) {
+  return MediaQuery.textScalerOf(context).scale(defaultFontSize());
 }
 
 double maxScreenHeight(BuildContext context) {

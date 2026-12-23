@@ -105,7 +105,7 @@ class _ResistorBandDropDownState extends State<_ResistorBandDropDown> {
 
     if (formatted is String) {
       return Text(formatted, style: textStyle);
-    } else if (formatted is RichText) {
+    } else if (formatted is Widget) {
       return formatted;
     } else {
       return Container();

@@ -1070,7 +1070,7 @@ class _GCWMapViewState extends State<GCWMapView> {
     var containerHeightMultiplier = 2;
     if (gcwMarker.mapPoint.hasCircle() || _isOwnPosition(gcwMarker.mapPoint)) containerHeightMultiplier += 1;
 
-    height += defaultFontSize() * containerHeightMultiplier;
+    height += scaledDefaultFontSize(context) * containerHeightMultiplier;
 
     return Container(
         width: DIALOG_WIDTH,

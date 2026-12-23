@@ -141,7 +141,7 @@ class _GCWSymbolTableSymbolMatrixState extends State<GCWSymbolTableSymbolMatrix>
                         opacity: 0.85,
                         child: Container(
                           //TODO: Using GCWText instead: Currently it would expand the textfield width to max.
-                          height: defaultFontSize() + 5,
+                          height: scaledDefaultFontSize(context) + 5,
                           decoration: ShapeDecoration(
                               color: colors.dialog(),
                               shape: const RoundedRectangleBorder(

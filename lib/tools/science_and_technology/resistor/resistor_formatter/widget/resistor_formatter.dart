@@ -28,9 +28,8 @@ String formatResistorTolerance(double tolerance) {
   return '\u00B1 ' + formatter.format(tolerance * 100) + ' %';
 }
 
-RichText formatResistorTemperatureCoefficient(double temperatureCoefficient, TextStyle textStyle) {
-  return RichText(
-      text: TextSpan(style: textStyle, children: [
+Text formatResistorTemperatureCoefficient(double temperatureCoefficient, TextStyle textStyle) {
+  return Text.rich(TextSpan(style: textStyle, children: [
     TextSpan(text: temperatureCoefficient.floor().toString() + ' \u00D7 10'),
     superscriptedTextForRichText('-6', textStyle: textStyle),
     const TextSpan(text: ' K'),
@@ -38,12 +37,12 @@ RichText formatResistorTemperatureCoefficient(double temperatureCoefficient, Tex
   ]));
 }
 
-RichText formatResistorMultiplier(double multiplier, TextStyle textStyle) {
+Text formatResistorMultiplier(double multiplier, TextStyle textStyle) {
   var valueExponential = multiplier.toStringAsExponential().split('e');
   var formatter = NumberFormat('###,###,###,##0.####');
 
-  return RichText(
-    text: TextSpan(style: textStyle, children: [
+  return Text.rich(
+    TextSpan(style: textStyle, children: [
       const TextSpan(text: '\u00D7 10'),
       superscriptedTextForRichText(valueExponential[1].replaceFirst('+', ''), textStyle: textStyle),
       TextSpan(text: ' = ${formatter.format(multiplier).replaceAll(',', ' ')}')

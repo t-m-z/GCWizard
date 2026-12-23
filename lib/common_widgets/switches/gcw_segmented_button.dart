@@ -9,6 +9,8 @@ class GCWSegmentedButton<T> extends StatelessWidget {
   final Map<T, String> segments;
   final T value;
   final void Function(T) onChanged;
+  final bool? suppressTopSpace;
+  final bool? suppressBottomSpace;
 
   const GCWSegmentedButton({
     super.key,
@@ -16,6 +18,8 @@ class GCWSegmentedButton<T> extends StatelessWidget {
     required this.segments,
     required this.value,
     required this.onChanged,
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
   });
 
   @override
@@ -23,12 +27,18 @@ class GCWSegmentedButton<T> extends StatelessWidget {
     final colors = themeColors();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: DOUBLE_DEFAULT_MARGIN),
+      padding: EdgeInsets.only(
+          top: suppressTopSpace ?? false
+          ? 0.0
+          : 2 * DEFAULT_DESCRIPTION_MARGIN,
+          bottom: suppressBottomSpace ?? false
+              ? 0.0
+              : DEFAULT_DESCRIPTION_MARGIN),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          GCWText(text: title + ':'),
-          const SizedBox(height: DOUBLE_DEFAULT_MARGIN),
+          GCWText(text: title + ':', suppressTopSpace: true, suppressBottomSpace: true),
+          const SizedBox(height: 2 * DOUBLE_DEFAULT_MARGIN),
           SegmentedButton<T>(
             segments: segments.entries
                 .map((segment) => ButtonSegment<T>(

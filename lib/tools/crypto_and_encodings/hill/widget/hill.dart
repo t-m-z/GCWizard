@@ -215,7 +215,8 @@ class _HillState extends State<Hill> {
       text: __alphabet,
       style: gcwMonotypeTextStyle(),
     );
-    final tp = TextPainter(text: textSpan, textDirection: TextDirection.ltr);
+    final tp = TextPainter(
+        text: textSpan, textDirection: TextDirection.ltr, textScaler: MediaQuery.textScalerOf(context));
     tp.layout();
 
     return Column(

@@ -247,6 +247,7 @@ class _WordSearchState extends State<WordSearch> {
         ],
       ),
       child: RichText(
+        textScaler: MediaQuery.textScalerOf(context),
         textAlign: TextAlign.center,
         text: TextSpan(children: _buildRtfOutput(_viewOutput, _decodeOutput), style: gcwTextStyle()),
       ),

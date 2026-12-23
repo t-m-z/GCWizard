@@ -63,7 +63,7 @@ class _PeriodicTableState extends State<PeriodicTable> {
         ? Container(width: _cellWidth)
         : InkWell(
             child: Container(
-              height: min(defaultFontSize() * 2.5, _maxCellHeight),
+              height: min(scaledDefaultFontSize(context) * 2.5, _maxCellHeight),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
@@ -118,7 +118,7 @@ class _PeriodicTableState extends State<PeriodicTable> {
     var group = iupacGroupToMainSubGroup(iupacGroup);
 
     return SizedBox(
-      height: min(defaultFontSize() * 2.5, _maxCellHeight),
+      height: min(scaledDefaultFontSize(context) * 2.5, _maxCellHeight),
       width: _cellWidth,
       child: Column(
         children: [
@@ -195,7 +195,7 @@ class _PeriodicTableState extends State<PeriodicTable> {
       ));
     }
 
-    periods.add(Container(height: min(defaultFontSize() * 2.5, _maxCellHeight)));
+    periods.add(Container(height: min(scaledDefaultFontSize(context) * 2.5, _maxCellHeight)));
 
     List<Widget> lanthanides = allPeriodicTableElements
         .where((element) => element.iupacGroupName == IUPACGroupName.LANTHANIDES)
@@ -287,7 +287,7 @@ class _PeriodicTableState extends State<PeriodicTable> {
     return Column(
       children: list.map((e) {
         return Container(
-            height: min<double>(defaultFontSize() * 2.5, _maxCellHeight) / 2.0,
+            height: min<double>(scaledDefaultFontSize(context) * 2.5, _maxCellHeight) / 2.0,
             decoration: e.key != null
                 ? BoxDecoration(
                     gradient: LinearGradient(

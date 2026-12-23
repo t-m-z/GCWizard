@@ -6,6 +6,7 @@ import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/i18n/logic/supported_locales.dart';
 import 'package:gc_wizard/application/navigation/navigation_service.dart';
 import 'package:gc_wizard/application/settings/logic/default_settings.dart';
+import 'package:gc_wizard/application/theme/text_size.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/webapi/deeplinks/deeplinks.dart';
@@ -51,6 +52,13 @@ class App extends StatelessWidget {
                   ...GlobalMaterialLocalizations.delegates,
                 ],
                 theme: buildTheme(),
+                builder: (context, child) {
+                  var mediaQuery = MediaQuery.of(context);
+                  return MediaQuery(
+                    data: mediaQuery.copyWith(textScaler: gcwTextScaler(mediaQuery.textScaler, currentTextSize())),
+                    child: child!,
+                  );
+                },
                 debugShowCheckedModeBanner: false,
                 navigatorKey: NavigationService.instance.navigationKey,
                 routes: {

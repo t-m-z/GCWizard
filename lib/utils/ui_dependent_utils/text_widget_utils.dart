@@ -4,13 +4,15 @@ import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
 import 'package:material_ui/material_ui.dart';
 
+// The surrounding rich text scales the whole WidgetSpan, so the inner text must not be scaled again
 WidgetSpan superscriptedTextForRichText(String text, {TextStyle? textStyle}) {
   var style = textStyle ?? gcwTextStyle();
 
   return WidgetSpan(
       child: Transform.translate(
           offset: Offset(0.0, -1 * defaultFontSize() / 2.0),
-          child: Text(text, style: style.copyWith(fontSize: defaultFontSize() / 1.4))));
+          child: Text(text,
+              textScaler: TextScaler.noScaling, style: style.copyWith(fontSize: defaultFontSize() / 1.4))));
 }
 
 WidgetSpan subscriptedTextForRichText(String text, {TextStyle? textStyle}) {
@@ -19,7 +21,8 @@ WidgetSpan subscriptedTextForRichText(String text, {TextStyle? textStyle}) {
   return WidgetSpan(
       child: Transform.translate(
           offset: Offset(0.0, defaultFontSize() / 4.0),
-          child: Text(text, style: style.copyWith(fontSize: defaultFontSize() / 1.4))));
+          child: Text(text,
+              textScaler: TextScaler.noScaling, style: style.copyWith(fontSize: defaultFontSize() / 1.4))));
 }
 
 /* Takes string input. If "_foo_" or "^bar^" exists, a RichText widget with
@@ -51,7 +54,7 @@ Object buildSubOrSuperscriptedRichTextIfNecessary(String input) {
       textSpans.add(TextSpan(text: input.substring(lastEnd)));
     }
 
-    return RichText(text: TextSpan(style: gcwTextStyle(), children: textSpans));
+    return Text.rich(TextSpan(style: gcwTextStyle(), children: textSpans));
   } else {
     return input;
   }

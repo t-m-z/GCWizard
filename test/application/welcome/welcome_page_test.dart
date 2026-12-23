@@ -7,6 +7,7 @@ import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/settings/widget/settings_general.dart';
 import 'package:gc_wizard/application/welcome/widget/welcome_page.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_onoff_switch.dart';
+import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/main.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -43,14 +44,10 @@ void main() {
 
   bool switchValue(WidgetTester tester) => tester.widget<Switch>(find.byType(Switch)).value;
 
-  // selection state of the profile buttons: [Rookie, Experienced]
-  List<bool> selectedProfiles(WidgetTester tester) => ['Rookie', 'Experienced']
-      .map((name) => find
-          .descendant(
-              of: find.widgetWithText(ElevatedButton, name), matching: find.byIcon(Icons.radio_button_checked))
-          .evaluate()
-          .isNotEmpty)
-      .toList();
+  GCWSwitchPosition selectedProfile(WidgetTester tester) => tester
+      .widget<SegmentedButton<GCWSwitchPosition>>(find.byType(SegmentedButton<GCWSwitchPosition>))
+      .selected
+      .single;
 
   testWidgets('shows texts, stores the switches and opens the main view', (tester) async {
     await pumpApp(tester);
@@ -68,18 +65,18 @@ void main() {
     ]) {
       expect(find.text(text), findsOneWidget, reason: text);
     }
-    expect(selectedProfiles(tester), [true, false]);
+    expect(selectedProfile(tester), GCWSwitchPosition.left);
     expect(switchValue(tester), false);
 
     await tester.tap(find.text('Experienced'));
     await tester.pumpAndSettle();
-    expect(selectedProfiles(tester), [false, true]);
+    expect(selectedProfile(tester), GCWSwitchPosition.right);
     expect(Prefs.getString(PREFERENCE_WELCOME_PROFILE), WELCOME_PROFILE_EXPERIENCED);
 
     // the active profile stays selected
     await tester.tap(find.text('Experienced'));
     await tester.pumpAndSettle();
-    expect(selectedProfiles(tester), [false, true]);
+    expect(selectedProfile(tester), GCWSwitchPosition.right);
 
     await tester.ensureVisible(find.byType(Switch));
     await tester.tap(find.byType(Switch));

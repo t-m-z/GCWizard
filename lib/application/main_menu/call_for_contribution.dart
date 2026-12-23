@@ -22,6 +22,7 @@ class _CallForContributionState extends State<CallForContribution> {
     var boldTextStyle = gcwTextStyle().copyWith(fontWeight: FontWeight.bold);
 
     var content = RichText(
+      textScaler: MediaQuery.textScalerOf(context),
       text: TextSpan(children: [
         TextSpan(text: i18n(context, 'callforcontribution_1'), style: boldTextStyle),
         TextSpan(text: i18n(context, 'callforcontribution_2')),

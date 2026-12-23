@@ -44,7 +44,7 @@ class _ElementsOfGeocachingState extends State<ElementsOfGeocaching> {
         ? Container(width: _cellWidth)
         : InkWell(
       child: Container(
-        height: min(defaultFontSize() * 2.5, _maxCellHeight),
+        height: min(scaledDefaultFontSize(context) * 2.5, _maxCellHeight),
         decoration: BoxDecoration(
           color: elementsOfGeocachingTypeToColor[element.type]?.color,
           border: Border(
@@ -86,7 +86,7 @@ class _ElementsOfGeocachingState extends State<ElementsOfGeocaching> {
 
   Widget _buildGroupHeadlineElement(int group) {
     return SizedBox(
-      height: min(defaultFontSize() * 2.5, _maxCellHeight),
+      height: min(scaledDefaultFontSize(context) * 2.5, _maxCellHeight),
       width: _cellWidth,
       child: Column(
         children: [

@@ -5,6 +5,7 @@ import 'package:gc_wizard/application/i18n/logic/app_language.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/i18n/logic/supported_locales.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
+import 'package:gc_wizard/application/theme/text_size.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/welcome/logic/welcome_profile.dart';
@@ -13,6 +14,7 @@ import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
 import 'package:gc_wizard/common_widgets/gcw_text.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_onoff_switch.dart';
+import 'package:gc_wizard/common_widgets/switches/gcw_segmented_button.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/units/gcw_unit_dropdown.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/logic/default_units_getter.dart';
@@ -38,11 +40,14 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         GCWTextDivider(text: i18n(context, 'settings_general_i18n_title')),
         Row(
           children: [
-            Expanded(child: GCWText(text: i18n(context, 'settings_general_i18n_language'))),
+            Expanded(
+                child: GCWText(
+                    text: i18n(context, 'settings_general_i18n_language'))),
             Expanded(
                 child: FutureBuilder<Locale>(
                     future: appLanguage.fetchLocale(),
-                    builder: (BuildContext context, AsyncSnapshot<Locale> snapshot) {
+                    builder:
+                        (BuildContext context, AsyncSnapshot<Locale> snapshot) {
                       if (!snapshot.hasData) {
                         // while data is loading:
                         return const Center(
@@ -54,18 +59,26 @@ class _GeneralSettingsState extends State<GeneralSettings> {
 
                         return GCWDropDown<String>(
                             items: SUPPORTED_LOCALES.entries.map((locale) {
-                              String languageName = locale.value['name_native'] as String;
+                              String languageName =
+                                  locale.value['name_native'] as String;
 
                               String? subtitle;
-                              if (locale.value['percent_translated'] as int < 90) {
-                                subtitle = i18n(context, 'settings_general_i18n_language_partlytranslated',
-                                    parameters: [locale.value['percent_translated']]);
+                              if (locale.value['percent_translated'] as int <
+                                  90) {
+                                subtitle = i18n(context,
+                                    'settings_general_i18n_language_partlytranslated',
+                                    parameters: [
+                                      locale.value['percent_translated']
+                                    ]);
                               }
 
                               return GCWDropDownMenuItem(
-                                  value: locale.key.languageCode, child: languageName, subtitle: subtitle);
+                                  value: locale.key.languageCode,
+                                  child: languageName,
+                                  subtitle: subtitle);
                             }).toList(),
-                            value: currentLocale != null && isLocaleSupported(currentLocale)
+                            value: currentLocale != null &&
+                                    isLocaleSupported(currentLocale)
                                 ? currentLocale.languageCode
                                 : DEFAULT_LOCALE.languageCode,
                             onChanged: (newValue) {
@@ -78,10 +91,12 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           ],
         ),
         Container(
-          padding: const EdgeInsets.only(bottom: 10 * DEFAULT_MARGIN, top: 5 * DEFAULT_MARGIN),
+          padding: const EdgeInsets.only(
+              bottom: 10 * DEFAULT_MARGIN, top: 5 * DEFAULT_MARGIN),
           child: InkWell(
             child: Text(
-              i18n(context, 'settings_general_i18n_language_contributetranslation'),
+              i18n(context,
+                  'settings_general_i18n_language_contributetranslation'),
               style: gcwHyperlinkTextStyle(),
             ),
             onTap: () {
@@ -90,23 +105,32 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           ),
         ),
         Row(children: [
-          Expanded(child: GCWText(text: i18n(context, 'settings_general_i18n_defaultlengthunit'))),
+          Expanded(
+              child: GCWText(
+                  text: i18n(
+                      context, 'settings_general_i18n_defaultlengthunit'))),
           Expanded(
             child: GCWUnitDropDown<Length>(
                 unitList: allLengths(),
                 value: defaultLengthUnit,
                 onChanged: (Length value) {
                   setState(() {
-                    Prefs.setString(PREFERENCE_DEFAULT_LENGTH_UNIT, value.symbol);
+                    Prefs.setString(
+                        PREFERENCE_DEFAULT_LENGTH_UNIT, value.symbol);
                   });
                 }),
           ),
         ]),
-        GCWTextDivider(text: i18n(context, 'settings_general_theme')),
+        GCWTextDivider(
+          text: i18n(context, 'settings_general_theme'),
+          suppressBottomSpace: true,
+        ),
         GCWTwoOptionsSwitch(
-          style: GCWSwitchstyle.slider,
+          style: GCWSwitchstyle.button,
+          suppressTopSpace: false,
           title: i18n(context, 'settings_general_theme_color'),
-          value: Prefs.getString(PREFERENCE_THEME_COLOR) == ThemeType.DARK.toString()
+          value: Prefs.getString(PREFERENCE_THEME_COLOR) ==
+                  ThemeType.DARK.toString()
               ? GCWSwitchPosition.left
               : GCWSwitchPosition.right,
           leftValue: i18n(context, 'settings_general_theme_color_dark'),
@@ -114,10 +138,12 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           onChanged: (value) {
             setState(() {
               if (value == GCWSwitchPosition.left) {
-                Prefs.setString(PREFERENCE_THEME_COLOR, ThemeType.DARK.toString());
+                Prefs.setString(
+                    PREFERENCE_THEME_COLOR, ThemeType.DARK.toString());
                 setThemeColors(ThemeType.DARK);
               } else {
-                Prefs.setString(PREFERENCE_THEME_COLOR, ThemeType.LIGHT.toString());
+                Prefs.setString(
+                    PREFERENCE_THEME_COLOR, ThemeType.LIGHT.toString());
                 setThemeColors(ThemeType.LIGHT);
               }
 
@@ -125,14 +151,21 @@ class _GeneralSettingsState extends State<GeneralSettings> {
             });
           },
         ),
-        GCWIntegerSpinner(
+        GCWSegmentedButton<GCWTextSize>(
           title: i18n(context, 'settings_general_theme_font_size'),
-          value: Prefs.getDouble(PREFERENCE_THEME_FONT_SIZE).floor(),
-          min: 10,
-          max: 30,
+          suppressTopSpace: false,
+          segments: {
+            GCWTextSize.small:
+                i18n(context, 'image_colorcorrections_previewsize_small_title'),
+            GCWTextSize.medium: i18n(
+                context, 'image_colorcorrections_previewsize_medium_title'),
+            GCWTextSize.big:
+                i18n(context, 'image_colorcorrections_previewsize_big_title'),
+          },
+          value: currentTextSize(),
           onChanged: (value) {
             setState(() {
-              Prefs.setDouble(PREFERENCE_THEME_FONT_SIZE, value.toDouble());
+              setTextSize(value);
 
               // source: https://hillel.dev/2018/08/15/flutter-how-to-rebuild-the-entire-app-to-change-the-theme-or-locale/
               AppBuilder.of(context).rebuild();
@@ -161,14 +194,19 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           },
         ),
         GCWTwoOptionsSwitch(
-          style: GCWSwitchstyle.slider,
-          value: Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT) ? GCWSwitchPosition.left : GCWSwitchPosition.right,
-          leftValue: i18n(context, 'settings_general_toollist_toolcount_sort_on'),
-          rightValue: i18n(context, 'settings_general_toollist_toolcount_sort_off'),
+          style: GCWSwitchstyle.button,
+          value: Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT)
+              ? GCWSwitchPosition.left
+              : GCWSwitchPosition.right,
+          leftValue:
+              i18n(context, 'settings_general_toollist_toolcount_sort_on'),
+          rightValue:
+              i18n(context, 'settings_general_toollist_toolcount_sort_off'),
           title: i18n(context, 'settings_general_toollist_toolcount_sort'),
           onChanged: (value) {
             setState(() {
-              Prefs.setBool(PREFERENCE_TOOL_COUNT_SORT, value == GCWSwitchPosition.left);
+              Prefs.setBool(
+                  PREFERENCE_TOOL_COUNT_SORT, value == GCWSwitchPosition.left);
               refreshToolLists();
               AppBuilder.of(context).rebuild();
             });
@@ -176,14 +214,18 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         ),
         GCWTextDivider(text: i18n(context, 'settings_general_defaulttab')),
         GCWTwoOptionsSwitch(
-          style: GCWSwitchstyle.slider,
+          style: GCWSwitchstyle.button,
           title: i18n(context, 'settings_general_defaulttab_atstart'),
-          value: Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB) ? GCWSwitchPosition.right : GCWSwitchPosition.left,
+          value: Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
+              ? GCWSwitchPosition.right
+              : GCWSwitchPosition.left,
           leftValue: i18n(context, 'settings_general_defaulttab_uselasttab'),
-          rightValue: i18n(context, 'settings_general_defaulttab_usedefaulttab'),
+          rightValue:
+              i18n(context, 'settings_general_defaulttab_usedefaulttab'),
           onChanged: (value) {
             setState(() {
-              Prefs.setBool(PREFERENCE_TABS_USE_DEFAULT_TAB, value == GCWSwitchPosition.right);
+              Prefs.setBool(PREFERENCE_TABS_USE_DEFAULT_TAB,
+                  value == GCWSwitchPosition.right);
             });
           },
         ),
@@ -208,7 +250,10 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                     const Text('Links')
                   ]),
                   3: Row(children: [
-                    Image.asset('lib/application/category_views/gcc/icons/gcc-logo.png', width: 24, height: 24),
+                    Image.asset(
+                        'lib/application/category_views/gcc/icons/gcc-logo.png',
+                        width: 24,
+                        height: 24),
                     Container(width: 10),
                     const Text('GCC')
                   ]),
@@ -233,17 +278,19 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         GCWTextDivider(text: i18n(context, 'settings_general_welcome')),
         GCWTwoOptionsSwitch(
           title: i18n(context, 'welcome_profile'),
-          style: GCWSwitchstyle.slider,
+          style: GCWSwitchstyle.button,
           suppressTopSpace: true,
-          value: Prefs.getString(PREFERENCE_WELCOME_PROFILE) == WELCOME_PROFILE_EXPERIENCED
+          value: Prefs.getString(PREFERENCE_WELCOME_PROFILE) ==
+                  WELCOME_PROFILE_EXPERIENCED
               ? GCWSwitchPosition.right
               : GCWSwitchPosition.left,
           leftValue: i18n(context, 'welcome_profile_rookie'),
           rightValue: i18n(context, 'welcome_profile_experienced'),
           onChanged: (value) {
             setState(() {
-              setWelcomeProfile(
-                  value == GCWSwitchPosition.left ? WELCOME_PROFILE_ROOKIE : WELCOME_PROFILE_EXPERIENCED);
+              setWelcomeProfile(value == GCWSwitchPosition.left
+                  ? WELCOME_PROFILE_ROOKIE
+                  : WELCOME_PROFILE_EXPERIENCED);
               AppBuilder.of(context).rebuild();
             });
           },
@@ -270,7 +317,8 @@ class _GeneralSettingsState extends State<GeneralSettings> {
           },
         ),
         GCWIntegerSpinner(
-          title: i18n(context, 'settings_general_clipboard_keep.entries.in.days'),
+          title:
+              i18n(context, 'settings_general_clipboard_keep.entries.in.days'),
           value: Prefs.getInt(PREFERENCE_CLIPBOARD_KEEP_ENTRIES_IN_DAYS),
           min: 1,
           max: 1000,

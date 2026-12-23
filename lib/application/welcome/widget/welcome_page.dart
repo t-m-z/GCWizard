@@ -8,6 +8,7 @@ import 'package:gc_wizard/application/welcome/logic/welcome_profile.dart';
 import 'package:gc_wizard/common_widgets/buttons/gcw_button.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_switch.dart';
+import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
 
@@ -40,8 +41,7 @@ class _WelcomePageState extends State<WelcomePage> {
               ),
               const SizedBox(height: _SECTION_SPACE),
               GCWTextDivider(text: i18n(context, 'welcome_profile')),
-              _buildProfileButton(WELCOME_PROFILE_ROOKIE),
-              _buildProfileButton(WELCOME_PROFILE_EXPERIENCED),
+              _buildProfileSelection(),
               const SizedBox(height: _SECTION_SPACE),
               _buildSwitch(
                 title: i18n(context, 'welcome_donotshowagain'),
@@ -62,41 +62,41 @@ class _WelcomePageState extends State<WelcomePage> {
     );
   }
 
-  // The profiles exclude each other: Selecting one deselects the other one.
-  Widget _buildProfileButton(String profile) {
-    var selected = Prefs.getString(PREFERENCE_WELCOME_PROFILE) == profile;
-    var textColor = selected ? themeColors().dialogText() : themeColors().mainFont();
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: DOUBLE_DEFAULT_MARGIN),
-      child: Semantics(
-        selected: selected,
-        inMutuallyExclusiveGroup: true,
-        child: ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: selected ? themeColors().secondary() : themeColors().primaryBackground(),
-            side: BorderSide(color: themeColors().secondary()),
-            padding: const EdgeInsets.all(DEFAULT_DESCRIPTION_MARGIN),
-          ),
-          onPressed: () => setState(() => setWelcomeProfile(profile)),
-          child: Row(
-            children: <Widget>[
-              Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: textColor),
-              const SizedBox(width: DEFAULT_DESCRIPTION_MARGIN),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(i18n(context, 'welcome_profile_$profile'), style: gcwTextStyle().copyWith(color: textColor)),
-                    Text(i18n(context, 'welcome_profile_${profile}_description'),
-                        style: gcwDescriptionTextStyle().copyWith(color: textColor)),
-                  ],
-                ),
-              ),
-            ],
-          ),
+  Widget _buildProfileSelection() {
+    return Column(
+      children: <Widget>[
+        GCWTwoOptionsSwitch(
+          notitle: true,
+          style: GCWSwitchstyle.button,
+          suppressTopSpace: true,
+          suppressBottomSpace: true,
+          value: Prefs.getString(PREFERENCE_WELCOME_PROFILE) == WELCOME_PROFILE_EXPERIENCED
+              ? GCWSwitchPosition.right
+              : GCWSwitchPosition.left,
+          leftValue: i18n(context, 'welcome_profile_rookie'),
+          rightValue: i18n(context, 'welcome_profile_experienced'),
+          onChanged: (value) {
+            setState(() {
+              setWelcomeProfile(value == GCWSwitchPosition.left ? WELCOME_PROFILE_ROOKIE : WELCOME_PROFILE_EXPERIENCED);
+            });
+          },
         ),
-      ),
+        // each description is placed below its option
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            _buildProfileDescription('welcome_profile_rookie_description'),
+            const SizedBox(width: DEFAULT_DESCRIPTION_MARGIN),
+            _buildProfileDescription('welcome_profile_experienced_description'),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProfileDescription(String key) {
+    return Expanded(
+      child: Text(i18n(context, key), textAlign: TextAlign.center, style: gcwDescriptionTextStyle()),
     );
   }
 

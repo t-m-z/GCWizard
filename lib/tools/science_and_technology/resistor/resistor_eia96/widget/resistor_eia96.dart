@@ -78,6 +78,7 @@ class _ResistorEIA96State extends State<ResistorEIA96> {
 
   Widget _buildSuperscriptedRichText(String before, String superscript, String after) {
     return RichText(
+        textScaler: MediaQuery.textScalerOf(context),
         text: TextSpan(
             style: gcwTextStyle(),
             children: [TextSpan(text: before), superscriptedTextForRichText(superscript), TextSpan(text: after)]));

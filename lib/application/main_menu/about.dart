@@ -63,6 +63,7 @@ class _AboutState extends State<About> {
             ])),
         const GCWDivider(suppressTopSpace: true, suppressBottomSpace: true),
         RichText(
+          textScaler: MediaQuery.textScalerOf(context),
           textAlign: TextAlign.center,
           text: TextSpan(children: [
             TextSpan(text: i18n(context, 'about_team') + '\n', style: gcwBoldTextStyle()),
@@ -161,6 +162,7 @@ class _AboutState extends State<About> {
   Widget _buildOthersEntries(String key, List<String> participants, String delimiter) {
     return
       RichText(
+        textScaler: MediaQuery.textScalerOf(context),
         textAlign: TextAlign.center,
         text: TextSpan(children: [
           TextSpan(text: i18n(context, key) + '\n', style: gcwBoldTextStyle()),

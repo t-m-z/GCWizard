@@ -256,7 +256,7 @@ class _BowlingState extends State<Bowling> {
 
   Widget _buildCellRow0(int count) {
     return Container(
-      height: defaultFontSize() * 1.5,
+      height: scaledDefaultFontSize(context) * 1.5,
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(
@@ -284,7 +284,7 @@ class _BowlingState extends State<Bowling> {
 
   Widget _buildCellRow1(int frame, int count) {
     return Container(
-      height: defaultFontSize() * 1.5,
+      height: scaledDefaultFontSize(context) * 1.5,
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: _border, left: _border, right: _border, bottom: count != 1 ? _border : BorderSide.none),
@@ -306,7 +306,7 @@ class _BowlingState extends State<Bowling> {
 
   Widget _buildCellRow2(int frame) {
     return Container(
-      height: defaultFontSize() * 1.5,
+      height: scaledDefaultFontSize(context) * 1.5,
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide.none, left: _border, right: _border, bottom: _border),
@@ -331,7 +331,7 @@ class _BowlingState extends State<Bowling> {
 
   Widget _buildCellRow2_10() {
     return Container(
-      height: defaultFontSize() * 1.5,
+      height: scaledDefaultFontSize(context) * 1.5,
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(top: BorderSide.none, left: _border, right: _border, bottom: _border),
@@ -353,7 +353,7 @@ class _BowlingState extends State<Bowling> {
 
   Widget _buildCellRow3(int count) {
     return Container(
-      height: defaultFontSize() * 1.5,
+      height: scaledDefaultFontSize(context) * 1.5,
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border(
