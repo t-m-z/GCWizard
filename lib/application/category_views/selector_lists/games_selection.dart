@@ -6,12 +6,11 @@ import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 class GamesSelection extends GCWSelection {
   const GamesSelection({super.key});
 
+  static Iterable<GCWTool> tools() =>
+      filterCategory(ToolCategory.GAMES, symbolTables: const {'billrd_balls', 'snooker'});
+
   @override
   Widget build(BuildContext context) {
-    final _toolList =
-      filterCategory(ToolCategory.GAMES,
-      symbolTables: const {'billrd_balls', 'snooker'});
-
-    return GCWToolList(toolList: sortTools(_toolList));
+    return GCWToolList(toolList: sortTools(tools()));
   }
 }

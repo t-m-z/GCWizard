@@ -57,6 +57,7 @@ import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_categorylist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/application/webapi/deeplinks/deeplinks.dart';
 import 'package:gc_wizard/common_widgets/dialogs/gcw_dialog.dart';
@@ -118,6 +119,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/caesar/widget/caesar.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/chao/widget/chao.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/charsets/ascii_values/widget/ascii_values.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/cipher_wheel/widget/cipher_wheel.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/crypto_postcards/widget/crypto_postcards.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/echo/widget/echo.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/enclosed_areas/widget/enclosed_areas.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/enigma/widget/enigma.dart';
@@ -476,97 +478,6 @@ class _MainViewState extends State<MainView> {
     if (_mainToolList.isEmpty) _initStaticToolList();
     Favorites.initialize();
 
-    /*var toolList = (_isSearching && _searchText.isNotEmpty) ? _getSearchedList() : null;
-    if (!(_isSearching && _searchText.isNotEmpty)) {
-      _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
-          ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
-          : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB))
-          .clamp(0, 4);
-
-      tabModel.setDefaultTab(
-        Scaffold(
-          key: _scaffoldKey,
-          appBar: AppBar(
-            leading: _buildIcon(),
-            title: _buildTitleAndSearchTextField(),
-            actions: <Widget>[
-              _buildSearchActionButton(),
-              _isSearching ? Container() : GCWTabMenu()
-            ],
-          ),
-          drawer: buildMainMenu(context, _scaffoldKey),
-          body: SafeArea(
-            bottom: true,
-            top: false,
-            child: IndexedStack(
-              index: _selectedNavIndex!,
-              children: [
-                GCWToolList(toolList: toolList ?? _categoryList),
-                GCWToolList(toolList: toolList ?? _mainToolList),
-                const LinkView(),
-                const GCCView(),
-                GCWToolList(toolList: toolList ?? Favorites.favoritedGCWTools()),
-              ],
-            ),
-          ),
-          bottomNavigationBar: NavigationBarTheme(
-            data: NavigationBarThemeData(
-              indicatorColor: Colors.blueAccent.withValues(alpha: 0.2),
-              iconTheme: WidgetStateProperty.resolveWith((states) {
-                return IconThemeData(
-                  color: states.contains(WidgetState.selected)
-                      ? Colors.blueAccent
-                      : Colors.lightBlue.shade200,
-                );
-              }),
-            ),
-            child: NavigationBar(
-              height: 50,
-              backgroundColor: themeColors().primaryBackground(),
-              selectedIndex: _selectedNavIndex!,
-              labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-              onDestinationSelected: (value) {
-                Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, value);
-                setState(() => _selectedNavIndex = value);
-              },
-              destinations: [
-                const NavigationDestination(icon: Icon(Icons.category), label: 'Categories'),
-                const NavigationDestination(icon: Icon(Icons.list), label: 'All tools'),
-                const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
-                NavigationDestination(
-                icon: Image.asset(
-                  'lib/application/category_views/gcc/icons/gcc-logo.png',
-                  width: 25,
-                  height: 25,
-                ),
-                label: 'GCC',
-              ),
-              const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
-            ],
-          ),
-        ),
-        ),
-      );
-    } else {
-      tabModel.setDefaultTab(
-        Scaffold(
-          key: _scaffoldKey,
-          appBar: AppBar(
-            leading: _buildIcon(),
-            title: _buildTitleAndSearchTextField(),
-            actions: <Widget>[_buildSearchActionButton()]
-          ),
-          drawer: buildMainMenu(context, _scaffoldKey),
-          body: SafeArea(
-            bottom: true,
-            top: false,
-            child: GCWToolList(toolList: toolList!)
-          )
-        )
-      );
-    }
-*/
-
     final isSearchActive = _searchText.isNotEmpty;
 
     _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
@@ -600,7 +511,7 @@ class _MainViewState extends State<MainView> {
                     : IndexedStack(
                         index: _selectedNavIndex!,
                         children: [
-                          GCWToolList(toolList: _categoryList, fallbackIcon: _categoryIcon),
+                          GCWCategoryList(entries: _categoryList),
                           GCWToolList(toolList: _mainToolList),
                           const LinkView(),
                           const GCCView(),
@@ -841,6 +752,7 @@ const Set<Type> _mainToolTypes = {
   CrossSum,
   CrossSumRange,
   CrossSumRangeFrequency,
+  CryptoPostcards,
   DayCalculator,
   DayOfTheYear,
   Deadfish,
@@ -1115,9 +1027,26 @@ const Map<Type, ToolCategory> _categoryToolTypes = {
   MiscellaneousSelection: ToolCategory.MISCELLANEOUS,
 };
 
-IconData? _categoryIcon(GCWTool tool) => TOOL_CATEGORY_ICONS[_categoryToolTypes[tool.tool.runtimeType]];
+GCWCategoryListEntry _categoryEntry(GCWTool tool) {
+  final category = _categoryToolTypes[tool.tool.runtimeType]!;
 
-List<GCWTool> _categoryList = [];
+  return GCWCategoryListEntry(
+    tool: tool,
+    icon: TOOL_CATEGORY_ICONS[category],
+    toolCount: _categoryToolCount(category),
+  );
+}
+
+int _categoryToolCount(ToolCategory category) {
+  return switch (category) {
+    ToolCategory.FORMULA_SOLVER => 1, // is a tool itself, not a selection
+    ToolCategory.GAMES => GamesSelection.tools().length,
+    ToolCategory.SYMBOL_TABLES => SymbolTableSelection.tools().length,
+    _ => filterCategory(category).length,
+  };
+}
+
+List<GCWCategoryListEntry> _categoryList = [];
 List<GCWTool> _mainToolList = [];
 
 void refreshToolLists() {
@@ -1127,5 +1056,5 @@ void refreshToolLists() {
 
 void _initStaticToolList() {
   _mainToolList = sortTools(filterTools(_mainToolTypes));
-  _categoryList = sortTools(filterTools(_categoryToolTypes.keys));
+  _categoryList = sortTools(filterTools(_categoryToolTypes.keys)).map(_categoryEntry).toList();
 }

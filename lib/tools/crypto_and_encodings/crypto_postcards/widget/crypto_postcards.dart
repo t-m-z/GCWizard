@@ -1,0 +1,90 @@
+import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
+import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
+import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/crypto_postcards/logic/crypto_postcards.dart';
+
+class CryptoPostcards extends StatefulWidget {
+  const CryptoPostcards({super.key});
+
+  @override
+  _CryptoPostcardsState createState() => _CryptoPostcardsState();
+}
+
+class _CryptoPostcardsState extends State<CryptoPostcards> {
+  late TextEditingController _encodeController;
+  late TextEditingController _decodeController;
+
+  String _currentEncode = '';
+  String _currentDecode = '';
+
+  var _currentMode = GCWSwitchPosition.right;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _encodeController = TextEditingController(text: _currentEncode);
+    _decodeController = TextEditingController(text: _currentDecode);
+  }
+
+  @override
+  void dispose() {
+    _encodeController.dispose();
+    _decodeController.dispose();
+
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        GCWTwoOptionsSwitch(
+          value: _currentMode,
+          style: GCWSwitchstyle.button,
+          onChanged: (value) {
+            setState(() {
+              _currentMode = value;
+            });
+          },
+        ),
+        _currentMode == GCWSwitchPosition.right
+            ? GCWTextField(
+          title: i18n(context, 'common_chiffretext'),
+          controller: _decodeController,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[0-9a-zA-ZÀ-ÖØ-öø-ÿŐőŰű\s.,:·]')),
+          ],
+          onChanged: (text) {
+            setState(() {
+              _currentDecode = text;
+            });
+          },
+        )
+            : GCWTextField(
+          title: i18n(context, 'common_plaintext'),
+          controller: _encodeController,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[a-zA-ZÀ-ÖØ-öø-ÿŐőŰű\s]')),
+          ],
+          onChanged: (text) {
+            setState(() {
+              _currentEncode = text;
+            });
+          },
+        ),
+        GCWDefaultOutput(child: _buildOutput())
+      ],
+    );
+  }
+
+  String _buildOutput() {
+    return _currentMode == GCWSwitchPosition.left ? encodeCryptoPostcards(_currentEncode) : decodeCryptoPostcards(_currentDecode);
+  }
+}
+
+
+

@@ -13,8 +13,7 @@ import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
 class SymbolTableSelection extends GCWSelection {
   const SymbolTableSelection({super.key});
 
-  @override
-  Widget build(BuildContext context) {
+  static List<GCWTool> tools() {
     List<GCWTool> _toolList = sortTools(filterTools(const {
         SymbolTable
       }));
@@ -23,7 +22,12 @@ class SymbolTableSelection extends GCWSelection {
 
     _toolList.insert(0, filterFirstTool(SymbolTableExamplesSelect));
 
-    return GCWToolList(toolList: _toolList);
+    return _toolList;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GCWToolList(toolList: tools());
   }
 }
 

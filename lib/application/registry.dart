@@ -223,6 +223,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/chao/widget/chao.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/charsets/ascii_values/widget/ascii_values.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/cipher_wheel/widget/cipher_wheel.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/cistercian_numbers/widget/cistercian_numbers.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/crypto_postcards/widget/crypto_postcards.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/echo/widget/echo.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/enclosed_areas/widget/enclosed_areas.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/enigma/widget/enigma.dart';
@@ -957,6 +958,11 @@ void initializeRegistry(BuildContext context) {
         id: 'crosssum_selection',
         categories: const [ToolCategory.SCIENCE_AND_TECHNOLOGY],
         searchKeys: const []),
+    GCWTool(tool: const CryptoPostcards(), id: 'crypto_postcards', categories: const [
+      ToolCategory.CRYPTOGRAPHY
+    ], searchKeys: const [
+      'crypto_postcards',
+    ]),
     GCWTool(
         tool: const CryptographySelection(),
         id: 'cryptography_selection',

@@ -37,14 +37,14 @@ enum ToolCategory {
 }
 
 const Map<ToolCategory, IconData> TOOL_CATEGORY_ICONS = {
-  ToolCategory.CRYPTOGRAPHY: Icons.lock,
-  ToolCategory.COORDINATES: Icons.location_on,
-  ToolCategory.FORMULA_SOLVER: Icons.functions,
-  ToolCategory.GAMES: Icons.sports_esports,
-  ToolCategory.GENERAL_CODEBREAKERS: Icons.key,
-  ToolCategory.IMAGES_AND_FILES: Icons.perm_media,
-  ToolCategory.SCIENCE_AND_TECHNOLOGY: Icons.science,
-  ToolCategory.SYMBOL_TABLES: Icons.emoji_symbols,
+  ToolCategory.CRYPTOGRAPHY: Icons.lock_outline,
+  ToolCategory.COORDINATES: Icons.location_on_outlined,
+  ToolCategory.FORMULA_SOLVER: Icons.calculate_outlined,
+  ToolCategory.GAMES: Icons.sports_esports_outlined,
+  ToolCategory.GENERAL_CODEBREAKERS: Icons.code,
+  ToolCategory.IMAGES_AND_FILES: Icons.image_outlined,
+  ToolCategory.SCIENCE_AND_TECHNOLOGY: Icons.science_outlined,
+  ToolCategory.SYMBOL_TABLES: Icons.grid_view,
   ToolCategory.MISCELLANEOUS: Icons.more_horiz,
 };
 
