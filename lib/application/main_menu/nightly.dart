@@ -35,6 +35,7 @@ class _NightlyState extends State<Nightly> {
             [i18n(context, 'cryptography_selection_title'), 'Cypto Postcards'],
             [i18n(context, 'imagesandfiles_selection_title'), 'QR-/Bar Codes'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'UTCI\nApparent temperature'],
+            [i18n(context, 'scienceandtechnology_selection_title'), 'UUID/GUID'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'WBGT\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'Ballistics iaw Stokes'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'Celestial Navigation'],
