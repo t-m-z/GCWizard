@@ -582,6 +582,7 @@ import 'package:gc_wizard/tools/science_and_technology/uic_wagoncode/widget/uic_
 import 'package:gc_wizard/tools/science_and_technology/uic_wagoncode/widget/uic_wagoncode_passenger_lettercodes.dart';
 import 'package:gc_wizard/tools/science_and_technology/uic_wagoncode/widget/uic_wagoncode_vkm.dart';
 import 'package:gc_wizard/tools/science_and_technology/unit_converter/widget/unit_converter.dart';
+import 'package:gc_wizard/tools/science_and_technology/uuid_guid/widget/uuid_guid.dart';
 import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_multitap/widget/vanity_multitap.dart';
 import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_singletap/widget/vanity_singletap.dart';
 import 'package:gc_wizard/tools/science_and_technology/vanity/vanity_words_list/widget/vanity_words_list.dart';
@@ -2493,6 +2494,11 @@ void initializeRegistry(BuildContext context) {
           title: 'Noto',
           sourceUrl: 'https://fonts.google.com/noto',
           licenseType: ToolLicenseType.OFL11),
+    ]),
+    GCWTool(tool: const UUIDGUID(), id: 'uuid_guid', categories: const [
+      ToolCategory.SCIENCE_AND_TECHNOLOGY
+    ], searchKeys: const [
+      'uuid_guid',
     ]),
     GCWTool(
         tool: const VelocityAcceleration(),
