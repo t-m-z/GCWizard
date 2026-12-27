@@ -1635,7 +1635,6 @@ SegmentsChars _decodeBrailleDEU(List<String> inputs) {
 }
 
 SegmentsChars _decodeBrailleENG(List<String> inputs) {
-print(inputs);
   var displays = <List<String>>[];
 
   bool numberFollows = false;
