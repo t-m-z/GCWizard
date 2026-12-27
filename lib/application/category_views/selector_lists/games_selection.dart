@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_filtered_toollist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
@@ -11,6 +12,6 @@ class GamesSelection extends GCWSelection {
 
   @override
   Widget build(BuildContext context) {
-    return GCWToolList(toolList: sortTools(tools()));
+    return GCWFilteredToolList(toolList: tools().toList());
   }
 }

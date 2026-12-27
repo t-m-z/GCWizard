@@ -257,7 +257,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         ),
         Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
             ? GCWDropDown<int>(
-                value: Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB),
+                value: validMainViewTab(Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)),
                 // keys are the stored tab numbers, see MAINVIEW_TAB_START etc.
                 items: {
                   MAINVIEW_TAB_START: Row(children: [
@@ -265,15 +265,10 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_start'))
                   ]),
-                  MAINVIEW_TAB_CATEGORIES: Row(children: [
-                    Icon(Icons.category, color: themeColors().mainFont()),
+                  MAINVIEW_TAB_TOOLS: Row(children: [
+                    Icon(Icons.grid_view, color: themeColors().mainFont()),
                     Container(width: 10),
-                    Text(i18n(context, 'common_tabs_categories'))
-                  ]),
-                  MAINVIEW_TAB_ALL_TOOLS: Row(children: [
-                    Icon(Icons.list, color: themeColors().mainFont()),
-                    Container(width: 10),
-                    Text(i18n(context, 'common_tabs_all'))
+                    Text(i18n(context, 'common_tabs_tools'))
                   ]),
                   MAINVIEW_TAB_LINKS: Row(children: [
                     Icon(Icons.link, color: themeColors().mainFont()),

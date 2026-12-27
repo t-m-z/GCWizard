@@ -109,7 +109,7 @@ class _GCWToolListState extends State<GCWToolList> {
       leading: tool.icon,
       trailing: IconButton(
         icon: tool.isFavorite ? const Icon(Icons.star) : const Icon(Icons.star_border),
-        color: themeColors().mainFont(),
+        color: favoriteColor(tool),
         onPressed: () {
           toggleFavorite(context, tool, () {
             setState(() {
@@ -160,6 +160,9 @@ class _GCWToolListState extends State<GCWToolList> {
         : null;
   }
 }
+
+/// Color of the star which marks a tool as favorite
+Color favoriteColor(GCWTool tool) => tool.isFavorite ? themeColors().secondary() : themeColors().mainFont();
 
 /// Adds the tool to the favorites or removes it after a confirmation
 void toggleFavorite(BuildContext context, GCWTool tool, void Function() onChanged) {

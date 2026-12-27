@@ -48,6 +48,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/vanity_selec
 import 'package:gc_wizard/application/category_views/selector_lists/wherigo_urwigo_selection.dart';
 import 'package:gc_wizard/application/category_views/start_view.dart';
 import 'package:gc_wizard/application/category_views/tabs.dart';
+import 'package:gc_wizard/application/category_views/tools_view.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/main_menu/changelog.dart';
 import 'package:gc_wizard/application/main_menu/main_menu.dart';
@@ -59,12 +60,12 @@ import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/logic/tool_usage.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
-import 'package:gc_wizard/application/tools/widget/gcw_categorylist.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_toolcardlist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_toolsearchfield.dart';
 import 'package:gc_wizard/application/webapi/deeplinks/deeplinks.dart';
 import 'package:gc_wizard/common_widgets/dialogs/gcw_dialog.dart';
 import 'package:gc_wizard/common_widgets/gcw_web_statefulwidget.dart';
-import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/coords/antipodes/widget/antipodes.dart';
 import 'package:gc_wizard/tools/coords/centerpoint/center_three_points/widget/center_three_points.dart';
 import 'package:gc_wizard/tools/coords/centerpoint/center_two_points/widget/center_two_points.dart';
@@ -365,32 +366,93 @@ import 'package:gc_wizard/tools/uncategorized/zodiac/widget/zodiac.dart';
 import 'package:gc_wizard/tools/wherigo/earwigo_text_deobfuscation/widget/earwigo_text_deobfuscation.dart';
 import 'package:gc_wizard/tools/wherigo/urwigo_hashbreaker/widget/urwigo_hashbreaker.dart';
 import 'package:gc_wizard/tools/wherigo/urwigo_text_deobfuscation/widget/urwigo_text_deobfuscation.dart';
-import 'package:gc_wizard/utils/constants.dart';
-import 'package:gc_wizard/utils/string_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
 import 'package:provider/provider.dart';
 
 // Stored tab numbers (PREFERENCE_TABS_DEFAULT_TAB, PREFERENCE_TABS_LAST_VIEWED_TAB).
-// They match the children of the IndexedStack in MainView, not the displayed order,
-// so that already stored values keep their meaning.
-const MAINVIEW_TAB_CATEGORIES = 0;
-const MAINVIEW_TAB_ALL_TOOLS = 1;
+// They are independent of the displayed order, so that already stored values keep their meaning.
+// 1 was the former tab "All tools", which is now part of the tools page. Do not reuse it.
+const MAINVIEW_TAB_TOOLS = 0;
 const MAINVIEW_TAB_LINKS = 2;
 const MAINVIEW_TAB_GCC = 3;
 const MAINVIEW_TAB_FAVORITES = 4;
 const MAINVIEW_TAB_START = 5;
 
-/// Order of the tabs in the navigation bar
+/// Order of the tabs in the navigation bar and of the children of the IndexedStack in MainView
 const _NAVIGATION_ORDER = [
   MAINVIEW_TAB_START,
-  MAINVIEW_TAB_CATEGORIES,
-  MAINVIEW_TAB_ALL_TOOLS,
+  MAINVIEW_TAB_TOOLS,
   MAINVIEW_TAB_LINKS,
   MAINVIEW_TAB_GCC,
   MAINVIEW_TAB_FAVORITES,
 ];
+
+/// Stored tab number, or the tools page if this tab does not exist (anymore)
+int validMainViewTab(int storedTab) {
+  return _NAVIGATION_ORDER.contains(storedTab) ? storedTab : MAINVIEW_TAB_TOOLS;
+}
+
+/// Navigation bar of the main view. It is also displayed below the lists which are opened from the main view.
+class MainNavigationBar extends StatelessWidget {
+  const MainNavigationBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tabModel = context.watch<TabsModel>();
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.25),
+            blurRadius: 6,
+            offset: const Offset(0, -2), // negativ = Schatten nach oben
+          ),
+        ],
+      ),
+      child: NavigationBarTheme(
+        data: NavigationBarThemeData(
+          indicatorColor: Colors.blueAccent.withValues(alpha: 0.2),
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            return IconThemeData(
+              color: states.contains(WidgetState.selected)
+                  ? Colors.blueAccent
+                  : Colors.lightBlue.shade200,
+            );
+          }),
+        ),
+        child: NavigationBar(
+          height: 60,
+          backgroundColor: themeColors().primaryBackground(),
+          selectedIndex: _NAVIGATION_ORDER.indexOf(tabModel.mainViewTab ?? MAINVIEW_TAB_TOOLS),
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+          onDestinationSelected: (value) {
+            final tab = _NAVIGATION_ORDER[value];
+            Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, tab);
+            tabModel.selectMainViewTab(tab);
+          },
+          // same order as _NAVIGATION_ORDER
+          destinations: [
+            NavigationDestination(icon: const Icon(Icons.home), label: i18n(context, 'common_tabs_start')),
+            NavigationDestination(icon: const Icon(Icons.grid_view), label: i18n(context, 'common_tabs_tools')),
+            const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
+            NavigationDestination(
+              icon: Image.asset(
+                'lib/application/category_views/gcc/icons/gcc-logo.png',
+                width: 25,
+                height: 25,
+              ),
+              label: 'GCC',
+            ),
+            const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class MainView extends GCWWebStatefulWidget {
   MainView({super.key, super.webParameter})
@@ -406,13 +468,13 @@ class _MainViewState extends State<MainView> {
   final _searchKey = GlobalKey<_MainViewState>();
   var _searchText = '';
   final _SHOW_SUPPORT_HINT_EVERY_N = 50;
-  int? _selectedNavIndex; // replaces DefaultTabController's index
 
   @override
   void initState() {
     super.initState();
     Prefs.init();
     _searchController = TextEditingController(text: _searchText);
+    context.read<TabsModel>().onMainViewTabSelected = _clearSearch;
 
     _showWhatsNewDialog() {
       const _MAX_ENTRIES = 10;
@@ -478,6 +540,14 @@ class _MainViewState extends State<MainView> {
     super.dispose();
   }
 
+  /// The search result would cover the selected tab, if the tab was selected on a list opened from the search result
+  void _clearSearch() {
+    if (!mounted || _searchText.isEmpty) return;
+
+    _searchController.clear();
+    setState(() => _searchText = '');
+  }
+
   Future<bool> _checkForGoldVersion() async {
     await GCWPackageInfo.init();
     return GCWPackageInfo.getInstance().appName.toLowerCase().contains('gold');
@@ -504,10 +574,9 @@ class _MainViewState extends State<MainView> {
 
     final isSearchActive = _searchText.isNotEmpty;
 
-    _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
+    tabModel.mainViewTab ??= validMainViewTab(Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
         ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
-        : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB))
-        .clamp(0, _NAVIGATION_ORDER.length - 1);
+        : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB));
 
     tabModel.setDefaultTab(
       Scaffold(
@@ -526,20 +595,19 @@ class _MainViewState extends State<MainView> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: _buildSearchTextField(),
               ),
               Expanded(
                 child: isSearchActive
-                    ? GCWToolList(toolList: _getSearchedList())
+                    ? GCWToolCardList(
+                        key: ValueKey(_searchText), // starts at the top after each change
+                        toolList: searchTools(registeredTools, _searchText),
+                      )
                     : IndexedStack(
-                        index: _selectedNavIndex!,
+                        index: _NAVIGATION_ORDER.indexOf(tabModel.mainViewTab!),
+                        // same order as _NAVIGATION_ORDER
                         children: [
-                          GCWCategoryList(entries: _categoryList),
-                          GCWToolList(toolList: _mainToolList),
-                          const LinkView(),
-                          const GCCView(),
-                          GCWToolList(toolList: Favorites.favoritedGCWTools()),
                           ListenableBuilder(
                             listenable: toolUsageNotifier,
                             builder: (context, child) => StartView(
@@ -547,13 +615,17 @@ class _MainViewState extends State<MainView> {
                               frequentlyUsed: frequentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_FREQUENT)),
                             ),
                           ),
+                          ToolsView(allTools: _mainToolList, categories: _categoryList),
+                          const LinkView(),
+                          const GCCView(),
+                          GCWToolCardList(toolList: Favorites.favoritedGCWTools(), sortByFrequency: true),
                         ],
                       ),
               ),
             ],
           ),
         ),
-        bottomNavigationBar: isSearchActive ? null : _buildNavigationBar(),
+        bottomNavigationBar: isSearchActive ? null : const MainNavigationBar(),
       ),
     );
 
@@ -600,82 +672,16 @@ class _MainViewState extends State<MainView> {
     return null;
   }
 
-  Widget _buildNavigationBar() {
-    return DecoratedBox(
-        decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.25),
-              blurRadius: 6,
-              offset: const Offset(0, -2), // negativ = Schatten nach oben
-            ),
-          ],
-        ),
-        child: NavigationBarTheme(
-      data: NavigationBarThemeData(
-        indicatorColor: Colors.blueAccent.withValues(alpha: 0.2),
-        iconTheme: WidgetStateProperty.resolveWith((states) {
-          return IconThemeData(
-            color: states.contains(WidgetState.selected)
-                ? Colors.blueAccent
-                : Colors.lightBlue.shade200,
-          );
-        }),
-      ),
-      child: NavigationBar(
-        height: 60,
-        backgroundColor: themeColors().primaryBackground(),
-        selectedIndex: _NAVIGATION_ORDER.indexOf(_selectedNavIndex!),
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-        onDestinationSelected: (value) {
-          final tab = _NAVIGATION_ORDER[value];
-          Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, tab);
-          setState(() => _selectedNavIndex = tab);
-        },
-        // same order as _NAVIGATION_ORDER
-        destinations: [
-          NavigationDestination(icon: const Icon(Icons.home), label: i18n(context, 'common_tabs_start')),
-          const NavigationDestination(icon: Icon(Icons.category), label: 'Categories'),
-          const NavigationDestination(icon: Icon(Icons.list), label: 'All tools'),
-          const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
-          NavigationDestination(
-            icon: Image.asset(
-              'lib/application/category_views/gcc/icons/gcc-logo.png',
-              width: 25,
-              height: 25,
-            ),
-            label: 'GCC',
-          ),
-          const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
-        ],
-      ),
-        ),
-    );
-  }
-
   Widget _buildSearchTextField() {
-    final theme = Theme.of(context);
-
-    return Theme(
-      data: theme.copyWith(
-        inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(8),
-            //borderSide: const BorderSide(color: Colors.blueAccent, width: 2),
-          ),
-        ),
-      ),
-      child: GCWTextField(
-        key: _searchKey,
-        controller: _searchController,
-        icon: Icon(Icons.search, color: themeColors().mainFont()),
-        hintText: i18n(context, 'common_search') + '...',
-        onChanged: (text) {
-          setState(() {
-            _searchText = text;
-          });
-        },
-      ),
+    return GCWToolSearchField(
+      key: _searchKey,
+      controller: _searchController,
+      hintText: i18n(context, 'common_search') + '...',
+      onChanged: (text) {
+        setState(() {
+          _searchText = text;
+        });
+      },
     );
   }
 
@@ -698,18 +704,6 @@ class _MainViewState extends State<MainView> {
         showMainMenu(context);
       },
     );
-  }
-
-  Iterable<GCWTool> _getSearchedList() {
-    final sanitizedSearchText = removeAccents(_searchText.toLowerCase()).replaceAll(NOT_ALLOWED_SEARCH_CHARACTERS, '');
-    if (sanitizedSearchText.isEmpty) return <GCWTool>[];
-
-    final queryTexts = sanitizedSearchText.split(REGEXP_SPLIT_STRINGLIST).toSet();
-
-    return registeredTools.where((tool) {
-      if (tool.indexedSearchStrings.isEmpty) return false;
-      return queryTexts.every((q) => tool.indexedSearchStrings.contains(q));
-    });
   }
 }
 
@@ -1051,22 +1045,23 @@ const Set<Type> _mainToolTypes = {
   Zodiac
 };
 
+/// Categories in the order in which they are displayed on the tools page
 const Map<Type, ToolCategory> _categoryToolTypes = {
-  CoordsSelection: ToolCategory.COORDINATES,
   CryptographySelection: ToolCategory.CRYPTOGRAPHY,
-  FormulaSolverFormulaGroups: ToolCategory.FORMULA_SOLVER,
+  CoordsSelection: ToolCategory.COORDINATES,
+  SymbolTableSelection: ToolCategory.SYMBOL_TABLES,
+  ScienceAndTechnologySelection: ToolCategory.SCIENCE_AND_TECHNOLOGY,
+  ImagesAndFilesSelection: ToolCategory.IMAGES_AND_FILES,
   GamesSelection: ToolCategory.GAMES,
   GeneralCodebreakersSelection: ToolCategory.GENERAL_CODEBREAKERS,
-  ImagesAndFilesSelection: ToolCategory.IMAGES_AND_FILES,
-  ScienceAndTechnologySelection: ToolCategory.SCIENCE_AND_TECHNOLOGY,
-  SymbolTableSelection: ToolCategory.SYMBOL_TABLES,
+  FormulaSolverFormulaGroups: ToolCategory.FORMULA_SOLVER,
   MiscellaneousSelection: ToolCategory.MISCELLANEOUS,
 };
 
-GCWCategoryListEntry _categoryEntry(GCWTool tool) {
+ToolCategoryEntry _categoryEntry(GCWTool tool) {
   final category = _categoryToolTypes[tool.tool.runtimeType]!;
 
-  return GCWCategoryListEntry(
+  return ToolCategoryEntry(
     tool: tool,
     icon: TOOL_CATEGORY_ICONS[category],
     toolCount: _categoryToolCount(category),
@@ -1082,7 +1077,7 @@ int _categoryToolCount(ToolCategory category) {
   };
 }
 
-List<GCWCategoryListEntry> _categoryList = [];
+List<ToolCategoryEntry> _categoryList = [];
 List<GCWTool> _mainToolList = [];
 
 void refreshToolLists() {
@@ -1092,5 +1087,9 @@ void refreshToolLists() {
 
 void _initStaticToolList() {
   _mainToolList = sortTools(filterTools(_mainToolTypes));
-  _categoryList = sortTools(filterTools(_categoryToolTypes.keys)).map(_categoryEntry).toList();
+
+  final categories = Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT)
+      ? sortTools(filterTools(_categoryToolTypes.keys))
+      : _categoryToolTypes.keys.map(filterFirstTool);
+  _categoryList = categories.map(_categoryEntry).toList();
 }

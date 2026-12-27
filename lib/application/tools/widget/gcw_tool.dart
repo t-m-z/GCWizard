@@ -1,6 +1,8 @@
 import 'package:diacritic/diacritic.dart';
 import 'package:flutter/foundation.dart';
+import 'package:gc_wizard/application/category_views/all_tools_view.dart';
 import 'package:gc_wizard/application/category_views/favorites.dart';
+import 'package:gc_wizard/application/category_views/start_view.dart';
 import 'package:gc_wizard/application/category_views/tabs.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/i18n/logic/supported_locales.dart';
@@ -234,7 +236,17 @@ class _GCWToolState extends State<GCWTool> {
           ),
         )
       ),
+      bottomNavigationBar: _showNavigationBar(context) ? const MainNavigationBar() : null,
     );
+  }
+
+  /// The navigation bar stays visible on the lists of tools, but not on the tools themselves.
+  /// Lists in additional tabs are not part of the main view.
+  bool _showNavigationBar(BuildContext context) {
+    if (widget.tool is! GCWSelection && widget.tool is! ToolHistoryView) return false;
+
+    final homeNavigator = context.read<TabsModel>().tabs.first.navKey.currentState;
+    return homeNavigator != null && homeNavigator == Navigator.maybeOf(context);
   }
 
   String _normalizeManualSearchString(String text) {
@@ -371,18 +383,20 @@ class _GCWToolState extends State<GCWTool> {
   }
 }
 
-List<GCWTool> sortTools(Iterable<GCWTool> tools) {
+/// Tool name for sorting: lower case without accents
+String normalizedToolName(String? toolName) => removeDiacritics(toolName ?? '').toLowerCase();
+
+/// Sorts by frequency (then by name) or only by name. Default is the order chosen in the settings.
+List<GCWTool> sortTools(Iterable<GCWTool> tools, {bool? byFrequency}) {
   final toolList = tools.toList();
   if (toolList.isEmpty) return toolList;
 
-  final bool countSort = Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT);
+  final bool countSort = byFrequency ?? Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT);
   final Map<String, int> toolCounts = countSort ? readToolCounts() : const {};
   final Map<GCWTool, String> normalizedNames = {};
 
   String getNormalizedName(GCWTool tool) {
-    return normalizedNames.putIfAbsent(tool, () {
-      return removeDiacritics(tool.toolName ?? '').toLowerCase();
-    });
+    return normalizedNames.putIfAbsent(tool, () => normalizedToolName(tool.toolName));
   }
 
   toolList.sort((a, b) {

@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/tools/widget/gcw_toolcardlist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 import 'package:gc_wizard/tools/science_and_technology/number_sequences/bell/widget/bell.dart';
@@ -16,6 +17,6 @@ class NumberSequenceBellSelection extends GCWSelection {
         NumberSequenceBellContainsDigits
       });
 
-    return GCWToolList(toolList: _toolList);
+    return GCWToolCardList(toolList: _toolList);
   }
 }

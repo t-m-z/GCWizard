@@ -1,24 +1,17 @@
 import 'dart:ui';
 
-import 'package:gc_wizard/application/app_builder.dart';
 import 'package:gc_wizard/application/category_views/all_tools_view.dart';
 import 'package:gc_wizard/application/category_views/tabs.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
-import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/application/tools/logic/tool_usage.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
-import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
-import 'package:gc_wizard/common_widgets/gcw_snackbar.dart';
-import 'package:gc_wizard/utils/constants.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_toolcard.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:prefs/prefs.dart';
 import 'package:provider/provider.dart';
-
-const _CARD_RADIUS = 16.0;
 
 /// Start page: the recently used and the frequently used tools
 class StartView extends StatelessWidget {
@@ -47,7 +40,7 @@ class StartView extends StatelessWidget {
           _buildTitle(context, i18n(context, 'start_frequentlyused')),
           frequentlyUsed.isEmpty
               ? const _EmptyHint()
-              : _ToolCard(rows: frequentlyUsed.map((tool) => _ToolRow(tool: tool)).toList()),
+              : GCWToolCard(rows: frequentlyUsed.map((tool) => GCWToolRow(tool: tool)).toList()),
         ],
       ),
     );
@@ -107,7 +100,7 @@ class _EmptyHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ToolCard(rows: [
+    return GCWToolCard(rows: [
       Padding(
         padding: const EdgeInsets.all(16),
         child: Text(i18n(context, 'start_empty'), style: gcwDescriptionTextStyle()),
@@ -123,103 +116,31 @@ class _RecentlyUsedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return _ToolCard(
-      rows: tools.map((entry) => _ToolRow(tool: entry.tool, lastUsed: entry.lastUsed)).toList(),
+    return GCWToolCard(
+      rows: tools.map((entry) => _RecentlyUsedRow(tool: entry.tool, lastUsed: entry.lastUsed)).toList(),
     );
   }
 }
 
-class _ToolCard extends StatelessWidget {
-  final List<Widget> rows;
-
-  const _ToolCard({required this.rows});
-
-  @override
-  Widget build(BuildContext context) {
-    final borderColor = themeColors().startCardBorder();
-
-    return Material(
-      color: themeColors().startCard(),
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        side: BorderSide(color: borderColor),
-        borderRadius: BorderRadius.circular(_CARD_RADIUS),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, color: borderColor),
-            rows[i],
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _ToolRow extends StatelessWidget {
+/// Row of a tool with a button to continue it
+class _RecentlyUsedRow extends StatelessWidget {
   final GCWTool tool;
-  final DateTime? lastUsed;
+  final DateTime lastUsed;
 
-  const _ToolRow({required this.tool, this.lastUsed});
+  const _RecentlyUsedRow({required this.tool, required this.lastUsed});
 
   @override
   Widget build(BuildContext context) {
-    final description = tool.description ?? '';
-    final showDescription = description.isNotEmpty && Prefs.getBool(PREFERENCE_TOOLLIST_SHOW_DESCRIPTIONS);
-
-    return InkWell(
-      onTap: () => _openTool(context),
-      onLongPress: () {
-        context.read<TabsModel>().addTab(tool);
-        showSnackBar(i18n(context, 'tabs_tab_created', parameters: [tool.toolName]), context);
-      },
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 4, 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(tool.toolName ?? UNKNOWN_ELEMENT, style: gcwBoldTextStyle()),
-                  if (showDescription)
-                    Text(
-                      description,
-                      style: gcwDescriptionTextStyle(),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  if (lastUsed != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 8),
-                      child: _ContinueButton(
-                        label: i18n(context, 'start_continue') + ' · ' + formatLastUsed(context, lastUsed!),
-                        onTap: () => _continueTool(context),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            _FavoriteButton(tool: tool),
-          ],
+    return GCWToolRow(
+      tool: tool,
+      footer: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: _ContinueButton(
+          label: i18n(context, 'start_continue') + ' · ' + formatLastUsed(context, lastUsed),
+          onTap: () => _continueTool(context),
         ),
       ),
     );
-  }
-
-  void _openTool(BuildContext context) {
-    Navigator.push(
-      context,
-      NoAnimationMaterialPageRoute<Object?>(
-        settings: RouteSettings(name: Uri.encodeComponent(tool.toolName ?? '')),
-        builder: (context) => tool,
-      ),
-    );
-    refreshToolLists();
-    AppBuilder.of(context).rebuild();
   }
 
   /// Switches to the tab in which the tool is still opened, including its inputs.
@@ -232,7 +153,7 @@ class _ToolRow extends StatelessWidget {
     });
 
     if (tabIndex == -1) {
-      _openTool(context);
+      openTool(context, tool);
       return;
     }
 
@@ -277,30 +198,6 @@ class _ContinueButton extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _FavoriteButton extends StatefulWidget {
-  final GCWTool tool;
-
-  const _FavoriteButton({required this.tool});
-
-  @override
-  _FavoriteButtonState createState() => _FavoriteButtonState();
-}
-
-class _FavoriteButtonState extends State<_FavoriteButton> {
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      icon: Icon(widget.tool.isFavorite ? Icons.star : Icons.star_border),
-      color: themeColors().secondary(), // .startAccent(),
-      onPressed: () => toggleFavorite(context, widget.tool, () {
-        setState(() {
-          AppBuilder.of(context).rebuild();
-        });
-      }),
     );
   }
 }

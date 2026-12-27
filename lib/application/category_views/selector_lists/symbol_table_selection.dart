@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_filtered_toollist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/dialogs/gcw_dialog.dart';
@@ -18,16 +19,16 @@ class SymbolTableSelection extends GCWSelection {
         SymbolTable
       }));
 
-    _toolList.insert(0, filterFirstTool(SymbolReplacer));
+    return [..._pinnedTools(), ..._toolList];
+  }
 
-    _toolList.insert(0, filterFirstTool(SymbolTableExamplesSelect));
-
-    return _toolList;
+  static List<GCWTool> _pinnedTools() {
+    return [filterFirstTool(SymbolTableExamplesSelect), filterFirstTool(SymbolReplacer)];
   }
 
   @override
   Widget build(BuildContext context) {
-    return GCWToolList(toolList: tools());
+    return GCWFilteredToolList(toolList: tools(), pinnedTools: _pinnedTools());
   }
 }
 

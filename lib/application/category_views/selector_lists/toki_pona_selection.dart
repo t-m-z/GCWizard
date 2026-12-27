@@ -1,3 +1,4 @@
+import 'package:gc_wizard/application/tools/widget/gcw_toolcardlist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/toki_pona/widget/toki_pona.dart';
@@ -18,6 +19,6 @@ class TokiPonaSelection extends GCWSelection {
           'toki_pona_numbers_sitelen_sitelen'
         }, const {TokiPona});
 
-    return GCWToolList(toolList: _toolList);
+    return GCWToolCardList(toolList: _toolList);
   }
 }

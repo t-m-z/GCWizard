@@ -85,3 +85,16 @@ void createIndexedSearchStrings() {
 String _removeDuplicates(String strings) {
   return strings.split(REGEXP_SPLIT_STRINGLIST).toSet().join(' ');
 }
+
+/// Tools which contain all words of the search text
+Iterable<GCWTool> searchTools(Iterable<GCWTool> tools, String searchText) {
+  final sanitizedSearchText = removeAccents(searchText.toLowerCase()).replaceAll(NOT_ALLOWED_SEARCH_CHARACTERS, '');
+  if (sanitizedSearchText.isEmpty) return <GCWTool>[];
+
+  final queryTexts = sanitizedSearchText.split(REGEXP_SPLIT_STRINGLIST).toSet();
+
+  return tools.where((tool) {
+    if (tool.indexedSearchStrings.isEmpty) return false;
+    return queryTexts.every((q) => tool.indexedSearchStrings.contains(q));
+  });
+}

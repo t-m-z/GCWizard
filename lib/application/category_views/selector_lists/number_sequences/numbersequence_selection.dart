@@ -35,6 +35,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/number_seque
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_superperfectnumbers_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_taxicab_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/number_sequences/numbersequence_weirdnumbers_selection.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_toolcardlist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 
@@ -82,6 +83,6 @@ class NumberSequenceSelection extends GCWSelection {
         NumberSequenceLookAndSaySelection
       });
 
-    return GCWToolList(toolList: _toolList);
+    return GCWToolCardList(toolList: _toolList);
   }
 }

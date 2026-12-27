@@ -23,6 +23,18 @@ class TabsModel extends ChangeNotifier {
 
   int currentTabIndex = DEFAULT_TAB_ID;
 
+  /// Selected page of the main view, see MAINVIEW_TAB_START etc.
+  int? mainViewTab;
+  void Function()? onMainViewTabSelected;
+
+  /// Shows a page of the main view and closes the pages which were opened above it
+  void selectMainViewTab(int tab) {
+    mainViewTab = tab;
+    tabs.first.navKey.currentState?.popUntil((route) => route.isFirst);
+    onMainViewTabSelected?.call();
+    notifyListeners();
+  }
+
   void addTab(GCWTool tool) {
     var newIndex = _nextUniqueTabIndex();
     tabs.add(TabInfo(

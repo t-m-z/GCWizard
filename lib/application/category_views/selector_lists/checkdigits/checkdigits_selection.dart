@@ -6,6 +6,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/checkdigits/
 import 'package:gc_wizard/application/category_views/selector_lists/checkdigits/checkdigits_imei_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/checkdigits/checkdigits_isbn_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/checkdigits/checkdigits_uic_selection.dart';
+import 'package:gc_wizard/application/tools/widget/gcw_toolcardlist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,6 +27,6 @@ class CheckDigitsSelection extends GCWSelection {
         CheckDigitsUICSelection
       });
 
-    return GCWToolList(toolList: _toolList);
+    return GCWToolCardList(toolList: _toolList);
   }
 }
