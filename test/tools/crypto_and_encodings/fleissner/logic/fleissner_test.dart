@@ -96,6 +96,21 @@ void main() {
     }
   });
 
+  group("Fleissner.counterclockwise:", () {
+    List<Map<String, String>> _inputsToExpected = [
+      {'plain': 'GCWI', 'grille': grille2, 'cipher': 'GICW'},
+      {'plain': 'GEOCACHINGWIZARD', 'grille': grille4, 'cipher': 'GANZAEROGCWHICDI'},
+      {'plain': 'WIKIPEDIADIEFREIEONLINEENZYKLOPAEDIE', 'grille': grille6, 'cipher': 'DNWKLILOIPIEKIPAEEFNREENDDEIIEZIOYAE'},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['plain']}, grille: ${elem['grille']}', () {
+        expect(encryptFleissner(elem['plain']!, elem['grille']!, clockwise: false).output, elem['cipher']);
+        expect(decryptFleissner(elem['cipher']!, elem['grille']!, clockwise: false).output, elem['plain']);
+      });
+    }
+  });
+
   group("Fleissner.createRandomFleissnerGrille:", () {
     for (var size in [2, 4, 6, 8, 20]) {
       test('size: $size', () {

@@ -3,7 +3,8 @@ import 'dart:math';
 // Fleissner grille (turning grille)
 //
 // A square grille with an even edge length n has n * n / 4 holes. The text is written row by row into the holes,
-// the grille is turned clockwise by 90 degrees, and so on. After four positions every cell has been used exactly once.
+// the grille is turned by 90 degrees (clockwise or counterclockwise), and so on. After four positions every
+// cell has been used exactly once.
 // The cipher text is read row by row. Longer texts use several squares.
 
 const _HOLES = {'o', 'O', '0'};
@@ -51,6 +52,12 @@ List<List<bool>> _turnClockwise(List<List<bool>> grille) {
   return List.generate(size, (row) => List.generate(size, (column) => grille[size - 1 - column][row]));
 }
 
+List<List<bool>> _turnCounterclockwise(List<List<bool>> grille) {
+  var size = grille.length;
+  return List.generate(size, (row) => List.generate(size, (column) => grille[column][size - 1 - row]));
+}
+
+/// The turning direction does not matter for the validity of a grille.
 FleissnerErrorCode validateFleissnerGrille(String grille) {
   return _validateGrille(_parseGrille(grille));
 }
@@ -62,7 +69,7 @@ FleissnerErrorCode _validateGrille(List<List<bool>> grille) {
   if (grille.any((row) => row.length != size)) return FleissnerErrorCode.GRILLE_NOT_SQUARE;
   if (size.isOdd) return FleissnerErrorCode.GRILLE_ODD_SIZE;
 
-  var positions = _readingOrder(grille);
+  var positions = _readingOrder(grille, true);
   if (positions.toSet().length != positions.length) return FleissnerErrorCode.GRILLE_OVERLAPPING_HOLES;
   if (positions.length != size * size) return FleissnerErrorCode.GRILLE_MISSING_HOLES;
 
@@ -70,7 +77,7 @@ FleissnerErrorCode _validateGrille(List<List<bool>> grille) {
 }
 
 /// Cell indexes (row * size + column) in the order in which the four grille positions uncover them
-List<int> _readingOrder(List<List<bool>> grille) {
+List<int> _readingOrder(List<List<bool>> grille, bool clockwise) {
   var size = grille.length;
   var positions = <int>[];
 
@@ -80,7 +87,7 @@ List<int> _readingOrder(List<List<bool>> grille) {
         if (grille[row][column]) positions.add(row * size + column);
       }
     }
-    grille = _turnClockwise(grille);
+    grille = clockwise ? _turnClockwise(grille) : _turnCounterclockwise(grille);
   }
 
   return positions;
@@ -139,7 +146,7 @@ String _gridToString(List<String> text, int size) {
   return lines.join('\n');
 }
 
-FleissnerOutput encryptFleissner(String input, String grille, {Random? random}) {
+FleissnerOutput encryptFleissner(String input, String grille, {bool clockwise = true, Random? random}) {
   var _grille = _parseGrille(grille);
   var errorCode = _validateGrille(_grille);
   if (errorCode != FleissnerErrorCode.OK) return FleissnerOutput('', '', '', errorCode);
@@ -155,7 +162,7 @@ FleissnerOutput encryptFleissner(String input, String grille, {Random? random}) 
     text.add(_FILL_CHARACTERS[random.nextInt(_FILL_CHARACTERS.length)]);
   }
 
-  var order = _readingOrder(_grille);
+  var order = _readingOrder(_grille, clockwise);
   var output = List.filled(text.length, '');
   for (var i = 0; i < text.length; i++) {
     var blockStart = i - i % blockLength;
@@ -165,7 +172,7 @@ FleissnerOutput encryptFleissner(String input, String grille, {Random? random}) 
   return FleissnerOutput(output.join(), _grilleToString(_grille), _gridToString(output, size), FleissnerErrorCode.OK);
 }
 
-FleissnerOutput decryptFleissner(String input, String grille) {
+FleissnerOutput decryptFleissner(String input, String grille, {bool clockwise = true}) {
   var _grille = _parseGrille(grille);
   var errorCode = _validateGrille(_grille);
   if (errorCode != FleissnerErrorCode.OK) return FleissnerOutput('', '', '', errorCode);
@@ -179,7 +186,7 @@ FleissnerOutput decryptFleissner(String input, String grille) {
     return const FleissnerOutput('', '', '', FleissnerErrorCode.CIPHERTEXT_LENGTH);
   }
 
-  var order = _readingOrder(_grille);
+  var order = _readingOrder(_grille, clockwise);
   var output = StringBuffer();
   for (var i = 0; i < text.length; i++) {
     var blockStart = i - i % blockLength;

@@ -29,6 +29,7 @@ class _FleissnerState extends State<Fleissner> {
 
   var _currentMode = GCWSwitchPosition.right;
   var _currentGrilleMode = GCWSwitchPosition.left;
+  var _currentDirection = GCWSwitchPosition.left;
 
   FleissnerOutput? _currentOutput;
 
@@ -112,6 +113,18 @@ class _FleissnerState extends State<Fleissner> {
               });
             },
           ),
+        GCWTwoOptionsSwitch(
+          title: i18n(context, 'fleissner_direction'),
+          leftValue: i18n(context, 'fleissner_direction_clockwise'),
+          rightValue: i18n(context, 'fleissner_direction_counterclockwise'),
+          value: _currentDirection,
+          onChanged: (value) {
+            setState(() {
+              _currentDirection = value;
+              _currentOutput = null;
+            });
+          },
+        ),
         GCWButton(
           text: i18n(context, 'common_start'),
           onPressed: _calculateOutput,
@@ -126,12 +139,14 @@ class _FleissnerState extends State<Fleissner> {
         ? createRandomFleissnerGrille(fleissnerGrilleSizeForText(_currentEncryptInput))
         : _currentGrille;
 
+    var clockwise = _currentDirection == GCWSwitchPosition.left;
+
     var errorCode = validateFleissnerGrille(grille);
     FleissnerOutput? output;
     if (errorCode == FleissnerErrorCode.OK) {
       output = _isEncrypt
-          ? encryptFleissner(_currentEncryptInput, grille)
-          : decryptFleissner(_currentDecryptInput, grille);
+          ? encryptFleissner(_currentEncryptInput, grille, clockwise: clockwise)
+          : decryptFleissner(_currentDecryptInput, grille, clockwise: clockwise);
       errorCode = output.errorCode;
     }
 
