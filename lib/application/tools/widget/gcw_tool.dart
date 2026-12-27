@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:diacritic/diacritic.dart';
 import 'package:flutter/foundation.dart';
 import 'package:gc_wizard/application/category_views/favorites.dart';
@@ -9,6 +7,7 @@ import 'package:gc_wizard/application/i18n/logic/supported_locales.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
+import 'package:gc_wizard/application/tools/logic/tool_usage.dart';
 import 'package:gc_wizard/application/tools/tool_licenses/widget/tool_license_types.dart';
 import 'package:gc_wizard/application/tools/tool_licenses/widget/tool_licenses.dart';
 import 'package:gc_wizard/common_widgets/clipboard/gcw_clipboard.dart';
@@ -16,8 +15,6 @@ import 'package:gc_wizard/common_widgets/gcw_popup_menu.dart';
 import 'package:gc_wizard/common_widgets/gcw_selection.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/substitution/logic/substitution.dart';
 import 'package:gc_wizard/tools/symbol_tables/_common/widget/gcw_symbol_container.dart';
-import 'package:gc_wizard/utils/data_type_utils/object_type_utils.dart';
-import 'package:gc_wizard/utils/json_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/common_widget_utils.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/deeplink_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -196,7 +193,7 @@ class _GCWToolState extends State<GCWTool> {
 
   @override
   void initState() {
-    _setToolCount(widget.longId);
+    recordToolUsage(widget);
     _focusNode = FocusNode();
 
     super.initState();
@@ -374,27 +371,12 @@ class _GCWToolState extends State<GCWTool> {
   }
 }
 
-void _setToolCount(String id) {
-  var toolCountsRaw = Prefs.get(PREFERENCE_TOOL_COUNT);
-  toolCountsRaw ??= '{}';
-
-  var toolCounts = _toolCounts();
-  var currentToolCount = toolCounts[id];
-
-  currentToolCount ??= 0;
-
-  currentToolCount++;
-  toolCounts[id] = currentToolCount;
-
-  Prefs.setString(PREFERENCE_TOOL_COUNT, jsonEncode(toolCounts));
-}
-
 List<GCWTool> sortTools(Iterable<GCWTool> tools) {
   final toolList = tools.toList();
   if (toolList.isEmpty) return toolList;
 
   final bool countSort = Prefs.getBool(PREFERENCE_TOOL_COUNT_SORT);
-  final Map<String, int> toolCounts = countSort ? _toolCounts() : const {};
+  final Map<String, int> toolCounts = countSort ? readToolCounts() : const {};
   final Map<GCWTool, String> normalizedNames = {};
 
   String getNormalizedName(GCWTool tool) {
@@ -429,10 +411,4 @@ List<GCWTool> sortTools(Iterable<GCWTool> tools) {
   });
 
   return toolList;
-}
-
-Map<String, int> _toolCounts() {
-  var jsonString = Prefs.getString(PREFERENCE_TOOL_COUNT);
-  var decoded = asJsonMap(jsonDecode(jsonString));
-  return decoded.map((key, value) => MapEntry<String, int>(key, toIntOrNull(value) ?? 0));
 }

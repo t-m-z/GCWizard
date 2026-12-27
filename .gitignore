@@ -81,6 +81,8 @@ ephemeral/
 
 /android/key.properties
 /.flutter-plugins-dependencies
+*.jks
+
 web
 /pubspec.lock
 /assets/tokens/mapbox

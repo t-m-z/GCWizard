@@ -44,6 +44,10 @@ abstract class ThemeColors {
 
   Color iconImageBackground();
 
+  Color startAccent();
+  Color startCard();
+  Color startCardBorder();
+
   Color dialog();
   Color dialogText();
 

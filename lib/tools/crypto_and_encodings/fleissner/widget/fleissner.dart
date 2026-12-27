@@ -60,6 +60,7 @@ class _FleissnerState extends State<Fleissner> {
     return Column(
       children: <Widget>[
         GCWTwoOptionsSwitch(
+          style: GCWSwitchstyle.button,
           value: _currentMode,
           onChanged: (value) {
             setState(() {
@@ -91,6 +92,7 @@ class _FleissnerState extends State<Fleissner> {
               ),
         if (_isEncrypt)
           GCWTwoOptionsSwitch(
+            style: GCWSwitchstyle.button,
             title: i18n(context, 'fleissner_grille'),
             leftValue: i18n(context, 'fleissner_grille_random'),
             rightValue: i18n(context, 'common_custom'),

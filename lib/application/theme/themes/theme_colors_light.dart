@@ -62,6 +62,21 @@ class _ThemeColorsLight extends ThemeColors {
   }
 
   @override
+  Color startAccent() {
+    return const Color(0xFFA85000);
+  }
+
+  @override
+  Color startCard() {
+    return Colors.white;
+  }
+
+  @override
+  Color startCardBorder() {
+    return _lightGray;
+  }
+
+  @override
   Color textFieldHintText() {
     return _gray;
   }

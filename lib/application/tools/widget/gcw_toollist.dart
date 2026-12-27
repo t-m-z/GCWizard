@@ -111,21 +111,11 @@ class _GCWToolListState extends State<GCWToolList> {
         icon: tool.isFavorite ? const Icon(Icons.star) : const Icon(Icons.star_border),
         color: themeColors().mainFont(),
         onPressed: () {
-          if (tool.isFavorite) {
-            _showDeleteFavoriteAlertDialog(context, tool.toolName ?? UNKNOWN_ELEMENT, () {
-              Favorites.update(tool.longId, FavoriteChangeStatus.REMOVE);
-
-              setState(() {
-                AppBuilder.of(context).rebuild();
-              });
-            });
-          } else {
+          toggleFavorite(context, tool, () {
             setState(() {
-              Favorites.update(tool.longId, FavoriteChangeStatus.ADD);
-
               AppBuilder.of(context).rebuild();
             });
-          }
+          });
         },
       ),
     );
@@ -168,6 +158,19 @@ class _GCWToolListState extends State<GCWToolList> {
             child: content,
           )
         : null;
+  }
+}
+
+/// Adds the tool to the favorites or removes it after a confirmation
+void toggleFavorite(BuildContext context, GCWTool tool, void Function() onChanged) {
+  if (tool.isFavorite) {
+    _showDeleteFavoriteAlertDialog(context, tool.toolName ?? UNKNOWN_ELEMENT, () {
+      Favorites.update(tool.longId, FavoriteChangeStatus.REMOVE);
+      onChanged();
+    });
+  } else {
+    Favorites.update(tool.longId, FavoriteChangeStatus.ADD);
+    onChanged();
   }
 }
 

@@ -46,6 +46,7 @@ import 'package:gc_wizard/application/category_views/selector_lists/tomtom_selec
 import 'package:gc_wizard/application/category_views/selector_lists/uic_wagoncode_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/vanity_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/wherigo_urwigo_selection.dart';
+import 'package:gc_wizard/application/category_views/start_view.dart';
 import 'package:gc_wizard/application/category_views/tabs.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/main_menu/changelog.dart';
@@ -56,6 +57,7 @@ import 'package:gc_wizard/application/searchstrings/logic/search_strings.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:gc_wizard/application/tools/logic/tool_usage.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_tool.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_categorylist.dart';
 import 'package:gc_wizard/application/tools/widget/gcw_toollist.dart';
@@ -370,6 +372,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
 import 'package:provider/provider.dart';
 
+// Stored tab numbers (PREFERENCE_TABS_DEFAULT_TAB, PREFERENCE_TABS_LAST_VIEWED_TAB).
+// They match the children of the IndexedStack in MainView, not the displayed order,
+// so that already stored values keep their meaning.
+const MAINVIEW_TAB_CATEGORIES = 0;
+const MAINVIEW_TAB_ALL_TOOLS = 1;
+const MAINVIEW_TAB_LINKS = 2;
+const MAINVIEW_TAB_GCC = 3;
+const MAINVIEW_TAB_FAVORITES = 4;
+const MAINVIEW_TAB_START = 5;
+
+/// Order of the tabs in the navigation bar
+const _NAVIGATION_ORDER = [
+  MAINVIEW_TAB_START,
+  MAINVIEW_TAB_CATEGORIES,
+  MAINVIEW_TAB_ALL_TOOLS,
+  MAINVIEW_TAB_LINKS,
+  MAINVIEW_TAB_GCC,
+  MAINVIEW_TAB_FAVORITES,
+];
+
 class MainView extends GCWWebStatefulWidget {
   MainView({super.key, super.webParameter})
       : super(apiSpecification: null);
@@ -485,7 +507,7 @@ class _MainViewState extends State<MainView> {
     _selectedNavIndex ??= (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
         ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
         : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB))
-        .clamp(0, 4);
+        .clamp(0, _NAVIGATION_ORDER.length - 1);
 
     tabModel.setDefaultTab(
       Scaffold(
@@ -518,6 +540,13 @@ class _MainViewState extends State<MainView> {
                           const LinkView(),
                           const GCCView(),
                           GCWToolList(toolList: Favorites.favoritedGCWTools()),
+                          ListenableBuilder(
+                            listenable: toolUsageNotifier,
+                            builder: (context, child) => StartView(
+                              recentlyUsed: recentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_RECENT)),
+                              frequentlyUsed: frequentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_FREQUENT)),
+                            ),
+                          ),
                         ],
                       ),
               ),
@@ -596,13 +625,16 @@ class _MainViewState extends State<MainView> {
       child: NavigationBar(
         height: 60,
         backgroundColor: themeColors().primaryBackground(),
-        selectedIndex: _selectedNavIndex!,
+        selectedIndex: _NAVIGATION_ORDER.indexOf(_selectedNavIndex!),
         labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
         onDestinationSelected: (value) {
-          Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, value);
-          setState(() => _selectedNavIndex = value);
+          final tab = _NAVIGATION_ORDER[value];
+          Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, tab);
+          setState(() => _selectedNavIndex = tab);
         },
+        // same order as _NAVIGATION_ORDER
         destinations: [
+          NavigationDestination(icon: const Icon(Icons.home), label: i18n(context, 'common_tabs_start')),
           const NavigationDestination(icon: Icon(Icons.category), label: 'Categories'),
           const NavigationDestination(icon: Icon(Icons.list), label: 'All tools'),
           const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),

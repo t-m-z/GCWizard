@@ -61,6 +61,21 @@ class _ThemeColorsDark extends ThemeColors {
   }
 
   @override
+  Color startAccent() {
+    return Colors.orangeAccent;
+  }
+
+  @override
+  Color startCard() {
+    return const Color(0xFF3C3C47);
+  }
+
+  @override
+  Color startCardBorder() {
+    return const Color(0xFF4F505E);
+  }
+
+  @override
   Color textFieldHintText() {
     return const Color.fromRGBO(150, 150, 150, 1.0);
   }

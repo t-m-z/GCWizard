@@ -8,6 +8,7 @@ import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/text_size.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
+import 'package:gc_wizard/application/tools/logic/tool_usage.dart';
 import 'package:gc_wizard/application/welcome/logic/welcome_profile.dart';
 import 'package:gc_wizard/common_widgets/dividers/gcw_text_divider.dart';
 import 'package:gc_wizard/common_widgets/dropdowns/gcw_dropdown.dart';
@@ -212,6 +213,31 @@ class _GeneralSettingsState extends State<GeneralSettings> {
             });
           },
         ),
+        GCWTextDivider(text: i18n(context, 'settings_general_start')),
+        GCWIntegerSpinner(
+          title: i18n(context, 'start_recentlyused'),
+          value: Prefs.getInt(PREFERENCE_START_COUNT_RECENT),
+          min: 1,
+          max: MAX_START_ENTRIES,
+          onChanged: (value) {
+            setState(() {
+              Prefs.setInt(PREFERENCE_START_COUNT_RECENT, value);
+              AppBuilder.of(context).rebuild();
+            });
+          },
+        ),
+        GCWIntegerSpinner(
+          title: i18n(context, 'start_frequentlyused'),
+          value: Prefs.getInt(PREFERENCE_START_COUNT_FREQUENT),
+          min: 1,
+          max: MAX_START_ENTRIES,
+          onChanged: (value) {
+            setState(() {
+              Prefs.setInt(PREFERENCE_START_COUNT_FREQUENT, value);
+              AppBuilder.of(context).rebuild();
+            });
+          },
+        ),
         GCWTextDivider(text: i18n(context, 'settings_general_defaulttab')),
         GCWTwoOptionsSwitch(
           style: GCWSwitchstyle.button,
@@ -232,24 +258,29 @@ class _GeneralSettingsState extends State<GeneralSettings> {
         Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
             ? GCWDropDown<int>(
                 value: Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB),
-                // keys must match the tab order of the navigation bar in MainView
+                // keys are the stored tab numbers, see MAINVIEW_TAB_START etc.
                 items: {
-                  0: Row(children: [
+                  MAINVIEW_TAB_START: Row(children: [
+                    Icon(Icons.home, color: themeColors().mainFont()),
+                    Container(width: 10),
+                    Text(i18n(context, 'common_tabs_start'))
+                  ]),
+                  MAINVIEW_TAB_CATEGORIES: Row(children: [
                     Icon(Icons.category, color: themeColors().mainFont()),
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_categories'))
                   ]),
-                  1: Row(children: [
+                  MAINVIEW_TAB_ALL_TOOLS: Row(children: [
                     Icon(Icons.list, color: themeColors().mainFont()),
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_all'))
                   ]),
-                  2: Row(children: [
+                  MAINVIEW_TAB_LINKS: Row(children: [
                     Icon(Icons.link, color: themeColors().mainFont()),
                     Container(width: 10),
                     const Text('Links')
                   ]),
-                  3: Row(children: [
+                  MAINVIEW_TAB_GCC: Row(children: [
                     Image.asset(
                         'lib/application/category_views/gcc/icons/gcc-logo.png',
                         width: 24,
@@ -257,7 +288,7 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                     Container(width: 10),
                     const Text('GCC')
                   ]),
-                  4: Row(children: [
+                  MAINVIEW_TAB_FAVORITES: Row(children: [
                     Icon(Icons.star, color: themeColors().mainFont()),
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_favorites'))

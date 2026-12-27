@@ -270,6 +270,18 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
     Prefs.setString(PREFERENCE_RANDOMIZER_LISTS, '{}');
   }
 
+  if (reinitSinglePreference == PREFERENCE_START_COUNT_FREQUENT ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_START_COUNT_FREQUENT) == null) {
+    Prefs.setInt(PREFERENCE_START_COUNT_FREQUENT, 5);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_START_COUNT_RECENT ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_START_COUNT_RECENT) == null) {
+    Prefs.setInt(PREFERENCE_START_COUNT_RECENT, 3);
+  }
+
   if (reinitSinglePreference == PREFERENCE_SYMBOLTABLES_COUNTCOLUMNS_PORTRAIT ||
       _reinitAll ||
       Prefs.get(PREFERENCE_SYMBOLTABLES_COUNTCOLUMNS_PORTRAIT) == null) {
@@ -327,6 +339,12 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
       _reinitAll ||
       Prefs.get(PREFERENCE_TOOL_COUNT_SORT) == null) {
     Prefs.setBool(PREFERENCE_TOOL_COUNT_SORT, false);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_TOOL_HISTORY ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_TOOL_HISTORY) == null) {
+    Prefs.setStringList(PREFERENCE_TOOL_HISTORY, []);
   }
 
   if (reinitSinglePreference == PREFERENCE_TOOLLIST_SHOW_DESCRIPTIONS ||
