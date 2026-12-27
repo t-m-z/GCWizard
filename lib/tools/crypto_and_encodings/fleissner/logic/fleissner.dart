@@ -128,10 +128,13 @@ int fleissnerGrilleSizeForText(String input, {bool ignoreSpaces = true}) {
   return size;
 }
 
-/// Line breaks and tabs are always removed, spaces only if ignoreSpaces is set.
-List<String> _cleanText(String input, bool ignoreSpaces) {
-  return input
-      .replaceAll(ignoreSpaces ? RegExp(r'\s') : RegExp(r'[^\S ]'), '')
+/// Line breaks and tabs are always removed, spaces inside the text only if ignoreSpaces is set.
+/// Leading and trailing spaces are removed unless trim is false.
+List<String> _cleanText(String input, bool ignoreSpaces, {bool trim = true}) {
+  var text = input.replaceAll(ignoreSpaces ? RegExp(r'\s') : RegExp(r'[^\S ]'), '');
+  if (trim) text = text.trim();
+
+  return text
       .toUpperCase()
       .runes
       .map((rune) => String.fromCharCode(rune))
@@ -184,8 +187,14 @@ FleissnerOutput decryptFleissner(String input, String grille, {bool clockwise = 
 
   var size = _grille.length;
   var blockLength = size * size;
+
+  // Leading and trailing spaces are ignored, unless the cipher text only fits the grille with them. In this case they
+  // are part of the cipher text, because the encryption can put spaces of the plain text into the outer cells.
   if (text.length % blockLength != 0) {
-    return const FleissnerOutput('', '', '', FleissnerErrorCode.CIPHERTEXT_LENGTH);
+    text = _cleanText(input, ignoreSpaces, trim: false);
+    if (text.length % blockLength != 0) {
+      return const FleissnerOutput('', '', '', FleissnerErrorCode.CIPHERTEXT_LENGTH);
+    }
   }
 
   var order = _readingOrder(_grille, clockwise);

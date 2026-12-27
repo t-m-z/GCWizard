@@ -129,6 +129,19 @@ void main() {
       expect(decryptFleissner('GC\nIW', grille2, ignoreSpaces: false).output, 'GCWI');
     });
 
+    test('leading and trailing spaces are ignored', () {
+      expect(encryptFleissner('  A  B \n ', grille2, ignoreSpaces: false).output, 'A B ');
+      expect(encryptFleissner('   ', grille2, ignoreSpaces: false).output, '');
+      expect(decryptFleissner(' GCIW  ', grille2, ignoreSpaces: false).output, 'GCWI');
+      expect(decryptFleissner(' GCIW   ', grille2, ignoreSpaces: false).output, 'GCWI');
+      expect(decryptFleissner('    ', grille2, ignoreSpaces: false).output, '');
+      expect(fleissnerGrilleSizeForText(' GEOCACHINGWIZARD ', ignoreSpaces: false), 4);
+    });
+
+    test('outer spaces which are part of the cipher text are kept', () {
+      expect(decryptFleissner('A B ', grille2, ignoreSpaces: false).output, 'A  B');
+    });
+
     test('spaces count for the length of the cipher text', () {
       expect(decryptFleissner('GC IW', grille2, ignoreSpaces: true).errorCode, FleissnerErrorCode.OK);
       expect(decryptFleissner('GC IW', grille2, ignoreSpaces: false).errorCode, FleissnerErrorCode.CIPHERTEXT_LENGTH);
