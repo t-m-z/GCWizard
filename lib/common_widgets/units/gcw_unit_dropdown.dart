@@ -10,6 +10,8 @@ class GCWUnitDropDown<T extends Unit> extends StatefulWidget {
   final List<T>? unitList;
   final UnitCategory? unitCategory;
   final bool onlyShowSymbols;
+  final bool suppressTopSpace;
+  final bool suppressBottomSpace;
 
   const GCWUnitDropDown(
       {super.key,
@@ -17,7 +19,9 @@ class GCWUnitDropDown<T extends Unit> extends StatefulWidget {
       required this.value,
       this.unitList,
       this.onlyShowSymbols = true,
-      this.unitCategory});
+      this.unitCategory,
+      this.suppressTopSpace = false,
+      this.suppressBottomSpace = false});
 
   @override
   GCWUnitDropDownState<T> createState() => GCWUnitDropDownState<T>();
@@ -32,6 +36,8 @@ class GCWUnitDropDownState<T extends Unit> extends State<GCWUnitDropDown<T>> {
 
     return GCWDropDown<T>(
         value: widget.value,
+        suppressTopSpace: widget.suppressTopSpace,
+        suppressBottomSpace: widget.suppressBottomSpace,
         onChanged: (T newValue) {
           setState(() {
             _currentUnit = newValue;

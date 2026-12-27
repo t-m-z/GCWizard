@@ -110,6 +110,8 @@ void main() {
       addTearDown(tester.platformDispatcher.clearAllTestValues);
 
       await pumpTool(tester, const GeneralSettings());
+      await tester.tap(find.text('Theme')); // expands the card
+      await tester.pumpAndSettle();
       double scale() => MediaQuery.textScalerOf(tester.element(find.byType(GeneralSettings))).scale(16) / 16;
       expect(scale(), closeTo(1.2, 1e-9));
 

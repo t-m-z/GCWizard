@@ -11,11 +11,17 @@ class GCWCoordsFormatSelector extends StatefulWidget {
   final CoordinateFormat format;
   final bool input;
 
+  /// Space around the dropdown of the formats
+  final bool suppressTopSpace;
+  final bool suppressBottomSpace;
+
   const GCWCoordsFormatSelector({
     super.key,
     required this.onChanged,
     required this.format,
     required this.input,
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
   });
 
   @override
@@ -44,6 +50,8 @@ class _GCWCoordsFormatSelectorState extends State<GCWCoordsFormatSelector> {
       children: <Widget>[
         GCWDropDown<CoordinateFormatKey>(
           value: _currentFormat,
+          suppressTopSpace: widget.suppressTopSpace,
+          suppressBottomSpace: widget.suppressBottomSpace,
           onChanged: (CoordinateFormatKey newValue) {
             setState(() {
               _currentFormat = newValue;

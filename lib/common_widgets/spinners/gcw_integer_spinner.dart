@@ -27,6 +27,9 @@ class GCWIntegerSpinner extends StatefulWidget {
   final SpinnerOverflowType overflow;
   final List<int> flexValues;
 
+  /// Removes the default margins of [GCWText] around the title
+  final bool suppressTitleSpace;
+
   GCWIntegerSpinner({
     super.key,
     required this.onChanged,
@@ -41,6 +44,7 @@ class GCWIntegerSpinner extends StatefulWidget {
     this.overflow =
         SpinnerOverflowType.ALLOW_OVERFLOW, // TODO: Automatically true if this.min == null || this.max == null
     this.flexValues = const [],
+    this.suppressTitleSpace = false,
   });
 
   @override
@@ -112,7 +116,12 @@ class _GCWIntegerSpinnerState extends State<GCWIntegerSpinner> {
     return (widget.title == null)
         ? Container()
         : Expanded(
-            flex: widget.flexValues.isNotEmpty ? widget.flexValues[0] : 1, child: GCWText(text: widget.title! + ':'));
+            flex: widget.flexValues.isNotEmpty ? widget.flexValues[0] : 1,
+            child: GCWText(
+              text: widget.title! + ':',
+              suppressTopSpace: widget.suppressTitleSpace,
+              suppressBottomSpace: widget.suppressTitleSpace,
+            ));
   }
 
   Widget _buildTextField() {

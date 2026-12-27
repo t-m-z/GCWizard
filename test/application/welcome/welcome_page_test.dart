@@ -114,6 +114,12 @@ void main() {
         builder: (context) => const Scaffold(body: SingleChildScrollView(child: GeneralSettings()))));
     await tester.pumpAndSettle();
 
+    for (var card in ['Tool List', 'Welcome Page']) {
+      await tester.ensureVisible(find.text(card));
+      await tester.tap(find.text(card));
+      await tester.pumpAndSettle();
+    }
+
     bool? settingValue(String title) => tester
         .widgetList<GCWOnOffSwitch>(find.byType(GCWOnOffSwitch))
         .firstWhere((element) => element.title == title)

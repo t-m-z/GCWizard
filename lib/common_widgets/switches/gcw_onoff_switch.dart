@@ -12,13 +12,17 @@ class GCWOnOffSwitch extends StatefulWidget {
   final List<int> flexValues;
   static const _flexValues = [1, 1, 1];
 
+  /// Removes the default margins of [GCWText] around the title
+  final bool suppressTitleSpace;
+
   const GCWOnOffSwitch(
       {super.key,
       required this.value,
       required this.onChanged,
       this.title,
       this.notitle = false,
-      this.flexValues = _flexValues});
+      this.flexValues = _flexValues,
+      this.suppressTitleSpace = false});
 
   @override
   _GCWOnOffSwitchState createState() => _GCWOnOffSwitchState();
@@ -33,7 +37,12 @@ class _GCWOnOffSwitchState extends State<GCWOnOffSwitch> {
       children: <Widget>[
         if (!widget.notitle)
           Expanded(
-              flex: widget.flexValues[0], child: GCWText(text: (widget.title ?? i18n(context, 'common_mode')) + ':')),
+              flex: widget.flexValues[0],
+              child: GCWText(
+                text: (widget.title ?? i18n(context, 'common_mode')) + ':',
+                suppressTopSpace: widget.suppressTitleSpace,
+                suppressBottomSpace: widget.suppressTitleSpace,
+              )),
         Expanded(
             flex: widget.flexValues[0] + widget.flexValues[1] + widget.flexValues[2],
             child: Row(

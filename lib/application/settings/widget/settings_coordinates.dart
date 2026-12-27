@@ -60,6 +60,8 @@ class _CoordinatesSettingsState extends State<CoordinatesSettings> {
         GCWExpandableCard(
           title: i18n(context, 'settings_coordinates_defaultformat'),
           child: GCWCoordsFormatSelector(
+            suppressTopSpace: true,
+            suppressBottomSpace: true,
             format: _currentDefaultFormat,
             input: false,
             onChanged: (newValue) {
@@ -118,6 +120,7 @@ class _CoordinatesSettingsState extends State<CoordinatesSettings> {
         GCWExpandableCard(
           title: i18n(context, 'settings_coordinates_precision'),
           child: GCWIntegerSpinner(
+            suppressTitleSpace: true,
             title: CoordinateFormatKey.DMM.toString().split('.')[1],
             value: Prefs.getInt(PREFERENCE_COORD_PRECISION_DMM_COPY),
             min: 1,
@@ -132,6 +135,8 @@ class _CoordinatesSettingsState extends State<CoordinatesSettings> {
         GCWExpandableCard(
           title: i18n(context, 'settings_coordinates_map_precision'),
           child: GCWDropDown<String>(
+            suppressTopSpace: true,
+            suppressBottomSpace: true,
             value: _currentMapPrecision,
             items: [
               GCWDropDownMenuItem(

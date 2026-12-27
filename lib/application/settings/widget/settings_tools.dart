@@ -82,6 +82,8 @@ class _ToolSettingsState extends State<ToolSettings> {
         GCWExpandableCard(
           title: i18n(context, 'settings_mayacalendar_title'),
           child: GCWDropDown<String>(
+            suppressTopSpace: true,
+            suppressBottomSpace: true,
             value: Prefs.getString(PREFERENCE_MAYACALENDAR_CORRELATION),
             onChanged: (String value) {
               setState(() {
