@@ -7,6 +7,7 @@ import 'package:gc_wizard/common_widgets/outputs/gcw_default_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_multiple_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_output_text.dart';
+import 'package:gc_wizard/common_widgets/switches/gcw_onoff_switch.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/fleissner/logic/fleissner.dart';
@@ -30,6 +31,7 @@ class _FleissnerState extends State<Fleissner> {
   var _currentMode = GCWSwitchPosition.right;
   var _currentGrilleMode = GCWSwitchPosition.left;
   var _currentDirection = GCWSwitchPosition.left;
+  var _currentIgnoreSpaces = true;
 
   FleissnerOutput? _currentOutput;
 
@@ -125,6 +127,16 @@ class _FleissnerState extends State<Fleissner> {
             });
           },
         ),
+        GCWOnOffSwitch(
+          title: i18n(context, 'common_ignore_spaces'),
+          value: _currentIgnoreSpaces,
+          onChanged: (value) {
+            setState(() {
+              _currentIgnoreSpaces = value;
+              _currentOutput = null;
+            });
+          },
+        ),
         GCWButton(
           text: i18n(context, 'common_start'),
           onPressed: _calculateOutput,
@@ -136,7 +148,8 @@ class _FleissnerState extends State<Fleissner> {
 
   void _calculateOutput() {
     var grille = _isRandomGrille
-        ? createRandomFleissnerGrille(fleissnerGrilleSizeForText(_currentEncryptInput))
+        ? createRandomFleissnerGrille(
+            fleissnerGrilleSizeForText(_currentEncryptInput, ignoreSpaces: _currentIgnoreSpaces))
         : _currentGrille;
 
     var clockwise = _currentDirection == GCWSwitchPosition.left;
@@ -145,8 +158,10 @@ class _FleissnerState extends State<Fleissner> {
     FleissnerOutput? output;
     if (errorCode == FleissnerErrorCode.OK) {
       output = _isEncrypt
-          ? encryptFleissner(_currentEncryptInput, grille, clockwise: clockwise)
-          : decryptFleissner(_currentDecryptInput, grille, clockwise: clockwise);
+          ? encryptFleissner(_currentEncryptInput, grille,
+              clockwise: clockwise, ignoreSpaces: _currentIgnoreSpaces)
+          : decryptFleissner(_currentDecryptInput, grille,
+              clockwise: clockwise, ignoreSpaces: _currentIgnoreSpaces);
       errorCode = output.errorCode;
     }
 

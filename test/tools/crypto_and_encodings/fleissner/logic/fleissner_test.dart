@@ -111,6 +111,35 @@ void main() {
     }
   });
 
+  group("Fleissner.ignoreSpaces:", () {
+    List<Map<String, String>> _inputsToExpected = [
+      {'plain': 'A  B', 'grille': grille2, 'cipher': 'A B '},
+      {'plain': 'GEOCACHING IS IT', 'grille': grille4, 'cipher': 'GSNACEHOG  ITCII'},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('keep spaces, input: ${elem['plain']}, grille: ${elem['grille']}', () {
+        expect(encryptFleissner(elem['plain']!, elem['grille']!, ignoreSpaces: false).output, elem['cipher']);
+        expect(decryptFleissner(elem['cipher']!, elem['grille']!, ignoreSpaces: false).output, elem['plain']);
+      });
+    }
+
+    test('line breaks and tabs are always removed', () {
+      expect(encryptFleissner('G\r\nC\tW\nI', grille2, ignoreSpaces: false).output, 'GCIW');
+      expect(decryptFleissner('GC\nIW', grille2, ignoreSpaces: false).output, 'GCWI');
+    });
+
+    test('spaces count for the length of the cipher text', () {
+      expect(decryptFleissner('GC IW', grille2, ignoreSpaces: true).errorCode, FleissnerErrorCode.OK);
+      expect(decryptFleissner('GC IW', grille2, ignoreSpaces: false).errorCode, FleissnerErrorCode.CIPHERTEXT_LENGTH);
+    });
+
+    test('spaces count for the size of the random grille', () {
+      expect(fleissnerGrilleSizeForText('GEOCACHING WIZARD', ignoreSpaces: true), 4);
+      expect(fleissnerGrilleSizeForText('GEOCACHING WIZARD', ignoreSpaces: false), 6);
+    });
+  });
+
   group("Fleissner.createRandomFleissnerGrille:", () {
     for (var size in [2, 4, 6, 8, 20]) {
       test('size: $size', () {

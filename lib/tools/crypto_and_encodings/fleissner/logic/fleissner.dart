@@ -119,8 +119,8 @@ String createRandomFleissnerGrille(int size, {Random? random}) {
 }
 
 /// Smallest even grille size (within the limits for random grilles) that takes the entire text in one square
-int fleissnerGrilleSizeForText(String input) {
-  var length = _cleanText(input).length;
+int fleissnerGrilleSizeForText(String input, {bool ignoreSpaces = true}) {
+  var length = _cleanText(input, ignoreSpaces).length;
   var size = FLEISSNER_MIN_RANDOM_SIZE;
   while (size * size < length && size < FLEISSNER_MAX_RANDOM_SIZE) {
     size += 2;
@@ -128,9 +128,10 @@ int fleissnerGrilleSizeForText(String input) {
   return size;
 }
 
-List<String> _cleanText(String input) {
+/// Line breaks and tabs are always removed, spaces only if ignoreSpaces is set.
+List<String> _cleanText(String input, bool ignoreSpaces) {
   return input
-      .replaceAll(RegExp(r'\s'), '')
+      .replaceAll(ignoreSpaces ? RegExp(r'\s') : RegExp(r'[^\S ]'), '')
       .toUpperCase()
       .runes
       .map((rune) => String.fromCharCode(rune))
@@ -146,12 +147,13 @@ String _gridToString(List<String> text, int size) {
   return lines.join('\n');
 }
 
-FleissnerOutput encryptFleissner(String input, String grille, {bool clockwise = true, Random? random}) {
+FleissnerOutput encryptFleissner(String input, String grille,
+    {bool clockwise = true, bool ignoreSpaces = true, Random? random}) {
   var _grille = _parseGrille(grille);
   var errorCode = _validateGrille(_grille);
   if (errorCode != FleissnerErrorCode.OK) return FleissnerOutput('', '', '', errorCode);
 
-  var text = _cleanText(input);
+  var text = _cleanText(input, ignoreSpaces);
   if (text.isEmpty) return const FleissnerOutput('', '', '', FleissnerErrorCode.OK);
 
   var size = _grille.length;
@@ -172,12 +174,12 @@ FleissnerOutput encryptFleissner(String input, String grille, {bool clockwise = 
   return FleissnerOutput(output.join(), _grilleToString(_grille), _gridToString(output, size), FleissnerErrorCode.OK);
 }
 
-FleissnerOutput decryptFleissner(String input, String grille, {bool clockwise = true}) {
+FleissnerOutput decryptFleissner(String input, String grille, {bool clockwise = true, bool ignoreSpaces = true}) {
   var _grille = _parseGrille(grille);
   var errorCode = _validateGrille(_grille);
   if (errorCode != FleissnerErrorCode.OK) return FleissnerOutput('', '', '', errorCode);
 
-  var text = _cleanText(input);
+  var text = _cleanText(input, ignoreSpaces);
   if (text.isEmpty) return const FleissnerOutput('', '', '', FleissnerErrorCode.OK);
 
   var size = _grille.length;
