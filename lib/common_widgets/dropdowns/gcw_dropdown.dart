@@ -15,6 +15,9 @@ class GCWDropDown<T> extends StatefulWidget {
   final bool? suppressTopSpace;
   final bool? suppressBottomSpace;
 
+  /// Removes the default margins of [GCWText] around the title
+  final bool suppressTitleSpace;
+
   const GCWDropDown({
     super.key,
     required this.value,
@@ -26,6 +29,7 @@ class GCWDropDown<T> extends StatefulWidget {
     this.flexValues = _flexValues,
     this.suppressTopSpace = false,
     this.suppressBottomSpace = false,
+    this.suppressTitleSpace = false,
   });
 
   @override
@@ -117,6 +121,8 @@ class _GCWDropDownState<T> extends State<GCWDropDown<T>> {
             if (widget.title != null && widget.title!.isNotEmpty)
               GCWText(
                 text: widget.title! + ':',
+                suppressTopSpace: widget.suppressTitleSpace,
+                suppressBottomSpace: widget.suppressTitleSpace,
               ),
             ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 39),

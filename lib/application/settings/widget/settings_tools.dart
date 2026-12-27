@@ -116,9 +116,13 @@ class _ToolSettingsState extends State<ToolSettings> {
         GCWExpandableCard(
           title: i18n(context, 'settings_wtf_title'),
           child: Column(
+            spacing: 8,
             children: [
               GCWTextField(
                 title: i18n(context, 'settings_wtf_virustotal'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerVT,
                 onChanged: (text) {
                   setState(() {
@@ -129,6 +133,9 @@ class _ToolSettingsState extends State<ToolSettings> {
               ),
               GCWTextField(
                 title: i18n(context, 'settings_wtf_passivetotal'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerPT,
                 onChanged: (text) {
                   setState(() {
@@ -139,6 +146,9 @@ class _ToolSettingsState extends State<ToolSettings> {
               ),
               GCWTextField(
                 title: i18n(context, 'settings_wtf_email'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerMail,
                 onChanged: (text) {
                   setState(() {
@@ -149,6 +159,9 @@ class _ToolSettingsState extends State<ToolSettings> {
               ),
               GCWTextField(
                 title: i18n(context, 'settings_wtf_shodan'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerSHODAN,
                 onChanged: (text) {
                   setState(() {
@@ -159,6 +172,9 @@ class _ToolSettingsState extends State<ToolSettings> {
               ),
               GCWTextField(
                 title: i18n(context, 'settings_wtf_whois'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerWhoIs,
                 onChanged: (text) {
                   setState(() {
@@ -169,6 +185,9 @@ class _ToolSettingsState extends State<ToolSettings> {
               ),
               GCWTextField(
                 title: i18n(context, 'settings_wtf_greynoise'),
+                suppressTopSpace: true,
+                suppressBottomSpace: true,
+                suppressTitleSpace: true,
                 controller: _inputControllerGreyNoise,
                 onChanged: (text) {
                   setState(() {

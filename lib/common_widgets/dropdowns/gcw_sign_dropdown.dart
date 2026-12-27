@@ -7,8 +7,20 @@ class GCWSignDropDown extends StatefulWidget {
   final int? value;
   final List<String> itemList;
   final String? title;
+  final bool suppressTopSpace;
+  final bool suppressBottomSpace;
+  final bool suppressTitleSpace;
 
-  const GCWSignDropDown({super.key, required this.itemList, required this.onChanged, this.value = 1, this.title});
+  const GCWSignDropDown({
+    super.key,
+    required this.itemList,
+    required this.onChanged,
+    this.value = 1,
+    this.title,
+    this.suppressTopSpace = false,
+    this.suppressBottomSpace = false,
+    this.suppressTitleSpace = false,
+  });
 
   @override
   _GCWSignDropDownState createState() => _GCWSignDropDownState();
@@ -21,6 +33,9 @@ class _GCWSignDropDownState extends State<GCWSignDropDown> {
   Widget build(BuildContext context) {
     return GCWDropDown<int>(
       title: widget.title,
+      suppressTopSpace: widget.suppressTopSpace,
+      suppressBottomSpace: widget.suppressBottomSpace,
+      suppressTitleSpace: widget.suppressTitleSpace,
       value: widget.value ?? _dropdownValue,
       onChanged: (newValue) {
         setState(() {

@@ -5282,6 +5282,7 @@
   "settings_coordinates_map_precision": "Map: Default Drawing Precision for Geometries",
   "settings_coordinates_map_precision_low": "Low (Faster Map Handling)",
   "settings_coordinates_map_precision_high": "High (Slower Map Handling)",
+  "settings_coordinates_mock_location_altitude": "Mock Location: Altitude (m)",
   "settings_tools_title": "Settings: Tools",
   "settings_tools_defaultopengtindb_apikey" : "Open GTIN DB API Key",
   "settings_saverestore_title": "Save/Restore Settings",

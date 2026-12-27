@@ -34,7 +34,8 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
     if (_currentEllipsoid.type == EllipsoidType.USER_DEFINED) {
       _firstCustomValue = DoubleText(_currentEllipsoid.a.toString(), _currentEllipsoid.a);
       _secondCustomValue = DoubleText(_currentEllipsoid.b.toString(), _currentEllipsoid.b);
-      _currentStandardEllipsoid = _currentEllipsoid;
+      // the dropdown only contains the standard ellipsoids
+      _currentStandardEllipsoid = Ellipsoid.WGS84;
     } else {
       _firstCustomValue = defaultDoubleText;
       _secondCustomValue = defaultDoubleText;
@@ -61,8 +62,12 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
       _keyFlattening: i18n(context, 'coords_ellipsoid_flattening'),
     };
 
-    return Column(children: <Widget>[
+    return Column(spacing: 8, children: <Widget>[
       GCWTwoOptionsSwitch(
+        suppressTopSpace: true,
+        suppressBottomSpace: true,
+        suppressTitleSpace: true,
+        style: GCWSwitchstyle.button,
         leftValue: i18n(context, 'settings_coordinates_defaultrotationellipsoid_existing'),
         rightValue: i18n(context, 'settings_coordinates_defaultrotationellipsoid_user'),
         value: _currentMode,
@@ -75,6 +80,8 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
       ),
       _currentMode == GCWSwitchPosition.left
           ? GCWDropDown<Ellipsoid>(
+              suppressTopSpace: true,
+              suppressBottomSpace: true,
               value: _currentStandardEllipsoid,
               items: allEllipsoids.map((ellipsoid) {
                 return GCWDropDownMenuItem(
@@ -90,10 +97,17 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
               },
             )
           : Column(
+              spacing: 4,
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    Expanded(flex: 2, child: GCWText(text: i18n(context, 'coords_ellipsoid_majoraxis'))),
+                    Expanded(
+                        flex: 2,
+                        child: GCWText(
+                          text: i18n(context, 'coords_ellipsoid_majoraxis'),
+                          suppressTopSpace: true,
+                          suppressBottomSpace: true,
+                        )),
                     Expanded(
                         flex: 3,
                         child: GCWDoubleTextField(
@@ -113,6 +127,8 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
                     Expanded(
                         flex: 2,
                         child: GCWDropDown<String>(
+                          suppressTopSpace: true,
+                          suppressBottomSpace: true,
                           value: _currentEllipsoidCustom2ndValue,
                           items: _secondCustomValues.entries.map((MapEntry<String, String> value) {
                             return GCWDropDownMenuItem(
@@ -155,10 +171,7 @@ class _EllipsoidPickerState extends State<_EllipsoidPicker> {
       [i18n(context, 'coords_ellipsoid_inverseflattening'), _currentEllipsoid.invf],
     ];
 
-    return Padding(
-      padding: const EdgeInsets.only(top: 20),
-      child: GCWColumnedMultilineOutput(data: ellipsoidData),
-    );
+    return GCWColumnedMultilineOutput(data: ellipsoidData, suppressRowSpace: true);
   }
 
   void _setCurrentEllipsoidAndEmitOnChange(BuildContext context) {

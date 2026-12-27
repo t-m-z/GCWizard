@@ -28,6 +28,9 @@ class GCWTextField extends StatefulWidget {
   final bool? suppressTopSpace;
   final bool? suppressBottomSpace;
 
+  /// Places the title directly above the text field, without the default margins of [GCWText]
+  final bool suppressTitleSpace;
+
   const GCWTextField({
     super.key,
     this.onChanged,
@@ -50,6 +53,7 @@ class GCWTextField extends StatefulWidget {
     this.flexValues = const [],
     this.suppressTopSpace = false,
     this.suppressBottomSpace = false,
+    this.suppressTitleSpace = false,
   });
 
   @override
@@ -189,6 +193,8 @@ class _GCWTextFieldState extends State<GCWTextField> {
               padding: const EdgeInsets.only(top: DEFAULT_MARGIN),
               child: GCWText(
                 text: widget.title + ':',
+                suppressTopSpace: widget.suppressTitleSpace,
+                suppressBottomSpace: widget.suppressTitleSpace,
               ),
             ),
             textField,

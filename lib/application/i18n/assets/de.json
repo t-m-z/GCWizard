@@ -5100,6 +5100,7 @@
   "settings_coordinates_map_precision": "Karte: Standardpräzision zum Zeichnen der Geometrien",
   "settings_coordinates_map_precision_low": "Niedig (Schnellere Karte)",
   "settings_coordinates_map_precision_high": "Hoch (Langsamere Karte)",
+  "settings_coordinates_mock_location_altitude": "GPS-Testposition: Höhe (m)",
   "settings_tools_title": "Einstellungen: Tools",
   "settings_tools_defaultopengtindb_apikey": "OpenGTIN Datenbank API Key",
   "settings_saverestore_title": "Einstellungen speichern/wiederherstellen",

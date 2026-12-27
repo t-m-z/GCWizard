@@ -21,6 +21,9 @@ class GCWTwoOptionsSwitch extends StatefulWidget {
   final bool? suppressTopSpace;
   final bool? suppressBottomSpace;
 
+  /// Removes the default margins of [GCWText] around the title and the labels of the slider
+  final bool suppressTitleSpace;
+
   const GCWTwoOptionsSwitch({
     super.key,
     this.title,
@@ -33,6 +36,7 @@ class GCWTwoOptionsSwitch extends StatefulWidget {
     this.style = GCWSwitchstyle.slider,
     this.suppressTopSpace = false,
     this.suppressBottomSpace = false,
+    this.suppressTitleSpace = false,
   });
 
   @override
@@ -111,6 +115,8 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
         text: (value as String?) ?? _defaultLabel(position),
         align: Alignment.center,
         style: textStyle,
+        suppressTopSpace: widget.suppressTitleSpace,
+        suppressBottomSpace: widget.suppressTitleSpace,
       );
     }
     return value as Widget;
@@ -127,7 +133,12 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
         if (!widget.notitle)
           Expanded(
             flex: 1,
-            child: GCWText(text: _titleText, style: textStyle),
+            child: GCWText(
+              text: _titleText,
+              style: textStyle,
+              suppressTopSpace: widget.suppressTitleSpace,
+              suppressBottomSpace: widget.suppressTitleSpace,
+            ),
           ),
         Expanded(
           flex: 3,
@@ -189,7 +200,13 @@ class _GCWTwoOptionsSwitchState extends State<GCWTwoOptionsSwitch> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        if (!widget.notitle) GCWText(text: _titleText, style: textStyle),
+        if (!widget.notitle)
+          GCWText(
+            text: _titleText,
+            style: textStyle,
+            suppressTopSpace: widget.suppressTitleSpace,
+            suppressBottomSpace: widget.suppressTitleSpace,
+          ),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: DOUBLE_DEFAULT_MARGIN),
           child: SegmentedButton<GCWSwitchPosition>(

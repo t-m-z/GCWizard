@@ -23,6 +23,9 @@ class GCWColumnedMultilineOutput extends StatefulWidget {
 
   final int maxRowLimit;
 
+  /// Removes the default margins of [GCWText] in the rows
+  final bool suppressRowSpace;
+
   const GCWColumnedMultilineOutput(
       {super.key,
       required this.data,
@@ -36,7 +39,8 @@ class GCWColumnedMultilineOutput extends StatefulWidget {
       this.fontSize = 0.0,
       this.firstRows,
       this.lastRows,
-      this.maxRowLimit = 150});
+      this.maxRowLimit = 150,
+      this.suppressRowSpace = false});
 
   @override
   _GCWColumnedMultilineOutputState createState() => _GCWColumnedMultilineOutputState();
@@ -210,7 +214,12 @@ class _GCWColumnedMultilineOutputState extends State<GCWColumnedMultilineOutput>
       output = Expanded(
           child: (widget.tappables != null)
               ? Text((value ?? '').toString(), style: _text_style)
-              : GCWText(text: (value ?? '').toString(), style: _text_style));
+              : GCWText(
+                  text: (value ?? '').toString(),
+                  style: _text_style,
+                  suppressTopSpace: widget.suppressRowSpace,
+                  suppressBottomSpace: widget.suppressRowSpace,
+                ));
     }
 
     if (isLastCol) {
