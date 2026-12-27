@@ -135,6 +135,7 @@ import 'package:gc_wizard/tools/crypto_and_encodings/esoteric_programming_langua
 import 'package:gc_wizard/tools/crypto_and_encodings/esoteric_programming_languages/ook/widget/ook.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/esoteric_programming_languages/piet/widget/piet.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/esoteric_programming_languages/whitespace_language/widget/whitespace_language.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/fleissner/widget/fleissner.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/fox/widget/fox.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/gade/widget/gade.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/gc_code/widget/gc_code.dart';
@@ -791,6 +792,7 @@ const Set<Type> _mainToolTypes = {
   EquilateralTriangle,
   ESelection,
   EuclidicTriangle,
+  Fleissner,
   FormatConverter,
   FormulaSolverFormulaGroups,
   FourteenSegments,
