@@ -33,6 +33,7 @@ class _NightlyState extends State<Nightly> {
         GCWColumnedMultilineOutput(
           data: [
             [i18n(context, 'cryptography_selection_title'), 'Cypto Postcards'],
+            [i18n(context, 'cryptography_selection_title'), 'Fleißner'],
             [i18n(context, 'imagesandfiles_selection_title'), 'QR-/Bar Codes'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'UTCI\nApparent temperature'],
             [i18n(context, 'scienceandtechnology_selection_title'), 'UUID/GUID'],
