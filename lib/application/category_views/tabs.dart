@@ -35,6 +35,11 @@ class TabsModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Rebuilds the main view and its navigation bar, e.g. after a skin was shown or hidden
+  void refreshMainView() {
+    notifyListeners();
+  }
+
   void addTab(GCWTool tool) {
     var newIndex = _nextUniqueTabIndex();
     tabs.add(TabInfo(

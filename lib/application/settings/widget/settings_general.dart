@@ -276,19 +276,21 @@ class _GeneralSettingsState extends State<GeneralSettings> {
                     const Text('Links')
                   ]),
                   MAINVIEW_TAB_GCC: Row(children: [
-                    Image.asset(
-                        'lib/application/category_views/gcc/icons/gcc-logo.png',
-                        width: 24,
-                        height: 24),
+                    Image.asset(GCC_LOGO, width: 24, height: 24),
                     Container(width: 10),
                     const Text('GCC')
+                  ]),
+                  MAINVIEW_TAB_MOPSOS: Row(children: [
+                    Image.asset(MOPSOS_LOGO, width: 24, height: 24),
+                    Container(width: 10),
+                    const Text('Mopsos')
                   ]),
                   MAINVIEW_TAB_FAVORITES: Row(children: [
                     Icon(Icons.star, color: themeColors().mainFont()),
                     Container(width: 10),
                     Text(i18n(context, 'common_tabs_favorites'))
                   ])
-                }.entries.map((MapEntry<int, Row> item) {
+                }.entries.where((item) => visibleMainViewTabs().contains(item.key)).map((MapEntry<int, Row> item) {
                   return GCWDropDownMenuItem(
                     value: item.key,
                     child: item.value,

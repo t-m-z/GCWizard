@@ -4,6 +4,7 @@ import 'package:gc_wizard/application/_common/gcw_package_info.dart';
 import 'package:gc_wizard/application/category_views/favorites.dart';
 import 'package:gc_wizard/application/category_views/gcc/gcc_view.dart';
 import 'package:gc_wizard/application/category_views/links/link_view.dart';
+import 'package:gc_wizard/application/category_views/mopsos/mopsos_view.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/babylon_numbers_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/base_selection.dart';
 import 'package:gc_wizard/application/category_views/selector_lists/bcd_selection.dart';
@@ -379,19 +380,35 @@ const MAINVIEW_TAB_LINKS = 2;
 const MAINVIEW_TAB_GCC = 3;
 const MAINVIEW_TAB_FAVORITES = 4;
 const MAINVIEW_TAB_START = 5;
+const MAINVIEW_TAB_MOPSOS = 6;
 
-/// Order of the tabs in the navigation bar and of the children of the IndexedStack in MainView
+const GCC_LOGO = 'lib/application/category_views/gcc/icons/gcc-logo.png';
+const MOPSOS_LOGO = 'lib/application/category_views/mopsos/icons/mopsos_logo.png';
+
+/// Order of all tabs, see [visibleMainViewTabs] for the displayed ones
 const _NAVIGATION_ORDER = [
   MAINVIEW_TAB_START,
   MAINVIEW_TAB_TOOLS,
   MAINVIEW_TAB_LINKS,
   MAINVIEW_TAB_GCC,
+  MAINVIEW_TAB_MOPSOS,
   MAINVIEW_TAB_FAVORITES,
 ];
 
-/// Stored tab number, or the tools page if this tab does not exist (anymore)
+/// Tabs in the navigation bar and children of the IndexedStack in MainView. The skins can be hidden in the main menu.
+List<int> visibleMainViewTabs() {
+  return _NAVIGATION_ORDER.where((tab) {
+    return switch (tab) {
+      MAINVIEW_TAB_GCC => Prefs.getBool(PREFERENCE_SKIN_GCC),
+      MAINVIEW_TAB_MOPSOS => Prefs.getBool(PREFERENCE_SKIN_MOPSOS),
+      _ => true,
+    };
+  }).toList();
+}
+
+/// Stored tab number, or the tools page if this tab does not exist (anymore) or is hidden
 int validMainViewTab(int storedTab) {
-  return _NAVIGATION_ORDER.contains(storedTab) ? storedTab : MAINVIEW_TAB_TOOLS;
+  return visibleMainViewTabs().contains(storedTab) ? storedTab : MAINVIEW_TAB_TOOLS;
 }
 
 /// Navigation bar of the main view. It is also displayed below the lists which are opened from the main view.
@@ -401,6 +418,7 @@ class MainNavigationBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tabModel = context.watch<TabsModel>();
+    final visibleTabs = visibleMainViewTabs();
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -426,31 +444,31 @@ class MainNavigationBar extends StatelessWidget {
         child: NavigationBar(
           height: 60,
           backgroundColor: themeColors().primaryBackground(),
-          selectedIndex: _NAVIGATION_ORDER.indexOf(tabModel.mainViewTab ?? MAINVIEW_TAB_TOOLS),
+          selectedIndex: visibleTabs.indexOf(validMainViewTab(tabModel.mainViewTab ?? MAINVIEW_TAB_TOOLS)),
           labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
           onDestinationSelected: (value) {
-            final tab = _NAVIGATION_ORDER[value];
+            final tab = visibleTabs[value];
             Prefs.setInt(PREFERENCE_TABS_LAST_VIEWED_TAB, tab);
             tabModel.selectMainViewTab(tab);
           },
-          // same order as _NAVIGATION_ORDER
-          destinations: [
-            NavigationDestination(icon: const Icon(Icons.home), label: i18n(context, 'common_tabs_start')),
-            NavigationDestination(icon: const Icon(Icons.grid_view), label: i18n(context, 'common_tabs_tools')),
-            const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
-            NavigationDestination(
-              icon: Image.asset(
-                'lib/application/category_views/gcc/icons/gcc-logo.png',
-                width: 25,
-                height: 25,
-              ),
-              label: 'GCC',
-            ),
-            const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
-          ],
+          destinations: visibleTabs.map((tab) => _buildDestination(context, tab)).toList(),
         ),
       ),
     );
+  }
+
+  NavigationDestination _buildDestination(BuildContext context, int tab) {
+    return switch (tab) {
+      MAINVIEW_TAB_START =>
+        NavigationDestination(icon: const Icon(Icons.home), label: i18n(context, 'common_tabs_start')),
+      MAINVIEW_TAB_LINKS => const NavigationDestination(icon: Icon(Icons.link), label: 'Links'),
+      MAINVIEW_TAB_GCC =>
+        NavigationDestination(icon: Image.asset(GCC_LOGO, width: 25, height: 25), label: 'GCC'),
+      MAINVIEW_TAB_MOPSOS =>
+        NavigationDestination(icon: Image.asset(MOPSOS_LOGO, width: 25, height: 25), label: 'Mopsos'),
+      MAINVIEW_TAB_FAVORITES => const NavigationDestination(icon: Icon(Icons.star), label: 'Favorites'),
+      _ => NavigationDestination(icon: const Icon(Icons.grid_view), label: i18n(context, 'common_tabs_tools')),
+    };
   }
 }
 
@@ -574,9 +592,12 @@ class _MainViewState extends State<MainView> {
 
     final isSearchActive = _searchText.isNotEmpty;
 
-    tabModel.mainViewTab ??= validMainViewTab(Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
-        ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
-        : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB));
+    final visibleTabs = visibleMainViewTabs();
+    // the selected tab may have been hidden in the meantime
+    tabModel.mainViewTab = validMainViewTab(tabModel.mainViewTab ??
+        (Prefs.getBool(PREFERENCE_TABS_USE_DEFAULT_TAB)
+            ? Prefs.getInt(PREFERENCE_TABS_DEFAULT_TAB)
+            : Prefs.getInt(PREFERENCE_TABS_LAST_VIEWED_TAB)));
 
     tabModel.setDefaultTab(
       Scaffold(
@@ -605,21 +626,11 @@ class _MainViewState extends State<MainView> {
                         toolList: searchTools(registeredTools, _searchText),
                       )
                     : IndexedStack(
-                        index: _NAVIGATION_ORDER.indexOf(tabModel.mainViewTab!),
-                        // same order as _NAVIGATION_ORDER
-                        children: [
-                          ListenableBuilder(
-                            listenable: toolUsageNotifier,
-                            builder: (context, child) => StartView(
-                              recentlyUsed: recentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_RECENT)),
-                              frequentlyUsed: frequentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_FREQUENT)),
-                            ),
-                          ),
-                          ToolsView(allTools: _mainToolList, categories: _categoryList),
-                          const LinkView(),
-                          const GCCView(),
-                          GCWToolCardList(toolList: Favorites.favoritedGCWTools(), sortByFrequency: true),
-                        ],
+                        index: visibleTabs.indexOf(tabModel.mainViewTab!),
+                        // the keys keep the state of the pages if a skin is shown or hidden
+                        children: visibleTabs
+                            .map((tab) => KeyedSubtree(key: ValueKey(tab), child: _buildPage(tab)))
+                            .toList(),
                       ),
               ),
             ],
@@ -663,6 +674,23 @@ class _MainViewState extends State<MainView> {
         }).toList()
       )
     );
+  }
+
+  Widget _buildPage(int tab) {
+    return switch (tab) {
+      MAINVIEW_TAB_START => ListenableBuilder(
+          listenable: toolUsageNotifier,
+          builder: (context, child) => StartView(
+            recentlyUsed: recentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_RECENT)),
+            frequentlyUsed: frequentlyUsedTools(limit: Prefs.getInt(PREFERENCE_START_COUNT_FREQUENT)),
+          ),
+        ),
+      MAINVIEW_TAB_LINKS => const LinkView(),
+      MAINVIEW_TAB_GCC => const GCCView(),
+      MAINVIEW_TAB_MOPSOS => const MopsosView(),
+      MAINVIEW_TAB_FAVORITES => GCWToolCardList(toolList: Favorites.favoritedGCWTools(), sortByFrequency: true),
+      _ => ToolsView(allTools: _mainToolList, categories: _categoryList),
+    };
   }
 
   NoAnimationMaterialPageRoute<Object?>? _checkDeepLink() {

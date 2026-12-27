@@ -20,14 +20,20 @@ const _CARD_RADIUS = 16.0;
 class GCWToolCard extends StatelessWidget {
   final List<Widget> rows;
 
-  const GCWToolCard({super.key, required this.rows});
+  /// Background, default is the color of the cards on the start page
+  final Color? color;
+
+  /// Space on both sides of the lines between the rows
+  final double dividerIndent;
+
+  const GCWToolCard({super.key, required this.rows, this.color, this.dividerIndent = 0});
 
   @override
   Widget build(BuildContext context) {
     final borderColor = themeColors().startCardBorder();
 
     return Material(
-      color: themeColors().startCard(),
+      color: color ?? themeColors().startCard(),
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         side: BorderSide(color: borderColor),
@@ -37,7 +43,8 @@ class GCWToolCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) Divider(height: 1, thickness: 1, color: borderColor),
+            if (i > 0)
+              Divider(height: 1, thickness: 1, indent: dividerIndent, endIndent: dividerIndent, color: borderColor),
             rows[i],
           ],
         ],

@@ -1,7 +1,6 @@
 part of 'gcwizard_scipt_test.dart';
 
 // ignore: unused_element
-
 List<Map<String, Object?>> _inputsListsToExpected = [
   // DIM
   // LISTADD

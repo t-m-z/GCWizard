@@ -27,6 +27,8 @@ class _NightlyState extends State<Nightly> {
             [i18n(context, 'coords_selection_title'), 'What 3 Words\nUmwandeln in W33/Suche nach W3W'],
             [i18n(context, 'coords_selection_title'), 'GCX8K7RC\nDas dort genutzte Koordinatenformat'],
             [i18n(context, 'coords_selection_title'), 'GPS Mock Location'],
+            const ['Enhancement', 'Skin GCC'],
+            const ['Enhancement', 'Skin Mopsos'],
           ],
           flexValues: const [3, 7],),
         const GCWTextDivider(text: 'Near Term Previews'),

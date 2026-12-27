@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:gc_wizard/application/app_builder.dart';
+import 'package:gc_wizard/application/category_views/tabs.dart';
 import 'package:gc_wizard/application/settings/logic/preferences.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format_constants.dart';
@@ -16,6 +17,7 @@ import 'package:gc_wizard/tools/science_and_technology/maya_calendar/logic/maya_
 import 'package:gc_wizard/utils/alphabets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:prefs/prefs.dart';
+import 'package:provider/provider.dart';
 
 enum PreferencesInitMode { STARTUP, REINIT_ALL, REINIT_SINGLE }
 
@@ -75,6 +77,12 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
     Prefs.setInt(PREFERENCE_APP_COUNT_OPENED, 0);
   } else {
     Prefs.setInt(PREFERENCE_APP_COUNT_OPENED, Prefs.getInt(PREFERENCE_APP_COUNT_OPENED) + 1);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_CHATGPT_API_KEY ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_CHATGPT_API_KEY) == null) {
+    Prefs.setString(PREFERENCE_CHATGPT_API_KEY, '');
   }
 
   if (reinitSinglePreference == PREFERENCE_CLIPBOARD_MAX_ITEMS ||
@@ -270,6 +278,18 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
     Prefs.setString(PREFERENCE_RANDOMIZER_LISTS, '{}');
   }
 
+  if (reinitSinglePreference == PREFERENCE_SKIN_GCC ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_SKIN_GCC) == null) {
+    Prefs.setBool(PREFERENCE_SKIN_GCC, true);
+  }
+
+  if (reinitSinglePreference == PREFERENCE_SKIN_MOPSOS ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_SKIN_MOPSOS) == null) {
+    Prefs.setBool(PREFERENCE_SKIN_MOPSOS, true);
+  }
+
   if (reinitSinglePreference == PREFERENCE_START_COUNT_FREQUENT ||
       _reinitAll ||
       Prefs.get(PREFERENCE_START_COUNT_FREQUENT) == null) {
@@ -378,6 +398,42 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
     Prefs.setBool(PREFERENCE_WHERIGOANALYZER_EXPERTMODE, false);
   }
 
+  if (reinitSinglePreference == PREFERENCE_WTF_GREYNOISE ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_GREYNOISE) == null) {
+    Prefs.setString(PREFERENCE_WTF_GREYNOISE, '');
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WTF_MAIL ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_MAIL) == null) {
+    Prefs.setString(PREFERENCE_WTF_MAIL, '');
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WTF_PT ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_PT) == null) {
+    Prefs.setString(PREFERENCE_WTF_PT, '');
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WTF_SHODAN ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_SHODAN) == null) {
+    Prefs.setString(PREFERENCE_WTF_SHODAN, '');
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WTF_VT ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_VT) == null) {
+    Prefs.setString(PREFERENCE_WTF_VT, '');
+  }
+
+  if (reinitSinglePreference == PREFERENCE_WTF_WHOIS ||
+      _reinitAll ||
+      Prefs.get(PREFERENCE_WTF_WHOIS) == null) {
+    Prefs.setString(PREFERENCE_WTF_WHOIS, '');
+  }
+
   // AFTER /////////////////////////////////////////////////////////////
 
   switch (mode) {
@@ -395,5 +451,6 @@ void _initDefaultSettings(PreferencesInitMode mode, {String reinitSinglePreferen
 void afterRestorePreferences(BuildContext context) {
   setThemeColorsByName(Prefs.getString(PREFERENCE_THEME_COLOR));
   refreshFormulas();
+  context.read<TabsModel>().refreshMainView();
   AppBuilder.of(context).rebuild();
 }
