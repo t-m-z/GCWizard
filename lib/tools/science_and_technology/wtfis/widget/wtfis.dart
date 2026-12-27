@@ -191,39 +191,31 @@ class WTFisState extends State<WTFis> {
     });
   }
 
+  /// Adds a value of a JSON result. Nested objects are indented below their key.
+  void _addRows(List<List<Object>> output, String key, Object? value, {String indent = ''}) {
+    final nestedMaps = switch (value) {
+      Map<String, dynamic>() => [value],
+      List<dynamic>() => value.whereType<Map<String, dynamic>>().toList(),
+      _ => <Map<String, dynamic>>[],
+    };
+
+    if (nestedMaps.isEmpty) {
+      output.add([indent + key, value?.toString() ?? '']);
+      return;
+    }
+
+    output.add([indent + key, '']);
+    for (final map in nestedMaps) {
+      map.forEach((nestedKey, nestedValue) => _addRows(output, nestedKey, nestedValue, indent: indent + '    '));
+    }
+  }
+
   void _handleSHODAN(WTFDetailedOutput output) {
     switch (output.result) {
       case WTFstatus.OK:
         _getDataSHODAN = true;
         _outputSHODAN = [];
-        output.data.forEach((key, value) {
-          if (key == 'data') {
-            _outputSHODAN.add(['data', '']);
-            value.forEach((Map<String, dynamic> element) {
-              element.forEach((key, value) {
-                if (['_shodan', 'location', 'dns', 'opts', 'http', 'ssl', 'favicon', 'redirects'].contains(key)) {
-                  _outputSHODAN.add(['    ' + key , '']);
-                  if ((value as Map<String, String>).isNotEmpty) {
-                    value.forEach((String key, String value) {
-                      if (['favicon', 'redirects', 'ssl'].contains(key)) {
-                        _outputSHODAN.add(['        ' + key, '']);
-                        if (value.isNotEmpty) {
-                          _outputSHODAN.add(['        ' + key, value]);
-                        }
-                      } else {
-                        _outputSHODAN.add(['        ' + key, value]);
-                      }
-                    });
-                  }
-                } else {
-                  _outputSHODAN.add(['    ' + key, value as Object]);
-                }
-              });
-            });
-          } else {
-            _outputSHODAN.add([key, value as Object]);
-          }
-        });
+        output.data.forEach((key, value) => _addRows(_outputSHODAN, key, value));
         break;
 
       case WTFstatus.ERROR:
@@ -286,18 +278,7 @@ class WTFisState extends State<WTFis> {
       case WTFstatus.OK:
         _getDataWhoIs = true;
         _outputWhoIs = [];
-        output.data.forEach((key, value) {
-          if (key == 'contacts') {
-            _outputWhoIs.add(['contacts', '']);
-            value.forEach((Map<String, dynamic> element) {
-              element.forEach((key, value) {
-                _outputWhoIs.add([key, value as Object]);
-              });
-            });
-          } else {
-            _outputWhoIs.add([key, value as Object]);
-          }
-        });
+        output.data.forEach((key, value) => _addRows(_outputWhoIs, key, value));
         break;
       case WTFstatus.ERROR:
         _getDataWhoIs = false;
@@ -316,15 +297,15 @@ class WTFisState extends State<WTFis> {
       case WTFstatus.OK:
         _getDataIPWhoIs = true;
         _outputIPWhoIs = [];
-        WTFIPWhoIs IPWhoIsData = WTFIPWhoIs.fromJson(output.data);
         output.data.forEach((key, value) {
-          if (key == 'flag' || key == 'connection' || key == 'timezone') {
+          // e.g. flag, connection, timezone. The values can be texts, numbers, booleans or null
+          if (value is Map<String, dynamic>) {
             _outputIPWhoIs.add([key, '', '']);
-            value.forEach((String key, String value) {
-              _outputIPWhoIs.add(['', key, value]);
+            value.forEach((subKey, subValue) {
+              _outputIPWhoIs.add(['', subKey, subValue?.toString() ?? '']);
             });
           } else {
-            _outputIPWhoIs.add([key, value as Object, '']);
+            _outputIPWhoIs.add([key, value?.toString() ?? '', '']);
           }
         });
         break;

@@ -13,11 +13,6 @@ double calculateDewPoint({
     return log(x) / log(10);
   }
 
-  var mw = 18.016; // Molekulargewicht des Wasserdampfes (kg/kmol)
-  var gk = 8214.3; // universelle Gaskonstante (J/(kmol*K))
-  var t0 = 273.15; // Absolute Temperatur von 0 °C (Kelvin)
-  var tk = tair + t0; // Temperatur in Kelvin
-
   double a = 0;
   double b = 0;
 
@@ -34,9 +29,6 @@ double calculateDewPoint({
 
   // Dampfdruck (hPa)
   double dd = sdd * (rh / 100);
-
-  // Wasserdampfdichte bzw. absolute Feuchte (g/m3)
-  double af = pow(10, 5) * mw / gk * dd / tk;
 
   // v-Parameter
   double v = log10(dd / 6.1078);

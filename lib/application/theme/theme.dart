@@ -1,6 +1,5 @@
 import 'dart:math';
 
-import 'package:gc_wizard/application/_common/gcw_package_info.dart';
 import 'package:gc_wizard/application/theme/theme_colors.dart';
 import 'package:gc_wizard/utils/ui_dependent_utils/color_utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -154,23 +153,5 @@ double maxScreenWidth(BuildContext context) {
 }
 
 String applogoFilename() {
-  const resolution = 128;
-  var logoId = '';
-
-  var pkgInfo = GCWPackageInfo.getInstance();
-  var packageNameParts = pkgInfo.packageName.split('.');
-  if (packageNameParts.length >= 2) {
-    switch (packageNameParts[2]) {
-      case 'gc_wizard_alpha':
-        logoId += '_nightly';
-        break;
-      case 'gc_wizard_gold':
-        logoId += '_gold';
-        break;
-      default:
-        break;
-    }
-  }
-
   return 'assets/logo/circle_border_128_tmz_nightly.png';
 }

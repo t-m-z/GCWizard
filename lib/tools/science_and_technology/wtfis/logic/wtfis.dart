@@ -102,7 +102,7 @@ Future<WTFoutput> WTFgetInformationAsync(GCWAsyncExecuterParameters? jobData) as
       WTFjob.WTFjobDataVt_api_key,
       WTFjob.WTFjobDataPt_api_key,
       WTFjob.WTFjobDataWhois_api_key,
-      WTFjob.WTFjobDataWhois_api_key,
+      WTFjob.WTFjobDataGreynoise_api_key,
       sendAsyncPort: jobData.sendAsyncPort);
 
   jobData.sendAsyncPort?.send(output);
@@ -141,12 +141,6 @@ Future<WTFoutput> getWTFInformation(String address, WTFmode mode, String SHODAN_
 
   final Map<String, String> PT_HEADERS = {
     'Content-Type': 'application/json',
-    //'Accept': 'application/json',
-    //'x-apikey': VT_API_KEY,
-  };
-
-  final Map<String, String> WHOIS_HEADERS = {
-    'Content-Type': 'application/json; charset=UTF-8',
     //'Accept': 'application/json',
     //'x-apikey': VT_API_KEY,
   };

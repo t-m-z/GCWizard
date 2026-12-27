@@ -18,7 +18,6 @@ import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format_constants.dart';
-import 'package:gc_wizard/tools/coords/_common/logic/coordinates.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/default_coord_getter.dart';
 import 'package:gc_wizard/tools/coords/_common/widget/coordinate_text_formatter.dart';
 import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords.dart';
@@ -39,12 +38,9 @@ class FormatConverterW3W extends StatefulWidget {
 }
 
 class FormatConverterW3WState extends State<FormatConverterW3W> {
-  LatLng _currentCoordsLatLng = const LatLng(0.0, 0.0);
-  String _currentCoordsW3W = '';
   W3WResults _currentW3wToCoordinates = W3WRESULTS_EMPTY;
 
   var _currentCoords = defaultBaseCoordinate;
-  List<BaseCoordinate> _currentOutputs = [];
 
   var _currentMode = GCWSwitchPosition.right;
   var _currentOutputFormat = defaultCoordinateFormat;
@@ -190,7 +186,6 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
         onChanged: (CoordinateFormat value) {
           setState(() {
             if (value.type == CoordinateFormatKey.ALL) {
-              _currentOutputs = [];
               _currentAllOutput = const GCWDefaultOutput();
             }
             _currentOutputFormat = value;
@@ -421,7 +416,8 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   }
 
   Widget _buildOutput() {
-    if (_currentOutputFormat.type == CoordinateFormatKey.ALL) {
+    // the output format only applies to W3W => coordinates
+    if (_currentMode == GCWSwitchPosition.right && _currentOutputFormat.type == CoordinateFormatKey.ALL) {
       return _currentAllOutput;
     } else {
       return GCWDefaultOutput(
@@ -506,7 +502,7 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
             formatCoordOutput(
                 LatLng(_currentW3wToCoordinates.coordinates.latitude,
                     _currentW3wToCoordinates.coordinates.longitude),
-                defaultCoordinateFormat,
+                _currentOutputFormat,
                 defaultEllipsoid)
           ],
         ],
@@ -520,40 +516,37 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
       // decrypt - W3W to ???
       if (_currentOutputFormat.type == CoordinateFormatKey.ALL) {
         _currentAllOutput = _calculateAllOutput(context);
-      } else {
-        // encrypt - ??? to W3W
-        _currentOutputs = [
-          buildCoordinate(_currentOutputFormat, _currentCoordsLatLng)
-        ];
       }
     }
   }
 
   Widget _calculateAllOutput(BuildContext context) {
+    if (_currentW3wToCoordinates.statusCode != 200) {
+      return GCWDefaultOutput(child: _outputCoordinatesOrError());
+    }
+
     var ellipsoid = defaultEllipsoid;
+    final coords = _currentW3wToCoordinates.coordinates;
 
-    List<List<String>> children = [];
-    children = _currentCoords.toLatLng() == null
-        ? []
-        : allCoordinateWidgetInfos.map((coordFormat) {
-            var format = CoordinateFormat(coordFormat.type);
-            var name = i18n(context, coordFormat.name,
-                ifTranslationNotExists: coordFormat.name);
-            if (coordFormat is GCWCoordWidgetWithSubtypeInfo) {
-              format = CoordinateFormat(coordFormat.type, coordFormat.subtype);
-              var subtypeWidgetInfo = coordinateWidgetSubtypeInfoByType(
-                  coordFormat, coordFormat.subtype);
-              var subtypeName = i18n(context, subtypeWidgetInfo!.name);
-              if (subtypeName.isNotEmpty) {
-                name += '\n' + subtypeName;
-              }
-            }
+    final children = allCoordinateWidgetInfos.map((coordFormat) {
+      var format = CoordinateFormat(coordFormat.type);
+      var name = i18n(context, coordFormat.name,
+          ifTranslationNotExists: coordFormat.name);
+      if (coordFormat is GCWCoordWidgetWithSubtypeInfo) {
+        format = CoordinateFormat(coordFormat.type, coordFormat.subtype);
+        var subtypeWidgetInfo = coordinateWidgetSubtypeInfoByType(
+            coordFormat, coordFormat.subtype);
+        var subtypeName = i18n(context, subtypeWidgetInfo!.name);
+        if (subtypeName.isNotEmpty) {
+          name += '\n' + subtypeName;
+        }
+      }
 
-            return [
-              name,
-              formatCoordOutput(_currentCoords.toLatLng()!, format, ellipsoid)
-            ];
-          }).toList();
+      return [
+        name,
+        formatCoordOutput(coords, format, ellipsoid)
+      ];
+    }).toList();
     return GCWDefaultOutput(child: GCWColumnedMultilineOutput(data: children));
   }
 
@@ -588,8 +581,6 @@ class FormatConverterW3WState extends State<FormatConverterW3W> {
   }
 
   void _showW3WToCoordinatesResults(W3WResults output) {
-    _currentCoordsLatLng = output.coordinates;
-    _currentCoordsW3W = output.words.toUpperCase();
     _currentW3wToCoordinates = output;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {

@@ -43,7 +43,6 @@ dependencies:
   flutter_map: 8.4.0
   flutter_map_marker_popup: ^8.1.2
   flutter_midi_engine: ^0.3.0
-  fluttermocklocation: ^0.0.5
   flutter_rar: ^0.2.1
   highlight: ^0.7.0
   http: ^1.7.0

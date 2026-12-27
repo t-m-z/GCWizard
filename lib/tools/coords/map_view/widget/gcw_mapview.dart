@@ -9,7 +9,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_popup/flutter_map_marker_popup.dart';
-import 'package:fluttermocklocation/fluttermocklocation.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/navigation/no_animation_material_page_route.dart';
 import 'package:gc_wizard/application/permissions/user_location.dart';
@@ -35,6 +34,7 @@ import 'package:gc_wizard/tools/coords/_common/logic/default_coord_getter.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/ellipsoid.dart';
 import 'package:gc_wizard/tools/coords/_common/logic/gpx_kml_gpx_import.dart';
 import 'package:gc_wizard/tools/coords/_common/widget/gcw_coords_export_dialog.dart';
+import 'package:gc_wizard/tools/coords/map_view/logic/mock_location.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/map_geometries.dart';
 import 'package:gc_wizard/tools/coords/map_view/persistence/mapview_persistence_adapter.dart';
 import 'package:gc_wizard/tools/coords/map_view/widget/mappoint_editor.dart';
@@ -109,12 +109,6 @@ class _GCWMapViewState extends State<GCWMapView> {
   late Length defaultLengthUnitGCWMapView;
   late MapPrecision _currentMapPrecision;
 
-  String _platformVersion = 'Unknown';
-  final _fluttermocklocationPlugin = Fluttermocklocation();
-  bool _timerIsActive = false;
-  late Timer _timer;
-  double _mockLatitude = 0.0;
-  double _mockLongitude = 0.0;
   final double _mockAltitude = Prefs.getInt(PREFERENCE_COORD_MOCK_LOCATION_ALTITUDE).toDouble();
 
   CameraFit _getBounds() {
@@ -136,7 +130,7 @@ class _GCWMapViewState extends State<GCWMapView> {
   void initState() {
     super.initState();
 
-    initPlatformState();
+    mockLocation.addListener(_onMockLocationChanged);
     _popupLayerController.mapController = _mapController;
 
     if (widget.isEditable) _persistanceAdapter = MapViewPersistenceAdapter(widget);
@@ -146,29 +140,12 @@ class _GCWMapViewState extends State<GCWMapView> {
     _currentMapPrecision = getMapPrecision();
   }
 
-  // Platform messages are asynchronous, so we initialize in an async method.
-  Future<void> initPlatformState() async {
-    String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // We also handle the message potentially returning null.
-    try {
-      platformVersion = await _fluttermocklocationPlugin.getPlatformVersion() ?? 'Unknown platform version';
-    } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
-    }
-
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
-    if (!mounted) return;
-
-    setState(() {
-      _platformVersion = platformVersion;
-    });
-  }
+  void _onMockLocationChanged() => setState(() {});
 
   @override
   void dispose() {
+    // the mock location itself continues until it is stopped by the user
+    mockLocation.removeListener(_onMockLocationChanged);
     _cancelLocationSubscription();
 
     super.dispose();
@@ -746,6 +723,13 @@ class _GCWMapViewState extends State<GCWMapView> {
           }));
     }
 
+    if (mockLocation.isActive) {
+      buttons.add(GCWIconButton(
+          backgroundColor: COLOR_MAP_ACTIVATED_ICONBUTTON,
+          customIcon: _createIconButtonIcons(Icons.stop),
+          onPressed: _stopMockLocation));
+    }
+
     return buttons;
   }
 
@@ -1188,35 +1172,10 @@ class _GCWMapViewState extends State<GCWMapView> {
                 : Container(),
             !_isOwnPosition(gcwMarker.mapPoint)
                 ? GCWIconButton(
-                    //icon: _timerIsActive ? Icons.stop : Icons.not_started,
-                    icon: _timerIsActive ? Icons.swap_horizontal_circle : Icons.not_started,
+                    icon: mockLocation.isActive ? Icons.swap_horizontal_circle : Icons.not_started,
                     iconColor: colors.dialogText(),
                     onPressed: () {
-                      _timerIsActive = !_timerIsActive;
-                      if (_timerIsActive) {
-                        _mockLatitude = gcwMarker.mapPoint.point.latitude;
-                        _mockLongitude = gcwMarker.mapPoint.point.longitude;
-                        showSnackBar(
-                            i18n(context, 'coords_map_view_mock_start') +
-                                "\nlat $_mockLatitude,\nlon $_mockLongitude,\nalt $_mockAltitude m",
-                            context);
-                        _timer = Timer.periodic(
-                          const Duration(seconds: 1),
-                          (_timer) {
-                            if (_timerIsActive) {
-                              _updateMockLocation();
-                            }
-                          },
-                        );
-                      } else {
-                        _timerIsActive = true;
-                        _mockLatitude = gcwMarker.mapPoint.point.latitude;
-                        _mockLongitude = gcwMarker.mapPoint.point.longitude;
-                        showSnackBar(
-                            i18n(context, 'coords_map_view_mock_change') +
-                                "\nlat $_mockLatitude,\nlon $_mockLongitude,\nalt $_mockAltitude m",
-                            context);
-                      }
+                      _startMockLocation(gcwMarker.mapPoint.point);
 
                       setState(() {
                         _popupLayerController.hidePopup();
@@ -1260,18 +1219,29 @@ class _GCWMapViewState extends State<GCWMapView> {
         ));
   }
 
-  void _updateMockLocation() {
+  Future<void> _startMockLocation(LatLng position) async {
+    final message = i18n(context, mockLocation.isActive ? 'coords_map_view_mock_change' : 'coords_map_view_mock_start');
+
     try {
-      try {
-        if (_timerIsActive) {
-          Fluttermocklocation().updateMockLocation(_mockLatitude, _mockLongitude, altitude: _mockAltitude);
-        }
-      } catch (e) {
-        showSnackBar("$e. " + i18n(context, 'coords_map_view_mock_error'), context, duration: 15);
-      }
+      await mockLocation.start(position, _mockAltitude);
+      if (!mounted) return;
+      showSnackBar(
+          message + "\nlat ${position.latitude},\nlon ${position.longitude},\nalt $_mockAltitude m", context);
     } catch (e) {
-      showSnackBar("$e. " + i18n(context, 'coords_map_view_mock_invalid'), context, duration: 15);
-      setState(() {});
+      if (!mounted) return;
+      final isNotAllowed = e is PlatformException && e.code == MOCK_LOCATION_NOT_ALLOWED;
+      showSnackBar(isNotAllowed ? i18n(context, 'coords_map_view_mock_error') : '$e', context, duration: 15);
+    }
+  }
+
+  Future<void> _stopMockLocation() async {
+    try {
+      await mockLocation.stop();
+      if (!mounted) return;
+      showSnackBar(i18n(context, 'coords_map_view_mock_stop'), context);
+    } catch (e) {
+      if (!mounted) return;
+      showSnackBar('$e', context, duration: 15);
     }
   }
 
