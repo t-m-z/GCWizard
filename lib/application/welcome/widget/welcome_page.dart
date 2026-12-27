@@ -39,6 +39,12 @@ class _WelcomePageState extends State<WelcomePage> {
                 textAlign: TextAlign.center,
                 style: gcwTextStyle(fontSize: defaultFontSize() + 6),
               ),
+              const SizedBox(height: DEFAULT_DESCRIPTION_MARGIN),
+              Text(
+                i18n(context, 'welcome_subtitle'),
+                textAlign: TextAlign.center,
+                style: gcwTextStyle(fontSize: defaultFontSize() + 3),
+              ),
               const SizedBox(height: _SECTION_SPACE),
               GCWTextDivider(text: i18n(context, 'welcome_profile')),
               _buildProfileSelection(),

@@ -59,7 +59,7 @@ class StartView extends StatelessWidget {
               onPressed: onShowAll,
               child: Text(
                 i18n(context, 'start_showall') + ' ›',
-                style: gcwBoldTextStyle().copyWith(color: themeColors().startAccent()),
+                style: gcwBoldTextStyle().copyWith(color: themeColors().secondary()),
               ),
             ),
         ],
@@ -171,7 +171,7 @@ class _ContinueButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = themeColors().startAccent();
+    final accent = themeColors().secondary();
 
     return Material(
       color: accent.withValues(alpha: 0.12),
