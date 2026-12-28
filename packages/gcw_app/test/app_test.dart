@@ -306,8 +306,8 @@ void main() {
     await pumpApp(tester, size: const Size(1200, 900));
     expect(find.byKey(const ValueKey('nav.menu')), findsOneWidget);
     expect(find.text('Open tools'), findsOneWidget);
-    // Die Liste baut nur Sichtbares; ROT-13 liegt bei 900 px darunter.
-    await tester.enterText(find.byKey(const ValueKey('search')), 'rot');
+    // Die Liste baut nur Sichtbares; ROT-13 liegt weit darunter.
+    await tester.enterText(find.byKey(const ValueKey('search')), 'rot13');
     await tester.pump();
     await openFromList(tester, 'ROT-13');
     expect(find.byKey(const ValueKey('nav.start')), findsOneWidget);

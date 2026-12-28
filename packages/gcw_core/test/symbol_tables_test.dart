@@ -1,6 +1,6 @@
 // Alle Symboltabellen in tools/symbol_tables/ (TEST-011, TOOL-019, TOOL-037)
-// und der Teil des Generators, der sie einsammelt. Eine neue Tabelle ist ohne
-// eine Zeile Testcode abgedeckt.
+// und der Teil des Generators, der sie einsammelt. Eine neue Tabelle braucht
+// nur eine Zeile in `symbol_tables_expected.json`.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -58,22 +58,19 @@ void main() {
     );
   }
 
-  // Anzahl und Pflichtsymbole (TEST-011), abgeglichen mit der alten App.
-  final expected = {
-    'adlam': (80, ['A', 'a', '0', '9']),
-    'angerthas_cirth': (65, ['A', '+H']),
-    'dancing_men_v4': (36, ['A', 'Z', '0']),
-    'notes_restvalues': (80, ['1/2', '3/4']),
-    'tifinagh': (33, ['A', 'ε', 'γ']),
-    'trafficsigns_germany': (335, ['101', '274']),
-    'zamonian': (8, ['0', '7']),
-  };
+  // Anzahl, erstes und letztes Symbol je Tabelle (TEST-011), aus der alten App
+  // ausgelesen. Eine neue Tabelle braucht hier eine Zeile.
   test('Anzahl und Pflichtsymbole', () async {
-    for (final MapEntry(:key, value: (count, codes)) in expected.entries) {
-      final table = await _load(key);
-      expect(table.entries, hasLength(count), reason: key);
-      expect([for (final e in table.entries) e.code], containsAll(codes));
+    final expected = jsonDecode(
+      File('$_root/test/symbol_tables_expected.json').readAsStringSync(),
+    );
+    final actual = <String, Object>{};
+    for (final definition in symbolTableDefinitions) {
+      final key = definition.id.substring(symbolTablePrefix.length);
+      final codes = [for (final e in (await _load(key)).entries) e.code];
+      actual[key] = [codes.length, codes.first, codes.last];
     }
+    expect(actual, expected);
   });
 
   test('Sonderreihenfolge aus hooks.dart', () async {

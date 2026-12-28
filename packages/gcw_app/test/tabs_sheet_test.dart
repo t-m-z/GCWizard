@@ -182,8 +182,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tabs.new')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tabs.picker')), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('tool.divide')).first);
-    await tester.pumpAndSettle();
+    await openFromList(tester, 'Division');
     final counter = find.byKey(const ValueKey('nav.tabs.counter'));
     // Tab angelegt und gezeigt (Leiste im Tool ausgeblendet, Zähler zählt 1).
     expect(find.byKey(const ValueKey('view.divide')), findsOneWidget);

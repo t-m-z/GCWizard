@@ -121,7 +121,8 @@ Future<void> openFromList(WidgetTester tester, String title) async {
   if (row.evaluate().isEmpty) {
     await tester.scrollUntilVisible(
       row,
-      300,
+      500,
+      maxScrolls: 200,
       scrollable: find
           .byWidgetPredicate(
             (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
