@@ -13,8 +13,47 @@ void main() {
         'expectedOutput': CheckDigitOutput(true, '', [''])
       },
       {
+        'number': '3446193138', // ISBN-10, first digit is not 0
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '0306406152', // ISBN-10
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '080442957X', // ISBN-10, check digit X
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '3446193137',
+        'expectedOutput': CheckDigitOutput(false, '3446193138', [
+          '2446193137',
+          '3946193137',
+          '3406193137',
+          '3443193137',
+          '3446393137',
+          '3446173137',
+          '3446196137',
+          '3446193537',
+          '3446193197',
+        ])
+      },
+      {
         'number': '9783446469470',
-        'expectedOutput': CheckDigitOutput(false, '9783446469471', [])
+        'expectedOutput': CheckDigitOutput(false, '9783446469471', [
+          '0783446469470',
+          '9483446469470',
+          '9793446469470',
+          '9780446469470',
+          '9783546469470',
+          '9783416469470',
+          '9783447469470',
+          '9783446169470',
+          '9783446479470',
+          '9783446466470',
+          '9783446469570',
+          '9783446469440',
+        ])
       },
       {
         'number': '9783446469472',
@@ -55,6 +94,14 @@ void main() {
         'number': '978344646947',
         'expectedOutput': '9783446469471'
       },
+      {
+        'number': '344619313',
+        'expectedOutput': '3446193138'
+      },
+      {
+        'number': '080442957',
+        'expectedOutput': '080442957X'
+      },
     ];
 
     for (var elem in _inputsToExpected) {
@@ -69,6 +116,7 @@ void main() {
     List<Map<String, Object?>> _inputsToExpected = [
       {'number': '', 'expectedOutput': ['checkdigits_invalid_length']},
       {'number': '978?44646947?', 'expectedOutput': [
+        '9780446469470',
         '9781446469477',
         '9782446469474',
         '9783446469471',
@@ -78,6 +126,24 @@ void main() {
         '9787446469479',
         '9788446469476',
         '9789446469473',
+      ]},
+      {'number': '344619313?', 'expectedOutput': [
+        '3446193138',
+      ]},
+      {'number': '08?442957?', 'expectedOutput': [
+        '080442957X',
+        '0814429572',
+        '0824429575',
+        '0834429578',
+        '0844429570',
+        '0854429573',
+        '0864429576',
+        '0874429579',
+        '0884429571',
+        '0894429574',
+      ]},
+      {'number': '?80442957X', 'expectedOutput': [
+        '080442957X',
       ]},
     ];
 

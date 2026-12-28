@@ -206,18 +206,11 @@ bool _checkEAN(String number) {
 }
 
 String _calculateEANCheckDigit(String number) {
+  // GS1: the digit next to the check digit has weight 3, then 1 and 3 alternate to the left
   int sum = 0;
   for (int i = 0; i < number.length; i++) {
-    if (i % 2 == 0) {
-      sum = sum + 1 * int.parse(number[i]);
-    } else {
-      sum = sum + 3 * int.parse(number[i]);
-    }
+    var weight = (number.length - i) % 2 == 1 ? 3 : 1;
+    sum = sum + weight * int.parse(number[i]);
   }
-  if (sum >= 100) {
-    sum = sum % 100;
-  }
-  sum = sum % 10;
-  sum = 10 - sum;
-  return sum.toString();
+  return ((10 - sum % 10) % 10).toString();
 }
