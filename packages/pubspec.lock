@@ -341,6 +341,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.1.2"
+  image:
+    dependency: transitive
+    description:
+      name: image
+      sha256: c2ea4b4c72d9d54359278cc843848c9b622fb82d0e596043b7ab6018490d56e5
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.15.1"
   intl:
     dependency: transitive
     description:

@@ -1,0 +1,107 @@
+/// Bilddateien lesen, umformen und als PNG schreiben. Einzige Datei, die das
+/// Paket `image` kennt (Wrapper-Pflicht, Q4).
+library;
+
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:image/image.dart';
+
+import '../../src/files.dart';
+import '../../src/result.dart';
+import '../../src/run_contract.dart';
+
+/// Formate wie in der alten App. Das Paket kann mehr, erkennt manche davon
+/// (z. B. TGA) aber so ungenau, dass auch andere Dateien durchgingen.
+const _formats = {
+  ImageFormat.jpg,
+  ImageFormat.png,
+  ImageFormat.gif,
+  ImageFormat.bmp,
+  ImageFormat.tiff,
+  ImageFormat.webp,
+};
+
+/// Ab dieser Größe zählt Tempo mehr als Dateigröße: Ein Foto mit 12 Megapixeln
+/// ist mit Stufe 1 etwa viermal so schnell gepackt und höchstens ein Fünftel
+/// größer.
+const _fastPixels = 2000000;
+
+/// Liest [file] mit allen Einzelbildern. Die Aufnahmerichtung eines Fotos
+/// (EXIF) ist danach schon angewendet.
+Result<Image> readImage(FileValue file) {
+  if (!_formats.contains(findFormatForData(file.bytes))) {
+    return const Err(AppException('error_file_type'));
+  }
+  final Image? image;
+  try {
+    image = decodeImage(file.bytes);
+  } on Object {
+    // Beschädigte Dateien lösen im Paket verschiedene Fehler aus, auch
+    // `RangeError`.
+    return const Err(AppException('error_image_damaged'));
+  }
+  return image == null
+      ? const Err(AppException('error_image_damaged'))
+      : Ok(image);
+}
+
+/// Spiegelt [image], dann dreht es um [rotate] Grad im Uhrzeigersinn (ein
+/// Vielfaches von 90, also ohne Verlust). [image] selbst kann sich ändern.
+Image flipRotate(
+  Image image, {
+  required bool horizontal,
+  required bool vertical,
+  required int rotate,
+}) {
+  if (horizontal) flipHorizontal(image);
+  if (vertical) flipVertical(image);
+  return rotate == 0 ? image : copyRotate(image, angle: rotate);
+}
+
+/// Schreibt [image] als PNG, Animationen als animiertes PNG. Das dauert bei
+/// großen Bildern am längsten, deshalb kommt [ctx] nach jedem Einzelbild dran.
+Future<FileValue> writePng(Image image, String name, RunContext ctx) async {
+  final level = image.width * image.height > _fastPixels ? 1 : null;
+  if (!_isAnimation(image)) {
+    return _png(name, PngEncoder(level: level).encode(image));
+  }
+  // Ohne Filter bleiben Bilder mit wenigen Farben etwa halb so groß.
+  final palette = image.hasPalette;
+  final encoder = palette
+      ? PngEncoder(level: level, filter: PngFilter.none)
+      : PngEncoder(level: level);
+  encoder
+    ..start(image.numFrames)
+    ..repeat = image.loopCount;
+  for (final (i, frame) in image.frames.indexed) {
+    // Ein PNG speichert die Dauer in 16 Bit. Längere Pausen (über 65 Sekunden)
+    // würden sonst zu zufällig kurzen.
+    frame.frameDuration = min(frame.frameDuration, 0xFFFF);
+    // Jedes Einzelbild darf eine eigene Palette haben, ein PNG nur eine. In
+    // Echtfarben bleibt jede Farbe erhalten.
+    encoder.addFrame(
+      palette
+          ? frame.convert(
+              format: Format.uint8,
+              numChannels: 4,
+              noAnimation: true,
+            )
+          : frame,
+    );
+    ctx.progress(i + 1, image.numFrames);
+    await ctx.checkpoint();
+  }
+  return _png(name, encoder.finish()!);
+}
+
+/// Mehrere gleich große Bilder. Ungleich große (Seiten einer TIFF-Datei) sind
+/// keine Animation; von ihnen schreibt das Paket nur das größte.
+bool _isAnimation(Image image) =>
+    image.hasAnimation &&
+    image.frames.every(
+      (f) => f.width == image.width && f.height == image.height,
+    );
+
+FileValue _png(String name, Uint8List bytes) =>
+    FileValue(name, bytes, mime: 'image/png');

@@ -167,8 +167,9 @@ void main() {
         ...dependencyViolations(
           'gcw_core/pubspec.yaml',
           yaml('gcw_core'),
-          // Bild-ZIPs der Symboltabellen (ADR-0011), Akzente, QR-Codes (NAV-032)
-          {'archive', 'diacritic', 'qr'},
+          // Bild-ZIPs der Symboltabellen (ADR-0011), Akzente, Bilddateien
+          // (ADR-0011), QR-Codes (NAV-032)
+          {'archive', 'diacritic', 'image', 'qr'},
           {},
         ),
         ...dependencyViolations('gcw_server/pubspec.yaml', yaml('gcw_server'), {

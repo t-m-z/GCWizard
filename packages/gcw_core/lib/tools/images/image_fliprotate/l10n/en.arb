@@ -1,0 +1,12 @@
+{
+  "tool.image_fliprotate": "Flip and Rotate",
+  "image_fliprotate.file": "Image",
+  "image_fliprotate.horizontal": "Flip horizontally",
+  "image_fliprotate.vertical": "Flip vertically",
+  "image_fliprotate.rotate": "Then rotate",
+  "image_fliprotate.rotate_0": "Do not rotate",
+  "image_fliprotate.rotate_90": "90° clockwise",
+  "image_fliprotate.rotate_180": "180°",
+  "image_fliprotate.rotate_270": "90° counterclockwise",
+  "image_fliprotate.keywords": "flip mirror reverse horizontally vertically rotate rotations pictures images paintings files"
+}

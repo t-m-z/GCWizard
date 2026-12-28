@@ -266,6 +266,7 @@
   "error_file_gone": "The file is no longer available. Please choose it again.",
   "error_file_type": "This file type is not accepted here.",
   "error_file_too_large": "The file is too large.",
+  "error_image_damaged": "The image is damaged or stored in a variant that cannot be read here.",
   "result.map": "Map",
   "map.open": "Open in map",
   "map.close": "Close map",
