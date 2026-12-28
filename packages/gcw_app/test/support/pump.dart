@@ -114,6 +114,28 @@ Future<void> pumpTool(
   await tester.pumpAndSettle();
 }
 
+/// Öffnet ein Tool aus der gezeigten Liste. Rollt erst hin: Die Liste baut nur
+/// sichtbare Zeilen, und mit jedem neuen Tool rutschen die anderen nach unten.
+Future<void> openFromList(WidgetTester tester, String title) async {
+  final row = find.text(title);
+  if (row.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      row,
+      300,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
+    );
+  }
+  // Gebaut heißt noch nicht sichtbar: Die Zeile kann unter der Leiste liegen.
+  await tester.ensureVisible(row.first);
+  await tester.pumpAndSettle();
+  await tester.tap(row.first);
+  await tester.pumpAndSettle();
+}
+
 /// Text in ein Feld schreiben (Schlüssel `field.<id>`).
 Future<void> enter(WidgetTester tester, String fieldId, String text) =>
     tester.enterText(find.byKey(ValueKey('field:$fieldId')), text);

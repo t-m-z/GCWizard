@@ -13,6 +13,7 @@
 /// | `tools/**/l10n/en.arb`, `l10n/common_en.arb`  | `texts.g.dart`, `texts_<locale>.g.dart` |
 /// | `l10n/app_<locale>.arb` (Crowdin)             | `texts_<locale>.g.dart`              |
 /// | `tools/**/contrib/<punkt>.dart`               | `<punkt>_registry.g.dart` je Punkt   |
+/// | `tools/symbol_tables/*/` (TOOL-037)           | `symbol_tables.g.dart`               |
 /// | `../gcw_app/lib/tools/*/*/{view,painter}.dart`| `../gcw_app/lib/tools/generated/custom_views.g.dart` (deferred, ADR-0051) |
 ///
 /// Warum getrennte Dateien? Jede Datei hat **eine** Rolle. Die App lädt beim
@@ -85,11 +86,35 @@ void main(List<String> args) {
     }
   }
 
+  // 1b. Symboltabellen: Ordner mit Daten, kein `run.dart` (TOOL-037) --------
+  final tables = <SymbolTableFolder>[];
+  for (final MapEntry(key: key, value: files) in _symbolTableFiles().entries) {
+    final config = File('$_symbolTablesRoot/$key/assets/config.file');
+    final arb = File('$_symbolTablesRoot/$key/l10n/en.arb');
+    final problems = symbolTableProblems(
+      key,
+      files,
+      texts: arb.existsSync() ? _readArb(arb.path).keys.toSet() : const {},
+    );
+    if (problems.isNotEmpty) _fail(problems.join('\n'));
+    if (!ids.add('symboltables_$key')) _fail('doppelte Tool-ID für $key');
+    tables.add((
+      key: key,
+      archive: _imageArchives(files).single,
+      hasHooks: files.contains('hooks.dart'),
+      config: config.existsSync()
+          ? jsonDecode(config.readAsStringSync()) as Map<String, Object?>
+          : const {},
+    ));
+  }
+  outputs['lib/symbol_tables.g.dart'] = renderSymbolTables(tables);
+
   final definitions = StringBuffer()
     ..writeln(_header)
     ..writeln('// Nur Daten beim Start; jedes Tool-Modul ist ein eigener')
     ..writeln('// `deferred`-Import und wird erst beim Öffnen geladen (P4).')
-    ..writeln("import 'src/tool.dart';");
+    ..writeln("import 'src/tool.dart';")
+    ..writeln("import 'symbol_tables.g.dart';");
   for (var i = 0; i < runs.length; i++) {
     definitions
       ..writeln("import '${_rel(_definitionPath(runs[i]))}' as s$i;")
@@ -103,6 +128,7 @@ void main(List<String> args) {
     definitions.writeln('  s$i.${_definitionName(runs[i])},');
   }
   definitions
+    ..writeln('  ...symbolTableDefinitions,')
     ..writeln('];')
     ..writeln()
     ..writeln('/// Lädt genau ein Tool-Modul und liefert seinen Eintrag.')
@@ -116,6 +142,9 @@ void main(List<String> args) {
   }
   definitions
     ..writeln('  }')
+    ..writeln(
+      '  if (await loadSymbolTable(id) case final entry?) return entry;',
+    )
     ..writeln('  throw UnknownToolException(id);')
     ..writeln('}');
   outputs['lib/tool_summaries.g.dart'] = definitions.toString();
@@ -314,9 +343,116 @@ void main(List<String> args) {
   }
   stdout.writeln(
     '${check ? 'check-ok' : 'generiert'}: ${runs.length} Tools, '
+    '${tables.length} Symboltabellen, '
     '${english.length} Texte in ${catalogs.length} Sprachen, '
     'Erweiterungen ${counts.entries.map((e) => '${e.key}=${e.value}').join(', ')}',
   );
+}
+
+const _symbolTablesRoot = 'lib/tools/symbol_tables';
+
+/// Dateien je Tabellen-Ordner, relativ zum Ordner. `_common` ist keiner.
+Map<String, Set<String>> _symbolTableFiles() {
+  final tables = <String, Set<String>>{};
+  for (final path in _files(_symbolTablesRoot, (_) => true)) {
+    final parts = path.substring(_symbolTablesRoot.length + 1).split('/');
+    if (parts.first == '_common') continue;
+    (tables[parts.first] ??= {}).add(parts.skip(1).join('/'));
+  }
+  return tables;
+}
+
+/// Eine Symboltabelle, wie der Generator sie einträgt.
+typedef SymbolTableFolder = ({
+  String key,
+  String archive,
+  bool hasHooks,
+  Map<String, Object?> config,
+});
+
+/// Bild-ZIPs eines Ordners ohne das zweite ZIP der Sonderverschlüsselung.
+List<String> _imageArchives(Set<String> files) => [
+  for (final f in files)
+    if (f.startsWith('assets/') &&
+        f.endsWith('.zip') &&
+        !f.endsWith('_encryption.zip'))
+      f.substring('assets/'.length),
+];
+
+/// Prüft einen Tabellen-Ordner (TOOL-019). Leere Liste = in Ordnung.
+List<String> symbolTableProblems(
+  String key,
+  Set<String> files, {
+  required Set<String> texts,
+}) {
+  final where = '$_symbolTablesRoot/$key';
+  final id = 'symboltables_$key';
+  final archives = _imageArchives(files).length;
+  return [
+    if (!RegExp(r'^[a-z][a-z0-9]*(_[a-z0-9]+)*$').hasMatch(key))
+      '$where: Ordnername nicht snake_case (ARCH-026)',
+    if (archives != 1)
+      '$where: genau ein Bild-ZIP erwartet, gefunden $archives',
+    if (!files.contains('assets/logo.png')) '$where: assets/logo.png fehlt',
+    for (final text in ['$id.title', '$id.keywords'])
+      if (!texts.contains(text)) '$where/l10n/en.arb: Schlüssel $text fehlt',
+    for (final file in ['definition.dart', 'run.dart'])
+      if (files.contains(file)) '$where: $file gehört nicht hierher (TOOL-037)',
+  ];
+}
+
+/// Erzeugt `symbol_tables.g.dart` (Inhalt vor dem Formatieren).
+String renderSymbolTables(List<SymbolTableFolder> tables) {
+  // JSON-Text ist gültiger Dart-Quelltext, nur `$` ist in Dart besonders.
+  String literal(Object? value) => jsonEncode(value).replaceAll(r'$', r'\$');
+  final b = StringBuffer()
+    ..writeln(_header)
+    ..writeln('// Symboltabellen aus tools/symbol_tables/<key>/ (TOOL-037).')
+    ..writeln("import 'src/symbol_table_tool.dart';")
+    ..writeln("import 'src/tool.dart';");
+  for (final (i, t) in tables.indexed) {
+    if (!t.hasHooks) continue;
+    b.writeln(
+      "import 'tools/symbol_tables/${t.key}/hooks.dart' deferred as h$i;",
+    );
+  }
+  b
+    ..writeln()
+    ..writeln('/// Definitionen aller Symboltabellen, nach Ordnername.')
+    ..writeln('final List<ToolDefinition> symbolTableDefinitions = [');
+  for (final t in tables) {
+    b.writeln(
+      '  symbolTableDefinition(${literal(t.key)}, '
+      'archive: ${literal(t.archive)}'
+      '${t.config.isEmpty ? '' : ', config: const ${literal(t.config)}'}),',
+    );
+  }
+  b
+    ..writeln('];')
+    ..writeln()
+    ..writeln(
+      '/// Eintrag zu einer Tool-ID; `null`, wenn es keine Tabelle ist.',
+    )
+    ..writeln('Future<ToolEntry?> loadSymbolTable(String id) async {')
+    ..writeln('  for (final definition in symbolTableDefinitions) {')
+    ..writeln('    if (definition.id != id) continue;')
+    ..writeln('    switch (id) {');
+  for (final (i, t) in tables.indexed) {
+    if (!t.hasHooks) continue;
+    b
+      ..writeln("      case 'symboltables_${t.key}':")
+      ..writeln('        await h$i.loadLibrary();')
+      ..writeln(
+        '        return ToolEntry(SymbolTableTool(definition, h$i.symbolTableHooks));',
+      );
+  }
+  b
+    ..writeln('    }')
+    ..writeln('    return ToolEntry(SymbolTableTool(definition));')
+    ..writeln('  }')
+    ..writeln('  return null;')
+    ..writeln('}');
+  return b.toString();
 }
 
 /// Ziel-IDs aus opensTools: [...] einer Definition (leer, wenn nicht gesetzt).

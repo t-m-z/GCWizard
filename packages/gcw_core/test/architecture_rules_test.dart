@@ -224,6 +224,7 @@ void main() {
         'crypto/loose.dart',
         'crypto/_common/definition.dart',
         'Crypto/y/definition.dart',
+        'symbol_tables/z/run.dart',
       ]);
       final text = v.map((e) => e.toString()).join('\n');
       expect(text, contains('Pflichtdatei fehlt: model.dart'));
@@ -232,6 +233,8 @@ void main() {
       expect(text, contains('direkt in der Kategorie'));
       expect(text, contains('`_common` ist kein Tool'));
       expect(text, contains('nicht snake_case'));
+      expect(text, contains('Pflichtdatei fehlt: assets/logo.png'));
+      expect(text, contains('Symboltabelle ohne `run.dart` erwartet'));
       expect(v.every((e) => e.rule == 'ARCH-020'), isTrue);
     });
     test('Selbsttest: id und category müssen zum Ordner passen', () {

@@ -22,5 +22,12 @@ dev_dependencies:
 # BEGIN GENERATED ASSETS
 flutter:
   assets:
+    - lib/tools/symbol_tables/adlam/assets/
+    - lib/tools/symbol_tables/angerthas_cirth/assets/
+    - lib/tools/symbol_tables/dancing_men_v4/assets/
+    - lib/tools/symbol_tables/notes_restvalues/assets/
+    - lib/tools/symbol_tables/tifinagh/assets/
+    - lib/tools/symbol_tables/trafficsigns_germany/assets/
+    - lib/tools/symbol_tables/zamonian/assets/
     - lib/tools/symbols/flag_lookup/assets/
 # END GENERATED ASSETS

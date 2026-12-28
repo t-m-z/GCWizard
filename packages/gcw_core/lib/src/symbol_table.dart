@@ -11,8 +11,10 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
+import 'assets.dart';
 import 'common_symbols.dart';
 import 'symbols.dart';
+import 'tool.dart';
 
 /// Inhalt von `config.file`. Jeder Schlüssel darf fehlen; ein Wert vom falschen
 /// Typ zählt als nicht gesetzt.
@@ -172,4 +174,58 @@ List<SymbolEntry?> matchSymbols(
     start += found == null ? 1 : length;
   }
   return result;
+}
+
+/// Eine geladene Tabelle: Einträge in Anzeigereihenfolge und ihre Bilder.
+final class SymbolTable {
+  final List<SymbolEntry> entries;
+
+  /// `SymbolEntry.image` → Bilddaten. Leer bei einer Tabelle ohne Bilder.
+  final Map<String, Uint8List> images;
+
+  final SymbolTableBody _body;
+  final SymbolTableHooks? _hooks;
+
+  const SymbolTable._(this.entries, this.images, this._body, this._hooks);
+
+  /// Lädt die Tabelle von [body]. [tableKey] ist der Ordnername, [text]
+  /// liefert übersetzte Codes. Fehlt die Datei oder ist sie kaputt, wirft der
+  /// Aufruf; die Oberfläche entscheidet, was sie dann zeigt.
+  static Future<SymbolTable> load(
+    SymbolTableBody body,
+    AssetSource assets, {
+    required String tableKey,
+    required String Function(String key) text,
+    SymbolTableHooks? hooks,
+  }) async {
+    if (!body.tablePath.endsWith('.zip')) {
+      final json = await assets.loadString(body.tablePath);
+      final entries = sortSymbols(
+        parseSymbolTable(json),
+        body.config,
+        hooks: hooks,
+      );
+      return SymbolTable._(entries, const {}, body, hooks);
+    }
+    final images = readSymbolImages(await assets.loadBytes(body.tablePath));
+    final entries = buildSymbolTable(
+      tableKey: tableKey,
+      files: images.keys,
+      config: SymbolTableConfig.fromMap(body.config),
+      text: text,
+      sortHook: hooks?.sortHook,
+    );
+    return SymbolTable._(entries, images, body, hooks);
+  }
+
+  /// Die Symbole zu [text]. Bei Bildern steht `null` für ein Zeichen ohne
+  /// Symbol; Tabellen ohne Bilder und Haken lassen es aus.
+  List<SymbolEntry?> encode(String text) =>
+      images.isEmpty || _hooks?.encodeHook != null
+      ? encodeSymbols(text, entries, _body.config, hooks: _hooks)
+      : matchSymbols(
+          text,
+          entries,
+          caseSensitive: SymbolTableConfig.fromMap(_body.config).caseSensitive,
+        );
 }

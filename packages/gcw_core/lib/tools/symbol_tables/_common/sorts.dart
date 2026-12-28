@@ -1,7 +1,6 @@
 /// Sonderreihenfolgen einiger Symboltabellen (`sortHook`, BODY-010).
 ///
-/// Die `hooks.dart` der betroffenen Tabellen nutzt sie, sobald die Tabellen in
-/// den Neubau kommen.
+/// Die `hooks.dart` der betroffenen Tabellen nutzt sie.
 library;
 
 import '../../../src/symbols.dart';

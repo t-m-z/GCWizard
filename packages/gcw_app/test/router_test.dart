@@ -81,7 +81,7 @@ void main() {
     expect(locationOf(tester), '/');
     await _tap(tester, find.text('Tools').last);
     expect(locationOf(tester), '/tools');
-    await _tap(tester, find.text('ROT-13').first);
+    await openFromList(tester, 'ROT-13');
     expect(locationOf(tester), '/tool/rotation_rot13');
     await _tap(tester, find.byTooltip('Copy to new tab'));
     expect(
@@ -94,7 +94,7 @@ void main() {
 
   testWidgets('Zurück im Browser: Tab behält seine Eingabe', (tester) async {
     await pumpApp(tester);
-    await _tap(tester, find.text('ROT-13').first);
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await _tap(tester, find.byTooltip('Copy to new tab'));
     final tab = locationOf(tester);
@@ -116,7 +116,7 @@ void main() {
 
   testWidgets('Einstellungen aus einem Tool: Eingabe bleibt', (tester) async {
     await pumpApp(tester);
-    await _tap(tester, find.text('ROT-13').first);
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await tester.pumpAndSettle();
     await _tap(tester, find.byTooltip('Menu'));

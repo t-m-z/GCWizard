@@ -49,7 +49,30 @@ void main() {
     );
     final ids = toolEntries.map((entry) => entry.id).toList();
     expect(ids.toSet().length, ids.length, reason: 'IDs müssen eindeutig sein');
-    expect(toolDefinitions.map((d) => d.id).toList(), ids);
+    expect(toolDefinitions.map((d) => d.id).toList(), [
+      ...ids,
+      ...symbolTableDefinitions.map((d) => d.id),
+    ]);
+  });
+
+  test('jeder Symboltabellen-Ordner ist ein Tool ohne run.dart (TOOL-037)', () {
+    final folders =
+        Directory('${lib.path}/tools/symbol_tables')
+            .listSync()
+            .whereType<Directory>()
+            .map((d) => d.path.replaceAll(r'\', '/').split('/').last)
+            .where((name) => name != '_common')
+            .toList()
+          ..sort();
+    expect(folders, isNotEmpty);
+    expect(symbolTableDefinitions.map((d) => d.id), [
+      for (final name in folders) 'symboltables_$name',
+    ]);
+    for (final d in symbolTableDefinitions) {
+      expect(d.category, 'symbolTables');
+      expect(d.server, ServerExposure.omitted);
+      expect(d.body, isA<SymbolTableBody>());
+    }
   });
 
   test('Aliase sind eindeutig und gültig (TOOL-003)', () {

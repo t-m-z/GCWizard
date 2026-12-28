@@ -27,11 +27,6 @@ final class _RecordingSink implements ReportSink {
   Future<void> send(ErrorReport report) async => sent.add(report);
 }
 
-Future<void> _open(WidgetTester tester, String title) async {
-  await tester.tap(find.text(title).first);
-  await tester.pumpAndSettle();
-}
-
 void main() {
   test('loadTool meldet unbekannte ID', () async {
     await expectLater(
@@ -53,7 +48,7 @@ void main() {
     }
     expect(find.byKey(const ValueKey('nav.tabs.counter')), findsOneWidget);
 
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     expect(find.byType(NavigationBar), findsNothing); // APP-8
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -76,7 +71,7 @@ void main() {
 
   testWidgets('Öffnen ohne Tab, Kopie erzeugt einen Tab (U3)', (tester) async {
     await pumpApp(tester);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await tester.tap(find.byTooltip('Copy to new tab'));
     await tester.pumpAndSettle();
@@ -92,7 +87,7 @@ void main() {
 
   testWidgets('Tabs-Sheet: wechseln und schließen', (tester) async {
     await pumpApp(tester);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await tester.tap(find.byTooltip('Copy to new tab'));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
@@ -113,7 +108,7 @@ void main() {
 
   testWidgets('Tab überlebt einen Neustart', (tester) async {
     final services = await pumpApp(tester);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await tester.tap(find.byTooltip('Copy to new tab'));
     await tester.pumpAndSettle();
@@ -154,7 +149,7 @@ void main() {
     tester,
   ) async {
     final services = await pumpApp(tester);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'A');
     await tester.tap(find.byTooltip('Copy to new tab')); // Vorschau → Tab 1
     await tester.pumpAndSettle();
@@ -173,7 +168,7 @@ void main() {
 
   testWidgets('Favorit setzen erscheint unter Favoriten', (tester) async {
     await pumpApp(tester);
-    await _open(tester, 'Division');
+    await openFromList(tester, 'Division');
     await tester.tap(find.byKey(const ValueKey('favorite')));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
@@ -192,13 +187,13 @@ void main() {
       'coords_dmm',
     );
     await pumpApp(tester, services: services);
-    await _open(tester, 'Coordinate format');
+    await openFromList(tester, 'Coordinate format');
     expect(find.byKey(const ValueKey('field:input.latDeg')), findsOneWidget);
   });
 
   testWidgets('Verlauf speichert und öffnet den Stand erneut', (tester) async {
     await pumpApp(tester);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await run(tester);
     // Erst beim Schließen wird gespeichert (STATE-015).
@@ -230,7 +225,7 @@ void main() {
     await pumpApp(tester);
     expect(find.byKey(const ValueKey('gcw_grouped_list')), findsOneWidget);
     expect(find.byKey(const ValueKey('gcw_grouped_list.letter.R')), findsOne);
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     await enter(tester, 'input', 'Hello');
     await run(tester);
     await tester.tap(find.byIcon(Icons.close)); // speichert Nutzung
@@ -314,7 +309,7 @@ void main() {
     // Die Liste baut nur Sichtbares; ROT-13 liegt bei 900 px darunter.
     await tester.enterText(find.byKey(const ValueKey('search')), 'rot');
     await tester.pump();
-    await _open(tester, 'ROT-13');
+    await openFromList(tester, 'ROT-13');
     expect(find.byKey(const ValueKey('nav.start')), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
   });

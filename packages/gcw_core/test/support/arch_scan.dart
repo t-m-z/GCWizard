@@ -447,8 +447,10 @@ Map<String, Set<String>> importGraph(Map<String, String> sources) {
 final snakeCase = RegExp(r'^[a-z][a-z0-9]*(_[a-z0-9]+)*$');
 
 /// ARCH-020: Tool-Ordner-Vertrag. `files` sind Pfade relativ zu `lib/tools/`.
+/// Eine Symboltabelle ist ein Ordner mit Daten ohne `run.dart` (TOOL-019/037).
 List<Violation> toolFolderViolations(Iterable<String> files) {
   const required = ['definition.dart', 'model.dart', 'run.dart', 'l10n/en.arb'];
+  const requiredForTable = ['l10n/en.arb', 'assets/logo.png'];
   const optionalDirs = {'l10n', 'assets', 'contrib', 'logic'};
   final byTool = <String, Set<String>>{};
   final out = <Violation>[];
@@ -490,7 +492,13 @@ List<Violation> toolFolderViolations(Iterable<String> files) {
       }
       continue;
     }
-    for (final name in required) {
+    final isTable = names[0] == 'symbol_tables';
+    if (isTable && entry.value.contains('run.dart')) {
+      out.add(
+        Violation('ARCH-020', path, 'Symboltabelle ohne `run.dart` erwartet'),
+      );
+    }
+    for (final name in isTable ? requiredForTable : required) {
       if (!entry.value.contains(name)) {
         out.add(Violation('ARCH-020', path, 'Pflichtdatei fehlt: $name'));
       }
