@@ -26,6 +26,9 @@ class FrameData extends ChangeNotifier {
 
   List<HistoryEntry> history = const [];
   Map<String, DateTime> lastUsed = const {};
+
+  /// Wie oft je Tool-ID benutzt („Häufig benutzt“).
+  Map<String, int> usageCounts = const {};
   String coordinateFormat = coordinateFormats.first.key;
   RetentionSettings retention = const RetentionSettings();
   bool _disposed = false;
@@ -42,6 +45,7 @@ class FrameData extends ChangeNotifier {
         });
       }),
       _services.usage.lastUsed().then((v) => _update(() => lastUsed = v)),
+      _services.usage.load().then((v) => _update(() => usageCounts = v)),
       _services.storage.readString(_coordinateKey).then((stored) {
         // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
         if (stored != null && coordinateFormatByKey(stored) != null) {
@@ -63,11 +67,12 @@ class FrameData extends ChangeNotifier {
 
   Future<void> addHistory(HistoryEntry entry) async {
     await _services.history.add(entry); // schreibt nur Satz + Index (STATE-047)
-    await _services.usage.increment(entry.toolId);
+    final counts = await _services.usage.increment(entry.toolId);
     final times = await _services.usage.lastUsed();
     _update(() {
       history = [entry, ...history.where((e) => e.id != entry.id)];
       lastUsed = times;
+      usageCounts = counts;
     });
   }
 
@@ -78,7 +83,10 @@ class FrameData extends ChangeNotifier {
 
   Future<void> clearUsage() async {
     await _services.usage.clear();
-    _update(() => lastUsed = const {});
+    _update(() {
+      lastUsed = const {};
+      usageCounts = const {};
+    });
   }
 
   Future<void> setCoordinateFormat(String key) async {

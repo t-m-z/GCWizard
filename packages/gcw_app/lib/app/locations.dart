@@ -11,11 +11,13 @@ import '../src/deeplink.dart';
 abstract final class AppLocations {
   static const start = '/';
   static const tools = '/tools';
+  static const allTools = '/tools/all';
+  static const welcome = '/welcome';
   static const favorites = '/favorites';
   static const settings = '/settings';
   static const notFound = '/404';
 
-  static const _pages = {'tools', 'favorites', 'settings', '404'};
+  static const _pages = {'tools', 'favorites', 'settings', 'welcome', '404'};
 }
 
 /// Startadresse, die der Router übernehmen soll, sonst `null` (dann gilt die
@@ -35,6 +37,8 @@ String? redirectOf(List<ToolDefinition> tools, Uri uri) {
   final path = uri.pathSegments.where((s) => s.isNotEmpty).toList();
   switch (path) {
     case []:
+      return null;
+    case ['tools', 'all']:
       return null;
     case ['tool', final id]:
       return _toolRedirect(tools, uri, id);

@@ -29,16 +29,18 @@ import 'package:gcw_core/gcw_core.dart';
 import 'src/tokens.dart';
 
 import 'app/locations.dart';
+import 'src/all_tools_page.dart';
 import 'src/app_scope.dart';
 import 'src/deeplink.dart';
 import 'src/destination_pages.dart';
 import 'src/frame_data.dart';
 import 'src/history.dart';
 import 'src/history_page.dart';
-import 'src/home_page.dart';
 import 'src/l10n.dart';
 import 'src/not_found_page.dart';
+import 'src/profile.dart';
 import 'src/services.dart';
+import 'src/start_page.dart';
 import 'src/tabs_controller.dart';
 import 'src/tabs_sheet.dart';
 import 'src/tool_page.dart';
@@ -95,6 +97,9 @@ class _TabHostState extends State<TabHost> {
   /// Adresse der Seite unter dem Tool: ein Ziel, eine Gruppe oder `/404`.
   String _root = AppLocations.start;
 
+  /// Sortierung, mit der „Alle Tools“ öffnet (ui:APP-86).
+  ToolSort _allSort = ToolSort.alphabetical;
+
   bool _applying = true;
   int _turn = 0;
 
@@ -107,6 +112,8 @@ class _TabHostState extends State<TabHost> {
     if (parseToolLink(widget.location) == null) _root = widget.location.path;
     _tabs = TabsController(_services)..addListener(_changed);
     _services.favorites.addListener(_rebuild);
+    _services.profile.addListener(_rebuild);
+    _services.profile.ready;
     _data.addListener(_rebuild);
     _services.favorites.load();
     _start();
@@ -140,6 +147,7 @@ class _TabHostState extends State<TabHost> {
       ..removeListener(_changed)
       ..dispose();
     _services.favorites.removeListener(_rebuild);
+    _services.profile.removeListener(_rebuild);
     _data.removeListener(_rebuild);
     super.dispose();
   }
@@ -340,7 +348,7 @@ class _TabHostState extends State<TabHost> {
   void _back() {
     final tab = _currentTab;
     if (tab != null && _tabs.pop(tab.id)) return;
-    if (tab == null) return _goRoot(AppLocations.tools); // Gruppe (APP-20)
+    if (tab == null) return _goRoot(AppLocations.tools); // APP-20
     _tabs.leaveTool();
   }
 
@@ -371,6 +379,22 @@ class _TabHostState extends State<TabHost> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // Nur in „Neu hier“; zurück geht es über die Einstellungen
+              // (ui:APP-157/158).
+              ListenableBuilder(
+                listenable: _services.profile,
+                builder: (_, _) => _services.profile.profile == Profile.expert
+                    ? const SizedBox.shrink()
+                    : SwitchListTile(
+                        key: const ValueKey('menu.expert'),
+                        secondary: const Icon(Icons.speed),
+                        title: Text(tr(locale, 'menu.expert')),
+                        subtitle: Text(tr(locale, 'menu.expert_hint')),
+                        value: false,
+                        onChanged: (_) =>
+                            _services.profile.setProfile(Profile.expert),
+                      ),
+              ),
               ListTile(
                 leading: const Icon(Icons.settings_outlined),
                 title: Text(tr(locale, 'settings')),
@@ -415,7 +439,7 @@ class _TabHostState extends State<TabHost> {
     AppLocations.start => AppDestination.start,
     AppLocations.favorites => AppDestination.favorites,
     AppLocations.notFound => null,
-    _ => AppDestination.tools, // `/tools` und `/group/<id>`
+    _ => AppDestination.tools, // `/tools`, `/tools/all` und `/group/<id>`
   };
 
   String? get _group => _root.startsWith('/group/')
@@ -424,11 +448,26 @@ class _TabHostState extends State<TabHost> {
 
   /// Die Seite unter dem Tool.
   Widget _rootPage() => switch (_root) {
-    AppLocations.start => HomePage(
+    AppLocations.start => StartPage(
+      tools: _services.tools,
+      profile: _services.profile.profile,
+      onOpen: _open,
+      onAllTools: ({required recentFirst}) {
+        _allSort = recentFirst ? ToolSort.recent : ToolSort.alphabetical;
+        _goRoot(AppLocations.allTools);
+      },
+      onFavorites: () => _go(AppDestination.favorites),
+      infoOf: _infoOf,
+      lastUsed: _data.lastUsed,
+      usageCounts: _data.usageCounts,
+      favoriteIds: _services.favorites.ids,
+    ),
+    AppLocations.allTools => AllToolsPage(
       onOpen: _open,
       tools: _services.tools,
       lastUsed: _data.lastUsed,
       infoOf: _infoOf,
+      sort: _allSort,
     ),
     AppLocations.favorites => FavoritesPage(
       tools: _services.tools,
@@ -518,13 +557,15 @@ class _TabHostState extends State<TabHost> {
       ],
     );
 
-    final inGroup = !inTool && _group != null;
+    // Seiten unter „Tools“ haben einen Zurück-Pfeil dorthin (APP-20).
+    final belowTools =
+        !inTool && (_group != null || _root == AppLocations.allTools);
     final canPop = (_currentTab?.depth ?? 1) > 1;
     final menuBelow = compact && widget.menuInBar;
     // `PopScope`: Systemzurück im Tool poppt den Stapel oder verlässt das Tool,
     // statt die App zu beenden (NAV-025).
     return PopScope(
-      canPop: !inTool && !inGroup,
+      canPop: !inTool && !belowTools,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -532,7 +573,7 @@ class _TabHostState extends State<TabHost> {
         appBar: AppBar(
           // Im Tool auf compact: Zurück zum Ziel, von dem aus geöffnet wurde (APP-19).
           // Bei einem Stapel (ADR-0048) auf jeder Fenstergröße: eine Ebene zurück.
-          leading: (compact && inTool) || canPop || inGroup
+          leading: (compact && inTool) || canPop || belowTools
               ? BackButton(onPressed: _back)
               : null,
           title: Text(tr(locale, 'app.title')),

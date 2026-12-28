@@ -35,6 +35,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/logo/logo.png
   # UI-Spec THM-42/43: Schriften werden mitgeliefert (kein CDN, keine
   # Systemschrift). Kopiert aus dem Bestand (lib/application/_common/assets/fonts),
   # Lizenz SIL OFL 1.1. Noto Sans liegt im Bestand nur als Regular vor; Fett

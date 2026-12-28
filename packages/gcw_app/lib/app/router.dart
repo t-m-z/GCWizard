@@ -15,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import '../src/frame_data.dart';
 import '../src/services.dart';
 import '../src/settings_page.dart';
+import '../src/welcome_page.dart';
 import '../tab_host.dart';
 import 'locations.dart';
 
@@ -51,7 +52,16 @@ final class AppRouter {
       navigatorKey: navigatorKey,
       initialLocation: startLocation,
       overridePlatformDefaultLocation: startLocation != null,
-      redirect: (_, state) => redirectOf(services.tools, state.uri),
+      redirect: (_, state) async {
+        final target = redirectOf(services.tools, state.uri);
+        if (target != null || '${state.uri}' != AppLocations.start) {
+          return target;
+        }
+        // Erststart (ui:APP-23): nur `/` ohne Parameter. Links auf Tools gehen
+        // direkt zum Tool (ui:APP-24).
+        await services.profile.ready;
+        return services.profile.needsWelcome ? AppLocations.welcome : null;
+      },
       onException: (_, _, router) => router.go(AppLocations.notFound),
       routes: [
         GoRoute(
@@ -60,12 +70,23 @@ final class AppRouter {
           routes: [
             GoRoute(
               path: 'settings',
-              builder: (_, _) => SettingsPage(data: data),
+              builder: (_, _) =>
+                  SettingsPage(data: data, profile: services.profile),
             ),
           ],
         ),
+        GoRoute(
+          path: AppLocations.welcome,
+          builder: (context, _) => WelcomePage(
+            profile: services.profile,
+            // Kein Eintrag im Browserverlauf: Zurück führt nicht wieder hierher.
+            onDone: () =>
+                Router.neglect(context, () => _router.go(AppLocations.start)),
+          ),
+        ),
         for (final path in [
           AppLocations.tools,
+          AppLocations.allTools,
           AppLocations.favorites,
           AppLocations.notFound,
           '/group/:id',

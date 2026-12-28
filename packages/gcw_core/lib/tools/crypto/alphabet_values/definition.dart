@@ -7,6 +7,10 @@ import '../../../src/tool.dart';
 
 const alphabetValuesDefinition = ToolDefinition(
   id: 'alphabet_values',
+  aliases: [
+    ToolAlias('alphabetvalues'),
+    ToolAlias('AlphabetValues_alphabetvalues'),
+  ],
   titleKey: 'tool.alphabet_values',
   category: 'crypto',
   body: FormBody([

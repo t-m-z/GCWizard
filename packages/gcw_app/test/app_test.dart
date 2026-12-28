@@ -17,6 +17,7 @@ import 'package:gcw_app/src/history.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/location.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -168,6 +169,7 @@ void main() {
 
   testWidgets('Favorit setzen erscheint unter Favoriten', (tester) async {
     await pumpApp(tester);
+    await visit(tester, '/tools/all');
     await openFromList(tester, 'Division');
     await tester.tap(find.byKey(const ValueKey('favorite')));
     await tester.pumpAndSettle();
@@ -187,6 +189,7 @@ void main() {
       'coords_dmm',
     );
     await pumpApp(tester, services: services);
+    await visit(tester, '/tools/all');
     await openFromList(tester, 'Coordinate format');
     expect(find.byKey(const ValueKey('field:input.latDeg')), findsOneWidget);
   });
@@ -219,10 +222,11 @@ void main() {
     );
   });
 
-  testWidgets('Startliste: A–Z mit Buchstabentrennern, „Zuletzt“ ohne', (
+  testWidgets('Alle Tools: A–Z mit Buchstabentrennern, „Zuletzt“ ohne', (
     tester,
   ) async {
     await pumpApp(tester);
+    await visit(tester, '/tools/all');
     expect(find.byKey(const ValueKey('gcw_grouped_list')), findsOneWidget);
     expect(find.byKey(const ValueKey('gcw_grouped_list.letter.R')), findsOne);
     await openFromList(tester, 'ROT-13');

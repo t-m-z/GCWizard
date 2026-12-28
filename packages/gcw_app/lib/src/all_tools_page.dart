@@ -1,4 +1,4 @@
-/// Startseite mit Suche und Toolliste (APP-1 „Start“, UIX-APP-009/010, U5).
+/// „Alle Tools“ (`/tools/all`, UIX-APP-010, U5): die ganze Liste mit Suche.
 ///
 /// Die Suche durchsucht übersetzten Titel, ID, Kategorie und die Suchbegriffe
 /// der Definition (`keywords`, beim Tool gepflegt statt zentral).
@@ -23,16 +23,17 @@ import 'ui_kit/gcw_grouped_list.dart';
 
 ToolTileInfo _noInfo(ToolDefinition _) => ToolTileInfo.none;
 
-class HomePage extends StatefulWidget {
-  const HomePage({
+class AllToolsPage extends StatefulWidget {
+  const AllToolsPage({
     super.key,
     required this.onOpen,
     required this.tools,
     this.lastUsed = const {},
     this.infoOf = _noInfo,
+    this.sort = ToolSort.alphabetical,
   });
 
-  /// Die Startseite kennt keine Tabs; sie meldet nur „öffne dieses Tool“.
+  /// Die Liste kennt keine Tabs; sie meldet nur „öffne dieses Tool“.
   final void Function(ToolDefinition tool) onOpen;
   final List<ToolDefinition> tools;
 
@@ -42,16 +43,19 @@ class HomePage extends StatefulWidget {
   /// Fortsetzen-Pille und Zeilenmenü je Tool (vom Rahmen).
   final ToolTileInfoOf infoOf;
 
+  /// Sortierung beim Öffnen (ui:APP-86).
+  final ToolSort sort;
+
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<AllToolsPage> createState() => _AllToolsPageState();
 }
 
 /// Sortierung der Toolliste (ui:APP-90). „Häufig“ fehlt im Prototyp bewusst.
 enum ToolSort { alphabetical, recent }
 
-class _HomePageState extends State<HomePage> {
+class _AllToolsPageState extends State<AllToolsPage> {
   final TextEditingController _search = TextEditingController();
-  ToolSort _sort = ToolSort.alphabetical;
+  late ToolSort _sort = widget.sort;
 
   @override
   void dispose() {
@@ -85,7 +89,7 @@ class _HomePageState extends State<HomePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            tr(locale, 'start'),
+            tr(locale, 'tools_all'),
             style: Theme.of(context).textTheme.titleLarge,
           ),
           const SizedBox(height: GcwMetrics.space8),
@@ -118,10 +122,6 @@ class _HomePageState extends State<HomePage> {
                     titleOf: (tool) => tr(locale, tool.titleKey),
                     // Buchstabentrenner nur bei A–Z (ui:APP-94).
                     grouped: _sort == ToolSort.alphabetical,
-                    // Spec: 13 bzw. 40 Einträge. Der Prototyp hat nur 11
-                    // Tools und senkt die Schwellen zur Anschauung.
-                    groupMinItems: 5,
-                    scrubberMinItems: 8,
                     itemBuilder: (context, tool) => ToolTile(
                       tool: tool,
                       locale: locale,
