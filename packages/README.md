@@ -92,6 +92,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | Paket | Wofür | Nur in |
 |---|---|---|
 | `archive` | Bild-ZIPs der Symboltabellen entpacken (ADR-0011, MIT, reines Dart) | `lib/src/symbol_table.dart` |
+| `diacritic` | Akzente entfernen (BSD-3, reines Dart; von Thomas (TMZ) am 28.12.2026 freigegeben) | `lib/domain/text/text.dart` |
 | `qr` | QR-Codes berechnen (BSD-3, reines Dart; von Thomas (TMZ) am 28.12.2026 freigegeben) | `lib/src/qr.dart` |
 
 ## Eine Symboltabelle hinzufügen
