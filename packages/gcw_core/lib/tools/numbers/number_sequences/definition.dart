@@ -11,6 +11,16 @@ import 'members_data.dart';
 
 const numberSequencesDefinition = ToolDefinition(
   id: 'number_sequences',
+  aliases: [
+    ToolAlias('fibonacci_numbersequence_nth', {
+      'member': 'fibonacci',
+      'query': 'nth',
+    }),
+    ToolAlias('primes_numbersequence_nth', {
+      'member': 'primes',
+      'query': 'nth',
+    }),
+  ],
   titleKey: 'tool.number_sequences',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [

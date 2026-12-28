@@ -33,8 +33,9 @@ nur die betroffenen Kapitel laden. Pflicht-ADRs: 0002, 0042, 0044, 0045, 0047, 0
 3. Logik und Tests übernehmen, dann `definition.dart`, `model.dart`, `run.dart` und `l10n/en.arb` anlegen. Vorlage für
    Codecs: `crypto/rotation_rot13`, für Berechnungen: `math/divide`, für Familien: `numbers/number_sequences`.
 4. Alte und neue Logik mit denselben Eingaben vergleichen. Abweichungen nennen, nicht stillschweigend angleichen.
-5. Weicht die alte Link-ID ab, muss sie als Alias erreichbar bleiben (TOOL-003, NAV-005). Das Feld `aliases` fehlt im
-   Code noch und muss vor der ersten Migration entstehen.
+5. Alte IDs in `aliases` der Definition eintragen (TOOL-003): `legacy_link_id`, falls sie abweicht, `legacy_storage_key` und
+   die Kurznamen aus der Spalte `aliases` des Inventars. War das Tool ein Mitglied einer Familie, gehören seine
+   festen Werte dazu, Beispiel: `numbers/number_sequences`.
 6. `check.sh` laufen lassen, Inventar neu erzeugen, Pull Request gegen `neubau-4.0` öffnen.
 
 ## Git

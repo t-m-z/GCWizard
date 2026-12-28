@@ -7,6 +7,7 @@ import '../../../src/tool.dart';
 
 const rot13Definition = ToolDefinition(
   id: 'rotation_rot13', // stabil: Links, Verlauf, Tabs, REST
+  aliases: [ToolAlias('rot13'), ToolAlias('Rot13_rotation_rot13')],
   titleKey: 'tool.rotation_rot13', // statischer Schlüssel (L10N-002)
   category: 'crypto',
   // `codec: true` = zwei Richtungen. Daraus entstehen automatisch der

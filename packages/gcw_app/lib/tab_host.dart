@@ -58,10 +58,14 @@ class TabHost extends StatefulWidget {
   const TabHost({
     super.key,
     required this.services,
+    this.startLink,
     this.menuInBar = menuInNavigationBar,
   });
 
   final AppServices services;
+
+  /// Startadresse; ein Tool-Link öffnet das Tool.
+  final Uri? startLink;
 
   /// Menü unten (fünftes Ziel) statt oben; Standard laut ADR-0049.
   final bool menuInBar;
@@ -124,8 +128,9 @@ class _TabHostState extends State<TabHost> {
   }
 
   void _openFromLink() {
-    final target = parseToolLink(Uri.base);
-    if (target == null || _services.toolById(target.toolId) == null) return;
+    final link = widget.startLink;
+    final target = link == null ? null : parseToolLink(link);
+    if (target == null || _services.resolve(target.toolId) == null) return;
     _tabs.openById(target.toolId, initial: target.values);
   }
 

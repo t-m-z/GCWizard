@@ -48,5 +48,5 @@ sh tool/check.sh
 ## Was aus dem Prototyp noch fehlt
 
 Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit Bildern, eigene Routen je Liste
-(`go_router`), Aliase für alte Link-IDs, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
+(`go_router`), Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
 nicht gegen die alte App abgenommen.
