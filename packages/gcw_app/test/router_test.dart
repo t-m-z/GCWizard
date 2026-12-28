@@ -40,6 +40,10 @@ void main() {
     expect(redirect('/tool/rot13?input=a%20b'), contains('rotation_rot13'));
     expect(redirect('/rot13?input=abc'), '/tool/rotation_rot13?input=abc');
     expect(redirect('/rotation_rot13'), '/tool/rotation_rot13');
+    expect(
+      redirect('https://gcwizard.net/tool/divide?numerator=6%2B1'),
+      '/tool/divide?numerator=6%2B1',
+    );
     expect(redirect('/tool/DIVIDE?_tab=t1'), '/tool/divide?_tab=t1');
     expect(
       redirect('/number_sequences_primes?index=4'),

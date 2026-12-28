@@ -51,6 +51,32 @@ Jede Seite hat eine Adresse ohne `#`, zum Beispiel `/tool/divide?numerator=6`. D
 `gcw_app/lib/app/locations.dart`. Der Web-Server muss für jede Adresse, zu der es keine Datei gibt, `index.html` liefern;
 sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 
+## Links, die die App öffnen (Android)
+
+Tippt jemand auf `https://gcwizard.net/tool/…`, öffnet Android die installierte App (NAV-017). Der Filter dafür steht in
+`gcw_app/android/app/src/main/AndroidManifest.xml`. Damit Android ihm glaubt, muss
+`https://gcwizard.net/.well-known/assetlinks.json` diese Datei liefern. Ohne sie öffnet sich weiter der Browser.
+
+```json
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.sman42.gc_wizard",
+      "sha256_cert_fingerprints": ["<SHA-256 des App-Signaturschlüssels>"]
+    }
+  }
+]
+```
+
+Der Fingerabdruck steht in der Play-Console bei der App-Signatur (nicht der des Upload-Schlüssels). Für
+`de.sman42.gc_wizard_gold` kommt ein zweiter Block dazu. Testen, auch ohne die Datei:
+
+```sh
+adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/rotation_rot13?input=abc" de.sman42.gc_wizard_nightly
+```
+
 ## Pakete der App
 
 | Paket | Wofür | Nur in |
@@ -82,6 +108,5 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 
 ## Was aus dem Prototyp noch fehlt
 
-Teilen über das System, gezeichneter QR-Code, App Links, die Seiten `/about` und
-`/clipboard`, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
-nicht gegen die alte App abgenommen.
+Teilen über das System, gezeichneter QR-Code, die Seiten `/about` und `/clipboard`, iOS (samt Universal Links).
+Die 13 Tools sind Beispiele aus dem Prototyp und noch nicht gegen die alte App abgenommen.
