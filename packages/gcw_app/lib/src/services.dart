@@ -19,6 +19,7 @@ import 'file_picker_port.dart';
 import 'flavor.dart';
 import 'history.dart';
 import 'prefs_key_value_store.dart';
+import 'profile.dart';
 import 'retention_settings.dart';
 import 'root_bundle_asset_source.dart';
 import 'usage.dart';
@@ -39,6 +40,9 @@ final class AppServices {
   final HistoryStore history;
   final UsageStore usage;
   final FavoritesStore favorites;
+
+  /// Profil und ausstehende Willkommensseite.
+  final ProfileStore profile;
 
   /// App-Zwischenablage (Kern-Dienst, STATE-039).
   final ClipboardService clipboard;
@@ -74,6 +78,7 @@ final class AppServices {
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
   }) : favorites = favorites ?? FavoritesStore(storage),
+       profile = ProfileStore(storage),
        clipboard =
            clipboard ?? ClipboardService(storage, now: now, newId: newId);
 

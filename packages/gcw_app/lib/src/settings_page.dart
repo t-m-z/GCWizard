@@ -14,15 +14,19 @@ import 'tokens.dart';
 import 'app_scope.dart';
 import 'frame_data.dart';
 import 'l10n.dart';
+import 'profile.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.data});
+  const SettingsPage({super.key, required this.data, required this.profile});
 
   final FrameData data;
+  final ProfileStore profile;
 
   @override
-  Widget build(BuildContext context) =>
-      ListenableBuilder(listenable: data, builder: (_, _) => _build(context));
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([data, profile]),
+    builder: (_, _) => _build(context),
+  );
 
   Widget _build(BuildContext context) {
     final scope = AppScope.of(context);
@@ -33,6 +37,32 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(GcwMetrics.space16),
         children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.person_outline),
+              title: Text(tr(locale, 'settings.profile')),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SegmentedButton<Profile>(
+                    key: const ValueKey('settings.profile'),
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final value in Profile.values)
+                        ButtonSegment(
+                          value: value,
+                          label: Text(tr(locale, 'profile.${value.name}')),
+                        ),
+                    ],
+                    selected: {profile.profile},
+                    onSelectionChanged: (v) => profile.setProfile(v.first),
+                  ),
+                  Text(tr(locale, 'settings.profile_hint')),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: GcwMetrics.space8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.language),

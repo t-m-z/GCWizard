@@ -15,10 +15,13 @@ AppServices inMemoryServices({
   FilePickerPort? filePicker,
   UrlOpener? openUrl,
   FileSaver? saveFile,
+
+  /// `true` = Erststart: Die Willkommensseite steht noch aus.
+  bool welcome = false,
 }) {
   final store = storage ?? InMemoryKeyValueStore();
   var counter = 0;
-  return AppServices(
+  final services = AppServices(
     history: HistoryStore(store),
     usage: UsageStore(store),
     storage: store,
@@ -43,4 +46,6 @@ AppServices inMemoryServices({
       ),
     ),
   );
+  if (!welcome) services.profile.dismissWelcome(forever: false);
+  return services;
 }

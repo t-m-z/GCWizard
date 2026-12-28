@@ -64,6 +64,34 @@ String resumeLabel(String locale, DateTime at, DateTime now) {
   return tr(locale, key).replaceAll('{n}', '$n');
 }
 
+/// Zeilenmenü als Sheet: Langdruck oder Rechtsklick (ui:APP-39).
+Future<void> showToolActions(
+  BuildContext context,
+  List<ToolTileAction> actions,
+) => showModalBottomSheet<void>(
+  context: context,
+  showDragHandle: true,
+  builder: (sheet) => SafeArea(
+    child: SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final action in actions)
+            ListTile(
+              key: ValueKey('tool.menu.${action.id}'),
+              leading: Icon(action.icon),
+              title: Text(action.label),
+              onTap: () {
+                Navigator.of(sheet).pop();
+                action.onSelected();
+              },
+            ),
+        ],
+      ),
+    ),
+  ),
+);
+
 class ToolTile extends StatelessWidget {
   const ToolTile({
     super.key,
@@ -90,30 +118,6 @@ class ToolTile extends StatelessWidget {
     'jobs' => Icons.hourglass_bottom,
     _ => Icons.build_outlined,
   };
-
-  Future<void> _openSheet(BuildContext context) => showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (sheet) => SafeArea(
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final action in info.actions)
-              ListTile(
-                key: ValueKey('tool.menu.${action.id}'),
-                leading: Icon(action.icon),
-                title: Text(action.label),
-                onTap: () {
-                  Navigator.of(sheet).pop();
-                  action.onSelected();
-                },
-              ),
-          ],
-        ),
-      ),
-    ),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -177,7 +181,9 @@ class ToolTile extends StatelessWidget {
         onTap: onTap,
         // Kompakt: Langdruck öffnet das Menü als Sheet. Ab 600 dp gibt es
         // stattdessen die offene Aktionsspalte (kein Langdruck).
-        onLongPress: hasMenu && !wide ? () => _openSheet(context) : null,
+        onLongPress: hasMenu && !wide
+            ? () => showToolActions(context, info.actions)
+            : null,
       ),
     );
   }

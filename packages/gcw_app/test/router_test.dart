@@ -22,6 +22,8 @@ void main() {
     for (final location in [
       '/',
       '/tools',
+      '/tools/all',
+      '/welcome',
       '/favorites',
       '/settings',
       '/404',
@@ -59,7 +61,14 @@ void main() {
   });
 
   test('keine Tool-ID verdeckt eine App-Seite', () {
-    for (final page in ['tool', 'tools', 'favorites', 'group', 'settings']) {
+    for (final page in [
+      'tool',
+      'tools',
+      'favorites',
+      'group',
+      'settings',
+      'welcome',
+    ]) {
       expect(resolveTool(toolDefinitions, page), isNull, reason: page);
     }
   });
