@@ -20,10 +20,11 @@ void main() {
     expect(await run('encode', 'UVW'), 'auctor misericors auctor');
   });
 
-  test('Lücken wie in der alten App', () async {
-    expect(await run('encode', 'A B'), 'deus creator');
+  test('Leerraum wird zur Wortlücke', () async {
+    expect(await run('encode', 'A B'), 'deus   creator');
     expect(await run('encode', 'A  B'), 'deus   creator');
     expect(await run('encode', 'A\nB'), 'deus   creator');
+    expect(await run('encode', ' A 1 B '), 'deus   creator');
     expect(await run('encode', 'Ä1!'), '');
   });
 
@@ -40,7 +41,7 @@ void main() {
 
   test('hin und zurück', () async {
     const text = 'THE QUICK BROWN FOX';
-    final code = await run('encode', text.replaceAll(' ', '  '));
+    final code = await run('encode', text);
     expect(await run('decode', code!), 'THE QUICK BROUN FOX');
   });
 }

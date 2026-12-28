@@ -55,8 +55,9 @@ String _clean(String input) =>
 final _lineBreaks = RegExp(r'[\t\n\r]');
 final _gaps = RegExp(' {2,}');
 
-/// Text → Wörter. Ein Zeilenumbruch oder zwei Leerzeichen werden zur Lücke; ein
-/// einzelnes Leerzeichen entfällt.
+/// Text → Wörter. Leerraum zwischen den Wörtern des Textes wird zur Lücke aus
+/// drei Leerzeichen, die [decodeAveMaria] wieder als Leerzeichen liest. Die alte
+/// App ließ einzelne Leerzeichen weg (siehe `packages/README.md`).
 String encodeAveMaria(String input) {
   final used = <String, int>{};
   String wordFor(String char) {
@@ -66,17 +67,9 @@ String encodeAveMaria(String input) {
     return count.isEven ? first : second;
   }
 
-  final parts = _clean(input)
-      .toUpperCase()
-      .replaceAll(_lineBreaks, '  ')
-      .split(_gaps);
-  return [
-    for (final part in parts) ...[
-      for (final char in part.split(''))
-        if (char != ' ') wordFor(char),
-      ' ',
-    ],
-  ].join(' ').trim();
+  final parts = _clean(input).toUpperCase().trim().split(RegExp(r'\s+'));
+  return [for (final part in parts) part.split('').map(wordFor).join(' ')]
+      .join('   ');
 }
 
 /// Wörter → Text. Mehrere Leerzeichen oder Zeilenumbrüche werden zu einem
