@@ -1,0 +1,4 @@
+{
+  "tool.checkdigits_calculate_number": "Check digits: find missing characters",
+  "checkdigits_calculate_number.number": "Number with ? for missing characters"
+}
