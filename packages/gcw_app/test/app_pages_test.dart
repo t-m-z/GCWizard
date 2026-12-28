@@ -145,6 +145,11 @@ void main() {
       await visit(tester, '/about');
       await tester.scrollUntilVisible(_key('about.team'), 200);
       expect(find.textContaining("Mark 'S-Man42' Lorenz"), findsWidgets);
+      await tester.scrollUntilVisible(_key('about.not_for_nazis'), 200);
+      expect(
+        find.textContaining('Not for nazis, racists and fascists!'),
+        findsOneWidget,
+      );
       await tester.scrollUntilVisible(find.text('Testers'), 200);
       expect(find.textContaining('j2kun, JanRei'), findsOneWidget);
     });

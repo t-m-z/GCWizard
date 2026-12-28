@@ -44,6 +44,8 @@ class AboutPage extends StatefulWidget {
 }
 
 class _AboutPageState extends State<AboutPage> {
+  static const _flag = '🏳️‍🌈';
+
   /// Links in dieser Reihenfolge: Textschlüssel, Adresse, Symbol.
   static const _links = [
     ('about.website', 'https://gcwizard.net/', Icons.public),
@@ -141,6 +143,22 @@ class _AboutPageState extends State<AboutPage> {
                 ),
               ),
               const _Credits(title: 'about.team', groups: aboutTeam),
+              const SizedBox(height: GcwMetrics.space16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: GcwMetrics.space8,
+                children: [
+                  const ExcludeSemantics(child: Text(_flag)),
+                  Flexible(
+                    child: Text(
+                      tr(locale, 'about.not_for_nazis'),
+                      key: const ValueKey('about.not_for_nazis'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  const ExcludeSemantics(child: Text(_flag)),
+                ],
+              ),
               const _Credits(title: 'about.credits', groups: aboutCredits),
             ],
           ),

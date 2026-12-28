@@ -106,6 +106,15 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 5. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool.
 6. In `gcw_core/test/symbol_tables_expected.json` Anzahl, erstes und letztes Symbol eintragen; der Test vergleicht sie.
 
+## Entscheidungen zur Seite „Über GC Wizard“
+
+Die Spezifikation (APP-171) nennt beide Punkte nicht. Thomas (TMZ) hat am 28.12.2026 entschieden, sie aus der alten App
+zu übernehmen:
+
+- **Team und Danksagungen** stehen auf der Seite `/about`. Neue Namen kommen in `gcw_app/lib/src/about_credits.dart`.
+- **Der Satz „Nicht für Nazis, Rassisten und Faschisten!“** steht ebenfalls dort, wie bisher zwischen zwei
+  Regenbogenflaggen (Text `about.not_for_nazis`).
+
 ## Was aus dem Prototyp noch fehlt
 
 Teilen über das System, gezeichneter QR-Code, iOS (samt Universal Links).
