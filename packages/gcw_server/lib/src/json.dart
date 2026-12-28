@@ -39,13 +39,39 @@ Map<String, Object?> outputJson(ToolOutput output) => {
       mime,
       bytes,
     ),
+    SceneOutput(:final scenes) => [for (final s in scenes) _sceneJson(s)],
   },
   if (output is CustomOutput) ...{'kind': output.kind, 'data': output.data},
   if (_showsDisplay(output)) 'display': output.display,
 };
 
+/// Formen wie im Kern; `tone` sagt nur, ob eine Form leuchtet, nicht die Farbe.
+Map<String, Object?> _sceneJson(PainterScene scene) => {
+  'width': scene.width,
+  'height': scene.height,
+  'shapes': [
+    for (final shape in scene.shapes)
+      {
+        'id': ?shape.id,
+        'tone': shape.tone.name,
+        ...switch (shape) {
+          PainterPolygon(:final points) => {
+            'points': [
+              for (final (x, y) in points) [x, y],
+            ],
+          },
+          PainterCircle(:final x, :final y, :final radius) => {
+            'center': [x, y],
+            'radius': radius,
+          },
+        },
+      },
+  ],
+};
+
 bool _showsDisplay(ToolOutput output) =>
     (output is TextOutput ||
+        output is SceneOutput ||
         output is NumberOutput ||
         output is CustomOutput) &&
     output.display != output.copy;
@@ -60,6 +86,7 @@ String outputType(ToolOutput output) => switch (output) {
   SectionsOutput() => 'sections',
   CustomOutput() => 'custom',
   BinaryOutput() => 'binary',
+  SceneOutput() => 'scenes',
 };
 
 /// Beispiel je Ausgabeart, damit `openapi.dart` die Varianten aufzählen kann.
@@ -71,6 +98,7 @@ final List<ToolOutput> outputSamples = [
   const SectionsOutput([]),
   const CustomOutput(kind: '', data: {}),
   BinaryOutput(Uint8List(0), mime: ''),
+  const SceneOutput([], name: '', display: ''),
 ];
 
 /// JSON-Schema des Werts je Typname.
@@ -115,7 +143,44 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
       'data': {'type': 'string', 'format': 'byte'},
     },
   },
+  SceneOutput() => {
+    'type': 'array',
+    'items': {
+      'type': 'object',
+      'required': ['width', 'height', 'shapes'],
+      'properties': {
+        'width': {'type': 'number'},
+        'height': {'type': 'number'},
+        // Vieleck (`points`) oder Kreis (`center`, `radius`).
+        'shapes': {
+          'type': 'array',
+          'items': {
+            'type': 'object',
+            'required': ['tone'],
+            'properties': {
+              'id': {'type': 'string'},
+              'tone': {
+                'type': 'string',
+                'enum': [for (final tone in PainterTone.values) tone.name],
+              },
+              'points': _pointsSchema,
+              'center': _pointSchema,
+              'radius': {'type': 'number'},
+            },
+          },
+        },
+      },
+    },
+  },
 };
+
+const _pointSchema = {
+  'type': 'array',
+  'items': {'type': 'number'},
+  'minItems': 2,
+  'maxItems': 2,
+};
+const _pointsSchema = {'type': 'array', 'items': _pointSchema};
 
 /// Fehlerart → HTTP-Status.
 int statusFor(AppException error) => switch (error.kind) {

@@ -16,6 +16,7 @@ library;
 import 'dart:typed_data';
 
 import 'files.dart';
+import 'painter_scene.dart';
 
 /// Basis aller Ausgaben.
 sealed class ToolOutput {
@@ -169,4 +170,24 @@ String displayNumber(num value) {
   final text = value.toStringAsPrecision(12);
   if (text.contains('e')) return text;
   return text.replaceFirst(RegExp(r'\.?0+$'), '');
+}
+
+/// Zeichnungen als Daten (OUT-006, COMP-012), zum Beispiel eine Reihe von
+/// Segmentanzeigen. Die App malt sie nebeneinander und bietet sie als Bild zum
+/// Speichern an. Kopieren lässt sich daran nichts: Hat das Ergebnis auch einen
+/// Text, liefert das Tool ihn als eigenen Abschnitt.
+final class SceneOutput extends ToolOutput {
+  final List<PainterScene> scenes;
+
+  /// Dateiname ohne Endung beim Speichern.
+  final String name;
+
+  /// Was zu sehen ist, für Screenreader und Verlauf.
+  @override
+  final String display;
+
+  const SceneOutput(this.scenes, {required this.name, required this.display});
+
+  @override
+  String? get copy => null;
 }

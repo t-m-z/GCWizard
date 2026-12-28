@@ -2,12 +2,19 @@
 ///
 /// Das Widget kennt nur Formen und Rollen, kein Tool. Es behält das
 /// Seitenverhältnis der Szene, füllt die verfügbare Breite und meldet Treffer
-/// mit dem Namen der Form. Zoom und PNG-Export (UI-403) fehlen noch.
+/// mit dem Namen der Form. Zoom (UI-403) fehlt noch.
+/// [scenesToPng] macht aus denselben Szenen ein Bild zum Speichern.
 library;
 
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
+
+import '../tokens.dart';
 
 // Datenfarben wie in der alten App: Leuchtet ein Segment, ist es in jedem Theme
 // rot. Sie sind Teil der Zeichnung, nicht des Designs.
@@ -64,6 +71,77 @@ class GcwPainter extends StatelessWidget {
               ),
       ),
     );
+  }
+}
+
+/// Breite einer Zeichnung in einer Reihe und im gespeicherten Bild.
+const _rowWidth = 56.0, _pngWidth = 200.0;
+
+/// Mehrere Zeichnungen nebeneinander, mit Umbruch. Für Screenreader ist die
+/// Reihe **ein** Bild mit [description].
+class GcwPainterRow extends StatelessWidget {
+  const GcwPainterRow({
+    super.key,
+    required this.scenes,
+    required this.description,
+  });
+
+  final List<PainterScene> scenes;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    image: true,
+    label: description,
+    excludeSemantics: true,
+    child: Wrap(
+      spacing: GcwMetrics.space8,
+      runSpacing: GcwMetrics.space8,
+      children: [
+        for (final scene in scenes)
+          SizedBox(
+            width: _rowWidth,
+            child: GcwPainter(scene: scene, semanticLabel: ''),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Malt [scenes] mit höchstens [columns] je Reihe auf weißen Grund.
+Future<Uint8List> scenesToPng(
+  List<PainterScene> scenes, {
+  int columns = 10,
+}) async {
+  const gap = _pngWidth / 7; // wie in der Anzeige
+  double heightOf(PainterScene s) => s.height * _pngWidth / s.width;
+  final perRow = math.min(columns, scenes.length);
+  final rowHeight = scenes.map(heightOf).reduce(math.max);
+  final rows = (scenes.length / perRow).ceil();
+  final width = gap + perRow * (_pngWidth + gap);
+  final height = gap + rows * (rowHeight + gap);
+
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)..drawColor(Colors.white, BlendMode.src);
+  for (final (i, scene) in scenes.indexed) {
+    canvas
+      ..save()
+      ..translate(
+        gap + i % perRow * (_pngWidth + gap),
+        gap + i ~/ perRow * (rowHeight + gap),
+      );
+    _ScenePainter(scene, null).paint(canvas, Size(_pngWidth, heightOf(scene)));
+    canvas.restore();
+  }
+  final picture = recorder.endRecording();
+  final image = await picture.toImage(width.ceil(), height.ceil());
+  picture.dispose();
+  try {
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    return data!.buffer.asUint8List();
+  } finally {
+    image.dispose();
   }
 }
 

@@ -19,6 +19,7 @@ import '../file_problem.dart';
 import '../l10n.dart';
 import '../services.dart' show FileSaver;
 import '../tokens.dart';
+import 'gcw_painter.dart';
 import 'gcw_table.dart';
 
 /// Ein Abschnitt: Label + Text **oder** Tabelle (Kopfzeile + Zeilen).
@@ -32,6 +33,7 @@ final class GcwResultSection {
     this.image,
     this.copyable = true,
     this.file,
+    this.scenes,
   }) : assert((text == null) != (rows == null), 'Text oder Tabelle');
 
   /// Bild-Abschnitt (`BinaryOutput` mit `image/*`, OUT-011): zeigt die Bytes
@@ -42,8 +44,12 @@ final class GcwResultSection {
   /// `false` blendet den Kopierknopf aus (`copy == null`, OUT-006, A-33).
   final bool copyable;
 
-  /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf.
-  final FileValue? file;
+  /// Zeichnungen (`SceneOutput`); [text] ist dann ihre Beschreibung.
+  final List<PainterScene>? scenes;
+
+  /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf. Erst
+  /// der Knopf erzeugt sie.
+  final Future<FileValue> Function()? file;
 
   final String label;
   final String? text;
@@ -140,6 +146,11 @@ class GcwResult extends StatelessWidget {
                 ),
               if (section.image case final image?)
                 _image(image, section.text ?? section.label)
+              else if (section.scenes case final scenes?)
+                GcwPainterRow(
+                  scenes: scenes,
+                  description: section.text ?? section.label,
+                )
               else if (section.text case final text?)
                 _text(context, text)
               else
@@ -225,11 +236,11 @@ class GcwResult extends StatelessWidget {
 
   Future<void> _save(
     BuildContext context,
-    FileValue file,
+    Future<FileValue> Function() file,
     FileSaver save,
   ) async {
     try {
-      final saved = await save(file);
+      final saved = await save(await file());
       if (!saved || !context.mounted) return;
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(tr(locale, 'file_saved'))));

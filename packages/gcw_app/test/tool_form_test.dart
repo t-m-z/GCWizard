@@ -10,6 +10,18 @@ ToolDefinition _definition(String id) =>
     toolDefinitions.firstWhere((d) => d.id == id);
 
 void main() {
+  test('Schalterwert aus einem Link kommt als Text (NAV-003)', () {
+    Object? flag(Object? value) => ToolForm(
+      _definition('beghilos'),
+      initial: {'upside_down': ?value},
+    ).picked('upside_down');
+    expect(flag('false'), false);
+    expect(flag('true'), true);
+    expect(flag(false), false);
+    expect(flag('vielleicht'), true); // Startwert des Feldes
+    expect(flag(null), true);
+  });
+
   test('Startwerte der Definition sind sichtbar gesetzt', () {
     final form = ToolForm(_definition('unit_converter'));
     expect(form.picked('category'), 'length');

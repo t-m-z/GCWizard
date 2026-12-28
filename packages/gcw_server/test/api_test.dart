@@ -328,6 +328,7 @@ void main() {
       ['sections'],
       ['custom'],
       ['binary'],
+      ['scenes'],
     ]);
   });
 

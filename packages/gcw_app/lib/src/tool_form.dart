@@ -46,7 +46,14 @@ final class ToolForm extends ChangeNotifier {
               ? start.cast<String>().toSet()
               : <String>{};
         case FlagFieldKind():
-          _picked[field.id] = start ?? false;
+          // Aus einem Link kommt der Wert als Text (NAV-003); alles andere
+          // als `true`/`false` gilt als nicht angegeben.
+          _picked[field.id] = switch (start) {
+            bool() => start,
+            'true' => true,
+            'false' => false,
+            _ => field.defaultValue ?? false,
+          };
         case ChoiceFieldKind(:final options):
           // Ohne Start zeigt die UI sichtbar die erste Option als gewählt.
           _picked[field.id] = start ?? options.first.id;

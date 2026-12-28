@@ -254,6 +254,7 @@ void main() {
         'rotation_rot13',
         'alphabet_values',
         'base64',
+        'beghilos',
         'multi_tool',
       ]);
     });

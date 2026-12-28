@@ -18,6 +18,9 @@ sealed class PainterShape {
 
   /// Liegt der Punkt in der Form?
   bool contains(double x, double y);
+
+  /// Dieselbe Form, in einer Szene dieser Größe auf den Kopf gestellt.
+  PainterShape upsideDown(double width, double height);
 }
 
 /// Gefüllte Fläche; der letzte Punkt schließt an den ersten an.
@@ -41,6 +44,13 @@ final class PainterPolygon extends PainterShape {
     }
     return inside;
   }
+
+  @override
+  PainterPolygon upsideDown(double width, double height) => PainterPolygon(
+    [for (final (x, y) in points) (width - x, height - y)],
+    id: id,
+    tone: tone,
+  );
 }
 
 /// Gefüllter Kreis.
@@ -53,6 +63,10 @@ final class PainterCircle extends PainterShape {
     final dx = x - this.x, dy = y - this.y;
     return dx * dx + dy * dy <= radius * radius;
   }
+
+  @override
+  PainterCircle upsideDown(double width, double height) =>
+      PainterCircle(width - x, height - y, radius, id: id, tone: tone);
 }
 
 /// Zeichnung mit eigenem Maß; die App skaliert sie auf den Platz.
@@ -62,6 +76,11 @@ final class PainterScene {
   /// Spätere Formen liegen über früheren.
   final List<PainterShape> shapes;
   const PainterScene(this.width, this.height, this.shapes);
+
+  /// Um 180 Grad gedreht.
+  PainterScene upsideDown() => PainterScene(width, height, [
+    for (final shape in shapes) shape.upsideDown(width, height),
+  ]);
 
   /// Name der obersten antippbaren Form an diesem Punkt.
   String? hitTest(double x, double y) {

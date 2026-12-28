@@ -1,0 +1,10 @@
+{
+  "tool.beghilos": "Beghilos",
+  "beghilos.input": "Word or digits",
+  "beghilos.type": "G and g",
+  "beghilos.type.nine_to_six": "Gg → 69; 6 ↔ 9",
+  "beghilos.type.lower_g_to_six": "Gg ↔ 69",
+  "beghilos.upside_down": "Display upside down",
+  "beghilos.display": "Display",
+  "beghilos.keywords": "beghilos calculator mirrored turned upsidedown led display segments"
+}
