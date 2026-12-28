@@ -1,6 +1,18 @@
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/science_and_technology/date_and_time/day_calculator/logic/day_calculator.dart';
 
+/// Offset change between start and end that the expected values contain (Europe/Berlin).
+Duration _berlinOffsetChange(DateTime start, DateTime end) {
+  if (start.year != 2019) return Duration.zero;
+  return Duration(hours: start.month == 3 ? 1 : -1);
+}
+
+DayCalculatorOutput _localExpectation(DayCalculatorOutput berlin, DateTime start, DateTime end) {
+  var localOffsetChange = end.timeZoneOffset - start.timeZoneOffset;
+  var seconds = berlin.seconds + (_berlinOffsetChange(start, end) - localOffsetChange).inSeconds;
+  return DayCalculatorOutput(berlin.days, seconds ~/ 3600, seconds ~/ 60, seconds);
+}
+
 void main() {
   group("DayCalculator.calculateDayDifference:", () {
     List<Map<String, Object?>> _inputsToExpected = [
@@ -29,7 +41,8 @@ void main() {
       {'start' : DateTime(2020, 10, 18), 'end': DateTime(2020, 10, 16), 'countStart': true, 'countEnd': false, 'expectedOutput' : DayCalculatorOutput(2, 48, 2880, 172800)},
       {'start' : DateTime(2020, 10, 18), 'end': DateTime(2020, 10, 16), 'countStart': false, 'countEnd': false, 'expectedOutput' : DayCalculatorOutput(1, 24, 1440, 86400)},
 
-      //daylight change days
+      // Daylight saving days. The expected hours/minutes/seconds are valid for Europe/Berlin;
+      // _localExpectation() transfers them to the time zone of the test machine.
       {'start' : DateTime(2019, 03, 31), 'end': DateTime(2019, 04, 01), 'countStart': true, 'countEnd': true, 'expectedOutput' : DayCalculatorOutput(2, 47, 2820, 169200)},
       {'start' : DateTime(2019, 03, 31), 'end': DateTime(2019, 04, 01), 'countStart': false, 'countEnd': true, 'expectedOutput' : DayCalculatorOutput(1, 23, 1380, 82800)},
       {'start' : DateTime(2019, 03, 31), 'end': DateTime(2019, 04, 01), 'countStart': true, 'countEnd': false, 'expectedOutput' : DayCalculatorOutput(1, 23, 1380, 82800)},
@@ -53,12 +66,13 @@ void main() {
 
     for (var elem in _inputsToExpected) {
       test('start: ${elem['start']}, end: ${elem['end']}, countStart: ${elem['countStart']}, countEnd: ${elem['countEnd']}', () {
+        var _expected = _localExpectation(elem['expectedOutput'] as DayCalculatorOutput, elem['start'] as DateTime, elem['end'] as DateTime);
         var _actual = calculateDayDifferences(elem['start'] as DateTime, elem['end'] as DateTime, countStart: elem['countStart'] as bool, countEnd: elem['countEnd'] as bool);
 
-        expect(_actual.days, (elem['expectedOutput'] as DayCalculatorOutput).days);
-        expect(_actual.hours, (elem['expectedOutput'] as DayCalculatorOutput).hours);
-        expect(_actual.minutes, (elem['expectedOutput'] as DayCalculatorOutput).minutes);
-        expect(_actual.seconds, (elem['expectedOutput'] as DayCalculatorOutput).seconds);
+        expect(_actual.days, _expected.days);
+        expect(_actual.hours, _expected.hours);
+        expect(_actual.minutes, _expected.minutes);
+        expect(_actual.seconds, _expected.seconds);
       });
     }
   });

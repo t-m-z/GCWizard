@@ -87,7 +87,7 @@ void main() {
           expect(_actual.rows, elem['expectedOutput']);
         }
         expect(_actual.isSolved, elem['expectedOutputSolved']);
-      });
+      }, tags: elem['input'] == 'octopus.json' ? 'slow' : null);
     }
   });
 

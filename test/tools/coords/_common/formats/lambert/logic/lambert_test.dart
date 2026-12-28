@@ -4,6 +4,18 @@ import 'package:gc_wizard/tools/coords/_common/logic/coordinate_format_constants
 import 'package:gc_wizard/tools/coords/_common/logic/ellipsoid.dart';
 import 'package:latlong2/latlong.dart';
 
+/// Compares 'X: ...\nY: ...' numerically: the last digits differ between platforms.
+void _expectCoordinateText(String actual, String expected) {
+  final number = RegExp(r'-?\d+(\.\d+)?(e[+-]?\d+)?');
+  expect(actual.replaceAll(number, '#'), expected.replaceAll(number, '#'));
+
+  final actualValues = number.allMatches(actual).map((m) => double.parse(m[0]!)).toList();
+  final expectedValues = number.allMatches(expected).map((m) => double.parse(m[0]!)).toList();
+  for (var i = 0; i < expectedValues.length; i++) {
+    expect(actualValues[i], closeTo(expectedValues[i], 1e-6 + 1e-12 * expectedValues[i].abs()));
+  }
+}
+
 void main() {
   List<Map<String, Object?>> _inputsToExpected = [
     {'coord': const LatLng(89.99999, 179.99999), 'subtype': CoordinateFormatKey.LAMBERT93, 'text': 'X: 700069.8367344924\nY: 12655667.466398649'},
@@ -95,7 +107,7 @@ void main() {
     for (var elem in _inputsToExpected) {
       test('coord: ${elem['coord']} subtype: ${elem['subtype']}', () {
         var _actual = LambertCoordinate.fromLatLon(elem['coord'] as LatLng, elem['subtype'] as CoordinateFormatKey, ells).toString();
-        expect(_actual, elem['text']);
+        _expectCoordinateText(_actual, elem['text'] as String);
       });
     }
   });

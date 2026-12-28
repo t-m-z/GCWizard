@@ -98,7 +98,7 @@ void main() {
       {'input' : 'hidden9.png', 'expectedOutput' :
           'hidden9.png, PNG, 726398 bytes, \n'
           '    <<!!!HIDDEN_FILE!!!>>_1, ZIP, 1130 bytes, \n'
-          '        Rtsel.txt, TXT, 5525 bytes, \n'
+          '        Rätsel.txt, TXT, 5525 bytes, \n'
           ''},
       {'input' : 'hidden10.jpg', 'expectedOutput' :
           'hidden10.jpg, JPEG, 53827 bytes, \n'

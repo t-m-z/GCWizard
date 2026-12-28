@@ -1,5 +1,5 @@
 import "package:flutter_test/flutter_test.dart";
-import 'package:gc_wizard/tools/crypto_and_encodings/nva_substitution_tables/Juno/logic/Juno.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/nva_substitution_tables/juno/logic/juno.dart';
 
 void main() {
   group("Juno.encryptJuno:", () {
