@@ -67,7 +67,7 @@ List<String> buildMICTripel(List<String> input) {
   List<String> result = [];
   for (var element in input) {
     for (int i = 0; i < element.length / 3; i++) {
-      result.add(input[0].substring(i * 3, i * 3 + 3));
+      result.add(element.substring(i * 3, i * 3 + 3));
     }
   }
   return result;

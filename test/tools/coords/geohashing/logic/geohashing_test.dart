@@ -1,3 +1,6 @@
+@Tags(['network'])
+library;
+
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/coords/geohashing/logic/geohashing.dart';
 import 'package:latlong2/latlong.dart';

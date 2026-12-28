@@ -76,9 +76,7 @@ int lcmList(List<int> zahlen) => zahlen.fold(1, lcm);
 int lcm(int a, int b) {
   if (a == 0 || b == 0) return 0;
 
-  final result = (a ~/ gcd(a, b) * b).abs();
-
-  return (a < 0 || b < 0) ? -result : result;
+  return (a ~/ gcd(a, b) * b).abs();
 }
 
 double cot(double a) {

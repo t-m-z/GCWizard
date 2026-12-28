@@ -1,3 +1,6 @@
+@Tags(['network'])
+library;
+
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:gc_wizard/common_widgets/gcw_openfile.dart';

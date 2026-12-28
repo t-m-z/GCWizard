@@ -1,0 +1,5 @@
+# Tags for tests that not every environment can run.
+# Fast, offline run: flutter test --exclude-tags network,slow
+tags:
+  network: # needs access to external servers
+  slow: # takes minutes

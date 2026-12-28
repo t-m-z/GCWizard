@@ -128,7 +128,8 @@ void circleTest(Circle a1, Circle a2) {
   if (a1.radius.isNaN) {
     expect(a1.radius.isNaN, a2.radius.isNaN);
   } else {
-    expect(a1.radius, a2.radius);
+    // relative tolerance: the last digits differ between platforms
+    expect(a1.radius, closeTo(a2.radius, 1e-9 * a2.radius.abs() + 1e-9));
   }
 }
 

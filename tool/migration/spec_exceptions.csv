@@ -1,0 +1,95 @@
+id,old_class,class,body,group
+babylonnumbers,BabylonNumbers,SPECIAL,FormBody+Painter,Painter und Raster
+binary2image,Binary2Image,SPECIAL,FormBody+Painter,Painter und Raster
+braille,Braille,SPECIAL,FormBody+Painter,Painter und Raster
+brailledotnumbers,BrailleDotNumbers,SPECIAL,FormBody+Painter,Painter und Raster
+cistercian,CistercianNumbers,SPECIAL,FormBody+Painter,Painter und Raster
+lueneburg_calculation_table,LuenebuergCalculationTable,SPECIAL,FormBody+Painter,Painter und Raster
+mayacalendar,MayaCalendar,SPECIAL,FormBody+Painter,Painter und Raster
+mayanumbers,MayaNumbers,SPECIAL,FormBody+Painter,Painter und Raster
+music_notes,MusicNotes,SPECIAL,FormBody+Painter,Painter und Raster
+predator,Predator,SPECIAL,FormBody+Painter,Painter und Raster
+punchtape,TeletypewriterPunchTape,SPECIAL,FormBody+Painter,Painter und Raster
+segmentdisplay_14segments,FourteenSegments,SPECIAL,FormBody+Painter,Painter und Raster
+segmentdisplay_16segments,SixteenSegments,SPECIAL,FormBody+Painter,Painter und Raster
+segmentdisplay_7segments,SevenSegments,SPECIAL,FormBody+Painter,Painter und Raster
+semaphore_telegraph,SemaphoreTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+shadoksnumbers,ShadoksNumbers,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_chappe,ChappeTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_chappe_foybreguet,FoyBreguetTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_edelcrantz,EdelcrantzTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_murray,MurrayTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_ohlsen,OhlsenTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_pasley,PasleyTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_popham,PophamTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_prussia,PrussiaTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+telegraph_steinheil,SteinheilTelegraph,SPECIAL,FormBody+Painter,Painter und Raster
+triangle_euclidic,EuclidicTriangle,SPECIAL,FormBody+Painter,Painter und Raster
+grid,Grid,FULLSCREEN,CustomBody,Painter und Raster
+gameoflife,GameOfLife,SPECIAL,FormBody+Painter+Datei,Painter und Raster
+logicalsupporter,LogicalSupporter,SPECIAL,FormBody+Painter+Datei,Painter und Raster
+machine_identification_code,MachineIdentificationCode,SPECIAL,FormBody+Painter,Painter und Raster
+tupper_formula,TupperFormula,FULLSCREEN,FormBody+Painter,Painter und Raster
+animated_image,AnimatedImage,SPECIAL,FormBody+Datei,Datei
+animated_image_morse_code,AnimatedImageMorseCode,SPECIAL,FormBody+Datei,Datei
+bundeswehr_talkingboard_auth,BundeswehrTalkingBoardAuthentification,SPECIAL,FormBody+Datei,Datei
+bundeswehr_talkingboard_code,BundeswehrTalkingBoardObfuscation,SPECIAL,FormBody+Datei,Datei
+exif,ExifReader,SPECIAL,FormBody+Datei,Datei
+hexstring2file,HexString2File,SPECIAL,FormBody+Datei,Datei
+hexviewer,HexViewer,SPECIAL,FormBody+Datei,Datei
+hiddendata,HiddenData,SPECIAL,FormBody+Datei,Datei
+image_colorcorrections,ImageColorCorrections,FULLSCREEN,CustomBody,Datei
+image_fliprotate,ImageFlipRotate,SPECIAL,FormBody+Datei,Datei
+image_stretchshrink,ImageStretchShrink,SPECIAL,FormBody+Datei,Datei
+jab_code,JabCode,SPECIAL,FormBody+Datei,Datei
+magic_eye,MagicEyeSolver,SPECIAL,FormBody+Datei,Datei
+midi_coding,MIDICoding,SPECIAL,FormBody,Datei
+piet,Piet,SPECIAL,FormBody+Datei,Datei
+qr_code,QrCode,SPECIAL,FormBody+Datei,Datei
+stegano,Stegano,SPECIAL,FormBody+Datei,Datei
+symbol_replacer,SymbolReplacer,FULLSCREEN,CustomBody,Datei
+visual_cryptography,VisualCryptography,SPECIAL,FormBody+Datei,Datei
+wasd,WASD,FULLSCREEN,FormBody+Datei,Datei
+waveform,WaveForm,SPECIAL,FormBody+Datei,Datei
+coords_openmap,MapView,FULLSCREEN,CustomBody,Karte
+sudokusolver,SudokuSolver,SPECIAL,FormBody+Painter,Spiele-Solver
+wordokusolver,WordokuSolver,SPECIAL,FormBody+Painter,Spiele-Solver
+tridokusolver,TridokuSolver,SPECIAL,FormBody+Painter,Spiele-Solver
+numberpyramidsolver,NumberPyramidSolver,SPECIAL,FormBody+Painter,Spiele-Solver
+nonogramsolver,NonogramSolver,SPECIAL,FormBody+Painter+Datei,Spiele-Solver
+verbal_arithmetic,VerbalArithmetic,SPECIAL,FormBody,Jobs und Interpreter
+gcwizard_script,GCWizardScript,SPECIAL,CustomBody,Jobs und Interpreter
+wherigo,WherigoAnalyze,SPECIAL,CustomBody,Jobs und Interpreter
+elementsofgeocaching,ElementsOfGeocaching,SPECIAL,FormBody+Routen,Unterseiten
+periodictable,PeriodicTable,SPECIAL,FormBody+Routen,Unterseiten
+multidecoder,MultiDecoder,SPECIAL,FormBody+Routen,Unterseiten
+formulasolver,FormulaSolverFormulaGroups,SPECIAL,CustomBody,Unterseiten
+settings_general,GeneralSettings,UNKNOWN,AppPage,App-Seiten
+settings_coordinates,CoordinatesSettings,UNKNOWN,AppPage,App-Seiten
+settings_tools,ToolSettings,UNKNOWN,AppPage,App-Seiten
+settings_saverestore,SaveRestoreSettings,SPECIAL,AppPage,App-Seiten
+mainmenu_changelog,Changelog,UNKNOWN,AppPage,App-Seiten
+mainmenu_about,About,SPECIAL,AppPage,App-Seiten
+mainmenu_callforcontribution,CallForContribution,SPECIAL,AppPage,App-Seiten
+licenses,Licenses,SPECIAL,AppPage,App-Seiten
+clipboard_editor,GCWClipboardEditor,ROUTE,AppPage,App-Seiten
+autokey,Autokey,UNKNOWN,FormBody,Sonstige
+bingo_calls,BingoCalls,UNKNOWN,FormBody+Referenz,Sonstige
+countries_flags,CountriesFlags,UNKNOWN,FormBody+Referenz,Sonstige
+dna_aminoacids_table,DNAAminoAcidsTable,UNKNOWN,FormBody+Referenz,Sonstige
+recycling,Recycling,UNKNOWN,FormBody+Referenz,Sonstige
+zamoniannumbers,ZamonianNumbers,FULLSCREEN,SymbolTableView,Sonstige
+symboltablesexamples,SymbolTableExamplesSelect,FULLSCREEN,CustomBody,Sonstige
+randomizer_lists,RandomizerLists,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+uic_wagoncode,UICWagonCode,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+mathematical_constants,MathematicalConstants,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+pantonecolorcodes,PantoneColorCodes,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+ralcolorcodes,RALColorCodes,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+xkcdcolorcodes,XKCDColorCodes,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+textanalysis_letterfrequencies,TextAnalysisLetterFrequencies,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+substitutionbreaker,SubstitutionBreaker,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+coords_variablecoordinate,VariableCoordinateFormulas,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+iau_constellation,IAUAllConstellations,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+periodictable_dataview,PeriodicTableDataView,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+elementsofgeocaching_dataview,ElementsOfGeocachingDataView,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
+randomizer_color,RandomizerColor,STANDARD,FormBody+Routen,STANDARD mit Unterseiten oder Übergabe
