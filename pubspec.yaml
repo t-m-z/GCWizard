@@ -16,6 +16,7 @@ dependencies:
   code_text_field:
     git:
       url: https://github.com/GCWizard/code_field.git #https://github.com/BertrandBev/code_field/pull/103
+      ref: 7d8a6cb2ecf1911fd94d2efbce26440ac226075a
   collection: ^1.19.0
   #dart_numerics: DO NOT USE! CURRENT VERSION 0.0.6 NOT WEB COMPATIBLE (02/2024)
   device_info_plus: ^13.2.0
@@ -30,6 +31,7 @@ dependencies:
   flutter_dtmf:
     git:
       url: https://github.com/GCWizard/flutter_dtmf.git
+      ref: 5ea87472ca99fd63cdc3c6de2a46378a9b36f9c5
   flutter_highlight: ^0.7.0
   flutter_localizations:
     sdk: flutter
@@ -60,6 +62,7 @@ dependencies:
   r_scan:
     git:
       url: https://github.com/masewo/r_scan.git
+      ref: 035b583b9faae43f6cba056878affbe0206d70c7
   scrollable_positioned_list: ^0.3.7
   shared_preferences: ^2.5.4
   touchable: ^1.0.2
