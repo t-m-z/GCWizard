@@ -20,12 +20,14 @@ dev_dependencies:
   test: ^1.32.0
 
 # Assets der Tool-Ordner (T6, TOOL-014). Der Block zwischen den Markern wird
-# von `tool/gen.dart` aus allen `lib/tools/**/assets/`-Ordnern erzeugt – nie
-# von Hand ändern. Flutter liest ihn, obwohl der Kern kein Flutter-Paket ist;
+# von `tool/gen.dart` aus allen `assets/`-Ordnern unter `lib/tools` und
+# `lib/domain` erzeugt – nie von Hand ändern. Flutter liest ihn, obwohl der
+# Kern kein Flutter-Paket ist;
 # die App lädt die Dateien als `packages/gcw_core/<pfad>`.
 # BEGIN GENERATED ASSETS
 flutter:
   assets:
+    - lib/domain/number_sequences/assets/
     - lib/tools/symbol_tables/adlam/assets/
     - lib/tools/symbol_tables/albhed/assets/
     - lib/tools/symbol_tables/alchemy/assets/

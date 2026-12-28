@@ -12,6 +12,8 @@
 /// Kopfzeile, Export) hängen später an derselben Stelle an: `GcwTableColumn`.
 library;
 
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
@@ -50,6 +52,13 @@ List<List<String>> sortRows(
 class GcwTable extends StatefulWidget {
   const GcwTable({super.key, required this.columns, required this.rows});
 
+  /// Ab so vielen Zeilen rollt die Tabelle in einem eigenen Fenster und baut
+  /// nur die sichtbaren Zeilen (ADR-0014). Es fehlt keine Zeile.
+  static const int virtualFrom = 100;
+
+  /// Höhe dieses Fensters.
+  static const double windowHeight = 480;
+
   final List<GcwTableColumn> columns;
   final List<List<String>> rows;
 
@@ -60,6 +69,13 @@ class GcwTable extends StatefulWidget {
 class _GcwTableState extends State<GcwTable> {
   int? _column;
   GcwSortDirection? _direction;
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   /// aufsteigend → absteigend → unsortiert → aufsteigend …
   void _tap(int column) => setState(() {
@@ -122,6 +138,9 @@ class _GcwTableState extends State<GcwTable> {
           : _pad(label);
     }
 
+    if (rows.length >= GcwTable.virtualFrom) {
+      return _window(context, rows, head, mono);
+    }
     return Table(
       key: const ValueKey('gcw_table'),
       columnWidths: const {0: IntrinsicColumnWidth()},
@@ -145,6 +164,86 @@ class _GcwTableState extends State<GcwTable> {
           ),
       ],
     );
+  }
+
+  /// Kopfzeile, darunter ein rollendes Fenster mit den Zeilen.
+  Widget _window(
+    BuildContext context,
+    List<List<String>> rows,
+    Widget Function(int, GcwTableColumn) head,
+    TextStyle? mono,
+  ) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // So breit wie der längste Text, höchstens die halbe Tabelle. Die
+        // Schrift ist gleich breit, darum genügt der längste Eintrag.
+        final longest = rows.fold(
+          '',
+          (best, row) => row.first.length > best.length ? row.first : best,
+        );
+        final first = math.min(
+          math.max(
+            _textWidth(context, longest, mono),
+            // Kopf mit Sortierzeichen
+            _textWidth(
+                  context,
+                  widget.columns.first.label,
+                  theme.textTheme.labelLarge,
+                ) +
+                GcwMetrics.space24,
+          ),
+          constraints.maxWidth / 2,
+        );
+        Widget line(Widget Function(int column) cell) => Row(
+          children: [
+            SizedBox(width: first + 2 * GcwMetrics.space8, child: cell(0)),
+            for (var i = 1; i < widget.columns.length; i++)
+              Expanded(child: cell(i)),
+          ],
+        );
+        return Column(
+          key: const ValueKey('gcw_table'),
+          children: [
+            line((i) => head(i, widget.columns[i])),
+            SizedBox(
+              height: GcwTable.windowHeight,
+              child: Scrollbar(
+                controller: _scroll,
+                thumbVisibility: true,
+                child: ListView.builder(
+                  controller: _scroll,
+                  itemCount: rows.length,
+                  itemBuilder: (context, index) => ColoredBox(
+                    color: index.isOdd
+                        ? theme.colorScheme.surfaceContainerLow
+                        : Colors.transparent,
+                    child: line(
+                      (i) => _pad(SelectableText(rows[index][i], style: mono)),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static double _textWidth(
+    BuildContext context,
+    String text,
+    TextStyle? style,
+  ) {
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
   }
 
   Widget _pad(Widget child) => Padding(

@@ -54,7 +54,7 @@ final class _Entry {
   /// Suchbegriffe: Text und Indexeintrag, in Rangfolge.
   final List<({String text, String index})> keywords;
 
-  /// Nur bei Mitgliedern: ihr Name in Suchform.
+  /// Nur bei Mitgliedern: ihr Name und ihre Stichworte in Suchform.
   final String own;
 }
 
@@ -86,12 +86,16 @@ final class ToolSearch {
               [
                 // Ohne die Stichworte der Familie: Sie nennen auch andere
                 // Mitglieder.
+                for (final catalog in [current, english])
+                  for (final key in member.keywords) ?_entryOf(catalog, key),
                 ?_entryOf(english, tool.titleKey),
                 ?_entryOf(english, member.labelKey),
               ],
               own: [
                 normalizeSearch(label),
                 english.index[member.labelKey] ?? '',
+                for (final catalog in [current, english])
+                  for (final key in member.keywords) catalog.index[key] ?? '',
               ].join(' '),
             ),
           );
@@ -130,7 +134,7 @@ final class ToolSearch {
   static int _rank(ToolSearchHit hit) => hit.foundVia == null ? 0 : 1;
 
   static ToolSearchHit? _match(_Entry entry, Set<String> words) {
-    // Ein Mitglied zählt nur, wenn sein eigener Name passt. Sonst käme mit der
+    // Ein Mitglied zählt nur, wenn sein eigener Name oder Stichwort passt. Sonst käme mit der
     // Familie immer die ganze Familie.
     if (entry.memberId != null && !words.any(entry.own.contains)) return null;
     String? via;

@@ -90,10 +90,10 @@ void main() {
     await pumpApp(tester);
     await visit(tester, '/search');
     await _type(tester, 'fibonacci');
-    expect(find.text('2 hits'), findsOneWidget);
-    await _tap(tester, _key('tool.number_sequences.fibonacci'));
-    expect(locationOf(tester), '/tool/number_sequences/fibonacci');
-    expect(_key('field:index'), findsOneWidget);
+    expect(find.text('5 hits'), findsOneWidget);
+    await _tap(tester, _key('tool.numbersequence_nth.fibonacci'));
+    expect(locationOf(tester), '/tool/numbersequence_nth/fibonacci');
+    expect(_key('field:position'), findsOneWidget);
   });
 
   testWidgets('Enter merkt den Begriff, Tippen trägt ihn ein', (tester) async {

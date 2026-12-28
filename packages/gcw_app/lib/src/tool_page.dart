@@ -546,9 +546,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         form: _form,
                         locale: locale,
                         clipboard: widget.services.clipboard,
-                        errorCode: errorField == field.id
-                            ? runError!.code
-                            : null,
+                        error: errorField == field.id ? runError : null,
                         filePicker: widget.services.filePicker,
                       ),
                     ),

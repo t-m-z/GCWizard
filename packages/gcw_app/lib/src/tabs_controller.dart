@@ -357,9 +357,16 @@ class TabsController extends ChangeNotifier {
     frame.values
       ..clear()
       ..addAll(values);
-    if (resultPreview != null) tab.resultPreview = resultPreview;
+    if (resultPreview != null) tab.resultPreview = _clip(resultPreview);
     _persistTab(tab);
   }
+
+  /// Die Vorschau zeigt höchstens 80 Zeichen. Der Tab merkt sich darum nur den
+  /// Anfang; ein Ergebnis mit vielen Megabyte passt im Web nicht in den Speicher.
+  static String? _clip(String? display) =>
+      display == null || display.length <= 500
+      ? display
+      : display.substring(0, 500);
 
   TabSnapshot? _find(String id) {
     if (preview?.id == id) return preview;
@@ -447,8 +454,9 @@ class TabsController extends ChangeNotifier {
   /// Änderung. Gilt für Tab und Vorschau-Tab; unbekannte ID wird ignoriert.
   void setResultPreview(String tabId, String? display) {
     final tab = _find(tabId);
-    if (tab == null || tab.resultPreview == display) return;
-    tab.resultPreview = display;
+    final preview = _clip(display);
+    if (tab == null || tab.resultPreview == preview) return;
+    tab.resultPreview = preview;
     _persistStack(tab);
   }
 

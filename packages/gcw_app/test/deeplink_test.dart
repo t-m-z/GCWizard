@@ -5,24 +5,24 @@ void main() {
   test('Tool-Pfad mit Mitglied und Feldern', () {
     final target = parseToolLink(
       Uri.parse(
-        'https://gcwizard.net/tool/number_sequences/fibonacci?index=10',
+        'https://gcwizard.net/tool/numbersequence_nth/fibonacci?position=10',
       ),
     );
     expect(target, isNotNull);
-    expect(target!.toolId, 'number_sequences');
+    expect(target!.toolId, 'numbersequence_nth');
     expect(target.member, 'fibonacci');
-    expect(target.values['index'], '10');
+    expect(target.values['position'], '10');
     expect(target.values['member'], 'fibonacci');
   });
 
   test('Query-Variante', () {
     final target = parseToolLink(
       Uri.parse(
-        'https://gcwizard.net/tool/number_sequences?member=primes&index=4',
+        'https://gcwizard.net/tool/numbersequence_nth?member=primes&position=4',
       ),
     );
     expect(target!.member, 'primes');
-    expect(target.values['index'], '4');
+    expect(target.values['position'], '4');
   });
 
   test('lokale Parameter sind keine Felder (NAV-007)', () {
@@ -34,14 +34,18 @@ void main() {
 
   test('toolLocation und parseToolLink passen zusammen', () {
     final location = toolLocation(
-      'number_sequences',
-      values: const {'member': 'fibonacci', 'index': 10, 'x': 'a&b c'},
+      'numbersequence_nth',
+      values: const {'member': 'fibonacci', 'position': 10, 'x': 'a&b c'},
       tabId: 't1',
     );
-    expect(location.path, '/tool/number_sequences/fibonacci');
+    expect(location.path, '/tool/numbersequence_nth/fibonacci');
     final target = parseToolLink(location)!;
-    expect(target.toolId, 'number_sequences');
-    expect(target.values, {'member': 'fibonacci', 'index': '10', 'x': 'a&b c'});
+    expect(target.toolId, 'numbersequence_nth');
+    expect(target.values, {
+      'member': 'fibonacci',
+      'position': '10',
+      'x': 'a&b c',
+    });
     expect('${toolLocation('divide')}', '/tool/divide');
   });
 

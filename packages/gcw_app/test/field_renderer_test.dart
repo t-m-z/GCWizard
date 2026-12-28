@@ -71,24 +71,41 @@ void main() {
       expect(find.text('Division by zero is not allowed.'), findsNWidgets(2));
     });
 
-    testWidgets('Zahlenfolge: Vorkommen suchen (T4)', (tester) async {
+    testWidgets('Zahlenfolge: Zahl finden (T4)', (tester) async {
       await pumpTool(
         tester,
-        'number_sequences',
+        'numbersequence_check',
         values: {'member': 'fibonacci'},
       );
-      await tester.tap(find.text('Find value'));
-      await tester.pumpAndSettle();
-      await enter(tester, 'value', '55');
+      await enter(tester, 'number', '55');
       await run(tester);
-      expect(find.text('10'), findsOneWidget);
+      expect(find.text('11'), findsOneWidget);
+      expect(find.text('Position in the sequence'), findsOneWidget);
+    });
+
+    testWidgets('Zahlenfolge: Fehler nennt die Grenze', (tester) async {
+      await pumpTool(
+        tester,
+        'numbersequence_nth',
+        values: {'member': 'fermat'},
+      );
+      await enter(tester, 'position', '19');
+      await run(tester);
+      expect(
+        find.text('For this sequence, positions up to 18 are available.'),
+        findsWidgets,
+      );
     });
 
     testWidgets('Zahlenfolge: 1,5 als Position → Ganzzahl-Fehler', (
       tester,
     ) async {
-      await pumpTool(tester, 'number_sequences', values: {'member': 'primes'});
-      await enter(tester, 'index', '1,5');
+      await pumpTool(
+        tester,
+        'numbersequence_nth',
+        values: {'member': 'primes'},
+      );
+      await enter(tester, 'position', '1,5');
       await run(tester);
       expect(find.text('Please enter a whole number.'), findsWidgets);
     });

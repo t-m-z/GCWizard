@@ -1,0 +1,6 @@
+{
+  "tool.numbersequence_range": "Number sequences: range",
+  "numbersequence_range.keywords": "oeis numbersequence integersequences range",
+  "numbersequence_range.from": "From position (first number: 1)",
+  "numbersequence_range.to": "To position"
+}

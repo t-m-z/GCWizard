@@ -34,7 +34,7 @@ void main() {
       '/group/letter_codes',
       '/category/symbol_tables',
       '/tool/divide?numerator=6',
-      '/tool/number_sequences/fibonacci?index=10',
+      '/tool/numbersequence_nth/fibonacci?position=10',
     ]) {
       expect(redirect(location), isNull, reason: location);
     }
@@ -50,8 +50,8 @@ void main() {
     );
     expect(redirect('/tool/DIVIDE?_tab=t1'), '/tool/divide?_tab=t1');
     expect(
-      redirect('/number_sequences_primes?index=4'),
-      '/tool/number_sequences/primes?index=4',
+      redirect('/numbersequence_nth_primes?position=4'),
+      '/tool/numbersequence_nth/primes?position=4',
     );
   });
 

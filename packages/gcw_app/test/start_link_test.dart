@@ -52,11 +52,11 @@ void main() {
   });
 
   testWidgets('alter Link eines Familienmitglieds', (tester) async {
-    await _start(tester, '/#/fibonacci_numbersequence_nth?index=10');
+    await _start(tester, '/#/fibonacci_numbersequence_nth?position=11');
     expect(find.text('55'), findsWidgets);
     expect(
       locationOf(tester),
-      '/tool/number_sequences/fibonacci?query=nth&index=10',
+      '/tool/numbersequence_nth/fibonacci?position=11',
     );
   });
 

@@ -41,14 +41,21 @@ void main() {
     final controller = TabsController(inMemoryServices());
     await controller.openById(
       'fibonacci_numbersequence_nth',
-      initial: {'index': '7'},
+      initial: {'position': '7'},
     );
-    expect(controller.preview!.entry.id, 'number_sequences');
+    expect(controller.preview!.entry.id, 'numbersequence_nth');
     expect(controller.preview!.values, {
       'member': 'fibonacci',
-      'query': 'nth',
-      'index': '7',
+      'position': '7',
     });
+  });
+
+  test('sehr langes Ergebnis: der Tab merkt sich nur den Anfang', () async {
+    final controller = TabsController(inMemoryServices());
+    await controller.openById('divide');
+    final tab = controller.preview!;
+    controller.setResultPreview(tab.id, '7' * 100000);
+    expect(tab.resultPreview, '7' * 500);
   });
 
   test('gespeicherter Tab mit alter ID bleibt erhalten', () async {

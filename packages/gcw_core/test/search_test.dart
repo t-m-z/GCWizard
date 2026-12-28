@@ -135,23 +135,23 @@ void main() {
 
   test('Mitglied: eigener Treffer mit zusammengesetztem Titel', () async {
     final search = await _german();
+    const queries = ['nth', 'range', 'check', 'digits', 'containsdigits'];
+    final families = [for (final q in queries) 'numbersequence_$q'];
+    final members = [for (final id in families) '$id/fibonacci'];
     final hits = search.find('fibonacci');
-    expect(_ids(hits), [
-      'number_sequences/fibonacci',
-      'number_sequences', // über das Stichwort
-    ]);
-    expect(hits.first.title, 'Zahlenfolgen · Fibonacci-Zahlen');
+    expect(_ids(hits), unorderedEquals(members));
+    expect(
+      hits.map((hit) => hit.title),
+      contains('Zahlenfolgen: n-te Zahl · Fibonacci-Folge'),
+    );
     // Der Name der Familie allein bringt nicht alle Mitglieder.
-    expect(_ids(search.find('zahlenfolge')), ['number_sequences']);
-    // Stichworte der Familie nennen einzelne Mitglieder; andere passen nicht.
-    expect(_ids(search.find('zahlen fibonacci')), [
-      'number_sequences/fibonacci',
-      'number_sequences',
-    ]);
-    // Englischer Name des Mitglieds in der deutschen App.
+    expect(_ids(search.find('zahlenfolgen')), unorderedEquals(families));
+    expect(_ids(search.find('zahlen fibonacci')), unorderedEquals(members));
+    // Stichwort und englischer Name des Mitglieds in der deutschen App.
+    expect(_ids(search.find('a000045')), unorderedEquals(members));
     expect(
       _ids(search.find('prime numbers')),
-      contains('number_sequences/primes'),
+      contains('numbersequence_nth/primes'),
     );
   });
 

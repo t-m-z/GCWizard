@@ -58,7 +58,11 @@ final class Catalogs {
 final class Choice {
   final String id;
   final String labelKey;
-  const Choice(this.id, this.labelKey);
+
+  /// Stichworte als Textschlüssel; die Suche nutzt sie bei Familienmitgliedern
+  /// (EXT-034).
+  final List<String> keywords;
+  const Choice(this.id, this.labelKey, {this.keywords = const []});
 }
 
 /// Die Art eines Eingabefeldes. Jede Art bestimmt drei Dinge:

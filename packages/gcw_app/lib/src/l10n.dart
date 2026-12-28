@@ -47,6 +47,16 @@ ToolSearch toolSearch(List<ToolDefinition> tools, String locale) {
 String tr(String locale, String key) =>
     _catalogs[locale]?[key] ?? englishTexts[key] ?? key;
 
+/// Text zu einem Fehler. Platzhalter wie `{max}` kommen aus `error.fields`
+/// (L10N-003).
+String errorMessage(String locale, AppException error) {
+  var text = tr(locale, error.code);
+  for (final MapEntry(:key, :value) in error.fields.entries) {
+    text = text.replaceAll('{$key}', '$value');
+  }
+  return text;
+}
+
 /// „12 Tools“ oder „1 Tool“.
 String toolCount(String locale, int n) => tr(
   locale,

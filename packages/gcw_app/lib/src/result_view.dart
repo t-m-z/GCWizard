@@ -54,7 +54,7 @@ class GcwResultView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (error != null) {
-      final message = tr(locale, error!.code);
+      final message = errorMessage(locale, error!);
       return Card(
         color: Theme.of(context).colorScheme.errorContainer,
         child: Padding(
@@ -66,7 +66,7 @@ class GcwResultView extends StatelessWidget {
               const SizedBox(width: GcwMetrics.space8),
               Expanded(
                 child: Text(
-                  message == error!.code ? error!.code : message,
+                  message,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onErrorContainer,
                   ),
@@ -93,7 +93,7 @@ class GcwResultView extends StatelessWidget {
       sections: sections,
       // Mehrere Abschnitte tragen eigene Labels; ein Kartentitel „Ergebnis“
       // darüber wäre doppelt. Ein einzelner Abschnitt zeigt seinen Titel.
-      title: sections.length > 1 ? '' : null,
+      title: sections.length > 1 ? '' : sections.first.label,
       locale: locale,
       clipboard: clipboard,
       saveFile: saveFile,
