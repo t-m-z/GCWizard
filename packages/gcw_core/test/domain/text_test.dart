@@ -89,6 +89,11 @@ void main() {
     }
   });
 
+  test('removeAccents', () {
+    expect(removeAccents('Crème brûlée, Ñandú'), 'Creme brulee, Nandu');
+    expect(removeAccents('Äß ÇŁ'), 'AEss CL');
+  });
+
   test('normalizeUmlauts', () {
     expect(normalizeUmlauts('äöüßæ ÄÖÜẞÆ é1'), 'aeoeuessae AEOEUESSAE é1');
     expect(normalizeUmlauts(''), '');

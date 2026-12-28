@@ -5,6 +5,8 @@
 /// Hier steht nur, was ein migriertes Tool oder geteilte Logik schon braucht.
 library;
 
+import 'package:diacritic/diacritic.dart';
+
 /// Ersetzt Umlaute und `æ`, `ß` durch zwei Buchstaben: `Ä` → `AE`, `ß` → `ss`.
 String normalizeUmlauts(String input) => input.split('').map((letter) {
   if (letter == 'ß') return 'ss';
@@ -17,6 +19,9 @@ String normalizeUmlauts(String input) => input.split('').map((letter) {
   };
   return letter == letter.toLowerCase() ? out : out.toUpperCase();
 }).join();
+
+/// Wie [normalizeUmlauts], dazu Buchstaben mit Akzent ohne Akzent: `é` → `e`.
+String removeAccents(String text) => removeDiacritics(normalizeUmlauts(text));
 
 /// Fügt nach je [n] Zeichen [textToInsert] ein, nie am Ende.
 String insertEveryNthCharacter(String input, int n, String textToInsert) {
