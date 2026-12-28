@@ -10,6 +10,9 @@
 /// Die Faktoren stammen unverändert aus der alten App
 /// (`unit_converter/logic/`) und stehen als Rechnung da, damit ihre Herkunft
 /// erkennbar bleibt.
+///
+/// SI-Vorsätze sind kein eigener Begriff: Gängige Vielfache wie Millimeter oder
+/// Kilowatt stehen als normale Einheiten hier.
 library;
 
 import 'dart:math' show pi;
@@ -226,6 +229,11 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('energy', 'unit.energy', [
     UnitInfo('joule', 'unit.joule', 'J', factor: 1),
+    UnitInfo('kilojoule', 'unit.kilojoule', 'kJ', factor: 1000),
+    UnitInfo('megajoule', 'unit.megajoule', 'MJ', factor: 1e6),
+    UnitInfo('watt_hour', 'unit.watt_hour', 'Wh', factor: 3600),
+    UnitInfo('kilowatt_hour', 'unit.kilowatt_hour', 'kWh', factor: 3.6e6),
+    UnitInfo('kilocalorie', 'unit.kilocalorie', 'kcal', factor: 4186.8),
     UnitInfo('calorie', 'unit.calorie', 'cal', factor: 4.1868),
     UnitInfo(
       'british_thermal_unit',
@@ -239,6 +247,7 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('force', 'unit.force', [
     UnitInfo('newton', 'unit.newton', 'N', factor: 1),
+    UnitInfo('kilonewton', 'unit.kilonewton', 'kN', factor: 1000),
     UnitInfo(
       'pound_force',
       'unit.pound_force',
@@ -252,6 +261,10 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('length', 'unit.length', [
     UnitInfo('meter', 'unit.meter', 'm', factor: 1),
+    UnitInfo('nanometer', 'unit.nanometer', 'nm', factor: 1e-9),
+    UnitInfo('micrometer', 'unit.micrometer', 'µm', factor: 1e-6),
+    UnitInfo('millimeter', 'unit.millimeter', 'mm', factor: 0.001),
+    UnitInfo('decimeter', 'unit.decimeter', 'dm', factor: 0.1),
     UnitInfo('kilometer', 'unit.kilometer', 'km', factor: 1000),
     UnitInfo('centimeter', 'unit.centimeter', 'cm', factor: 0.01),
     UnitInfo('mile', 'unit.mile', 'mi', factor: 1609.344),
@@ -337,6 +350,8 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('mass', 'unit.mass', [
     UnitInfo('gram', 'unit.gram', 'g', factor: 1),
+    UnitInfo('microgram', 'unit.microgram', 'µg', factor: 1e-6),
+    UnitInfo('milligram', 'unit.milligram', 'mg', factor: 0.001),
     UnitInfo('kilogram', 'unit.kilogram', 'kg', factor: 1000),
     UnitInfo('metric_ton', 'unit.metric_ton', 't', factor: 1000 * 1000),
     UnitInfo('grain', 'unit.grain', 'gr', factor: 453.59237 / 7000),
@@ -406,6 +421,9 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('power', 'unit.power', [
     UnitInfo('watt', 'unit.watt', 'W', factor: 1),
+    UnitInfo('milliwatt', 'unit.milliwatt', 'mW', factor: 0.001),
+    UnitInfo('kilowatt', 'unit.kilowatt', 'kW', factor: 1000),
+    UnitInfo('megawatt', 'unit.megawatt', 'MW', factor: 1e6),
     UnitInfo('horsepower', 'unit.horsepower', 'hp', factor: 745.699871515585),
     UnitInfo(
       'metric_horsepower',
@@ -423,6 +441,8 @@ const List<UnitCategory> unitCategoriesContributions = [
   ]),
   UnitCategory('pressure', 'unit.pressure', [
     UnitInfo('pascal', 'unit.pascal', 'Pa', factor: 1),
+    UnitInfo('kilopascal', 'unit.kilopascal', 'kPa', factor: 1000),
+    UnitInfo('megapascal', 'unit.megapascal', 'MPa', factor: 1e6),
     UnitInfo('hectopascal', 'unit.hectopascal', 'hPa', factor: 100),
     UnitInfo('bar', 'unit.bar', 'bar', factor: 100000),
     UnitInfo('millibar', 'unit.millibar', 'mBar', factor: 100),
@@ -482,6 +502,8 @@ const List<UnitCategory> unitCategoriesContributions = [
     UnitInfo('hour', 'unit.hour', 'h', factor: 60 * 60),
     UnitInfo('minute', 'unit.minute', 'min', factor: 60),
     UnitInfo('second', 'unit.second', 's', factor: 1),
+    UnitInfo('millisecond', 'unit.millisecond', 'ms', factor: 0.001),
+    UnitInfo('microsecond', 'unit.microsecond', 'µs', factor: 1e-6),
     UnitInfo('wolverton', 'unit.wolverton', 'wl', factor: 0.864),
     UnitInfo('kovac', 'unit.kovac', 'kv', factor: 0.864),
     UnitInfo('martin', 'unit.martin', 'mn', factor: 86.4),
