@@ -1,0 +1,8 @@
+{
+  "tool.gray": "Gray Code",
+  "gray.input": "Numbers",
+  "gray.base": "Input",
+  "gray.decimal": "Decimal",
+  "gray.binary": "Binary",
+  "gray.keywords": "gray hamming distance binary"
+}

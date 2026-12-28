@@ -1,0 +1,8 @@
+{
+  "tool.cipherwheel": "Cipher Disk",
+  "cipherwheel.input": "Text or numbers",
+  "cipherwheel.letter": "Letter",
+  "cipherwheel.value": "Value of the letter",
+  "error_cipherwheel_letter": "Please enter one letter from A to Z.",
+  "cipherwheel.keywords": "cipherwheel decipherwheels stages decipherdisks decipherdiscs"
+}

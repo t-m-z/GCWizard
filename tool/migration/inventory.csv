@@ -850,11 +850,11 @@ vigenere,vigenere,Vigenere_vigenere,Vigenere,,family_member,vigenere_variants,B,
 coords_rhumbline_projection,coords_rhumbline_projection,WaypointProjectionRhumbline_coords_rhumbline_projection,WaypointProjectionRhumbline,COORDINATES,family_member,waypoint_projection,B,open,,,no,coords/map_view,,lib/tools/coords/rhumb_line/widget/rhumbline_waypoint_projection.dart
 coords_waypointprojection,coords_waypointprojection,WaypointProjectionGeodetic_coords_waypointprojection,WaypointProjectionGeodetic,COORDINATES,family_member,waypoint_projection,B,open,,,yes,coords/map_view,,lib/tools/coords/waypoint_projection/widget/waypoint_projection_geodetic.dart
 535,535,Grenztruppen535_535,Grenztruppen535,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/535/widget/535.dart
-abaddon,abaddon,Abaddon_abaddon,Abaddon,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/abaddon/widget/abaddon.dart
+abaddon,abaddon,Abaddon_abaddon,Abaddon,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/abaddon/widget/abaddon.dart
 adfgvx,adfgvx,ADFGVX_adfgvx,ADFGVX,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/polybios,,lib/tools/crypto_and_encodings/adfgvx/widget/adfgvx.dart
-affine,affine,Affine_affine,Affine,CRYPTOGRAPHY,single,,C,open,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/affine/widget/affine.dart
+affine,affine,Affine_affine,Affine,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/affine/widget/affine.dart
 alcoholmass,alcoholmass,AlcoholMass_alcoholmass,AlcoholMass,SCIENCE_AND_TECHNOLOGY,single,,C,open,decimal,,no,science_and_technology/unit_converter,,lib/tools/science_and_technology/alcohol_mass/widget/alcohol_mass.dart
-amsco,amsco,Amsco_amsco,Amsco,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/amsco/widget/amsco.dart
+amsco,amsco,Amsco_amsco,Amsco,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/amsco/widget/amsco.dart
 asciivalues,asciivalues,ASCIIValues_asciivalues,ASCIIValues,CRYPTOGRAPHY,single,,C,open,,,no,,,lib/tools/crypto_and_encodings/charsets/ascii_values/widget/ascii_values.dart
 astronomy_astrotimes,astronomy_astrotimes,AstroTimes_astronomy_astrotimes,AstroTimes,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/astrotimes/widget/astrotimes.dart
 astronomy_easter_easterdate,astronomy_easter_easterdate,EasterDate_astronomy_easter_easterdate,EasterDate,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/astronomy/easter/easter_date/widget/easter_date.dart
@@ -864,9 +864,9 @@ astronomy_moonriseset,astronomy_moonriseset,MoonRiseSet_astronomy_moonriseset,Mo
 astronomy_seasons,astronomy_seasons,Seasons_astronomy_seasons,Seasons,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/astronomy/seasons/widget/seasons.dart
 astronomy_sunposition,astronomy_sunposition,SunPosition_astronomy_sunposition,SunPosition,,single,,C,open,coordinate,,yes,,,lib/tools/science_and_technology/astronomy/sun_position/widget/sun_position.dart
 astronomy_sunriseset,astronomy_sunriseset,SunRiseSet_astronomy_sunriseset,SunRiseSet,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/sun_rise_set/widget/sun_rise_set.dart
-atbash,atbash,Atbash_atbash,Atbash,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,atbasch,lib/tools/crypto_and_encodings/atbash/widget/atbash.dart
+atbash,atbash,Atbash_atbash,Atbash,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,atbasch,lib/tools/crypto_and_encodings/atbash/widget/atbash.dart
 atomicnumberstotext,atomicnumberstotext,AtomicNumbersToText_atomicnumberstotext,AtomicNumbersToText,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/periodic_table/atomic_numbers_to_text/widget/atomic_numbers_to_text.dart
-avemaria,avemaria,AveMaria_avemaria,AveMaria,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/avemaria/widget/avemaria.dart
+avemaria,avemaria,AveMaria_avemaria,AveMaria,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/avemaria/widget/avemaria.dart
 bacon,bacon,Bacon_bacon,Bacon,,single,,C,open,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/bacon/widget/bacon.dart
 bacon_analyze,bacon_analyze,BaconAnalyze_bacon_analyze,BaconAnalyze,,single,,C,open,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/bacon/widget/bacon_analyze.dart
 ballistics,ballistics,Ballistics_ballistics,Ballistics,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/ballistics/widget/ballistics.dart
@@ -880,14 +880,14 @@ bloodalcoholcontent,bloodalcoholcontent,BloodAlcoholContent_bloodalcoholcontent,
 book_cipher,book_cipher,BookCipher_book_cipher,BookCipher,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/book_cipher/widget/book_cipher.dart
 bowling,bowling,Bowling_bowling,Bowling,GAMES,single,,C,open,integer,,yes,,,lib/tools/games/bowling/widget/bowling.dart
 brainfk,brainfk,Brainfk_brainfk,Brainfk,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/esoteric_programming_languages/brainfk/widget/brainfk.dart
-burrowswheeler,burrowswheeler,BurrowsWheeler_burrowswheeler,BurrowsWheeler,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/burrows_wheeler/widget/burrows_wheeler.dart
-caesar,caesar,Caesar_caesar,Caesar,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,no,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/caesar/widget/caesar.dart
+burrowswheeler,burrowswheeler,BurrowsWheeler_burrowswheeler,BurrowsWheeler,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/burrows_wheeler/widget/burrows_wheeler.dart
+caesar,caesar,Caesar_caesar,Caesar,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,no,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/caesar/widget/caesar.dart
 catan,catan,Catan_catan,Catan,GAMES,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/games/catan/widget/catan.dart
 chao,chao,Chao_chao,Chao,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/reverse,,lib/tools/crypto_and_encodings/chao/widget/chao.dart
 chef,chef,Chef_chef,Chef,,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/chef_language/widget/chef_language.dart
 chickenlanguage,chickenlanguage,ChickenLanguage_chickenlanguage,ChickenLanguage,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/chicken_language/widget/chicken_language.dart
 chronogram,chronogram,Chronogram_chronogram,Chronogram,,single,,C,open,flag text,,yes,,,lib/tools/crypto_and_encodings/roman_numbers/chronogram/widget/chronogram.dart
-cipherwheel,cipherwheel,CipherWheel_cipherwheel,CipherWheel,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/cipher_wheel/widget/cipher_wheel.dart
+cipherwheel,cipherwheel,CipherWheel_cipherwheel,CipherWheel,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/cipher_wheel/widget/cipher_wheel.dart
 colors,colors,ColorTool_colors,ColorTool,,single,,C,open,,,no,,,lib/tools/science_and_technology/colors/color_tool/widget/color_tool.dart
 combinatorics_combination,combinatorics_combination,Combination_combinatorics_combination,Combination,,single,,C,open,flag text,,yes,,,lib/tools/science_and_technology/combinatorics/combination/widget/combination.dart
 combinatorics_combinationpermutation,combinatorics_combinationpermutation,CombinationPermutation_combinatorics_combinationpermutation,CombinationPermutation,,single,,C,open,flag text,,no,,,lib/tools/science_and_technology/combinatorics/combination_permutation/widget/combination_permutation.dart
@@ -940,12 +940,12 @@ echo,echo,Echo_echo,Echo,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes
 elementsofgeocaching_dataview,elementsofgeocaching_dataview,ElementsOfGeocachingDataView_elementsofgeocaching_dataview,ElementsOfGeocachingDataView,,single,,C,open,codec|choice|flag,,no,crypto_and_encodings/roman_numbers/roman_numbers science_and_technology/unit_converter,,lib/tools/science_and_technology/periodic_table/periodic_table_data_view/widget/elements_of_geocaching_data_view.dart
 enclosedareas,enclosedareas,EnclosedAreas_enclosedareas,EnclosedAreas,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/enclosed_areas/widget/enclosed_areas.dart
 enigma,enigma,Enigma_enigma,Enigma,CRYPTOGRAPHY,single,,C,open,choice flag integer text,,yes,,,lib/tools/crypto_and_encodings/enigma/widget/enigma.dart
-fox,fox,Fox_fox,Fox,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/fox/widget/fox.dart
+fox,fox,Fox_fox,Fox,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/fox/widget/fox.dart
 gade,gade,Gade_gade,Gade,CRYPTOGRAPHY,single,,C,open,flag text,,yes,crypto_and_encodings/alphabet_values formula_solver games/verbal_arithmetic,,lib/tools/crypto_and_encodings/gade/widget/gade.dart
 gccode,gccode,GCCode_gccode,GCCode,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/gc_code/widget/gc_code.dart
 gcd,gcd,GCD_gcd,GCD,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,yes,,,lib/tools/science_and_technology/gcd/widget/gcd.dart
 geohashing,geohashing,Geohashing_geohashing,Geohashing,CRYPTOGRAPHY,single,,C,open,codec|choice|flag decimal integer,,yes,coords/map_view crypto_and_encodings/hashes,,lib/tools/coords/geohashing/widget/geohashing.dart
-gray,gray,Gray_gray,Gray,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/gray/widget/gray.dart
+gray,gray,Gray_gray,Gray,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/gray/widget/gray.dart
 gronsfeld,gronsfeld,Gronsfeld_gronsfeld,Gronsfeld,,single,,C,open,codec|choice|flag flag integer text,,yes,crypto_and_encodings/general_codebreakers/substitution_breaker crypto_and_encodings/rotation crypto_and_encodings/vigenere,,lib/tools/crypto_and_encodings/gronsfeld/widget/gronsfeld.dart
 guitarstrings,guitarstrings,GuitarStrings_guitarstrings,GuitarStrings,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/guitar_strings/widget/guitar_strings.dart
 hashes_hashbreaker,hashes_hashbreaker,HashBreaker_hashes_hashbreaker,HashBreaker,GENERAL_CODEBREAKERS,single,,C,open,text,async,yes,,,lib/tools/crypto_and_encodings/hashes/hash_breaker/widget/hash_breaker.dart
