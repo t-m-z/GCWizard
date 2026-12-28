@@ -125,7 +125,7 @@ class _TabHostState extends State<TabHost> {
   @override
   void initState() {
     super.initState();
-    if (parseToolLink(widget.location) == null) _root = widget.location.path;
+    if (!_isAction(widget.location)) _root = widget.location.path;
     _tabs = TabsController(_services)..addListener(_changed);
     _services.favorites.addListener(_rebuild);
     _services.profile.addListener(_rebuild);
@@ -135,11 +135,15 @@ class _TabHostState extends State<TabHost> {
     _start();
   }
 
+  /// Führt diese Adresse zu einem Tool oder Sheet statt zu einer Seite?
+  static bool _isAction(Uri location) =>
+      location.path == AppLocations.tabs || parseToolLink(location) != null;
+
   /// Erst die Tabs laden: Die Startadresse kann einen davon meinen (NAV-008).
   Future<void> _start() async {
     await _tabs.load();
     if (!mounted) return;
-    if (parseToolLink(widget.location) != null) {
+    if (_isAction(widget.location)) {
       await _apply(widget.location);
     } else {
       _applying = false;
@@ -212,6 +216,11 @@ class _TabHostState extends State<TabHost> {
   }
 
   Future<void> _show(Uri location) async {
+    if (location.path == AppLocations.tabs) {
+      // Das Sheet liegt über der jetzigen Ansicht; danach gilt deren Adresse.
+      _openTabs().ignore();
+      return;
+    }
     final target = parseToolLink(location);
     if (target == null) {
       setState(() => _root = location.path);
@@ -336,12 +345,8 @@ class _TabHostState extends State<TabHost> {
     _tabs.leaveTool(); // meldet die Änderung und damit die neue Adresse
   }
 
-  Future<void> _openTabs() => showTabsSheet(
-    context,
-    tabs: _tabs,
-    locale: AppScope.of(context).locale,
-    onNew: _pickNewTab,
-  );
+  Future<void> _openTabs() =>
+      showTabsSheet(context, tabs: _tabs, onNew: _pickNewTab);
 
   /// „Neu“ im Tabs-Sheet: die vollständige Werkzeugliste im Auswahlmodus; die
   /// Wahl legt direkt einen Tab an und zeigt ihn, Abbrechen ändert nichts.
