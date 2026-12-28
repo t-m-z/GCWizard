@@ -80,6 +80,17 @@ void main() {
       expect(next.profile, Profile.expert);
     });
 
+    testWidgets('gespeichertes Profil ist vorgewählt', (tester) async {
+      final storage = InMemoryKeyValueStore();
+      await storage.writeString('v1/settings/profile', 'expert');
+      final services = inMemoryServices(storage: storage, welcome: true);
+      await pumpApp(tester, services: services);
+      expect(locationOf(tester), '/welcome');
+      await _tap(tester, _key('welcome.start'));
+      expect(services.profile.profile, Profile.expert);
+      expect(find.text('Recently used'), findsOneWidget);
+    });
+
     testWidgets('Zurück schließt sie nicht; die Sprache wirkt sofort', (
       tester,
     ) async {
@@ -128,18 +139,6 @@ void main() {
       expect(locationOf(tester), '/tools/all');
       await _tap(tester, find.byType(BackButton));
       expect(locationOf(tester), '/tools');
-    });
-
-    testWidgets('Suche ersetzt den Inhalt, das X bringt ihn zurück', (
-      tester,
-    ) async {
-      await pumpApp(tester);
-      await tester.enterText(_key('search'), 'rot13');
-      await tester.pumpAndSettle();
-      expect(find.text('New here?'), findsNothing);
-      expect(_key('tool.rotation_rot13'), findsOneWidget);
-      await _tap(tester, find.byTooltip('Clear'));
-      expect(find.text('New here?'), findsOneWidget);
     });
 
     testWidgets('„Erfahren“ ohne Nutzung: Leerkarten', (tester) async {

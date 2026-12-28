@@ -39,6 +39,7 @@ import 'src/history_page.dart';
 import 'src/l10n.dart';
 import 'src/not_found_page.dart';
 import 'src/profile.dart';
+import 'src/search_page.dart';
 import 'src/services.dart';
 import 'src/start_page.dart';
 import 'src/tabs_controller.dart';
@@ -100,6 +101,22 @@ class _TabHostState extends State<TabHost> {
 
   /// Sortierung, mit der „Alle Tools“ öffnet (ui:APP-86).
   ToolSort _allSort = ToolSort.alphabetical;
+
+  /// Suchtext der Suchansicht. Er bleibt, solange man aus ihr ein Tool öffnet,
+  /// und wird beim Wechsel zu einem Ziel verworfen (ui:APP-10).
+  String _query = '';
+
+  /// Die Suche der gezeigten Sprache.
+  (String, ToolSearch)? _searchOf;
+
+  ToolSearch _search(String locale) {
+    if (_searchOf case (final of, final search) when of == locale) {
+      return search;
+    }
+    final search = toolSearch(_services.tools, locale);
+    _searchOf = (locale, search);
+    return search;
+  }
 
   bool _applying = true;
   int _turn = 0;
@@ -227,7 +244,14 @@ class _TabHostState extends State<TabHost> {
     await _tabs.openById(target.toolId, initial: values, link: location);
   }
 
-  void _open(ToolDefinition tool) => _tabs.openById(tool.id);
+  void _open(ToolDefinition tool, {String? member}) {
+    final values = {memberKey: ?member};
+    _tabs.openById(
+      tool.id,
+      initial: values,
+      link: member == null ? null : toolLocation(tool.id, values: values),
+    );
+  }
 
   /// Zeilenmenü und „Fortsetzen“ je Tool (UI-Spec `GcwListItem`, R6-1).
   ///
@@ -309,6 +333,7 @@ class _TabHostState extends State<TabHost> {
   }
 
   void _goRoot(String root) {
+    _query = '';
     _root = root;
     _tabs.leaveTool(); // meldet die Änderung und damit die neue Adresse
   }
@@ -331,6 +356,7 @@ class _TabHostState extends State<TabHost> {
           body: ToolListPage(
             key: const ValueKey('tabs.picker'),
             title: tr(locale, 'tools_all'),
+            search: _search(locale),
             tools: _services.tools,
             lastUsed: _data.lastUsed,
             onOpen: (tool) => Navigator.of(page).pop(tool),
@@ -345,8 +371,10 @@ class _TabHostState extends State<TabHost> {
   TabSnapshot? get _currentTab =>
       _tabs.index > 0 ? _tabs.tabs[_tabs.index - 1] : _tabs.preview;
 
-  /// Eine Ebene höher (APP-20): Gruppe → ihre Kategorie, sonst → Tools.
+  /// Eine Ebene höher (APP-20): Gruppe → ihre Kategorie, Suche → Start, sonst
+  /// → Tools.
   String get _parentRoot {
+    if (_root == AppLocations.search) return AppLocations.start;
     final members = toolGroups(_services.tools)[_group];
     final category = members == null ? null : MainCategory.of(members.first);
     return category == null ? AppLocations.tools : '/category/${category.id}';
@@ -454,7 +482,7 @@ class _TabHostState extends State<TabHost> {
 
   /// Das Ziel, zu dem [_root] gehört; `null` auf `/404` (nichts hervorgehoben).
   AppDestination? get _destination => switch (_root) {
-    AppLocations.start => AppDestination.start,
+    AppLocations.start || AppLocations.search => AppDestination.start,
     AppLocations.favorites => AppDestination.favorites,
     AppLocations.notFound => null,
     _ => AppDestination.tools, // `/tools` und alle Listen darunter
@@ -490,6 +518,7 @@ class _TabHostState extends State<TabHost> {
       title: tr(locale, category?.titleKey ?? group ?? 'tools_all'),
       tools: group == null ? tools : toolGroups(_services.tools)[group]!,
       groups: groups,
+      search: _search(locale),
       onGroup: (key) => _goRoot('/group/${key.split('.').last}'),
       onOpen: _open,
       lastUsed: _data.lastUsed,
@@ -501,8 +530,15 @@ class _TabHostState extends State<TabHost> {
     );
   }
 
+  /// Benutzte Tools, zuletzt benutzte zuerst.
+  List<ToolDefinition> get _recentTools {
+    final used = _data.lastUsed;
+    return _services.tools.where((t) => used.containsKey(t.id)).toList()
+      ..sort((a, b) => used[b.id]!.compareTo(used[a.id]!));
+  }
+
   /// Die Seite unter dem Tool.
-  Widget _rootPage() => switch (_root) {
+  Widget _rootPage(String locale) => switch (_root) {
     AppLocations.start => StartPage(
       tools: _services.tools,
       profile: _services.profile.profile,
@@ -510,6 +546,7 @@ class _TabHostState extends State<TabHost> {
       home: _services.profile.home,
       onAllTools: ({required recentFirst}) =>
           _goAll(recentFirst ? ToolSort.recent : ToolSort.alphabetical),
+      onSearch: () => _goRoot(AppLocations.search),
       onTools: () => _go(AppDestination.tools),
       onCategory: _goCategory,
       onCustomize: () => showCustomizeSheet(context, _services.profile),
@@ -518,6 +555,17 @@ class _TabHostState extends State<TabHost> {
       lastUsed: _data.lastUsed,
       usageCounts: _data.usageCounts,
       favoriteIds: _services.favorites.ids,
+    ),
+    AppLocations.search => SearchPage(
+      search: _search(locale),
+      initialQuery: _query,
+      onQuery: (query) => _query = query,
+      recentTools: _recentTools,
+      recentSearches: _data.searches,
+      onSubmitted: _data.addSearch,
+      onOpen: _open,
+      onClose: () => _goRoot(AppLocations.start),
+      infoOf: _infoOf,
     ),
     AppLocations.tools => ToolsPage(
       tools: _services.tools,
@@ -531,12 +579,12 @@ class _TabHostState extends State<TabHost> {
       infoOf: _infoOf,
     ),
     AppLocations.notFound => NotFoundPage(
-      tools: _services.tools,
+      search: _search(locale),
       onOpen: _open,
       onStart: () => _go(AppDestination.start),
       infoOf: _infoOf,
     ),
-    _ => _listPage(AppScope.of(context).locale),
+    _ => _listPage(locale),
   };
 
   ToolPage _toolPage(TabSnapshot tab, {required bool preview}) {
@@ -602,7 +650,7 @@ class _TabHostState extends State<TabHost> {
         if (_tabs.preview case final preview?)
           _toolPage(preview, preview: true)
         else
-          _rootPage(),
+          _rootPage(locale),
         for (final tab in _tabs.tabs) _toolPage(tab, preview: false),
       ],
     );
@@ -616,7 +664,7 @@ class _TabHostState extends State<TabHost> {
     // `PopScope`: Systemzurück im Tool poppt den Stapel oder verlässt das Tool,
     // statt die App zu beenden (NAV-025).
     return PopScope(
-      canPop: !inTool && !belowTools,
+      canPop: !inTool && !belowTools && _root != AppLocations.search,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },

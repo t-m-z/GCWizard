@@ -19,6 +19,8 @@ export 'src/run_contract.dart';
 export 'src/result.dart';
 export 'src/tool.dart';
 export 'src/tool_aliases.dart';
+export 'src/tool_search.dart';
+export 'src/search_text.dart';
 export 'src/categories.dart';
 export 'src/groups.dart';
 
@@ -45,6 +47,7 @@ export 'src/units.dart';
 export 'alphabet_registry.g.dart';
 export 'catalogs.dart';
 export 'constant_registry.g.dart';
+export 'search_index.g.dart';
 export 'texts.g.dart';
 export 'symbol_tables.g.dart';
 export 'tool_summaries.g.dart';

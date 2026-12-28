@@ -9,20 +9,20 @@ import 'package:material_ui/material_ui.dart';
 import 'app_scope.dart';
 import 'l10n.dart';
 import 'tokens.dart';
-import 'tool_search.dart';
+import 'search_page.dart';
 import 'tool_tile.dart';
 
 class NotFoundPage extends StatefulWidget {
   const NotFoundPage({
     super.key,
-    required this.tools,
+    required this.search,
     required this.onOpen,
     required this.onStart,
     required this.infoOf,
   });
 
-  final List<ToolDefinition> tools;
-  final void Function(ToolDefinition tool) onOpen;
+  final ToolSearch search;
+  final OpenHit onOpen;
   final VoidCallback onStart;
   final ToolTileInfoOf infoOf;
 
@@ -31,19 +31,12 @@ class NotFoundPage extends StatefulWidget {
 }
 
 class _NotFoundPageState extends State<NotFoundPage> {
-  String _needle = '';
+  String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
     final theme = Theme.of(context).textTheme;
-    // Ohne Eingabe keine Liste: Dafür gibt es die Startseite.
-    final found = _needle.isEmpty
-        ? const <ToolDefinition>[]
-        : [
-            for (final tool in widget.tools)
-              if (matchesTool(tool, _needle, locale)) tool,
-          ];
     const gap = SizedBox(height: GcwMetrics.space12);
     return ListView(
       key: const ValueKey('not_found'),
@@ -63,22 +56,19 @@ class _NotFoundPageState extends State<NotFoundPage> {
             prefixIcon: const Icon(Icons.search),
             isDense: true,
           ),
-          onChanged: (text) =>
-              setState(() => _needle = text.trim().toLowerCase()),
+          onChanged: (text) => setState(() => _query = text),
         ),
         gap,
-        if (_needle.isNotEmpty && found.isEmpty) ...[
-          Text(tr(locale, 'no_tools')),
-          gap,
-        ],
-        for (final tool in found) ...[
-          ToolTile(
-            tool: tool,
-            locale: locale,
-            onTap: () => widget.onOpen(tool),
-            info: widget.infoOf(tool),
+        // Ohne Eingabe keine Liste: Dafür gibt es die Startseite.
+        if (_query.trim().isNotEmpty) ...[
+          ...searchHitRows(
+            locale,
+            search: widget.search,
+            query: _query,
+            onOpen: widget.onOpen,
+            infoOf: widget.infoOf,
           ),
-          const SizedBox(height: GcwMetrics.space8),
+          gap,
         ],
         Align(
           alignment: Alignment.centerLeft,
