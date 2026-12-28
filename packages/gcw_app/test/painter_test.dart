@@ -1,0 +1,73 @@
+// `GcwPainter`: Seitenverhältnis, Treffer und Screenreader (COMP-012, COMP-018).
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_app/src/ui_kit/gcw_painter.dart';
+import 'package:gcw_core/domain/segment_display/segment_display.dart';
+import 'package:gcw_core/domain/segment_display/segment_scene.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  final scene = segmentDisplayScene(SegmentDisplayType.seven, ['a', 'dp']);
+
+  Future<void> pump(WidgetTester tester, {ValueChanged<String>? onTap}) =>
+      tester.pumpWidget(
+        MaterialApp(
+          home: Center(
+            child: SizedBox(
+              width: 153, // doppeltes Maß der Szene
+              child: GcwPainter(
+                scene: scene,
+                semanticLabel: 'Display',
+                onTap: onTap,
+              ),
+            ),
+          ),
+        ),
+      );
+
+  testWidgets('behält das Seitenverhältnis der Szene', (tester) async {
+    await pump(tester);
+    expect(tester.getSize(find.byType(GcwPainter)), const Size(153, 198));
+  });
+
+  testWidgets('meldet die Form unter dem Finger, daneben nichts', (
+    tester,
+  ) async {
+    final taps = <String>[];
+    await pump(tester, onTap: taps.add);
+    final origin = tester.getTopLeft(find.byType(GcwPainter));
+    await tester.tapAt(origin + const Offset(62, 8)); // Mitte von `a`
+    await tester.tapAt(origin + const Offset(62, 98)); // Mitte von `g`
+    await tester.tapAt(origin + const Offset(62, 50)); // Loch dazwischen
+    await tester.tapAt(origin + const Offset(144, 188)); // Punkt
+    expect(taps, ['a', 'g', 'dp']);
+  });
+
+  testWidgets('Screenreader: jede Form ein Schalter', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final taps = <String>[];
+    await pump(tester, onTap: taps.add);
+    expect(find.bySemanticsLabel('Display'), findsOneWidget);
+    expect(
+      find.semantics.byLabel('a').evaluate().single,
+      isSemantics(label: 'a', isButton: true, isToggled: true),
+    );
+    expect(
+      find.semantics.byLabel('b').evaluate().single,
+      isSemantics(label: 'b', isButton: true, isToggled: false),
+    );
+    tester.semantics.tap(find.semantics.byLabel('b'));
+    expect(taps, ['b']);
+    semantics.dispose();
+  });
+
+  testWidgets('ohne Rückruf ein Bild mit Beschreibung', (tester) async {
+    final semantics = tester.ensureSemantics();
+    await pump(tester);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel('Display')),
+      isSemantics(label: 'Display', isImage: true),
+    );
+    expect(find.bySemanticsLabel('a'), findsNothing);
+    semantics.dispose();
+  });
+}
