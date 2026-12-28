@@ -130,7 +130,7 @@ final class ToolLicensePrivatePermission extends ToolLicense {
 sealed class ToolLicenseSource extends ToolLicense {
   const ToolLicenseSource({
     required this.author,
-    this.title,
+    required this.title,
     this.version,
     this.sourceUrl,
     this.year,
@@ -145,9 +145,10 @@ sealed class ToolLicenseSource extends ToolLicense {
     this.customComment,
   });
 
-  /// Autoren oder Organisation.
+  /// Autoren oder Organisation. Ist eine Pflichtangabe nicht bekannt, bleibt
+  /// sie leer (`''`) und fehlt in [fields].
   final String author;
-  final String? title;
+  final String title;
   final String? version;
 
   /// Am besten ein Archivstand oder eine feste Version der Seite.
@@ -167,8 +168,8 @@ sealed class ToolLicenseSource extends ToolLicense {
 
   @override
   List<LicenseField> fields() => [
-    LicenseField('license.author', author),
-    if (title case final title?)
+    if (author.isNotEmpty) LicenseField('license.author', author),
+    if (title.isNotEmpty)
       ..._linked(
         'license.title',
         version == null ? title : '$title ($version)',
@@ -310,13 +311,12 @@ final class ToolLicensePortedCode extends ToolLicenseSource {
   String get kindKey => 'license.kind_ported_code';
 }
 
-/// Bild aus fremder Quelle, notfalls ohne Titel und Adresse. Aus Schriften
-/// erzeugte Bilder: [ToolLicenseFont].
+/// Bild aus fremder Quelle. Aus Schriften erzeugte Bilder: [ToolLicenseFont].
 final class ToolLicenseImage extends ToolLicenseSource {
   const ToolLicenseImage({
     required super.author,
-    super.title,
-    super.sourceUrl,
+    required super.title,
+    required String super.sourceUrl,
     super.customComment,
     super.privatePermission,
     super.version,
@@ -412,6 +412,7 @@ List<LicenseField> _linked(
   String? url, {
   bool valueIsKey = false,
 }) {
+  if (url != null && url.isEmpty) url = null;
   final original = url == null
       ? null
       : RegExp(r'^https?://web\.archive\.org/web/[^/]+/(https?:.+)$')

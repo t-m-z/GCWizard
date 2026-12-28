@@ -15,6 +15,12 @@ import '../tokens.dart';
 const _imageSize = 56.0;
 const _tileWidth = 72.0;
 
+/// Breite für Tabellen, die oft Wörter statt Zeichen zeigen, wie „Hunde
+/// erlaubt“. Drei Spalten passen aufs Handy.
+const _wideTileWidth = 96.0;
+
+bool _isWord(SymbolEntry symbol) => symbol.code.length > 8;
+
 /// Raster aller Symbole. Tippen ruft [onTap]; darunter steht der Text, für den
 /// das Symbol steht.
 class SymbolGrid extends StatelessWidget {
@@ -24,40 +30,45 @@ class SymbolGrid extends StatelessWidget {
   final ValueChanged<SymbolEntry> onTap;
 
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: GcwMetrics.space8,
-    runSpacing: GcwMetrics.space8,
-    children: [
-      for (final symbol in table.entries)
-        // Der Dateiname ist eindeutig, der Code nicht: Eine Tabelle darf für
-        // ein Zeichen mehrere Bilder haben.
-        Semantics(
-          key: ValueKey('symbols.tile.${symbol.image}'),
-          button: true,
-          label: symbol.code,
-          excludeSemantics: true,
-          onTap: () => onTap(symbol),
-          child: InkWell(
+  Widget build(BuildContext context) {
+    final words = table.entries.where(_isWord).length;
+    final wide = words * 3 > table.entries.length;
+    return Wrap(
+      spacing: GcwMetrics.space8,
+      runSpacing: GcwMetrics.space8,
+      children: [
+        for (final symbol in table.entries)
+          // Der Dateiname ist eindeutig, der Code nicht: Eine Tabelle darf für
+          // ein Zeichen mehrere Bilder haben.
+          Semantics(
+            key: ValueKey('symbols.tile.${symbol.image}'),
+            button: true,
+            label: symbol.code,
+            excludeSemantics: true,
             onTap: () => onTap(symbol),
-            child: SizedBox(
-              width: _tileWidth,
-              child: Column(
-                children: [
-                  _SymbolImage(table.images[symbol.image]),
-                  Text(
-                    // Ein Leerzeichen wäre als Beschriftung unsichtbar.
-                    symbol.code == ' ' ? '␣' : symbol.code,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+            child: InkWell(
+              onTap: () => onTap(symbol),
+              child: SizedBox(
+                width: wide ? _wideTileWidth : _tileWidth,
+                child: Column(
+                  children: [
+                    _SymbolImage(table.images[symbol.image]),
+                    Text(
+                      // Ein Leerzeichen wäre als Beschriftung unsichtbar.
+                      symbol.code == ' ' ? '␣' : symbol.code,
+                      textAlign: TextAlign.center,
+                      style: wide || _isWord(symbol)
+                          ? Theme.of(context).textTheme.bodySmall
+                          : null,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-    ],
-  );
+      ],
+    );
+  }
 }
 
 /// Die Symbole zu [text] in Lesereihenfolge. Ein Zeichen ohne Symbol bleibt

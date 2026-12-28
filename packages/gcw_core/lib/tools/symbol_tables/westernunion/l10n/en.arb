@@ -1,0 +1,11 @@
+{
+  "symboltables_westernunion.title": "Western Union Teletype Code",
+  "symboltables_westernunion.keywords": "symbol westernunion 5dots horizontaldots blackandwhitedots soliddarkdots solidwhitedots 1x5grid tty telex computer teleprinter teletypewriter",
+  "symboltables_westernunion_shift_to_letter_table": "LETTERS FOLLOW",
+  "symboltables_westernunion_shift_to_sign_table": "NUMERALS FOLLOW",
+  "symboltables_westernunion_linefeed": "LINEFEED",
+  "symboltables_westernunion_bell": "BELL",
+  "symboltables_westernunion_city": "CITY",
+  "symboltables_westernunion_thru": "THRU",
+  "symboltables_westernunion_carriagereturn": "CARRIAGE RETURN"
+}

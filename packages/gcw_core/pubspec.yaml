@@ -24,6 +24,7 @@ flutter:
   assets:
     - lib/tools/symbol_tables/adlam/assets/
     - lib/tools/symbol_tables/albhed/assets/
+    - lib/tools/symbol_tables/alchemy/assets/
     - lib/tools/symbol_tables/alchemy_alphabet/assets/
     - lib/tools/symbol_tables/alchemy_code_gc_muzeum/assets/
     - lib/tools/symbol_tables/alien_mushrooms/assets/
@@ -48,13 +49,17 @@ flutter:
     - lib/tools/symbol_tables/base16/assets/
     - lib/tools/symbol_tables/base16_02/assets/
     - lib/tools/symbol_tables/baudot_1888/assets/
+    - lib/tools/symbol_tables/baudot_54123/assets/
     - lib/tools/symbol_tables/bibibinary/assets/
     - lib/tools/symbol_tables/billiard_balls/assets/
     - lib/tools/symbol_tables/birds_on_a_wire/assets/
     - lib/tools/symbol_tables/blox/assets/
     - lib/tools/symbol_tables/blue_monday/assets/
     - lib/tools/symbol_tables/brahmi_numerals/assets/
+    - lib/tools/symbol_tables/braille_de/assets/
+    - lib/tools/symbol_tables/braille_en/assets/
     - lib/tools/symbol_tables/braille_eu/assets/
+    - lib/tools/symbol_tables/braille_fr/assets/
     - lib/tools/symbol_tables/british_sign_language/assets/
     - lib/tools/symbol_tables/chain_of_death_direction/assets/
     - lib/tools/symbol_tables/chain_of_death_pairs/assets/
@@ -71,10 +76,16 @@ flutter:
     - lib/tools/symbol_tables/cirth_erebor/assets/
     - lib/tools/symbol_tables/cistercian/assets/
     - lib/tools/symbol_tables/clocks_1/assets/
+    - lib/tools/symbol_tables/clocks_2_1/assets/
+    - lib/tools/symbol_tables/clocks_2_2/assets/
     - lib/tools/symbol_tables/clocks_3/assets/
     - lib/tools/symbol_tables/codescript/assets/
+    - lib/tools/symbol_tables/color_add/assets/
     - lib/tools/symbol_tables/color_code/assets/
+    - lib/tools/symbol_tables/cookewheatstone_1/assets/
+    - lib/tools/symbol_tables/cookewheatstone_2/assets/
     - lib/tools/symbol_tables/cookewheatstone_5/assets/
+    - lib/tools/symbol_tables/country_flags/assets/
     - lib/tools/symbol_tables/covenant/assets/
     - lib/tools/symbol_tables/crystal/assets/
     - lib/tools/symbol_tables/cybertronic/assets/
@@ -82,6 +93,7 @@ flutter:
     - lib/tools/symbol_tables/cyrillic_numbers/assets/
     - lib/tools/symbol_tables/daedric/assets/
     - lib/tools/symbol_tables/dagger/assets/
+    - lib/tools/symbol_tables/dancing_men_original/assets/
     - lib/tools/symbol_tables/dancing_men_v1/assets/
     - lib/tools/symbol_tables/dancing_men_v2/assets/
     - lib/tools/symbol_tables/dancing_men_v3/assets/
@@ -90,6 +102,7 @@ flutter:
     - lib/tools/symbol_tables/devanagari_numerals/assets/
     - lib/tools/symbol_tables/dinotopia/assets/
     - lib/tools/symbol_tables/dni/assets/
+    - lib/tools/symbol_tables/dni_colors/assets/
     - lib/tools/symbol_tables/dni_numbers/assets/
     - lib/tools/symbol_tables/doop_speak/assets/
     - lib/tools/symbol_tables/dorabella/assets/
@@ -117,6 +130,7 @@ flutter:
     - lib/tools/symbol_tables/flags_nato/assets/
     - lib/tools/symbol_tables/flags_rn_howe/assets/
     - lib/tools/symbol_tables/flags_rn_marryat/assets/
+    - lib/tools/symbol_tables/flags_rn_popham/assets/
     - lib/tools/symbol_tables/fonic/assets/
     - lib/tools/symbol_tables/four_triangles/assets/
     - lib/tools/symbol_tables/foybreguet/assets/
@@ -130,6 +144,7 @@ flutter:
     - lib/tools/symbol_tables/gallifreyan/assets/
     - lib/tools/symbol_tables/gargish/assets/
     - lib/tools/symbol_tables/gc_attributes_ids/assets/
+    - lib/tools/symbol_tables/gc_attributes_meaning/assets/
     - lib/tools/symbol_tables/geovlog/assets/
     - lib/tools/symbol_tables/gernreich/assets/
     - lib/tools/symbol_tables/gerudo/assets/
@@ -173,11 +188,15 @@ flutter:
     - lib/tools/symbol_tables/iso7010_prohibition/assets/
     - lib/tools/symbol_tables/iso7010_safecondition/assets/
     - lib/tools/symbol_tables/iso7010_warning/assets/
+    - lib/tools/symbol_tables/ita1_1926/assets/
+    - lib/tools/symbol_tables/ita2_1929/assets/
+    - lib/tools/symbol_tables/ita2_1931/assets/
     - lib/tools/symbol_tables/jacobite/assets/
     - lib/tools/symbol_tables/japanese_numerals/assets/
     - lib/tools/symbol_tables/kabouter_abc/assets/
     - lib/tools/symbol_tables/kabouter_abc_1947/assets/
     - lib/tools/symbol_tables/kaktovik/assets/
+    - lib/tools/symbol_tables/kartrak/assets/
     - lib/tools/symbol_tables/kharoshthi/assets/
     - lib/tools/symbol_tables/klingon/assets/
     - lib/tools/symbol_tables/klingon_klinzhai/assets/
@@ -186,6 +205,7 @@ flutter:
     - lib/tools/symbol_tables/kurrent/assets/
     - lib/tools/symbol_tables/la_buse/assets/
     - lib/tools/symbol_tables/leitz_orgacolor/assets/
+    - lib/tools/symbol_tables/linear_b/assets/
     - lib/tools/symbol_tables/livre_cinqiesme/assets/
     - lib/tools/symbol_tables/lorm/assets/
     - lib/tools/symbol_tables/magicode/assets/
@@ -193,6 +213,8 @@ flutter:
     - lib/tools/symbol_tables/mandalorian/assets/
     - lib/tools/symbol_tables/marain/assets/
     - lib/tools/symbol_tables/marain_v2/assets/
+    - lib/tools/symbol_tables/mary_stuart_babington/assets/
+    - lib/tools/symbol_tables/mary_stuart_castelnau/assets/
     - lib/tools/symbol_tables/matoran/assets/
     - lib/tools/symbol_tables/maya_calendar_haab_codices/assets/
     - lib/tools/symbol_tables/maya_calendar_haab_inscripts/assets/
@@ -204,6 +226,7 @@ flutter:
     - lib/tools/symbol_tables/maze/assets/
     - lib/tools/symbol_tables/medieval_runes/assets/
     - lib/tools/symbol_tables/minimoys/assets/
+    - lib/tools/symbol_tables/moon/assets/
     - lib/tools/symbol_tables/moon_phases/assets/
     - lib/tools/symbol_tables/morse/assets/
     - lib/tools/symbol_tables/morse_1838_patent/assets/
@@ -214,6 +237,7 @@ flutter:
     - lib/tools/symbol_tables/murray_v2_fischer_corrected/assets/
     - lib/tools/symbol_tables/murray_v3_navy_1796/assets/
     - lib/tools/symbol_tables/murray_v4_roucoux/assets/
+    - lib/tools/symbol_tables/murraybaudot/assets/
     - lib/tools/symbol_tables/musica/assets/
     - lib/tools/symbol_tables/nazcaan/assets/
     - lib/tools/symbol_tables/new_zealand_sign_language/assets/
@@ -222,11 +246,16 @@ flutter:
     - lib/tools/symbol_tables/nortman/assets/
     - lib/tools/symbol_tables/nortman_de_beda/assets/
     - lib/tools/symbol_tables/notes_doremi/assets/
+    - lib/tools/symbol_tables/notes_names_altoclef/assets/
+    - lib/tools/symbol_tables/notes_names_bassclef/assets/
+    - lib/tools/symbol_tables/notes_names_trebleclef/assets/
     - lib/tools/symbol_tables/notes_notevalues/assets/
     - lib/tools/symbol_tables/notes_restvalues/assets/
+    - lib/tools/symbol_tables/nyctography/assets/
     - lib/tools/symbol_tables/oak_island_money_pit/assets/
     - lib/tools/symbol_tables/oak_island_money_pit_extended/assets/
     - lib/tools/symbol_tables/oak_island_money_pit_libyan/assets/
+    - lib/tools/symbol_tables/ogham/assets/
     - lib/tools/symbol_tables/old_hungarian/assets/
     - lib/tools/symbol_tables/optical_fiber_fotag/assets/
     - lib/tools/symbol_tables/optical_fiber_iec60304/assets/
@@ -234,8 +263,10 @@ flutter:
     - lib/tools/symbol_tables/ottride/assets/
     - lib/tools/symbol_tables/phoenician/assets/
     - lib/tools/symbol_tables/pipeline/assets/
+    - lib/tools/symbol_tables/pipeline_din2403/assets/
     - lib/tools/symbol_tables/pixel/assets/
     - lib/tools/symbol_tables/planet/assets/
+    - lib/tools/symbol_tables/planets/assets/
     - lib/tools/symbol_tables/pleiadian/assets/
     - lib/tools/symbol_tables/pokemon_unown/assets/
     - lib/tools/symbol_tables/postcode_01247/assets/
@@ -259,6 +290,7 @@ flutter:
     - lib/tools/symbol_tables/rhesus_b/assets/
     - lib/tools/symbol_tables/rhesus_c1/assets/
     - lib/tools/symbol_tables/rhesus_c2/assets/
+    - lib/tools/symbol_tables/rm4scc/assets/
     - lib/tools/symbol_tables/robots/assets/
     - lib/tools/symbol_tables/romulan/assets/
     - lib/tools/symbol_tables/runes/assets/
@@ -267,10 +299,12 @@ flutter:
     - lib/tools/symbol_tables/sanluca/assets/
     - lib/tools/symbol_tables/sarati/assets/
     - lib/tools/symbol_tables/scream/assets/
+    - lib/tools/symbol_tables/semaphore/assets/
     - lib/tools/symbol_tables/shadoks/assets/
     - lib/tools/symbol_tables/sheikah/assets/
     - lib/tools/symbol_tables/sheliak/assets/
     - lib/tools/symbol_tables/shoes/assets/
+    - lib/tools/symbol_tables/siemens/assets/
     - lib/tools/symbol_tables/sign/assets/
     - lib/tools/symbol_tables/sith/assets/
     - lib/tools/symbol_tables/skullz/assets/
@@ -292,8 +326,10 @@ flutter:
     - lib/tools/symbol_tables/switch_keylock_keys/assets/
     - lib/tools/symbol_tables/tae/assets/
     - lib/tools/symbol_tables/tamil_numerals/assets/
+    - lib/tools/symbol_tables/telegraph_pasley/assets/
     - lib/tools/symbol_tables/telegraph_popham/assets/
     - lib/tools/symbol_tables/telegraph_prussia/assets/
+    - lib/tools/symbol_tables/telegraph_schmidt/assets/
     - lib/tools/symbol_tables/templers/assets/
     - lib/tools/symbol_tables/tenctonese_printed/assets/
     - lib/tools/symbol_tables/tengwar_beleriand/assets/
@@ -306,6 +342,7 @@ flutter:
     - lib/tools/symbol_tables/theban/assets/
     - lib/tools/symbol_tables/three_squares/assets/
     - lib/tools/symbol_tables/tifinagh/assets/
+    - lib/tools/symbol_tables/tines/assets/
     - lib/tools/symbol_tables/tll/assets/
     - lib/tools/symbol_tables/toki_pona_letters_names/assets/
     - lib/tools/symbol_tables/toki_pona_letters_symbols/assets/
@@ -319,6 +356,7 @@ flutter:
     - lib/tools/symbol_tables/unitology/assets/
     - lib/tools/symbol_tables/utopian/assets/
     - lib/tools/symbol_tables/visitor_1984/assets/
+    - lib/tools/symbol_tables/visitor_2009/assets/
     - lib/tools/symbol_tables/voynich/assets/
     - lib/tools/symbol_tables/vulcanian/assets/
     - lib/tools/symbol_tables/wakandan/assets/
@@ -332,6 +370,7 @@ flutter:
     - lib/tools/symbol_tables/weather_ww/assets/
     - lib/tools/symbol_tables/webdings/assets/
     - lib/tools/symbol_tables/weldon/assets/
+    - lib/tools/symbol_tables/westernunion/assets/
     - lib/tools/symbol_tables/wind_mill_signals_v1/assets/
     - lib/tools/symbol_tables/wind_mill_signals_v2/assets/
     - lib/tools/symbol_tables/windforce_beaufort/assets/
@@ -346,6 +385,7 @@ flutter:
     - lib/tools/symbol_tables/yinyang/assets/
     - lib/tools/symbol_tables/zamonian/assets/
     - lib/tools/symbol_tables/zentradi/assets/
+    - lib/tools/symbol_tables/zodiac_signs/assets/
     - lib/tools/symbol_tables/zodiac_signs_latin/assets/
     - lib/tools/symbol_tables/zodiac_z340/assets/
     - lib/tools/symbol_tables/zodiac_z408/assets/

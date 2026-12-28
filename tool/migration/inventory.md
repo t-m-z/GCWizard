@@ -6,11 +6,11 @@ Erzeugt mit `dart run tool/migration/inventory.dart`, nicht von Hand ändern. Ei
 
 | Welle | Inhalt | Tools | Migriert | Tests im selben Ordner |
 | --- | --- | ---: | ---: | ---: |
-| A | Symboltabellen | 372 | 327 | - |
+| A | Symboltabellen | 372 | 367 | - |
 | B | Familien | 352 | 0 | 84 |
 | C | Einzeltools | 260 | 0 | 142 |
 | D | Sonderfälle | 72 | 0 | 24 |
-|  | Summe | 1056 | 327 | - |
+|  | Summe | 1056 | 367 | - |
 
 Nicht migriert, sondern neu gebaut: 118 Auswahlseiten und 8 App-Seiten.
 
