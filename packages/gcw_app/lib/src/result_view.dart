@@ -11,6 +11,7 @@ import 'package:gcw_core/gcw_core.dart';
 import 'tokens.dart';
 
 import 'l10n.dart';
+import 'services.dart' show FileSaver;
 import 'ui_kit/gcw_result.dart';
 
 /// Kurze Textform einer Tool-Ausgabe für Verlaufszeile und Vorschau
@@ -36,6 +37,7 @@ class GcwResultView extends StatelessWidget {
     this.output,
     this.error,
     required this.clipboard,
+    required this.saveFile,
   });
 
   final String locale;
@@ -44,6 +46,9 @@ class GcwResultView extends StatelessWidget {
 
   /// Für den Kopierknopf von `GcwResult` (App-Zwischenablage, STATE-039).
   final ClipboardService clipboard;
+
+  /// Für den Speichern-Knopf von Dateien und Bildern (OUT-011).
+  final FileSaver saveFile;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +95,7 @@ class GcwResultView extends StatelessWidget {
       title: sections.length > 1 ? '' : null,
       locale: locale,
       clipboard: clipboard,
+      saveFile: saveFile,
       monospace: true, // Ergebnisse in Festbreite (THM-40)
     );
   }
@@ -116,6 +122,7 @@ class GcwResultView extends StatelessWidget {
             label: label ?? tr(locale, 'result'),
             text: output.display,
             image: output.isImage ? bytes : null,
+            file: output.toFile(),
             copyable: false,
           ),
         ],

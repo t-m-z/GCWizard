@@ -5,12 +5,9 @@
 /// Paket gehört **hinter** diese Schnittstelle (Wrapper-Pflicht, Q4): Tools,
 /// Formular und Renderer kennen nur `FilePickerPort`.
 ///
-/// Der Prototyp liefert bewusst **keine** echte Auswahl (keine neue
-/// Abhängigkeit, A-45):
-/// - [UnwiredFilePicker] ist der Standard. Die Oberfläche zeigt dann
-///   „Prototyp: Dateiauswahl nicht verdrahtet“ und sperrt den Knopf.
-/// - Tests setzen einen eigenen Port ein, der Bytes direkt liefert
-///   (`test/support/fake_file_picker.dart`).
+/// Die App nutzt `PlatformFilePicker` (`platform/files.dart`). Tests setzen
+/// einen eigenen Port ein, der Bytes direkt liefert
+/// (`test/support/fake_file_picker.dart`), oder [UnwiredFilePicker].
 library;
 
 import 'package:gcw_core/gcw_core.dart';
@@ -28,7 +25,7 @@ abstract interface class FilePickerPort {
   });
 }
 
-/// Standard im Prototyp: nicht verdrahtet.
+/// Keine Auswahl: Die Oberfläche zeigt einen Hinweis und sperrt den Knopf.
 final class UnwiredFilePicker implements FilePickerPort {
   const UnwiredFilePicker();
 

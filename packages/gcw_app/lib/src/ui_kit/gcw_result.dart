@@ -15,7 +15,9 @@ import 'package:flutter/services.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../file_problem.dart';
 import '../l10n.dart';
+import '../services.dart' show FileSaver;
 import '../tokens.dart';
 import 'gcw_table.dart';
 
@@ -29,6 +31,7 @@ final class GcwResultSection {
     this.copy,
     this.image,
     this.copyable = true,
+    this.file,
   }) : assert((text == null) != (rows == null), 'Text oder Tabelle');
 
   /// Bild-Abschnitt (`BinaryOutput` mit `image/*`, OUT-011): zeigt die Bytes
@@ -38,6 +41,9 @@ final class GcwResultSection {
 
   /// `false` blendet den Kopierknopf aus (`copy == null`, OUT-006, A-33).
   final bool copyable;
+
+  /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf.
+  final FileValue? file;
 
   final String label;
   final String? text;
@@ -65,6 +71,7 @@ class GcwResult extends StatelessWidget {
     this.monospace = false,
     this.maxCollapsedLines = 12,
   }) : sections = [GcwResultSection(label: title ?? '', text: text)],
+       saveFile = null,
        title = title;
 
   /// Mehrere Abschnitte in einer Karte, je mit eigenem Kopierknopf.
@@ -73,6 +80,7 @@ class GcwResult extends StatelessWidget {
     required this.sections,
     required this.locale,
     required this.clipboard,
+    this.saveFile,
     this.title,
     this.monospace = false,
     this.maxCollapsedLines = 12,
@@ -81,6 +89,9 @@ class GcwResult extends StatelessWidget {
   final List<GcwResultSection> sections;
   final String locale;
   final ClipboardService clipboard;
+
+  /// Ohne ihn hat ein Abschnitt mit Datei keinen Speichern-Knopf.
+  final FileSaver? saveFile;
   final String? title;
   final bool monospace;
 
@@ -110,8 +121,7 @@ class GcwResult extends StatelessWidget {
                     ),
                   ),
                   // Ein Abschnitt: Kopierknopf in der Kopfzeile (UI-Spec).
-                  if (single && sections.first.copyable)
-                    _copyButton(context, sections.first),
+                  if (single) ..._buttons(context, sections.first),
                 ],
               ),
             for (final section in sections) ...[
@@ -125,7 +135,7 @@ class GcwResult extends StatelessWidget {
                         style: theme.textTheme.labelLarge,
                       ),
                     ),
-                    if (section.copyable) _copyButton(context, section),
+                    ..._buttons(context, section),
                   ],
                 ),
               if (section.image case final image?)
@@ -200,6 +210,39 @@ class GcwResult extends StatelessWidget {
           ),
       ],
     );
+  }
+
+  List<Widget> _buttons(BuildContext context, GcwResultSection section) => [
+    if ((section.file, saveFile) case (final file?, final save?))
+      IconButton(
+        key: const ValueKey('gcw_save'),
+        tooltip: tr(locale, 'file_save'),
+        icon: const Icon(Icons.save_alt),
+        onPressed: () => _save(context, file, save),
+      ),
+    if (section.copyable) _copyButton(context, section),
+  ];
+
+  Future<void> _save(
+    BuildContext context,
+    FileValue file,
+    FileSaver save,
+  ) async {
+    try {
+      final saved = await save(file);
+      if (!saved || !context.mounted) return;
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(tr(locale, 'file_saved'))));
+    } on Object catch (error, stack) {
+      if (context.mounted) {
+        reportFileProblem(
+          context,
+          tr(locale, 'file_save_failed'),
+          error,
+          stack,
+        );
+      }
+    }
   }
 
   Widget _copyButton(BuildContext context, GcwResultSection section) =>

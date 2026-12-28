@@ -18,6 +18,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: GcwResultView(
+            saveFile: (_) async => false,
             locale: 'en',
             output: const NumberOutput(212.00000000000003),
             clipboard: services.clipboard,
@@ -42,6 +43,7 @@ void main() {
       MaterialApp(
         home: Scaffold(
           body: GcwResultView(
+            saveFile: (_) async => false,
             locale: 'en',
             output: const TextOutput('0.5', display: '½'),
             clipboard: services.clipboard,

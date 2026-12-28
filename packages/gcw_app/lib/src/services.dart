@@ -12,6 +12,7 @@ library;
 import 'package:gcw_core/gcw_core.dart' as core;
 import 'package:gcw_core/gcw_core.dart';
 
+import '../platform/files.dart' as platform;
 import '../platform/open_url.dart' as platform;
 import 'favorites.dart';
 import 'file_picker_port.dart';
@@ -30,6 +31,10 @@ typedef ToolLoader = Future<ToolEntry> Function(String id);
 /// Öffnet eine Adresse außerhalb der App; `false` = ging nicht.
 typedef UrlOpener = Future<bool> Function(Uri url);
 
+/// Speichert eine Datei an einem Ort, den der Nutzer wählt; `false` =
+/// abgebrochen. Ein Fehler beim Schreiben wird geworfen.
+typedef FileSaver = Future<bool> Function(FileValue file);
+
 final class AppServices {
   final HistoryStore history;
   final UsageStore usage;
@@ -42,10 +47,11 @@ final class AppServices {
   final Clock now;
   final IdGenerator newId;
 
-  /// Dateiauswahl der Plattform (UI-029). Im Prototyp nicht verdrahtet.
+  /// Dateiauswahl der Plattform (UI-029).
   final FilePickerPort filePicker;
 
   final UrlOpener openUrl;
+  final FileSaver saveFile;
 
   /// Metadaten für Liste, Suche und Gruppen; lädt keine Tool-Module.
   final List<ToolDefinition> tools;
@@ -63,6 +69,7 @@ final class AppServices {
     required this.tools,
     required this.loadTool,
     required this.openUrl,
+    required this.saveFile,
     FavoritesStore? favorites,
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
@@ -84,6 +91,8 @@ final class AppServices {
       tools: core.toolDefinitions,
       loadTool: core.loadTool,
       openUrl: platform.openUrl,
+      saveFile: platform.saveFile,
+      filePicker: const platform.PlatformFilePicker(),
     );
   }
 

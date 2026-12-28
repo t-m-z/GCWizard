@@ -2,7 +2,7 @@
 /// „Datei wählen“ und „Entfernen“.
 ///
 /// Das Widget kennt weder Plattform noch Paket: Die Auswahl kommt über den
-/// `FilePickerPort`. Ist er nicht verdrahtet (Prototyp), steht ein Hinweis da
+/// `FilePickerPort`. Ist er nicht verdrahtet, steht ein Hinweis da
 /// und der Knopf ist gesperrt.
 ///
 /// Zustände der Anzeige:
@@ -16,6 +16,7 @@ import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../file_picker_port.dart';
+import '../file_problem.dart';
 import '../l10n.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
@@ -38,12 +39,23 @@ class GcwFileField extends StatelessWidget {
 
   FileFieldKind get _kind => field.kind as FileFieldKind;
 
-  Future<void> _pick() async {
-    final file = await picker.pick(
-      extensions: _kind.extensions,
-      mimeTypes: _kind.mimeTypes,
-    );
-    if (file != null) form.setFile(field, file);
+  Future<void> _pick(BuildContext context) async {
+    try {
+      final file = await picker.pick(
+        extensions: _kind.extensions,
+        mimeTypes: _kind.mimeTypes,
+      );
+      if (file != null && context.mounted) form.setFile(field, file);
+    } on Object catch (error, stack) {
+      if (context.mounted) {
+        reportFileProblem(
+          context,
+          tr(locale, 'file_open_failed'),
+          error,
+          stack,
+        );
+      }
+    }
   }
 
   @override
@@ -61,7 +73,14 @@ class GcwFileField extends StatelessWidget {
       key: ValueKey('field:${field.id}'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(tr(locale, field.labelKey), style: theme.textTheme.labelLarge),
+        // Volle Breite, sonst schrumpft eine Karte nur mit diesem Feld.
+        SizedBox(
+          width: double.infinity,
+          child: Text(
+            tr(locale, field.labelKey),
+            style: theme.textTheme.labelLarge,
+          ),
+        ),
         const SizedBox(height: GcwMetrics.space4),
         Text(
           summary,
@@ -79,7 +98,7 @@ class GcwFileField extends StatelessWidget {
           children: [
             FilledButton.tonalIcon(
               key: ValueKey('field:${field.id}.pick'),
-              onPressed: picker.isWired ? _pick : null,
+              onPressed: picker.isWired ? () => _pick(context) : null,
               icon: const Icon(Icons.attach_file),
               label: Text(tr(locale, 'file_pick')),
             ),

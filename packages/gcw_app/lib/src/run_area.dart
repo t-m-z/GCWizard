@@ -27,6 +27,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n.dart';
 import 'result_view.dart';
+import 'services.dart' show FileSaver;
 import 'tokens.dart';
 
 class GcwRunArea extends StatefulWidget {
@@ -40,6 +41,7 @@ class GcwRunArea extends StatefulWidget {
     required this.onCancel,
     required this.locale,
     required this.clipboard,
+    required this.saveFile,
     this.outputBuilder,
     this.actions = const [],
   });
@@ -72,6 +74,9 @@ class GcwRunArea extends StatefulWidget {
 
   final String locale;
   final ClipboardService clipboard;
+
+  /// Für den Speichern-Knopf des Ergebnisses.
+  final FileSaver saveFile;
 
   @override
   State<GcwRunArea> createState() => _GcwRunAreaState();
@@ -146,6 +151,7 @@ class _GcwRunAreaState extends State<GcwRunArea> {
           output: shownOutput,
           error: shownError,
           clipboard: widget.clipboard,
+          saveFile: widget.saveFile,
         );
     if (showStale && (shownOutput != null || shownError != null)) {
       // Abgedimmt, aber lesbar und kopierbar (Kontrast bleibt über 3:1).
