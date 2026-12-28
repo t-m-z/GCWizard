@@ -1,0 +1,10 @@
+{
+  "symboltables_ita1_1926.title": "International Telegraph Alphabet No 1, 1926",
+  "symboltables_ita1_1926.keywords": "symbol ccitt itu ccif telegraphs punchedtapes punchtapes punchedpapertapes cards papertapes pipelinings jeanmauriceemilebaudot 5characters plusandhyphens plusandminuses plussesandminuses plusesandminuses circlesanddots tty telex computer teleprinter teletypewriter",
+  "symboltables_ita1_1926_shift_to_sign_table": "SPACE, NUMERALS FOLLOW",
+  "symboltables_ita1_1926_shift_to_letter_table": "SPACE, LETTERS FOLLOW",
+  "symboltables_ita1_1926_national_1": "National Symbol 1",
+  "symboltables_ita1_1926_national_2": "National Symbol 2",
+  "symboltables_ita1_1926_national_3": "National Symbol 3",
+  "symboltables_ita1_1926_national_4": "National Symbol 4"
+}

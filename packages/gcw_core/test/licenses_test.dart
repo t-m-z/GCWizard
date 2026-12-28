@@ -52,6 +52,12 @@ void main() {
       _rows(const ToolLicenseOfflineBook(author: 'A', title: 'T', year: 2006)),
       ['author=A', 'title=T', 'date=2006'],
     );
+    expect(
+      _rows(
+        const ToolLicenseOnlineArticle(author: '', title: 'T', sourceUrl: ''),
+      ),
+      ['title=T'],
+    );
     expect(_rows(const ToolLicensePrivatePermission()), [
       'permission=license.permission_granted',
     ]);

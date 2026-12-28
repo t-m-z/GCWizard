@@ -1,0 +1,14 @@
+{
+  "symboltables_pipeline_din2403.title": "Pipeline Color Codes (DIN 2403)",
+  "symboltables_pipeline_din2403.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold din2403 ral pipes pipelines stripes navyblue redandyellow blackandyellow blackandred blackandbrown",
+  "symboltables_pipeline_din2403_acids": "Acid",
+  "symboltables_pipeline_din2403_air": "Air",
+  "symboltables_pipeline_din2403_flammable_gases": "Flammable Gas",
+  "symboltables_pipeline_din2403_flammable_liquids": "Flammable Liquid",
+  "symboltables_pipeline_din2403_lyes": "Lye",
+  "symboltables_pipeline_din2403_non-flammable_gases": "Non-Flammable Gas",
+  "symboltables_pipeline_din2403_non-flammable_liquids": "Non-Flammable Liquid",
+  "symboltables_pipeline_din2403_oxygen": "Oxygen",
+  "symboltables_pipeline_din2403_steam": "Steam",
+  "symboltables_pipeline_din2403_water": "Water"
+}

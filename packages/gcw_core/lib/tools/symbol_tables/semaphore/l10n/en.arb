@@ -1,0 +1,11 @@
+{
+  "symboltables_semaphore.title": "Semaphore",
+  "symboltables_semaphore.keywords": "symbol semaphores 2flags twoflags redyellowflag upperbody torso",
+  "symboltables_semaphore_cancel": "CANCEL",
+  "symboltables_semaphore_correct": "CORRECT",
+  "symboltables_semaphore_error": "ERROR",
+  "symboltables_semaphore_attention": "ATTENTION",
+  "symboltables_semaphore_letters_following": "LETTERS FOLLOWING",
+  "symboltables_semaphore_numerals_following": "DIGITS FOLLOWING",
+  "symboltables_semaphore_rest": "REST"
+}

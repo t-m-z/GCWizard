@@ -67,6 +67,23 @@ void main() {
     expect(_images(tester), 2);
   });
 
+  testWidgets('lange Namen stehen ganz da, auf Deutsch übersetzt', (
+    tester,
+  ) async {
+    await pumpTool(
+      tester,
+      'symboltables_gc_attributes_meaning',
+      locale: 'de',
+      services: inMemoryServices(
+        assets: _assets('gc_attributes_meaning', archive: 'gc_attributes.zip'),
+      ),
+      size: const Size(390, 5000),
+    );
+    final label = find.text('HUNDE ERLAUBT');
+    expect(label, findsOneWidget);
+    expect(tester.widget<Text>(label).overflow, isNull);
+  });
+
   testWidgets('Knöpfe: Leerzeichen anfügen, letztes Zeichen löschen', (
     tester,
   ) async {

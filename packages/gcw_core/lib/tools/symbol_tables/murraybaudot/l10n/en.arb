@@ -1,0 +1,7 @@
+{
+  "symboltables_murraybaudot.title": "Murray Baudot Code",
+  "symboltables_murraybaudot.keywords": "symbol ccitt itu ccif telegraphs punchedtapes punchtapes punchedpapertapes cards papertapes pipelinings donaldmurray 5positions 5dots soliddarkdots solidwhitedots blackandwhitedots 1x5grid 5x1grid horizontaldots verticaldots 5dots siemens tty telex computer teleprinter teletypewriter",
+  "symboltables_murraybaudot_shift_to_letter_table": "LETTERS FOLLOW",
+  "symboltables_murraybaudot_shift_to_sign_table": "NUMERALS FOLLOW",
+  "symboltables_murraybaudot_linefeed": "LINEFEED"
+}
