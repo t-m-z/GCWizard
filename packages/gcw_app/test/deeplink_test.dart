@@ -25,6 +25,17 @@ void main() {
     expect(target.values['index'], '4');
   });
 
+  test('Hash-Link der alten App', () {
+    final target = parseToolLink(
+      Uri.parse('https://gcwizard.net/#/rot13?input=Hello%20World'),
+    );
+    expect(target!.toolId, 'rot13');
+    expect(target.values, {'input': 'Hello World'});
+    for (final url in ['/#/', '/#', '/#/?', '/#abc']) {
+      expect(parseToolLink(Uri.parse('https://gcwizard.net$url')), isNull);
+    }
+  });
+
   test('kein Tool-Pfad', () {
     expect(parseToolLink(Uri.parse('https://gcwizard.net/about')), isNull);
   });

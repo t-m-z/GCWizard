@@ -37,6 +37,41 @@ void main() {
     },
   );
 
+  test('alte ID öffnet das heutige Tool mit den Werten des Alias', () async {
+    final controller = TabsController(inMemoryServices());
+    await controller.openById(
+      'fibonacci_numbersequence_nth',
+      initial: {'index': '7'},
+    );
+    expect(controller.preview!.entry.id, 'number_sequences');
+    expect(controller.preview!.values, {
+      'member': 'fibonacci',
+      'query': 'nth',
+      'index': '7',
+    });
+  });
+
+  test('gespeicherter Tab mit alter ID bleibt erhalten', () async {
+    final services = inMemoryServices();
+    await services.storage.writeStringList('v1/tabs/index', ['t1', 't2']);
+    for (final (id, tool) in [('t1', 'base_base64'), ('t2', 'gibt_es_nicht')]) {
+      await services.storage.writeString(
+        'v1/tabs/$id',
+        jsonEncode({
+          'v': 1,
+          'data': {
+            'toolId': tool,
+            'values': {'input': 'A'},
+          },
+        }),
+      );
+    }
+    final controller = TabsController(services);
+    await controller.load();
+    expect(controller.tabs.single.entry.id, 'base64');
+    expect(controller.tabs.single.values['input'], 'A');
+  });
+
   test('Kopie legt einen Tab an und hält die Werte', () async {
     final services = inMemoryServices();
     final controller = TabsController(services);

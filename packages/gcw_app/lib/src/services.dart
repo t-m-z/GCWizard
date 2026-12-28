@@ -97,6 +97,9 @@ final class AppServices {
     await cleanUp();
   }
 
+  /// Löst auch frühere IDs auf (NAV-005); `null` = unbekannt.
+  ToolTarget? resolve(String id) => resolveTool(tools, id);
+
   /// Tool-Definition zu einer ID oder `null` (alter Link, entferntes Tool).
   ToolDefinition? toolById(String id) {
     for (final tool in tools) {

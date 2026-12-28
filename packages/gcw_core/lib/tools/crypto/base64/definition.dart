@@ -6,6 +6,7 @@ import '../../../src/tool.dart';
 
 const base64Definition = ToolDefinition(
   id: 'base64',
+  aliases: [ToolAlias('base_base64'), ToolAlias('Base64_base_base64')],
   titleKey: 'tool.base64',
   category: 'crypto',
   codec: true,

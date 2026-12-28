@@ -105,12 +105,25 @@ final class SymbolTableBody extends ToolBody {
   });
 }
 
+/// Eine frühere ID eines Tools. [values] sind die Eingaben, für die sie stand:
+/// `fibonacci_numbersequence_nth` war ein eigenes Tool und ist heute die Familie
+/// `number_sequences` mit `member: fibonacci` und `query: nth`.
+final class ToolAlias {
+  final String id;
+  final Map<String, Object?> values;
+  const ToolAlias(this.id, [this.values = const {}]);
+}
+
 /// Metadaten eines Tools. **Nur Daten**, keine Funktionen: Diese Klasse wird
 /// beim App-Start für Liste und Suche geladen, das Tool-Modul erst beim Öffnen
 /// (TOOL-002, TOOL-023, P4).
 final class ToolDefinition {
   /// Stabile ID (snake_case). Steht in Links, Verlauf, Tabs und REST.
   final String id;
+
+  /// Frühere IDs, die weiter zu diesem Tool führen (TOOL-003): alte Link-IDs
+  /// und `longId` (`Klasse_id`), unter der die alte App Favoriten speichert.
+  final List<ToolAlias> aliases;
 
   /// Statischer Textschlüssel des Titels, nie `'tool.' + id` (L10N-002).
   final String titleKey;
@@ -145,6 +158,7 @@ final class ToolDefinition {
 
   const ToolDefinition({
     required this.id,
+    this.aliases = const [],
     required this.titleKey,
     required this.category,
     required this.body,

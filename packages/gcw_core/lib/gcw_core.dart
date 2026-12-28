@@ -17,6 +17,7 @@ export 'src/output.dart';
 export 'src/run_contract.dart';
 export 'src/result.dart';
 export 'src/tool.dart';
+export 'src/tool_aliases.dart';
 export 'src/groups.dart';
 
 // Ports (Schnittstellen zur Plattform, umgesetzt in App/Server)

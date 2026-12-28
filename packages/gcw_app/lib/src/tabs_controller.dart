@@ -87,11 +87,13 @@ class TabsController extends ChangeNotifier {
       try {
         final frames = <TabFrame>[];
         for (final (toolId, values) in record.frames) {
+          final target = services.resolve(toolId);
+          if (target == null) throw UnknownToolException(toolId);
           frames.add(
             TabFrame(
               'f${frames.length}',
-              await services.loadTool(toolId),
-              values,
+              await services.loadTool(target.tool.id),
+              {...target.values, ...values},
             ),
           );
         }
@@ -197,11 +199,13 @@ class TabsController extends ChangeNotifier {
     String id, {
     Map<String, Object?> initial = const {},
   }) async {
+    final target = services.resolve(id);
+    if (target == null) return; // unbekanntes Tool: Startseite bleibt
     try {
-      final entry = await services.loadTool(id);
-      open(entry, initial: initial);
+      final entry = await services.loadTool(target.tool.id);
+      open(entry, initial: {...target.values, ...initial});
     } on UnknownToolException {
-      // unbekanntes Tool: Startseite bleibt
+      // Tool entfernt: Startseite bleibt
     }
   }
 

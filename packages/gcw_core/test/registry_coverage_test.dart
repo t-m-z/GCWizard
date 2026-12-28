@@ -52,6 +52,10 @@ void main() {
     expect(toolDefinitions.map((d) => d.id).toList(), ids);
   });
 
+  test('Aliase sind eindeutig und gültig (TOOL-003)', () {
+    expect(aliasProblems(toolDefinitions), isEmpty);
+  });
+
   const points = {
     'coordinate_formats': 'format_registry.g.dart',
     'unit_categories': 'unit_registry.g.dart',

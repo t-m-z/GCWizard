@@ -14,7 +14,19 @@ final class DeepLinkTarget {
 }
 
 /// Liefert `null`, wenn die URL kein Tool-Pfad ist.
+///
+/// Links der alten App stehen hinter dem `#` (`/#/rot13?input=abc`, NAV-004).
+/// Die ID kann eine frühere sein; aufgelöst wird sie beim Öffnen (NAV-005).
 DeepLinkTarget? parseToolLink(Uri uri) {
+  if (uri.fragment.startsWith('/')) {
+    final old = Uri.tryParse(uri.fragment);
+    if (old == null || old.pathSegments.isEmpty) return null;
+    if (old.pathSegments.first != 'tool') {
+      final id = old.pathSegments.first;
+      return id.isEmpty ? null : DeepLinkTarget(id, null, old.queryParameters);
+    }
+    return parseToolLink(old);
+  }
   final segments = uri.pathSegments;
   final index = segments.indexOf('tool');
   if (index < 0 || index + 1 >= segments.length) return null;
