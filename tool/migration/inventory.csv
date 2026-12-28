@@ -125,7 +125,7 @@ vanity_selection,vanity_selection,VanitySelection_vanity_selection,VanitySelecti
 vigenere_selection,vigenere_selection,VigenereSelection_vigenere_selection,VigenereSelection,CRYPTOGRAPHY,selection,,,open,,,no,,,lib/application/category_views/selector_lists/vigenere_selection.dart
 wherigourwigo_selection,wherigourwigo_selection,WherigoSelection_wherigourwigo_selection,WherigoSelection,CRYPTOGRAPHY,selection,,,open,,,no,,,lib/application/category_views/selector_lists/wherigo_urwigo_selection.dart
 zodiac_selection,zodiac_selection,ZodiacSelection_zodiac_selection,ZodiacSelection,MISCELLANEOUS,selection,,,open,,,no,,,lib/application/category_views/selector_lists/zodiac_selection.dart
-symboltables_adlam,symboltables_adlam,SymbolTable_symboltables_adlam,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/adlam
+symboltables_adlam,symboltables_adlam,SymbolTable_symboltables_adlam,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/adlam
 symboltables_albhed,symboltables_albhed,SymbolTable_symboltables_albhed,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/albhed
 symboltables_alchemy,symboltables_alchemy,SymbolTable_symboltables_alchemy,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/alchemy
 symboltables_alchemy_alphabet,symboltables_alchemy_alphabet,SymbolTable_symboltables_alchemy_alphabet,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/alchemy_alphabet
@@ -135,7 +135,7 @@ symboltables_allemans_germains,symboltables_allemans_germains,SymbolTable_symbol
 symboltables_alphabetum_arabum,symboltables_alphabetum_arabum,SymbolTable_symboltables_alphabetum_arabum,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/alphabetum_arabum
 symboltables_alphabetum_egiptiorum,symboltables_alphabetum_egiptiorum,SymbolTable_symboltables_alphabetum_egiptiorum,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/alphabetum_egiptiorum
 symboltables_alphabetum_gothicum,symboltables_alphabetum_gothicum,SymbolTable_symboltables_alphabetum_gothicum,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/alphabetum_gothicum
-symboltables_angerthas_cirth,symboltables_angerthas_cirth,SymbolTable_symboltables_angerthas_cirth,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/angerthas_cirth
+symboltables_angerthas_cirth,symboltables_angerthas_cirth,SymbolTable_symboltables_angerthas_cirth,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/angerthas_cirth
 symboltables_antiker,symboltables_antiker,SymbolTable_symboltables_antiker,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/antiker
 symboltables_aquaria,symboltables_aquaria,SymbolTable_symboltables_aquaria,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/aquaria
 symboltables_arabic_indian_numerals,symboltables_arabic_indian_numerals,SymbolTable_symboltables_arabic_indian_numerals,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/arabic_indian_numerals
@@ -202,7 +202,7 @@ symboltables_dancing_men_original,symboltables_dancing_men_original,SymbolTable_
 symboltables_dancing_men_v1,symboltables_dancing_men_v1,SymbolTable_symboltables_dancing_men_v1,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/dancing_men_v1
 symboltables_dancing_men_v2,symboltables_dancing_men_v2,SymbolTable_symboltables_dancing_men_v2,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/dancing_men_v2
 symboltables_dancing_men_v3,symboltables_dancing_men_v3,SymbolTable_symboltables_dancing_men_v3,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/dancing_men_v3
-symboltables_dancing_men_v4,symboltables_dancing_men_v4,SymbolTable_symboltables_dancing_men_v4,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/dancing_men_v4
+symboltables_dancing_men_v4,symboltables_dancing_men_v4,SymbolTable_symboltables_dancing_men_v4,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/dancing_men_v4
 symboltables_deafblind,symboltables_deafblind,SymbolTable_symboltables_deafblind,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/deafblind
 symboltables_devanagari_numerals,symboltables_devanagari_numerals,SymbolTable_symboltables_devanagari_numerals,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/devanagari_numerals
 symboltables_dinotopia,symboltables_dinotopia,SymbolTable_symboltables_dinotopia,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/dinotopia
@@ -355,7 +355,7 @@ symboltables_notes_names_altoclef,symboltables_notes_names_altoclef,SymbolTable_
 symboltables_notes_names_bassclef,symboltables_notes_names_bassclef,SymbolTable_symboltables_notes_names_bassclef,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/notes_names_bassclef
 symboltables_notes_names_trebleclef,symboltables_notes_names_trebleclef,SymbolTable_symboltables_notes_names_trebleclef,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/notes_names_trebleclef
 symboltables_notes_notevalues,symboltables_notes_notevalues,SymbolTable_symboltables_notes_notevalues,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/notes_notevalues
-symboltables_notes_restvalues,symboltables_notes_restvalues,SymbolTable_symboltables_notes_restvalues,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/notes_restvalues
+symboltables_notes_restvalues,symboltables_notes_restvalues,SymbolTable_symboltables_notes_restvalues,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/notes_restvalues
 symboltables_nyctography,symboltables_nyctography,SymbolTable_symboltables_nyctography,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/nyctography
 symboltables_oak_island_money_pit,symboltables_oak_island_money_pit,SymbolTable_symboltables_oak_island_money_pit,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/oak_island_money_pit
 symboltables_oak_island_money_pit_extended,symboltables_oak_island_money_pit_extended,SymbolTable_symboltables_oak_island_money_pit_extended,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/oak_island_money_pit_extended
@@ -449,7 +449,7 @@ symboltables_tetragrammatique_v2,symboltables_tetragrammatique_v2,SymbolTable_sy
 symboltables_thai_numerals,symboltables_thai_numerals,SymbolTable_symboltables_thai_numerals,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/thai_numerals
 symboltables_theban,symboltables_theban,SymbolTable_symboltables_theban,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/theban
 symboltables_three_squares,symboltables_three_squares,SymbolTable_symboltables_three_squares,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/three_squares
-symboltables_tifinagh,symboltables_tifinagh,SymbolTable_symboltables_tifinagh,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/tifinagh
+symboltables_tifinagh,symboltables_tifinagh,SymbolTable_symboltables_tifinagh,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/tifinagh
 symboltables_tines,symboltables_tines,SymbolTable_symboltables_tines,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/tines
 symboltables_tll,symboltables_tll,SymbolTable_symboltables_tll,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/tll
 symboltables_toki_pona_letters_names,symboltables_toki_pona_letters_names,SymbolTable_symboltables_toki_pona_letters_names,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/toki_pona_letters_names
@@ -459,7 +459,7 @@ symboltables_toki_pona_numbers_sitelen_pona,symboltables_toki_pona_numbers_sitel
 symboltables_toki_pona_numbers_sitelen_sitelen,symboltables_toki_pona_numbers_sitelen_sitelen,SymbolTable_symboltables_toki_pona_numbers_sitelen_sitelen,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/toki_pona_numbers_sitelen_sitelen
 symboltables_toki_pona_numbers_sitelen_telo,symboltables_toki_pona_numbers_sitelen_telo,SymbolTable_symboltables_toki_pona_numbers_sitelen_telo,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/toki_pona_numbers_sitelen_telo
 symboltables_tomtom,symboltables_tomtom,SymbolTable_symboltables_tomtom,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/tomtom
-symboltables_trafficsigns_germany,symboltables_trafficsigns_germany,SymbolTable_symboltables_trafficsigns_germany,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/trafficsigns_germany
+symboltables_trafficsigns_germany,symboltables_trafficsigns_germany,SymbolTable_symboltables_trafficsigns_germany,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/trafficsigns_germany
 symboltables_ulog,symboltables_ulog,SymbolTable_symboltables_ulog,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/ulog
 symboltables_unitology,symboltables_unitology,SymbolTable_symboltables_unitology,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/unitology
 symboltables_utopian,symboltables_utopian,SymbolTable_symboltables_utopian,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/utopian
@@ -491,7 +491,7 @@ symboltables_xelbet,symboltables_xelbet,SymbolTable_symboltables_xelbet,SymbolTa
 symboltables_yan_koryani,symboltables_yan_koryani,SymbolTable_symboltables_yan_koryani,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/yan_koryani
 symboltables_yavin,symboltables_yavin,SymbolTable_symboltables_yavin,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/yavin
 symboltables_yinyang,symboltables_yinyang,SymbolTable_symboltables_yinyang,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/yinyang
-symboltables_zamonian,symboltables_zamonian,SymbolTable_symboltables_zamonian,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/zamonian
+symboltables_zamonian,symboltables_zamonian,SymbolTable_symboltables_zamonian,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/zamonian
 symboltables_zentradi,symboltables_zentradi,SymbolTable_symboltables_zentradi,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/zentradi
 symboltables_zodiac_signs,symboltables_zodiac_signs,SymbolTable_symboltables_zodiac_signs,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/zodiac_signs
 symboltables_zodiac_signs_latin,symboltables_zodiac_signs_latin,SymbolTable_symboltables_zodiac_signs_latin,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/zodiac_signs_latin

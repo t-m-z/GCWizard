@@ -35,6 +35,7 @@ export 'src/coords.dart';
 export 'src/multitool.dart';
 export 'src/sequence_family.dart';
 export 'src/symbol_table.dart';
+export 'src/symbol_table_tool.dart';
 export 'src/symbols.dart';
 export 'src/units.dart';
 
@@ -44,5 +45,6 @@ export 'alphabet_registry.g.dart';
 export 'catalogs.dart';
 export 'constant_registry.g.dart';
 export 'texts.g.dart';
+export 'symbol_tables.g.dart';
 export 'tool_summaries.g.dart';
 export 'unit_registry.g.dart';

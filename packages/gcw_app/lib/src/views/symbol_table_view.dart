@@ -4,8 +4,8 @@
 /// `sortHook`), ein Tipp auf ein Symbol hängt seinen Code an das erste
 /// Textfeld, und darunter die Symbolfolge zum Eingabetext (`encodeHook`).
 /// Die Tabelle kommt über den Asset-Port; die Haken liefert das Tool
-/// (`HasSymbolHooks`). Im Prototyp zeigt ein Symbol Code und Namen als Text,
-/// Bilder (Bild-ZIP) gibt es im Prototyp nicht. Hat das Tool einen Maler
+/// (`HasSymbolHooks`). Eine Tabelle aus einem Bild-ZIP zeigt Bilder
+/// (`symbol_images.dart`), eine aus JSON Code und Namen. Hat das Tool einen Maler
 /// (`painter.dart`, ADR-0051), zeichnet er die Folge zusätzlich als Bild.
 library;
 
@@ -18,6 +18,7 @@ import '../l10n.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
 import 'custom_views.dart';
+import 'symbol_images.dart';
 import 'symbol_painter.dart';
 
 class SymbolTableView extends StatefulWidget {
@@ -41,7 +42,7 @@ class SymbolTableView extends StatefulWidget {
 }
 
 class _SymbolTableViewState extends State<SymbolTableView> {
-  List<SymbolEntry>? _table;
+  SymbolTable? _table;
   bool _failed = false;
 
   /// Maler des Tools (ADR-0051), sobald geladen; sonst nur Text.
@@ -59,7 +60,15 @@ class _SymbolTableViewState extends State<SymbolTableView> {
   @override
   void initState() {
     super.initState();
+    unawaited(_loadPainter());
     _load();
+  }
+
+  @override
+  void didUpdateWidget(SymbolTableView old) {
+    super.didUpdateWidget(old);
+    // Einige Codes sind übersetzte Wörter: neue Sprache, neue Tabelle.
+    if (old.locale != widget.locale) _load();
   }
 
   Future<void> _loadPainter() async {
@@ -83,15 +92,16 @@ class _SymbolTableViewState extends State<SymbolTableView> {
   }
 
   Future<void> _load() async {
-    unawaited(_loadPainter());
+    final locale = widget.locale;
     try {
-      final raw = await widget.assets.loadString(widget.body.tablePath);
-      final table = sortSymbols(
-        parseSymbolTable(raw),
-        widget.body.config,
+      final table = await SymbolTable.load(
+        widget.body,
+        widget.assets,
+        tableKey: widget.entry.id.replaceFirst(symbolTablePrefix, ''),
+        text: (key) => tr(locale, key),
         hooks: _hooks,
       );
-      if (mounted) setState(() => _table = table);
+      if (mounted && locale == widget.locale) setState(() => _table = table);
     } on Object {
       // Fehlende oder kaputte Tabelle: das Formular bleibt benutzbar; der Lauf
       // meldet `error_symbol_asset` (Q1).
@@ -104,6 +114,46 @@ class _SymbolTableViewState extends State<SymbolTableView> {
     if (field == null) return;
     final controller = widget.form.textController(field.id);
     controller.text = '${controller.text}${symbol.code}';
+  }
+
+  /// Bild-Tabelle: Knöpfe und Symbolfolge stehen über dem Raster, damit sie
+  /// auch bei Hunderten Symbolen neben dem Textfeld sichtbar bleiben.
+  Widget _imageCard(BuildContext context, SymbolTable table, String text) {
+    final field = _textField;
+    return Card(
+      key: const ValueKey('symbols.view'),
+      child: Padding(
+        padding: const EdgeInsets.all(GcwMetrics.space16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (field != null)
+              SymbolTextActions(
+                controller: widget.form.textController(field.id),
+                locale: widget.locale,
+              ),
+            if (text.isNotEmpty) ...[
+              Text(
+                tr(widget.locale, 'symbols_encoded'),
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              SymbolSequence(
+                key: const ValueKey('symbols.sequence'),
+                table: table,
+                text: text,
+              ),
+            ],
+            const SizedBox(height: GcwMetrics.space12),
+            Text(
+              tr(widget.locale, 'symbols_table'),
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            SymbolGrid(table: table, onTap: _append),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -124,12 +174,10 @@ class _SymbolTableViewState extends State<SymbolTableView> {
         final current = field == null
             ? ''
             : widget.form.textController(field.id).text;
-        final encoded = encodeSymbols(
-          current,
-          table,
-          widget.body.config,
-          hooks: _hooks,
-        );
+        if (table.images.isNotEmpty) {
+          return _imageCard(context, table, current);
+        }
+        final encoded = [...table.encode(current).nonNulls];
         return Card(
           key: const ValueKey('symbols.view'),
           child: Padding(
@@ -146,7 +194,7 @@ class _SymbolTableViewState extends State<SymbolTableView> {
                   spacing: GcwMetrics.space8,
                   runSpacing: GcwMetrics.space8,
                   children: [
-                    for (final symbol in table)
+                    for (final symbol in table.entries)
                       ActionChip(
                         key: ValueKey('symbols.chip.${symbol.code}'),
                         label: Text('${symbol.code} · ${symbol.name}'),

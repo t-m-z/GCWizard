@@ -28,7 +28,15 @@ AppServices inMemoryServices({
     // Gleiches Verhalten wie der generierte Lader: unbekannte ID → eigener Typ.
     loadTool: (id) async => toolEntries.firstWhere(
       (entry) => entry.id == id,
-      orElse: () => throw UnknownToolException(id),
+      // Symboltabellen haben kein `run.dart` und stehen nicht in `toolEntries`.
+      orElse: () => ToolEntry(
+        SymbolTableTool(
+          symbolTableDefinitions.firstWhere(
+            (d) => d.id == id,
+            orElse: () => throw UnknownToolException(id),
+          ),
+        ),
+      ),
     ),
   );
 }

@@ -84,16 +84,18 @@ final class CustomBody extends ToolBody {
   const CustomBody(this.kind, this.fields);
 }
 
-/// Symboltabelle als **Daten** (ADR-0047 Nr. 6): Tabelle (JSON-Asset im
+/// Symboltabelle als **Daten** (ADR-0047 Nr. 6): Tabelle (Bild-ZIP oder JSON im
 /// Tool-Ordner), Konfiguration und die Standard-Felder. Sonderfälle (eigene
 /// Sortierung, eigene Verschlüsselung) liefert das Tool als `SymbolTableHooks`
 /// (`HasSymbolHooks`, `hooks.dart` im Tool-Ordner), nie die Definition.
 ///
-/// Unterstützte `config`-Schlüssel im Prototyp: `case_sensitive` (bool,
-/// Standard `false`) und `ignore` (String: Zeichen, die beim Verschlüsseln
-/// übersprungen werden).
+/// `config` hat bei einem Bild-ZIP die Schlüssel aus `config.file`
+/// (`SymbolTableConfig`). Bei JSON sind es `case_sensitive` (bool, Standard
+/// `false`) und `ignore` (String: Zeichen, die beim Verschlüsseln übersprungen
+/// werden).
 final class SymbolTableBody extends ToolBody {
-  /// Asset-Pfad der Tabelle, relativ zur Wurzel von `gcw_core`.
+  /// Asset-Pfad der Tabelle, relativ zur Wurzel von `gcw_core`: ein Bild-ZIP
+  /// (`.zip`) oder eine JSON-Liste.
   final String tablePath;
   final Map<String, Object?> config;
   @override

@@ -65,8 +65,15 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 |---|---|---|
 | `archive` | Bild-ZIPs der Symboltabellen entpacken (ADR-0011, MIT, reines Dart) | `lib/src/symbol_table.dart` |
 
+## Eine Symboltabelle hinzufügen
+
+1. Ordner `gcw_core/lib/tools/symbol_tables/<key>/assets/` anlegen: ein Bild-ZIP, `logo.png` und bei Bedarf `config.file`.
+2. `l10n/en.arb` im Tabellen-Ordner mit `symboltables_<key>.title` und `symboltables_<key>.keywords`.
+3. Nur bei besonderer Reihenfolge oder Verschlüsselung: `hooks.dart` mit `symbolTableHooks`.
+4. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool; `symbol_tables_test.dart` prüft sie mit.
+
 ## Was aus dem Prototyp noch fehlt
 
-Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit Bildern, App Links, die Seiten `/about` und
+Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, weitere Symboltabellen, App Links, die Seiten `/about` und
 `/clipboard`, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
 nicht gegen die alte App abgenommen.
