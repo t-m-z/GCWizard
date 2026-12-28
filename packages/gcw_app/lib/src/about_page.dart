@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'about_credits.dart';
 import 'app_scope.dart';
 import 'l10n.dart';
 import 'services.dart';
@@ -139,8 +140,45 @@ class _AboutPageState extends State<AboutPage> {
                   ],
                 ),
               ),
+              const _Credits(title: 'about.team', groups: aboutTeam),
+              const _Credits(title: 'about.credits', groups: aboutCredits),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Karte mit Überschrift; je Aufgabe die Namen darunter.
+class _Credits extends StatelessWidget {
+  const _Credits({required this.title, required this.groups});
+
+  final String title;
+  final List<CreditGroup> groups;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = AppScope.of(context).locale;
+    final text = Theme.of(context).textTheme;
+    return Card(
+      key: ValueKey(title),
+      margin: const EdgeInsets.only(top: GcwMetrics.space16),
+      child: Padding(
+        padding: const EdgeInsets.all(GcwMetrics.space16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(tr(locale, title), style: text.titleMedium),
+            ),
+            for (final (role, names) in groups) ...[
+              const SizedBox(height: GcwMetrics.space12),
+              Text(tr(locale, role), style: text.bodySmall),
+              Text(names.join(', ')),
+            ],
+          ],
         ),
       ),
     );

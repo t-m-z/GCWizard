@@ -140,6 +140,15 @@ void main() {
       expect(find.textContaining('could not be opened'), findsOneWidget);
     });
 
+    testWidgets('Team und Danksagungen', (tester) async {
+      await pumpApp(tester);
+      await visit(tester, '/about');
+      await tester.scrollUntilVisible(_key('about.team'), 200);
+      expect(find.textContaining("Mark 'S-Man42' Lorenz"), findsWidgets);
+      await tester.scrollUntilVisible(find.text('Testers'), 200);
+      expect(find.textContaining('j2kun, JanRei'), findsOneWidget);
+    });
+
     test('Version und Build, fehlende Teile entfallen', () {
       expect(versionLabel('en', '4.0.0', '383'), 'Version 4.0.0 · Build 383');
       expect(versionLabel('en', '4.0.0', ''), 'Version 4.0.0');
