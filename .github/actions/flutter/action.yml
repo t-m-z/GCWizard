@@ -1,0 +1,25 @@
+name: Flutter einrichten
+description: Flutter in fester Version aus dem offiziellen Repository, mit Cache.
+inputs:
+  version:
+    description: Tag im Flutter-Repository
+    default: 3.50.0
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/flutter
+          ~/.pub-cache
+        key: flutter-${{ runner.os }}-${{ inputs.version }}-${{ hashFiles('packages/pubspec.lock') }}
+        restore-keys: flutter-${{ runner.os }}-${{ inputs.version }}-
+    - shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+      run: |
+        if [ ! -x ~/flutter/bin/flutter ]; then
+          git clone --quiet --depth 1 --branch "$VERSION" https://github.com/flutter/flutter.git ~/flutter
+        fi
+        echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+        ~/flutter/bin/flutter --version
