@@ -12,6 +12,7 @@ library;
 import 'package:gcw_core/gcw_core.dart' as core;
 import 'package:gcw_core/gcw_core.dart';
 
+import '../platform/open_url.dart' as platform;
 import 'favorites.dart';
 import 'file_picker_port.dart';
 import 'flavor.dart';
@@ -25,6 +26,9 @@ import 'usage.dart';
 typedef Clock = DateTime Function();
 typedef IdGenerator = String Function();
 typedef ToolLoader = Future<ToolEntry> Function(String id);
+
+/// Öffnet eine Adresse außerhalb der App; `false` = ging nicht.
+typedef UrlOpener = Future<bool> Function(Uri url);
 
 final class AppServices {
   final HistoryStore history;
@@ -41,6 +45,8 @@ final class AppServices {
   /// Dateiauswahl der Plattform (UI-029). Im Prototyp nicht verdrahtet.
   final FilePickerPort filePicker;
 
+  final UrlOpener openUrl;
+
   /// Metadaten für Liste, Suche und Gruppen; lädt keine Tool-Module.
   final List<ToolDefinition> tools;
 
@@ -56,6 +62,7 @@ final class AppServices {
     required this.newId,
     required this.tools,
     required this.loadTool,
+    required this.openUrl,
     FavoritesStore? favorites,
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
@@ -76,6 +83,7 @@ final class AppServices {
       newId: () => DateTime.now().microsecondsSinceEpoch.toString(),
       tools: core.toolDefinitions,
       loadTool: core.loadTool,
+      openUrl: platform.openUrl,
     );
   }
 

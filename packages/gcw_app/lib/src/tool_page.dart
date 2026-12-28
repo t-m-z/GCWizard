@@ -38,6 +38,7 @@ import 'app_scope.dart';
 import 'fields/field_renderer.dart';
 import 'history.dart';
 import 'l10n.dart';
+import 'licenses_sheet.dart';
 import 'member_list.dart';
 import 'run_area.dart';
 import 'result_view.dart';
@@ -382,6 +383,15 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
             onCopy: () => widget.onDuplicate?.call(_form.snapshot()),
             shareLabel: tr(locale, 'share'),
             onShare: _share,
+            licensesLabel: tr(locale, 'license.open'),
+            onLicenses: _definition.licenses.isEmpty
+                ? null
+                : () => showLicensesSheet(
+                    context,
+                    definition: _definition,
+                    locale: locale,
+                    openUrl: widget.services.openUrl,
+                  ),
           ),
           const SizedBox(height: GcwMetrics.space8),
           Expanded(
@@ -578,6 +588,8 @@ class _Header extends StatelessWidget {
     required this.onCopy,
     required this.shareLabel,
     required this.onShare,
+    required this.licensesLabel,
+    required this.onLicenses,
   });
 
   final String title;
@@ -587,6 +599,10 @@ class _Header extends StatelessWidget {
   final VoidCallback onCopy;
   final String shareLabel;
   final VoidCallback onShare;
+  final String licensesLabel;
+
+  /// `null`: Das Tool nennt keine Quellen, der Knopf fehlt.
+  final VoidCallback? onLicenses;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -600,6 +616,13 @@ class _Header extends StatelessWidget {
       Expanded(
         child: Text(title, style: Theme.of(context).textTheme.titleLarge),
       ),
+      if (onLicenses != null)
+        IconButton(
+          key: const ValueKey('licenses'),
+          tooltip: licensesLabel,
+          onPressed: onLicenses,
+          icon: const Icon(Icons.info_outline),
+        ),
       IconButton(
         key: const ValueKey('share'),
         tooltip: shareLabel,

@@ -124,6 +124,7 @@ void main() {
         key: 'x',
         archive: 'x.zip',
         hasHooks: true,
+        hasLicenses: true,
         config: {
           'special_mappings': {'a': r'$'},
         },
@@ -135,5 +136,6 @@ void main() {
     );
     expect(source, contains(r'{"a":"\$"}'));
     expect(source, contains('h0.symbolTableHooks'));
+    expect(source, contains('licenses: l0.symbolTableLicenses'));
   });
 }

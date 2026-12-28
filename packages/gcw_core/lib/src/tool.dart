@@ -27,13 +27,15 @@ library;
 import 'dart:async';
 
 import 'fields.dart';
+import 'licenses.dart';
 import 'navigation.dart';
 import 'output.dart';
 import 'result.dart';
 import 'run_contract.dart';
 
-// `RunMode` gehört zur Definition (`runMode`); `definition.dart` darf nur
-// `tool.dart` importieren (ADR-0026), deshalb reicht diese Datei den Typ durch.
+// `RunMode` und die Quellenangaben gehören zur Definition; `definition.dart` darf
+// nur `tool.dart` importieren (ADR-0026), deshalb reicht diese Datei sie durch.
+export 'licenses.dart';
 export 'run_contract.dart' show RunMode;
 
 /// Ob ein Tool im REST-Server erreichbar ist (ADR-0030).
@@ -158,6 +160,9 @@ final class ToolDefinition {
   /// Höchste Laufzeit eines Laufs; `null` = [defaultTimeLimit], 30 s (RUN-019).
   final Duration? timeLimit;
 
+  /// Quellen und Lizenzen in Anzeigereihenfolge (TOOL-017).
+  final List<ToolLicense> licenses;
+
   const ToolDefinition({
     required this.id,
     this.aliases = const [],
@@ -172,6 +177,7 @@ final class ToolDefinition {
     this.order = 0,
     this.opensTools = const [],
     this.timeLimit,
+    this.licenses = const [],
   });
 
   /// Alle Schlüssel, die dieses Tool annimmt (TOOL-041) – abgeleitet, nie gepflegt.

@@ -102,6 +102,7 @@ void main(List<String> args) {
       key: key,
       archive: _imageArchives(files).single,
       hasHooks: files.contains('hooks.dart'),
+      hasLicenses: files.contains('licenses.dart'),
       config: config.existsSync()
           ? jsonDecode(config.readAsStringSync()) as Map<String, Object?>
           : const {},
@@ -367,6 +368,7 @@ typedef SymbolTableFolder = ({
   String key,
   String archive,
   bool hasHooks,
+  bool hasLicenses,
   Map<String, Object?> config,
 });
 
@@ -411,20 +413,20 @@ String renderSymbolTables(List<SymbolTableFolder> tables) {
     ..writeln("import 'src/symbol_table_tool.dart';")
     ..writeln("import 'src/tool.dart';");
   for (final (i, t) in tables.indexed) {
-    if (!t.hasHooks) continue;
-    b.writeln(
-      "import 'tools/symbol_tables/${t.key}/hooks.dart' deferred as h$i;",
-    );
+    final folder = 'tools/symbol_tables/${t.key}';
+    if (t.hasHooks) b.writeln("import '$folder/hooks.dart' deferred as h$i;");
+    if (t.hasLicenses) b.writeln("import '$folder/licenses.dart' as l$i;");
   }
   b
     ..writeln()
     ..writeln('/// Definitionen aller Symboltabellen, nach Ordnername.')
     ..writeln('final List<ToolDefinition> symbolTableDefinitions = [');
-  for (final t in tables) {
+  for (final (i, t) in tables.indexed) {
     b.writeln(
       '  symbolTableDefinition(${literal(t.key)}, '
       'archive: ${literal(t.archive)}'
-      '${t.config.isEmpty ? '' : ', config: const ${literal(t.config)}'}),',
+      '${t.config.isEmpty ? '' : ', config: const ${literal(t.config)}'}'
+      '${t.hasLicenses ? ', licenses: l$i.symbolTableLicenses' : ''}),',
     );
   }
   b
