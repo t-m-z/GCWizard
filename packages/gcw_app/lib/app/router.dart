@@ -89,6 +89,7 @@ final class AppRouter {
           AppLocations.allTools,
           AppLocations.favorites,
           AppLocations.notFound,
+          '/category/:id',
           '/group/:id',
           '/tool/:id',
           '/tool/:id/:member',

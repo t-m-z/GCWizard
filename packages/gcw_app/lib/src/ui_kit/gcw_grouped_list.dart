@@ -48,8 +48,7 @@ class GcwGroupedList<T> extends StatefulWidget {
   /// `false` bei Sortierung „Häufig“/„Zuletzt“: dann gibt es keine Gruppen.
   final bool grouped;
 
-  /// Schwellen aus der UI-Spec (APP-94/95). Der Prototyp hat nur 11 Tools und
-  /// setzt sie zur Anschauung niedriger (siehe `home_page.dart`).
+  /// Schwellen aus der UI-Spec (APP-94/95).
   final int groupMinItems;
   final int scrubberMinItems;
 

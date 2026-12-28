@@ -28,6 +28,7 @@ void main() {
       '/settings',
       '/404',
       '/group/letter_codes',
+      '/category/symbol_tables',
       '/tool/divide?numerator=6',
       '/tool/number_sequences/fibonacci?index=10',
     ]) {
@@ -53,6 +54,7 @@ void main() {
       '/tool/x',
       '/tool/divide/x',
       '/group/x',
+      '/category/x',
       '/tools/x',
       '/a/b/c',
     ]) {
@@ -66,6 +68,7 @@ void main() {
       'tools',
       'favorites',
       'group',
+      'category',
       'settings',
       'welcome',
     ]) {
@@ -90,6 +93,8 @@ void main() {
     expect(locationOf(tester), '/');
     await _tap(tester, find.text('Tools').last);
     expect(locationOf(tester), '/tools');
+    await _tap(tester, find.byKey(const ValueKey('tools.all')));
+    expect(locationOf(tester), '/tools/all');
     await openFromList(tester, 'ROT-13');
     expect(locationOf(tester), '/tool/rotation_rot13');
     await _tap(tester, find.byTooltip('Copy to new tab'));
@@ -98,7 +103,7 @@ void main() {
       matches(RegExp(r'^/tool/rotation_rot13\?_tab=.+$')),
     );
     await _tap(tester, find.byType(BackButton));
-    expect(locationOf(tester), '/tools');
+    expect(locationOf(tester), '/tools/all');
   });
 
   testWidgets('Zurück im Browser: Tab behält seine Eingabe', (tester) async {

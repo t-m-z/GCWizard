@@ -101,14 +101,18 @@ void main() {
     expect(locationOf(tester), '/');
   });
 
-  testWidgets('/group/<id>: nur diese Gruppe, Zurück zu Tools', (tester) async {
+  testWidgets('/group/<id>: Zurück zur Kategorie, dann zu Tools', (
+    tester,
+  ) async {
     await _start(tester, '/group/letter_codes');
-    expect(find.text('LETTER CODES'), findsOneWidget);
-    expect(find.text('ALL TOOLS'), findsNothing);
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    expect(locationOf(tester), '/tools');
-    expect(find.text('ALL TOOLS'), findsOneWidget);
+    expect(find.text('Letter codes'), findsOneWidget);
+    expect(find.byKey(const ValueKey('tool.divide')), findsNothing);
+    for (final parent in ['/category/cryptography', '/tools']) {
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(locationOf(tester), parent);
+    }
+    expect(find.byType(BackButton), findsNothing);
   });
 
   testWidgets('_tab zeigt den gespeicherten Tab, unbekannt = leeres Tool', (

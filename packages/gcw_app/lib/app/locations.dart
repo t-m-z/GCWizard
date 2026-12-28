@@ -44,6 +44,8 @@ String? redirectOf(List<ToolDefinition> tools, Uri uri) {
       return _toolRedirect(tools, uri, id);
     case ['tool', final id, final member]:
       return _toolRedirect(tools, uri, id, member);
+    case ['category', final id]:
+      return MainCategory.byId(id) == null ? AppLocations.notFound : null;
     case ['group', final id]:
       return groupKeyOf(tools, id) == null ? AppLocations.notFound : null;
     case [final page] when AppLocations._pages.contains(page):

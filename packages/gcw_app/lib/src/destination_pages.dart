@@ -17,74 +17,99 @@ import 'tool_tile.dart';
 
 ToolTileInfo _noInfo(ToolDefinition _) => ToolTileInfo.none;
 
-/// Tools-Wurzel: erst die Auswahlgruppen in fester Reihenfolge (T3), dann alle.
-///
-/// Die Reihenfolge kommt aus `toolGroups` (Definition: `groups` + `order`),
-/// nie aus der Reihenfolge, in der der Generator die Ordner findet.
+/// Tools-Wurzel (ui:APP-77–79): „Alle Tools“ und die Kategorien.
 class ToolsPage extends StatelessWidget {
   const ToolsPage({
     super.key,
     required this.tools,
-    required this.onOpen,
-    this.infoOf = _noInfo,
-    this.showGroups = true,
-    this.group,
+    required this.onAll,
+    required this.onCategory,
   });
 
   final List<ToolDefinition> tools;
-  final void Function(ToolDefinition tool) onOpen;
-
-  /// `false` = nur die vollständige Liste „Alle Tools“ (Auswahlmodus für
-  /// „Neuer Tab“, ADR-0049 Nr. 2).
-  final bool showGroups;
-
-  /// Textschlüssel einer Gruppe: zeigt nur sie (`/group/<id>`).
-  final String? group;
-
-  /// Fortsetzen-Pille und Zeilenmenü je Tool (vom Rahmen).
-  final ToolTileInfoOf infoOf;
+  final VoidCallback onAll;
+  final void Function(MainCategory category) onCategory;
 
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
-    final groups = showGroups
-        ? toolGroups(tools)
-        : const <String, List<ToolDefinition>>{};
-    final all = [
-      ...tools,
-    ]..sort((a, b) => tr(locale, a.titleKey).compareTo(tr(locale, b.titleKey)));
     return ListView(
       padding: const EdgeInsets.all(GcwMetrics.space16),
       children: [
-        for (final MapEntry(key: key, value: members) in groups.entries)
-          if (group == null || group == key) ...[
-            // Die Gruppen-ID ist selbst der statische Textschlüssel (L10N-002).
-            _SectionTitle(tr(locale, key)),
-            for (final tool in members) ...[
-              ToolTile(
-                tool: tool,
-                locale: locale,
-                onTap: () => onOpen(tool),
-                info: infoOf(tool),
-              ),
-              const SizedBox(height: GcwMetrics.space8),
-            ],
-          ],
-        if (group == null) ...[
-          _SectionTitle(tr(locale, 'tools_all')),
-          for (final tool in all) ...[
-            ToolTile(
-              tool: tool,
-              locale: locale,
-              onTap: () => onOpen(tool),
-              info: infoOf(tool),
+        Card(
+          margin: EdgeInsets.zero,
+          child: ListTile(
+            key: const ValueKey('tools.all'),
+            leading: const CircleAvatar(child: Icon(Icons.list)),
+            title: Text(
+              tr(locale, 'tools_all_az'),
+              style: const TextStyle(fontWeight: FontWeight.w600),
             ),
-            const SizedBox(height: GcwMetrics.space8),
-          ],
+            subtitle: Text(toolCount(locale, tools.length)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: onAll,
+          ),
+        ),
+        const SizedBox(height: GcwMetrics.space8),
+        _SectionTitle(tr(locale, 'categories')),
+        for (final MapEntry(key: category, value: members) in toolsByCategory(
+          tools,
+        ).entries) ...[
+          CategoryTile(
+            category: category,
+            subtitle: toolCount(locale, members.length),
+            locale: locale,
+            onTap: () => onCategory(category),
+          ),
+          const SizedBox(height: GcwMetrics.space8),
         ],
       ],
     );
   }
+}
+
+/// Symbol je Hauptkategorie. Reine Anzeigehilfe.
+IconData categoryIcon(MainCategory category) => switch (category) {
+  MainCategory.cryptography => Icons.lock_outline,
+  MainCategory.coordinates => Icons.place_outlined,
+  MainCategory.symbolTables => Icons.apps,
+  MainCategory.scienceAndTechnology => Icons.science_outlined,
+  MainCategory.imagesAndFiles => Icons.image_outlined,
+  MainCategory.games => Icons.sports_esports_outlined,
+  MainCategory.generalCodebreakers => Icons.key_outlined,
+  MainCategory.miscellaneous => Icons.more_horiz,
+};
+
+/// Eine Kategorie als Zeile (Tools-Wurzel und Startseite).
+class CategoryTile extends StatelessWidget {
+  const CategoryTile({
+    super.key,
+    required this.category,
+    required this.subtitle,
+    required this.locale,
+    required this.onTap,
+  });
+
+  final MainCategory category;
+  final String subtitle;
+  final String locale;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: EdgeInsets.zero,
+    child: ListTile(
+      key: ValueKey('category.${category.id}'),
+      leading: CircleAvatar(child: Icon(categoryIcon(category))),
+      title: Text(
+        tr(locale, category.titleKey),
+        style: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      subtitle: Text(subtitle),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: onTap,
+    ),
+  );
 }
 
 /// Favoriten in der Reihenfolge, in der sie angelegt wurden.

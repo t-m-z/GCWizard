@@ -29,8 +29,8 @@ import 'package:gcw_core/gcw_core.dart';
 import 'src/tokens.dart';
 
 import 'app/locations.dart';
-import 'src/all_tools_page.dart';
 import 'src/app_scope.dart';
+import 'src/customize_sheet.dart';
 import 'src/deeplink.dart';
 import 'src/destination_pages.dart';
 import 'src/frame_data.dart';
@@ -43,6 +43,7 @@ import 'src/services.dart';
 import 'src/start_page.dart';
 import 'src/tabs_controller.dart';
 import 'src/tabs_sheet.dart';
+import 'src/tool_list_page.dart';
 import 'src/tool_page.dart';
 import 'src/tool_tile.dart';
 
@@ -327,10 +328,11 @@ class _TabHostState extends State<TabHost> {
       MaterialPageRoute(
         builder: (page) => Scaffold(
           appBar: AppBar(title: Text(tr(locale, 'pick_tool'))),
-          body: ToolsPage(
+          body: ToolListPage(
             key: const ValueKey('tabs.picker'),
+            title: tr(locale, 'tools_all'),
             tools: _services.tools,
-            showGroups: false,
+            lastUsed: _data.lastUsed,
             onOpen: (tool) => Navigator.of(page).pop(tool),
           ),
         ),
@@ -343,12 +345,19 @@ class _TabHostState extends State<TabHost> {
   TabSnapshot? get _currentTab =>
       _tabs.index > 0 ? _tabs.tabs[_tabs.index - 1] : _tabs.preview;
 
+  /// Eine Ebene höher (APP-20): Gruppe → ihre Kategorie, sonst → Tools.
+  String get _parentRoot {
+    final members = toolGroups(_services.tools)[_group];
+    final category = members == null ? null : MainCategory.of(members.first);
+    return category == null ? AppLocations.tools : '/category/${category.id}';
+  }
+
   /// Rahmen-Zurück und Systemzurück: erst den Stapel abbauen (NAV-025), bei
   /// einer Ebene das Tool verlassen.
   void _back() {
     final tab = _currentTab;
     if (tab != null && _tabs.pop(tab.id)) return;
-    if (tab == null) return _goRoot(AppLocations.tools); // APP-20
+    if (tab == null) return _goRoot(_parentRoot);
     _tabs.leaveTool();
   }
 
@@ -379,12 +388,21 @@ class _TabHostState extends State<TabHost> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Nur in „Neu hier“; zurück geht es über die Einstellungen
-              // (ui:APP-157/158).
+              // „Neu hier“: umschalten. „Erfahren“: Startseite anpassen; zurück
+              // geht es über die Einstellungen (ui:APP-157/158).
               ListenableBuilder(
                 listenable: _services.profile,
                 builder: (_, _) => _services.profile.profile == Profile.expert
-                    ? const SizedBox.shrink()
+                    ? ListTile(
+                        key: const ValueKey('menu.customize'),
+                        leading: const Icon(Icons.tune),
+                        title: Text(tr(locale, 'customize.title')),
+                        subtitle: Text(tr(locale, 'customize.menu_hint')),
+                        onTap: () {
+                          Navigator.of(sheet).pop();
+                          showCustomizeSheet(context, _services.profile);
+                        },
+                      )
                     : SwitchListTile(
                         key: const ValueKey('menu.expert'),
                         secondary: const Icon(Icons.speed),
@@ -439,12 +457,49 @@ class _TabHostState extends State<TabHost> {
     AppLocations.start => AppDestination.start,
     AppLocations.favorites => AppDestination.favorites,
     AppLocations.notFound => null,
-    _ => AppDestination.tools, // `/tools`, `/tools/all` und `/group/<id>`
+    _ => AppDestination.tools, // `/tools` und alle Listen darunter
   };
 
   String? get _group => _root.startsWith('/group/')
       ? groupKeyOf(_services.tools, Uri.parse(_root).pathSegments.last)
       : null;
+
+  MainCategory? get _category => _root.startsWith('/category/')
+      ? MainCategory.byId(Uri.parse(_root).pathSegments.last)
+      : null;
+
+  void _goAll(ToolSort sort) {
+    _allSort = sort;
+    _goRoot(AppLocations.allTools);
+  }
+
+  void _goCategory(MainCategory category) =>
+      _goRoot('/category/${category.id}');
+
+  /// „Alle Tools“, eine Kategorie oder eine Gruppe.
+  Widget _listPage(String locale) {
+    final category = _category, group = _group;
+    final (:groups, :tools) = category == null
+        ? (
+            groups: const <String, List<ToolDefinition>>{},
+            tools: _services.tools,
+          )
+        : directMembers(toolsByCategory(_services.tools)[category] ?? const []);
+    return ToolListPage(
+      key: ValueKey(_root), // Suchtext und Sortierung gelten nur je Seite
+      title: tr(locale, category?.titleKey ?? group ?? 'tools_all'),
+      tools: group == null ? tools : toolGroups(_services.tools)[group]!,
+      groups: groups,
+      onGroup: (key) => _goRoot('/group/${key.split('.').last}'),
+      onOpen: _open,
+      lastUsed: _data.lastUsed,
+      infoOf: _infoOf,
+      sort: category == null && group == null
+          ? _allSort
+          : ToolSort.alphabetical,
+      fixedOrder: group != null,
+    );
+  }
 
   /// Die Seite unter dem Tool.
   Widget _rootPage() => switch (_root) {
@@ -452,22 +507,22 @@ class _TabHostState extends State<TabHost> {
       tools: _services.tools,
       profile: _services.profile.profile,
       onOpen: _open,
-      onAllTools: ({required recentFirst}) {
-        _allSort = recentFirst ? ToolSort.recent : ToolSort.alphabetical;
-        _goRoot(AppLocations.allTools);
-      },
+      home: _services.profile.home,
+      onAllTools: ({required recentFirst}) =>
+          _goAll(recentFirst ? ToolSort.recent : ToolSort.alphabetical),
+      onTools: () => _go(AppDestination.tools),
+      onCategory: _goCategory,
+      onCustomize: () => showCustomizeSheet(context, _services.profile),
       onFavorites: () => _go(AppDestination.favorites),
       infoOf: _infoOf,
       lastUsed: _data.lastUsed,
       usageCounts: _data.usageCounts,
       favoriteIds: _services.favorites.ids,
     ),
-    AppLocations.allTools => AllToolsPage(
-      onOpen: _open,
+    AppLocations.tools => ToolsPage(
       tools: _services.tools,
-      lastUsed: _data.lastUsed,
-      infoOf: _infoOf,
-      sort: _allSort,
+      onAll: () => _goAll(ToolSort.alphabetical),
+      onCategory: _goCategory,
     ),
     AppLocations.favorites => FavoritesPage(
       tools: _services.tools,
@@ -481,12 +536,7 @@ class _TabHostState extends State<TabHost> {
       onStart: () => _go(AppDestination.start),
       infoOf: _infoOf,
     ),
-    _ => ToolsPage(
-      tools: _services.tools,
-      onOpen: _open,
-      infoOf: _infoOf,
-      group: _group,
-    ),
+    _ => _listPage(AppScope.of(context).locale),
   };
 
   ToolPage _toolPage(TabSnapshot tab, {required bool preview}) {
@@ -559,7 +609,8 @@ class _TabHostState extends State<TabHost> {
 
     // Seiten unter „Tools“ haben einen Zurück-Pfeil dorthin (APP-20).
     final belowTools =
-        !inTool && (_group != null || _root == AppLocations.allTools);
+        !inTool &&
+        (_group != null || _category != null || _root == AppLocations.allTools);
     final canPop = (_currentTab?.depth ?? 1) > 1;
     final menuBelow = compact && widget.menuInBar;
     // `PopScope`: Systemzurück im Tool poppt den Stapel oder verlässt das Tool,
