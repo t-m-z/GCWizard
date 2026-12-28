@@ -222,7 +222,7 @@ ThemeData buildTheme(Brightness brightness) {
         borderSide: BorderSide(color: accentText, width: GcwMetrics.focusWidth),
       ),
       hintStyle: TextStyle(color: text3),
-      // THM-14: Der Akzent selbst ist auf hellem Grund zu blass für Schrift.
+      // THM-15: Orange Schrift ist `accentText`, nie `accent`.
       floatingLabelStyle: WidgetStateTextStyle.resolveWith(
         (s) => TextStyle(
           color: s.contains(WidgetState.error)
