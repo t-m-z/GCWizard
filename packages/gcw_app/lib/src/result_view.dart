@@ -12,6 +12,7 @@ import 'tokens.dart';
 
 import 'l10n.dart';
 import 'services.dart' show FileSaver;
+import 'ui_kit/gcw_painter.dart';
 import 'ui_kit/gcw_result.dart';
 
 /// Kurze Textform einer Tool-Ausgabe für Verlaufszeile und Vorschau
@@ -122,8 +123,21 @@ class GcwResultView extends StatelessWidget {
             label: label ?? tr(locale, 'result'),
             text: output.display,
             image: output.isImage ? bytes : null,
-            file: output.toFile(),
+            file: () async => output.toFile(),
             copyable: false,
+          ),
+        ],
+        SceneOutput(:final scenes, :final name) => [
+          GcwResultSection(
+            label: label ?? tr(locale, 'result'),
+            text: output.display,
+            scenes: scenes,
+            copyable: false,
+            file: () async => FileValue(
+              '$name.png',
+              await scenesToPng(scenes),
+              mime: 'image/png',
+            ),
           ),
         ],
         // Anzeige = `display`, Kopierknopf = exakter `copy` (OUT-003).

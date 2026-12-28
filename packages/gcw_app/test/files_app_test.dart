@@ -9,6 +9,7 @@ import 'package:gcw_app/platform/files.dart';
 import 'package:gcw_app/src/file_picker_port.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/tabs_controller.dart';
+import 'package:gcw_app/src/ui_kit/gcw_painter.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -218,6 +219,41 @@ void main() {
       expect(name('output', 'application/zip'), 'output.bin');
       expect(name('output', null), 'output.bin');
     });
+
+    testWidgets(
+      'Zeichnungen: Beschreibung, kein Kopieren, PNG erst beim Tippen',
+      (tester) async {
+        FileValue? saved;
+        await pumpTool(
+          tester,
+          'beghilos',
+          values: {'input': 'ESEL'},
+          services: inMemoryServices(
+            saveFile: (file) async {
+              saved = file;
+              return true;
+            },
+          ),
+        );
+        await run(tester);
+        expect(find.byType(GcwPainter), findsNWidgets(4));
+        expect(find.bySemanticsLabel('7353'), findsOneWidget);
+        // Nur der Text lässt sich kopieren.
+        expect(find.byKey(const ValueKey('gcw_copy')), findsOneWidget);
+        expect(saved, isNull);
+
+        await tester.ensureVisible(save);
+        // Das Bild entsteht in der Engine, also im echten Ereignis-Loop.
+        await tester.runAsync(() async {
+          await tester.tap(save);
+          for (var i = 0; saved == null && i < 100; i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 20));
+          }
+        });
+        expect(saved!.name, 'beghilos.png');
+        expect(saved!.bytes.sublist(1, 4), 'PNG'.codeUnits);
+      },
+    );
 
     testWidgets('Textergebnis hat keinen Speichern-Knopf', (tester) async {
       await pumpTool(tester, 'rotation_rot13', values: {'input': 'abc'});
