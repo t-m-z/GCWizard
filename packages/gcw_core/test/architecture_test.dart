@@ -17,7 +17,7 @@ void main() {
   test('Kern importiert weder Flutter, App noch dart:io', () {
     final lib = Directory('lib').existsSync()
         ? Directory('lib')
-        : Directory('packages/gcw_core/lib');
+        : Directory('gcw_core/lib');
     final files = lib
         .listSync(recursive: true)
         .whereType<File>()
@@ -40,7 +40,7 @@ void main() {
   test('src/ importiert keine generierten Dateien (ARC-030)', () {
     final src = Directory('lib/src').existsSync()
         ? Directory('lib/src')
-        : Directory('packages/gcw_core/lib/src');
+        : Directory('gcw_core/lib/src');
     for (final file in src.listSync(recursive: true).whereType<File>()) {
       final text = stripComments(file.readAsStringSync());
       expect(text.contains('.g.dart'), isFalse, reason: file.path);
@@ -52,7 +52,7 @@ void main() {
   test('App-Code importiert all_tools.dart nicht (ARC-031)', () {
     final app = Directory('../gcw_app/lib').existsSync()
         ? Directory('../gcw_app/lib')
-        : Directory('packages/gcw_app/lib');
+        : Directory('gcw_app/lib');
     for (final file in app.listSync(recursive: true).whereType<File>()) {
       final text = stripComments(file.readAsStringSync());
       expect(text.contains('all_tools.dart'), isFalse, reason: file.path);
@@ -64,7 +64,7 @@ void main() {
   test('definition.dart bleibt logikfrei (TOOL-002/ADR-0026)', () {
     final lib = Directory('lib').existsSync()
         ? Directory('lib')
-        : Directory('packages/gcw_core/lib');
+        : Directory('gcw_core/lib');
     final definitions = lib
         .listSync(recursive: true)
         .whereType<File>()

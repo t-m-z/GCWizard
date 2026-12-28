@@ -8,7 +8,7 @@
 ///
 /// Sprachliche Hinweise:
 /// - `InheritedWidget` ist unveränderlich; Änderungen kommen von oben (neuer
-///   Wert + `updateShouldNotify`). Deshalb liegt der Zustand im `PrototypeApp`.
+///   Wert + `updateShouldNotify`). Deshalb liegt der Zustand im `GcWizardApp`.
 /// - `dependOnInheritedWidgetOfExactType` meldet das Kind als „abhängig“ an;
 ///   bei Änderungen wird es neu gebaut.
 library;

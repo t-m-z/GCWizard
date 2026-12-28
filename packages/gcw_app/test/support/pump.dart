@@ -66,7 +66,7 @@ Future<AppServices> pumpApp(
   setSurface(tester, size);
   await preloadViews(tester);
   final used = services ?? inMemoryServices();
-  await tester.pumpWidget(PrototypeApp(services: used));
+  await tester.pumpWidget(GcWizardApp(services: used));
   await tester.pumpAndSettle();
   return used;
 }

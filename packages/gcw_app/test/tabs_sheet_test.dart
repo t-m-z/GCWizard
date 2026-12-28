@@ -124,7 +124,7 @@ void main() {
 
     // Neustart: Vorschau kommt aus dem gespeicherten Snapshot.
     await tester.pumpWidget(const SizedBox());
-    await tester.pumpWidget(PrototypeApp(services: services));
+    await tester.pumpWidget(GcWizardApp(services: services));
     await tester.pumpAndSettle();
     await _openSheet(tester);
     expect(

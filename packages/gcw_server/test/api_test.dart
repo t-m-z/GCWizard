@@ -145,7 +145,11 @@ void main() {
 
   // Der Asset-Port des Servers bleibt belegt, auch ohne Symboltabelle (T6).
   test('FileAssetSource liest ein Asset aus dem Dateisystem', () async {
-    final source = FileAssetSource(const ServerConfig().assetRoot);
+    // Der Standardpfad gilt ab `packages/`; `dart test` läuft im Paket.
+    final root = const ServerConfig().assetRoot;
+    final source = FileAssetSource(
+      Directory(root).existsSync() ? root : '../$root',
+    );
     final text = await source.loadString(
       'lib/tools/symbols/flag_lookup/assets/flags.json',
     );

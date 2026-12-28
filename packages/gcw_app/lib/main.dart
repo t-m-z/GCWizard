@@ -1,4 +1,4 @@
-/// Einstiegspunkt der Prototyp-App.
+/// Einstiegspunkt der App.
 ///
 /// Hier passieren genau drei Dinge:
 /// 1. **Globaler Fehlerfang** (Q1, ERR-008/009): kein roter oder grauer
@@ -46,7 +46,7 @@ Future<void> main() async {
   // kommt nie zum Zug. Auf Android/iOS ist der Aufruf nicht nötig.
   if (kIsWeb) await BrowserContextMenu.disableContextMenu();
   installErrorHandlers();
-  runApp(PrototypeApp(services: AppServices.standard()));
+  runApp(GcWizardApp(services: AppServices.standard()));
   scheduleShotScene(); // Doku-Hilfe, nur mit --dart-define=SHOT_SCENES=true
 }
 
@@ -180,8 +180,8 @@ void resetErrorNoticeForTest() {
   _dialogOpen = false;
 }
 
-class PrototypeApp extends StatefulWidget {
-  const PrototypeApp({
+class GcWizardApp extends StatefulWidget {
+  const GcWizardApp({
     super.key,
     required this.services,
     this.menuInBar = menuInNavigationBar,
@@ -194,10 +194,10 @@ class PrototypeApp extends StatefulWidget {
   final bool menuInBar;
 
   @override
-  State<PrototypeApp> createState() => _PrototypeAppState();
+  State<GcWizardApp> createState() => _GcWizardAppState();
 }
 
-class _PrototypeAppState extends State<PrototypeApp> {
+class _GcWizardAppState extends State<GcWizardApp> {
   AppServices get _services => widget.services;
 
   /// Startsprache Englisch (UI-Tests laufen auf Englisch, TEST-020).
@@ -264,7 +264,7 @@ class _PrototypeAppState extends State<PrototypeApp> {
         ThemeMode.dark => ThemeMode.system,
       }),
       child: MaterialApp(
-        title: 'GC Wizard Prototyp',
+        title: 'GC Wizard',
         debugShowCheckedModeBanner: false,
         // Palette und Rollen kommen aus der UI-Spec (THM-1/THM-2).
         theme: buildTheme(Brightness.light),

@@ -65,7 +65,7 @@ Map<String, Object?> openApi(Iterable<ToolDefinition> tools) {
   };
   return {
     'openapi': '3.0.3',
-    'info': {'title': 'GC Wizard Prototype API', 'version': '0.2.0'},
+    'info': {'title': 'GC Wizard API', 'version': '0.2.0'},
     'paths': paths,
     'components': {
       'schemas': {

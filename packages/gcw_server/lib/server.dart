@@ -1,4 +1,4 @@
-/// GUI-loser REST-Server des Prototyps (P2, ADR-0010, ADR-0030, ADR-0034).
+/// GUI-loser REST-Server (P2, ADR-0010, ADR-0030, ADR-0034).
 ///
 /// Warum gibt es ihn?
 /// - Er belegt P2: dieselbe Tool-Logik läuft ohne Flutter und liefert JSON.

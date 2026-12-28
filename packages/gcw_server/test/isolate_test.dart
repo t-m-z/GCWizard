@@ -212,7 +212,7 @@ void main() {
         catalog: hangCatalog,
         toolId: 'test_hang',
         values: const {},
-        assetRoot: 'packages/gcw_core',
+        assetRoot: 'gcw_core',
       );
       isolate.kill(priority: Isolate.immediate);
       final first = await port.first.timeout(const Duration(seconds: 5));

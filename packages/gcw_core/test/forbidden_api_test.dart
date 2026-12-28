@@ -15,8 +15,8 @@ void main() {
     ];
     if (roots.isEmpty) {
       roots
-        ..add(Directory('packages/gcw_core/lib'))
-        ..add(Directory('packages/gcw_server/lib'));
+        ..add(Directory('gcw_core/lib'))
+        ..add(Directory('gcw_server/lib'));
     }
     final forbidden = RegExp(
       r'\b(JobTool|longRunning|runJob|resultEvents|JobEvent|JobProgress|'

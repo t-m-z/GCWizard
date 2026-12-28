@@ -47,7 +47,7 @@ final class ServerConfig {
   const ServerConfig({
     this.host = '127.0.0.1',
     this.logLevel = 'info',
-    this.assetRoot = 'packages/gcw_core',
+    this.assetRoot = 'gcw_core',
     this.maxConcurrentJobs = 2,
     this.jobTtl = const Duration(minutes: 10),
     this.runSyncWait = const Duration(milliseconds: 500),

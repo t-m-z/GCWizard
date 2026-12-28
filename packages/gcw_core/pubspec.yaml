@@ -1,5 +1,5 @@
 name: gcw_core
-description: Flutterfreier Kern des Prototyps (Logik, Modelle, Lauf-Vertrag).
+description: Flutterfreier Kern (Logik, Modelle, Lauf-Vertrag).
 publish_to: none
 version: 0.1.0
 resolution: workspace

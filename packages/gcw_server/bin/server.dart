@@ -1,9 +1,9 @@
 /// Einstiegspunkt des Servers.
 ///
-/// Start (Windows/PowerShell, im Ordner `refactoring/arc/prototype`):
-///   dart run packages/gcw_server/bin/server.dart
+/// Start (Windows/PowerShell, im Ordner `packages`):
+///   dart run gcw_server/bin/server.dart
 /// Anderer Port:
-///   $env:PORT=9090; dart run packages/gcw_server/bin/server.dart
+///   $env:PORT=9090; dart run gcw_server/bin/server.dart
 ///
 /// Warum eine eigene `bin/`-Datei? `dart run` und `dart compile exe` brauchen
 /// einen klaren Einstiegspunkt mit `main()`. Die eigentliche Logik liegt in
@@ -22,8 +22,6 @@ Future<void> main() async {
     port: port,
     config: ServerConfig.fromEnvironment(),
   );
-  stdout.writeln(
-    'GCW Prototyp-Server läuft auf http://127.0.0.1:${server.port}',
-  );
+  stdout.writeln('GC-Wizard-Server läuft auf http://127.0.0.1:${server.port}');
   stdout.writeln('Beenden mit Strg+C.');
 }

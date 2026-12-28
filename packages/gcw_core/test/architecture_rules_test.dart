@@ -16,7 +16,7 @@ import '../tool/gen.dart';
 import 'support/arch_scan.dart';
 
 /// ARCH-023: Wrapper-Tabelle. Neues externes Paket in `gcw_app` = neue Zeile
-/// (mit Begründung in `prototype/README.md`), sonst ist dieser Test rot.
+/// (mit Begründung in `packages/README.md`), sonst ist dieser Test rot.
 const appWrappers = {
   'shared_preferences': ['gcw_app/lib/src/prefs_key_value_store.dart'],
 };

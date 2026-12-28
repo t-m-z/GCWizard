@@ -220,20 +220,30 @@ void main() {
 
   // R6-3: Auch ein Codec kann (nur in einer Richtung) lange laufen. Er bekommt
   // denselben ctx wie ein CalcTool; die Tool-Art ändert sich dafür nicht.
-  test('Codec: langsame Richtung wird sichtbar und ist abbrechbar (ADR-0044)', () {
-    fake((fa, c, seen) {
-      const entry = ToolEntry(_SlowDecodeCodec());
-      c.start((ctx) => entry.runValues({'input': 'x', 'mode': 'decode'}, ctx));
-      fa.elapse(ms(600));
-      expect(c.state.phase, RunPhase.runningVisible);
-      c.cancel();
-      fa.elapse(ms(100));
-      expect(c.state.phase, isNot(RunPhase.error));
-      c.start((ctx) => entry.runValues({'input': 'x', 'mode': 'encode'}, ctx));
-      fa.flushMicrotasks();
-      expect((c.state.output as TextOutput).value, 'enc:x'); // schnelle Richtung
-    });
-  });
+  test(
+    'Codec: langsame Richtung wird sichtbar und ist abbrechbar (ADR-0044)',
+    () {
+      fake((fa, c, seen) {
+        const entry = ToolEntry(_SlowDecodeCodec());
+        c.start(
+          (ctx) => entry.runValues({'input': 'x', 'mode': 'decode'}, ctx),
+        );
+        fa.elapse(ms(600));
+        expect(c.state.phase, RunPhase.runningVisible);
+        c.cancel();
+        fa.elapse(ms(100));
+        expect(c.state.phase, isNot(RunPhase.error));
+        c.start(
+          (ctx) => entry.runValues({'input': 'x', 'mode': 'encode'}, ctx),
+        );
+        fa.flushMicrotasks();
+        expect(
+          (c.state.output as TextOutput).value,
+          'enc:x',
+        ); // schnelle Richtung
+      });
+    },
+  );
 
   test('Lauf eines ToolEntry: Fortschritt über ctx, Ende über den Strom', () {
     fake((fa, c, seen) {

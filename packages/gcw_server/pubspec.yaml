@@ -1,5 +1,5 @@
 name: gcw_server
-description: GUI-loser REST-Server des Prototyps (reines Dart).
+description: GUI-loser REST-Server (reines Dart).
 publish_to: none
 version: 0.1.0
 resolution: workspace

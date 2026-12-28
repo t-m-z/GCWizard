@@ -19,7 +19,7 @@ import 'package:test/test.dart';
 void main() {
   final lib = Directory('lib').existsSync()
       ? Directory('lib')
-      : Directory('packages/gcw_core/lib');
+      : Directory('gcw_core/lib');
 
   List<String> filesWithSuffix(String suffix) => lib
       .listSync(recursive: true)

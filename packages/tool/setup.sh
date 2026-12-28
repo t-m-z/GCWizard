@@ -4,5 +4,5 @@
 set -e
 cd "$(dirname "$0")/.."
 flutter pub get --enforce-lockfile
-(cd packages/gcw_core && dart run tool/gen.dart)
+(cd gcw_core && dart run tool/gen.dart)
 echo "Setup fertig: Registry erzeugt."

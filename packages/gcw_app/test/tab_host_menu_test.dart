@@ -61,7 +61,7 @@ void main() {
   testWidgets('Rückfall: Menü oben, vier Ziele unten', (tester) async {
     setSurface(tester, const Size(500, 1500));
     await tester.pumpWidget(
-      PrototypeApp(services: inMemoryServices(), menuInBar: false),
+      GcWizardApp(services: inMemoryServices(), menuInBar: false),
     );
     await tester.pumpAndSettle();
     expect(_bar(tester).destinations, hasLength(4));

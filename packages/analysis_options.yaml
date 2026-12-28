@@ -1,4 +1,4 @@
-# Analyse-Regeln des Prototyps (gilt für alle drei Pakete; gcw_app ergänzt nur
+# Analyse-Regeln (gilt für alle drei Pakete; gcw_app ergänzt nur
 # Ausschlüsse für Plattformordner).
 #
 # Strenge Typregeln machen fehlende Casts und dynamic-Lücken sichtbar

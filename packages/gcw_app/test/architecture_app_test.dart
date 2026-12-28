@@ -8,9 +8,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Findet die Datei unabhängig davon, ob der Test im Paket oder im
-/// Prototyp-Wurzelverzeichnis gestartet wurde.
+/// Workspace-Ordner gestartet wurde.
 File _pkgFile(String relative) {
-  for (final candidate in [relative, 'packages/gcw_app/$relative']) {
+  for (final candidate in [relative, 'gcw_app/$relative']) {
     final file = File(candidate);
     if (file.existsSync()) return file;
   }

@@ -9,7 +9,7 @@ void main() {
   test('Server importiert weder Flutter noch die App', () {
     final lib = Directory('lib').existsSync()
         ? Directory('lib')
-        : Directory('packages/gcw_server/lib');
+        : Directory('gcw_server/lib');
     final files = lib
         .listSync(recursive: true)
         .whereType<File>()

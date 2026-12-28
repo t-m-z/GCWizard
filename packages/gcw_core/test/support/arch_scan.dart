@@ -157,10 +157,10 @@ String? packageOf(String file) {
 
 // ---------------------------------------------------------------- Dateisystem
 
-/// Ordner `packages/`, egal ob aus dem Prototyp-Wurzelordner oder aus einem
+/// Ordner `packages/`, egal ob aus dem Workspace-Ordner oder aus einem
 /// Paket gestartet wurde.
 Directory packagesDir() {
-  for (final candidate in ['packages', '..']) {
+  for (final candidate in ['.', '..']) {
     if (Directory('$candidate/gcw_core/lib').existsSync()) {
       return Directory(candidate);
     }
