@@ -50,7 +50,7 @@ void main() {
         ),
       );
       await pumpApp(tester, services: services);
-      await _search(tester, 'rot');
+      await _search(tester, 'rot13');
       final pill = find.byKey(const ValueKey('resume.$_rot'));
       expect(pill, findsOneWidget);
       expect(find.text('Resume · 3 min ago'), findsOneWidget);
@@ -79,7 +79,7 @@ void main() {
         ),
       );
       await pumpApp(tester, services: services);
-      await _search(tester, 'rot');
+      await _search(tester, 'rot13');
       await tester.tap(find.text('ROT-13').first);
       await tester.pumpAndSettle();
       await enter(tester, 'input', 'neu');
@@ -87,7 +87,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await _search(tester, 'rot');
+      await _search(tester, 'rot13');
       expect(find.text('Resume'), findsOneWidget); // ohne Zeit: Tab
       await tester.tap(find.byKey(const ValueKey('resume.$_rot')));
       await tester.pumpAndSettle();
@@ -104,7 +104,7 @@ void main() {
   group('Zeilenmenü', () {
     testWidgets('kompakt: kein ⋮, Langdruck öffnet das Sheet', (tester) async {
       await pumpApp(tester);
-      await _search(tester, 'rot');
+      await _search(tester, 'rot13');
       expect(find.byKey(const ValueKey('tool.menu.$_rot')), findsNothing);
       expect(find.byIcon(Icons.chevron_right), findsWidgets);
       await tester.longPress(find.byKey(const ValueKey('tool.$_rot')));
@@ -120,7 +120,7 @@ void main() {
       tester,
     ) async {
       final services = await pumpApp(tester, size: const Size(1200, 1000));
-      await _search(tester, 'rot');
+      await _search(tester, 'rot13');
       expect(find.byIcon(Icons.more_vert), findsNothing);
       expect(find.byKey(const ValueKey('tool.menu.new_tab')), findsWidgets);
       await tester.tap(

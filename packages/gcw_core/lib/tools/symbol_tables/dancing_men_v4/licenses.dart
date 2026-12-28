@@ -1,11 +1,4 @@
 import '../../../src/licenses.dart';
+import '../_common/sources.dart';
 
-const symbolTableLicenses = <ToolLicense>[
-  ToolLicenseOfflineBook(
-    author: 'Fred B. Wrixon',
-    title: 'Geheimsprachen',
-    publisher: 'Könemann Tandem Verlag GmbH',
-    isbn: '978-3-8331-2562-1',
-    year: 2006,
-  ),
-];
+const symbolTableLicenses = <ToolLicense>[wrixonGeheimsprachenSource];

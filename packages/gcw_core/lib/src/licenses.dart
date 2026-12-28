@@ -130,7 +130,7 @@ final class ToolLicensePrivatePermission extends ToolLicense {
 sealed class ToolLicenseSource extends ToolLicense {
   const ToolLicenseSource({
     required this.author,
-    required this.title,
+    this.title,
     this.version,
     this.sourceUrl,
     this.year,
@@ -147,7 +147,7 @@ sealed class ToolLicenseSource extends ToolLicense {
 
   /// Autoren oder Organisation.
   final String author;
-  final String title;
+  final String? title;
   final String? version;
 
   /// Am besten ein Archivstand oder eine feste Version der Seite.
@@ -168,11 +168,12 @@ sealed class ToolLicenseSource extends ToolLicense {
   @override
   List<LicenseField> fields() => [
     LicenseField('license.author', author),
-    ..._linked(
-      'license.title',
-      version == null ? title : '$title ($version)',
-      sourceUrl,
-    ),
+    if (title case final title?)
+      ..._linked(
+        'license.title',
+        version == null ? title : '$title ($version)',
+        sourceUrl,
+      ),
     if (_date(year, month, day) case final date?)
       LicenseField('license.date', date),
     if (isbn case final isbn?) LicenseField('license.isbn', isbn),
@@ -309,12 +310,13 @@ final class ToolLicensePortedCode extends ToolLicenseSource {
   String get kindKey => 'license.kind_ported_code';
 }
 
-/// Bild aus fremder Quelle. Aus Schriften erzeugte Bilder: [ToolLicenseFont].
+/// Bild aus fremder Quelle, notfalls ohne Titel und Adresse. Aus Schriften
+/// erzeugte Bilder: [ToolLicenseFont].
 final class ToolLicenseImage extends ToolLicenseSource {
   const ToolLicenseImage({
     required super.author,
-    required super.title,
-    required String super.sourceUrl,
+    super.title,
+    super.sourceUrl,
     super.customComment,
     super.privatePermission,
     super.version,

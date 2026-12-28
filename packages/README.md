@@ -72,10 +72,11 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 2. `l10n/en.arb` im Tabellen-Ordner mit `symboltables_<key>.title` und `symboltables_<key>.keywords`.
 3. Nur bei besonderer Reihenfolge oder Verschlüsselung: `hooks.dart` mit `symbolTableHooks`.
 4. `licenses.dart` mit `symbolTableLicenses`: die Quellen der Bilder. Nur weglassen, wenn es keine fremde Quelle gibt.
-5. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool; `symbol_tables_test.dart` prüft sie mit.
+5. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool.
+6. In `gcw_core/test/symbol_tables_expected.json` Anzahl, erstes und letztes Symbol eintragen; der Test vergleicht sie.
 
 ## Was aus dem Prototyp noch fehlt
 
-Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, weitere Symboltabellen, App Links, die Seiten `/about` und
+Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit übersetzten Bildnamen oder Sonderverschlüsselung, App Links, die Seiten `/about` und
 `/clipboard`, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
 nicht gegen die alte App abgenommen.
