@@ -12,6 +12,8 @@ dependencies:
   archive: ^4.8.3
   # Ersetzt Buchstaben mit Akzent durch Grundbuchstaben.
   diacritic: ^0.1.6
+  # Liest und schreibt Bilddateien (ADR-0011).
+  image: ^4.13.1
   # Berechnet QR-Codes (NAV-032).
   qr: ^4.0.1
 

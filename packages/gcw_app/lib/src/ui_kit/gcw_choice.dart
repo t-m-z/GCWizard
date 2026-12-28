@@ -123,7 +123,7 @@ class GcwChoice<T extends Object> extends StatelessWidget {
   /// Auswahlfeld; ab 13 Optionen oder mit `searchable` mit Suchfilter.
   Widget _picker() {
     final filter = searchable || options.length > 12;
-    return DropdownMenu<T>(
+    final menu = DropdownMenu<T>(
       key: const ValueKey('gcw_choice.picker'),
       expandedInsets: EdgeInsets.zero, // volle Breite wie ein Textfeld
       label: Text(label),
@@ -139,6 +139,12 @@ class GcwChoice<T extends Object> extends StatelessWidget {
       onSelected: (v) {
         if (v != null) onChanged(v);
       },
+    );
+    // `DropdownMenu` behält den gezeigten Text, wenn sich nur die
+    // Beschriftungen ändern (Sprachwechsel). Neue Texte, neues Feld.
+    return KeyedSubtree(
+      key: ValueKey([for (final (_, text) in options) text].join('\n')),
+      child: menu,
     );
   }
 }

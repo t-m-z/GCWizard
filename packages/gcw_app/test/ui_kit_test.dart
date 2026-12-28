@@ -50,6 +50,30 @@ void main() {
     });
   });
 
+  testWidgets('Auswahlfeld zeigt nach einem Sprachwechsel den neuen Text', (
+    tester,
+  ) async {
+    Future<void> pump(List<String> labels) => tester.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: GcwChoice<int>(
+            label: 'x',
+            style: GcwChoiceStyle.picker,
+            options: [for (final (i, l) in labels.indexed) (i, l)],
+            value: 1,
+            onChanged: (_) {},
+          ),
+        ),
+      ),
+    );
+    String shown() =>
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text;
+    await pump(['none', 'clockwise']);
+    expect(shown(), 'clockwise');
+    await pump(['keine', 'im Uhrzeigersinn']);
+    expect(shown(), 'im Uhrzeigersinn');
+  });
+
   test('sortRows: numerisch, stabil, absteigend', () {
     final rows = [
       ['10', 'b'],
