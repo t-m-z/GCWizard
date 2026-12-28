@@ -16,8 +16,8 @@
 /// - `ValueKey('tab-<id>')` sagt Flutter, welches Kind welcher Tab ist. Ohne
 ///   Schlüssel würde Flutter nach Position zuordnen – nach dem Schließen eines
 ///   Tabs bekäme der Nachbar den falschen Zustand (STATE-033).
-/// - `addPostFrameCallback`: „nach dem ersten Zeichnen ausführen“. Erst dann
-///   gibt es einen fertigen Baum, in den ein Deeplink ein Tool öffnen kann.
+/// - `addPostFrameCallback`: „nach dem Zeichnen ausführen“. Während des Bauens
+///   darf eine neue Adresse den Zustand noch nicht ändern.
 /// - `addListener` + `setState`: Der Rahmen hört auf `TabsController` und
 ///   `FavoritesStore` (beide `ChangeNotifier`) und baut sich bei jeder
 ///   Meldung neu. `ListenableBuilder` wäre die feinere Alternative.
@@ -28,16 +28,17 @@ import 'package:gcw_core/gcw_core.dart';
 
 import 'src/tokens.dart';
 
+import 'app/locations.dart';
 import 'src/app_scope.dart';
 import 'src/deeplink.dart';
 import 'src/destination_pages.dart';
+import 'src/frame_data.dart';
 import 'src/history.dart';
 import 'src/history_page.dart';
 import 'src/home_page.dart';
 import 'src/l10n.dart';
-import 'src/retention_settings.dart';
+import 'src/not_found_page.dart';
 import 'src/services.dart';
-import 'src/settings_page.dart';
 import 'src/tabs_controller.dart';
 import 'src/tabs_sheet.dart';
 import 'src/tool_page.dart';
@@ -54,18 +55,28 @@ enum AppDestination { start, tools, favorites, tabs, menu }
 /// ohne Überlauf passen; deshalb ist der Standard `true`.
 const bool menuInNavigationBar = true;
 
+/// Meldet die neue Adresse des Rahmens. [replace] = kein neuer Eintrag im
+/// Browserverlauf (nur Schreibweise angeglichen).
+typedef LocationChanged = void Function(Uri location, {required bool replace});
+
 class TabHost extends StatefulWidget {
   const TabHost({
     super.key,
     required this.services,
-    this.startLink,
+    required this.data,
+    required this.location,
+    required this.onLocation,
+    required this.onOpenSettings,
     this.menuInBar = menuInNavigationBar,
   });
 
   final AppServices services;
+  final FrameData data;
 
-  /// Startadresse; ein Tool-Link öffnet das Tool.
-  final Uri? startLink;
+  /// Gültige Adresse (Umleitungen sind schon angewendet).
+  final Uri location;
+  final LocationChanged onLocation;
+  final VoidCallback onOpenSettings;
 
   /// Menü unten (fünftes Ziel) statt oben; Standard laut ADR-0049.
   final bool menuInBar;
@@ -74,52 +85,62 @@ class TabHost extends StatefulWidget {
   State<TabHost> createState() => _TabHostState();
 }
 
+/// Adresse und Zustand gehen in beide Richtungen:
+/// - Der Nutzer ändert etwas → [_sync] meldet die neue Adresse.
+/// - Die Adresse ändert sich (Link, Zurück im Browser) → [_apply] stellt den
+///   Zustand her. Solange das läuft, meldet [_sync] nichts.
 class _TabHostState extends State<TabHost> {
   late final TabsController _tabs;
-  AppDestination _destination = AppDestination.start;
-  List<HistoryEntry> _history = [];
-  Map<String, DateTime> _lastUsed = {};
-  String _coordinateFormat = coordinateFormats.first.key;
-  RetentionSettings _retention = const RetentionSettings();
+
+  /// Adresse der Seite unter dem Tool: ein Ziel, eine Gruppe oder `/404`.
+  String _root = AppLocations.start;
+
+  bool _applying = true;
+  int _turn = 0;
 
   AppServices get _services => widget.services;
+  FrameData get _data => widget.data;
 
   @override
   void initState() {
     super.initState();
-    _tabs = TabsController(_services)..addListener(_rebuild);
+    if (parseToolLink(widget.location) == null) _root = widget.location.path;
+    _tabs = TabsController(_services)..addListener(_changed);
     _services.favorites.addListener(_rebuild);
-    _tabs.load();
+    _data.addListener(_rebuild);
     _services.favorites.load();
-    // Aufräumen einmal beim Start, danach erst den Verlauf laden.
-    _services.cleanUp().then((_) async {
-      final retention = await RetentionSettings.load(_services.storage);
-      final entries = await _services.history.load();
-      if (mounted) {
-        setState(() {
-          _retention = retention;
-          _history = entries;
-        });
-      }
+    _start();
+  }
+
+  /// Erst die Tabs laden: Die Startadresse kann einen davon meinen (NAV-008).
+  Future<void> _start() async {
+    await _tabs.load();
+    if (!mounted) return;
+    if (parseToolLink(widget.location) != null) {
+      await _apply(widget.location);
+    } else {
+      _applying = false;
+      _sync();
+    }
+  }
+
+  @override
+  void didUpdateWidget(TabHost old) {
+    super.didUpdateWidget(old);
+    if (widget.location == old.location) return;
+    // Erst nach dem Bauen: `_apply` ändert Zustand, auf den andere hören.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _apply(widget.location);
     });
-    _services.usage.lastUsed().then((times) {
-      if (mounted) setState(() => _lastUsed = times);
-    });
-    _services.storage.readString('v1/settings/coord.default').then((stored) {
-      // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
-      if (stored != null && mounted && coordinateFormatByKey(stored) != null) {
-        setState(() => _coordinateFormat = stored);
-      }
-    });
-    WidgetsBinding.instance.addPostFrameCallback((_) => _openFromLink());
   }
 
   @override
   void dispose() {
     _tabs
-      ..removeListener(_rebuild)
+      ..removeListener(_changed)
       ..dispose();
     _services.favorites.removeListener(_rebuild);
+    _data.removeListener(_rebuild);
     super.dispose();
   }
 
@@ -127,11 +148,74 @@ class _TabHostState extends State<TabHost> {
     if (mounted) setState(() {});
   }
 
-  void _openFromLink() {
-    final link = widget.startLink;
-    final target = link == null ? null : parseToolLink(link);
-    if (target == null || _services.resolve(target.toolId) == null) return;
-    _tabs.openById(target.toolId, initial: target.values);
+  void _changed() {
+    _rebuild();
+    _sync();
+  }
+
+  /// Die Adresse zum jetzigen Zustand.
+  Uri get _location {
+    final tab = _currentTab;
+    if (tab == null) return Uri(path: _root);
+    return _frameLocation(tab, tab.top);
+  }
+
+  Uri _frameLocation(TabSnapshot tab, TabFrame frame) => _tabs.index > 0
+      ? toolLocation(frame.entry.id, tabId: tab.id)
+      : frame.link ?? toolLocation(frame.entry.id);
+
+  void _sync({bool replace = false}) {
+    if (_applying || !mounted) return;
+    final now = _location;
+    if (now != widget.location) widget.onLocation(now, replace: replace);
+  }
+
+  Future<void> _apply(Uri location) async {
+    if (location == _location) return;
+    final turn = ++_turn;
+    _applying = true;
+    // Verlauf, Auswahlliste und Sheets gehören zur alten Adresse.
+    Navigator.of(context)
+        .popUntil((route) => route.settings is Page || route.isFirst);
+    try {
+      await _show(location);
+    } finally {
+      if (turn == _turn) {
+        _applying = false;
+        _sync(replace: true);
+      }
+    }
+  }
+
+  Future<void> _show(Uri location) async {
+    final target = parseToolLink(location);
+    if (target == null) {
+      setState(() => _root = location.path);
+      _tabs.leaveTool();
+      return;
+    }
+    // Zurück im Browser aus einem Tool, das ein anderes geöffnet hat (NAV-025).
+    final tab = _currentTab;
+    if (tab != null &&
+        tab.depth > 1 &&
+        _frameLocation(tab, tab.frames[tab.depth - 2]) == location) {
+      _tabs.pop(tab.id);
+      return;
+    }
+    final query = location.queryParameters;
+    // Eine unbekannte Tab-ID wird ignoriert (NAV-008); `_tab` geht vor `_resume`.
+    final tabId = query[tabParameter];
+    if (_tabs.tabs.any((t) => t.id == tabId)) {
+      _tabs.selectId(tabId!);
+      return;
+    }
+    var values = target.values;
+    if (tabId == null && query[resumeParameter] == '1') {
+      await _data.ready;
+      if (!mounted) return;
+      values = _data.lastOf(target.toolId)?.values ?? values;
+    }
+    await _tabs.openById(target.toolId, initial: values, link: location);
   }
 
   void _open(ToolDefinition tool) => _tabs.openById(tool.id);
@@ -173,13 +257,17 @@ class _TabHostState extends State<TabHost> {
         actions: actions,
       );
     }
-    final last = _history.where((e) => e.toolId == tool.id).firstOrNull;
+    final last = _data.lastOf(tool.id);
     return ToolTileInfo(
       resume: last == null
           ? null
           : ToolResume(
               label: resumeLabel(locale, last.at, _services.now()),
-              onResume: () => _tabs.openById(tool.id, initial: last.values),
+              onResume: () => _tabs.openById(
+                tool.id,
+                initial: last.values,
+                link: toolLocation(tool.id, resume: true),
+              ),
             ),
       actions: actions,
     );
@@ -202,12 +290,18 @@ class _TabHostState extends State<TabHost> {
         _openTabs();
       case AppDestination.menu:
         _openMenu(AppScope.of(context).locale);
-      case AppDestination.start ||
-          AppDestination.tools ||
-          AppDestination.favorites:
-        _tabs.leaveTool();
-        setState(() => _destination = destination);
+      case AppDestination.start:
+        _goRoot(AppLocations.start);
+      case AppDestination.tools:
+        _goRoot(AppLocations.tools);
+      case AppDestination.favorites:
+        _goRoot(AppLocations.favorites);
     }
+  }
+
+  void _goRoot(String root) {
+    _root = root;
+    _tabs.leaveTool(); // meldet die Änderung und damit die neue Adresse
   }
 
   Future<void> _openTabs() => showTabsSheet(
@@ -246,67 +340,21 @@ class _TabHostState extends State<TabHost> {
   void _back() {
     final tab = _currentTab;
     if (tab != null && _tabs.pop(tab.id)) return;
+    if (tab == null) return _goRoot(AppLocations.tools); // Gruppe (APP-20)
     _tabs.leaveTool();
-  }
-
-  Future<void> _saveHistory(HistoryEntry entry) async {
-    await _services.history.add(entry); // schreibt nur Satz + Index (STATE-047)
-    await _services.usage.increment(entry.toolId);
-    final times = await _services.usage.lastUsed();
-    if (mounted) {
-      setState(() {
-        _history = [entry, ..._history.where((e) => e.id != entry.id)];
-        _lastUsed = times;
-      });
-    }
   }
 
   Future<void> _openHistory() async {
     final selected = await Navigator.of(context).push<HistoryEntry>(
       MaterialPageRoute(
         builder: (_) => HistoryPage(
-          entries: _history,
+          entries: _data.history,
           titleKeys: {for (final t in _services.tools) t.id: t.titleKey},
         ),
       ),
     );
     if (selected == null || !mounted) return;
     await _tabs.openById(selected.toolId, initial: selected.values);
-  }
-
-  Future<void> _openSettings() async {
-    final scope = AppScope.of(context);
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => SettingsPage(
-          coordinateFormat: _coordinateFormat,
-          retention: _retention,
-          onRetentionChanged: (value) async {
-            setState(() => _retention = value);
-            await _services.saveRetention(value);
-            final entries = await _services.history.load();
-            if (mounted) setState(() => _history = entries);
-          },
-          fontLevel: scope.fontLevel,
-          onFontLevelChanged: scope.onFontLevelChanged,
-          onCoordinateFormatChanged: (key) async {
-            setState(() => _coordinateFormat = key);
-            await _services.storage.writeString(
-              'v1/settings/coord.default',
-              key,
-            );
-          },
-          onClearHistory: () async {
-            await _services.history.clear();
-            if (mounted) setState(() => _history = []);
-          },
-          onClearUsage: () async {
-            await _services.usage.clear();
-            if (mounted) setState(() => _lastUsed = {});
-          },
-        ),
-      ),
-    );
   }
 
   /// Das Menü (APP-14): Einstellungen, Verlauf, Sprache, Design.
@@ -328,7 +376,7 @@ class _TabHostState extends State<TabHost> {
                 title: Text(tr(locale, 'settings')),
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  _openSettings();
+                  widget.onOpenSettings();
                 },
               ),
               ListTile(
@@ -362,31 +410,43 @@ class _TabHostState extends State<TabHost> {
     );
   }
 
-  /// Die Seite des gewählten Ziels (wenn kein Tool gezeigt wird).
-  Widget _destinationPage() => switch (_destination) {
-    AppDestination.start => HomePage(
+  /// Das Ziel, zu dem [_root] gehört; `null` auf `/404` (nichts hervorgehoben).
+  AppDestination? get _destination => switch (_root) {
+    AppLocations.start => AppDestination.start,
+    AppLocations.favorites => AppDestination.favorites,
+    AppLocations.notFound => null,
+    _ => AppDestination.tools, // `/tools` und `/group/<id>`
+  };
+
+  String? get _group => _root.startsWith('/group/')
+      ? groupKeyOf(_services.tools, Uri.parse(_root).pathSegments.last)
+      : null;
+
+  /// Die Seite unter dem Tool.
+  Widget _rootPage() => switch (_root) {
+    AppLocations.start => HomePage(
       onOpen: _open,
       tools: _services.tools,
-      lastUsed: _lastUsed,
+      lastUsed: _data.lastUsed,
       infoOf: _infoOf,
     ),
-    AppDestination.tools => ToolsPage(
-      tools: _services.tools,
-      onOpen: _open,
-      infoOf: _infoOf,
-    ),
-    AppDestination.favorites => FavoritesPage(
+    AppLocations.favorites => FavoritesPage(
       tools: _services.tools,
       favoriteIds: _services.favorites.ids,
       onOpen: _open,
       infoOf: _infoOf,
     ),
-    // Aktionsziele werden nie als Seite gewählt (`_go`); Rückfall: Start.
-    AppDestination.tabs || AppDestination.menu => HomePage(
-      onOpen: _open,
+    AppLocations.notFound => NotFoundPage(
       tools: _services.tools,
-      lastUsed: _lastUsed,
+      onOpen: _open,
+      onStart: () => _go(AppDestination.start),
       infoOf: _infoOf,
+    ),
+    _ => ToolsPage(
+      tools: _services.tools,
+      onOpen: _open,
+      infoOf: _infoOf,
+      group: _group,
     ),
   };
 
@@ -403,8 +463,8 @@ class _TabHostState extends State<TabHost> {
       session: _tabs.sessionFor(tab.top),
       active: preview || _tabs.tabs.indexOf(tab) + 1 == _tabs.index,
       initialValues: tab.values,
-      defaultCoordinateFormat: _coordinateFormat,
-      onSaved: _saveHistory,
+      defaultCoordinateFormat: _data.coordinateFormat,
+      onSaved: _data.addHistory,
       onDuplicate: (values) => _duplicate(tab, values, preview: preview),
       onResult: (display) => _tabs.setResultPreview(tab.id, display),
       files: tab.assets,
@@ -453,17 +513,18 @@ class _TabHostState extends State<TabHost> {
         if (_tabs.preview case final preview?)
           _toolPage(preview, preview: true)
         else
-          _destinationPage(),
+          _rootPage(),
         for (final tab in _tabs.tabs) _toolPage(tab, preview: false),
       ],
     );
 
+    final inGroup = !inTool && _group != null;
     final canPop = (_currentTab?.depth ?? 1) > 1;
     final menuBelow = compact && widget.menuInBar;
     // `PopScope`: Systemzurück im Tool poppt den Stapel oder verlässt das Tool,
     // statt die App zu beenden (NAV-025).
     return PopScope(
-      canPop: !inTool,
+      canPop: !inTool && !inGroup,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
@@ -471,7 +532,7 @@ class _TabHostState extends State<TabHost> {
         appBar: AppBar(
           // Im Tool auf compact: Zurück zum Ziel, von dem aus geöffnet wurde (APP-19).
           // Bei einem Stapel (ADR-0048) auf jeder Fenstergröße: eine Ebene zurück.
-          leading: (compact && inTool) || canPop
+          leading: (compact && inTool) || canPop || inGroup
               ? BackButton(onPressed: _back)
               : null,
           title: Text(tr(locale, 'app.title')),
@@ -526,9 +587,7 @@ class _TabHostState extends State<TabHost> {
                   const VerticalDivider(width: 1),
                   Expanded(child: pages),
                   // „Offene Tools“ rechts nur auf expanded und auf der Startseite.
-                  if (expanded &&
-                      !inTool &&
-                      _destination == AppDestination.start)
+                  if (expanded && !inTool && _root == AppLocations.start)
                     SizedBox(
                       width: 320,
                       child: _OpenTools(locale: locale, tabs: _tabs),
@@ -537,7 +596,8 @@ class _TabHostState extends State<TabHost> {
               ),
         bottomNavigationBar: compact && !inTool
             ? NavigationBar(
-                selectedIndex: _destination.index,
+                // Die Leiste braucht eine Auswahl; auf `/404` gilt Start.
+                selectedIndex: (_destination ?? AppDestination.start).index,
                 onDestinationSelected: (i) => _go(AppDestination.values[i]),
                 destinations: [
                   NavigationDestination(

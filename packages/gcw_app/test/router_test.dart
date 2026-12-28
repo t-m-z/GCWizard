@@ -1,0 +1,147 @@
+// Adressen und Zustand laufen in beide Richtungen (NAV-001, NAV-002, NAV-008).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_app/app/locations.dart';
+import 'package:gcw_core/gcw_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support/location.dart';
+import 'support/pump.dart';
+
+Future<void> _tap(WidgetTester tester, Finder finder) async {
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  String? redirect(String location) =>
+      redirectOf(toolDefinitions, Uri.parse(location));
+
+  test('gültige Adressen bleiben', () {
+    for (final location in [
+      '/',
+      '/tools',
+      '/favorites',
+      '/settings',
+      '/404',
+      '/group/letter_codes',
+      '/tool/divide?numerator=6',
+      '/tool/number_sequences/fibonacci?index=10',
+    ]) {
+      expect(redirect(location), isNull, reason: location);
+    }
+  });
+
+  test('alte IDs und Altform ohne /tool', () {
+    expect(redirect('/tool/rot13?input=a%20b'), contains('rotation_rot13'));
+    expect(redirect('/rot13?input=abc'), '/tool/rotation_rot13?input=abc');
+    expect(redirect('/rotation_rot13'), '/tool/rotation_rot13');
+    expect(redirect('/tool/DIVIDE?_tab=t1'), '/tool/divide?_tab=t1');
+    expect(
+      redirect('/number_sequences_primes?index=4'),
+      '/tool/number_sequences/primes?index=4',
+    );
+  });
+
+  test('Unbekanntes führt zu /404', () {
+    for (final location in [
+      '/x',
+      '/tool',
+      '/tool/x',
+      '/tool/divide/x',
+      '/group/x',
+      '/tools/x',
+      '/a/b/c',
+    ]) {
+      expect(redirect(location), '/404', reason: location);
+    }
+  });
+
+  test('keine Tool-ID verdeckt eine App-Seite', () {
+    for (final page in ['tool', 'tools', 'favorites', 'group', 'settings']) {
+      expect(resolveTool(toolDefinitions, page), isNull, reason: page);
+    }
+  });
+
+  test('go_router nur in lib/app/ (NAV-001)', () {
+    final root = Directory('lib').existsSync() ? 'lib' : 'gcw_app/lib';
+    final users = [
+      for (final file in Directory(root).listSync(recursive: true))
+        if (file is File &&
+            file.path.endsWith('.dart') &&
+            file.readAsStringSync().contains("import 'package:go_router"))
+          file.path.replaceAll(r'\', '/'),
+    ];
+    expect(users, ['$root/app/router.dart']);
+  });
+
+  testWidgets('Adresse folgt Zielen, Tool, Tab und Zurück', (tester) async {
+    await pumpApp(tester);
+    expect(locationOf(tester), '/');
+    await _tap(tester, find.text('Tools').last);
+    expect(locationOf(tester), '/tools');
+    await _tap(tester, find.text('ROT-13').first);
+    expect(locationOf(tester), '/tool/rotation_rot13');
+    await _tap(tester, find.byTooltip('Copy to new tab'));
+    expect(
+      locationOf(tester),
+      matches(RegExp(r'^/tool/rotation_rot13\?_tab=.+$')),
+    );
+    await _tap(tester, find.byType(BackButton));
+    expect(locationOf(tester), '/tools');
+  });
+
+  testWidgets('Zurück im Browser: Tab behält seine Eingabe', (tester) async {
+    await pumpApp(tester);
+    await _tap(tester, find.text('ROT-13').first);
+    await enter(tester, 'input', 'Hello');
+    await _tap(tester, find.byTooltip('Copy to new tab'));
+    final tab = locationOf(tester);
+    await visit(tester, '/favorites');
+    expect(find.byKey(const ValueKey('field:input')), findsNothing);
+    await visit(tester, tab);
+    expect(find.text('Hello'), findsWidgets);
+    expect(locationOf(tester), tab);
+  });
+
+  testWidgets('neue Adresse schließt Verlauf und Sheets', (tester) async {
+    await pumpApp(tester);
+    await _tap(tester, find.byTooltip('History'));
+    expect(find.text('No saved states yet.'), findsOneWidget);
+    await visit(tester, '/tool/divide');
+    expect(find.text('No saved states yet.'), findsNothing);
+    expect(locationOf(tester), '/tool/divide');
+  });
+
+  testWidgets('Einstellungen aus einem Tool: Eingabe bleibt', (tester) async {
+    await pumpApp(tester);
+    await _tap(tester, find.text('ROT-13').first);
+    await enter(tester, 'input', 'Hello');
+    await tester.pumpAndSettle();
+    await _tap(tester, find.byTooltip('Menu'));
+    await _tap(tester, find.text('Settings'));
+    expect(locationOf(tester), '/settings');
+    await _tap(tester, find.byType(BackButton).last);
+    expect(locationOf(tester), '/tool/rotation_rot13');
+    expect(find.text('Hello'), findsWidgets);
+  });
+
+  testWidgets('Tool öffnet Tool: Zurück im Browser zeigt das erste', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    const link = '/tool/alphabet_values?input=HAL';
+    await visit(tester, link);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    await enter(tester, 'input', 'BUS');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    await _tap(tester, find.text('Open in ROT-13'));
+    expect(locationOf(tester), '/tool/rotation_rot13');
+    await visit(tester, link);
+    expect(find.text('BUS'), findsWidgets);
+    expect(locationOf(tester), link);
+  });
+}

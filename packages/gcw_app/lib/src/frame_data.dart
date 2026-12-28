@@ -1,0 +1,101 @@
+/// Daten des Rahmens, die auch die Einstellungen brauchen: Verlauf, letzte
+/// Nutzung, Koordinatenformat und Aufräum-Regeln.
+///
+/// Warum nicht im `TabHost`? Die Einstellungen haben eine eigene Adresse und
+/// können ohne den Rahmen als Aufrufer entstehen. Beide hören auf dieses
+/// Objekt (`ChangeNotifier`) und bleiben so ohne Rückrufe gleich.
+library;
+
+import 'package:flutter/foundation.dart';
+import 'package:gcw_core/gcw_core.dart';
+
+import 'history.dart';
+import 'retention_settings.dart';
+import 'services.dart';
+
+class FrameData extends ChangeNotifier {
+  FrameData(this._services) {
+    ready = _load();
+  }
+
+  final AppServices _services;
+  static const _coordinateKey = 'v1/settings/coord.default';
+
+  /// Fertig, sobald Verlauf und Einstellungen gelesen sind.
+  late final Future<void> ready;
+
+  List<HistoryEntry> history = const [];
+  Map<String, DateTime> lastUsed = const {};
+  String coordinateFormat = coordinateFormats.first.key;
+  RetentionSettings retention = const RetentionSettings();
+  bool _disposed = false;
+
+  Future<void> _load() async {
+    await Future.wait([
+      // Aufräumen einmal beim Start, danach erst den Verlauf laden.
+      _services.cleanUp().then((_) async {
+        final stored = await RetentionSettings.load(_services.storage);
+        final entries = await _services.history.load();
+        _update(() {
+          retention = stored;
+          history = entries;
+        });
+      }),
+      _services.usage.lastUsed().then((v) => _update(() => lastUsed = v)),
+      _services.storage.readString(_coordinateKey).then((stored) {
+        // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
+        if (stored != null && coordinateFormatByKey(stored) != null) {
+          _update(() => coordinateFormat = stored);
+        }
+      }),
+    ]);
+  }
+
+  void _update(VoidCallback change) {
+    if (_disposed) return;
+    change();
+    notifyListeners();
+  }
+
+  /// Jüngster gespeicherter Stand des Tools (für „Fortsetzen“).
+  HistoryEntry? lastOf(String toolId) =>
+      history.where((e) => e.toolId == toolId).firstOrNull;
+
+  Future<void> addHistory(HistoryEntry entry) async {
+    await _services.history.add(entry); // schreibt nur Satz + Index (STATE-047)
+    await _services.usage.increment(entry.toolId);
+    final times = await _services.usage.lastUsed();
+    _update(() {
+      history = [entry, ...history.where((e) => e.id != entry.id)];
+      lastUsed = times;
+    });
+  }
+
+  Future<void> clearHistory() async {
+    await _services.history.clear();
+    _update(() => history = const []);
+  }
+
+  Future<void> clearUsage() async {
+    await _services.usage.clear();
+    _update(() => lastUsed = const {});
+  }
+
+  Future<void> setCoordinateFormat(String key) async {
+    _update(() => coordinateFormat = key);
+    await _services.storage.writeString(_coordinateKey, key);
+  }
+
+  Future<void> setRetention(RetentionSettings value) async {
+    _update(() => retention = value);
+    await _services.saveRetention(value);
+    final entries = await _services.history.load();
+    _update(() => history = entries);
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}

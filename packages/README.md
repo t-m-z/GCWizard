@@ -45,8 +45,22 @@ Dieselben Schritte laufen auf GitHub (`.github/workflows/packages.yml`):
 sh tool/check.sh
 ```
 
+## Adressen und Web-Server
+
+Jede Seite hat eine Adresse ohne `#`, zum Beispiel `/tool/divide?numerator=6`. Die Regeln stehen in
+`gcw_app/lib/app/locations.dart`. Der Web-Server muss für jede Adresse, zu der es keine Datei gibt, `index.html` liefern;
+sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
+
+## Pakete der App
+
+| Paket | Wofür | Nur in |
+|---|---|---|
+| `shared_preferences` | Einstellungen, Tabs, Verlauf speichern | `lib/src/prefs_key_value_store.dart` |
+| `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
+| `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
+
 ## Was aus dem Prototyp noch fehlt
 
-Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit Bildern, eigene Routen je Liste
-(`go_router`), Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
+Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit Bildern, App Links, die Seiten `/about` und
+`/clipboard`, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
 nicht gegen die alte App abgenommen.

@@ -12,33 +12,19 @@ import 'package:gcw_core/gcw_core.dart';
 import 'tokens.dart';
 
 import 'app_scope.dart';
+import 'frame_data.dart';
 import 'l10n.dart';
-import 'retention_settings.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({
-    super.key,
-    required this.onClearHistory,
-    required this.onClearUsage,
-    required this.coordinateFormat,
-    required this.onCoordinateFormatChanged,
-    required this.fontLevel,
-    required this.onFontLevelChanged,
-    required this.retention,
-    required this.onRetentionChanged,
-  });
+  const SettingsPage({super.key, required this.data});
 
-  final Future<void> Function() onClearHistory;
-  final Future<void> Function() onClearUsage;
-  final String coordinateFormat;
-  final void Function(String key) onCoordinateFormatChanged;
-  final FontSizeLevel fontLevel;
-  final void Function(FontSizeLevel value) onFontLevelChanged;
-  final RetentionSettings retention;
-  final Future<void> Function(RetentionSettings value) onRetentionChanged;
+  final FrameData data;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      ListenableBuilder(listenable: data, builder: (_, _) => _build(context));
+
+  Widget _build(BuildContext context) {
     final scope = AppScope.of(context);
     final locale = scope.locale;
 
@@ -84,7 +70,7 @@ class SettingsPage extends StatelessWidget {
               title: Text(tr(locale, 'settings.coordinate_format')),
               subtitle: DropdownButton<String>(
                 isExpanded: true,
-                value: coordinateFormat,
+                value: data.coordinateFormat,
                 items: [
                   for (final format in coordinateFormats)
                     DropdownMenuItem(
@@ -96,7 +82,7 @@ class SettingsPage extends StatelessWidget {
                     ),
                 ],
                 onChanged: (value) {
-                  if (value != null) onCoordinateFormatChanged(value);
+                  if (value != null) data.setCoordinateFormat(value);
                 },
               ),
             ),
@@ -129,9 +115,9 @@ class SettingsPage extends StatelessWidget {
                       label: Text(tr(locale, 'font.large')),
                     ),
                   ],
-                  selected: {fontLevel},
+                  selected: {scope.fontLevel},
                   onSelectionChanged: (values) =>
-                      onFontLevelChanged(values.first),
+                      scope.onFontLevelChanged(values.first),
                 ),
               ),
             ),
@@ -157,32 +143,33 @@ class SettingsPage extends StatelessWidget {
                   _RetentionField(
                     fieldKey: const ValueKey('settings.history_days'),
                     label: tr(locale, 'settings.history_days'),
-                    value: retention.historyDays,
-                    onCommit: (v) =>
-                        onRetentionChanged(retention.copyWith(historyDays: v)),
+                    value: data.retention.historyDays,
+                    onCommit: (v) => data.setRetention(
+                      data.retention.copyWith(historyDays: v),
+                    ),
                   ),
                   _RetentionField(
                     fieldKey: const ValueKey('settings.history_entries'),
                     label: tr(locale, 'settings.history_entries'),
-                    value: retention.historyEntries,
-                    onCommit: (v) => onRetentionChanged(
-                      retention.copyWith(historyEntries: v),
+                    value: data.retention.historyEntries,
+                    onCommit: (v) => data.setRetention(
+                      data.retention.copyWith(historyEntries: v),
                     ),
                   ),
                   _RetentionField(
                     fieldKey: const ValueKey('settings.clipboard_days'),
                     label: tr(locale, 'settings.clipboard_days'),
-                    value: retention.clipboardDays,
-                    onCommit: (v) => onRetentionChanged(
-                      retention.copyWith(clipboardDays: v),
+                    value: data.retention.clipboardDays,
+                    onCommit: (v) => data.setRetention(
+                      data.retention.copyWith(clipboardDays: v),
                     ),
                   ),
                   _RetentionField(
                     fieldKey: const ValueKey('settings.clipboard_entries'),
                     label: tr(locale, 'settings.clipboard_entries'),
-                    value: retention.clipboardEntries,
-                    onCommit: (v) => onRetentionChanged(
-                      retention.copyWith(clipboardEntries: v),
+                    value: data.retention.clipboardEntries,
+                    onCommit: (v) => data.setRetention(
+                      data.retention.copyWith(clipboardEntries: v),
                     ),
                   ),
                 ],
@@ -195,7 +182,7 @@ class SettingsPage extends StatelessWidget {
               leading: const Icon(Icons.delete_outline),
               title: Text(tr(locale, 'settings.clear_history')),
               onTap: () async {
-                await onClearHistory();
+                await data.clearHistory();
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(tr(locale, 'settings.cleared'))),
@@ -209,7 +196,7 @@ class SettingsPage extends StatelessWidget {
               leading: const Icon(Icons.insights_outlined),
               title: Text(tr(locale, 'settings.clear_usage')),
               onTap: () async {
-                await onClearUsage();
+                await data.clearUsage();
                 if (context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(tr(locale, 'settings.cleared'))),
@@ -257,6 +244,16 @@ class _RetentionFieldState extends State<_RetentionField> {
     _focus.addListener(() {
       if (!_focus.hasFocus) _commit();
     });
+  }
+
+  /// Gespeicherte Werte können erst nach dem ersten Bauen eintreffen (Aufruf
+  /// über die Adresse). Eine laufende Eingabe wird nicht überschrieben.
+  @override
+  void didUpdateWidget(_RetentionField old) {
+    super.didUpdateWidget(old);
+    if (widget.value == old.value || _focus.hasFocus) return;
+    _committed = widget.value;
+    _controller.text = '${widget.value}';
   }
 
   @override

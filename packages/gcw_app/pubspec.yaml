@@ -14,6 +14,11 @@ dependencies:
   gcw_core:
     path: ../gcw_core
   material_ui: 1.12.0
+  # Teil des SDK: Pfad-Adressen im Web (NAV-013, UI-Spec WEB-24).
+  flutter_web_plugins:
+    sdk: flutter
+  # Navigation; Import nur in lib/app/ (NAV-001). Freigabe: Maintainer 2026-12-28.
+  go_router: ^18.2.1
 
 dev_dependencies:
   flutter_test:

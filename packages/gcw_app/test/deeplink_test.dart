@@ -25,15 +25,24 @@ void main() {
     expect(target.values['index'], '4');
   });
 
-  test('Hash-Link der alten App', () {
+  test('lokale Parameter sind keine Felder (NAV-007)', () {
     final target = parseToolLink(
-      Uri.parse('https://gcwizard.net/#/rot13?input=Hello%20World'),
+      Uri.parse('/tool/divide?_tab=t1&_resume=1&numerator=6'),
     );
-    expect(target!.toolId, 'rot13');
-    expect(target.values, {'input': 'Hello World'});
-    for (final url in ['/#/', '/#', '/#/?', '/#abc']) {
-      expect(parseToolLink(Uri.parse('https://gcwizard.net$url')), isNull);
-    }
+    expect(target!.values, {'numerator': '6'});
+  });
+
+  test('toolLocation und parseToolLink passen zusammen', () {
+    final location = toolLocation(
+      'number_sequences',
+      values: const {'member': 'fibonacci', 'index': 10, 'x': 'a&b c'},
+      tabId: 't1',
+    );
+    expect(location.path, '/tool/number_sequences/fibonacci');
+    final target = parseToolLink(location)!;
+    expect(target.toolId, 'number_sequences');
+    expect(target.values, {'member': 'fibonacci', 'index': '10', 'x': 'a&b c'});
+    expect('${toolLocation('divide')}', '/tool/divide');
   });
 
   test('kein Tool-Pfad', () {

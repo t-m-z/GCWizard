@@ -23,7 +23,11 @@ final class TabFrame {
   /// Lauf-Sitzung dieses Frames; gehört dem Tab (RUN-011), entsteht lazy in
   /// [TabsController.sessionFor] und endet mit dem Frame (RUN-017).
   ToolSession? session;
-  TabFrame(this.frameId, this.entry, this.values);
+
+  /// Adresse, mit der die Vorschau geöffnet wurde (Link, „Fortsetzen“); `null`
+  /// = nur die Tool-ID. Steht nicht im Tab-Record.
+  final Uri? link;
+  TabFrame(this.frameId, this.entry, this.values, {this.link});
 }
 
 /// Ein Tab: Stapel von Frames, der oberste wird gezeigt (ADR-0048). Ein Tab
@@ -51,7 +55,10 @@ final class TabSnapshot {
     ToolEntry entry,
     Map<String, Object?> values, {
     AssetStore? assets,
-  }) : this.frames(id, [TabFrame('f0', entry, values)], assets: assets);
+    Uri? link,
+  }) : this.frames(id, [
+         TabFrame('f0', entry, values, link: link),
+       ], assets: assets);
 
   TabFrame get top => frames.last;
   ToolEntry get entry => top.entry;
@@ -180,7 +187,11 @@ class TabsController extends ChangeNotifier {
     super.dispose();
   }
 
-  void open(ToolEntry entry, {Map<String, Object?> initial = const {}}) {
+  void open(
+    ToolEntry entry, {
+    Map<String, Object?> initial = const {},
+    Uri? link,
+  }) {
     _disposeSessions(preview);
     final id = services.newId();
     final store = _newStore(id);
@@ -189,6 +200,7 @@ class TabsController extends ChangeNotifier {
       entry,
       store.keep(Map.of(initial)),
       assets: store,
+      link: link,
     );
     index = 0;
     _persistPreview();
@@ -198,12 +210,13 @@ class TabsController extends ChangeNotifier {
   Future<void> openById(
     String id, {
     Map<String, Object?> initial = const {},
+    Uri? link,
   }) async {
     final target = services.resolve(id);
     if (target == null) return; // unbekanntes Tool: Startseite bleibt
     try {
       final entry = await services.loadTool(target.tool.id);
-      open(entry, initial: {...target.values, ...initial});
+      open(entry, initial: {...target.values, ...initial}, link: link);
     } on UnknownToolException {
       // Tool entfernt: Startseite bleibt
     }

@@ -27,7 +27,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'src/tokens.dart';
 
+import 'app/locations.dart';
+import 'app/router.dart';
+import 'platform/url_strategy.dart';
 import 'src/app_scope.dart';
+import 'src/frame_data.dart';
 import 'src/l10n.dart';
 import 'src/services.dart';
 import 'src/shot_scenes.dart';
@@ -40,16 +44,19 @@ final navigatorKey = GlobalKey<NavigatorState>();
 final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
 Future<void> main() async {
-  // Zuerst merken: Beim Start des Navigators schreibt Flutter im Web die
-  // Adresse um, der Teil hinter `#` (alte Links, NAV-004) wäre dann weg.
-  final startLink = Uri.base;
+  // Zuerst merken: Der Router schreibt im Web die Adresse um, der Teil hinter
+  // `#` (alte Links, NAV-004) wäre dann weg.
+  final startLocation = startLocationOf(Uri.base);
   WidgetsFlutterBinding.ensureInitialized();
   // Web: Ohne diesen Aufruf zeigt der Browser bei Rechtsklick sein eigenes
   // Kontextmenü, und Flutters `contextMenuBuilder` (UI-027, „Zwischenablage…“)
   // kommt nie zum Zug. Auf Android/iOS ist der Aufruf nicht nötig.
   if (kIsWeb) await BrowserContextMenu.disableContextMenu();
+  configureUrlStrategy();
   installErrorHandlers();
-  runApp(GcWizardApp(services: AppServices.standard(), startLink: startLink));
+  runApp(
+    GcWizardApp(services: AppServices.standard(), startLocation: startLocation),
+  );
   scheduleShotScene(); // Doku-Hilfe, nur mit --dart-define=SHOT_SCENES=true
 }
 
@@ -187,15 +194,15 @@ class GcWizardApp extends StatefulWidget {
   const GcWizardApp({
     super.key,
     required this.services,
-    this.startLink,
+    this.startLocation,
     this.menuInBar = menuInNavigationBar,
   });
 
   /// Im Test injizierbar (feste Uhr, IDs, Speicher im RAM).
   final AppServices services;
 
-  /// Adresse, mit der die App gestartet wurde; `null` = Startseite.
-  final Uri? startLink;
+  /// Startadresse aus einem alten Hash-Link; `null` = Adresse der Plattform.
+  final String? startLocation;
 
   /// Menü als fünftes Ziel unten (Standard) oder oben (Rückfall).
   final bool menuInBar;
@@ -206,6 +213,8 @@ class GcWizardApp extends StatefulWidget {
 
 class _GcWizardAppState extends State<GcWizardApp> {
   AppServices get _services => widget.services;
+  late final FrameData _data;
+  late final AppRouter _router;
 
   /// Startsprache Englisch (UI-Tests laufen auf Englisch, TEST-020).
   String _locale = 'en';
@@ -219,7 +228,22 @@ class _GcWizardAppState extends State<GcWizardApp> {
   @override
   void initState() {
     super.initState();
+    _data = FrameData(_services);
+    _router = AppRouter(
+      services: _services,
+      data: _data,
+      navigatorKey: navigatorKey,
+      menuInBar: widget.menuInBar,
+      startLocation: widget.startLocation,
+    );
     _restore();
+  }
+
+  @override
+  void dispose() {
+    _router.dispose();
+    _data.dispose();
+    super.dispose();
   }
 
   /// Liest gespeicherte Einstellungen. `mounted` nach jedem `await` prüfen:
@@ -256,15 +280,6 @@ class _GcWizardAppState extends State<GcWizardApp> {
     _services.storage.writeString('v1/settings/font.level', value.name);
   }
 
-  Route<void> _homeRoute() => MaterialPageRoute(
-    settings: const RouteSettings(name: Navigator.defaultRouteName),
-    builder: (_) => TabHost(
-      services: _services,
-      startLink: widget.startLink,
-      menuInBar: widget.menuInBar,
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     return AppScope(
@@ -279,7 +294,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
         ThemeMode.light => ThemeMode.dark,
         ThemeMode.dark => ThemeMode.system,
       }),
-      child: MaterialApp(
+      child: MaterialApp.router(
         title: 'GC Wizard',
         debugShowCheckedModeBanner: false,
         // Palette und Rollen kommen aus der UI-Spec (THM-1/THM-2).
@@ -296,12 +311,8 @@ class _GcWizardAppState extends State<GcWizardApp> {
             child: child!,
           );
         },
-        navigatorKey: navigatorKey,
         scaffoldMessengerKey: messengerKey,
-        // Es gibt nur eine Route. Die Startadresse wertet `TabHost` aus; ohne
-        // diese Zeile meldet Flutter jeden Tool-Link als unbekannte Route.
-        onGenerateInitialRoutes: (_) => [_homeRoute()],
-        onGenerateRoute: (_) => _homeRoute(),
+        routerConfig: _router.config,
       ),
     );
   }
