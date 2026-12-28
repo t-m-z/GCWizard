@@ -506,22 +506,22 @@ base_base58,base_base58,Base58_base_base58,Base58,,family_member,base,B,open,,,n
 base_base64,base_base64,Base64_base_base64,Base64,,family_member,base,B,open,,,no,,base64,lib/tools/crypto_and_encodings/base/base64/widget/base64.dart
 base_base85,base_base85,Base85_base_base85,Base85,,family_member,base,B,open,,,no,,base85,lib/tools/crypto_and_encodings/base/base85/widget/base85.dart
 base_base91,base_base91,Base91_base_base91,Base91,,family_member,base,B,open,,,no,,base91,lib/tools/crypto_and_encodings/base/base91/widget/base91.dart
-bcd_1of10,bcd_1of10,BCD1of10_bcd_1of10,BCD1of10,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd1of10/widget/bcd1of10.dart
-bcd_2of5,bcd_2of5,BCD2of5_bcd_2of5,BCD2of5,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd2of5/widget/bcd2of5.dart
-bcd_2of5planet,bcd_2of5planet,BCD2of5Planet_bcd_2of5planet,BCD2of5Planet,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd2of5planet/widget/bcd2of5planet.dart
-bcd_2of5postnet,bcd_2of5postnet,BCD2of5Postnet_bcd_2of5postnet,BCD2of5Postnet,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd20f5postnet/widget/bcd20f5postnet.dart
-bcd_aiken,bcd_aiken,BCDAiken_bcd_aiken,BCDAiken,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdaiken/widget/bcdaiken.dart
-bcd_biquinary,bcd_biquinary,BCDBiquinary_bcd_biquinary,BCDBiquinary,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdbiquinary/widget/bcdbiquinary.dart
-bcd_glixon,bcd_glixon,BCDGlixon_bcd_glixon,BCDGlixon,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdglixon/widget/bcdglixon.dart
-bcd_gray,bcd_gray,BCDGray_bcd_gray,BCDGray,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdgray/widget/bcdgray.dart
-bcd_grayexcess,bcd_grayexcess,BCDGrayExcess_bcd_grayexcess,BCDGrayExcess,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdgrayexcess/widget/bcdgrayexcess.dart
-bcd_hamming,bcd_hamming,BCDHamming_bcd_hamming,BCDHamming,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdhamming/widget/bcdhamming.dart
-bcd_libawcraig,bcd_libawcraig,BCDLibawCraig_bcd_libawcraig,BCDLibawCraig,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdlibawcraig/widget/bcdlibawcraig.dart
-bcd_obrien,bcd_obrien,BCDOBrien_bcd_obrien,BCDOBrien,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdobrien/widget/bcdobrien.dart
-bcd_original,bcd_original,BCDOriginal_bcd_original,BCDOriginal,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdoriginal/widget/bcdoriginal.dart
-bcd_petherick,bcd_petherick,BCDPetherick_bcd_petherick,BCDPetherick,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdpetherick/widget/bcdpetherick.dart
-bcd_stibitz,bcd_stibitz,BCDStibitz_bcd_stibitz,BCDStibitz,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdstibitz/widget/bcdstibitz.dart
-bcd_tompkins,bcd_tompkins,BCDTompkins_bcd_tompkins,BCDTompkins,,family_member,bcd,B,open,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdtompkins/widget/bcdtompkins.dart
+bcd_1of10,bcd_1of10,BCD1of10_bcd_1of10,BCD1of10,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd1of10/widget/bcd1of10.dart
+bcd_2of5,bcd_2of5,BCD2of5_bcd_2of5,BCD2of5,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd2of5/widget/bcd2of5.dart
+bcd_2of5planet,bcd_2of5planet,BCD2of5Planet_bcd_2of5planet,BCD2of5Planet,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd2of5planet/widget/bcd2of5planet.dart
+bcd_2of5postnet,bcd_2of5postnet,BCD2of5Postnet_bcd_2of5postnet,BCD2of5Postnet,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcd20f5postnet/widget/bcd20f5postnet.dart
+bcd_aiken,bcd_aiken,BCDAiken_bcd_aiken,BCDAiken,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdaiken/widget/bcdaiken.dart
+bcd_biquinary,bcd_biquinary,BCDBiquinary_bcd_biquinary,BCDBiquinary,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdbiquinary/widget/bcdbiquinary.dart
+bcd_glixon,bcd_glixon,BCDGlixon_bcd_glixon,BCDGlixon,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdglixon/widget/bcdglixon.dart
+bcd_gray,bcd_gray,BCDGray_bcd_gray,BCDGray,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdgray/widget/bcdgray.dart
+bcd_grayexcess,bcd_grayexcess,BCDGrayExcess_bcd_grayexcess,BCDGrayExcess,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdgrayexcess/widget/bcdgrayexcess.dart
+bcd_hamming,bcd_hamming,BCDHamming_bcd_hamming,BCDHamming,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdhamming/widget/bcdhamming.dart
+bcd_libawcraig,bcd_libawcraig,BCDLibawCraig_bcd_libawcraig,BCDLibawCraig,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdlibawcraig/widget/bcdlibawcraig.dart
+bcd_obrien,bcd_obrien,BCDOBrien_bcd_obrien,BCDOBrien,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdobrien/widget/bcdobrien.dart
+bcd_original,bcd_original,BCDOriginal_bcd_original,BCDOriginal,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdoriginal/widget/bcdoriginal.dart
+bcd_petherick,bcd_petherick,BCDPetherick_bcd_petherick,BCDPetherick,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdpetherick/widget/bcdpetherick.dart
+bcd_stibitz,bcd_stibitz,BCDStibitz_bcd_stibitz,BCDStibitz,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdstibitz/widget/bcdstibitz.dart
+bcd_tompkins,bcd_tompkins,BCDTompkins_bcd_tompkins,BCDTompkins,,family_member,bcd,B,migrated,,,no,,,lib/tools/crypto_and_encodings/bcd/bcdtompkins/widget/bcdtompkins.dart
 checkdigits_creditcard_calculate_digit,checkdigits_creditcard_calculate_digit,CheckDigitsCreditCardCalculateCheckDigit_checkdigits_creditcard_calculate_digit,CheckDigitsCreditCardCalculateCheckDigit,,family_member,checkdigits_calculate_digit,B,open,text,async,yes,science_and_technology/cross_sums science_and_technology/uic_wagoncode,,lib/tools/science_and_technology/checkdigits/widget/checkdigits_creditcard.dart
 checkdigits_de_taxid_calculate_digit,checkdigits_de_taxid_calculate_digit,CheckDigitsDETaxIDCalculateCheckDigit_checkdigits_de_taxid_calculate_digit,CheckDigitsDETaxIDCalculateCheckDigit,,family_member,checkdigits_calculate_digit,B,open,text,async,yes,science_and_technology/cross_sums science_and_technology/uic_wagoncode,,lib/tools/science_and_technology/checkdigits/widget/checkdigits_de_taxid.dart
 checkdigits_ean_calculate_digit,checkdigits_ean_calculate_digit,CheckDigitsEANCalculateCheckDigit_checkdigits_ean_calculate_digit,CheckDigitsEANCalculateCheckDigit,,family_member,checkdigits_calculate_digit,B,open,text,async,yes,science_and_technology/cross_sums science_and_technology/uic_wagoncode,,lib/tools/science_and_technology/checkdigits/widget/checkdigits_ean.dart
