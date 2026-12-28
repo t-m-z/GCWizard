@@ -75,6 +75,27 @@ final class ClipboardService {
       ClipboardEntry(_newId(), text, _now()),
       ...(_cache ??= await _read()).where((e) => e.text != text),
     ];
+    return _write(entries);
+  }
+
+  /// Ersetzt den Text eines Eintrags; Platz und Zeitpunkt bleiben. Ein anderer
+  /// Eintrag mit demselben Text entfällt. Leerer Text ändert nichts.
+  Future<List<ClipboardEntry>> update(String id, String text) async {
+    final all = await load();
+    if (text.isEmpty) return all;
+    return _write([
+      for (final e in all)
+        if (e.id == id)
+          ClipboardEntry(id, text, e.created)
+        else if (e.text != text)
+          e,
+    ]);
+  }
+
+  Future<List<ClipboardEntry>> remove(String id) async =>
+      _write((await load()).where((e) => e.id != id).toList());
+
+  Future<List<ClipboardEntry>> _write(List<ClipboardEntry> entries) async {
     await _store.writeString(
       _key,
       jsonEncode({
@@ -82,8 +103,7 @@ final class ClipboardService {
         'data': [for (final e in entries) e.toJson()],
       }),
     );
-    _cache = entries;
-    return entries;
+    return _cache = entries;
   }
 
   Future<void> clear() async {
@@ -106,14 +126,7 @@ final class ClipboardService {
     if (drops.isEmpty) return 0;
     final dropped = Set<ClipboardEntry>.identity()..addAll(drops);
     final kept = all.where((e) => !dropped.contains(e)).toList();
-    _cache = null; // nach dem Schreiben neu lesen
-    await _store.writeString(
-      _key,
-      jsonEncode({
-        'v': 1,
-        'data': [for (final e in kept) e.toJson()],
-      }),
-    );
+    await _write(kept);
     return drops.length;
   }
 

@@ -11,6 +11,7 @@ import 'package:gcw_core/gcw_core.dart';
 
 import 'tokens.dart';
 
+import '../app/locations.dart';
 import 'app_scope.dart';
 import 'customize_sheet.dart';
 import 'frame_data.dart';
@@ -209,6 +210,16 @@ class SettingsPage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: GcwMetrics.space8),
+          Card(
+            child: ListTile(
+              key: const ValueKey('settings.clipboard'),
+              leading: const Icon(Icons.content_paste),
+              title: Text(tr(locale, 'clipboard.title')),
+              subtitle: Text(tr(locale, 'clipboard.settings_hint')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => scope.onOpenPage?.call(AppLocations.clipboard),
+            ),
+          ),
           Card(
             child: ListTile(
               leading: const Icon(Icons.delete_outline),

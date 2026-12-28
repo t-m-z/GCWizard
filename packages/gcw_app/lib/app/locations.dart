@@ -16,6 +16,8 @@ abstract final class AppLocations {
   static const search = '/search';
   static const favorites = '/favorites';
   static const settings = '/settings';
+  static const clipboard = '/clipboard';
+  static const about = '/about';
   static const notFound = '/404';
 
   static const _pages = {
@@ -23,6 +25,8 @@ abstract final class AppLocations {
     'tools',
     'favorites',
     'settings',
+    'clipboard',
+    'about',
     'welcome',
     '404',
   };

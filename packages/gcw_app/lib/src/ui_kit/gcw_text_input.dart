@@ -15,6 +15,8 @@ import 'package:flutter/services.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/locations.dart';
+import '../app_scope.dart';
 import '../l10n.dart';
 import '../tokens.dart';
 
@@ -209,6 +211,7 @@ Future<void> showClipboardSheet(
 }) async {
   final entries = await clipboard.load();
   if (!context.mounted) return;
+  final openPage = AppScope.maybeOf(context)?.onOpenPage;
   await showModalBottomSheet<void>(
     context: context,
     builder: (sheet) => SafeArea(
@@ -220,25 +223,44 @@ Future<void> showClipboardSheet(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              tr(locale, 'clipboard'),
+              tr(locale, 'clipboard.title'),
               style: Theme.of(sheet).textTheme.titleMedium,
             ),
             const SizedBox(height: GcwMetrics.space8),
             if (entries.isEmpty) Text(tr(locale, 'clipboard_empty')),
-            for (final entry in entries)
-              ListTile(
-                key: ValueKey('gcw_clipboard.${entry.id}'),
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  entry.text,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+            // Die Zahl der Einträge ist nicht begrenzt (STATE-030): Die Liste
+            // rollt und baut nur sichtbare Zeilen.
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: entries.length,
+                itemBuilder: (_, i) => ListTile(
+                  key: ValueKey('gcw_clipboard.${entries[i].id}'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    entries[i].text,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: const Icon(Icons.input),
+                  onTap: () {
+                    onPick(entries[i].text);
+                    Navigator.of(sheet).pop();
+                  },
                 ),
-                trailing: const Icon(Icons.input),
-                onTap: () {
-                  onPick(entry.text);
-                  Navigator.of(sheet).pop();
-                },
+              ),
+            ),
+            if (openPage != null && entries.isNotEmpty)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton(
+                  key: const ValueKey('gcw_clipboard.edit'),
+                  onPressed: () {
+                    Navigator.of(sheet).pop();
+                    openPage(AppLocations.clipboard);
+                  },
+                  child: Text(tr(locale, 'clipboard.edit')),
+                ),
               ),
           ],
         ),

@@ -108,5 +108,5 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 
 ## Was aus dem Prototyp noch fehlt
 
-Teilen über das System, gezeichneter QR-Code, die Seiten `/about` und `/clipboard`, iOS (samt Universal Links).
+Teilen über das System, gezeichneter QR-Code, iOS (samt Universal Links).
 Die 13 Tools sind Beispiele aus dem Prototyp und noch nicht gegen die alte App abgenommen.

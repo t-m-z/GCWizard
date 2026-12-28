@@ -12,6 +12,8 @@ library;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../src/about_page.dart';
+import '../src/clipboard_page.dart';
 import '../src/frame_data.dart';
 import '../src/services.dart';
 import '../src/settings_page.dart';
@@ -44,7 +46,6 @@ final class AppRouter {
           void go() => _router.go('$location');
           replace ? Router.neglect(context, go) : go();
         },
-        onOpenSettings: () => _router.push(AppLocations.settings),
       ),
     );
 
@@ -72,6 +73,15 @@ final class AppRouter {
               path: 'settings',
               builder: (_, _) =>
                   SettingsPage(data: data, profile: services.profile),
+            ),
+            GoRoute(
+              path: 'clipboard',
+              builder: (_, _) =>
+                  ClipboardPage(clipboard: services.clipboard, data: data),
+            ),
+            GoRoute(
+              path: 'about',
+              builder: (_, _) => AboutPage(openUrl: services.openUrl),
             ),
           ],
         ),
@@ -103,6 +113,9 @@ final class AppRouter {
   late final GoRouter _router;
 
   RouterConfig<Object> get config => _router;
+
+  /// Legt eine Seite über die aktuelle; Zurück führt wieder her.
+  void push(String location) => _router.push(location);
 
   void dispose() => _router.dispose();
 }
