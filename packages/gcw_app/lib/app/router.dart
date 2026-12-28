@@ -1,0 +1,85 @@
+/// Der Router: verbindet Adressen und Seiten (NAV-001, NAV-002, ADR-0005).
+///
+/// Nur dieser Ordner kennt `go_router`. Der Rahmen (`TabHost`) bekommt die
+/// Adresse als Wert und meldet eine neue zurück.
+///
+/// Warum teilen sich alle Rahmen-Adressen eine Seite? Der Rahmen hält die Tabs
+/// mit ihren Eingaben und Läufen am Leben (`IndexedStack`). Ein eigener Rahmen
+/// je Adresse würde sie bei jedem Wechsel verwerfen. Gleicher `key` heißt für
+/// Flutter: dieselbe Seite, nur mit neuer Adresse.
+library;
+
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../src/frame_data.dart';
+import '../src/services.dart';
+import '../src/settings_page.dart';
+import '../tab_host.dart';
+import 'locations.dart';
+
+final class AppRouter {
+  AppRouter({
+    required AppServices services,
+    required FrameData data,
+    required GlobalKey<NavigatorState> navigatorKey,
+    required bool menuInBar,
+    String? startLocation,
+  }) {
+    // Einstellungen liegen über dem Rahmen; ihre Adresse soll trotzdem in der
+    // Browserzeile stehen und mit „Zurück“ verschwinden.
+    GoRouter.optionURLReflectsImperativeAPIs = true;
+
+    Page<void> frame(BuildContext context, GoRouterState state) => MaterialPage(
+      key: const ValueKey('frame'),
+      child: TabHost(
+        services: services,
+        data: data,
+        menuInBar: menuInBar,
+        location: state.matchedLocation == state.uri.path
+            ? state.uri
+            : Uri(path: state.matchedLocation),
+        onLocation: (location, {required replace}) {
+          void go() => _router.go('$location');
+          replace ? Router.neglect(context, go) : go();
+        },
+        onOpenSettings: () => _router.push(AppLocations.settings),
+      ),
+    );
+
+    _router = GoRouter(
+      navigatorKey: navigatorKey,
+      initialLocation: startLocation,
+      overridePlatformDefaultLocation: startLocation != null,
+      redirect: (_, state) => redirectOf(services.tools, state.uri),
+      onException: (_, _, router) => router.go(AppLocations.notFound),
+      routes: [
+        GoRoute(
+          path: AppLocations.start,
+          pageBuilder: frame,
+          routes: [
+            GoRoute(
+              path: 'settings',
+              builder: (_, _) => SettingsPage(data: data),
+            ),
+          ],
+        ),
+        for (final path in [
+          AppLocations.tools,
+          AppLocations.favorites,
+          AppLocations.notFound,
+          '/group/:id',
+          '/tool/:id',
+          '/tool/:id/:member',
+        ])
+          GoRoute(path: path, pageBuilder: frame),
+      ],
+    );
+  }
+
+  late final GoRouter _router;
+
+  RouterConfig<Object> get config => _router;
+
+  void dispose() => _router.dispose();
+}

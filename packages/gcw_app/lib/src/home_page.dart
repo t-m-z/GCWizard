@@ -16,6 +16,7 @@ import 'tokens.dart';
 
 import 'app_scope.dart';
 import 'l10n.dart';
+import 'tool_search.dart';
 import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_grouped_list.dart';
@@ -58,25 +59,12 @@ class _HomePageState extends State<HomePage> {
     super.dispose();
   }
 
-  bool _matches(ToolDefinition tool, String needle, String locale) =>
-      needle.isEmpty ||
-      tool.id.contains(needle) ||
-      tool.category.contains(needle) ||
-      tr(locale, tool.titleKey).toLowerCase().contains(needle) ||
-      // `keywords` sind ARB-Schlüssel (L10N-012): gesucht wird im Text der
-      // aktuellen Sprache und zusätzlich im englischen Text.
-      tool.keywords.any(
-        (key) => '${tr(locale, key)} ${tr('en', key)}'.toLowerCase().contains(
-          needle,
-        ),
-      );
-
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
     final needle = _search.text.trim().toLowerCase();
     final tools =
-        widget.tools.where((tool) => _matches(tool, needle, locale)).toList()
+        widget.tools.where((tool) => matchesTool(tool, needle, locale)).toList()
           ..sort((a, b) {
             if (_sort == ToolSort.recent) {
               // Neueste zuerst; nie genutzte ans Ende, dort A–Z (ui:APP-90).

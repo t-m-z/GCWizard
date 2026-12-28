@@ -18,6 +18,10 @@ import 'support/arch_scan.dart';
 /// ARCH-023: Wrapper-Tabelle. Neues externes Paket in `gcw_app` = neue Zeile
 /// (mit Begründung in `packages/README.md`), sonst ist dieser Test rot.
 const appWrappers = {
+  // NAV-001: nur im Ordner `app/`.
+  'go_router': ['gcw_app/lib/app/router.dart'],
+  // Teil des SDK: Pfad-Adressen im Web (NAV-013).
+  'flutter_web_plugins': ['gcw_app/lib/platform/url_strategy.dart'],
   'shared_preferences': ['gcw_app/lib/src/prefs_key_value_store.dart'],
 };
 

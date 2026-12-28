@@ -28,6 +28,7 @@ class ToolsPage extends StatelessWidget {
     required this.onOpen,
     this.infoOf = _noInfo,
     this.showGroups = true,
+    this.group,
   });
 
   final List<ToolDefinition> tools;
@@ -36,6 +37,9 @@ class ToolsPage extends StatelessWidget {
   /// `false` = nur die vollständige Liste „Alle Tools“ (Auswahlmodus für
   /// „Neuer Tab“, ADR-0049 Nr. 2).
   final bool showGroups;
+
+  /// Textschlüssel einer Gruppe: zeigt nur sie (`/group/<id>`).
+  final String? group;
 
   /// Fortsetzen-Pille und Zeilenmenü je Tool (vom Rahmen).
   final ToolTileInfoOf infoOf;
@@ -52,10 +56,23 @@ class ToolsPage extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(GcwMetrics.space16),
       children: [
-        for (final MapEntry(key: group, value: members) in groups.entries) ...[
-          // Die Gruppen-ID ist selbst der statische Textschlüssel (L10N-002).
-          _SectionTitle(tr(locale, group)),
-          for (final tool in members) ...[
+        for (final MapEntry(key: key, value: members) in groups.entries)
+          if (group == null || group == key) ...[
+            // Die Gruppen-ID ist selbst der statische Textschlüssel (L10N-002).
+            _SectionTitle(tr(locale, key)),
+            for (final tool in members) ...[
+              ToolTile(
+                tool: tool,
+                locale: locale,
+                onTap: () => onOpen(tool),
+                info: infoOf(tool),
+              ),
+              const SizedBox(height: GcwMetrics.space8),
+            ],
+          ],
+        if (group == null) ...[
+          _SectionTitle(tr(locale, 'tools_all')),
+          for (final tool in all) ...[
             ToolTile(
               tool: tool,
               locale: locale,
@@ -64,16 +81,6 @@ class ToolsPage extends StatelessWidget {
             ),
             const SizedBox(height: GcwMetrics.space8),
           ],
-        ],
-        _SectionTitle(tr(locale, 'tools_all')),
-        for (final tool in all) ...[
-          ToolTile(
-            tool: tool,
-            locale: locale,
-            onTap: () => onOpen(tool),
-            info: infoOf(tool),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
         ],
       ],
     );
