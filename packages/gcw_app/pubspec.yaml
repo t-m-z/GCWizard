@@ -22,6 +22,9 @@ dependencies:
   # Links öffnen; Import nur in lib/platform/open_url.dart (Q4). Freigabe:
   # Maintainer 2026-12-28.
   url_launcher: ^6.3.3
+  # Dateien wählen und speichern; Import nur in lib/platform/files.dart (Q4).
+  # Freigabe: Maintainer 2026-12-28.
+  file_picker: ^13.6.3
 
 dev_dependencies:
   flutter_test:

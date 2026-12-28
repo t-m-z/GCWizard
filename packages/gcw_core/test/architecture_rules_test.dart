@@ -21,6 +21,7 @@ const appWrappers = {
   // NAV-001: nur im Ordner `app/`.
   'go_router': ['gcw_app/lib/app/router.dart'],
   'url_launcher': ['gcw_app/lib/platform/open_url.dart'],
+  'file_picker': ['gcw_app/lib/platform/files.dart'],
   // Teil des SDK: Pfad-Adressen im Web (NAV-013).
   'flutter_web_plugins': ['gcw_app/lib/platform/url_strategy.dart'],
   'shared_preferences': ['gcw_app/lib/src/prefs_key_value_store.dart'],

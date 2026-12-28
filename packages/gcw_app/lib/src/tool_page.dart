@@ -413,6 +413,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         onCancel: _session.cancel,
                         locale: locale,
                         clipboard: widget.services.clipboard,
+                        saveFile: widget.services.saveFile,
                         outputBuilder: _customOutput(context),
                         actions: [
                           for (final action in _openActions)

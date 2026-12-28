@@ -147,7 +147,11 @@
   "file_gone": "file is no longer available",
   "file_pick": "Choose file",
   "file_clear": "Remove",
-  "file_picker_unwired": "Prototype: file selection is not wired up.",
+  "file_picker_unwired": "Choosing files is not available here.",
+  "file_open_failed": "The file could not be read.",
+  "file_save": "Save file",
+  "file_saved": "File saved.",
+  "file_save_failed": "The file could not be saved.",
   "error_file_gone": "The file is no longer available. Please choose it again.",
   "error_file_type": "This file type is not accepted here.",
   "error_file_too_large": "The file is too large."

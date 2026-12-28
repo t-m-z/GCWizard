@@ -58,6 +58,7 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 | `shared_preferences` | Einstellungen, Tabs, Verlauf speichern | `lib/src/prefs_key_value_store.dart` |
 | `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
 | `url_launcher` | Links im Browser öffnen | `lib/platform/open_url.dart` |
+| `file_picker` | Dateien wählen und speichern | `lib/platform/files.dart` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
 
 ## Pakete des Kerns
@@ -81,6 +82,6 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 
 ## Was aus dem Prototyp noch fehlt
 
-Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, App Links, die Seiten `/about` und
+Teilen über das System, gezeichneter QR-Code, App Links, die Seiten `/about` und
 `/clipboard`, Willkommensseite und Profile, Suchindex, iOS. Die 13 Tools sind Beispiele aus dem Prototyp und noch
 nicht gegen die alte App abgenommen.

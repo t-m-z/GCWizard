@@ -14,6 +14,7 @@ AppServices inMemoryServices({
   KeyValueStore? storage,
   FilePickerPort? filePicker,
   UrlOpener? openUrl,
+  FileSaver? saveFile,
 }) {
   final store = storage ?? InMemoryKeyValueStore();
   var counter = 0;
@@ -26,6 +27,7 @@ AppServices inMemoryServices({
     newId: newId ?? () => 'id-${++counter}',
     filePicker: filePicker ?? const UnwiredFilePicker(),
     openUrl: openUrl ?? (_) async => false,
+    saveFile: saveFile ?? (_) async => false,
     tools: toolDefinitions,
     // Gleiches Verhalten wie der generierte Lader: unbekannte ID → eigener Typ.
     loadTool: (id) async => toolEntries.firstWhere(

@@ -1,10 +1,12 @@
 // Dateien und Bilder in der App (ADR-0052, UI-029, OUT-011, NAV-029, A-37):
 // Dateifeld mit `FilePickerPort`, Bildausgabe, Tool→Tool mit `AssetRef`,
-// Dateispeicher je Tab. Kein echter Dateidialog, keine neue Abhängigkeit.
+// Dateispeicher je Tab, Speichern (A-49). Kein echter Dateidialog.
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_app/platform/files.dart';
+import 'package:gcw_app/src/file_picker_port.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/tabs_controller.dart';
 import 'package:gcw_core/gcw_core.dart';
@@ -20,6 +22,19 @@ FileValue _file(String name, List<int> bytes) =>
 final _pick = find.byKey(const ValueKey('field:file.pick'));
 final _summary = find.byKey(const ValueKey('field:file.summary'));
 
+final class _BrokenPicker implements FilePickerPort {
+  const _BrokenPicker();
+
+  @override
+  bool get isWired => true;
+
+  @override
+  Future<FileValue?> pick({
+    List<String> extensions = const [],
+    List<String> mimeTypes = const [],
+  }) => throw StateError('kaputt');
+}
+
 void main() {
   group('Dateifeld mit FilePickerPort (UI-029)', () {
     testWidgets('nicht verdrahtet: Hinweis, Knopf gesperrt, kein Lauf', (
@@ -27,7 +42,7 @@ void main() {
     ) async {
       await pumpTool(tester, 'hex_dump');
       expect(
-        find.text('Prototype: file selection is not wired up.'),
+        find.text('Choosing files is not available here.'),
         findsOneWidget,
       );
       expect(tester.widget<ButtonStyleButton>(_pick).onPressed, isNull);
@@ -46,7 +61,7 @@ void main() {
         'hex_dump',
         services: inMemoryServices(filePicker: picker),
       );
-      expect(find.textContaining('not wired'), findsNothing);
+      expect(find.textContaining('not available here'), findsNothing);
       expect(tester.widget<ButtonStyleButton>(_pick).onPressed, isNotNull);
 
       await tester.tap(_pick);
@@ -74,6 +89,19 @@ void main() {
       await tester.tap(_pick);
       await tester.pumpAndSettle();
       expect(picker.calls, 1);
+      expect(find.text('No file chosen'), findsOneWidget);
+    });
+
+    testWidgets('Lesefehler: Meldung, das Feld bleibt leer', (tester) async {
+      await pumpTool(
+        tester,
+        'hex_dump',
+        services: inMemoryServices(filePicker: const _BrokenPicker()),
+      );
+      await tester.tap(_pick);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isA<StateError>());
+      expect(find.text('The file could not be read.'), findsOneWidget);
       expect(find.text('No file chosen'), findsOneWidget);
     });
 
@@ -141,6 +169,61 @@ void main() {
         textScale: 3.0,
       );
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('Speichern (A-49)', () {
+    final save = find.byKey(const ValueKey('gcw_save'));
+
+    Future<void> tapSave(WidgetTester tester, FileSaver saver) async {
+      await pumpTool(
+        tester,
+        'checker_image',
+        services: inMemoryServices(saveFile: saver),
+      );
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Bild: Name, Typ und Bytes gehen an die Plattform', (
+      tester,
+    ) async {
+      FileValue? saved;
+      await tapSave(tester, (file) async {
+        saved = file;
+        return true;
+      });
+      expect(saved!.name, 'checker-8x8.png');
+      expect(saved!.mime, 'image/png');
+      expect(saved!.bytes.sublist(1, 4), 'PNG'.codeUnits);
+      expect(find.text('File saved.'), findsOneWidget);
+    });
+
+    testWidgets('Abbruch: keine Meldung', (tester) async {
+      await tapSave(tester, (_) async => false);
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
+    testWidgets('Schreibfehler: Meldung statt Absturz', (tester) async {
+      await tapSave(tester, (_) async => throw StateError('voll'));
+      expect(tester.takeException(), isA<StateError>());
+      expect(find.text('The file could not be saved.'), findsOneWidget);
+    });
+
+    test('Name ohne Endung bekommt eine', () {
+      String name(String name, String? mime) =>
+          fileNameWithExtension(FileValue(name, Uint8List(0), mime: mime));
+      expect(name('a.txt', null), 'a.txt');
+      expect(name('output', 'image/png'), 'output.png');
+      expect(name('output', 'application/zip'), 'output.bin');
+      expect(name('output', null), 'output.bin');
+    });
+
+    testWidgets('Textergebnis hat keinen Speichern-Knopf', (tester) async {
+      await pumpTool(tester, 'rotation_rot13', values: {'input': 'abc'});
+      await run(tester);
+      expect(find.byKey(const ValueKey('gcw_copy')), findsWidgets);
+      expect(save, findsNothing);
     });
   });
 
