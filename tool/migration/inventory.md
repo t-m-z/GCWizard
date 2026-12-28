@@ -92,6 +92,7 @@ Insgesamt 86 Ordner.
 - Alias nötig: `hashes_sha512.224hmac` wird `hashes_sha512_224hmac`
 - Alias nötig: `hashes_sha512.256` wird `hashes_sha512_256`
 - Alias nötig: `hashes_sha512.256hmac` wird `hashes_sha512_256hmac`
+- Alias nötig: `iau_constellation` wird `iau_single_constellation`
 - Alias nötig: `mersenne-fermat_numbersequence_check` wird `mersenne_fermat_numbersequence_check`
 - Alias nötig: `mersenne-fermat_numbersequence_containsdigits` wird `mersenne_fermat_numbersequence_containsdigits`
 - Alias nötig: `mersenne-fermat_numbersequence_digits` wird `mersenne_fermat_numbersequence_digits`
@@ -108,5 +109,4 @@ Insgesamt 86 Ordner.
 - Alter Link nicht eindeutig: `iau_constellation` (IAUAllConstellations, IAUSingleConstellation)
 - Alter Link nicht eindeutig: `pi_irrationalnumbers_decimalrange` (PiDecimalRange, TauDecimalRange)
 - Alter Link nicht eindeutig: `symboltables_semaphore` (SymbolTable, SemaphoreTelegraph)
-- Neue ID mehrfach vergeben: `iau_constellation` (IAUAllConstellations, IAUSingleConstellation)
 - Sonderfall der Spezifikation fehlt in der Registry: `clipboard_editor` (GCWClipboardEditor)

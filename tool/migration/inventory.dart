@@ -43,8 +43,11 @@ const _specials = {
   'GCWOpenFile': 'file',
 };
 
-/// Legacy links are not unique here; the new IDs are taken from the specification.
-const _newIds = {'TauDecimalRange': 'tau_irrationalnumbers_decimalrange'};
+/// Legacy links are not unique here, so the new IDs are set by hand.
+const _newIds = {
+  'IAUSingleConstellation': 'iau_single_constellation',
+  'TauDecimalRange': 'tau_irrationalnumbers_decimalrange',
+};
 
 class _Entry {
   final String widgetClass;

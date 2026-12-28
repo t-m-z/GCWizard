@@ -961,7 +961,7 @@ humidex,humidex,Humidex_humidex,Humidex,,single,,C,open,unit,,yes,science_and_te
 hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
 iataicao,iataicao,IATAICAOSearch_iataicao,IATAICAOSearch,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/iata_icao_search/widget/iata_icao_search.dart
 iau_constellation,iau_constellation,IAUAllConstellations_iau_constellation,IAUAllConstellations,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_all_constellations.dart
-iau_constellation,iau_constellation,IAUSingleConstellation_iau_constellation,IAUSingleConstellation,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_single_constellations.dart
+iau_single_constellation,iau_constellation,IAUSingleConstellation_iau_constellation,IAUSingleConstellation,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_single_constellations.dart
 icecodes,icecodes,IceCodes_icecodes,IceCodes,,single,,C,open,,,no,,,lib/tools/science_and_technology/icecodes/widget/icecodes.dart
 ieee754,ieee754,IEEE754_ieee754,IEEE754,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag decimal text,,yes,crypto_and_encodings/reverse science_and_technology/numeral_bases,,lib/tools/science_and_technology/ieee754/widget/ieee754.dart
 ipaddress,ipaddress,IPAddress_ipaddress,IPAddress,,single,,C,open,codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/ip_address/widget/ip_address.dart
