@@ -10,6 +10,7 @@ import 'package:flutter/foundation.dart';
 import 'package:gcw_core/gcw_core.dart';
 
 import 'history.dart';
+import 'recent_searches.dart';
 import 'retention_settings.dart';
 import 'services.dart';
 
@@ -29,6 +30,10 @@ class FrameData extends ChangeNotifier {
 
   /// Wie oft je Tool-ID benutzt („Häufig benutzt“).
   Map<String, int> usageCounts = const {};
+
+  /// „Zuletzt gesucht“, neuester Begriff zuerst.
+  List<String> searches = const [];
+  late final _searches = RecentSearches(_services.storage);
   String coordinateFormat = coordinateFormats.first.key;
   RetentionSettings retention = const RetentionSettings();
   bool _disposed = false;
@@ -46,6 +51,7 @@ class FrameData extends ChangeNotifier {
       }),
       _services.usage.lastUsed().then((v) => _update(() => lastUsed = v)),
       _services.usage.load().then((v) => _update(() => usageCounts = v)),
+      _searches.load().then((v) => _update(() => searches = v)),
       _services.storage.readString(_coordinateKey).then((stored) {
         // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
         if (stored != null && coordinateFormatByKey(stored) != null) {
@@ -76,9 +82,19 @@ class FrameData extends ChangeNotifier {
     });
   }
 
+  Future<void> addSearch(String query) async {
+    final items = await _searches.add(query);
+    _update(() => searches = items);
+  }
+
+  /// Verlauf und „Zuletzt gesucht“.
   Future<void> clearHistory() async {
     await _services.history.clear();
-    _update(() => history = const []);
+    await _searches.clear();
+    _update(() {
+      history = const [];
+      searches = const [];
+    });
   }
 
   Future<void> clearUsage() async {

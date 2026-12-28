@@ -21,10 +21,25 @@ import 'package:gcw_core/gcw_core.dart';
 /// Bereits geladene Sprachen. Englisch ist immer da (Rückfall je Schlüssel).
 final Map<String, Map<String, String>> _catalogs = {'en': englishTexts};
 
+/// Suchindex je geladener Sprache (L10N-013), kommt zusammen mit den Texten.
+final Map<String, Map<String, String>> _searchIndexes = {
+  'en': englishSearchIndex,
+};
+
 /// Lädt eine Sprache, bevor die App auf sie umschaltet (einmal je Sprache).
 Future<void> ensureLocale(String locale) async {
   if (_catalogs.containsKey(locale)) return;
+  _searchIndexes[locale] = await loadSearchIndex(locale);
   _catalogs[locale] = await loadTexts(locale);
+}
+
+/// Suche über [tools] in der Sprache [locale] und auf Englisch (L10N-012).
+ToolSearch toolSearch(List<ToolDefinition> tools, String locale) {
+  SearchCatalog catalog(String locale) => (
+    texts: _catalogs[locale] ?? const {},
+    index: _searchIndexes[locale] ?? const {},
+  );
+  return ToolSearch(tools, current: catalog(locale), english: catalog('en'));
 }
 
 /// Übersetzt einen Schlüssel: gewählte Sprache → Englisch → Schlüssel selbst.

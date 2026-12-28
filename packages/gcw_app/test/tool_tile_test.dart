@@ -9,6 +9,7 @@ import 'package:gcw_app/src/tool_tile.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/location.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -16,6 +17,7 @@ const _rot = 'rotation_rot13';
 final _now = DateTime(2026, 1, 1);
 
 Future<void> _search(WidgetTester tester, String text) async {
+  await visit(tester, '/search');
   await tester.enterText(find.byKey(const ValueKey('search')), text);
   await tester.pumpAndSettle();
 }
@@ -85,9 +87,9 @@ void main() {
       await enter(tester, 'input', 'neu');
       await tester.tap(find.byTooltip('Copy to new tab'));
       await tester.pumpAndSettle();
+      // Zurück zeigt die Treffer von eben: Der Suchtext bleibt.
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
-      await _search(tester, 'rot13');
       expect(find.text('Resume'), findsOneWidget); // ohne Zeit: Tab
       await tester.tap(find.byKey(const ValueKey('resume.$_rot')));
       await tester.pumpAndSettle();

@@ -85,6 +85,7 @@ final class AppRouter {
           ),
         ),
         for (final path in [
+          AppLocations.search,
           AppLocations.tools,
           AppLocations.allTools,
           AppLocations.favorites,

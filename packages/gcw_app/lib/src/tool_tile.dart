@@ -14,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
 import 'l10n.dart';
+import 'tokens.dart';
 
 /// Ein Eintrag im Zeilenmenü (z. B. „In neuem Tab öffnen“).
 final class ToolTileAction {
@@ -99,9 +100,15 @@ class ToolTile extends StatelessWidget {
     required this.locale,
     required this.onTap,
     this.info = ToolTileInfo.none,
+    this.hit,
+    this.focusNode,
   });
 
   final ToolDefinition tool;
+
+  /// Als Suchtreffer: Titel mit hervorgehobenen Stellen, „gefunden über …“.
+  final ToolSearchHit? hit;
+  final FocusNode? focusNode;
   final String locale;
   final VoidCallback onTap;
   final ToolTileInfo info;
@@ -119,6 +126,27 @@ class ToolTile extends StatelessWidget {
     _ => Icons.build_outlined,
   };
 
+  /// Titel; bei einem Treffer sind die passenden Stellen fett und in
+  /// Akzentfarbe (ui:APP-69).
+  InlineSpan _title(BuildContext context) {
+    final hit = this.hit;
+    if (hit == null) return TextSpan(text: tr(locale, tool.titleKey));
+    final mark = TextStyle(
+      fontWeight: FontWeight.w800,
+      color: GcwTokens.of(context).accentText,
+    );
+    var last = 0;
+    return TextSpan(
+      children: [
+        for (final (start, end) in hit.titleMatches) ...[
+          TextSpan(text: hit.title.substring(last, start)),
+          TextSpan(text: hit.title.substring(start, last = end), style: mark),
+        ],
+        TextSpan(text: hit.title.substring(last)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 600;
@@ -126,6 +154,7 @@ class ToolTile extends StatelessWidget {
     final main = MainCategory.of(tool);
     final category = main == null ? tool.category : tr(locale, main.titleKey);
     final resume = info.resume;
+    final via = hit?.foundVia;
     final Widget trailing;
     if (hasMenu && wide) {
       // Breit: eigene Spalte rechts in der Zeile, die Aktionen stehen als
@@ -156,27 +185,34 @@ class ToolTile extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: ListTile(
-        key: ValueKey('tool.${tool.id}'),
+        key: ValueKey(['tool.${tool.id}', ?hit?.memberId].join('.')),
+        focusNode: focusNode,
         leading: CircleAvatar(child: Icon(iconFor(tool.category))),
-        title: Text(
-          tr(locale, tool.titleKey),
+        title: Text.rich(
+          _title(context),
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
-        subtitle: resume == null
+        subtitle: resume == null && via == null
             ? Text(category)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(category),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: ActionChip(
-                      key: ValueKey('resume.${tool.id}'),
-                      avatar: const Icon(Icons.play_arrow, size: 18),
-                      label: Text(resume.label),
-                      onPressed: resume.onResume,
+                  if (via != null)
+                    Text(
+                      tr(locale, 'search_found_via').replaceAll('{word}', via),
+                      style: TextStyle(color: GcwTokens.of(context).accentText),
                     ),
-                  ),
+                  if (resume != null)
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: ActionChip(
+                        key: ValueKey('resume.${tool.id}'),
+                        avatar: const Icon(Icons.play_arrow, size: 18),
+                        label: Text(resume.label),
+                        onPressed: resume.onResume,
+                      ),
+                    ),
                 ],
               ),
         trailing: trailing,

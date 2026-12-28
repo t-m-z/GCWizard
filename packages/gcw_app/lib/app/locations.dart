@@ -13,11 +13,19 @@ abstract final class AppLocations {
   static const tools = '/tools';
   static const allTools = '/tools/all';
   static const welcome = '/welcome';
+  static const search = '/search';
   static const favorites = '/favorites';
   static const settings = '/settings';
   static const notFound = '/404';
 
-  static const _pages = {'tools', 'favorites', 'settings', 'welcome', '404'};
+  static const _pages = {
+    'search',
+    'tools',
+    'favorites',
+    'settings',
+    'welcome',
+    '404',
+  };
 }
 
 /// Startadresse, die der Router übernehmen soll, sonst `null` (dann gilt die

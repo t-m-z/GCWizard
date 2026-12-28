@@ -12,6 +12,7 @@
 /// | `tools/**/run.dart`                           | `tool_entries.g.dart` (Server/Tests) |
 /// | `tools/**/l10n/en.arb`, `l10n/common_en.arb`  | `texts.g.dart`, `texts_<locale>.g.dart` |
 /// | `l10n/app_<locale>.arb` (Crowdin)             | `texts_<locale>.g.dart`              |
+/// | Titel und Suchbegriffe daraus (L10N-013)      | `search_index.g.dart`, `search_index_<locale>.g.dart` |
 /// | `tools/**/contrib/<punkt>.dart`               | `<punkt>_registry.g.dart` je Punkt   |
 /// | `tools/symbol_tables/*/` (TOOL-037)           | `symbol_tables.g.dart`               |
 /// | `../gcw_app/lib/tools/*/*/{view,painter}.dart`| `../gcw_app/lib/tools/generated/custom_views.g.dart` (deferred, ADR-0051) |
@@ -20,12 +21,15 @@
 /// Start nur Definitionen (Daten), Tool-Module erst beim Öffnen. `coords.dart`
 /// braucht nur die Formatliste, nicht alle Tools (Dependency Inversion).
 ///
-/// Der Generator nutzt nur `dart:io` und reguläre Ausdrücke – keine
+/// Der Generator nutzt nur `dart:io`, reguläre Ausdrücke und die
+/// Such-Normalisierung des Kerns (`src/search_text.dart`) – keine
 /// Abhängigkeit, keine Analyse-Bibliothek, Laufzeit wenige Sekunden.
 library;
 
 import 'dart:convert';
 import 'dart:io';
+
+import 'package:gcw_core/src/search_text.dart';
 
 /// Erweiterungspunkte: Dateiname im Ordner `contrib/` → (Typ, Typdatei, Liste).
 ///
@@ -209,40 +213,31 @@ void main(List<String> args) {
     buffer.writeln('};');
     outputs['lib/texts_$locale.g.dart'] = buffer.toString();
   }
-  final textIndex = StringBuffer()
-    ..writeln(_header)
-    ..writeln('// Englisch ist immer geladen (Rückfall je Schlüssel, D1);')
-    ..writeln('// jede andere Sprache wird erst bei Bedarf geladen (L10N-018).')
-    ..writeln("import 'texts_en.g.dart' as en;");
   final others = catalogs.keys.where((l) => l != 'en').toList()..sort();
-  for (final locale in others) {
-    textIndex.writeln("import 'texts_$locale.g.dart' deferred as $locale;");
+  outputs['lib/texts.g.dart'] = _renderCatalogLoader(
+    others,
+    file: 'texts',
+    name: 'texts',
+    english: 'englishTexts',
+    loader: 'loadTexts',
+    what: 'Texte',
+  );
+
+  // 2b. Suchindex (L10N-013): dieselben Schlüssel, Text schon in Suchform -----
+  for (final MapEntry(key: locale, value: texts) in catalogs.entries) {
+    outputs['lib/search_index_$locale.g.dart'] = renderSearchIndex(
+      locale,
+      texts,
+    );
   }
-  textIndex
-    ..writeln()
-    ..writeln('/// Englische Texte (Quelle).')
-    ..writeln('const Map<String, String> englishTexts = en.texts;')
-    ..writeln()
-    ..writeln('/// Alle Sprachen, für die es Texte gibt.')
-    ..writeln(
-      'const List<String> supportedLocales = '
-      '[${['en', ...others].map(jsonEncode).join(', ')}];',
-    )
-    ..writeln()
-    ..writeln('/// Lädt die Texte einer Sprache (unbekannt → Englisch).')
-    ..writeln('Future<Map<String, String>> loadTexts(String locale) async {')
-    ..writeln('  switch (locale) {');
-  for (final locale in others) {
-    textIndex
-      ..writeln("    case '$locale':")
-      ..writeln('      await $locale.loadLibrary();')
-      ..writeln('      return $locale.texts;');
-  }
-  textIndex
-    ..writeln('  }')
-    ..writeln('  return en.texts;')
-    ..writeln('}');
-  outputs['lib/texts.g.dart'] = textIndex.toString();
+  outputs['lib/search_index.g.dart'] = _renderCatalogLoader(
+    others,
+    file: 'search_index',
+    name: 'searchIndex',
+    english: 'englishSearchIndex',
+    loader: 'loadSearchIndex',
+    what: 'Suchindex',
+  );
 
   // 3. Erweiterungspunkte --------------------------------------------------
   final counts = <String, int>{};
@@ -352,6 +347,71 @@ void main(List<String> args) {
     '${english.length} Texte in ${catalogs.length} Sprachen, '
     'Erweiterungen ${counts.entries.map((e) => '${e.key}=${e.value}').join(', ')}',
   );
+}
+
+/// Schlüssel, deren Text die Suche liest: Titel von Tools und Mitgliedern und
+/// Suchbegriffe (TOOL-016, L10N-012).
+final _searchKey = RegExp(r'^(tool|member)\.|\.(title|keywords)$');
+
+/// Erzeugt `search_index_<locale>.g.dart` (Inhalt vor dem Formatieren).
+String renderSearchIndex(String locale, Map<String, String> texts) {
+  final b = StringBuffer()
+    ..writeln(_header)
+    ..writeln('// Titel und Suchbegriffe der Sprache „$locale“ in Suchform.')
+    ..writeln('const Map<String, String> searchIndex = {');
+  for (final key in texts.keys.where(_searchKey.hasMatch).toList()..sort()) {
+    b.writeln('  ${jsonEncode(key)}: ${jsonEncode(indexText(texts[key]!))},');
+  }
+  b.writeln('};');
+  return b.toString();
+}
+
+/// Lader zu einer Datei je Sprache: Englisch sofort, jede andere bei Bedarf.
+String _renderCatalogLoader(
+  List<String> others, {
+  required String file,
+  required String name,
+  required String english,
+  required String loader,
+  required String what,
+}) {
+  final b = StringBuffer()
+    ..writeln(_header)
+    ..writeln('// Englisch ist immer geladen (Rückfall je Schlüssel, D1);')
+    ..writeln('// jede andere Sprache wird erst bei Bedarf geladen (L10N-018).')
+    ..writeln("import '${file}_en.g.dart' as en;");
+  for (final locale in others) {
+    b.writeln("import '${file}_$locale.g.dart' deferred as $locale;");
+  }
+  b
+    ..writeln()
+    ..writeln('/// Englisch: $what.')
+    ..writeln('const Map<String, String> $english = en.$name;')
+    ..writeln();
+  if (file == 'texts') {
+    b
+      ..writeln('/// Alle Sprachen, für die es Texte gibt.')
+      ..writeln(
+        'const List<String> supportedLocales = '
+        '[${['en', ...others].map(jsonEncode).join(', ')}];',
+      )
+      ..writeln();
+  }
+  b
+    ..writeln('/// Lädt eine Sprache: $what (unbekannt → Englisch).')
+    ..writeln('Future<Map<String, String>> $loader(String locale) async {')
+    ..writeln('  switch (locale) {');
+  for (final locale in others) {
+    b
+      ..writeln("    case '$locale':")
+      ..writeln('      await $locale.loadLibrary();')
+      ..writeln('      return $locale.$name;');
+  }
+  b
+    ..writeln('  }')
+    ..writeln('  return en.$name;')
+    ..writeln('}');
+  return b.toString();
 }
 
 const _symbolTables = 'symbol_tables';

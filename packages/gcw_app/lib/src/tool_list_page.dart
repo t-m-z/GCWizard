@@ -12,7 +12,6 @@ import 'package:material_ui/material_ui.dart';
 import 'app_scope.dart';
 import 'l10n.dart';
 import 'tokens.dart';
-import 'tool_search.dart';
 import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_grouped_list.dart';
@@ -38,6 +37,7 @@ class ToolListPage extends StatefulWidget {
     super.key,
     required this.title,
     required this.tools,
+    required this.search,
     required this.onOpen,
     this.groups = const {},
     this.onGroup,
@@ -49,6 +49,7 @@ class ToolListPage extends StatefulWidget {
 
   final String title;
   final List<ToolDefinition> tools;
+  final ToolSearch search;
 
   /// Die Liste kennt keine Tabs; sie meldet nur „öffne dieses Tool“.
   final void Function(ToolDefinition tool) onOpen;
@@ -97,17 +98,24 @@ class _ToolListPageState extends State<ToolListPage> {
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
-    final needle = _search.text.trim().toLowerCase();
+    final query = _search.text.trim();
+    // `null` = ohne Suchtext passt alles.
+    final found = query.isEmpty
+        ? null
+        : {for (final hit in widget.search.find(query)) hit.tool.id};
+    bool matches(ToolDefinition tool) => found?.contains(tool.id) ?? true;
+    final group = normalizeSearch(query);
     final total = widget.tools.length + widget.groups.length;
     final controls = total >= _controlsMinItems;
     final entries = <_Entry>[
       for (final MapEntry(key: key, value: members) in widget.groups.entries)
         // Eine Gruppe passt, wenn ihr Name oder eines ihrer Tools passt.
-        if (tr(locale, key).toLowerCase().contains(needle) ||
-            members.any((t) => matchesTool(t, needle, locale)))
+        if (members.any(matches) ||
+            (group.isNotEmpty &&
+                normalizeSearch(tr(locale, key)).contains(group)))
           (title: tr(locale, key), tool: null, group: key, members: members),
       for (final tool in widget.tools)
-        if (matchesTool(tool, needle, locale))
+        if (matches(tool))
           (
             title: tr(locale, tool.titleKey),
             tool: tool,
@@ -156,7 +164,7 @@ class _ToolListPageState extends State<ToolListPage> {
             ),
           ],
           Text(
-            needle.isEmpty
+            query.isEmpty
                 ? entryCount(locale, total)
                 : tr(locale, 'entries_of')
                       .replaceAll('{m}', '${entries.length}')

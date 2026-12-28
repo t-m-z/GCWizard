@@ -1,8 +1,7 @@
 /// Startseite (UIX-APP-006/007, ui:APP-34–52): Suchfeld, darunter je nach
 /// Profil die feste Seite „Neu hier“ oder die Blöcke von „Erfahren“.
 ///
-/// Mit Eingabe im Suchfeld ersetzen die Treffer den Inhalt. Die eigene
-/// Suchseite fehlt noch.
+/// Das Suchfeld ist eine Schaltfläche, die die Suchansicht öffnet (ui:APP-36).
 library;
 
 import 'dart:math' as math;
@@ -17,7 +16,6 @@ import 'home_layout.dart';
 import 'l10n.dart';
 import 'profile.dart';
 import 'tokens.dart';
-import 'tool_search.dart';
 import 'tool_tile.dart';
 
 /// „Beliebte Einstiege“ (ui:APP-43). Eine ID ohne Tool wird ausgelassen.
@@ -53,13 +51,14 @@ const _intents = [
   MainCategory.games,
 ];
 
-class StartPage extends StatefulWidget {
+class StartPage extends StatelessWidget {
   const StartPage({
     super.key,
     required this.tools,
     required this.profile,
     required this.home,
     required this.onOpen,
+    required this.onSearch,
     required this.onTools,
     required this.onCategory,
     required this.onCustomize,
@@ -83,6 +82,7 @@ class StartPage extends StatefulWidget {
   /// „Alle ›“: die ganze Liste, wahlweise zuletzt benutzte zuerst.
   final void Function({required bool recentFirst}) onAllTools;
   final VoidCallback onFavorites;
+  final VoidCallback onSearch;
   final VoidCallback onTools;
   final void Function(MainCategory category) onCategory;
   final VoidCallback onCustomize;
@@ -93,26 +93,12 @@ class StartPage extends StatefulWidget {
   final Map<String, int> usageCounts;
   final List<String> favoriteIds;
 
-  @override
-  State<StartPage> createState() => _StartPageState();
-}
-
-class _StartPageState extends State<StartPage> {
-  final _search = TextEditingController();
-
-  @override
-  void dispose() {
-    _search.dispose();
-    super.dispose();
-  }
-
   int _byTitle(String locale, ToolDefinition a, ToolDefinition b) =>
       tr(locale, a.titleKey).compareTo(tr(locale, b.titleKey));
 
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
-    final needle = _search.text.trim().toLowerCase();
     return Column(
       children: [
         Padding(
@@ -122,92 +108,69 @@ class _StartPageState extends State<StartPage> {
             GcwMetrics.space16,
             GcwMetrics.space8,
           ),
-          child: TextField(
-            key: const ValueKey('search'),
-            controller: _search,
-            decoration: InputDecoration(
-              hintText: tr(locale, 'search'),
-              prefixIcon: const Icon(Icons.search),
-              suffixIcon: _search.text.isEmpty
-                  ? null
-                  : IconButton(
-                      tooltip: tr(locale, 'clear'),
-                      icon: const Icon(Icons.close),
-                      onPressed: () => setState(_search.clear),
-                    ),
-              isDense: true,
+          child: Semantics(
+            button: true,
+            child: InkWell(
+              key: const ValueKey('search'),
+              borderRadius: BorderRadius.circular(GcwMetrics.cardRadius),
+              onTap: onSearch,
+              child: InputDecorator(
+                isEmpty: true,
+                decoration: InputDecoration(
+                  hintText: tr(locale, 'search'),
+                  prefixIcon: const Icon(Icons.search),
+                  isDense: true,
+                ),
+              ),
             ),
-            onChanged: (_) => setState(() {}),
           ),
         ),
         Expanded(
-          child: needle.isNotEmpty
-              ? _hits(locale, needle)
-              : SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(
-                    GcwMetrics.space16,
-                    0,
-                    GcwMetrics.space16,
-                    GcwMetrics.space24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: switch (widget.profile) {
-                      Profile.newcomer => _newcomer(context, locale),
-                      Profile.expert => _expert(context, locale),
-                    },
-                  ),
-                ),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              GcwMetrics.space16,
+              0,
+              GcwMetrics.space16,
+              GcwMetrics.space24,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: switch (profile) {
+                Profile.newcomer => _newcomer(context, locale),
+                Profile.expert => _expert(context, locale),
+              },
+            ),
+          ),
         ),
       ],
-    );
-  }
-
-  Widget _hits(String locale, String needle) {
-    final hits =
-        widget.tools.where((t) => matchesTool(t, needle, locale)).toList()
-          ..sort((a, b) => _byTitle(locale, a, b));
-    if (hits.isEmpty) return Center(child: Text(tr(locale, 'no_tools')));
-    return ListView.separated(
-      padding: const EdgeInsets.symmetric(horizontal: GcwMetrics.space16),
-      itemCount: hits.length + 1,
-      separatorBuilder: (_, _) => const SizedBox(height: GcwMetrics.space8),
-      itemBuilder: (_, i) => i == 0
-          ? Semantics(
-              liveRegion: true,
-              child: Text(
-                tr(locale, 'search_hits').replaceAll('{n}', '${hits.length}'),
-              ),
-            )
-          : _row(locale, hits[i - 1]),
     );
   }
 
   Widget _row(String locale, ToolDefinition tool) => ToolTile(
     tool: tool,
     locale: locale,
-    onTap: () => widget.onOpen(tool),
-    info: widget.infoOf(tool),
+    onTap: () => onOpen(tool),
+    info: infoOf(tool),
   );
 
   List<Widget> _newcomer(BuildContext context, String locale) {
     final starts = [
-      for (final id in popularStarts) ?resolveTool(widget.tools, id)?.tool,
+      for (final id in popularStarts) ?resolveTool(tools, id)?.tool,
     ];
     return [
       _TipCard(locale: locale),
       _BlockTitle(
         tr(locale, 'start.popular'),
         link: tr(locale, 'start.all'),
-        onLink: () => widget.onAllTools(recentFirst: false),
+        onLink: () => onAllTools(recentFirst: false),
       ),
       _CardRow([
         for (final tool in starts)
           _Tile(
             key: ValueKey('card.${tool.id}'),
             title: tr(locale, tool.titleKey),
-            onTap: () => widget.onOpen(tool),
-            actions: widget.infoOf(tool).actions,
+            onTap: () => onOpen(tool),
+            actions: infoOf(tool).actions,
           ),
       ]),
       ..._categories(locale, BlockMode.tiles),
@@ -215,7 +178,7 @@ class _StartPageState extends State<StartPage> {
   }
 
   List<Widget> _expert(BuildContext context, String locale) => [
-    for (final (:id, :mode) in widget.home.blocks)
+    for (final (:id, :mode) in home.blocks)
       if (mode != BlockMode.off)
         ...switch (id) {
           HomeBlockId.recent => _recent(locale, mode),
@@ -228,7 +191,7 @@ class _StartPageState extends State<StartPage> {
     Center(
       child: OutlinedButton.icon(
         key: const ValueKey('start.customize'),
-        onPressed: widget.onCustomize,
+        onPressed: onCustomize,
         icon: const Icon(Icons.tune),
         label: Text(tr(locale, 'customize.title')),
       ),
@@ -236,39 +199,35 @@ class _StartPageState extends State<StartPage> {
   ];
 
   List<Widget> _recent(String locale, BlockMode mode) {
-    final used = widget.lastUsed;
-    final tools = widget.tools.where((t) => used.containsKey(t.id)).toList()
+    final used = lastUsed;
+    final tools = this.tools.where((t) => used.containsKey(t.id)).toList()
       ..sort((a, b) => used[b.id]!.compareTo(used[a.id]!));
     return [
       _BlockTitle(
         tr(locale, 'block.recent'),
         link: tr(locale, 'start.all'),
-        onLink: () => widget.onAllTools(recentFirst: true),
+        onLink: () => onAllTools(recentFirst: true),
       ),
       if (tools.isEmpty)
         _EmptyCard(tr(locale, 'start.nothing_used'))
       else if (mode == BlockMode.list)
-        _list([
-          for (final tool in tools.take(widget.home.length)) _row(locale, tool),
-        ])
+        _list([for (final tool in tools.take(home.length)) _row(locale, tool)])
       else
         // Nur hier setzt die Kachel den letzten Stand fort (ui:APP-40).
         _tiles(
           locale,
           tools,
           icon: Icons.history,
-          hint: (tool) => widget.infoOf(tool).resume?.label,
+          hint: (tool) => infoOf(tool).resume?.label,
           onTap: (tool) =>
-              (widget.infoOf(tool).resume?.onResume ??
-              () => widget.onOpen(tool))(),
+              (infoOf(tool).resume?.onResume ?? () => onOpen(tool))(),
         ),
     ];
   }
 
   List<Widget> _favorites(String locale, BlockMode mode) {
-    final tools =
-        widget.tools.where((t) => widget.favoriteIds.contains(t.id)).toList()
-          ..sort((a, b) => _byTitle(locale, a, b));
+    final tools = this.tools.where((t) => favoriteIds.contains(t.id)).toList()
+      ..sort((a, b) => _byTitle(locale, a, b));
     return [
       _BlockTitle(
         tr(locale, 'block.favs'),
@@ -276,7 +235,7 @@ class _StartPageState extends State<StartPage> {
           locale,
           'start.all_count',
         ).replaceAll('{n}', '${tools.length}'),
-        onLink: widget.onFavorites,
+        onLink: onFavorites,
       ),
       if (tools.isEmpty)
         _EmptyCard(tr(locale, 'start.no_favorites'))
@@ -288,8 +247,8 @@ class _StartPageState extends State<StartPage> {
   }
 
   List<Widget> _frequent(String locale, BlockMode mode) {
-    final counts = widget.usageCounts;
-    final tools = widget.tools.where((t) => counts.containsKey(t.id)).toList()
+    final counts = usageCounts;
+    final tools = this.tools.where((t) => counts.containsKey(t.id)).toList()
       ..sort((a, b) {
         final byCount = counts[b.id]!.compareTo(counts[a.id]!);
         return byCount != 0 ? byCount : _byTitle(locale, a, b);
@@ -306,14 +265,14 @@ class _StartPageState extends State<StartPage> {
   }
 
   List<Widget> _categories(String locale, BlockMode mode) {
-    final all = toolsByCategory(widget.tools);
+    final all = toolsByCategory(tools);
     String count(MainCategory c) => toolCount(locale, all[c]!.length);
     final shown = startCategories.where(all.containsKey);
     return [
       _BlockTitle(
         tr(locale, 'block.cats'),
         link: tr(locale, 'start.all'),
-        onLink: widget.onTools,
+        onLink: onTools,
       ),
       if (mode == BlockMode.list)
         _list([
@@ -322,7 +281,7 @@ class _StartPageState extends State<StartPage> {
               category: category,
               subtitle: count(category),
               locale: locale,
-              onTap: () => widget.onCategory(category),
+              onTap: () => onCategory(category),
             ),
         ])
       else
@@ -333,7 +292,7 @@ class _StartPageState extends State<StartPage> {
               icon: categoryIcon(category),
               title: tr(locale, category.titleKey),
               hint: count(category),
-              onTap: () => widget.onCategory(category),
+              onTap: () => onCategory(category),
             ),
         ]),
     ];
@@ -344,7 +303,7 @@ class _StartPageState extends State<StartPage> {
     String locale,
     BlockMode mode,
   ) {
-    final all = toolsByCategory(widget.tools);
+    final all = toolsByCategory(tools);
     final tiles = [
       for (final category in _intents)
         if (all.containsKey(category))
@@ -354,7 +313,7 @@ class _StartPageState extends State<StartPage> {
             title: tr(locale, 'intent.${category.id}'),
             hint: tr(locale, 'intent.${category.id}_hint'),
             wide: mode == BlockMode.list,
-            onTap: () => widget.onCategory(category),
+            onTap: () => onCategory(category),
           ),
     ];
     return [
@@ -371,7 +330,7 @@ class _StartPageState extends State<StartPage> {
             hint: tr(locale, 'intent.unknown_hint'),
             wide: true,
             highlighted: true,
-            onTap: widget.onTools,
+            onTap: onTools,
           ),
         ]),
     ];
@@ -385,12 +344,12 @@ class _StartPageState extends State<StartPage> {
 
   /// Zeilen ohne „Fortsetzen“-Pille (Favoriten, Häufig).
   Widget _plainRows(String locale, List<ToolDefinition> tools) => _list([
-    for (final tool in tools.take(widget.home.length))
+    for (final tool in tools.take(home.length))
       ToolTile(
         tool: tool,
         locale: locale,
-        onTap: () => widget.onOpen(tool),
-        info: ToolTileInfo(actions: widget.infoOf(tool).actions),
+        onTap: () => onOpen(tool),
+        info: ToolTileInfo(actions: infoOf(tool).actions),
       ),
   ]);
 
@@ -401,14 +360,14 @@ class _StartPageState extends State<StartPage> {
     String? Function(ToolDefinition tool)? hint,
     void Function(ToolDefinition tool)? onTap,
   }) => _TileGrid([
-    for (final tool in tools.take(widget.home.length + 1))
+    for (final tool in tools.take(home.length + 1))
       _Tile(
         key: ValueKey('card.${tool.id}'),
         icon: icon ?? ToolTile.iconFor(tool.category),
         title: tr(locale, tool.titleKey),
         hint: hint?.call(tool),
-        onTap: () => (onTap ?? widget.onOpen)(tool),
-        actions: widget.infoOf(tool).actions,
+        onTap: () => (onTap ?? onOpen)(tool),
+        actions: infoOf(tool).actions,
       ),
   ]);
 }

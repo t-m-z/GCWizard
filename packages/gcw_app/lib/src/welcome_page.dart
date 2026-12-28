@@ -24,8 +24,19 @@ class WelcomePage extends StatefulWidget {
 }
 
 class _WelcomePageState extends State<WelcomePage> {
-  Profile _choice = Profile.newcomer;
+  /// Eigene Wahl auf dieser Seite; bis dahin gilt das gespeicherte Profil.
+  Profile? _picked;
+  Profile get _choice => _picked ?? widget.profile.profile;
   bool _neverAgain = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Über einen Link auf `/welcome` kann der Speicher noch ungelesen sein.
+    widget.profile.ready.then((_) {
+      if (mounted) setState(() {});
+    });
+  }
 
   Future<void> _start() async {
     await widget.profile.setProfile(_choice);
@@ -45,7 +56,7 @@ class _WelcomePageState extends State<WelcomePage> {
       title: tr(locale, 'profile.${value.name}'),
       hint: tr(locale, 'profile.${value.name}_hint'),
       selected: _choice == value,
-      onTap: () => setState(() => _choice = value),
+      onTap: () => setState(() => _picked = value),
     );
 
     return PopScope(
