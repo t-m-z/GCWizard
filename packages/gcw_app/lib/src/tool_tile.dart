@@ -1,0 +1,183 @@
+/// Eine Zeile in jeder Toolliste (Start, Tools, Favoriten): ein Baustein statt
+/// drei Kopien. Ändert sich das Aussehen, ändert sich nur diese Datei (U1).
+///
+/// Nach UI-Spec `03-objektkatalog.md` §2.9 (`GcwListItem`):
+/// - Antippen öffnet das Tool.
+/// - **„Fortsetzen“** ist eine zweite Zeile als Pille mit eigenem Tippbereich;
+///   sie erscheint nur, wenn es einen gespeicherten Stand gibt (`onResume`).
+/// - **Menü:** Langdruck öffnet es als Sheet (kompakt). Ab 600 dp ist es
+///   **nie** nur per Langdruck erreichbar: Die Zeile hat eine eigene Spalte,
+///   in der die Aktionen als Knöpfe sichtbar stehen (nutzt den freien Platz).
+library;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:gcw_core/gcw_core.dart';
+
+import 'l10n.dart';
+
+/// Ein Eintrag im Zeilenmenü (z. B. „In neuem Tab öffnen“).
+final class ToolTileAction {
+  const ToolTileAction({
+    required this.id,
+    required this.label,
+    required this.icon,
+    required this.onSelected,
+  });
+
+  /// Kurzname für Schlüssel und Tests (`tool.menu.<id>`).
+  final String id;
+  final String label;
+  final IconData icon;
+  final VoidCallback onSelected;
+}
+
+/// „Fortsetzen“: Beschriftung (inkl. Zeitangabe) und Aktion.
+final class ToolResume {
+  const ToolResume({required this.label, required this.onResume});
+  final String label;
+  final VoidCallback onResume;
+}
+
+/// Alles, was eine Zeile über das Tool hinaus braucht und der Rahmen kennt.
+final class ToolTileInfo {
+  const ToolTileInfo({this.resume, this.actions = const []});
+  final ToolResume? resume;
+  final List<ToolTileAction> actions;
+
+  static const none = ToolTileInfo();
+}
+
+/// Liefert die Zusatzangaben je Tool (Tabs, Verlauf und Favoriten kennt nur
+/// der Rahmen; die Listen bleiben reine Darstellung).
+typedef ToolTileInfoOf = ToolTileInfo Function(ToolDefinition tool);
+
+/// Beschriftung der Pille: „Fortsetzen · vor 3 min“. Reine Funktion, damit man
+/// sie ohne Widget testen kann. Die Texte tragen `{n}` als Platzhalter.
+String resumeLabel(String locale, DateTime at, DateTime now) {
+  final age = now.difference(at);
+  final (String key, int n) = switch (age) {
+    < const Duration(minutes: 1) => ('resume_now', 0),
+    < const Duration(hours: 1) => ('resume_min', age.inMinutes),
+    < const Duration(days: 1) => ('resume_hour', age.inHours),
+    _ => ('resume_day', age.inDays),
+  };
+  return tr(locale, key).replaceAll('{n}', '$n');
+}
+
+class ToolTile extends StatelessWidget {
+  const ToolTile({
+    super.key,
+    required this.tool,
+    required this.locale,
+    required this.onTap,
+    this.info = ToolTileInfo.none,
+  });
+
+  final ToolDefinition tool;
+  final String locale;
+  final VoidCallback onTap;
+  final ToolTileInfo info;
+
+  /// Kategorie → Symbol. Reine Anzeigehilfe, keine Logik.
+  static IconData iconFor(String category) => switch (category) {
+    'crypto' => Icons.lock_outline,
+    'numbers' => Icons.tag,
+    'math' => Icons.calculate_outlined,
+    'coords' => Icons.my_location,
+    'symbols' => Icons.flag_outlined,
+    'science' => Icons.science_outlined,
+    'jobs' => Icons.hourglass_bottom,
+    _ => Icons.build_outlined,
+  };
+
+  Future<void> _openSheet(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheet) => SafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final action in info.actions)
+              ListTile(
+                key: ValueKey('tool.menu.${action.id}'),
+                leading: Icon(action.icon),
+                title: Text(action.label),
+                onTap: () {
+                  Navigator.of(sheet).pop();
+                  action.onSelected();
+                },
+              ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final wide = MediaQuery.sizeOf(context).width >= 600;
+    final hasMenu = info.actions.isNotEmpty;
+    final resume = info.resume;
+    final Widget trailing;
+    if (hasMenu && wide) {
+      // Breit: eigene Spalte rechts in der Zeile, die Aktionen stehen als
+      // Knöpfe offen da (kein ⋮, kein Langdruck; 48 dp Trefferfläche).
+      trailing = Row(
+        key: ValueKey('tool.menu.${tool.id}'),
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final action in info.actions)
+            IconButton(
+              key: ValueKey('tool.menu.${action.id}'),
+              tooltip: action.label,
+              icon: Icon(action.icon),
+              onPressed: action.onSelected,
+            ),
+          Icon(
+            tool.runMode == RunMode.manual
+                ? Icons.timelapse
+                : Icons.chevron_right,
+          ),
+        ],
+      );
+    } else {
+      trailing = Icon(
+        tool.runMode == RunMode.manual ? Icons.timelapse : Icons.chevron_right,
+      );
+    }
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        key: ValueKey('tool.${tool.id}'),
+        leading: CircleAvatar(child: Icon(iconFor(tool.category))),
+        title: Text(
+          tr(locale, tool.titleKey),
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        subtitle: resume == null
+            ? Text(tool.category)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(tool.category),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ActionChip(
+                      key: ValueKey('resume.${tool.id}'),
+                      avatar: const Icon(Icons.play_arrow, size: 18),
+                      label: Text(resume.label),
+                      onPressed: resume.onResume,
+                    ),
+                  ),
+                ],
+              ),
+        trailing: trailing,
+        onTap: onTap,
+        // Kompakt: Langdruck öffnet das Menü als Sheet. Ab 600 dp gibt es
+        // stattdessen die offene Aktionsspalte (kein Langdruck).
+        onLongPress: hasMenu && !wide ? () => _openSheet(context) : null,
+      ),
+    );
+  }
+}

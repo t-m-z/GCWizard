@@ -1,0 +1,172 @@
+// Test-Harness für UI-Tests (TEST-005, Q2, Szenario 12).
+//
+// Zwei Wege, je nach Frage:
+// - `pumpTool`: **eine** Tool-Seite ohne Rahmen. Schnell, für „funktioniert
+//   dieses Tool in der Oberfläche?“. Das ist der Regelfall für Tool-Autoren.
+// - `pumpApp`: die ganze App mit Rahmen, Tabs und Speicher. Für Rahmen-,
+//   Navigations- und Persistenztests.
+//
+// Beide nutzen `inMemoryServices()`: kein Gerät, kein echtes Dateisystem,
+// feste Uhr und fortlaufende IDs – jeder Lauf ist gleich.
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_app/main.dart';
+import 'package:gcw_app/src/app_scope.dart';
+import 'package:gcw_app/src/l10n.dart';
+import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/src/tool_page.dart';
+import 'package:gcw_app/src/views/custom_views.dart';
+import 'package:gcw_core/gcw_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'test_services.dart';
+
+/// Feste Testfläche in logischen Pixeln (DPR 1). Standard: compact.
+void setSurface(WidgetTester tester, Size size) {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1.0;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+}
+
+/// Lädt die Views und Maler aller Tools vorab (ADR-0051).
+///
+/// Im Betrieb lädt die Tool-Seite ihre View selbst und zeigt bis dahin einen
+/// Platzhalter. Im Widget-Test laufen Futures aus `loadLibrary()` aber im
+/// echten Ereignis-Loop, den `pumpAndSettle` nicht antreibt. Darum lädt der
+/// Test-Rahmen vorab (`runAsync`); den Platzhalter prüft ein eigener Test mit
+/// steuerbarem Lader. Ladefehler bleiben hier still: Die Seite meldet sie.
+///
+/// Beobachtung (Flutter 3.50.1, VM-Test): Wurde einmal ein `deferred`-Modul
+/// im echten Loop geladen, kommen spätere `loadLibrary()` im gefälschten
+/// Loop nicht mehr an (z. B. die deutschen Texte). Darum lädt der Rahmen
+/// **alle** deferred Teile vorab: Views, Maler und Sprachen.
+Future<void> preloadViews(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    for (final locale in supportedLocales) {
+      await ensureLocale(locale);
+    }
+    for (final definition in toolDefinitions) {
+      try {
+        await ensureCustomView(definition);
+        await ensureSymbolPainter(definition);
+      } on Object {
+        continue;
+      }
+    }
+  });
+}
+
+/// Startet die ganze App.
+Future<AppServices> pumpApp(
+  WidgetTester tester, {
+  Size size = const Size(500, 1500),
+  AppServices? services,
+}) async {
+  setSurface(tester, size);
+  await preloadViews(tester);
+  final used = services ?? inMemoryServices();
+  await tester.pumpWidget(GcWizardApp(services: used));
+  await tester.pumpAndSettle();
+  return used;
+}
+
+/// Zeigt genau eine Tool-Seite, wie der Rahmen sie zeigen würde.
+Future<void> pumpTool(
+  WidgetTester tester,
+  String id, {
+  Map<String, Object?> values = const {},
+  AppServices? services,
+  String locale = 'en',
+  ToolSession? session,
+  Size size = const Size(500, 1400),
+  double textScale = 1.0,
+}) async {
+  setSurface(tester, size);
+  await preloadViews(tester);
+  final used = services ?? inMemoryServices();
+  final entry = await used.loadTool(id);
+  await tester.pumpWidget(
+    AppScope(
+      locale: locale,
+      themeMode: ThemeMode.light,
+      fontLevel: FontSizeLevel.medium,
+      onLocaleChanged: (_) {},
+      onThemeToggled: () {},
+      onFontLevelChanged: (_) {},
+      child: MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: ToolPage(
+            entry: entry,
+            services: used,
+            initialValues: values,
+            session: session,
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// Text in ein Feld schreiben (Schlüssel `field.<id>`).
+Future<void> enter(WidgetTester tester, String fieldId, String text) =>
+    tester.enterText(find.byKey(ValueKey('field:$fieldId')), text);
+
+/// „Berechnen“ drücken und warten, bis alles fertig ist.
+///
+/// Unter `manual` gibt es den Knopf. Unter `auto` rechnet die Seite live,
+/// 250 ms nach der letzten Eingabe (RUN-021); dann wird nur gewartet.
+Future<void> run(WidgetTester tester) async {
+  final button = find.byKey(const ValueKey('run'));
+  if (button.evaluate().isNotEmpty) {
+    await tester.tap(button);
+  } else {
+    await tester.pump(const Duration(milliseconds: 300));
+  }
+  await tester.pumpAndSettle();
+}
+
+/// Eine Auswahl in einem Dropdown-Feld treffen (Beschriftung der Option).
+Future<void> choose(WidgetTester tester, String fieldId, String label) async {
+  await tester.tap(
+    find
+        .byWidgetPredicate(
+          (w) =>
+              w.key is ValueKey<String> &&
+              (w.key! as ValueKey<String>).value.startsWith('field:$fieldId'),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
+/// Simuliert die Systemzwischenablage (Kopieren-Knöpfe rufen `Clipboard.setData`).
+/// Gibt den zuletzt gesetzten Text über [read] zurück.
+String? Function() mockSystemClipboard(WidgetTester tester) {
+  String? system;
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    SystemChannels.platform,
+    (call) async {
+      if (call.method == 'Clipboard.setData') {
+        system = (call.arguments as Map)['text'] as String?;
+      }
+      if (call.method == 'Clipboard.getData') return {'text': system};
+      return null;
+    },
+  );
+  addTearDown(
+    () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      null,
+    ),
+  );
+  return () => system;
+}

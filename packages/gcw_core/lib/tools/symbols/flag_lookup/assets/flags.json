@@ -1,0 +1,12 @@
+[
+  { "code": "DE", "name": "Germany" },
+  { "code": "FR", "name": "France" },
+  { "code": "IT", "name": "Italy" },
+  { "code": "ES", "name": "Spain" },
+  { "code": "PL", "name": "Poland" },
+  { "code": "AT", "name": "Austria" },
+  { "code": "CH", "name": "Switzerland" },
+  { "code": "NL", "name": "Netherlands" },
+  { "code": "BE", "name": "Belgium" },
+  { "code": "DK", "name": "Denmark" }
+]

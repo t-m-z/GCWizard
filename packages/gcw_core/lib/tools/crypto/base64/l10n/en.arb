@@ -1,0 +1,6 @@
+{
+  "tool.base64": "Base64",
+  "base64.input": "Text or Base64",
+  "error_base64_invalid": "That is not valid Base64.",
+  "base64.keywords": "base64 encoding mime"
+}

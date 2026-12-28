@@ -1,0 +1,8 @@
+{
+  "tool.rotation_rot13": "ROT-13",
+  "rotation_rot13.input": "Text",
+  "rotation_rot13.keywords": "rot13 caesar rot",
+  "rotation_rot13.all_rotations": "All rotations",
+  "rotation_rot13.col_shift": "Shift",
+  "rotation_rot13.col_text": "Text"
+}

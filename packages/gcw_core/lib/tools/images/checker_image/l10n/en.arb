@@ -1,0 +1,6 @@
+{
+  "tool.checker_image": "Checkerboard image",
+  "checker_image.cells": "Squares per side",
+  "checker_image.scale": "Pixels per square",
+  "checker_image.keywords": "checkerboard image png bild schachbrett"
+}

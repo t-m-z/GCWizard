@@ -1,0 +1,13 @@
+{
+  "tool.number_sequences": "Number sequences",
+  "member.natural_numbers": "Natural numbers",
+  "member.fibonacci": "Fibonacci",
+  "member.primes": "Prime numbers",
+  "number_sequences.query": "Query",
+  "number_sequences.query_nth": "n-th number",
+  "number_sequences.query_find": "Find value",
+  "number_sequences.index": "Position (n)",
+  "number_sequences.value": "Value to find",
+  "error_value_not_in_sequence": "This value does not occur in the sequence.",
+  "number_sequences.keywords": "zahlenfolge sequence fibonacci primzahlen"
+}

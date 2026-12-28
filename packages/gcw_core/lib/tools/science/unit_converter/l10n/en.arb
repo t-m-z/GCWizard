@@ -1,0 +1,18 @@
+{
+  "tool.unit_converter": "Unit converter",
+  "unit_converter.category": "Quantity",
+  "unit_converter.value": "Value",
+  "unit_converter.from": "From",
+  "unit_converter.to": "To",
+  "unit.length": "Length",
+  "unit.meter": "Meter",
+  "unit.kilometer": "Kilometer",
+  "unit.foot": "Foot",
+  "unit.mile": "Mile",
+  "unit.nautical_mile": "Nautical mile",
+  "unit.temperature": "Temperature",
+  "unit.celsius": "Degree Celsius",
+  "unit.fahrenheit": "Degree Fahrenheit",
+  "unit.kelvin": "Kelvin",
+  "unit_converter.keywords": "einheit unit umrechnen convert meter celsius"
+}

@@ -1,0 +1,186 @@
+// UI-Tests je Tool und je Feldart (Q2, TEST-005, UI-023).
+//
+// Teil 1 prüft **jedes** Tool automatisch: Seite baut, jedes Feld hat sein
+// Widget. Ein neues Tool ist damit ohne eine Zeile Testcode abgedeckt; ein
+// Flutter-Update, das ein zentrales Widget bricht, fällt hier auf.
+// Teil 2 zeigt je Tool einen fachlichen UI-Test (Szenario 12).
+import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_core/gcw_core.dart';
+import 'package:gcw_core/all_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support/pump.dart';
+
+void main() {
+  group('jedes Tool rendert jedes Feld', () {
+    for (final entry in toolEntries) {
+      testWidgets(entry.id, (tester) async {
+        final body = entry.definition.body;
+        await pumpTool(
+          tester,
+          entry.id,
+          // Familien: gleich das erste Mitglied öffnen, damit Felder sichtbar sind.
+          values: {if (body is FamilyBody) memberKey: body.members.first.id},
+        );
+        expect(tester.takeException(), isNull);
+        for (final field in body.fields) {
+          final key = field.kind is CoordinateFieldKind
+              ? 'field:format'
+              : 'field:${field.id}';
+          expect(
+            find.byWidgetPredicate(
+              (w) =>
+                  w.key is ValueKey<String> &&
+                  (w.key! as ValueKey<String>).value.startsWith(key),
+            ),
+            findsWidgets,
+            reason: '${entry.id}: ${field.id}',
+          );
+        }
+      });
+    }
+  });
+
+  group('fachliche UI-Tests', () {
+    testWidgets('ROT-13: Decode über den Umschalter (T5)', (tester) async {
+      await pumpTool(tester, 'rotation_rot13');
+      await tester.tap(find.text('Decode'));
+      await tester.pumpAndSettle();
+      await enter(tester, 'input', 'nop');
+      await run(tester);
+      // Erste Ausgabe; „abc“ steht zusätzlich in der Rotationstabelle.
+      final result = tester.widget<SelectableText>(
+        find.byKey(const ValueKey('result')).first,
+      );
+      expect(result.data, 'abc');
+    });
+
+    testWidgets('Base64: Eingabe → Ausgabe', (tester) async {
+      await pumpTool(tester, 'base64');
+      await enter(tester, 'input', 'abc');
+      await run(tester);
+      expect(find.text('YWJj'), findsOneWidget);
+    });
+
+    testWidgets('Division: Fehler markiert das Feld (ERR-006)', (tester) async {
+      await pumpTool(tester, 'divide');
+      await enter(tester, 'numerator', '1');
+      await enter(tester, 'denominator', '0');
+      await run(tester);
+      // Einmal im Ergebnisbereich, einmal als Fehlertext am Feld „Nenner“.
+      expect(find.text('Division by zero is not allowed.'), findsNWidgets(2));
+    });
+
+    testWidgets('Zahlenfolge: Vorkommen suchen (T4)', (tester) async {
+      await pumpTool(
+        tester,
+        'number_sequences',
+        values: {'member': 'fibonacci'},
+      );
+      await tester.tap(find.text('Find value'));
+      await tester.pumpAndSettle();
+      await enter(tester, 'value', '55');
+      await run(tester);
+      expect(find.text('10'), findsOneWidget);
+    });
+
+    testWidgets('Zahlenfolge: 1,5 als Position → Ganzzahl-Fehler', (
+      tester,
+    ) async {
+      await pumpTool(tester, 'number_sequences', values: {'member': 'primes'});
+      await enter(tester, 'index', '1,5');
+      await run(tester);
+      expect(find.text('Please enter a whole number.'), findsWidgets);
+    });
+
+    testWidgets('Einheiten: Kategorie wechseln setzt Einheiten neu', (
+      tester,
+    ) async {
+      await pumpTool(tester, 'unit_converter');
+      await choose(tester, 'category', 'Temperature');
+      await enter(tester, 'value', '100');
+      await choose(tester, 'to', 'Degree Fahrenheit (°F)');
+      await run(tester);
+      expect(find.text('212'), findsOneWidget);
+    });
+
+    testWidgets('Konstanten: Auswahl zeigt Wert', (tester) async {
+      await pumpTool(tester, 'constants');
+      await choose(tester, 'constant', 'Speed of light');
+      await run(tester);
+      expect(find.text('c = 299792458 m/s'), findsOneWidget);
+    });
+
+    testWidgets('Buchstabenwerte: deutsches Alphabet', (tester) async {
+      await pumpTool(tester, 'alphabet_values');
+      await choose(tester, 'alphabet', 'German (A–Z, Ä, Ö, Ü, ß)');
+      await enter(tester, 'input', 'ÄB');
+      await run(tester);
+      expect(find.text('27 2 = 29'), findsOneWidget);
+    });
+
+    testWidgets('Multitool: abgewählter Decoder fehlt im Ergebnis', (
+      tester,
+    ) async {
+      await pumpTool(tester, 'multi_tool');
+      await enter(tester, 'input', 'Hello');
+      await tester.tap(find.byKey(const ValueKey('field:decoders.atbash')));
+      await tester.pumpAndSettle();
+      await run(tester);
+      expect(find.textContaining('Uryyb'), findsOneWidget);
+      expect(find.textContaining('Svool'), findsNothing);
+    });
+
+    testWidgets('Koordinaten: gespeicherter Wert füllt die Teilfelder', (
+      tester,
+    ) async {
+      await pumpTool(
+        tester,
+        'coordinate_format',
+        values: {'format': 'coords_dmm', 'input': 'N 50 01.234 E 008 12.345'},
+      );
+      final latDeg = find.byKey(const ValueKey('field:input.latDeg'));
+      expect(tester.widget<TextField>(latDeg).controller!.text, '50');
+      await run(tester);
+      expect(find.text('50.020567, 8.205750'), findsOneWidget);
+    });
+
+    testWidgets('Koordinaten: GK zeigt Untertypen', (tester) async {
+      await pumpTool(
+        tester,
+        'coordinate_format',
+        values: {'format': 'coords_gk'},
+      );
+      expect(
+        find.byKey(const ValueKey('field:subtype.coords_gk')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
+      await pumpTool(tester, 'flag_lookup');
+      await enter(tester, 'code', 'DE');
+      await run(tester);
+      expect(
+        find.text('The symbol table could not be loaded.'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('Langsames Tool (manual): Knopf, schneller Lauf ohne Balken', (
+      tester,
+    ) async {
+      await pumpTool(tester, 'slow_counter');
+      // `manual` von Anfang an: Knopf da, nichts gerechnet (RUN-022).
+      expect(find.byKey(const ValueKey('run')), findsOneWidget);
+      await enter(tester, 'limit', '1000');
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('No result yet.'), findsOneWidget);
+      await run(tester);
+      // Ein Lauf unter 500 ms zeigt nie Fortschritt (RUN-013).
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      expect(find.text('No result yet.'), findsNothing);
+    });
+    // Fortschritt, Abbrechen und Zeitverhalten: `run_area_test.dart` (Fake).
+  });
+}

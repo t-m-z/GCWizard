@@ -1,0 +1,289 @@
+/// Einstiegspunkt der App.
+///
+/// Hier passieren genau drei Dinge:
+/// 1. **Globaler Fehlerfang** (Q1, ERR-008/009): kein roter oder grauer
+///    Bildschirm, sondern ein ruhiger Hinweis und höchstens ein Dialog.
+/// 2. **Composition Root**: `AppServices.standard()` baut alle Dienste.
+/// 3. **App-weiter Zustand**: Sprache, Theme, Schriftstufe im obersten Widget.
+///
+/// Flutter-Begriffe für Einsteiger:
+/// - `runApp(widget)` startet den Widget-Baum.
+/// - `WidgetsFlutterBinding.ensureInitialized()` ist nötig, bevor man vor
+///   `runApp` Flutter-Dienste nutzt (hier: Fehler-Hooks setzen).
+/// - `FlutterError.onError` fängt Fehler beim Bauen/Zeichnen von Widgets,
+///   `PlatformDispatcher.instance.onError` alle übrigen (z. B. in `Future`s).
+/// - `ErrorWidget.builder` bestimmt, was **an der Stelle** eines kaputten
+///   Widgets erscheint (sonst der rote Fehlerbildschirm im Debug-Modus).
+/// - `GlobalKey<NavigatorState>` erlaubt einen Dialog ohne eigenen `context`.
+library;
+
+import 'dart:ui';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show BrowserContextMenu;
+import 'package:gcw_core/gcw_core.dart'
+    show ErrorReport, NoopReportSink, ReportSink;
+import 'package:material_ui/material_ui.dart';
+
+import 'src/tokens.dart';
+
+import 'src/app_scope.dart';
+import 'src/l10n.dart';
+import 'src/services.dart';
+import 'src/shot_scenes.dart';
+import 'src/theme.dart';
+import 'tab_host.dart';
+
+final navigatorKey = GlobalKey<NavigatorState>();
+
+/// Für Snackbars ohne eigenen `context` (globaler Fehlerhinweis).
+final messengerKey = GlobalKey<ScaffoldMessengerState>();
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Web: Ohne diesen Aufruf zeigt der Browser bei Rechtsklick sein eigenes
+  // Kontextmenü, und Flutters `contextMenuBuilder` (UI-027, „Zwischenablage…“)
+  // kommt nie zum Zug. Auf Android/iOS ist der Aufruf nicht nötig.
+  if (kIsWeb) await BrowserContextMenu.disableContextMenu();
+  installErrorHandlers();
+  runApp(GcWizardApp(services: AppServices.standard()));
+  scheduleShotScene(); // Doku-Hilfe, nur mit --dart-define=SHOT_SCENES=true
+}
+
+/// Setzt die globalen Fehler-Hooks. Eigene Funktion, damit Tests sie nutzen.
+/// [reports] ist der Adapter für „Bericht senden“; der Prototyp sendet nichts.
+void installErrorHandlers({ReportSink reports = const NoopReportSink()}) {
+  // An der Stelle eines kaputten Widgets: ruhiger, übersetzter Hinweis.
+  ErrorWidget.builder = errorPlaceholder;
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details); // Konsole/Log wie gewohnt
+    showErrorDialog(reports: reports);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    showErrorDialog(reports: reports);
+    return true; // „behandelt“ – die App läuft weiter
+  };
+}
+
+/// Ersatz für ein kaputtes Widget: ruhiger, übersetzter Hinweis (kein Rot/Grau).
+Widget errorPlaceholder(FlutterErrorDetails details) => Builder(
+  builder: (context) {
+    final locale = AppScope.maybeOf(context)?.locale ?? 'en';
+    return Material(
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(GcwMetrics.space24),
+          child: Text(tr(locale, 'error_widget'), textAlign: TextAlign.center),
+        ),
+      ),
+    );
+  },
+);
+
+/// Zeitpunkt des letzten Hinweises: höchstens einer je 10 s (ui:ERR-38).
+/// Ein Fehler in `build` feuert oft in jedem Frame erneut; ohne diese Sperre
+/// stapeln sich Hinweise.
+DateTime? _lastNotice;
+
+/// Ist gerade der Detail-Dialog offen? Dann keinen zweiten öffnen (ERR-020).
+bool _dialogOpen = false;
+
+/// Globaler, keinem Feld zuordenbarer Fehler (ui:ERR-38, ERR-020).
+///
+/// Sichtbar ist zuerst nur eine **Snackbar** „Unerwarteter Fehler“ mit
+/// „Details“. Erst „Details“ öffnet den Dialog mit dem optionalen
+/// Fehlerbericht (Opt-in, ERR-010). So unterbricht ein Fehler nie die Arbeit.
+/// [reports] empfängt den Bericht, falls die Nutzerin ihn sendet (ERR-016).
+void showErrorDialog({
+  String code = 'error_internal',
+  DateTime? now,
+  ReportSink reports = const NoopReportSink(),
+}) {
+  final at = now ?? DateTime.now();
+  final last = _lastNotice;
+  if (last != null && at.difference(last) < const Duration(seconds: 10)) {
+    return;
+  }
+  _lastNotice = at;
+  // Erst nach dem Frame: Ein Build-Fehler darf den Baum nicht weiter stören.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    final messenger = messengerKey.currentState;
+    final context = navigatorKey.currentContext;
+    if (messenger == null || context == null) return;
+    final locale = AppScope.of(context).locale;
+    messenger.showSnackBar(
+      SnackBar(
+        key: const ValueKey('error.notice'),
+        content: Text(tr(locale, 'error_unexpected')),
+        action: SnackBarAction(
+          label: tr(locale, 'details'),
+          onPressed: () => _showDetails(code, reports),
+        ),
+      ),
+    );
+  });
+  // Ein Fehler aus einem `Future` passiert oft zwischen zwei Frames. Ohne
+  // ausdrücklich angeforderten Frame liefe der Rückruf erst beim nächsten
+  // Tippen – der Hinweis käme scheinbar „zufällig“ später (im Test gefunden).
+  WidgetsBinding.instance.scheduleFrame();
+}
+
+/// Detail-Dialog mit optionalem Bericht (Opt-in: ohne Tippen wird nichts gesendet).
+Future<void> _showDetails(String code, ReportSink reports) async {
+  final context = navigatorKey.currentContext;
+  if (context == null || _dialogOpen) return;
+  _dialogOpen = true;
+  await showDialog<void>(
+    context: context,
+    builder: (dialog) {
+      final locale = AppScope.of(dialog).locale;
+      return AlertDialog(
+        key: const ValueKey('error.dialog'),
+        icon: const Icon(Icons.error_outline),
+        title: Text(tr(locale, 'error')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(tr(locale, code)),
+            const SizedBox(height: GcwMetrics.space12),
+            Text(
+              tr(locale, 'error_report_hint'),
+              style: Theme.of(dialog).textTheme.bodySmall,
+            ),
+          ],
+        ),
+        actions: [
+          // Opt-in (ERR-010): Gesendet wird nur nach diesem Tipp, und nur der
+          // Code. Wohin, entscheidet der Adapter hinter `ReportSink`.
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialog).pop();
+              reports.send(ErrorReport(code));
+            },
+            child: Text(tr(locale, 'error_report')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(tr(locale, 'close')),
+          ),
+        ],
+      );
+    },
+  );
+  _dialogOpen = false;
+}
+
+/// Nur für Tests: Sperre zurücksetzen, damit jeder Test frisch beginnt.
+void resetErrorNoticeForTest() {
+  _lastNotice = null;
+  _dialogOpen = false;
+}
+
+class GcWizardApp extends StatefulWidget {
+  const GcWizardApp({
+    super.key,
+    required this.services,
+    this.menuInBar = menuInNavigationBar,
+  });
+
+  /// Im Test injizierbar (feste Uhr, IDs, Speicher im RAM).
+  final AppServices services;
+
+  /// Menü als fünftes Ziel unten (Standard) oder oben (Rückfall).
+  final bool menuInBar;
+
+  @override
+  State<GcWizardApp> createState() => _GcWizardAppState();
+}
+
+class _GcWizardAppState extends State<GcWizardApp> {
+  AppServices get _services => widget.services;
+
+  /// Startsprache Englisch (UI-Tests laufen auf Englisch, TEST-020).
+  String _locale = 'en';
+
+  /// Systemvorgabe beim Start; der Nutzer kann umschalten (THM-6).
+  ThemeMode _themeMode = ThemeMode.system;
+
+  /// Drei Schriftstufen (THM-33); multipliziert mit der Systemskala.
+  FontSizeLevel _fontLevel = FontSizeLevel.medium;
+
+  @override
+  void initState() {
+    super.initState();
+    _restore();
+  }
+
+  /// Liest gespeicherte Einstellungen. `mounted` nach jedem `await` prüfen:
+  /// Die App könnte inzwischen beendet sein.
+  Future<void> _restore() async {
+    final storage = _services.storage;
+    final locale = await storage.readString('v1/settings/locale');
+    final theme = await storage.readString('v1/settings/theme');
+    final font = await storage.readString('v1/settings/font.level');
+    if (locale != null) await ensureLocale(locale);
+    if (!mounted) return;
+    setState(() {
+      if (locale == 'en' || locale == 'de') _locale = locale!;
+      _themeMode = ThemeMode.values.asNameMap()[theme] ?? _themeMode;
+      _fontLevel = FontSizeLevel.values.asNameMap()[font] ?? _fontLevel;
+    });
+  }
+
+  Future<void> _setLocale(String value) async {
+    // Erst laden (Web: eigener Chunk), dann umschalten – kein Flackern.
+    await ensureLocale(value);
+    if (!mounted) return;
+    setState(() => _locale = value);
+    await _services.storage.writeString('v1/settings/locale', value);
+  }
+
+  void _setTheme(ThemeMode value) {
+    setState(() => _themeMode = value);
+    _services.storage.writeString('v1/settings/theme', value.name);
+  }
+
+  void _setFontLevel(FontSizeLevel value) {
+    setState(() => _fontLevel = value);
+    _services.storage.writeString('v1/settings/font.level', value.name);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AppScope(
+      locale: _locale,
+      themeMode: _themeMode,
+      fontLevel: _fontLevel,
+      onLocaleChanged: _setLocale,
+      onFontLevelChanged: _setFontLevel,
+      onThemeToggled: () => _setTheme(switch (_themeMode) {
+        // Hell → Dunkel → System → Hell … (einfacher Kreislauf für den Prototyp).
+        ThemeMode.system => ThemeMode.light,
+        ThemeMode.light => ThemeMode.dark,
+        ThemeMode.dark => ThemeMode.system,
+      }),
+      child: MaterialApp(
+        title: 'GC Wizard',
+        debugShowCheckedModeBanner: false,
+        // Palette und Rollen kommen aus der UI-Spec (THM-1/THM-2).
+        theme: buildTheme(Brightness.light),
+        darkTheme: buildTheme(Brightness.dark),
+        themeMode: _themeMode,
+        builder: (context, child) {
+          // Systemskala × Stufe, begrenzt auf 0,8–3,0 (THM-34).
+          final system = MediaQuery.textScalerOf(context).scale(1.0);
+          final scale = (system * _fontLevel.factor).clamp(0.8, 3.0);
+          return MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(scale)),
+            child: child!,
+          );
+        },
+        navigatorKey: navigatorKey,
+        scaffoldMessengerKey: messengerKey,
+        home: TabHost(services: _services, menuInBar: widget.menuInBar),
+      ),
+    );
+  }
+}

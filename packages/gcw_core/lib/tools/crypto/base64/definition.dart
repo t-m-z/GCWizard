@@ -1,0 +1,18 @@
+/// Base64: Metadaten. Ein Codec mit zwei **verschiedenen** Richtungen.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const base64Definition = ToolDefinition(
+  id: 'base64',
+  titleKey: 'tool.base64',
+  category: 'crypto',
+  codec: true,
+  body: FormBody([
+    FieldSpec('input', 'base64.input', TextFieldKind(multiline: true)),
+  ]),
+  keywords: ['base64.keywords'], // Suchbegriffe als ARB-Text (L10N-012)
+  groups: ['group.letter_codes'],
+  order: 30,
+);

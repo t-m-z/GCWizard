@@ -1,0 +1,185 @@
+/// Darstellung für `SymbolTableBody` (ADR-0047 Nr. 6, BODY-009/010).
+///
+/// Eine Ansicht für **alle** Symboltabellen: die Tabelle (sortiert, mit
+/// `sortHook`), ein Tipp auf ein Symbol hängt seinen Code an das erste
+/// Textfeld, und darunter die Symbolfolge zum Eingabetext (`encodeHook`).
+/// Die Tabelle kommt über den Asset-Port; die Haken liefert das Tool
+/// (`HasSymbolHooks`). Im Prototyp zeigt ein Symbol Code und Namen als Text,
+/// Bilder (Bild-ZIP) gibt es im Prototyp nicht. Hat das Tool einen Maler
+/// (`painter.dart`, ADR-0051), zeichnet er die Folge zusätzlich als Bild.
+library;
+
+import 'dart:async';
+
+import 'package:gcw_core/gcw_core.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n.dart';
+import '../tokens.dart';
+import '../tool_form.dart';
+import 'custom_views.dart';
+import 'symbol_painter.dart';
+
+class SymbolTableView extends StatefulWidget {
+  const SymbolTableView({
+    super.key,
+    required this.entry,
+    required this.body,
+    required this.assets,
+    required this.form,
+    required this.locale,
+  });
+
+  final ToolEntry entry;
+  final SymbolTableBody body;
+  final AssetSource assets;
+  final ToolForm form;
+  final String locale;
+
+  @override
+  State<SymbolTableView> createState() => _SymbolTableViewState();
+}
+
+class _SymbolTableViewState extends State<SymbolTableView> {
+  List<SymbolEntry>? _table;
+  bool _failed = false;
+
+  /// Maler des Tools (ADR-0051), sobald geladen; sonst nur Text.
+  SymbolPainterBuilder? _painter;
+
+  SymbolTableHooks? get _hooks => switch (widget.entry.tool) {
+    final HasSymbolHooks h => h.symbolHooks,
+    _ => null,
+  };
+
+  /// Das Textfeld, in das die Symbole schreiben (das erste).
+  FieldSpec? get _textField =>
+      widget.body.fields.where((f) => f.kind is TextFieldKind).firstOrNull;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _loadPainter() async {
+    try {
+      final painter = await ensureSymbolPainter(widget.entry.definition);
+      if (mounted && painter != null) setState(() => _painter = painter);
+    } on Object catch (error, stack) {
+      // Ohne Maler bleibt die Textansicht; der Fehler geht an den globalen
+      // Abfang (Q1), nicht in die Stille.
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'gcw_app views',
+          context: ErrorDescription(
+            'beim Laden des Symbol-Malers von ${widget.entry.id}',
+          ),
+        ),
+      );
+    }
+  }
+
+  Future<void> _load() async {
+    unawaited(_loadPainter());
+    try {
+      final raw = await widget.assets.loadString(widget.body.tablePath);
+      final table = sortSymbols(
+        parseSymbolTable(raw),
+        widget.body.config,
+        hooks: _hooks,
+      );
+      if (mounted) setState(() => _table = table);
+    } on Object {
+      // Fehlende oder kaputte Tabelle: das Formular bleibt benutzbar; der Lauf
+      // meldet `error_symbol_asset` (Q1).
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  void _append(SymbolEntry symbol) {
+    final field = _textField;
+    if (field == null) return;
+    final controller = widget.form.textController(field.id);
+    controller.text = '${controller.text}${symbol.code}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_failed) return const SizedBox.shrink();
+    final table = _table;
+    final theme = Theme.of(context);
+    if (table == null) {
+      return Padding(
+        padding: const EdgeInsets.all(GcwMetrics.space8),
+        child: Text(tr(widget.locale, 'symbols_loading')),
+      );
+    }
+    final field = _textField;
+    return ListenableBuilder(
+      listenable: widget.form,
+      builder: (context, _) {
+        final current = field == null
+            ? ''
+            : widget.form.textController(field.id).text;
+        final encoded = encodeSymbols(
+          current,
+          table,
+          widget.body.config,
+          hooks: _hooks,
+        );
+        return Card(
+          key: const ValueKey('symbols.view'),
+          child: Padding(
+            padding: const EdgeInsets.all(GcwMetrics.space16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr(widget.locale, 'symbols_table'),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: GcwMetrics.space8),
+                Wrap(
+                  spacing: GcwMetrics.space8,
+                  runSpacing: GcwMetrics.space8,
+                  children: [
+                    for (final symbol in table)
+                      ActionChip(
+                        key: ValueKey('symbols.chip.${symbol.code}'),
+                        label: Text('${symbol.code} · ${symbol.name}'),
+                        onPressed: () => _append(symbol),
+                      ),
+                  ],
+                ),
+                if (encoded.isNotEmpty) ...[
+                  const SizedBox(height: GcwMetrics.space12),
+                  Text(
+                    tr(widget.locale, 'symbols_encoded'),
+                    style: theme.textTheme.labelLarge,
+                  ),
+                  Text(
+                    encoded.map((e) => e.code).join(' '),
+                    key: const ValueKey('symbols.encoded'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  // Bild zur Folge, falls das Tool einen Maler hat (BODY-014).
+                  ?_painter?.build(
+                    context,
+                    SymbolPaintRequest(
+                      symbols: encoded,
+                      config: widget.body.config,
+                      locale: widget.locale,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

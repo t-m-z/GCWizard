@@ -1,0 +1,5 @@
+{
+  "tool.hex_dump": "Hex dump",
+  "hex_dump.file": "File",
+  "hex_dump.keywords": "hex dump file bytes binary datei"
+}

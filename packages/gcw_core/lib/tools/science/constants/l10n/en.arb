@@ -1,0 +1,9 @@
+{
+  "tool.constants": "Constants",
+  "constants.constant": "Constant",
+  "constant.pi": "Pi",
+  "constant.e": "Euler's number",
+  "constant.speed_of_light": "Speed of light",
+  "constant.avogadro": "Avogadro constant",
+  "constants.keywords": "konstante constant pi lichtgeschwindigkeit"
+}

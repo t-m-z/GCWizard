@@ -1,0 +1,33 @@
+/// Internationalisierung im Prototyp (L10N-001/006/009/017/018, ADR-0008).
+///
+/// **Woher kommen die Texte?** Alle aus ARB-Dateien, keine im Dart-Code:
+/// - Rahmen-Texte: `gcw_core/lib/l10n/common_en.arb`
+/// - Tool-Texte: `tools/**/l10n/en.arb` (beim Tool, T1)
+/// - Übersetzungen: `lib/l10n/app_<locale>.arb` (Crowdin-Ergebnis)
+/// Der Generator macht daraus `englishTexts` (immer geladen) und je Sprache
+/// eine Datei, die erst bei Bedarf geladen wird (`loadTexts`, Web: eigener
+/// Chunk).
+///
+/// **Was hier nie passiert:** Schlüssel zusammensetzen wie `'tool.' + id`.
+/// Geschlüsselt wird immer über die statische Zeichenkette aus Definition oder
+/// Code – sonst findet man Verwendungsstellen nicht (L10N-002).
+///
+/// Warum kein `BuildContext` pro Text? `tr(locale, key)` braucht nur die
+/// Sprache. Widgets lesen sie einmal aus `AppScope` (U5: kein Ballast je String).
+library;
+
+import 'package:gcw_core/gcw_core.dart';
+
+/// Bereits geladene Sprachen. Englisch ist immer da (Rückfall je Schlüssel).
+final Map<String, Map<String, String>> _catalogs = {'en': englishTexts};
+
+/// Lädt eine Sprache, bevor die App auf sie umschaltet (einmal je Sprache).
+Future<void> ensureLocale(String locale) async {
+  if (_catalogs.containsKey(locale)) return;
+  _catalogs[locale] = await loadTexts(locale);
+}
+
+/// Übersetzt einen Schlüssel: gewählte Sprache → Englisch → Schlüssel selbst.
+/// Der letzte Fall ist Absicht: Ein fehlender Text ist sichtbar, nicht leer.
+String tr(String locale, String key) =>
+    _catalogs[locale]?[key] ?? englishTexts[key] ?? key;

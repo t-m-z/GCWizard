@@ -1,0 +1,172 @@
+/// Ausgabe eines Tools: Kopierwert und Anzeigewert getrennt (ADR-0046,
+/// OUT-001…009).
+///
+/// Für Einsteiger:
+/// - `copy` ist der **exakte** Wert (ungerundet, ohne Tausenderpunkte). Er geht in
+///   die Zwischenablage, wird „Als Eingabe verwendet“ und im Server als `value`
+///   ausgeliefert.
+/// - `display` ist, was der Bildschirm zeigt. Er darf gerundet sein (212 statt
+///   212.00000000000003). Standard: `display == copy`.
+/// - Der Kern kennt keine Locale (OUT-004): Ein Dezimalkomma setzt die App aus
+///   `display` zusammen.
+/// - `sealed` sorgt dafür, dass jeder `switch` über eine Ausgabe alle Arten
+///   behandeln muss (App-Darstellung, Server-JSON).
+library;
+
+import 'dart:typed_data';
+
+import 'files.dart';
+
+/// Basis aller Ausgaben.
+sealed class ToolOutput {
+  const ToolOutput();
+
+  /// Exakter Kopierwert. `null` heißt: kein Textwert (z. B. reine Grafik,
+  /// OUT-006); die App blendet dann den Kopieren-Knopf aus.
+  String? get copy;
+
+  /// Anzeigewert für Bildschirm, Verlaufszeile und Tab-Vorschau (OUT-009).
+  String get display;
+}
+
+/// Ein Text. `display` weicht nur ab, wenn das Tool es ausdrücklich setzt.
+final class TextOutput extends ToolOutput {
+  final String value;
+  final String? _display;
+  const TextOutput(this.value, {String? display}) : _display = display;
+
+  @override
+  String get copy => value;
+
+  @override
+  String get display => _display ?? value;
+}
+
+/// Eine Zahl. `copy` ist verlustfrei rücklesbar, `display` auf höchstens 12
+/// gültige Stellen gerundet (ohne Locale).
+final class NumberOutput extends ToolOutput {
+  final num value;
+  const NumberOutput(this.value);
+
+  @override
+  String get copy => '$value'; // Dart liefert die kürzeste rücklesbare Form
+
+  @override
+  String get display => displayNumber(value);
+}
+
+/// Tabelle als **Daten** (ADR-0020): Spaltenköpfe als Textschlüssel, Zellen als
+/// Text. Kein Widget im Kern – die App zeichnet sie, der Server liefert sie als
+/// JSON. Jede Zeile hat so viele Zellen wie es Spalten gibt.
+///
+/// `copy` = tabulatorgetrennter Text mit Kopfzeile (A-39). Die Kopfzeile
+/// enthält die Textschlüssel, denn der Kern kennt keine Übersetzung.
+final class TableOutput extends ToolOutput {
+  final List<String> columnKeys;
+  final List<List<String>> rows;
+  TableOutput(this.columnKeys, this.rows)
+    : assert(rows.every((row) => row.length == columnKeys.length));
+
+  @override
+  String get copy => [
+    columnKeys.join('\t'),
+    for (final row in rows) row.join('\t'),
+  ].join('\n');
+
+  @override
+  String get display => copy;
+}
+
+/// Mehrere Ausgaben eines Laufs, je mit Überschrift (Textschlüssel). Jeder
+/// Abschnitt hat sein eigenes `copy`/`display` (OUT-005).
+///
+/// „Alles kopieren“ = die Abschnitts-`copy` durch eine Leerzeile getrennt, ohne
+/// Beschriftung (A-32). Abschnitte ohne Textwert (`copy == null`) entfallen.
+final class SectionsOutput extends ToolOutput {
+  final List<({String labelKey, ToolOutput output})> sections;
+  const SectionsOutput(this.sections);
+
+  @override
+  String? get copy {
+    final parts = [
+      for (final s in sections)
+        if (s.output.copy != null) s.output.copy!,
+    ];
+    return parts.isEmpty ? null : parts.join('\n\n');
+  }
+
+  @override
+  String get display =>
+      [for (final s in sections) s.output.display].join('\n\n');
+}
+
+/// Binärdaten, meist ein Bild (ADR-0052, OUT-010…012).
+///
+/// - `copy` ist **immer** `null` (A-33, OUT-006): Bytes haben keine Textform,
+///   die App blendet „Kopieren“ aus.
+/// - `display` beschreibt die Datei kurz (`name · 123 B`), ohne Locale
+///   (OUT-004). Sie steht in Verlauf und Tab-Vorschau (OUT-009).
+/// - `mime` bestimmt die Darstellung: `image/*` zeigt die App als Bild, alles
+///   andere nur als Beschreibung.
+/// - Server: `{"type":"binary","value":{"name","mime","size","data":<Base64>}}`.
+final class BinaryOutput extends ToolOutput {
+  final Uint8List bytes;
+  final String mime;
+  final String? name;
+  final String? _display;
+
+  BinaryOutput(this.bytes, {required this.mime, this.name, String? display})
+    : _display = display;
+
+  /// Soll die App die Bytes als Bild zeichnen?
+  bool get isImage => mime.startsWith('image/');
+
+  @override
+  String? get copy => null;
+
+  @override
+  String get display => _display ?? '${name ?? mime} · ${bytes.length} B';
+
+  /// Die Ausgabe als Datei, z. B. als Eingabe für ein anderes Tool
+  /// (`OpenToolAction`, NAV-029).
+  FileValue toFile() => FileValue(name ?? 'output', bytes, mime: mime);
+}
+
+/// Komplexe Ausgabe mit eigener Darstellung (z. B. Türme von Hanoi, OUT-007).
+///
+/// - `kind` wählt die registrierte Ausgabe-View der App (ADR-0047).
+/// - `data` MUSS JSON-serialisierbar sein (Server, Tab, Verlauf).
+/// - `copy`/`display` gelten wie bei jeder Ausgabe; bei einer Grafik ist `copy`
+///   ein Text (Hanoi: die Zugliste) oder `null` (OUT-006).
+final class CustomOutput extends ToolOutput {
+  final String kind;
+  final Map<String, Object?> data;
+  @override
+  final String? copy;
+  final String? _display;
+
+  const CustomOutput({
+    required this.kind,
+    required this.data,
+    this.copy,
+    String? display,
+  }) : _display = display;
+
+  @override
+  String get display => _display ?? copy ?? '';
+}
+
+/// Zahl für die Anzeige: höchstens 12 gültige Stellen, ohne Nullen am Ende.
+///
+/// `100 °C → °F` ergibt in `double` `212.00000000000003`. Der exakte Wert bleibt
+/// in `copy`; die Anzeige rundet (Q1: Anzeige und Kopie sind getrennt).
+String displayNumber(num value) {
+  if (value is int) return '$value';
+  if (value.isNaN || value.isInfinite) return '$value';
+  if (value == value.roundToDouble() && value.abs() < 1e15) {
+    return value.toInt().toString();
+  }
+  final text = value.toStringAsPrecision(12);
+  if (text.contains('e')) return text;
+  return text.replaceFirst(RegExp(r'\.?0+$'), '');
+}

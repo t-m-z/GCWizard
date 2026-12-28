@@ -1,0 +1,27 @@
+/// Buchstabenwerte: Metadaten. Das Alphabet ist ein eigenes Feld, damit jedes
+/// Alphabet aus dem Erweiterungspunkt sofort wählbar ist (EXT-040).
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const alphabetValuesDefinition = ToolDefinition(
+  id: 'alphabet_values',
+  titleKey: 'tool.alphabet_values',
+  category: 'crypto',
+  body: FormBody([
+    FieldSpec('input', 'alphabet_values.input', TextFieldKind()),
+    FieldSpec(
+      'alphabet',
+      'alphabet_values.alphabet',
+      AlphabetFieldKind(),
+      defaultValue: 'az',
+    ),
+  ]),
+  keywords: [
+    'alphabet_values.keywords',
+  ], // Suchbegriffe als ARB-Text (L10N-012)
+  groups: ['group.letter_codes'],
+  order: 20,
+  opensTools: ['rotation_rot13'], // Ergebnis-Eingabe in ROT-13 öffnen (NAV-023)
+);
