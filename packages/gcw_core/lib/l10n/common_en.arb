@@ -109,6 +109,7 @@
   "symbols_text": "Text",
   "symbols_space": "Add space",
   "symbols_backspace": "Delete last character",
+  "symbols_special_encryption": "Original arrangement",
   "license.kind_offline_book": "Research: Book",
   "license.kind_online_book": "Research: Book (Online available)",
   "license.kind_offline_article": "Research: Article",

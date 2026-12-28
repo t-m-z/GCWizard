@@ -28,7 +28,15 @@ void main() {
       custom,
     ); // generiert aus gcw_app/lib/tools/**/view.dart
     expect(custom, containsAll(['divide', 'slow_counter']));
-    expect(symbolPainterIds, {'flag_lookup'});
+    // Bild-Tabellen mit eigenem Maler haben dazu einen Schalter (TL-53).
+    final special = {
+      for (final d in toolDefinitions)
+        if (d.body case SymbolTableBody(:final fields)
+            when fields.any((f) => f.id == specialEncryptionKey))
+          d.id,
+    };
+    expect(special, hasLength(5));
+    expect(symbolPainterIds, {'flag_lookup', ...special});
     // Je eine eigene Eingabe- und Ausgabe-View (R6-4).
     final kinds = {
       for (final d in toolDefinitions)

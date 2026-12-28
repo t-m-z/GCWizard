@@ -12,12 +12,16 @@ import 'run_contract.dart';
 import 'symbols.dart';
 import 'tool.dart';
 
+/// Feld „Anordnung wie im Original“ (TL-53).
+const specialEncryptionKey = 'special_encryption';
+
 /// Vorsatz der Tool-ID vor dem Ordnernamen.
 const symbolTablePrefix = 'symboltables_';
 
 /// Definition zu einem Tabellen-Ordner. [archive] ist der Dateiname des
 /// Bild-ZIPs, [config] der Inhalt von `config.file`, [licenses] der von
-/// `licenses.dart`.
+/// `licenses.dart`. Steht in [config] `special_encryption: true`, setzt ein
+/// Maler der App die Symbole zusammen; das Feld schaltet ihn ab.
 ToolDefinition symbolTableDefinition(
   String key, {
   required String archive,
@@ -35,8 +39,19 @@ ToolDefinition symbolTableDefinition(
     body: SymbolTableBody(
       tablePath: 'lib/tools/symbol_tables/$key/assets/$archive',
       config: config,
-      fields: const [
-        FieldSpec('input', 'symbols_text', TextFieldKind(multiline: true)),
+      fields: [
+        const FieldSpec(
+          'input',
+          'symbols_text',
+          TextFieldKind(multiline: true),
+        ),
+        if (config[specialEncryptionKey] == true)
+          const FieldSpec(
+            specialEncryptionKey,
+            'symbols_special_encryption',
+            FlagFieldKind(),
+            defaultValue: true,
+          ),
       ],
     ),
     keywords: ['$id.keywords'],
