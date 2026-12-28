@@ -4,10 +4,8 @@
 /// Ergebnis) und **„QR-Code“ nur, wenn der Link in einen QR-Code passt**
 /// (`fitsQr`, UTF-8 ≤ `qrMaxBytes`). Passt er nicht, fehlt die Option ganz.
 ///
-/// Prototyp: Es gibt kein System-Teilen-Fenster (kein `share_plus`, Checkliste
-/// 5.6) – „teilen“ heißt kopieren. Den QR-Code zeichnet der Prototyp **nicht**
-/// (eine Abhängigkeit oder ein eigener Encoder lohnt für die Anschauung nicht);
-/// die Option öffnet einen Platzhalter mit Hinweis „Prototyp“.
+/// Es gibt noch kein System-Teilen-Fenster (kein `share_plus`): „teilen“ heißt
+/// kopieren.
 library;
 
 import 'package:flutter/services.dart';
@@ -16,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n.dart';
 import 'tokens.dart';
+import 'ui_kit/gcw_qr_code.dart';
 
 Future<void> showShareDialog(
   BuildContext context, {
@@ -92,7 +91,7 @@ class ShareDialog extends StatelessWidget {
                   key: const ValueKey('share.qr'),
                   onPressed: () => showDialog<void>(
                     context: context,
-                    builder: (_) => _QrPlaceholder(locale: locale),
+                    builder: (_) => _QrDialog(link: link, locale: locale),
                   ),
                   icon: const Icon(Icons.qr_code_2),
                   label: Text(tr(locale, 'share_qr')),
@@ -111,16 +110,28 @@ class ShareDialog extends StatelessWidget {
   );
 }
 
-/// Platzhalter statt QR-Zeichnung (Prototyp).
-class _QrPlaceholder extends StatelessWidget {
-  const _QrPlaceholder({required this.locale});
+/// Der Link als QR-Code, so groß wie der Platz es erlaubt.
+class _QrDialog extends StatelessWidget {
+  const _QrDialog({required this.link, required this.locale});
+  final String link;
   final String locale;
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    key: const ValueKey('share.qr_placeholder'),
+    key: const ValueKey('share.qr_dialog'),
     title: Text(tr(locale, 'share_qr')),
-    content: Text(tr(locale, 'share_qr_placeholder')),
+    content: SizedBox(
+      width: 360,
+      child: SingleChildScrollView(
+        child: GcwQrCode(
+          text: link,
+          semanticLabel: tr(
+            locale,
+            'share_qr_label',
+          ).replaceAll('{link}', link),
+        ),
+      ),
+    ),
     actions: [
       TextButton(
         onPressed: () => Navigator.of(context).pop(),

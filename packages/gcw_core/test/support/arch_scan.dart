@@ -41,6 +41,13 @@ const archExceptions = <ArchException>[
     'package:archive entpackt die Bild-ZIPs der Symboltabellen (ADR-0011, '
         'DEP-008: reines Dart ist im Kern erlaubt; vom Maintainer freigegeben)',
   ),
+  ArchException(
+    'ARCH-017',
+    'gcw_core/lib/src/qr.dart',
+    '2026-12-28',
+    'package:qr berechnet QR-Codes (NAV-032; DEP-008: reines Dart ist im Kern '
+        'erlaubt; vom Maintainer freigegeben)',
+  ),
 ];
 
 /// Trennt Verstöße in „gilt“ und „ausgenommen“; liefert zusätzlich Ausnahmen,

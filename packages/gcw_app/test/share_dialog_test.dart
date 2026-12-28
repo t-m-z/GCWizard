@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/src/deeplink.dart';
 import 'package:gcw_app/src/share_dialog.dart';
+import 'package:gcw_app/src/ui_kit/gcw_qr_code.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -43,9 +44,7 @@ void main() {
     );
   });
 
-  testWidgets('kurzer Link: QR-Option da, öffnet den Prototyp-Hinweis', (
-    tester,
-  ) async {
+  testWidgets('kurzer Link: QR-Option da, zeigt den Code', (tester) async {
     final link = buildToolLink('rotation_rot13', {'input': 'abc'});
     expect(fitsQr(link), isTrue);
     await _pumpDialog(tester, link, text: 'nop');
@@ -54,8 +53,28 @@ void main() {
     expect(find.byKey(const ValueKey('share.copy_text')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('share.qr')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('share.qr_placeholder')), findsOneWidget);
-    expect(find.textContaining('Prototype'), findsOneWidget);
+    expect(tester.widget<GcwQrCode>(find.byType(GcwQrCode)).text, link);
+    expect(find.bySemanticsLabel('QR code for the address $link'), findsOne);
+  });
+
+  testWidgets('QR-Code bei 360 dp Breite und Textskala 3.0: kein Überlauf', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(360, 640)
+      ..devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 3;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _pumpDialog(tester, buildToolLink('divide', const {}));
+    await tester.ensureVisible(find.byKey(const ValueKey('share.qr')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('share.qr')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final size = tester.getSize(find.byType(GcwQrCode));
+    expect(size.width, size.height);
+    expect(size.width, greaterThanOrEqualTo(170)); // ui:APP-126
   });
 
   testWidgets('langer Link: QR-Option fehlt, Link kopieren bleibt', (
