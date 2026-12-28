@@ -28,6 +28,7 @@ void main() {
     ('cipherwheel', {'input': 'ABT', 'value': '8'}, ['8 9 1']),
     ('fox', {'input': 'FOX'}, ['16 26 36']),
     ('gray', {'input': '4'}, ['6', '110']),
+    ('rotation', {'member': 'rot18', 'input': 'aBc123'}, ['nOp678']),
   ]) {
     testWidgets('$id rechnet live', (tester) async {
       await open(tester, id, values);

@@ -1,0 +1,11 @@
+{
+  "tool.rotation": "Rotation: ROT-5, ROT-18, ROT-47",
+  "rotation.input": "Text",
+  "rotation.keywords": "rotx rotn rotate shift rotations",
+  "member.rotation_rot5": "ROT-5 (digits)",
+  "rotation.rot5.keywords": "rot5",
+  "member.rotation_rot18": "ROT-18 (letters and digits)",
+  "rotation.rot18.keywords": "rot18",
+  "member.rotation_rot47": "ROT-47 (ASCII characters)",
+  "rotation.rot47.keywords": "rot47"
+}

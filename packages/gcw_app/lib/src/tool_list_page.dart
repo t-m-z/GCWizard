@@ -131,71 +131,89 @@ class _ToolListPageState extends State<ToolListPage> {
         GcwMetrics.space16,
         0,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: GcwMetrics.space8,
-        children: [
-          Semantics(
-            header: true,
-            child: Text(
-              widget.title,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-          ),
-          if (controls) ...[
-            TextField(
-              key: const ValueKey('search'),
-              controller: _search,
-              decoration: InputDecoration(
-                hintText: tr(locale, 'search_in_list'),
-                prefixIcon: const Icon(Icons.search),
-                isDense: true,
+      child: LayoutBuilder(
+        builder: (context, box) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: GcwMetrics.space8,
+          children: [
+            ConstrainedBox(
+              // Bei sehr großer Schrift scrollt der Kopf für sich, damit die
+              // Liste Platz behält (UIX-SCR-012).
+              constraints: BoxConstraints(maxHeight: box.maxHeight * 0.6),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: GcwMetrics.space8,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        widget.title,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    if (controls) ...[
+                      TextField(
+                        key: const ValueKey('search'),
+                        controller: _search,
+                        decoration: InputDecoration(
+                          hintText: tr(locale, 'search_in_list'),
+                          prefixIcon: const Icon(Icons.search),
+                          isDense: true,
+                        ),
+                        onChanged: (_) => setState(() {}),
+                      ),
+                      GcwChoice<ToolSort>(
+                        label: tr(locale, 'sort'),
+                        options: [
+                          (
+                            ToolSort.alphabetical,
+                            tr(locale, 'sort_alphabetical'),
+                          ),
+                          (ToolSort.recent, tr(locale, 'sort_recent')),
+                        ],
+                        value: _sort,
+                        onChanged: (sort) => setState(() => _sort = sort),
+                      ),
+                    ],
+                    Text(
+                      query.isEmpty
+                          ? entryCount(locale, total)
+                          : tr(locale, 'entries_of')
+                                .replaceAll('{m}', '${entries.length}')
+                                .replaceAll('{n}', '$total'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
               ),
-              onChanged: (_) => setState(() {}),
             ),
-            GcwChoice<ToolSort>(
-              label: tr(locale, 'sort'),
-              options: [
-                (ToolSort.alphabetical, tr(locale, 'sort_alphabetical')),
-                (ToolSort.recent, tr(locale, 'sort_recent')),
-              ],
-              value: _sort,
-              onChanged: (sort) => setState(() => _sort = sort),
+            Expanded(
+              child: entries.isEmpty
+                  ? Center(child: Text(tr(locale, 'no_tools')))
+                  : GcwGroupedList<_Entry>(
+                      items: entries,
+                      titleOf: (entry) => entry.title,
+                      // Buchstabentrenner nur bei A–Z (ui:APP-94).
+                      grouped: _sort == ToolSort.alphabetical,
+                      itemBuilder: (context, entry) => switch (entry.tool) {
+                        final tool? => ToolTile(
+                          tool: tool,
+                          locale: locale,
+                          onTap: () => widget.onOpen(tool),
+                          info: widget.infoOf(tool),
+                        ),
+                        null => _GroupTile(
+                          key: ValueKey('group.${entry.group}'),
+                          entry: entry,
+                          locale: locale,
+                          onTap: () => widget.onGroup?.call(entry.group!),
+                        ),
+                      },
+                    ),
             ),
           ],
-          Text(
-            query.isEmpty
-                ? entryCount(locale, total)
-                : tr(locale, 'entries_of')
-                      .replaceAll('{m}', '${entries.length}')
-                      .replaceAll('{n}', '$total'),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          Expanded(
-            child: entries.isEmpty
-                ? Center(child: Text(tr(locale, 'no_tools')))
-                : GcwGroupedList<_Entry>(
-                    items: entries,
-                    titleOf: (entry) => entry.title,
-                    // Buchstabentrenner nur bei A–Z (ui:APP-94).
-                    grouped: _sort == ToolSort.alphabetical,
-                    itemBuilder: (context, entry) => switch (entry.tool) {
-                      final tool? => ToolTile(
-                        tool: tool,
-                        locale: locale,
-                        onTap: () => widget.onOpen(tool),
-                        info: widget.infoOf(tool),
-                      ),
-                      null => _GroupTile(
-                        key: ValueKey('group.${entry.group}'),
-                        entry: entry,
-                        locale: locale,
-                        onTap: () => widget.onGroup?.call(entry.group!),
-                      ),
-                    },
-                  ),
-          ),
-        ],
+        ),
       ),
     );
   }
