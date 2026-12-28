@@ -29,6 +29,7 @@ dev_dependencies:
 # BEGIN GENERATED ASSETS
 flutter:
   assets:
+    - lib/domain/check_digits/assets/
     - lib/domain/number_sequences/assets/
     - lib/tools/symbol_tables/adlam/assets/
     - lib/tools/symbol_tables/albhed/assets/

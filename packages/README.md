@@ -116,6 +116,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 
 - **Ave Maria:** Ein einzelnes Leerzeichen bleibt beim Verschlüsseln als Wortlücke erhalten. Die alte App ließ es weg.
   Entschieden von Thomas (TMZ) am 28.12.2026.
+- **Prüfziffern:** ISBN-10, EAN-8, GTIN-14, SSCC, Nummern mit Prüfziffer 0 und der Vorschlag zur IBAN waren in der alten
+  App falsch. Der Neubau rechnet nach den Normen, die alte App bekommt eine eigene Korrektur. Entschieden von Thomas (TMZ)
+  am 28.12.2026.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 

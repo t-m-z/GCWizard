@@ -1,0 +1,125 @@
+/// Kartensysteme nach den ersten sechs Ziffern (BIN), aus der alten App, dort
+/// nach https://www.bindb.com/card-schemes. Treffen mehrere Bereiche zu, gilt der
+/// letzte in der Liste.
+library;
+
+typedef CardScheme = ({int from, int to, String name});
+
+const List<CardScheme> _schemes = [
+  (from: 220000, to: 220499, name: 'MIR'),
+  (from: 220500, to: 220599, name: 'PayPak'),
+  (from: 222100, to: 272099, name: 'MasterCard'),
+  (from: 300000, to: 309599, name: 'Diners Club'),
+  (from: 309500, to: 309599, name: 'Diners Club'),
+  (from: 308800, to: 310299, name: 'Japan Credit Bureau'),
+  (from: 311200, to: 312099, name: 'Japan Credit Bureau'),
+  (from: 315800, to: 315999, name: 'Japan Credit Bureau'),
+  (from: 333700, to: 334999, name: 'Japan Credit Bureau'),
+  (from: 340000, to: 349999, name: 'American Express'),
+  (from: 352800, to: 358999, name: 'Japan Credit Bureau'),
+  (from: 360000, to: 369999, name: 'Diners Club'),
+  (from: 370000, to: 379999, name: 'American Express'),
+  (from: 380000, to: 399999, name: 'Diners Club'),
+  (from: 400000, to: 499999, name: 'Visa'),
+  (from: 500000, to: 509999, name: 'MasterCard'),
+  (from: 501900, to: 501999, name: 'MasterCard Dankort'),
+  (from: 506099, to: 506198, name: 'MasterCard Verve'),
+  (from: 507600, to: 507699, name: 'MasterCard EBT'),
+  (from: 507800, to: 507899, name: 'MasterCard Meeza'),
+  (from: 510000, to: 559999, name: 'MasterCard'),
+  (
+    from: 560200,
+    to: 560299,
+    name: 'Electronic funds transfer at point of sale',
+  ),
+  (from: 579900, to: 579999, name: 'MasterCard'),
+  (from: 601100, to: 601103, name: 'Discover Cards'),
+  (from: 606000, to: 608000, name: 'Rupay'),
+  (from: 601105, to: 601109, name: 'Discover Cards'),
+  (from: 601120, to: 601149, name: 'Discover Cards'),
+  (from: 601174, to: 601174, name: 'Discover Cards'),
+  (from: 601177, to: 601179, name: 'Discover Cards'),
+  (from: 601186, to: 601199, name: 'Discover Cards'),
+  (from: 604200, to: 604299, name: 'Cabal'),
+  (from: 606282, to: 606282, name: 'Hipercart'),
+  (from: 622126, to: 622925, name: 'China Union Pay'),
+  (from: 624000, to: 626999, name: 'China Union Pay'),
+  (from: 628200, to: 628899, name: 'China Union Pay'),
+  (from: 630000, to: 639999, name: 'MasterCard Maestro'),
+  (from: 639200, to: 639299, name: 'ComproCard'),
+  (from: 644000, to: 659999, name: 'Discover Cards'),
+  (from: 650002, to: 650027, name: 'Verve'),
+  (from: 652100, to: 654399, name: 'RuPay'),
+  (from: 655600, to: 655699, name: 'BC Card'),
+  (from: 670000, to: 679999, name: 'MasterCard Maestro'),
+  (from: 810000, to: 817199, name: 'China Union Pay'),
+  (from: 905100, to: 905199, name: 'Arca'),
+  (from: 911200, to: 911299, name: 'BelCart'),
+  (from: 941700, to: 941799, name: 'Elcart'),
+  (from: 975200, to: 975299, name: 'ICA'),
+  (from: 979200, to: 979289, name: 'Troy'),
+  (from: 980400, to: 980499, name: 'NSMEP'),
+  (from: 989100, to: 989199, name: 'DinaCard'),
+];
+
+/// Gröbere Angabe nach den ersten zwei Ziffern.
+const Map<String, String> _issuers = {
+  '22': 'MasterCard, MIR, PayPak',
+  '23': 'MasterCard',
+  '24': 'MasterCard',
+  '25': 'MasterCard',
+  '26': 'MasterCard',
+  '27': 'MasterCard',
+  '30': 'Diners Club, Japan Credit Bureau, etc.',
+  '31': 'Japan Credit Bureau',
+  '33': 'Japan Credit Bureau',
+  '34': 'American Express',
+  '35': 'Japan Credit Bureau',
+  '36': 'Diners Club',
+  '37': 'American Express',
+  '38': 'Diners Club',
+  '40': 'Visa',
+  '41': 'Visa',
+  '42': 'Visa',
+  '43': 'Visa',
+  '44': 'Visa',
+  '45': 'Visa',
+  '46': 'Visa',
+  '47': 'Visa',
+  '48': 'Visa',
+  '49': 'Visa',
+  '50': 'MasterCard Maestro, Verve, EBT, Dankort, Meeza',
+  '51': 'MasterCard',
+  '52': 'MasterCard',
+  '53': 'MasterCard',
+  '54': 'MasterCard',
+  '55': 'MasterCard',
+  '56': 'EFTPOS',
+  '57': 'EFTPOS',
+  '60': 'Discover Cards, RuPay, Cabal, Hipercard etc.',
+  '61': 'Merchandising-Cards (International)',
+  '62': 'China Union Pay',
+  '63': 'ComproCard',
+  '64': 'Merchandising-Cards (International)',
+  '65': 'RuPay, BC Card, Verve etc.',
+  '66': 'Merchandising-Cards (International)',
+  '67': 'Merchandising-Cards (International)',
+  '68': 'Merchandising-Cards (International)',
+  '69': 'Merchandising-Cards (International)',
+  '81': 'China Union Pay',
+  '90': 'Arca, etc.',
+  '91': 'BelCart, etc.',
+  '94': 'BC Card, Elcart, etc.',
+  '97': 'Troy, ICA, etc.',
+  '98': 'DinaCard, NSMEP, etc.',
+};
+
+/// Kartensystem oder Herausgeber; `null`, wenn unbekannt.
+String? cardScheme(String number) {
+  final bin = int.parse(number.substring(0, 6));
+  String? name;
+  for (final scheme in _schemes) {
+    if (bin >= scheme.from && bin <= scheme.to) name = scheme.name;
+  }
+  return name ?? _issuers[number.substring(0, 2)];
+}
