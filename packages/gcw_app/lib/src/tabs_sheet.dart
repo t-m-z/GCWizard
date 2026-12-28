@@ -20,6 +20,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'app_scope.dart';
 import 'l10n.dart';
 import 'tabs_controller.dart';
 import 'tokens.dart';
@@ -38,7 +39,6 @@ String translatePreviewKeys(String locale, String text) =>
 Future<void> showTabsSheet(
   BuildContext context, {
   required TabsController tabs,
-  required String locale,
   required VoidCallback onNew,
 }) => showModalBottomSheet<void>(
   context: context,
@@ -46,7 +46,9 @@ Future<void> showTabsSheet(
   useSafeArea: true,
   builder: (sheet) => TabsSheet(
     tabs: tabs,
-    locale: locale,
+    // Hier lesen, nicht übergeben: Beim Start mit `/tabs` kommt die gespeicherte
+    // Sprache erst nach dem Öffnen an.
+    locale: AppScope.of(sheet).locale,
     onSelect: (id) {
       tabs.selectId(id);
       Navigator.of(sheet).pop();

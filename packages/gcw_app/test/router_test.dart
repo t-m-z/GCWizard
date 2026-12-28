@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/app/locations.dart';
+import 'package:gcw_app/src/app_scope.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +29,7 @@ void main() {
       '/settings',
       '/clipboard',
       '/about',
+      '/tabs',
       '/404',
       '/group/letter_codes',
       '/category/symbol_tables',
@@ -78,6 +80,7 @@ void main() {
       'settings',
       'clipboard',
       'about',
+      'tabs',
       'search',
       'welcome',
     ]) {
@@ -126,6 +129,36 @@ void main() {
     await visit(tester, tab);
     expect(find.text('Hello'), findsWidgets);
     expect(locationOf(tester), tab);
+  });
+
+  testWidgets('/tabs öffnet das Sheet über der jetzigen Ansicht (NAV-020)', (
+    tester,
+  ) async {
+    final sheet = find.byKey(const ValueKey('tabs.sheet'));
+    tester.platformDispatcher.defaultRouteNameTestValue = '/tabs';
+    addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
+    await pumpApp(tester);
+    expect(sheet, findsOneWidget);
+    expect(locationOf(tester), '/');
+    await visit(tester, '/tool/divide?numerator=6');
+    expect(sheet, findsNothing);
+    await visit(tester, '/tabs');
+    expect(sheet, findsOneWidget);
+    expect(locationOf(tester), startsWith('/tool/divide'));
+    await _tap(tester, find.byKey(const ValueKey('tabs.new')));
+    expect(sheet, findsNothing);
+  });
+
+  // Beim Start mit `/tabs` ist das Sheet offen, bevor die gespeicherte Sprache
+  // geladen ist.
+  testWidgets('offenes Tabs-Sheet folgt der Sprache', (tester) async {
+    await pumpApp(tester);
+    await visit(tester, '/tabs');
+    expect(find.text('Close all'), findsOneWidget);
+    final sheet = tester.element(find.byKey(const ValueKey('tabs.sheet')));
+    AppScope.of(sheet).onLocaleChanged('de');
+    await tester.pumpAndSettle();
+    expect(find.text('Alle schließen'), findsOneWidget);
   });
 
   testWidgets('neue Adresse schließt Verlauf und Sheets', (tester) async {

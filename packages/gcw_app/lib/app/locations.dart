@@ -18,6 +18,9 @@ abstract final class AppLocations {
   static const settings = '/settings';
   static const clipboard = '/clipboard';
   static const about = '/about';
+
+  /// Öffnet das Tabs-Sheet; eine eigene Seite gibt es nicht (NAV-020).
+  static const tabs = '/tabs';
   static const notFound = '/404';
 
   static const _pages = {
@@ -27,6 +30,7 @@ abstract final class AppLocations {
     'settings',
     'clipboard',
     'about',
+    'tabs',
     'welcome',
     '404',
   };
