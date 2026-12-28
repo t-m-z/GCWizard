@@ -30,14 +30,46 @@ void main() {
         ])
       },
       {
+        'number': '96385074', // EAN-8
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '12345670', // EAN-8, check digit 0
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '4006381333931', // EAN-13
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '5901234123457', // EAN-13
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '4012345000092', // EAN-13
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '4006381333900', // EAN-13, check digit 0
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '12345678901231', // GTIN-14
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
+        'number': '123456789012345675', // SSCC
+        'expectedOutput': CheckDigitOutput(true, '', [''])
+      },
+      {
         'number': '12345677',
-        'expectedOutput': CheckDigitOutput(false, '12345678', [
+        'expectedOutput': CheckDigitOutput(false, '12345670', [
           '22345677',
-          '19345677',
+          '15345677',
           '12445677',
-          '12315677',
+          '12375677',
           '12346677',
-          '12345377',
+          '12345977',
           '12345687',
         ])
       },
@@ -65,7 +97,19 @@ void main() {
       },
       {
         'number': '1234567',
-        'expectedOutput': '12345678'
+        'expectedOutput': '12345670'
+      },
+      {
+        'number': '9638507',
+        'expectedOutput': '96385074'
+      },
+      {
+        'number': '1234567890123',
+        'expectedOutput': '12345678901231'
+      },
+      {
+        'number': '12345678901234567',
+        'expectedOutput': '123456789012345675'
       },
     ];
 
@@ -80,17 +124,20 @@ void main() {
   group("ean.calculateNumber", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'number': '', 'expectedOutput': ['checkdigits_invalid_length']},
-      {'number': '1234567?', 'expectedOutput': ['12345678']},
+      {'number': '1234567?', 'expectedOutput': [
+        '12345670',
+      ]},
       {'number': '?234567?', 'expectedOutput': [
-        '02345679',
-        '12345678',
+        '02345673',
+        '12345670',
         '22345677',
-        '32345676',
-        '42345675',
-        '52345674',
-        '62345673',
+        '32345674',
+        '42345671',
+        '52345678',
+        '62345675',
         '72345672',
-        '82345671',
+        '82345679',
+        '92345676',
       ]},
     ];
 

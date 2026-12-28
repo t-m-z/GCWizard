@@ -215,10 +215,13 @@ List<String> _CalculateGlitch(String number, Function f) {
   String testLeft = '';
   String testRight = '';
   int startIndex = 1;
+  int endIndex = number.length - 1;
   if (f == _checkIBAN) {
-    startIndex = 4;
+    // the check digits are the third and fourth character, everything behind them can be wrong
+    startIndex = 5;
+    endIndex = number.length;
   }
-  for (int index = startIndex; index < number.length; index++) {
+  for (int index = startIndex; index <= endIndex; index++) {
     testLeft = number.substring(0, index - 1);
     testRight = number.substring(index);
     if ((f == _checkEURO) && (index == 1 || index == 2)) {

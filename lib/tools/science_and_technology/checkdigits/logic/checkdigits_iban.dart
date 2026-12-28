@@ -1122,7 +1122,10 @@ CheckDigitOutput _CheckIBANNumber(String number) {
         return CheckDigitOutput(true, '', ['']);
       } else {
         return CheckDigitOutput(
-            false, _CalculateCheckDigitAndNumber(number, _CalculateIBANNumber), _CalculateGlitch(number, _checkIBAN));
+            false,
+            // remove the wrong check digits before calculating the correct ones
+            _CalculateIBANNumber(number.substring(0, 2) + number.substring(4)),
+            _CalculateGlitch(number, _checkIBAN));
       }
     }
   }

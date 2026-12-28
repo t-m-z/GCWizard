@@ -37,7 +37,15 @@ String _CalculateISBNNumber(String number) {
 
 List<String> _CalculateISBNDigits(String number) {
   number = number.toUpperCase();
-  if (number.length == 10 || number.length == 13) {
+  if (number.length == 10) {
+    // the check digit can be X, so search for the first nine digits and append the check digit
+    var checkDigit = number[9];
+    bool matches(String digits) => checkDigit == '?' || checkDigit == _calculateISBNCheckDigit(digits);
+    return _CalculateDigitsOnlyNumbers(number.substring(0, 9), matches)
+        .map((digits) => digits + _calculateISBNCheckDigit(digits))
+        .toList();
+  }
+  if (number.length == 13) {
     return _CalculateDigits(number, _checkISBN);
   } else {
     return ['checkdigits_invalid_length'];
@@ -56,7 +64,7 @@ bool _checkISBN(String number) {
 String _calculateISBNCheckDigit(String number) {
   if (number.length == 9) {
     int sum = 0;
-    for (int i = 1; i < 9; i++) {
+    for (int i = 0; i < 9; i++) {
       sum = sum + (i + 1) * int.parse(number[i]);
     }
     sum = sum % 11;
