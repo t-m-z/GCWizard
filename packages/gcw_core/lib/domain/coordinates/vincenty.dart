@@ -25,9 +25,9 @@ library;
 
 import 'dart:math';
 
-import 'coordinate.dart';
+import '../../src/coordinate.dart';
 import 'distance_bearing.dart';
-import 'ellipsoid.dart';
+import '../../src/ellipsoid.dart';
 
 DistanceBearing vincentyInverse(
   Coordinate from,

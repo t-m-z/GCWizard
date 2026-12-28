@@ -12,6 +12,7 @@ library;
 // Verträge
 export 'src/fields.dart';
 export 'src/files.dart';
+export 'src/map_scene.dart';
 export 'src/navigation.dart';
 export 'src/output.dart';
 export 'src/qr.dart';

@@ -34,7 +34,7 @@ class FrameData extends ChangeNotifier {
   /// „Zuletzt gesucht“, neuester Begriff zuerst.
   List<String> searches = const [];
   late final _searches = RecentSearches(_services.storage);
-  String coordinateFormat = coordinateFormats.first.key;
+  String coordinateFormat = catalogs.defaultFormat!.key;
   RetentionSettings retention = const RetentionSettings();
   bool _disposed = false;
 

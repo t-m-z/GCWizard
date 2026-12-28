@@ -114,6 +114,7 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     field: c.field,
     form: c.form,
     locale: c.locale,
+    clipboard: c.clipboard,
     errorText: c.errorText,
   ),
   UnitFieldKind() => _dropdown(c, [

@@ -12,6 +12,7 @@ import 'tokens.dart';
 
 import 'l10n.dart';
 import 'services.dart' show FileSaver;
+import 'ui_kit/gcw_coordinate_format_choice.dart';
 import 'ui_kit/gcw_painter.dart';
 import 'ui_kit/gcw_result.dart';
 
@@ -31,7 +32,7 @@ String formatToolOutput(ToolOutput output) => switch (output) {
 /// UI (Q1-Prinzip „UI entscheidet über Darstellung“).
 String formatNumber(num value) => displayNumber(value);
 
-class GcwResultView extends StatelessWidget {
+class GcwResultView extends StatefulWidget {
   const GcwResultView({
     super.key,
     required this.locale,
@@ -39,6 +40,8 @@ class GcwResultView extends StatelessWidget {
     this.error,
     required this.clipboard,
     required this.saveFile,
+    this.coordinateFormat,
+    this.onOpenMap,
   });
 
   final String locale;
@@ -51,10 +54,26 @@ class GcwResultView extends StatelessWidget {
   /// Für den Speichern-Knopf von Dateien und Bildern (OUT-011).
   final FileSaver saveFile;
 
+  /// Format für Koordinaten, bis der Nutzer hier ein anderes wählt (UI-219).
+  final String? coordinateFormat;
+
+  /// Ohne ihn bleibt „In Karte öffnen“ deaktiviert.
+  final ValueChanged<MapScene>? onOpenMap;
+
+  @override
+  State<GcwResultView> createState() => _GcwResultViewState();
+}
+
+class _GcwResultViewState extends State<GcwResultView> {
+  /// Am Ergebnis gewähltes Ausgabeformat; es bleibt für weitere Läufe.
+  CoordinateFormatInfo? _format;
+  String? _subtype;
+
   @override
   Widget build(BuildContext context) {
-    if (error != null) {
-      final message = errorMessage(locale, error!);
+    final locale = widget.locale;
+    if (widget.error != null) {
+      final message = errorMessage(locale, widget.error!);
       return Card(
         color: Theme.of(context).colorScheme.errorContainer,
         child: Padding(
@@ -78,7 +97,7 @@ class GcwResultView extends StatelessWidget {
       );
     }
 
-    if (output == null) {
+    if (widget.output == null) {
       return Card(
         child: Padding(
           padding: const EdgeInsets.all(GcwMetrics.space16),
@@ -88,67 +107,116 @@ class GcwResultView extends StatelessWidget {
     }
 
     // Ausgabe des Kerns → Abschnitte von `GcwResult` (Daten → Darstellung).
-    final sections = _sections(output!).toList();
+    final sections = _sections(widget.output!).toList();
     return GcwResult.sections(
       sections: sections,
       // Mehrere Abschnitte tragen eigene Labels; ein Kartentitel „Ergebnis“
       // darüber wäre doppelt. Ein einzelner Abschnitt zeigt seinen Titel.
       title: sections.length > 1 ? '' : sections.first.label,
       locale: locale,
-      clipboard: clipboard,
-      saveFile: saveFile,
+      clipboard: widget.clipboard,
+      saveFile: widget.saveFile,
       monospace: true, // Ergebnisse in Festbreite (THM-40)
     );
   }
 
   /// Ein Abschnitt je Ausgabe; Tabellen behalten ihre Zeilen, die Spaltenköpfe
   /// werden hier übersetzt (der Kern liefert Textschlüssel).
-  Iterable<GcwResultSection> _sections(ToolOutput output, [String? label]) =>
-      switch (output) {
-        SectionsOutput(:final sections) => [
-          for (final s in sections)
-            ..._sections(s.output, tr(locale, s.labelKey)),
-        ],
-        TableOutput(:final columnKeys, :final rows) => [
-          GcwResultSection(
-            label: label ?? tr(locale, 'result'),
-            columns: [for (final key in columnKeys) tr(locale, key)],
-            rows: rows,
+  Iterable<GcwResultSection> _sections(ToolOutput output, [String? label]) {
+    final locale = widget.locale;
+    return switch (output) {
+      SectionsOutput(:final sections) => [
+        for (final s in sections)
+          ..._sections(s.output, tr(locale, s.labelKey)),
+      ],
+      TableOutput(:final columnKeys, :final rows) => [
+        GcwResultSection(
+          label: label ?? tr(locale, 'result'),
+          columns: [for (final key in columnKeys) tr(locale, key)],
+          rows: rows,
+        ),
+      ],
+      // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf
+      // (`copy == null`, OUT-006, A-33).
+      BinaryOutput(:final bytes) => [
+        GcwResultSection(
+          label: label ?? tr(locale, 'result'),
+          text: output.display,
+          image: output.isImage ? bytes : null,
+          file: () async => output.toFile(),
+          copyable: false,
+        ),
+      ],
+      SceneOutput(:final scenes, :final name) => [
+        GcwResultSection(
+          label: label ?? tr(locale, 'result'),
+          text: output.display,
+          scenes: scenes,
+          copyable: false,
+          file: () async => FileValue(
+            '$name.png',
+            await scenesToPng(scenes),
+            mime: 'image/png',
           ),
-        ],
-        // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf
-        // (`copy == null`, OUT-006, A-33).
-        BinaryOutput(:final bytes) => [
-          GcwResultSection(
-            label: label ?? tr(locale, 'result'),
-            text: output.display,
-            image: output.isImage ? bytes : null,
-            file: () async => output.toFile(),
-            copyable: false,
+        ),
+      ],
+      CoordinateOutput(:final coordinate) => [
+        _coordinateSection(coordinate, label ?? tr(locale, 'result')),
+      ],
+      MapOutput(:final scene) => [
+        GcwResultSection(
+          label: label ?? tr(locale, 'result.map'),
+          text: '',
+          copyable: false,
+          footer: OutlinedButton.icon(
+            key: const ValueKey('result.map'),
+            onPressed: switch (widget.onOpenMap) {
+              final open? => () => open(scene),
+              null => null,
+            },
+            icon: const Icon(Icons.map_outlined),
+            label: Text(tr(locale, 'map.open')),
           ),
-        ],
-        SceneOutput(:final scenes, :final name) => [
-          GcwResultSection(
-            label: label ?? tr(locale, 'result'),
-            text: output.display,
-            scenes: scenes,
-            copyable: false,
-            file: () async => FileValue(
-              '$name.png',
-              await scenesToPng(scenes),
-              mime: 'image/png',
-            ),
-          ),
-        ],
-        // Anzeige = `display`, Kopierknopf = exakter `copy` (OUT-003).
-        // `CustomOutput`: eigene Ausgabe-View kommt mit Schritt 5 (ADR-0047);
-        // bis dahin der Text.
-        TextOutput() || NumberOutput() || CustomOutput() => [
-          GcwResultSection(
-            label: label ?? tr(locale, 'result'),
-            text: output.display,
-            copy: output.copy,
-          ),
-        ],
-      };
+        ),
+      ],
+      // Anzeige = `display`, Kopierknopf = exakter `copy` (OUT-003).
+      // `CustomOutput`: eigene Ausgabe-View kommt mit Schritt 5 (ADR-0047);
+      // bis dahin der Text.
+      TextOutput() || NumberOutput() || CustomOutput() => [
+        GcwResultSection(
+          label: label ?? tr(locale, 'result'),
+          text: output.display,
+          copy: output.copy,
+        ),
+      ],
+    };
+  }
+
+  /// Koordinate im gewählten Format, darunter die Formatwahl. Kopiert wird sie
+  /// in einer Zeile, wie in der alten App.
+  GcwResultSection _coordinateSection(Coordinate coordinate, String label) {
+    final locale = widget.locale;
+    final format =
+        _format ??
+        coordinateFormatByKey(widget.coordinateFormat ?? '') ??
+        catalogs.defaultFormat!;
+    final options = format.options(_format == null ? null : _subtype);
+    final text = format.format(coordinate, options);
+    return GcwResultSection(
+      label: label,
+      text: text,
+      copy: text.replaceAll('\n', ' '),
+      footer: GcwCoordinateFormatChoice(
+        locale: locale,
+        label: tr(locale, 'coord.output_format'),
+        format: format,
+        subtype: options.subtype,
+        keyPrefix: 'result',
+        onChanged: (format, subtype) => setState(() {
+          _format = format;
+          _subtype = subtype;
+        }),
+      ),
+    );
+  }
 }

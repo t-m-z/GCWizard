@@ -11,31 +11,78 @@
 library;
 
 import 'coords_types.dart';
+import 'result.dart';
 
 // Typen bleiben über `gcw_core.dart` erreichbar; hier nur weiterreichen.
 export 'coords_types.dart';
 
+/// Wert eines Koordinatenfeldes: der Text und wie er zu lesen ist.
+final class CoordinateValue {
+  final String fieldId;
+  final CoordinateFormatInfo format;
+  final CoordinateOptions options;
+  final String text;
+  const CoordinateValue(this.fieldId, this.format, this.options, this.text);
+
+  /// Die Koordinate oder ein Fehler an genau diesem Feld.
+  Result<Coordinate> read() {
+    final parsed = parseCoordinate(format, text.trim(), options);
+    return parsed != null
+        ? Ok(parsed)
+        : Err(
+            AppException(
+              'error_coordinate_invalid',
+              fields: {'field': fieldId},
+            ),
+          );
+  }
+}
+
 /// Versucht die ganze Eingabe; im Präfix-Modus auch immer kürzere Anfänge.
-(double, double)? parseCoordinate(CoordinateFormatInfo format, String input) {
-  final whole = format.parse(input);
+Coordinate? parseCoordinate(
+  CoordinateFormatInfo format,
+  String input, [
+  CoordinateOptions? options,
+]) {
+  options ??= format.options();
+  final whole = format.parse(input, options, whole: true);
   if (whole != null || format.parseMode == CoordinateParseMode.whole) {
     return whole;
   }
-  final tokens = _tokens(input);
+  final tokens = coordinateTokens(input);
   for (var length = tokens.length - 1; length > 0; length--) {
-    final parsed = format.parse(tokens.take(length).join(' '));
+    final parsed = format.parse(
+      tokens.take(length).join(' '),
+      options,
+      whole: true,
+    );
     if (parsed != null) return parsed;
   }
   return null;
 }
 
-List<String> _tokens(String input) => input
-    .replaceAll('°', ' ')
-    .replaceAll('′', ' ')
-    .replaceAll('″', ' ')
-    .replaceAll("'", ' ')
-    .replaceAll('"', ' ')
-    .replaceAll(',', ' ')
-    .split(RegExp(r'\s+'))
-    .where((part) => part.isNotEmpty)
-    .toList();
+/// Ein Treffer der Formaterkennung.
+typedef RecognizedCoordinate = ({
+  CoordinateFormatInfo format,
+  Coordinate coordinate,
+});
+
+/// Formate, die [text] lesen können, in der Reihenfolge von [formats]
+/// (EXT-012, COMP-004). Von den Gradschreibweisen zählt nur der erste Treffer:
+/// Sie überschneiden sich, `52 12 20 12` sind Grad und Minuten.
+List<RecognizedCoordinate> recognizeCoordinates(
+  List<CoordinateFormatInfo> formats,
+  String text,
+) {
+  final found = <RecognizedCoordinate>[];
+  var degrees = false;
+  for (final format in formats) {
+    final prefix = format.parseMode == CoordinateParseMode.prefix;
+    if (prefix && degrees) continue;
+    final coordinate = format.parse(text, format.options(), whole: !prefix);
+    if (coordinate == null) continue;
+    degrees |= prefix;
+    found.add((format: format, coordinate: coordinate));
+  }
+  return found;
+}

@@ -100,6 +100,16 @@ abstract final class GcwMetrics {
   static const double partMinWidth = 96, partMinWidthText = 120;
 }
 
+/// Farben auf der Karte, wie in der alten App. Die Kacheln sind immer hell,
+/// darum gelten sie in beiden Themes.
+abstract final class GcwMapColors {
+  static const Color input = Color(0xFF000000);
+  static const Color result = Color(0xFF068C00);
+  static const Color line = Color(0xFFF44336);
+  static const Color outline = Color(0xFFFFFFFF);
+  static const Color text = Color(0xFF26282F);
+}
+
 /// Schriftfamilien (THM-42/43). Fallback deckt Unicode-Zeichen ab.
 const String kUiFont = 'NotoSans';
 const String kMonoFont = 'CourierPrime';

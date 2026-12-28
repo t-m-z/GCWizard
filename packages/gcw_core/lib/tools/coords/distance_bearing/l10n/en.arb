@@ -1,0 +1,14 @@
+{
+  "tool.distance_bearing": "Distance and Bearing",
+  "distance_bearing.a": "Coordinate A (From)",
+  "distance_bearing.b": "Coordinate B (To)",
+  "distance_bearing.unit": "Unit of output distance",
+  "distance_bearing.distance": "Distance",
+  "distance_bearing.bearing_ab": "Bearing from A to B",
+  "distance_bearing.bearing_ba": "Bearing from B to A",
+  "distance_bearing.keywords": "angles bearings distances directions coordinates",
+  "member.distance_bearing_geodetic": "Shortest line (geodesic)",
+  "member.distance_bearing_rhumbline": "Constant bearing (rhumb line)",
+  "distance_bearing.geodetic.keywords": "geodetics orthodromes",
+  "distance_bearing.rhumbline.keywords": "rhumblines loxodromes rhumbs"
+}

@@ -38,6 +38,7 @@ import 'app_scope.dart';
 import 'fields/field_renderer.dart';
 import 'history.dart';
 import 'l10n.dart';
+import 'ui_kit/gcw_map.dart';
 import 'licenses_sheet.dart';
 import 'member_list.dart';
 import 'run_area.dart';
@@ -414,6 +415,15 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         locale: locale,
                         clipboard: widget.services.clipboard,
                         saveFile: widget.services.saveFile,
+                        coordinateFormat: widget.defaultCoordinateFormat,
+                        onOpenMap: (scene) => showMapDialog(
+                          context,
+                          scene: scene,
+                          locale: locale,
+                          surface: widget.services.mapSurface,
+                          openUrl: widget.services.openUrl,
+                          format: widget.defaultCoordinateFormat,
+                        ),
                         outputBuilder: _customOutput(context),
                         actions: [
                           for (final action in _openActions)

@@ -21,7 +21,7 @@
 library;
 
 import 'alphabets.dart';
-import 'coords_types.dart';
+import 'coords.dart';
 import 'files.dart';
 import 'result.dart';
 import 'units.dart';
@@ -42,6 +42,12 @@ final class Catalogs {
     this.unitCategories = const [],
     this.alphabets = const [],
   });
+
+  /// Standard ohne Wahl des Nutzers: Grad und Dezimalminuten wie in der alten
+  /// App. Die Reihenfolge der Liste ist die der Erkennung (EXT-012), darum
+  /// taugt ihr erster Eintrag nicht als Standard.
+  CoordinateFormatInfo? get defaultFormat =>
+      formatByKey('coords_dmm') ?? coordinateFormats.firstOrNull;
 
   CoordinateFormatInfo? formatByKey(String key) {
     for (final format in coordinateFormats) {
@@ -193,6 +199,28 @@ const String modeKey = 'mode';
 const String formatKey = 'format';
 const String subtypeKey = 'subtype';
 
+/// Schlüssel für Format und Untertyp eines Koordinatenfeldes. Das erste Feld
+/// nimmt `format` und `subtype` (TOOL-041). Jedes weitere hat ein eigenes
+/// Format (UI-158) unter `<feld>.format` und `<feld>.subtype`.
+({String format, String subtype}) coordinateKeys(
+  List<FieldSpec> fields,
+  FieldSpec field,
+) {
+  final first = fields.firstWhere((f) => f.kind is CoordinateFieldKind);
+  return first.id == field.id
+      ? (format: formatKey, subtype: subtypeKey)
+      : (format: '${field.id}.$formatKey', subtype: '${field.id}.$subtypeKey');
+}
+
+/// Alle Format- und Untertyp-Schlüssel der Koordinatenfelder.
+Set<String> allCoordinateKeys(List<FieldSpec> fields) => {
+  for (final field in fields)
+    if (field.kind is CoordinateFieldKind) ...[
+      coordinateKeys(fields, field).format,
+      coordinateKeys(fields, field).subtype,
+    ],
+};
+
 /// Geprüfte, typisierte Eingabewerte. Nur der Kern erzeugt sie (`validate`).
 ///
 /// Die Getter casten ohne erneute Prüfung, weil `validate` den Typ schon
@@ -219,12 +247,14 @@ final class FieldValues {
   /// `encode` oder `decode` (nur bei Codec-Tools).
   String get mode => _values[modeKey]! as String;
 
-  /// Koordinatenformat-Schlüssel und Untertyp (nur bei Koordinatenfeldern).
-  String get format => _values[formatKey]! as String;
-  String? get subtype => _values[subtypeKey] as String?;
+  /// Koordinatenfeld mit seinem Format und Untertyp.
+  CoordinateValue coordinate(String id) => _values[id]! as CoordinateValue;
 
   /// Kopie der Werte, z. B. für Verlauf und Tabs.
-  Map<String, Object?> toMap() => Map.of(_values);
+  Map<String, Object?> toMap() => {
+    for (final MapEntry(:key, :value) in _values.entries)
+      key: value is CoordinateValue ? value.text : value,
+  };
 }
 
 /// Prüft Rohwerte gegen die Feldbeschreibungen (TOOL-039/041).
@@ -240,12 +270,11 @@ Result<FieldValues> validateValues(
   bool codec = false,
   Catalogs catalogs = const Catalogs(),
 }) {
-  final hasCoordinate = fields.any((f) => f.kind is CoordinateFieldKind);
   final accepted = {
     for (final field in fields) field.id,
     if (members != null) memberKey,
     if (codec) modeKey,
-    if (hasCoordinate) ...[formatKey, subtypeKey],
+    ...allCoordinateKeys(fields),
   };
   for (final key in raw.keys) {
     if (!accepted.contains(key)) return _error('error_field_unknown', key);
@@ -270,32 +299,23 @@ Result<FieldValues> validateValues(
     out[modeKey] = mode;
   }
 
-  if (hasCoordinate) {
-    final formats = catalogs.coordinateFormats;
-    final format =
-        raw[formatKey] ?? (formats.isEmpty ? null : formats.first.key);
-    final info = format is String ? catalogs.formatByKey(format) : null;
-    if (info == null) return _error('error_coordinate_format', formatKey);
-    out[formatKey] = format;
-    // Untertyp nur, wenn das Format welche hat; sonst ist er ein Fehler.
-    // Fehlt er, gilt sichtbar der erste Untertyp des Formats (wie `format`).
-    final subtypes = info.subtypes;
-    final subtype =
-        raw[subtypeKey] ?? (subtypes.isEmpty ? null : subtypes.first);
-    if (subtype != null && subtype is! String) {
-      return _error('error_field_type', subtypeKey);
-    }
-    if (subtype != null && !subtypes.contains(subtype)) {
-      return _error('error_choice_unknown', subtypeKey, value: subtype);
-    }
-    out[subtypeKey] = subtype;
-  }
-
   for (final field in fields) {
     final value = raw.containsKey(field.id)
         ? raw[field.id]
         : field.defaultValue;
     if (value == null) return _error('error_field_missing', field.id);
+    if (field.kind is CoordinateFieldKind) {
+      final checked = _checkCoordinate(
+        field,
+        coordinateKeys(fields, field),
+        value,
+        raw,
+        catalogs,
+        out,
+      );
+      if (checked case Err(:final error)) return Err(error);
+      continue;
+    }
     // `out` statt `raw`: So sieht ein Einheitenfeld die schon geprüfte (oder
     // per Startwert gesetzte) Kategorie aus einem früheren Feld.
     final checked = _check(field, value, out, catalogs);
@@ -303,6 +323,36 @@ Result<FieldValues> validateValues(
     out[field.id] = (checked as Ok<Object>).value;
   }
   return Ok(FieldValues._(out));
+}
+
+/// Prüft ein Koordinatenfeld samt Format und Untertyp und legt alle drei in
+/// [out] ab. Fehlt das Format, gilt der Standard der Formatliste; fehlt der
+/// Untertyp, der erste des Formats.
+Result<void> _checkCoordinate(
+  FieldSpec field,
+  ({String format, String subtype}) keys,
+  Object value,
+  Map<String, Object?> raw,
+  Catalogs catalogs,
+  Map<String, Object?> out,
+) {
+  if (value is! String) return _error('error_field_type', field.id);
+  final key = raw[keys.format] ?? catalogs.defaultFormat?.key;
+  final format = key is String ? catalogs.formatByKey(key) : null;
+  if (format == null) return _error('error_coordinate_format', keys.format);
+  // Untertyp nur, wenn das Format welche hat; sonst ist er ein Fehler.
+  final subtype = raw[keys.subtype];
+  if (subtype != null && subtype is! String) {
+    return _error('error_field_type', keys.subtype);
+  }
+  if (subtype != null && !format.subtypes.any((s) => s.key == subtype)) {
+    return _error('error_choice_unknown', keys.subtype, value: subtype);
+  }
+  final options = format.options(subtype as String?);
+  out[keys.format] = format.key;
+  out[keys.subtype] = options.subtype;
+  out[field.id] = CoordinateValue(field.id, format, options, value);
+  return const Ok(null);
 }
 
 /// Prüft einen Wert gegen seine Feldart. Liefert den (ggf. umgewandelten) Wert.
@@ -314,7 +364,9 @@ Result<Object> _check(
 ) {
   final id = field.id;
   switch (field.kind) {
-    case TextFieldKind() || CoordinateFieldKind():
+    case CoordinateFieldKind():
+      throw StateError('geprüft in _checkCoordinate');
+    case TextFieldKind():
       return value is String ? Ok(value) : _error('error_field_type', id);
     case IntegerFieldKind(:final min, :final max):
       if (value is! num) return _error('error_field_type', id);

@@ -265,5 +265,16 @@
   "file_save_failed": "The file could not be saved.",
   "error_file_gone": "The file is no longer available. Please choose it again.",
   "error_file_type": "This file type is not accepted here.",
-  "error_file_too_large": "The file is too large."
+  "error_file_too_large": "The file is too large.",
+  "result.map": "Map",
+  "map.open": "Open in map",
+  "map.close": "Close map",
+  "map.attribution": "© OpenStreetMap contributors",
+  "map.zoom_in": "Zoom in",
+  "map.zoom_out": "Zoom out",
+  "map.fit": "Show all",
+  "coord.paste": "Paste coordinate",
+  "coord.paste_none": "There is no coordinate in the clipboard.",
+  "coord.paste_choose": "Choose a format",
+  "coord.output_format": "Output format"
 }

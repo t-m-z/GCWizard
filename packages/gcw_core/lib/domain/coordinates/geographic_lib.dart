@@ -1,16 +1,20 @@
-/// Geodäten auf dem Ellipsoid nach Charles Karney (GeographicLib, MIT/X11).
+/// Geodäten und Loxodromen auf dem Ellipsoid nach Charles Karney (GeographicLib, MIT/X11).
 ///
 /// Übernommene Dart-Portierung der alten App. Sie enthält nur die Teile, die
-/// migrierte Tools brauchen; Loxodrome, Flächen und Schnittpunkte kommen mit
-/// ihren Tools dazu. Die Dateien unter `geographic_lib/` folgen der Vorlage in
-/// Java und behalten deren Namen und Aufbau.
+/// migrierte Tools brauchen; Flächen und Schnittpunkte kommen mit ihren Tools
+/// dazu. Die Dateien unter `geographic_lib/` folgen der Vorlage in
+/// Java und C++ und behalten deren Namen und Aufbau.
 library;
 
 import 'dart:math';
 
-import 'coordinate.dart';
-import 'ellipsoid.dart';
+import '../../src/coordinate.dart';
+import '../../src/ellipsoid.dart';
 
+part 'geographic_lib/aux_angle.dart';
+part 'geographic_lib/aux_latitude.dart';
+part 'geographic_lib/d_aux_latitude.dart';
+part 'geographic_lib/elliptic_function.dart';
 part 'geographic_lib/geo_math.dart';
 part 'geographic_lib/geodesic.dart';
 part 'geographic_lib/geodesic_data.dart';
@@ -18,6 +22,7 @@ part 'geographic_lib/geodesic_line.dart';
 part 'geographic_lib/geodesic_mask.dart';
 part 'geographic_lib/math.dart';
 part 'geographic_lib/pair.dart';
+part 'geographic_lib/rhumb.dart';
 
 GeodesicData geodeticInverse(
   Coordinate coords1,
@@ -44,6 +49,26 @@ GeodesicData geodeticDirect(
     ellipsoid.f,
   ).direct(coord.latitude, coord.longitude, bearing, arcmode, distance);
 }
+
+({double s12, double azi12}) rhumbInverse(
+  Coordinate from,
+  Coordinate to,
+  Ellipsoid ellipsoid,
+) => _Rhumb(
+  ellipsoid.a,
+  ellipsoid.f,
+).inverse(from.latitude, from.longitude, to.latitude, to.longitude);
+
+/// `lon2` ist `NaN`, wenn die Loxodrome über einen Pol hinausführt.
+({double lat2, double lon2}) rhumbDirect(
+  Coordinate from,
+  double bearing,
+  double distance,
+  Ellipsoid ellipsoid,
+) => _Rhumb(
+  ellipsoid.a,
+  ellipsoid.f,
+).direct(from.latitude, from.longitude, bearing, distance);
 
 /// Maschinengenauigkeit für `double` (2^-52).
 const double _practicalEpsilon = 2.220446049250313e-16;

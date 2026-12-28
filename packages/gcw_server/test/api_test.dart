@@ -329,6 +329,8 @@ void main() {
       ['custom'],
       ['binary'],
       ['scenes'],
+      ['coordinate'],
+      ['map'],
     ]);
   });
 

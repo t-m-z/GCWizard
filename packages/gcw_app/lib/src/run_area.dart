@@ -42,6 +42,8 @@ class GcwRunArea extends StatefulWidget {
     required this.locale,
     required this.clipboard,
     required this.saveFile,
+    this.coordinateFormat,
+    this.onOpenMap,
     this.outputBuilder,
     this.actions = const [],
   });
@@ -77,6 +79,12 @@ class GcwRunArea extends StatefulWidget {
 
   /// Für den Speichern-Knopf des Ergebnisses.
   final FileSaver saveFile;
+
+  /// Standardformat des Nutzers für Koordinaten im Ergebnis.
+  final String? coordinateFormat;
+
+  /// Öffnet eine Karte des Ergebnisses.
+  final ValueChanged<MapScene>? onOpenMap;
 
   @override
   State<GcwRunArea> createState() => _GcwRunAreaState();
@@ -152,6 +160,8 @@ class _GcwRunAreaState extends State<GcwRunArea> {
           error: shownError,
           clipboard: widget.clipboard,
           saveFile: widget.saveFile,
+          coordinateFormat: widget.coordinateFormat,
+          onOpenMap: widget.onOpenMap,
         );
     if (showStale && (shownOutput != null || shownError != null)) {
       // Abgedimmt, aber lesbar und kopierbar (Kontrast bleibt über 3:1).

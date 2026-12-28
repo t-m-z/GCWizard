@@ -187,10 +187,7 @@ final class ToolDefinition {
       for (final field in fields) field.id,
       if (body is FamilyBody) memberKey,
       if (codec) modeKey,
-      if (fields.any((f) => f.kind is CoordinateFieldKind)) ...[
-        formatKey,
-        subtypeKey,
-      ],
+      ...allCoordinateKeys(fields),
     };
   }
 }

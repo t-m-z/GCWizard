@@ -6,8 +6,8 @@ library;
 import 'dart:collection';
 import 'dart:math';
 
-import 'coordinate.dart';
-import 'ellipsoid.dart';
+import '../../src/coordinate.dart';
+import '../../src/ellipsoid.dart';
 import 'vincenty.dart';
 
 class Interval {

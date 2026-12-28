@@ -13,6 +13,8 @@ import 'package:gcw_core/gcw_core.dart' as core;
 import 'package:gcw_core/gcw_core.dart';
 
 import '../platform/files.dart' as platform;
+import '../platform/map/flutter_map_surface.dart';
+import '../platform/map/map_surface.dart';
 import '../platform/open_url.dart' as platform;
 import 'favorites.dart';
 import 'file_picker_port.dart';
@@ -57,6 +59,9 @@ final class AppServices {
   final UrlOpener openUrl;
   final FileSaver saveFile;
 
+  /// Zeichnet Karten (ADR-0013).
+  final MapSurface mapSurface;
+
   /// Metadaten für Liste, Suche und Gruppen; lädt keine Tool-Module.
   final List<ToolDefinition> tools;
 
@@ -74,6 +79,7 @@ final class AppServices {
     required this.loadTool,
     required this.openUrl,
     required this.saveFile,
+    required this.mapSurface,
     FavoritesStore? favorites,
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
@@ -97,6 +103,7 @@ final class AppServices {
       loadTool: core.loadTool,
       openUrl: platform.openUrl,
       saveFile: platform.saveFile,
+      mapSurface: const FlutterMapSurface(),
       filePicker: const platform.PlatformFilePicker(),
     );
   }
