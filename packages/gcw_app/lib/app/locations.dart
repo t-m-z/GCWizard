@@ -40,8 +40,14 @@ String? startLocationOf(Uri start) =>
 ///
 /// - alte ID (`/tool/rot13`) und Altform ohne `/tool` (`/rot13`) → heutige ID,
 ///   die Eingaben bleiben erhalten;
-/// - alles Unbekannte → `/404`.
+/// - alles Unbekannte → `/404`;
+/// - eine vollständige Adresse, wie Android sie bei App Links übergibt
+///   (`https://gcwizard.net/tool/…`) → nur Pfad und Eingaben.
 String? redirectOf(List<ToolDefinition> tools, Uri uri) {
+  if (uri.hasAuthority) {
+    final local = Uri(path: uri.path, query: uri.hasQuery ? uri.query : null);
+    return redirectOf(tools, local) ?? '$local';
+  }
   final path = uri.pathSegments.where((s) => s.isNotEmpty).toList();
   switch (path) {
     case []:
