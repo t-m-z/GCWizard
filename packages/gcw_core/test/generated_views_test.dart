@@ -119,6 +119,15 @@ void main() {
       expect(imports.every((i) => i.contains(' deferred as ')), isTrue);
     });
 
+    test('Symboltabelle: Ordner heißt wie die Tabelle, ID mit Vorsatz', () {
+      final text = renderCustomViews(
+        parseAppToolFiles(['symbol_tables/runes/painter.dart']),
+      );
+      expect(text, contains("import '../symbol_tables/runes/painter.dart'"));
+      expect(text, contains("symbolPainterIds = {'symboltables_runes'}"));
+      expect(text, contains("case 'symboltables_runes':"));
+    });
+
     test('Ausgabe ist stabil: Reihenfolge der Eingabe ist egal', () {
       final a = renderCustomViews(
         parseAppToolFiles(['b/y/view.dart', 'a/x/view.dart']),

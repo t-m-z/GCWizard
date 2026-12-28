@@ -185,8 +185,8 @@ symboltables_clocks_3,symboltables_clocks_3,SymbolTable_symboltables_clocks_3,Sy
 symboltables_codescript,symboltables_codescript,SymbolTable_symboltables_codescript,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/codescript
 symboltables_color_add,symboltables_color_add,SymbolTable_symboltables_color_add,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/color_add
 symboltables_color_code,symboltables_color_code,SymbolTable_symboltables_color_code,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/color_code
-symboltables_color_honey,symboltables_color_honey,SymbolTable_symboltables_color_honey,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/color_honey
-symboltables_color_tokki,symboltables_color_tokki,SymbolTable_symboltables_color_tokki,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/color_tokki
+symboltables_color_honey,symboltables_color_honey,SymbolTable_symboltables_color_honey,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/color_honey
+symboltables_color_tokki,symboltables_color_tokki,SymbolTable_symboltables_color_tokki,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/color_tokki
 symboltables_cookewheatstone_1,symboltables_cookewheatstone_1,SymbolTable_symboltables_cookewheatstone_1,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/cookewheatstone_1
 symboltables_cookewheatstone_2,symboltables_cookewheatstone_2,SymbolTable_symboltables_cookewheatstone_2,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/cookewheatstone_2
 symboltables_cookewheatstone_5,symboltables_cookewheatstone_5,SymbolTable_symboltables_cookewheatstone_5,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/cookewheatstone_5
@@ -381,7 +381,7 @@ symboltables_predator,symboltables_predator,SymbolTable_symboltables_predator,Sy
 symboltables_prosyl,symboltables_prosyl,SymbolTable_symboltables_prosyl,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/prosyl
 symboltables_prussian_colors_artillery,symboltables_prussian_colors_artillery,SymbolTable_symboltables_prussian_colors_artillery,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/prussian_colors_artillery
 symboltables_prussian_colors_infantery,symboltables_prussian_colors_infantery,SymbolTable_symboltables_prussian_colors_infantery,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/prussian_colors_infantery
-symboltables_puzzle,symboltables_puzzle,SymbolTable_symboltables_puzzle,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/puzzle
+symboltables_puzzle,symboltables_puzzle,SymbolTable_symboltables_puzzle,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/puzzle
 symboltables_puzzle_2,symboltables_puzzle_2,SymbolTable_symboltables_puzzle_2,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/puzzle_2
 symboltables_qonos,symboltables_qonos,SymbolTable_symboltables_qonos,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/qonos
 symboltables_quadoo,symboltables_quadoo,SymbolTable_symboltables_quadoo,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/quadoo
@@ -425,7 +425,7 @@ symboltables_sprykski,symboltables_sprykski,SymbolTable_symboltables_sprykski,Sy
 symboltables_standardgalacticalphabet,symboltables_standardgalacticalphabet,SymbolTable_symboltables_standardgalacticalphabet,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/standardgalacticalphabet
 symboltables_steinheil,symboltables_steinheil,SymbolTable_symboltables_steinheil,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/steinheil
 symboltables_stenography,symboltables_stenography,SymbolTable_symboltables_stenography,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/stenography
-symboltables_stippelcode,symboltables_stippelcode,SymbolTable_symboltables_stippelcode,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/stippelcode
+symboltables_stippelcode,symboltables_stippelcode,SymbolTable_symboltables_stippelcode,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/stippelcode
 symboltables_suetterlin,symboltables_suetterlin,SymbolTable_symboltables_suetterlin,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/suetterlin
 symboltables_sunuz,symboltables_sunuz,SymbolTable_symboltables_sunuz,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/sunuz
 symboltables_surf,symboltables_surf,SymbolTable_symboltables_surf,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/surf
@@ -438,7 +438,7 @@ symboltables_telegraph_popham,symboltables_telegraph_popham,SymbolTable_symbolta
 symboltables_telegraph_prussia,symboltables_telegraph_prussia,SymbolTable_symboltables_telegraph_prussia,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/telegraph_prussia
 symboltables_telegraph_schmidt,symboltables_telegraph_schmidt,SymbolTable_symboltables_telegraph_schmidt,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/telegraph_schmidt
 symboltables_templers,symboltables_templers,SymbolTable_symboltables_templers,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/templers
-symboltables_tenctonese_cursive,symboltables_tenctonese_cursive,SymbolTable_symboltables_tenctonese_cursive,SymbolTable,SYMBOL_TABLES,symbol_table,,A,open,,,no,,,lib/tools/symbol_tables/_common/assets/tenctonese_cursive
+symboltables_tenctonese_cursive,symboltables_tenctonese_cursive,SymbolTable_symboltables_tenctonese_cursive,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/tenctonese_cursive
 symboltables_tenctonese_printed,symboltables_tenctonese_printed,SymbolTable_symboltables_tenctonese_printed,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/tenctonese_printed
 symboltables_tengwar_beleriand,symboltables_tengwar_beleriand,SymbolTable_symboltables_tengwar_beleriand,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/tengwar_beleriand
 symboltables_tengwar_classic,symboltables_tengwar_classic,SymbolTable_symboltables_tengwar_classic,SymbolTable,SYMBOL_TABLES,symbol_table,,A,migrated,,,no,,,lib/tools/symbol_tables/_common/assets/tengwar_classic

@@ -836,8 +836,13 @@ void main() {
       final problems = appToolProblems(
         files,
         readApp: (p) => sources['gcw_app/lib/tools/$p']!,
+        // Symboltabellen haben keine eigene Definition, nur Daten.
         readDefinition: (c, i) =>
-            sources['gcw_core/lib/tools/$c/$i/definition.dart'],
+            c == 'symbol_tables' &&
+                Directory('${packages.path}/gcw_core/lib/tools/$c/$i/assets')
+                    .existsSync()
+            ? 'SymbolTableBody('
+            : sources['gcw_core/lib/tools/$c/$i/definition.dart'],
       );
       expectNoViolations([
         for (final p in problems) Violation('ARCH-035', 'gcw_app/lib/tools', p),

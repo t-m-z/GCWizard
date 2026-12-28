@@ -6,10 +6,12 @@
 /// Die Tabelle kommt über den Asset-Port; die Haken liefert das Tool
 /// (`HasSymbolHooks`). Eine Tabelle aus einem Bild-ZIP zeigt Bilder
 /// (`symbol_images.dart`), eine aus JSON Code und Namen. Hat das Tool einen Maler
-/// (`painter.dart`, ADR-0051), zeichnet er die Folge zusätzlich als Bild.
+/// (`painter.dart`, ADR-0051), zeichnet er die Folge als Bild; bei einer
+/// Bild-Tabelle schaltet das Feld `special_encryption` ihn ab (TL-53).
 library;
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,6 +50,9 @@ class _SymbolTableViewState extends State<SymbolTableView> {
   /// Maler des Tools (ADR-0051), sobald geladen; sonst nur Text.
   SymbolPainterBuilder? _painter;
 
+  /// Bilder für den Maler, falls er eigene hat; sonst die der Tabelle.
+  Map<String, Uint8List>? _painterImages;
+
   SymbolTableHooks? get _hooks => switch (widget.entry.tool) {
     final HasSymbolHooks h => h.symbolHooks,
     _ => null,
@@ -74,7 +79,22 @@ class _SymbolTableViewState extends State<SymbolTableView> {
   Future<void> _loadPainter() async {
     try {
       final painter = await ensureSymbolPainter(widget.entry.definition);
-      if (mounted && painter != null) setState(() => _painter = painter);
+      if (painter == null) return;
+      final images = painter.ownImages
+          ? readSymbolImages(
+              await widget.assets.loadBytes(
+                widget.body.tablePath.replaceFirst(
+                  RegExp(r'\.zip$'),
+                  '_encryption.zip',
+                ),
+              ),
+            )
+          : null;
+      if (!mounted) return;
+      setState(() {
+        _painter = painter;
+        _painterImages = images;
+      });
     } on Object catch (error, stack) {
       // Ohne Maler bleibt die Textansicht; der Fehler geht an den globalen
       // Abfang (Q1), nicht in die Stille.
@@ -116,6 +136,43 @@ class _SymbolTableViewState extends State<SymbolTableView> {
     controller.text = '${controller.text}${symbol.code}';
   }
 
+  /// Das Blatt des Malers; `null`, wenn es keinen gibt, er abgeschaltet ist
+  /// oder kein Zeichen ein Symbol hat. Unbekannte Zeichen fehlen im Blatt.
+  Widget? _sheet(BuildContext context, SymbolTable table, String text) {
+    final painter = _painter;
+    final switchField = widget.body.fields
+        .where((f) => f.id == specialEncryptionKey)
+        .firstOrNull;
+    if (painter == null || switchField == null) return null;
+    final on = widget.form.picked(switchField.id) ?? switchField.defaultValue;
+    if (on != true) return null;
+    final symbols = [...table.encode(text).nonNulls];
+    final sheet = painter.build(
+      context,
+      SymbolPaintRequest(
+        symbols: symbols,
+        config: widget.body.config,
+        locale: widget.locale,
+        images: _painterImages ?? table.images,
+      ),
+    );
+    if (sheet == null) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Denselben Text liest schon das Blatt vor.
+        ExcludeSemantics(
+          child: Text(
+            symbols.map((s) => s.code).join(' '),
+            key: const ValueKey('symbols.encoded'),
+          ),
+        ),
+        const SizedBox(height: GcwMetrics.space8),
+        sheet,
+      ],
+    );
+  }
+
   /// Bild-Tabelle: Knöpfe und Symbolfolge stehen über dem Raster, damit sie
   /// auch bei Hunderten Symbolen neben dem Textfeld sichtbar bleiben.
   Widget _imageCard(BuildContext context, SymbolTable table, String text) {
@@ -137,11 +194,12 @@ class _SymbolTableViewState extends State<SymbolTableView> {
                 tr(widget.locale, 'symbols_encoded'),
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              SymbolSequence(
-                key: const ValueKey('symbols.sequence'),
-                table: table,
-                text: text,
-              ),
+              _sheet(context, table, text) ??
+                  SymbolSequence(
+                    key: const ValueKey('symbols.sequence'),
+                    table: table,
+                    text: text,
+                  ),
             ],
             const SizedBox(height: GcwMetrics.space12),
             Text(

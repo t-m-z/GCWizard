@@ -327,6 +327,10 @@ void main(List<String> args) {
       appFiles,
       readApp: (p) => File('$_appToolsRoot/$p').readAsStringSync(),
       readDefinition: (category, id) {
+        if (category == _symbolTables) {
+          // Tabellen-Ordner haben nur Daten; ihre Definition ist erzeugt.
+          return tables.any((t) => t.key == id) ? 'SymbolTableBody(' : null;
+        }
         final file = File('lib/tools/$category/$id/definition.dart');
         return file.existsSync() ? file.readAsStringSync() : null;
       },
@@ -350,7 +354,8 @@ void main(List<String> args) {
   );
 }
 
-const _symbolTablesRoot = 'lib/tools/symbol_tables';
+const _symbolTables = 'symbol_tables';
+const _symbolTablesRoot = 'lib/tools/$_symbolTables';
 
 /// Dateien je Tabellen-Ordner, relativ zum Ordner. `_common` ist keiner.
 Map<String, Set<String>> _symbolTableFiles() {
@@ -497,6 +502,11 @@ List<AppToolFile> parseAppToolFiles(Iterable<String> relativePaths) {
   return out;
 }
 
+/// Tool-ID zu einem App-Ordner. Bei Symboltabellen heißt der Ordner wie die
+/// Tabelle, die ID hat den Vorsatz (TOOL-037).
+String _appToolId(AppToolFile f) =>
+    f.category == _symbolTables ? 'symboltables_${f.id}' : f.id;
+
 String _appPath(AppToolFile f) =>
     '${f.category}/${f.id}/${f.isView ? 'view' : 'painter'}.dart';
 
@@ -568,7 +578,8 @@ String renderCustomViews(List<AppToolFile> files) {
       'deferred as ${alias[f]};',
     );
   }
-  String ids(List<AppToolFile> l) => l.map((f) => "'${f.id}'").join(', ');
+  String ids(List<AppToolFile> l) =>
+      l.map((f) => "'${_appToolId(f)}'").join(', ');
   b
     ..writeln()
     ..writeln('/// Tool-IDs mit eigener View.')
@@ -579,7 +590,7 @@ String renderCustomViews(List<AppToolFile> files) {
     ..writeln('  switch (id) {');
   for (final f in views) {
     b
-      ..writeln("    case '${f.id}':")
+      ..writeln("    case '${_appToolId(f)}':")
       ..writeln('      await ${alias[f]}.loadLibrary();')
       ..writeln('      return ${alias[f]}.createView();');
   }
@@ -600,7 +611,7 @@ String renderCustomViews(List<AppToolFile> files) {
     ..writeln('  switch (id) {');
   for (final f in painters) {
     b
-      ..writeln("    case '${f.id}':")
+      ..writeln("    case '${_appToolId(f)}':")
       ..writeln('      await ${alias[f]}.loadLibrary();')
       ..writeln('      return ${alias[f]}.createPainter();');
   }

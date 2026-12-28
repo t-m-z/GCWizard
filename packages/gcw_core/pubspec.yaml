@@ -82,6 +82,8 @@ flutter:
     - lib/tools/symbol_tables/codescript/assets/
     - lib/tools/symbol_tables/color_add/assets/
     - lib/tools/symbol_tables/color_code/assets/
+    - lib/tools/symbol_tables/color_honey/assets/
+    - lib/tools/symbol_tables/color_tokki/assets/
     - lib/tools/symbol_tables/cookewheatstone_1/assets/
     - lib/tools/symbol_tables/cookewheatstone_2/assets/
     - lib/tools/symbol_tables/cookewheatstone_5/assets/
@@ -276,6 +278,7 @@ flutter:
     - lib/tools/symbol_tables/prosyl/assets/
     - lib/tools/symbol_tables/prussian_colors_artillery/assets/
     - lib/tools/symbol_tables/prussian_colors_infantery/assets/
+    - lib/tools/symbol_tables/puzzle/assets/
     - lib/tools/symbol_tables/puzzle_2/assets/
     - lib/tools/symbol_tables/qonos/assets/
     - lib/tools/symbol_tables/quadoo/assets/
@@ -319,6 +322,7 @@ flutter:
     - lib/tools/symbol_tables/standardgalacticalphabet/assets/
     - lib/tools/symbol_tables/steinheil/assets/
     - lib/tools/symbol_tables/stenography/assets/
+    - lib/tools/symbol_tables/stippelcode/assets/
     - lib/tools/symbol_tables/suetterlin/assets/
     - lib/tools/symbol_tables/sunuz/assets/
     - lib/tools/symbol_tables/surf/assets/
@@ -331,6 +335,7 @@ flutter:
     - lib/tools/symbol_tables/telegraph_prussia/assets/
     - lib/tools/symbol_tables/telegraph_schmidt/assets/
     - lib/tools/symbol_tables/templers/assets/
+    - lib/tools/symbol_tables/tenctonese_cursive/assets/
     - lib/tools/symbol_tables/tenctonese_printed/assets/
     - lib/tools/symbol_tables/tengwar_beleriand/assets/
     - lib/tools/symbol_tables/tengwar_classic/assets/

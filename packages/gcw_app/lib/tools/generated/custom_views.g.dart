@@ -7,7 +7,12 @@ import '../../src/views/symbol_painter.dart';
 import '../../src/views/tool_view.dart';
 import '../jobs/slow_counter/view.dart' deferred as v0;
 import '../math/divide/view.dart' deferred as v1;
-import '../symbols/flag_lookup/painter.dart' deferred as p2;
+import '../symbol_tables/color_honey/painter.dart' deferred as p2;
+import '../symbol_tables/color_tokki/painter.dart' deferred as p3;
+import '../symbol_tables/puzzle/painter.dart' deferred as p4;
+import '../symbol_tables/stippelcode/painter.dart' deferred as p5;
+import '../symbol_tables/tenctonese_cursive/painter.dart' deferred as p6;
+import '../symbols/flag_lookup/painter.dart' deferred as p7;
 
 /// Tool-IDs mit eigener View.
 const Set<String> customViewIds = {'slow_counter', 'divide'};
@@ -26,14 +31,36 @@ Future<ToolViewBuilder> loadCustomViewModule(String id) async {
 }
 
 /// Tool-IDs mit Symbol-Maler.
-const Set<String> symbolPainterIds = {'flag_lookup'};
+const Set<String> symbolPainterIds = {
+  'symboltables_color_honey',
+  'symboltables_color_tokki',
+  'symboltables_puzzle',
+  'symboltables_stippelcode',
+  'symboltables_tenctonese_cursive',
+  'flag_lookup',
+};
 
 /// Lädt das Modul des Malers eines Tools und liefert den Maler.
 Future<SymbolPainterBuilder> loadSymbolPainterModule(String id) async {
   switch (id) {
-    case 'flag_lookup':
+    case 'symboltables_color_honey':
       await p2.loadLibrary();
       return p2.createPainter();
+    case 'symboltables_color_tokki':
+      await p3.loadLibrary();
+      return p3.createPainter();
+    case 'symboltables_puzzle':
+      await p4.loadLibrary();
+      return p4.createPainter();
+    case 'symboltables_stippelcode':
+      await p5.loadLibrary();
+      return p5.createPainter();
+    case 'symboltables_tenctonese_cursive':
+      await p6.loadLibrary();
+      return p6.createPainter();
+    case 'flag_lookup':
+      await p7.loadLibrary();
+      return p7.createPainter();
   }
   throw ArgumentError.value(id, 'id', 'kein Maler');
 }
