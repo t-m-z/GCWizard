@@ -121,7 +121,8 @@ int _romanToDec(Object x) {
     _handleError(_INVALIDTYPECAST);
     return 0;
   }
-  return decodeRomanNumbers((x as String), type: RomanNumberType.USE_SUBTRACTION_RULE)!;
+  if ((x as String).isEmpty) return 0;
+  return decodeRomanNumbers(x, type: RomanNumberType.USE_SUBTRACTION_RULE)!;
 }
 
 void _textanalysis(_GCWList? list, Object? text, Object? caseSensitive){

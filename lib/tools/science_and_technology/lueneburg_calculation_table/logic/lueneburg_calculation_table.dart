@@ -71,8 +71,8 @@ String _sortRomanLetterList(String romanLetters) {
 }
 
 (String newMinuend, String newSubtrahend) _tableSubtract(String minuend, String subtrahend) {
-  var roman1 = decodeRomanNumbers(minuend)!;
-  var roman2 = decodeRomanNumbers(subtrahend)!;
+  var roman1 = decodeRomanNumbers(minuend) ?? 0;
+  var roman2 = decodeRomanNumbers(subtrahend) ?? 0;
 
   if (roman1 < roman2) {
     throw Exception('minuend less than subtrahend');
@@ -161,8 +161,8 @@ Map<String, bool> calculateLueneburgTableNextStep(Map<String, bool> data, Lueneb
 }
 
 (int left, int right) calculateLueneburgTableValues(Map<String, bool> data) {
-  int a = decodeRomanNumbers(_romanValueFromData(data, true))!;
-  int b = decodeRomanNumbers(_romanValueFromData(data, false))!;
+  int a = decodeRomanNumbers(_romanValueFromData(data, true)) ?? 0;
+  int b = decodeRomanNumbers(_romanValueFromData(data, false)) ?? 0;
   return (a, b);
 }
 
