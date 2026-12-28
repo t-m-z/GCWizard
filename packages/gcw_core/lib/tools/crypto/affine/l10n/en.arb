@@ -1,0 +1,19 @@
+{
+  "tool.affine": "Affine Cipher",
+  "affine.input": "Text",
+  "affine.key_a": "Key A",
+  "affine.key_a.1": "1",
+  "affine.key_a.3": "3",
+  "affine.key_a.5": "5",
+  "affine.key_a.7": "7",
+  "affine.key_a.9": "9",
+  "affine.key_a.11": "11",
+  "affine.key_a.15": "15",
+  "affine.key_a.17": "17",
+  "affine.key_a.19": "19",
+  "affine.key_a.21": "21",
+  "affine.key_a.23": "23",
+  "affine.key_a.25": "25",
+  "affine.key_b": "Key B",
+  "affine.keywords": "affine"
+}

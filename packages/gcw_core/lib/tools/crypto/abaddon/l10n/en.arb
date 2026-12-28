@@ -1,0 +1,9 @@
+{
+  "tool.abaddon": "Abaddon Code",
+  "abaddon.input": "Text or code",
+  "abaddon.yen": "Character for ¥",
+  "abaddon.my": "Character for µ",
+  "abaddon.thorn": "Character for þ",
+  "error_abaddon_character": "Please enter exactly one character.",
+  "abaddon.keywords": "abaddon abbaddon abbadon yen renminbi mi thorn ternary gc11eky ¥ µ þ"
+}

@@ -1,0 +1,16 @@
+{
+  "tool.burrowswheeler": "Burrows-Wheeler Transformation",
+  "burrowswheeler.input": "Plain text or cipher text",
+  "burrowswheeler.index_type": "Index type",
+  "burrowswheeler.index_type.number": "Index number",
+  "burrowswheeler.index_type.symbol": "Index symbol",
+  "burrowswheeler.index": "Index number (for decrypting)",
+  "burrowswheeler.symbol": "Index symbol",
+  "burrowswheeler.index_result": "Index",
+  "error_burrowswheeler_symbol_length": "Please enter exactly one character.",
+  "error_burrowswheeler_symbol_in_text": "The index symbol must not be part of the text.",
+  "error_burrowswheeler_symbol_count": "The index symbol must occur exactly once in the text.",
+  "error_burrowswheeler_symbol_last": "The index symbol must not be at the end of the text.",
+  "error_burrowswheeler_index": "The index must not be greater than the length of the text.",
+  "burrowswheeler.keywords": "burrows wheeler bwt bzip compression"
+}

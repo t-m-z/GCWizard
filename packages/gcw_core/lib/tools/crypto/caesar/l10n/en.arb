@@ -1,0 +1,6 @@
+{
+  "tool.caesar": "Caesar Cipher",
+  "caesar.input": "Text",
+  "caesar.key": "Key",
+  "caesar.keywords": "caesar rotation shift geocaching hint"
+}
