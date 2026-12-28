@@ -1,0 +1,8 @@
+{
+  "tool.multi_tool": "Multi tool",
+  "multi_tool.input": "Text",
+  "multi_tool.decoders": "Decoders",
+  "member.mt_rot13": "ROT-13",
+  "member.mt_atbash": "Atbash",
+  "multi_tool.keywords": "multitool decoder rot13 atbash"
+}

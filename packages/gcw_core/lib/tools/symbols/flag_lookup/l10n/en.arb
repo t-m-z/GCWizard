@@ -1,0 +1,8 @@
+{
+  "tool.flag_lookup": "Flag lookup",
+  "flag_lookup.code": "Country code (ISO)",
+  "error_symbol_missing": "Please enter a code.",
+  "error_symbol_not_found": "No entry for this code.",
+  "error_symbol_asset": "The symbol table could not be loaded.",
+  "flag_lookup.keywords": "flag flagge country land iso"
+}

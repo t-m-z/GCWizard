@@ -1,0 +1,8 @@
+name: gcw_prototype_workspace
+publish_to: none
+environment:
+  sdk: ^3.14.0
+workspace:
+  - packages/gcw_core
+  - packages/gcw_app
+  - packages/gcw_server

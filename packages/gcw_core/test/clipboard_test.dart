@@ -1,0 +1,64 @@
+// App-Zwischenablage (STATE-030, STATE-039, ui:ST-131–134).
+import 'package:gcw_core/gcw_core.dart';
+import 'package:test/test.dart';
+
+void main() {
+  late DateTime now;
+  late ClipboardService service;
+  var counter = 0;
+
+  setUp(() {
+    now = DateTime.utc(2026, 1, 10);
+    service = ClipboardService(
+      InMemoryKeyValueStore(),
+      now: () => now,
+      newId: () => 'c${counter++}',
+    );
+  });
+
+  test('neueste zuerst, doppelter Text rückt nach vorn', () async {
+    await service.add('a');
+    await service.add('b');
+    final entries = await service.add('a');
+    expect(entries.map((e) => e.text), ['a', 'b']);
+  });
+
+  test('keine Mengengrenze: alle Einträge bleiben, neueste zuerst', () async {
+    for (var i = 0; i < 1500; i++) {
+      await service.add('t$i');
+    }
+    final entries = await service.load();
+    expect(entries, hasLength(1500));
+    expect(entries.first.text, 't1499');
+    expect(entries.last.text, 't0');
+    // Standard für Anzahl ist 0 (aus): Aufräumen nach Tagen lässt alle stehen.
+    expect(await service.cleanUp(days: 7, entries: 0), 0);
+    expect(await service.load(), hasLength(1500));
+  });
+
+  test('cleanUp nach Tagen: ältere fallen weg, 0 = aus', () async {
+    await service.add('alt');
+    now = now.add(const Duration(days: 8));
+    await service.add('neu');
+    expect(await service.cleanUp(days: 0, entries: 0), 0);
+    expect(await service.load(), hasLength(2));
+    expect(await service.cleanUp(days: 7, entries: 0), 1);
+    expect((await service.load()).map((e) => e.text), ['neu']);
+  });
+
+  test('cleanUp nach Anzahl und add räumt nicht auf', () async {
+    for (var i = 0; i < 5; i++) {
+      await service.add('t$i');
+    }
+    now = now.add(const Duration(days: 100)); // alles „alt“, add räumt nicht
+    final afterAdd = await service.add('t5');
+    expect(afterAdd, hasLength(6));
+    expect(await service.cleanUp(days: 0, entries: 2), 4);
+    expect((await service.load()).map((e) => e.text), ['t5', 't4']);
+  });
+  test('langer Text wird nicht gekürzt', () async {
+    final long = 'x' * (100 * 1024);
+    final entries = await service.add(long);
+    expect(entries.first.text, long);
+  });
+}

@@ -1,0 +1,199 @@
+/// Renderer für Eingabefelder (UI-023, UIX-KIT-015, ADR-0042).
+///
+/// Jede Feldart des Kerns hat genau eine Darstellung. Die Tool-Seite
+/// unterscheidet nicht selbst, sondern ruft `buildField`. Zuordnung zu den
+/// Bausteinen der UI-Spezifikation (`04-ui-kit.md`):
+///
+/// | Feldart (Kern)        | Widget hier                    | UI-Kit              |
+/// |-----------------------|--------------------------------|---------------------|
+/// | `TextFieldKind`       | `TextField`                    | `GcwTextInput`      |
+/// | `IntegerFieldKind`    | `TextField` (Ziffern)          | `GcwNumberInput`    |
+/// | `DecimalFieldKind`    | `TextField` (Dezimal)          | `GcwNumberInput`    |
+/// | `FlagFieldKind`       | `SwitchListTile`               | `GcwSwitch`         |
+/// | `ChoiceFieldKind`     | `SegmentedButton` / Dropdown   | `GcwChoice`         |
+/// | `MultiFieldKind`      | `GcwMultiSelectField`          | Mehrfachauswahl     |
+/// | `CoordinateFieldKind` | `GcwCoordinateField`           | Koordinateneingabe  |
+/// | `UnitFieldKind`       | Dropdown mit Symbol            | `GcwUnitInput`      |
+/// | `AlphabetFieldKind`   | Dropdown                       | `GcwAlphabetChoice` |
+/// | `FileFieldKind`       | `GcwFileField` (Port)          | Dateiauswahl        |
+///
+/// Ein Rahmen- oder Theme-Wechsel ändert nur diese Datei und `theme.dart`,
+/// nie einen Tool-Ordner (U1, Szenario 13).
+library;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:gcw_core/gcw_core.dart';
+
+import '../file_picker_port.dart';
+import '../l10n.dart';
+import '../tool_form.dart';
+import 'coordinate_field.dart';
+import 'file_field.dart';
+import 'multi_select_field.dart';
+import '../ui_kit/gcw_choice.dart';
+import '../ui_kit/gcw_text_input.dart';
+
+/// Alles, was ein Renderer braucht – bewusst schmal (Interface Segregation).
+final class FieldRenderContext {
+  const FieldRenderContext({
+    required this.field,
+    required this.form,
+    required this.locale,
+    required this.clipboard,
+    this.errorCode,
+    this.filePicker = const UnwiredFilePicker(),
+  });
+
+  /// Dateiauswahl für `FileFieldKind` (UI-029).
+  final FilePickerPort filePicker;
+
+  final FieldSpec field;
+  final ToolForm form;
+  final String locale;
+
+  /// App-Zwischenablage für das Kontextmenü der Textfelder (UI-027).
+  final ClipboardService clipboard;
+
+  /// Fehlercode, wenn der Kern **dieses** Feld beanstandet hat (ERR-006).
+  final String? errorCode;
+
+  String text(String key) => tr(locale, key);
+  String? get errorText => errorCode == null ? null : text(errorCode!);
+}
+
+/// Wählt den Renderer zur Feldart.
+///
+/// Warum ein `switch` und keine `Map<Type, …>`? `FieldKind` ist `sealed`. Der
+/// Compiler kennt alle Varianten und **bricht den Build**, wenn eine neue
+/// Feldart hier fehlt. Eine Map würde erst zur Laufzeit scheitern.
+Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
+  TextFieldKind(:final multiline) => _textInput(c, singleLine: !multiline),
+  // Zahlen: Der Filter lässt Ziffern, Komma, Punkt und Minus zu. `1,5` in
+  // einem Ganzzahlfeld erreicht so den Kern, der es sichtbar ablehnt (TOOL-041).
+  IntegerFieldKind(:final min, :final max) => _textInput(
+    c,
+    type: GcwInputType.decimal,
+    helper: (min != null || max != null)
+        ? '${min ?? '…'} – ${max ?? '…'}'
+        : null,
+  ),
+  DecimalFieldKind() => _textInput(c, type: GcwInputType.decimal),
+  FlagFieldKind() => _withError(
+    c,
+    SwitchListTile(
+      key: ValueKey('field:${c.field.id}'),
+      contentPadding: EdgeInsets.zero,
+      title: Text(c.text(c.field.labelKey)),
+      value: c.form.picked(c.field.id)! as bool,
+      onChanged: (value) => c.form.pick(c.field, value),
+    ),
+  ),
+  ChoiceFieldKind(:final options) => GcwChoice<String>(
+    key: ValueKey('field:${c.field.id}'),
+    label: c.text(c.field.labelKey),
+    options: [for (final o in options) (o.id, c.text(o.labelKey))],
+    value: c.form.picked(c.field.id)! as String,
+    onChanged: (id) => c.form.pick(c.field, id),
+    errorText: c.errorText,
+  ),
+  MultiFieldKind(:final options) => _withError(
+    c,
+    GcwMultiSelectField(
+      field: c.field,
+      options: options,
+      locale: c.locale,
+      selected: c.form.picked(c.field.id)! as Set<String>,
+      onChanged: (option, checked) {
+        final selected = {...c.form.picked(c.field.id)! as Set<String>};
+        checked ? selected.add(option) : selected.remove(option);
+        c.form.pick(c.field, selected);
+      },
+    ),
+  ),
+  CoordinateFieldKind() => GcwCoordinateField(
+    field: c.field,
+    form: c.form,
+    locale: c.locale,
+    errorText: c.errorText,
+  ),
+  UnitFieldKind() => _dropdown(c, [
+    for (final unit in c.form.unitsFor(c.field))
+      (unit.key, '${c.text(unit.labelKey)} (${unit.symbol})'),
+  ]),
+  AlphabetFieldKind() => _dropdown(c, [
+    for (final alphabet in alphabets) (alphabet.key, c.text(alphabet.labelKey)),
+  ]),
+  FileFieldKind() => GcwFileField(
+    field: c.field,
+    form: c.form,
+    locale: c.locale,
+    picker: c.filePicker,
+    errorText: c.errorText,
+  ),
+};
+
+/// Text- und Zahlenfelder über den UI-Kit-Baustein `GcwTextInput`
+/// (Eingabeart, Einfügen/Löschen, eigenes Kontextmenü, UI-027).
+Widget _textInput(
+  FieldRenderContext c, {
+  bool singleLine = true,
+  GcwInputType type = GcwInputType.text,
+  String? helper,
+}) => GcwTextInput(
+  key: ValueKey('field:${c.field.id}'),
+  controller: c.form.textController(c.field.id),
+  label: c.text(c.field.labelKey),
+  locale: c.locale,
+  clipboard: c.clipboard,
+  inputType: type,
+  singleLine: singleLine,
+  helperText: helper,
+  errorText: c.errorText,
+);
+
+/// Eine Auswahlliste aus (Wert, Beschriftung)-Records.
+Widget _dropdown(FieldRenderContext c, List<(String, String)> items) {
+  final value = c.form.picked(c.field.id) as String?;
+  return DropdownButtonFormField<String>(
+    // Der Schlüssel enthält den Wert: Ändert ihn das Formular von außen
+    // (z. B. Kategorie gewechselt), baut Flutter das Feld neu auf.
+    key: ValueKey('field:${c.field.id}.$value'),
+    isExpanded: true,
+    initialValue: value,
+    decoration: InputDecoration(
+      labelText: c.text(c.field.labelKey),
+      errorText: c.errorText,
+    ),
+    items: [
+      for (final (id, label) in items)
+        DropdownMenuItem(
+          value: id,
+          child: Text(label, overflow: TextOverflow.ellipsis),
+        ),
+    ],
+    onChanged: (selected) {
+      if (selected != null) c.form.pick(c.field, selected);
+    },
+  );
+}
+
+/// Fehlertext unter Feldarten ohne eigenes `errorText` (Schalter, Segmente,
+/// Mehrfachauswahl), damit jede Feldart den Feldfehler zeigt (UI-025).
+/// Farbe aus dem Theme, nie fest (THM-3); zusätzlich Text, nicht nur Farbe (THM-17).
+Widget _withError(FieldRenderContext c, Widget child) {
+  final error = c.errorText;
+  if (error == null) return child;
+  return Builder(
+    builder: (context) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        child,
+        Text(
+          error,
+          style: Theme.of(context).textTheme.bodySmall
+              ?.copyWith(color: Theme.of(context).colorScheme.error),
+        ),
+      ],
+    ),
+  );
+}

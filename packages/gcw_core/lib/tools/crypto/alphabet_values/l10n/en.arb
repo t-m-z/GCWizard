@@ -1,0 +1,8 @@
+{
+  "tool.alphabet_values": "Letter values",
+  "alphabet_values.input": "Text",
+  "alphabet_values.alphabet": "Alphabet",
+  "alphabet.az": "A–Z (26 letters)",
+  "alphabet.de": "German (A–Z, Ä, Ö, Ü, ß)",
+  "alphabet_values.keywords": "buchstabenwert letter value alphabet quersumme"
+}

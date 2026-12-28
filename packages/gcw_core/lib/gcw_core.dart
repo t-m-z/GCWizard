@@ -1,0 +1,45 @@
+/// Öffentliche Oberfläche des Kerns (TOOL-036).
+///
+/// Exportiert werden **Verträge, Ports, Erweiterungspunkt-Typen und die
+/// generierten Listen** – nicht die Modelle und Tools einzelner Ordner. Ein neues
+/// Tool ändert diese Datei deshalb nie.
+///
+/// Für Einsteiger: `export` macht die Namen einer anderen Datei für jeden
+/// verfügbar, der `package:gcw_core/gcw_core.dart` importiert. Die App und der
+/// Server importieren nur diese eine Datei.
+library;
+
+// Verträge
+export 'src/fields.dart';
+export 'src/files.dart';
+export 'src/navigation.dart';
+export 'src/output.dart';
+export 'src/run_contract.dart';
+export 'src/result.dart';
+export 'src/tool.dart';
+export 'src/groups.dart';
+
+// Ports (Schnittstellen zur Plattform, umgesetzt in App/Server)
+export 'src/assets.dart';
+export 'src/key_value_store.dart';
+export 'src/clipboard.dart';
+export 'src/retention.dart';
+export 'src/report.dart';
+
+// Typen der Erweiterungspunkte
+export 'src/alphabets.dart';
+export 'src/constants.dart';
+export 'src/coords.dart';
+export 'src/multitool.dart';
+export 'src/sequence_family.dart';
+export 'src/symbols.dart';
+export 'src/units.dart';
+
+// Generierte Listen (ADR-0040: nicht eingecheckt, vom Setup erzeugt) und ihre
+// Verdrahtung. `toolEntries` (alle Tools) steht bewusst in `all_tools.dart`.
+export 'alphabet_registry.g.dart';
+export 'catalogs.dart';
+export 'constant_registry.g.dart';
+export 'texts.g.dart';
+export 'tool_summaries.g.dart';
+export 'unit_registry.g.dart';

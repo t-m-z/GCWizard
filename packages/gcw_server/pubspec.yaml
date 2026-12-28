@@ -1,0 +1,15 @@
+name: gcw_server
+description: GUI-loser REST-Server des Prototyps (reines Dart).
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  gcw_core:
+    path: ../gcw_core
+
+dev_dependencies:
+  test: ^1.32.0

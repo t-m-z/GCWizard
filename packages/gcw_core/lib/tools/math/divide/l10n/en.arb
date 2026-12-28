@@ -1,0 +1,7 @@
+{
+  "tool.divide": "Division",
+  "divide.numerator": "Numerator",
+  "divide.denominator": "Denominator",
+  "error_divide_by_zero": "Division by zero is not allowed.",
+  "divide.keywords": "division teilen divide"
+}

@@ -1,0 +1,9 @@
+# Gleiche Regeln wie im Workspace (siehe ../../analysis_options.yaml); hier nur
+# zusätzlich die Plattformordner ausschließen.
+include: ../../analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - web/**
+    - android/**

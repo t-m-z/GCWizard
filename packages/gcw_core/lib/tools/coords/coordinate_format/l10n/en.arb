@@ -1,0 +1,21 @@
+{
+  "tool.coordinate_format": "Coordinate format",
+  "coordinate_format.input": "Coordinate (DDM or decimal)",
+  "coord.part.latDir": "N/S",
+  "coord.part.lonDir": "E/W",
+  "coord.part.latDeg": "Lat °",
+  "coord.part.latMin": "Lat ′",
+  "coord.part.latSec": "Lat ″",
+  "coord.part.lonDeg": "Lon °",
+  "coord.part.lonMin": "Lon ′",
+  "coord.part.lonSec": "Lon ″",
+  "coord.part.east": "East",
+  "coord.part.north": "North",
+  "coord.dec": "Decimal",
+  "coord.dmm": "Degrees + decimal minutes",
+  "coord.dms": "Degrees, minutes, seconds",
+  "coord.gk": "Gauss-Krüger (demo)",
+  "error_coordinate_format": "Unknown coordinate format.",
+  "error_coordinate_invalid": "Coordinate not understood.",
+  "coordinate_format.keywords": "koordinate coordinate ddm dms dezimal gps"
+}

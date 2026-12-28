@@ -1,0 +1,20 @@
+# Analyse-Regeln des Prototyps (gilt für alle drei Pakete; gcw_app ergänzt nur
+# Ausschlüsse für Plattformordner).
+#
+# Strenge Typregeln machen fehlende Casts und dynamic-Lücken sichtbar
+# (ERR-004, TOOL-041). deprecated_member_use wird **nicht** unterdrückt: Die
+# App nutzt package:material_ui (UI-Spec R1), nicht mehr das abgelöste
+# package:flutter/material.dart (DEP-018, ADR-0041).
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  exclude:
+    - '**/build/**'
+
+linter:
+  rules:
+    - unawaited_futures
+    - avoid_catching_errors
+    - cancel_subscriptions
+    - empty_catches
