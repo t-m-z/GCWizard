@@ -131,7 +131,11 @@ void main() {
       ],
       ...constants.map((c) => c.labelKey),
       ...alphabets.map((a) => a.labelKey),
-      ...coordinateFormats.map((f) => f.titleKey),
+      for (final f in coordinateFormats) ...[
+        f.titleKey,
+        ...f.parts.map((p) => p.labelKey),
+        ...f.subtypes.map((s) => s.titleKey),
+      ],
     };
     for (final key in keys) {
       expect(englishTexts, contains(key));

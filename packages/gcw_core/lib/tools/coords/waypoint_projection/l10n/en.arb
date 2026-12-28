@@ -1,0 +1,16 @@
+{
+  "tool.waypoint_projection": "Waypoint Projection",
+  "waypoint_projection.coordinate": "Coordinate",
+  "waypoint_projection.distance": "Distance",
+  "waypoint_projection.unit": "Unit",
+  "waypoint_projection.bearing": "Bearing (degrees)",
+  "waypoint_projection.reverse": "Reverse",
+  "waypoint_projection.start": "Start",
+  "waypoint_projection.end": "Destination",
+  "error_coordinate_not_found": "No coordinate found",
+  "waypoint_projection.keywords": "angles waypointprojections bearings cardinaldirections reverse projections coordinates",
+  "member.waypoint_projection_geodetic": "Shortest line (geodesic)",
+  "member.waypoint_projection_rhumbline": "Constant bearing (rhumb line)",
+  "waypoint_projection.geodetic.keywords": "geodetics orthodromes",
+  "waypoint_projection.rhumbline.keywords": "rhumblines loxodromes rhumbs"
+}

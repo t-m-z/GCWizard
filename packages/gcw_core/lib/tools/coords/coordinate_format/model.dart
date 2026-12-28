@@ -1,13 +1,9 @@
-/// Koordinatenformat: Modell (Format + Eingabe).
+/// Koordinatenformat: Modell (Text und Format der Eingabe).
 library;
 
+import '../../../src/coords.dart';
+
 final class CoordinateModel {
-  final String formatKey;
-  final String input;
-  final String? subtype;
-  const CoordinateModel({
-    required this.formatKey,
-    required this.input,
-    this.subtype,
-  });
+  final CoordinateValue input;
+  const CoordinateModel(this.input);
 }

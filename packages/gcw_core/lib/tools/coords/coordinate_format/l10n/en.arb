@@ -1,6 +1,6 @@
 {
   "tool.coordinate_format": "Coordinate format",
-  "coordinate_format.input": "Coordinate (DDM or decimal)",
+  "coordinate_format.input": "Coordinate",
   "coord.part.latDir": "N/S",
   "coord.part.lonDir": "E/W",
   "coord.part.latDeg": "Lat °",
@@ -14,8 +14,18 @@
   "coord.dec": "Decimal",
   "coord.dmm": "Degrees + decimal minutes",
   "coord.dms": "Degrees, minutes, seconds",
-  "coord.gk": "Gauss-Krüger (demo)",
+  "coord.part.lonZone": "Zone",
+  "coord.part.latZone": "Band",
+  "coord.part.easting": "R/X (easting)",
+  "coord.part.northing": "H/Y (northing)",
+  "coord.utm": "UTM",
+  "coord.gausskrueger": "Gauss-Krüger",
+  "coord.gausskrueger.gk1": "GK 1: DHDN 2001",
+  "coord.gausskrueger.gk2": "GK 2: DHDN 1995",
+  "coord.gausskrueger.gk3": "GK 3: North Germany",
+  "coord.gausskrueger.gk4": "GK 4: Middle Germany",
+  "coord.gausskrueger.gk5": "GK 5: South Germany",
   "error_coordinate_format": "Unknown coordinate format.",
   "error_coordinate_invalid": "Coordinate not understood.",
-  "coordinate_format.keywords": "koordinate coordinate ddm dms dezimal gps"
+  "coordinate_format.keywords": "koordinate coordinate ddm dms dezimal gps utm gauß krüger gauss krueger umrechnen convert"
 }

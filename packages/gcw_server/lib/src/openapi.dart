@@ -97,7 +97,6 @@ Map<String, Object?> openApi(Iterable<ToolDefinition> tools) {
 /// Pflicht sind genau die Felder **ohne** sichtbaren Startwert.
 Map<String, Object?> inputSchema(ToolDefinition tool) {
   final body = tool.body;
-  final keys = tool.acceptedKeys;
   return {
     'type': 'object',
     'additionalProperties': false,
@@ -110,18 +109,29 @@ Map<String, Object?> inputSchema(ToolDefinition tool) {
       for (final field in body.fields) field.id: fieldSchema(field),
       if (body is FamilyBody)
         memberKey: _enum([for (final member in body.members) member.id]),
-      if (keys.contains(formatKey))
-        formatKey: {
-          ..._enum([for (final format in coordinateFormats) format.key]),
-          'default': coordinateFormats.first.key,
-        },
-      if (keys.contains(subtypeKey)) subtypeKey: {'type': 'string'},
+      for (final field in body.fields)
+        if (field.kind is CoordinateFieldKind) ..._formatKeys(body, field),
       if (tool.codec)
         modeKey: {
           ..._enum(['encode', 'decode']),
           'default': 'encode',
         },
     },
+  };
+}
+
+/// Format und Untertyp eines Koordinatenfeldes; jedes Feld hat eigene.
+Map<String, Object?> _formatKeys(ToolBody body, FieldSpec field) {
+  final keys = coordinateKeys(body.fields, field);
+  return {
+    keys.format: {
+      ..._enum([for (final format in coordinateFormats) format.key]),
+      'default': catalogs.defaultFormat!.key,
+    },
+    keys.subtype: _enum([
+      for (final format in coordinateFormats)
+        for (final subtype in format.subtypes) subtype.key,
+    ]),
   };
 }
 

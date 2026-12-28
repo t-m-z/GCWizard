@@ -24,9 +24,7 @@ void main() {
         );
         expect(tester.takeException(), isNull);
         for (final field in body.fields) {
-          final key = field.kind is CoordinateFieldKind
-              ? 'field:format'
-              : 'field:${field.id}';
+          final key = 'field:${field.id}';
           expect(
             find.byWidgetPredicate(
               (w) =>
@@ -159,19 +157,7 @@ void main() {
       final latDeg = find.byKey(const ValueKey('field:input.latDeg'));
       expect(tester.widget<TextField>(latDeg).controller!.text, '50');
       await run(tester);
-      expect(find.text('50.020567, 8.205750'), findsOneWidget);
-    });
-
-    testWidgets('Koordinaten: GK zeigt Untertypen', (tester) async {
-      await pumpTool(
-        tester,
-        'coordinate_format',
-        values: {'format': 'coords_gk'},
-      );
-      expect(
-        find.byKey(const ValueKey('field:subtype.coords_gk')),
-        findsOneWidget,
-      );
+      expect(find.text("N 50° 01.234'\nE 008° 12.345'"), findsOneWidget);
     });
 
     testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {

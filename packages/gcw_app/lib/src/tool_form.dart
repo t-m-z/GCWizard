@@ -71,21 +71,53 @@ final class ToolForm extends ChangeNotifier {
     }
     member = initial[memberKey] as String?;
     mode = initial[modeKey] as String? ?? 'encode';
-    // D2.1: Ohne gespeicherten Wert gilt das Standardformat aus den Einstellungen.
-    format =
-        initial[formatKey] as String? ??
-        defaultCoordinateFormat ??
-        coordinateFormats.first.key;
-    subtype = initial[subtypeKey] as String? ?? _firstSubtype(format);
-    // Gespeicherte Koordinate (ein Text) zurück in die Teilfelder verteilen.
-    final parts = coordinateFormatByKey(format)?.parts ?? const [];
     for (final field in definition.body.fields) {
-      if (field.kind is! CoordinateFieldKind || parts.isEmpty) continue;
-      final tokens = _text[field.id]!.text.trim().split(RegExp(r'\s+'));
-      if (tokens.length != parts.length) continue;
-      for (var i = 0; i < parts.length; i++) {
-        textController('${field.id}.${parts[i].id}').text = tokens[i];
-      }
+      if (field.kind is! CoordinateFieldKind) continue;
+      final keys = coordinateKeys(definition.body.fields, field);
+      // D2.1: Ohne gespeicherten Wert gilt das Standardformat aus den
+      // Einstellungen. Ein unbekanntes Format aus einem Link auch.
+      final format =
+          _format(initial[keys.format]) ??
+          _format(defaultCoordinateFormat) ??
+          catalogs.defaultFormat!;
+      final subtype = initial[keys.subtype];
+      _formats[field.id] = (
+        format: format,
+        options: format.options(
+          format.subtypes.any((s) => s.key == subtype)
+              ? subtype as String
+              : null,
+        ),
+      );
+      _spreadParts(field.id, _text[field.id]!.text);
+    }
+  }
+
+  /// Ein Wert je Teilfeld, Zahlen nur in Zahlenfeldern?
+  static bool _fitsParts(List<String> values, List<CoordinatePart> parts) =>
+      values.length == parts.length &&
+      parts.indexed.every(
+        (e) => e.$2.numeric == (double.tryParse(values[e.$1]) != null),
+      );
+
+  static CoordinateFormatInfo? _format(Object? key) =>
+      key is String ? coordinateFormatByKey(key) : null;
+
+  /// Verteilt einen Koordinatentext auf die Teilfelder. Aus einem Link kann
+  /// jede Schreibweise des Formats kommen; passt sie nicht Feld für Feld, wird
+  /// sie gelesen und neu geschrieben. Unlesbares bleibt im ersten Feld sichtbar.
+  void _spreadParts(String id, String text) {
+    final (:format, :options) = _formats[id]!;
+    if (format.parts.isEmpty || text.trim().isEmpty) return;
+    var values = coordinateTokens(text);
+    if (!_fitsParts(values, format.parts)) {
+      final read = parseCoordinate(format, text.trim(), options);
+      values = read == null ? [text] : format.partValues(read, options);
+    }
+    for (final (i, part) in format.parts.indexed) {
+      _textController('$id.${part.id}').text = i < values.length
+          ? values[i]
+          : '';
     }
   }
 
@@ -102,9 +134,12 @@ final class ToolForm extends ChangeNotifier {
   /// Codec: `encode` oder `decode`.
   late String mode;
 
-  /// Koordinatenfelder: Format und Untertyp.
-  late String format;
-  String? subtype;
+  /// Je Koordinatenfeld sein Format mit Untertyp (UI-158).
+  final Map<String, ({CoordinateFormatInfo format, CoordinateOptions options})>
+  _formats = {};
+
+  CoordinateFormatInfo coordinateFormat(String id) => _formats[id]!.format;
+  String? coordinateSubtype(String id) => _formats[id]!.options.subtype;
 
   /// Controller für Textfelder und Koordinaten-Teilfelder (`id.part`).
   TextEditingController textController(String id) => _textController(id);
@@ -159,15 +194,57 @@ final class ToolForm extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setFormat(String value) {
-    format = value;
-    subtype = _firstSubtype(value);
+  /// Wechselt das Format eines Koordinatenfeldes. Eine lesbare Eingabe wird
+  /// umgerechnet, eine unlesbare bleibt nicht stehen: Sie gehörte zum alten
+  /// Format.
+  void setFormat(String id, CoordinateFormatInfo format, [String? subtype]) {
+    final old = _formats[id]!;
+    final current = parseCoordinate(
+      old.format,
+      _coordinateText(id).trim(),
+      old.options,
+    );
+    _writeCoordinate(id, format, format.options(subtype), current);
+  }
+
+  /// Nur der Untertyp: Die Zahlen bleiben, sie gelten jetzt in diesem System.
+  void setSubtype(String id, String subtype) {
+    final format = _formats[id]!.format;
+    _formats[id] = (format: format, options: format.options(subtype));
     notifyListeners();
   }
 
-  void setSubtype(String value) {
-    subtype = value;
+  /// Übernimmt eine eingefügte Koordinate samt Format (UI-159).
+  void setCoordinate(
+    String id,
+    CoordinateFormatInfo format,
+    Coordinate coordinate,
+  ) => _writeCoordinate(id, format, format.options(), coordinate);
+
+  void _writeCoordinate(
+    String id,
+    CoordinateFormatInfo format,
+    CoordinateOptions options,
+    Coordinate? coordinate,
+  ) {
+    _formats[id] = (format: format, options: options);
+    final values = coordinate == null
+        ? const <String>[]
+        : format.partValues(coordinate, options);
+    _textController(id).text = format.parts.isEmpty ? values.join(' ') : '';
+    for (final (i, part) in format.parts.indexed) {
+      _textController('$id.${part.id}').text = i < values.length
+          ? values[i]
+          : '';
+    }
     notifyListeners();
+  }
+
+  String _coordinateText(String id) {
+    final parts = _formats[id]!.format.parts;
+    if (parts.isEmpty) return _textController(id).text;
+    return [for (final part in parts) _textController('$id.${part.id}').text]
+        .join(' ');
   }
 
   /// Einheiten, die ein Einheitenfeld gerade anbietet.
@@ -185,10 +262,18 @@ final class ToolForm extends ChangeNotifier {
     return {
       if (accepted.contains(memberKey) && member != null) memberKey: member,
       if (accepted.contains(modeKey)) modeKey: mode,
-      if (accepted.contains(formatKey)) formatKey: format,
-      if (accepted.contains(subtypeKey) && subtype != null) subtypeKey: subtype,
+      for (final field in definition.body.fields)
+        if (field.kind is CoordinateFieldKind) ..._formatValues(field),
       for (final field in definition.body.fields)
         if (_raw(field) case final value?) field.id: value,
+    };
+  }
+
+  Map<String, Object?> _formatValues(FieldSpec field) {
+    final keys = coordinateKeys(definition.body.fields, field);
+    return {
+      keys.format: coordinateFormat(field.id).key,
+      keys.subtype: ?coordinateSubtype(field.id),
     };
   }
 
@@ -228,12 +313,8 @@ final class ToolForm extends ChangeNotifier {
         if (text.isEmpty) return null;
         return num.tryParse(text.replaceAll(',', '.')) ?? text;
       case CoordinateFieldKind():
-        final parts = coordinateFormatByKey(format)?.parts ?? const [];
-        if (parts.isEmpty) return _text[field.id]!.text;
-        return [
-          for (final part in parts)
-            textController('${field.id}.${part.id}').text,
-        ].join(' ');
+        final text = _coordinateText(field.id);
+        return text.trim().isEmpty ? null : text;
       case MultiFieldKind(:final options):
         final selected = _picked[field.id]! as Set<String>;
         // Reihenfolge der Definition, nicht der Klicks (stabile Ausgabe).
@@ -247,11 +328,6 @@ final class ToolForm extends ChangeNotifier {
           AlphabetFieldKind():
         return _picked[field.id];
     }
-  }
-
-  String? _firstSubtype(String key) {
-    final subtypes = coordinateFormatByKey(key)?.subtypes ?? const [];
-    return subtypes.isEmpty ? null : subtypes.first;
   }
 
   @override

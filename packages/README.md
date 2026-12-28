@@ -85,6 +85,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
 | `url_launcher` | Links im Browser öffnen | `lib/platform/open_url.dart` |
 | `file_picker` | Dateien wählen und speichern | `lib/platform/files.dart` |
+| `flutter_map` (mit `latlong2`) | Karte zu Koordinaten | `lib/platform/map/flutter_map_surface.dart` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
 
 ## Pakete des Kerns

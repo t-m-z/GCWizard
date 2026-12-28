@@ -34,6 +34,7 @@ final class GcwResultSection {
     this.copyable = true,
     this.file,
     this.scenes,
+    this.footer,
   }) : assert((text == null) != (rows == null), 'Text oder Tabelle');
 
   /// Bild-Abschnitt (`BinaryOutput` mit `image/*`, OUT-011): zeigt die Bytes
@@ -50,6 +51,9 @@ final class GcwResultSection {
   /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf. Erst
   /// der Knopf erzeugt sie.
   final Future<FileValue> Function()? file;
+
+  /// Bedienelement unter dem Inhalt, z. B. „In Karte öffnen“.
+  final Widget? footer;
 
   final String label;
   final String? text;
@@ -106,7 +110,9 @@ class GcwResult extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (sections.every((s) => (s.text ?? s.copyText).isEmpty)) {
+    if (sections.every(
+      (s) => (s.text ?? s.copyText).isEmpty && s.footer == null,
+    )) {
       return const SizedBox.shrink(); // leeres Ergebnis: keine Karte
     }
     final single = sections.length == 1;
@@ -151,15 +157,16 @@ class GcwResult extends StatelessWidget {
                   scenes: scenes,
                   description: section.text ?? section.label,
                 )
-              else if (section.text case final text?)
-                _text(context, text)
-              else
+              else if (section.text case final text?) ...[
+                if (text.isNotEmpty) _text(context, text),
+              ] else
                 GcwTable(
                   columns: [
                     for (final c in section.columns!) GcwTableColumn(c),
                   ],
                   rows: section.rows!,
                 ),
+              ?section.footer,
             ],
           ],
         ),

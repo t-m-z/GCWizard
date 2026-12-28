@@ -15,7 +15,9 @@ library;
 
 import 'dart:typed_data';
 
+import 'coordinate.dart';
 import 'files.dart';
+import 'map_scene.dart';
 import 'painter_scene.dart';
 
 /// Basis aller Ausgaben.
@@ -190,4 +192,41 @@ final class SceneOutput extends ToolOutput {
 
   @override
   String? get copy => null;
+}
+
+/// Eine Koordinate (BUILD-009). `copy` und `display` sind Dezimalgrad in einer
+/// Zeile, das versteht jedes Kartenprogramm. Die App zeigt sie zusätzlich im
+/// Format, das der Nutzer wählt (UI-219).
+final class CoordinateOutput extends ToolOutput {
+  final Coordinate coordinate;
+  const CoordinateOutput(this.coordinate);
+
+  @override
+  String get copy {
+    String number(double value) {
+      final text = value.toStringAsFixed(10);
+      return text.replaceFirst(RegExp(r'0{1,7}$'), '');
+    }
+
+    return '${number(coordinate.latitude)}, ${number(coordinate.longitude)}';
+  }
+
+  @override
+  String get display => copy;
+}
+
+/// Eine Karte zum Ergebnis. Zu kopieren gibt es nichts, die Werte stehen in
+/// eigenen Abschnitten.
+final class MapOutput extends ToolOutput {
+  final MapScene scene;
+  const MapOutput(this.scene);
+
+  @override
+  String? get copy => null;
+
+  /// Die Punkte als Text, für Verlauf und Screenreader.
+  @override
+  String get display =>
+      [for (final p in scene.points) CoordinateOutput(p.coordinate).copy]
+          .join(' · ');
 }

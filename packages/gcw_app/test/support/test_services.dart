@@ -1,11 +1,14 @@
 // Testaufbau der Dienste: bewusst außerhalb von `lib/`, damit die
 // Produktions-App die sofort geladene Registry nicht referenziert (P4).
+import 'package:gcw_app/platform/map/map_surface.dart';
 import 'package:gcw_app/src/file_picker_port.dart';
 import 'package:gcw_app/src/history.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/usage.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/all_tools.dart';
+
+import 'fake_map_surface.dart';
 
 AppServices inMemoryServices({
   Clock? now,
@@ -15,6 +18,7 @@ AppServices inMemoryServices({
   FilePickerPort? filePicker,
   UrlOpener? openUrl,
   FileSaver? saveFile,
+  MapSurface mapSurface = const FakeMapSurface(),
 
   /// `true` = Erststart: Die Willkommensseite steht noch aus.
   bool welcome = false,
@@ -31,6 +35,7 @@ AppServices inMemoryServices({
     filePicker: filePicker ?? const UnwiredFilePicker(),
     openUrl: openUrl ?? (_) async => false,
     saveFile: saveFile ?? (_) async => false,
+    mapSurface: mapSurface,
     tools: toolDefinitions,
     // Gleiches Verhalten wie der generierte Lader: unbekannte ID → eigener Typ.
     loadTool: (id) async => toolEntries.firstWhere(

@@ -22,6 +22,8 @@ const appWrappers = {
   'go_router': ['gcw_app/lib/app/router.dart'],
   'url_launcher': ['gcw_app/lib/platform/open_url.dart'],
   'file_picker': ['gcw_app/lib/platform/files.dart'],
+  'flutter_map': ['gcw_app/lib/platform/map/flutter_map_surface.dart'],
+  'latlong2': ['gcw_app/lib/platform/map/flutter_map_surface.dart'],
   // Teil des SDK: Pfad-Adressen im Web (NAV-013).
   'flutter_web_plugins': ['gcw_app/lib/platform/url_strategy.dart'],
   'shared_preferences': ['gcw_app/lib/src/prefs_key_value_store.dart'],

@@ -40,6 +40,8 @@ Map<String, Object?> outputJson(ToolOutput output) => {
       bytes,
     ),
     SceneOutput(:final scenes) => [for (final s in scenes) _sceneJson(s)],
+    CoordinateOutput(:final coordinate) => _coordinateJson(coordinate),
+    MapOutput(:final scene) => _mapJson(scene),
   },
   if (output is CustomOutput) ...{'kind': output.kind, 'data': output.data},
   if (_showsDisplay(output)) 'display': output.display,
@@ -69,6 +71,29 @@ Map<String, Object?> _sceneJson(PainterScene scene) => {
   ],
 };
 
+Map<String, double> _coordinateJson(Coordinate c) => {
+  'latitude': c.latitude,
+  'longitude': c.longitude,
+};
+
+/// Punkte und Linien ohne Kartenbild; Linien als `[Breite, Länge]` je Punkt.
+Map<String, Object?> _mapJson(MapScene scene) => {
+  'points': [
+    for (final point in scene.points)
+      {
+        'label': point.labelKey,
+        'role': point.role.name,
+        ..._coordinateJson(point.coordinate),
+      },
+  ],
+  'lines': [
+    for (final line in scene.lines)
+      [
+        for (final c in line.path) [c.latitude, c.longitude],
+      ],
+  ],
+};
+
 bool _showsDisplay(ToolOutput output) =>
     (output is TextOutput ||
         output is SceneOutput ||
@@ -87,6 +112,8 @@ String outputType(ToolOutput output) => switch (output) {
   CustomOutput() => 'custom',
   BinaryOutput() => 'binary',
   SceneOutput() => 'scenes',
+  CoordinateOutput() => 'coordinate',
+  MapOutput() => 'map',
 };
 
 /// Beispiel je Ausgabeart, damit `openapi.dart` die Varianten aufzählen kann.
@@ -99,6 +126,8 @@ final List<ToolOutput> outputSamples = [
   const CustomOutput(kind: '', data: {}),
   BinaryOutput(Uint8List(0), mime: ''),
   const SceneOutput([], name: '', display: ''),
+  const CoordinateOutput(Coordinate(0, 0)),
+  const MapOutput(MapScene(points: [])),
 ];
 
 /// JSON-Schema des Werts je Typname.
@@ -159,10 +188,7 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
             'required': ['tone'],
             'properties': {
               'id': {'type': 'string'},
-              'tone': {
-                'type': 'string',
-                'enum': [for (final tone in PainterTone.values) tone.name],
-              },
+              'tone': _enumOf(PainterTone.values),
               'points': _pointsSchema,
               'center': _pointSchema,
               'radius': {'type': 'number'},
@@ -172,6 +198,40 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
       },
     },
   },
+  CoordinateOutput() => {
+    'type': 'object',
+    'required': ['latitude', 'longitude'],
+    'properties': _coordinateProperties,
+  },
+  MapOutput() => {
+    'type': 'object',
+    'required': ['points', 'lines'],
+    'properties': {
+      'points': {
+        'type': 'array',
+        'items': {
+          'type': 'object',
+          'required': ['label', 'role', 'latitude', 'longitude'],
+          'properties': {
+            'label': {'type': 'string'},
+            'role': _enumOf(MapPointRole.values),
+            ..._coordinateProperties,
+          },
+        },
+      },
+      'lines': {'type': 'array', 'items': _pointsSchema},
+    },
+  },
+};
+
+Map<String, Object> _enumOf(List<Enum> values) => {
+  'type': 'string',
+  'enum': [for (final value in values) value.name],
+};
+
+const _coordinateProperties = {
+  'latitude': {'type': 'number'},
+  'longitude': {'type': 'number'},
 };
 
 const _pointSchema = {

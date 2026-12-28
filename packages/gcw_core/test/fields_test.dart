@@ -165,7 +165,7 @@ void main() {
     test('Untertyp muss zum Format passen (TOOL-039)', () async {
       final wrong = await runErr('coordinate_format', {
         'input': '1 2',
-        'format': 'coords_gk',
+        'format': 'coords_gausskrueger',
         'subtype': 'gk9',
       });
       expect(wrong.code, 'error_choice_unknown');

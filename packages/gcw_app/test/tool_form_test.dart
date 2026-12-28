@@ -66,4 +66,46 @@ void main() {
     );
     expect(form.values()['format'], 'coords_dms');
   });
+
+  group('Koordinatenfelder', () {
+    ToolForm form(Map<String, Object?> initial) => ToolForm(
+      _definition('distance_bearing'),
+      initial: initial,
+      defaultCoordinateFormat: 'coords_dms',
+    );
+
+    test('jedes Feld hat sein eigenes Format (UI-158)', () {
+      final f = form({'b.format': 'coords_utm'});
+      expect(f.values()['format'], 'coords_dms');
+      expect(f.values()['b.format'], 'coords_utm');
+      f.setFormat('b', coordinateFormatByKey('coords_gausskrueger')!);
+      expect(f.values()['b.subtype'], 'coords_gausskrueger_gk1');
+      expect(f.values()['format'], 'coords_dms');
+      expect(f.values().containsKey('subtype'), isFalse);
+    });
+
+    test('ein Formatwechsel rechnet eine lesbare Eingabe um', () {
+      final f = form({'a': '50.5, 8.25', 'format': 'coords_dec'});
+      f.setFormat('a', coordinateFormatByKey('coords_dmm')!);
+      expect(f.values()['a'], 'N 50 30.000 E 008 15.000');
+      f.textController('a.latMin').text = '99';
+      f.setFormat('a', coordinateFormatByKey('coords_dec')!);
+      expect(f.values().containsKey('a'), isFalse);
+    });
+
+    test('andere Schreibweise aus einem Link füllt die Teilfelder', () {
+      final f = form({'a': "50° 30' N, 8° 15' E", 'format': 'coords_dmm'});
+      expect(f.values()['a'], 'N 50 30.000 E 008 15.000');
+    });
+
+    test('Unlesbares und unbekannte Formate gehen nicht verloren', () {
+      final f = form({'a': 'quatsch', 'format': 'coords_nope'});
+      expect(f.values()['format'], 'coords_dms');
+      expect(f.values()['a'], contains('quatsch'));
+    });
+
+    test('leere Teilfelder zählen als fehlend', () {
+      expect(form({}).values().containsKey('a'), isFalse);
+    });
+  });
 }

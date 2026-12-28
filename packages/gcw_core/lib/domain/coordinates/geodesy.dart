@@ -2,16 +2,16 @@
 /// Wegpunktprojektion und ihre Umkehrung.
 library;
 
-import 'coordinate.dart';
+import '../../src/coordinate.dart';
 import 'distance_bearing.dart';
-import 'ellipsoid.dart';
+import '../../src/ellipsoid.dart';
 import 'geographic_lib.dart';
 import 'intervals.dart';
 import 'vincenty.dart';
 
-export 'coordinate.dart';
+export '../../src/coordinate.dart';
 export 'distance_bearing.dart';
-export 'ellipsoid.dart';
+export '../../src/ellipsoid.dart';
 
 DistanceBearing distanceBearing(
   Coordinate a,
