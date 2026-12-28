@@ -30,6 +30,7 @@ import 'src/tokens.dart';
 import 'app/locations.dart';
 import 'app/router.dart';
 import 'platform/url_strategy.dart';
+import 'src/about_page.dart';
 import 'src/app_scope.dart';
 import 'src/frame_data.dart';
 import 'src/l10n.dart';
@@ -54,6 +55,7 @@ Future<void> main() async {
   if (kIsWeb) await BrowserContextMenu.disableContextMenu();
   configureUrlStrategy();
   installErrorHandlers();
+  registerFontLicenses();
   runApp(
     GcWizardApp(services: AppServices.standard(), startLocation: startLocation),
   );
@@ -288,6 +290,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
       fontLevel: _fontLevel,
       onLocaleChanged: _setLocale,
       onFontLevelChanged: _setFontLevel,
+      onOpenPage: _router.push,
       onThemeToggled: () => _setTheme(switch (_themeMode) {
         // Hell → Dunkel → System → Hell … (einfacher Kreislauf für den Prototyp).
         ThemeMode.system => ThemeMode.light,

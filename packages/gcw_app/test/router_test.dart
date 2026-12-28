@@ -26,6 +26,8 @@ void main() {
       '/welcome',
       '/favorites',
       '/settings',
+      '/clipboard',
+      '/about',
       '/404',
       '/group/letter_codes',
       '/category/symbol_tables',
@@ -74,6 +76,9 @@ void main() {
       'group',
       'category',
       'settings',
+      'clipboard',
+      'about',
+      'search',
       'welcome',
     ]) {
       expect(resolveTool(toolDefinitions, page), isNull, reason: page);

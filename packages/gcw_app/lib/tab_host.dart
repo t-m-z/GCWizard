@@ -70,7 +70,6 @@ class TabHost extends StatefulWidget {
     required this.data,
     required this.location,
     required this.onLocation,
-    required this.onOpenSettings,
     this.menuInBar = menuInNavigationBar,
   });
 
@@ -80,7 +79,6 @@ class TabHost extends StatefulWidget {
   /// Gültige Adresse (Umleitungen sind schon angewendet).
   final Uri location;
   final LocationChanged onLocation;
-  final VoidCallback onOpenSettings;
 
   /// Menü unten (fünftes Ziel) statt oben; Standard laut ADR-0049.
   final bool menuInBar;
@@ -446,7 +444,7 @@ class _TabHostState extends State<TabHost> {
                 title: Text(tr(locale, 'settings')),
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  widget.onOpenSettings();
+                  scope.onOpenPage?.call(AppLocations.settings);
                 },
               ),
               ListTile(
@@ -471,6 +469,15 @@ class _TabHostState extends State<TabHost> {
                 onTap: () {
                   Navigator.of(sheet).pop();
                   scope.onThemeToggled();
+                },
+              ),
+              ListTile(
+                key: const ValueKey('menu.about'),
+                leading: const Icon(Icons.info_outline),
+                title: Text(tr(locale, 'about.title')),
+                onTap: () {
+                  Navigator.of(sheet).pop();
+                  scope.onOpenPage?.call(AppLocations.about);
                 },
               ),
             ],

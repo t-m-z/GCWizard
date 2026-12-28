@@ -36,6 +36,33 @@ void main() {
     expect(await service.load(), hasLength(1500));
   });
 
+  test('ändern behält Platz und Zeit, doppelter Text entfällt', () async {
+    for (final text in ['a', 'b', 'c']) {
+      await service.add(text);
+      now = now.add(const Duration(hours: 1));
+    }
+    final b = (await service.load())[1];
+    final changed = await service.update(b.id, 'neu');
+    expect(changed.map((e) => e.text), ['c', 'neu', 'a']);
+    expect(changed[1].created, b.created);
+    await service.update(b.id, 'a');
+    expect((await service.load()).map((e) => e.text), ['c', 'a']);
+    await service.update(b.id, '');
+    await service.update('gibt es nicht', 'x');
+    expect((await service.load()).map((e) => e.text), ['c', 'a']);
+  });
+
+  test(
+    'löschen entfernt genau diesen Eintrag, auch nach neuem Lesen',
+    () async {
+      await service.add('a');
+      final id = (await service.add('b')).first.id;
+      await service.remove(id);
+      expect((await service.load()).map((e) => e.text), ['a']);
+      expect((await service.add('c')).map((e) => e.text), ['c', 'a']);
+    },
+  );
+
   test('cleanUp nach Tagen: ältere fallen weg, 0 = aus', () async {
     await service.add('alt');
     now = now.add(const Duration(days: 8));

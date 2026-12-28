@@ -222,6 +222,16 @@ ThemeData buildTheme(Brightness brightness) {
         borderSide: BorderSide(color: accentText, width: GcwMetrics.focusWidth),
       ),
       hintStyle: TextStyle(color: text3),
+      // THM-15: Orange Schrift ist `accentText`, nie `accent`.
+      floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+        (s) => TextStyle(
+          color: s.contains(WidgetState.error)
+              ? error
+              : s.contains(WidgetState.focused)
+              ? accentText
+              : text2,
+        ),
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -232,6 +242,12 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(foregroundColor: accentText),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: accentText,
+        minimumSize: const Size(0, 48),
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: surface,

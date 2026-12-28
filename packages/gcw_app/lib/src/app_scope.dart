@@ -35,6 +35,7 @@ final class AppScope extends InheritedWidget {
     required this.onLocaleChanged,
     required this.onThemeToggled,
     required this.onFontLevelChanged,
+    this.onOpenPage,
     required super.child,
   });
 
@@ -47,6 +48,10 @@ final class AppScope extends InheritedWidget {
   final void Function(String locale) onLocaleChanged;
   final VoidCallback onThemeToggled;
   final void Function(FontSizeLevel value) onFontLevelChanged;
+
+  /// Öffnet eine App-Seite (`AppLocations`) über der aktuellen; Zurück führt
+  /// wieder her. `null` = ohne Router (einzelne Seiten im Test).
+  final void Function(String location)? onOpenPage;
 
   /// Wie [of], aber `null` statt Fehler – für das Fehler-Widget, das auch
   /// außerhalb des Scopes gezeichnet werden kann.
