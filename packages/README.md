@@ -59,6 +59,12 @@ sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 | `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
 
+## Pakete des Kerns
+
+| Paket | Wofür | Nur in |
+|---|---|---|
+| `archive` | Bild-ZIPs der Symboltabellen entpacken (ADR-0011, MIT, reines Dart) | `lib/src/symbol_table.dart` |
+
 ## Was aus dem Prototyp noch fehlt
 
 Dateiauswahl, Speichern und Teilen, gezeichneter QR-Code, Symboltabellen mit Bildern, App Links, die Seiten `/about` und
