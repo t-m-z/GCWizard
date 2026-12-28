@@ -22,6 +22,7 @@ void main() {
     ('amsco', {'input': 'Example', 'key': '21'}, ['XAPLEME', 'Used grid']),
     ('atbash', {'input': 'ABD'}, ['ZYW']),
     ('avemaria', {'input': 'AB'}, ['deus creator']),
+    ('bcd', {'member': 'aiken', 'input': '19'}, ['0001 1111']),
     ('burrowswheeler', {'input': 'Ananas'}, ['snnAaa', 'Index']),
     ('caesar', {'input': 'ABC'}, ['NOP']),
     ('cipherwheel', {'input': 'ABT', 'value': '8'}, ['8 9 1']),
