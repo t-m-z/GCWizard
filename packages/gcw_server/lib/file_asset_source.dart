@@ -2,6 +2,7 @@
 library;
 
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:gcw_core/gcw_core.dart';
 
@@ -11,4 +12,7 @@ final class FileAssetSource implements AssetSource {
 
   @override
   Future<String> loadString(String path) => File('$root/$path').readAsString();
+
+  @override
+  Future<Uint8List> loadBytes(String path) => File('$root/$path').readAsBytes();
 }

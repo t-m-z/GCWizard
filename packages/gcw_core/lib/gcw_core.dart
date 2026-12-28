@@ -34,6 +34,7 @@ export 'src/constants.dart';
 export 'src/coords.dart';
 export 'src/multitool.dart';
 export 'src/sequence_family.dart';
+export 'src/symbol_table.dart';
 export 'src/symbols.dart';
 export 'src/units.dart';
 

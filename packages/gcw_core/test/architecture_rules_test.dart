@@ -27,11 +27,6 @@ const appWrappers = {
 
 void expectNoViolations(List<Violation> found) {
   final result = applyExceptions(found, archExceptions);
-  expect(
-    result.stale,
-    isEmpty,
-    reason: 'veraltete Ausnahmen entfernen (ARCH-031)',
-  );
   expect(result.open.map((v) => v.toString()).toList(), isEmpty);
 }
 
@@ -161,32 +156,26 @@ void main() {
         isEmpty,
       );
     });
-    test(
-      'pubspec.yaml: Kern ohne, Server nur gcw_core, App nur bekannte Pakete',
-      () {
-        String yaml(String pkg) =>
-            File('${packages.path}/$pkg/pubspec.yaml').readAsStringSync();
-        expectNoViolations([
-          ...dependencyViolations(
-            'gcw_core/pubspec.yaml',
-            yaml('gcw_core'),
-            {},
-            {},
-          ),
-          ...dependencyViolations(
-            'gcw_server/pubspec.yaml',
-            yaml('gcw_server'),
-            {'gcw_core'},
-            {},
-          ),
-          ...dependencyViolations('gcw_app/pubspec.yaml', yaml('gcw_app'), {
-            'flutter',
-            'gcw_core',
-            'material_ui',
-          }, appWrappers),
-        ]);
-      },
-    );
+    test('pubspec.yaml: Kern nur archive, Server nur gcw_core, App nur bekannte Pakete', () {
+      String yaml(String pkg) =>
+          File('${packages.path}/$pkg/pubspec.yaml').readAsStringSync();
+      expectNoViolations([
+        ...dependencyViolations(
+          'gcw_core/pubspec.yaml',
+          yaml('gcw_core'),
+          {'archive'}, // Bild-ZIPs der Symboltabellen (ADR-0011)
+          {},
+        ),
+        ...dependencyViolations('gcw_server/pubspec.yaml', yaml('gcw_server'), {
+          'gcw_core',
+        }, {}),
+        ...dependencyViolations('gcw_app/pubspec.yaml', yaml('gcw_app'), {
+          'flutter',
+          'gcw_core',
+          'material_ui',
+        }, appWrappers),
+      ]);
+    });
     test('Selbsttest: pubspec mit unbekannter Abhängigkeit', () {
       const yaml =
           'name: x\ndependencies:\n  gcw_core:\n    path: ..\n  shelf: ^1.0.0\ndev_dependencies:\n  test: ^1.0.0\n';
@@ -865,6 +854,18 @@ void main() {
           reason: e.file,
         );
       }
+    });
+    test('jede Ausnahme nimmt noch etwas aus, sonst entfernen', () {
+      // Alle Regeln zusammen: Eine einzelne kennt die Ausnahmen der anderen
+      // nicht. Braucht eine weitere Regel eine Ausnahme, kommt sie hier dazu.
+      final found = [
+        ...scan(importBoundaryViolations),
+        ...scan(crossToolViolations),
+        ...scan(centralDependencyViolations),
+        ...scan(forbiddenApiViolations),
+        ...scan(viewImportViolations),
+      ];
+      expect(applyExceptions(found, archExceptions).stale, isEmpty);
     });
     test(
       'Selbsttest: Ausnahme nimmt aus; unbenutzte Ausnahme ist veraltet',

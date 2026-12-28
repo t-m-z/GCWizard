@@ -10,4 +10,10 @@ final class RootBundleAssetSource implements AssetSource {
   @override
   Future<String> loadString(String path) =>
       rootBundle.loadString('packages/gcw_core/$path');
+
+  @override
+  Future<Uint8List> loadBytes(String path) async {
+    final data = await rootBundle.load('packages/gcw_core/$path');
+    return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  }
 }
