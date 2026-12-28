@@ -7,8 +7,8 @@
 /// ist **eine Zeile** hier; eine neue Kategorie ein weiterer
 /// `UnitCategory`-Eintrag – auch in einem anderen Tool-Ordner.
 ///
-/// Die Faktoren stammen unverändert aus der alten App
-/// (`unit_converter/logic/`) und stehen als Rechnung da, damit ihre Herkunft
+/// Die Faktoren stammen aus der alten App (`unit_converter/logic/`), berichtigt
+/// sind nur die Mach-Werte. Sie stehen als Rechnung da, damit ihre Herkunft
 /// erkennbar bleibt.
 ///
 /// SI-Vorsätze sind kein eigener Begriff: Gängige Vielfache wie Millimeter oder
@@ -582,9 +582,10 @@ const List<UnitCategory> unitCategoriesContributions = [
       'yd/min',
       factor: 0.01524,
     ),
-    UnitInfo('mach_20', 'unit.mach_20', 'Ma', factor: 299.63),
-    UnitInfo('mach_0', 'unit.mach_0', 'Ma', factor: 343.46),
-    UnitInfo('mach_minus_50', 'unit.mach_minus_50', 'Ma', factor: 331.5),
+    // Die alte App hatte die drei Mach-Werte vertauscht.
+    UnitInfo('mach_20', 'unit.mach_20', 'Ma', factor: 343.46),
+    UnitInfo('mach_0', 'unit.mach_0', 'Ma', factor: 331.5),
+    UnitInfo('mach_minus_50', 'unit.mach_minus_50', 'Ma', factor: 299.63),
   ]),
   UnitCategory('volume', 'unit.volume', [
     UnitInfo(

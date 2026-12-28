@@ -56,6 +56,9 @@ void main() {
       ('time', 1.0, 'week', 'hour', 168.0),
       ('typography', 1.0, 'inch', 'dtp_pica', 6.0),
       ('velocity', 1.0, 'knot', 'kilometers_per_hour', 1.852),
+      ('velocity', 1.0, 'mach_20', 'meters_per_second', 343.46),
+      ('velocity', 1.0, 'mach_0', 'meters_per_second', 331.5),
+      ('velocity', 1.0, 'mach_minus_50', 'meters_per_second', 299.63),
       ('volume', 1.0, 'us_liquid_gallon', 'cubic_inch', 231.0),
     ];
     for (final (key, value, from, to, expected) in cases) {
