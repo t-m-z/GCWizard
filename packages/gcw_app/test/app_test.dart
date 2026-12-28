@@ -56,18 +56,14 @@ void main() {
     expect(find.byType(NavigationBar), findsOneWidget);
   });
 
-  testWidgets('Ziel Tools: Gruppen in fester Reihenfolge (T3)', (tester) async {
-    await pumpApp(tester, size: const Size(500, 3000));
-    await tester.tap(find.text('Tools').last);
-    await tester.pumpAndSettle();
-    expect(find.text('LETTER CODES'), findsOneWidget);
-    final rot = tester.getTopLeft(
-      find.byKey(const ValueKey('tool.rotation_rot13')).first,
-    );
-    final multi = tester.getTopLeft(
-      find.byKey(const ValueKey('tool.multi_tool')).first,
-    );
-    expect(rot.dy, lessThan(multi.dy));
+  testWidgets('Gruppe: feste Reihenfolge statt A–Z (T3)', (tester) async {
+    await pumpApp(tester);
+    await visit(tester, '/group/letter_codes');
+    double top(String id) =>
+        tester.getTopLeft(find.byKey(ValueKey('tool.$id'))).dy;
+    // Nach Titel stünde „Base64“ vor „ROT-13“.
+    expect(top('rotation_rot13'), lessThan(top('base64')));
+    expect(top('base64'), lessThan(top('multi_tool')));
   });
 
   testWidgets('Öffnen ohne Tab, Kopie erzeugt einen Tab (U3)', (tester) async {

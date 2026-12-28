@@ -12,6 +12,7 @@ import 'package:gcw_core/gcw_core.dart';
 import 'tokens.dart';
 
 import 'app_scope.dart';
+import 'customize_sheet.dart';
 import 'frame_data.dart';
 import 'l10n.dart';
 import 'profile.dart';
@@ -55,7 +56,8 @@ class SettingsPage extends StatelessWidget {
                         ),
                     ],
                     selected: {profile.profile},
-                    onSelectionChanged: (v) => profile.setProfile(v.first),
+                    onSelectionChanged: (v) =>
+                        changeProfile(context, profile, v.first),
                   ),
                   Text(tr(locale, 'settings.profile_hint')),
                 ],

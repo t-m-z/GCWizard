@@ -1,7 +1,9 @@
 // Willkommensseite, Profil und die beiden Startseiten (UIX-APP-005 bis 007,
 // UIX-SCR-001, ui:APP-23–52).
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/src/history.dart';
+import 'package:gcw_app/src/home_layout.dart';
 import 'package:gcw_app/src/profile.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_core/gcw_core.dart';
@@ -120,7 +122,9 @@ void main() {
       expect(find.text('New here?'), findsOneWidget);
       expect(_key('card.rotation_rot13'), findsOneWidget);
       expect(_key('card.alphabet_values'), findsOneWidget); // über den Alias
-      await _tap(tester, find.text('All ›'));
+      expect(_key('category.cryptography'), findsOneWidget);
+      expect(_key('category.games'), findsNothing); // noch kein Spiel da
+      await _tap(tester, find.text('All ›').first);
       expect(locationOf(tester), '/tools/all');
       await _tap(tester, find.byType(BackButton));
       expect(locationOf(tester), '/tools');
@@ -236,8 +240,164 @@ void main() {
     await services.profile.setProfile(Profile.expert);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    for (final mode in [BlockMode.list, BlockMode.tiles]) {
+      await services.profile.setHome(
+        HomeLayout([
+          for (final id in HomeBlockId.values) (id: id, mode: mode),
+        ], 5),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: mode.name);
+    }
+    await _tap(tester, _key('start.customize'));
+    expect(_key('customize.sheet'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    for (final page in ['/tools', '/category/cryptography']) {
+      await visit(tester, page);
+      expect(tester.takeException(), isNull, reason: page);
+    }
     await visit(tester, '/welcome');
     expect(_key('welcome.start'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  group('Kategorien', () {
+    testWidgets('Tools-Wurzel → Kategorie → Gruppe → Tool und zurück', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await visit(tester, '/tools');
+      expect(find.text('${toolDefinitions.length} tools'), findsOneWidget);
+      await _tap(tester, _key('category.cryptography'));
+      expect(locationOf(tester), '/category/cryptography');
+      expect(_key('search'), findsNothing); // unter 13 Einträgen (ui:APP-92)
+      expect(_key('tool.rotation_rot13'), findsNothing); // steckt in der Gruppe
+      await _tap(tester, _key('group.group.letter_codes'));
+      expect(locationOf(tester), '/group/letter_codes');
+      await _tap(tester, _key('tool.rotation_rot13'));
+      expect(locationOf(tester), '/tool/rotation_rot13');
+      await _tap(tester, find.byType(BackButton));
+      expect(locationOf(tester), '/group/letter_codes');
+    });
+
+    testWidgets('große Kategorie: Suche in der Liste zählt mit', (
+      tester,
+    ) async {
+      await pumpApp(tester);
+      await visit(tester, '/category/symbol_tables');
+      await tester.enterText(_key('search'), 'adlam');
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining(RegExp(r'^1 of \d+ entries$')),
+        findsOneWidget,
+      );
+      expect(_key('tool.symboltables_adlam'), findsOneWidget);
+    });
+  });
+
+  group('Startseite anpassen', () {
+    Future<AppServices> open(WidgetTester tester) async {
+      final services = inMemoryServices();
+      await services.profile.setProfile(Profile.expert);
+      await pumpApp(tester, services: services);
+      await _tap(tester, _key('start.customize'));
+      return services;
+    }
+
+    List<String> order(AppServices services) => [
+      for (final block in services.profile.home.blocks) block.id.name,
+    ];
+
+    testWidgets('Modus und Länge wirken sofort und bleiben gespeichert', (
+      tester,
+    ) async {
+      final services = await open(tester);
+      await _tap(
+        tester,
+        find.descendant(
+          of: _key('customize.intents'),
+          matching: find.text('List'),
+        ),
+      );
+      await _tap(tester, find.text('5 entries'));
+      expect(_key('intent.unknown'), findsOneWidget); // hinter dem Sheet
+      final next = ProfileStore(services.storage);
+      await next.ready;
+      expect(next.home.encode(), services.profile.home.encode());
+      expect(next.home.length, 5);
+      await _tap(tester, _key('customize.done'));
+      await _tap(tester, _key('intent.unknown'));
+      expect(locationOf(tester), '/tools');
+    });
+
+    testWidgets('Reihenfolge: ziehen und Pfeiltasten', (tester) async {
+      final services = await open(tester);
+      expect(order(services), ['recent', 'favs', 'freq', 'intents', 'cats']);
+      Finder handle(String id) => find.descendant(
+        of: _key('customize.$id'),
+        matching: find.byIcon(Icons.drag_handle),
+      );
+      final step =
+          tester.getCenter(handle('favs')).dy -
+          tester.getCenter(handle('recent')).dy;
+      final drag = await tester.startGesture(
+        tester.getCenter(handle('recent')),
+      );
+      for (var i = 0; i < 12; i++) {
+        await drag.moveBy(Offset(0, step / 10));
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(order(services), ['favs', 'recent', 'freq', 'intents', 'cats']);
+
+      // Der Fokus bleibt beim Verschieben am Griff.
+      Focus.of(tester.element(handle('favs'))).requestFocus();
+      await tester.pump();
+      for (var i = 0; i < 2; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+      }
+      expect(order(services), ['recent', 'freq', 'favs', 'intents', 'cats']);
+    });
+
+    testWidgets('Profilwechsel fragt nur bei angepasster Startseite', (
+      tester,
+    ) async {
+      final services = await open(tester);
+      await services.profile.setHome(services.profile.home.withLength(5));
+      await visit(tester, '/settings');
+      await _tap(tester, find.text('New here'));
+      await _tap(tester, find.text('Cancel'));
+      expect(services.profile.profile, Profile.expert);
+      expect(services.profile.home.length, 5);
+
+      await _tap(tester, find.text('New here'));
+      await _tap(tester, _key('profile.confirm.ok'));
+      expect(services.profile.profile, Profile.newcomer);
+      expect(services.profile.home.customized, isFalse);
+
+      await _tap(tester, find.text('Experienced'));
+      await _tap(tester, find.text('New here'));
+      expect(_key('profile.confirm'), findsNothing);
+      expect(services.profile.profile, Profile.newcomer);
+    });
+
+    test('gespeicherter Satz: unbekannt, doppelt, fehlend, falsche Länge', () {
+      final layout = HomeLayout.parse(
+        '{"v":1,"data":{"len":4,"blocks":[{"id":"cats","mode":"list"},'
+        '{"id":"neu","mode":"list"},{"id":"cats","mode":"tiles"},'
+        '{"id":"favs","mode":"riesig"}]}}',
+      );
+      expect(layout.length, 3);
+      expect(layout.blocks.take(2), [
+        (id: HomeBlockId.cats, mode: BlockMode.list),
+        (id: HomeBlockId.favs, mode: BlockMode.off),
+      ]);
+      expect(layout.blocks, hasLength(HomeBlockId.values.length));
+      for (final broken in [null, '{', '[]', '{"v":2,"data":{"blocks":[]}}']) {
+        expect(HomeLayout.parse(broken).customized, isFalse, reason: broken);
+      }
+    });
   });
 }

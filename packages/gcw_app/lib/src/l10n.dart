@@ -31,3 +31,13 @@ Future<void> ensureLocale(String locale) async {
 /// Der letzte Fall ist Absicht: Ein fehlender Text ist sichtbar, nicht leer.
 String tr(String locale, String key) =>
     _catalogs[locale]?[key] ?? englishTexts[key] ?? key;
+
+/// „12 Tools“ oder „1 Tool“.
+String toolCount(String locale, int n) => tr(
+  locale,
+  n == 1 ? 'tools_count_one' : 'tools_count',
+).replaceAll('{n}', '$n');
+
+/// „12 Einträge“ oder „1 Eintrag“.
+String entryCount(String locale, int n) =>
+    tr(locale, n == 1 ? 'entries_one' : 'entries').replaceAll('{n}', '$n');

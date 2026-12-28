@@ -123,6 +123,8 @@ class ToolTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 600;
     final hasMenu = info.actions.isNotEmpty;
+    final main = MainCategory.of(tool);
+    final category = main == null ? tool.category : tr(locale, main.titleKey);
     final resume = info.resume;
     final Widget trailing;
     if (hasMenu && wide) {
@@ -161,11 +163,11 @@ class ToolTile extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         subtitle: resume == null
-            ? Text(tool.category)
+            ? Text(category)
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(tool.category),
+                  Text(category),
                   Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: ActionChip(
