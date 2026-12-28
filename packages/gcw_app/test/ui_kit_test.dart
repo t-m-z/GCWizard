@@ -281,4 +281,32 @@ void main() {
       });
     }
   });
+
+  testWidgets('lange Tabelle baut nur sichtbare Zeilen und sortiert', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: GcwTable(
+              columns: const [GcwTableColumn('n'), GcwTableColumn('Zahl')],
+              rows: [
+                for (var i = 1; i <= 5000; i++) ['$i', '${i * i}'],
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('4'), findsWidgets);
+    expect(find.text('5000'), findsNothing);
+    // zweimal tippen = absteigend
+    await tester.tap(find.byKey(const ValueKey('gcw_table.sort.0')));
+    await tester.tap(find.byKey(const ValueKey('gcw_table.sort.0')));
+    await tester.pump();
+    expect(find.text('5000'), findsOneWidget);
+    expect(find.text('25000000'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

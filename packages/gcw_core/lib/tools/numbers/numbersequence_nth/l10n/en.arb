@@ -1,0 +1,5 @@
+{
+  "tool.numbersequence_nth": "Number sequences: n-th number",
+  "numbersequence_nth.keywords": "oeis numbersequence integersequences index",
+  "numbersequence_nth.position": "Position (first number: 1)"
+}

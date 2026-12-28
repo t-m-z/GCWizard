@@ -3,10 +3,10 @@
 // Katalog stehen. Fehlt eine Seite, ist dieser Test rot – nicht erst die App
 // zur Laufzeit.
 import 'package:gcw_core/gcw_core.dart';
+import 'package:gcw_core/domain/number_sequences/members.dart';
+import 'package:gcw_core/domain/number_sequences/members_data.dart';
 import 'package:gcw_core/tools/crypto/multi_tool/members.dart';
 import 'package:gcw_core/tools/crypto/multi_tool/members_data.dart';
-import 'package:gcw_core/tools/numbers/number_sequences/members.dart';
-import 'package:gcw_core/tools/numbers/number_sequences/members_data.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -20,7 +20,7 @@ void main() {
     (
       name: 'Zahlenfolgen',
       data: numberSequenceMembers,
-      functions: numberSequenceFunctions.keys,
+      functions: numberSequences.keys,
     ),
   ];
 
@@ -34,6 +34,9 @@ void main() {
     test('${family.name}: jedes Label steht im englischen Katalog', () {
       for (final choice in family.data) {
         expect(englishTexts, contains(choice.labelKey));
+        for (final key in choice.keywords) {
+          expect(englishTexts, contains(key));
+        }
       }
     });
   }

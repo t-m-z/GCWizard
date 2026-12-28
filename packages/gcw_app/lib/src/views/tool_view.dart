@@ -72,7 +72,7 @@ final class ToolViewController {
         form: form,
         locale: locale,
         clipboard: clipboard,
-        errorCode: error?.fields['field'] == id ? error!.code : null,
+        error: error?.fields['field'] == id ? error : null,
       ),
     );
   }

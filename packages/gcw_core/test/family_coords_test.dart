@@ -5,54 +5,9 @@ import 'support/run_tool.dart';
 
 /// Ein Fall ist ein Record, kein `Map<String, Object?>` (TEST-026).
 /// Jeder Fall wird ein eigener Test (TEST-027), der Name nennt Ergebnis (TEST-028).
-typedef SequenceCase = ({String member, String query, int arg, num expected});
 typedef CoordCase = ({String format, String input, double? lat});
 
 void main() {
-  group('Zahlenfolgen-Familie', () {
-    final cases = <SequenceCase>[
-      (member: 'natural_numbers', query: 'nth', arg: 0, expected: 1),
-      (member: 'natural_numbers', query: 'nth', arg: 9, expected: 10),
-      (member: 'fibonacci', query: 'nth', arg: 10, expected: 55),
-      (member: 'primes', query: 'nth', arg: 4, expected: 11),
-      // „Vorkommen suchen“ kommt für jede Folge aus `findInSequence` (T4).
-      (member: 'fibonacci', query: 'find', arg: 55, expected: 10),
-      (member: 'primes', query: 'find', arg: 11, expected: 4),
-    ];
-    for (final c in cases) {
-      test('${c.member} ${c.query}(${c.arg}) -> ${c.expected}', () async {
-        final output = await runOk('number_sequences', {
-          'member': c.member,
-          'query': c.query,
-          if (c.query == 'nth') 'index': c.arg else 'value': c.arg,
-        });
-        expect((output as NumberOutput).value, c.expected);
-      });
-    }
-
-    test('Wert nicht in der Folge -> error_value_not_in_sequence', () async {
-      final error = await runErr('number_sequences', {
-        'member': 'primes',
-        'query': 'find',
-        'value': 12,
-      });
-      expect(error.code, 'error_value_not_in_sequence');
-    });
-
-    test('unbekanntes Mitglied -> error_member_unknown', () async {
-      final error = await runErr('number_sequences', {'member': 'nope'});
-      expect(error.code, 'error_member_unknown');
-    });
-
-    test('negativer Index -> error_field_range (aus min: 0)', () async {
-      final error = await runErr('number_sequences', {
-        'member': 'fibonacci',
-        'index': -1,
-      });
-      expect(error.code, 'error_field_range');
-    });
-  });
-
   group('Koordinatenformate', () {
     final cases = <CoordCase>[
       (format: 'coords_dec', input: '50.02057, 8.20575', lat: 50.02057),

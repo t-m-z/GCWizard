@@ -10,7 +10,7 @@
 /// |-----------------------------------------------|--------------------------------------|
 /// | `tools/**/definition.dart` + `run.dart`       | `tool_summaries.g.dart` (+ Lader)    |
 /// | `tools/**/run.dart`                           | `tool_entries.g.dart` (Server/Tests) |
-/// | `tools/**/l10n/en.arb`, `l10n/common_en.arb`  | `texts.g.dart`, `texts_<locale>.g.dart` |
+/// | `{tools,domain}/**/l10n/en.arb`, `l10n/common_en.arb` | `texts.g.dart`, `texts_<locale>.g.dart` |
 /// | `l10n/app_<locale>.arb` (Crowdin)             | `texts_<locale>.g.dart`              |
 /// | Titel und Suchbegriffe daraus (L10N-013)      | `search_index.g.dart`, `search_index_<locale>.g.dart` |
 /// | `tools/**/contrib/<punkt>.dart`               | `<punkt>_registry.g.dart` je Punkt   |
@@ -176,6 +176,7 @@ void main(List<String> args) {
   final sources = [
     'lib/l10n/common_en.arb',
     ..._files('lib/tools', (p) => p.endsWith('/l10n/en.arb')),
+    ..._files('lib/domain', (p) => p.endsWith('/l10n/en.arb')),
   ];
   final english = <String, String>{};
   for (final file in sources) {
@@ -276,12 +277,13 @@ void main(List<String> args) {
   }
 
   // 4. Assets (TOOL-014) ---------------------------------------------------
-  // Jeder Ordner `lib/tools/**/assets/` wird als Asset-Ordner im markierten
-  // Block der `pubspec.yaml` eingetragen. So liegt ein Asset im Tool-Ordner
+  // Jeder Ordner `assets/` unter `lib/tools` und `lib/domain` wird im
+  // markierten Block der `pubspec.yaml` eingetragen. So liegt ein Asset im Tool-Ordner
   // (T1, T6), und niemand pflegt die `pubspec.yaml` von Hand (TOOL-015).
   final assetDirs = {
-    for (final file in _files('lib/tools', (p) => p.contains('/assets/')))
-      '${file.substring(0, file.indexOf('/assets/'))}/assets/',
+    for (final root in ['lib/domain', 'lib/tools'])
+      for (final file in _files(root, (p) => p.contains('/assets/')))
+        '${file.substring(0, file.indexOf('/assets/'))}/assets/',
   }.toList()..sort();
   final pubspec = File('pubspec.yaml').readAsStringSync();
   const begin = '# BEGIN GENERATED ASSETS';

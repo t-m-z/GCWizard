@@ -33,10 +33,13 @@ void main() {
 
     test('Alias eines Familienmitglieds bringt seine Werte mit', () {
       final old = resolveTool(toolDefinitions, 'fibonacci_numbersequence_nth')!;
-      expect(old.tool.id, 'number_sequences');
-      expect(old.values, {'member': 'fibonacci', 'query': 'nth'});
-      final derived = resolveTool(toolDefinitions, 'number_sequences_primes')!;
-      expect(derived.tool.id, 'number_sequences');
+      expect(old.tool.id, 'numbersequence_nth');
+      expect(old.values, {'member': 'fibonacci'});
+      final derived = resolveTool(
+        toolDefinitions,
+        'numbersequence_nth_primes',
+      )!;
+      expect(derived.tool.id, 'numbersequence_nth');
       expect(derived.values, {'member': 'primes'});
     });
 

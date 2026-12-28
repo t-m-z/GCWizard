@@ -278,13 +278,13 @@ void main() {
   });
 
   test('Kommazahl als Index → 422 statt Abschneiden', () async {
-    final response = await _call('POST', '/tools/number_sequences', {
+    final response = await _call('POST', '/tools/numbersequence_nth', {
       'member': 'primes',
-      'index': 1.5,
+      'position': 1.5,
     });
     expect(response['httpStatus'], HttpStatus.unprocessableEntity);
     expect(response['code'], 'error_field_integer');
-    expect(response['fields'], {'field': 'index'});
+    expect(response['fields'], {'field': 'position'});
   });
 
   test('Einheiten über REST: 0 °C = 273.15 K', () async {
@@ -342,13 +342,9 @@ void main() {
           .cast<String, Object?>();
     }
 
-    final seq = props('number_sequences');
-    expect(seq['index'], {
-      'type': 'integer',
-      'minimum': 0,
-      'maximum': 100000,
-      'default': 0,
-    });
+    final seq = props('numbersequence_nth');
+    expect(seq['position'], {'type': 'integer', 'minimum': 1, 'default': 1});
+    expect((props('affine')['key_b']! as Map)['maximum'], 25);
     final rot = props('rotation_rot13');
     expect((rot['mode']! as Map)['default'], 'encode');
     final alphabet = props('alphabet_values')['alphabet']! as Map;
@@ -368,7 +364,8 @@ void main() {
   test('OpenAPI beschreibt Eingabe, Ausgabe, Fehler und Jobs', () async {
     final doc = await _call('GET', '/openapi.json');
     final paths = doc['paths']! as Map<String, Object?>;
-    final sequences = paths['/tools/number_sequences']! as Map<String, Object?>;
+    final sequences =
+        paths['/tools/numbersequence_nth']! as Map<String, Object?>;
     final post = sequences['post']! as Map<String, Object?>;
     final schema =
         (((post['requestBody']! as Map)['content'] as Map)['application/json']

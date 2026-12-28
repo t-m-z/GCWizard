@@ -1,0 +1,5 @@
+{
+  "tool.numbersequence_check": "Number sequences: find number",
+  "numbersequence_check.keywords": "oeis numbersequence integersequences test",
+  "numbersequence_check.number": "Number"
+}

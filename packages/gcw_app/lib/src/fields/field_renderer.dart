@@ -40,7 +40,7 @@ final class FieldRenderContext {
     required this.form,
     required this.locale,
     required this.clipboard,
-    this.errorCode,
+    this.error,
     this.filePicker = const UnwiredFilePicker(),
   });
 
@@ -54,11 +54,11 @@ final class FieldRenderContext {
   /// App-Zwischenablage für das Kontextmenü der Textfelder (UI-027).
   final ClipboardService clipboard;
 
-  /// Fehlercode, wenn der Kern **dieses** Feld beanstandet hat (ERR-006).
-  final String? errorCode;
+  /// Fehler, wenn der Kern **dieses** Feld beanstandet hat (ERR-006).
+  final AppException? error;
 
   String text(String key) => tr(locale, key);
-  String? get errorText => errorCode == null ? null : text(errorCode!);
+  String? get errorText => error == null ? null : errorMessage(locale, error!);
 }
 
 /// Wählt den Renderer zur Feldart.

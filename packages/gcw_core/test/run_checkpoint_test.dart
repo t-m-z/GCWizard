@@ -123,6 +123,8 @@ void main() {
     expect(
       toolEntries
           .where((e) => e.id != 'slow_counter')
+          // Ein großer Bereich rechnet lange (RUN-020).
+          .where((e) => e.id != 'numbersequence_range')
           .map((e) => e.definition.runMode),
       everyElement(RunMode.auto),
     );
