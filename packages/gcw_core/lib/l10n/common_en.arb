@@ -213,7 +213,7 @@
   "share_copy_text": "Copy result",
   "share_link_copied": "Link copied.",
   "share_qr": "QR code",
-  "share_qr_placeholder": "Prototype: the QR code is not drawn yet. The link would fit into a QR code.",
+  "share_qr_label": "QR code for the address {link}",
   "symbols_table": "Symbols",
   "symbols_encoded": "Symbol sequence",
   "symbols_loading": "Loading the table…",

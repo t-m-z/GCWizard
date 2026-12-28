@@ -10,6 +10,8 @@ environment:
 dependencies:
   # Entpackt die Bild-ZIPs der Symboltabellen, auch im Browser (ADR-0011).
   archive: ^4.8.3
+  # Berechnet QR-Codes (NAV-032).
+  qr: ^4.0.1
 
 dev_dependencies:
   fake_async: ^1.3.3

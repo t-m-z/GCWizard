@@ -14,6 +14,7 @@ export 'src/fields.dart';
 export 'src/files.dart';
 export 'src/navigation.dart';
 export 'src/output.dart';
+export 'src/qr.dart';
 export 'src/painter_scene.dart';
 export 'src/run_contract.dart';
 export 'src/result.dart';

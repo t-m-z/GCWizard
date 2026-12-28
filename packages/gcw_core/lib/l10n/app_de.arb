@@ -597,7 +597,7 @@
   "share_copy_text": "Ergebnis kopieren",
   "share_link_copied": "Link kopiert.",
   "share_qr": "QR-Code",
-  "share_qr_placeholder": "Prototyp: Der QR-Code wird noch nicht gezeichnet. Der Link würde in einen QR-Code passen.",
+  "share_qr_label": "QR-Code mit der Adresse {link}",
   "symbols_table": "Symbole",
   "symbols_encoded": "Symbolfolge",
   "symbols_loading": "Tabelle wird geladen …",

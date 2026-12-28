@@ -158,14 +158,15 @@ void main() {
         isEmpty,
       );
     });
-    test('pubspec.yaml: Kern nur archive, Server nur gcw_core, App nur bekannte Pakete', () {
+    test('pubspec.yaml: Kern nur archive und qr, Server nur gcw_core, App nur bekannte Pakete', () {
       String yaml(String pkg) =>
           File('${packages.path}/$pkg/pubspec.yaml').readAsStringSync();
       expectNoViolations([
         ...dependencyViolations(
           'gcw_core/pubspec.yaml',
           yaml('gcw_core'),
-          {'archive'}, // Bild-ZIPs der Symboltabellen (ADR-0011)
+          // Bild-ZIPs der Symboltabellen (ADR-0011), QR-Codes (NAV-032)
+          {'archive', 'qr'},
           {},
         ),
         ...dependencyViolations('gcw_server/pubspec.yaml', yaml('gcw_server'), {
