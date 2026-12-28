@@ -16,11 +16,13 @@ import 'tool.dart';
 const symbolTablePrefix = 'symboltables_';
 
 /// Definition zu einem Tabellen-Ordner. [archive] ist der Dateiname des
-/// Bild-ZIPs, [config] der Inhalt von `config.file`.
+/// Bild-ZIPs, [config] der Inhalt von `config.file`, [licenses] der von
+/// `licenses.dart`.
 ToolDefinition symbolTableDefinition(
   String key, {
   required String archive,
   Map<String, Object?> config = const {},
+  List<ToolLicense> licenses = const [],
 }) {
   final id = '$symbolTablePrefix$key';
   return ToolDefinition(
@@ -38,6 +40,7 @@ ToolDefinition symbolTableDefinition(
       ],
     ),
     keywords: ['$id.keywords'],
+    licenses: licenses,
   );
 }
 
