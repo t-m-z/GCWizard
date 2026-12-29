@@ -219,6 +219,8 @@ class _WordSearchState extends State<WordSearch> {
     if (_viewOutput.isEmpty) {
       _calcOutput();
     } else {
+      // The search ignores empty lines, so the view must not contain them either
+      _viewOutput = normalizeAndSplitInputForView(_viewOutput.join('\r\n'), noSpaces: false);
       _decodeOutput = searchWordList(_viewOutput.join('\r\n'), _currentWords, _currentSearchDirection, noSpaces: false);
       setState(() {});
     }

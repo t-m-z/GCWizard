@@ -392,4 +392,21 @@ void main() {
     }
   });
 
+  group("wordSearch.overlappingWords:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input': 'ABCDEX', 'searchWords': 'abc cde', 'expectedOutput': [[1, 1, 1, 1, 1, 0]]},
+      {'input': 'HAUSTUERX', 'searchWords': 'haus haustuer', 'expectedOutput': [[1, 1, 1, 1, 1, 1, 1, 1, 0]]},
+      {'input': 'ANANAX', 'searchWords': 'ana', 'expectedOutput': [[1, 1, 1, 1, 1, 0]]},
+      {'input': 'SONNEX', 'searchWords': 's.nn', 'expectedOutput': [[1, 1, 1, 1, 0, 0]]},
+      {'input': 'A(BC', 'searchWords': '(b', 'expectedOutput': [[0, 1, 1, 0]]},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']} words: ${elem['searchWords']}', () {
+        var searchDirection = SearchDirectionFlags.setFlag(0, SearchDirectionFlags.HORIZONTAL);
+        var _actual = searchWordList(elem['input'] as String, elem['searchWords'] as String, searchDirection);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
 }
