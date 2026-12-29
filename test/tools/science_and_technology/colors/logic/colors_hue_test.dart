@@ -52,6 +52,7 @@ void main() {
       {'input' : RGB(123, 230, 12), 'expectedOutput' : HSI(89.44954128440368, 0.9013698630136986, 0.477124183006536)},
       {'input' : RGB(0, 0, 0), 'expectedOutput' : HSI(0.0, 0.0, 0.0)},
       {'input' : RGB(255, 255, 255), 'expectedOutput' : HSI(0.0, 0.0, 1.0)},
+      {'input' : RGB(0, 255, 46), 'expectedOutput' : HSI(130.823529411, 1.0, 0.393464052)},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -62,9 +63,9 @@ void main() {
         expect((hsi.intensity - (elem['expectedOutput'] as HSI).intensity).abs() < 1e-5, true);
 
         var rgb = hsi.toRGB();
-        expect((rgb.red - (elem['input'] as RGB).red).abs() < 0.5, true);
-        expect((rgb.green - (elem['input'] as RGB).green).abs() < 0.5, true);
-        expect((rgb.blue - (elem['input'] as RGB).blue).abs() < 0.5, true);
+        expect((rgb.red - (elem['input'] as RGB).red).abs() < 1e-5, true);
+        expect((rgb.green - (elem['input'] as RGB).green).abs() < 1e-5, true);
+        expect((rgb.blue - (elem['input'] as RGB).blue).abs() < 1e-5, true);
       });
     }
   });
