@@ -106,7 +106,7 @@ VigenereBreakerResult break_cipher(String input, VigenereBreakerType vigenereBre
     cipher_bin.add(char);
   });
 
-  var cipher_binLength = cipher_bin.where((element) => element > 0).length;
+  var cipher_binLength = cipher_bin.where((element) => element >= 0).length;
   if (cipher_binLength < 3) return VigenereBreakerResult(errorCode: VigenereBreakerErrorCode.TEXT_TOO_SHORT);
 
   if ((keyLengthMin > cipher_binLength) && (keyLengthMax > cipher_binLength)) {

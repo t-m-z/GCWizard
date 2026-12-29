@@ -4986,6 +4986,7 @@
   "rsa_error_phi.d.not.coprime": "φ and d are not coprime [φ = (p - 1) * (q - 1)]",
   "rsa_error_could.not.calc.d": "Could not calculate d",
   "rsa_error_p.not.prime": "p is not a prime number",
+  "rsa_error_p.q.equal": "p and q must be different",
   "rsa_error_q.not.prime": "q is not a prime number",
   "scienceandtechnology_selection_title": "Science and Technology",
   "scienceandtechnology_selection_description": "Maths, physics, chemistry, engineering, astronomy, weather, electronics, geography, ...",

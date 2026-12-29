@@ -4985,6 +4985,7 @@
   "rsa_error_phi.d.not.coprime": "φ und d sind nicht teilerfremd [φ = (p - 1) * (q - 1)]",
   "rsa_error_could.not.calc.d": "d konnte nicht berechnet werden",
   "rsa_error_p.not.prime": "p ist keine Primzahl",
+  "rsa_error_p.q.equal": "p und q müssen verschieden sein",
   "rsa_error_q.not.prime": "q ist keine Primzahl",
   "scienceandtechnology_selection_title": "Wissenschaft und Technik",
   "scienceandtechnology_selection_description": "Mathematik, Physik, Chemie, Technik, Astronomie, Wetter, Elektronik, Geografie, ...",

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 // https://coord.info/GC4ZE0V
 // http://karel.sourceforge.net/
 // https://de.wikipedia.org/wiki/Robot_Karol
@@ -103,8 +105,6 @@ const _MARKELOESCHEN = 'markelöschen';
 const _LINKSDREHEN = 'linksdrehen';
 const _RECHTSDREHEN = 'rechtsdrehen';
 const _BEENDEN = 'beenden';
-const _TON = 'ton';
-const _WARTEN = 'warten';
 
 // ENGLISH
 const _MOVE = 'move';
@@ -125,8 +125,6 @@ const _MARQUESUPPRESION = 'marquesuppression';
 const _TOURNERGAUCHE = 'tournergauche';
 const _TOURNERDROIT = 'tournerdroit';
 const _FINIR = 'finir';
-const _SON = 'son';
-const _ATTENDRE = 'attendre';
 
 const Set<String> _SET_TURNLEFT = {_LINKSDREHEN, _TURNLEFT, _TOURNERGAUCHE};
 const Set<String> _SET_TURNRIGHT = {_RECHTSDREHEN, _TURNRIGHT, _TOURNERDROIT};
@@ -136,8 +134,6 @@ const Set<String> _SET_PUTBRICK = {_HINLEGEN, _PUTBRICK, _ALLONGER};
 const Set<String> _SET_PICKBEEPER = {_MARKELOESCHEN, _PICKBEEPER, _MARQUESUPPRESION};
 const Set<String> _SET_PUTBEEPER = {_MARKESETZEN, _PUTBEEPER, _MARQUEETABLIE};
 const Set<String> _SET_HALT = {_BEENDEN, _TURNOFF, _FINIR};
-const Set<String> _SET_WAIT = {_WARTEN, _ATTENDRE};
-const Set<String> _SET_SOUND = {_TON, _SON};
 
 const _KAROL_COLORS = {
   'weiß': '0',
@@ -165,8 +161,8 @@ const _KAROL_COLORS = {
   'dunkelblau': 'I',
   'dunkelmagenta': 'J',
   'orange': 'K',
-  'hellorange': 'L',
-  'dunkelorange': 'M',
+  'hellorange': 'M',
+  'dunkelorange': 'L',
   'braun': 'N',
   'dunkelbraun': 'O',
   // ENGLISH
@@ -186,7 +182,7 @@ const _KAROL_COLORS = {
   //'magenta': 'D',
   'darkred': 'E',
   'darkyellow': 'F',
-  'darkgren': 'G',
+  'darkgreen': 'G',
   'darkcyan': 'H',
   'darkblue': 'I',
   'darkmagenta': 'J',
@@ -217,8 +213,8 @@ const _KAROL_COLORS = {
   'bleufonce': 'I',
   'magentafonce': 'J',
   //'orange': 'K',
-  'orangeclair': 'L',
-  'orangefonce': 'M',
+  'orangeclair': 'M',
+  'orangefonce': 'L',
   'brun': 'N',
   'brunfonce': 'O',
 };
@@ -232,9 +228,12 @@ String KarolRobotOutputEncode(String output, KAREL_LANGUAGES language) {
 
   output.trim().toUpperCase().split('\n').forEach((line) {
     line.split('').forEach((char) {
-      program = program + (KAREL_ENCODING[char] ?? '') + ' ';
+      if (!KAREL_ENCODING.containsKey(char)) return; // cannot be drawn, takes no space
+      program = program + KAREL_ENCODING[char]! + ' ';
       if (char == '.') {
         lineLength = lineLength + 3;
+      } else if (char == ',') {
+        lineLength = lineLength + 4;
       } else if (char == 'I' || char == '1' || char == '°') {
         lineLength = lineLength + 5;
       } else {
@@ -311,14 +310,11 @@ String KarolRobotOutputDecode(String program) {
   int count = 0;
   RegExp expSchritt = RegExp(r'(schritt|move|etape)(\(\d+\))?');
   RegExp expHinlegen = RegExp(r'(hinlegen|putbrick|allonger)(\(\d+\))?');
-  program
-      .toLowerCase()
-      .replaceAll('light ', 'light')
-      .replaceAll('dark ', 'dark')
-      .replaceAll(' clair', 'clair')
-      .replaceAll(' fonc', 'fonc')
-      .replaceAll('\n', '')
-      .split(' ')
+  // one command: a word, optionally followed by parentheses. Any whitespace separates.
+  RegExp expCommand = RegExp(r'[a-zäöüßéè]+(\s*\([^()]*\))?');
+  expCommand
+      .allMatches(program.toLowerCase())
+      .map((match) => match.group(0)!.replaceAll(RegExp(r'\s'), '').replaceAll(RegExp('[éè]'), 'e'))
       .forEach((element) {
     if (!halt) {
       if (expSchritt.hasMatch(element)) {
@@ -465,22 +461,27 @@ String KarolRobotOutputDecode(String program) {
             world[x.toString() + '|' + (y).toString()] = '9';
           } else if (_SET_HALT.contains(element)) {
             halt = true;
-          } else if (_SET_WAIT.contains(element)) {
-          } else if (_SET_SOUND.contains(element)) {
-          } else {
-            world[x.toString() + '|' + (y).toString()] = '#';
           }
+          // everything else (wait, sound, unknown words) does not change the world
         }
       }
     }
   }); //forEach command
 
-  maxX = maxX + 2;
-  maxY = maxY + 2;
+  // Karol may leave the start position to the left or upwards
+  int minX = 1;
+  int minY = 1;
+  for (var key in world.keys) {
+    minX = min(minX, int.parse(key.split('|')[0]));
+    minY = min(minY, int.parse(key.split('|')[1]));
+  }
+
+  maxX = maxX + 2 + (1 - minX);
+  maxY = maxY + 2 + (1 - minY);
   var binaryWorld = List<List<String>>.generate(maxX, (y) => List<String>.filled(maxY, '#'), growable: false);
   world.forEach((key, value) {
-    x = int.parse(key.split('|')[0]) - 1;
-    y = int.parse(key.split('|')[1]) - 1;
+    x = int.parse(key.split('|')[0]) - minX;
+    y = int.parse(key.split('|')[1]) - minY;
     binaryWorld[x][y] = value;
   });
 

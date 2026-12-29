@@ -50,4 +50,14 @@ void main() {
       });
     }
   });
+
+  group("RSA.keys:", () {
+    test('large primes', () {
+      var p = BigInt.from(1000003), q = BigInt.from(1000033), e = BigInt.from(65537);
+      expect((calculateD(e, p, q)! * e) % phi(p, q), BigInt.one);
+    });
+    test('p and q must be different', () {
+      expect(() => phi(BigInt.from(7), BigInt.from(7)), throwsFormatException);
+    });
+  });
 }

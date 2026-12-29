@@ -5,6 +5,8 @@ BigInt phi(BigInt p, BigInt q) {
 
   if (!isPrime(q)) throw const FormatException('rsa_error_q.not.prime');
 
+  if (p == q) throw const FormatException('rsa_error_p.q.equal');
+
   return (p - BigInt.one) * (q - BigInt.one);
 }
 
@@ -41,19 +43,9 @@ List<BigInt>? encryptRSA(List<BigInt> input, BigInt e, BigInt p, BigInt q) {
 BigInt? calculateD(BigInt? e, BigInt? p, BigInt? q) {
   if (e == null || p == null || q == null) return null;
 
-  if (p > BigInt.from(10000) || p > BigInt.from(10000)) throw const FormatException('rsa_error_primes.too.large');
-
   if (!validateE(e, p, q)) throw const FormatException('rsa_error_phi.e.not.coprime');
 
-  var phiN = phi(p, q);
-  var i = BigInt.one;
-  while ((i < phiN) && (i * e) % phiN != BigInt.one) {
-    i += BigInt.one;
-  }
-
-  if (i >= phiN) throw const FormatException('rsa_error_could.not.calc.d');
-
-  return i;
+  return e.modInverse(phi(p, q));
 }
 
 BigInt _decryptInteger(BigInt value, BigInt d, BigInt N) {
