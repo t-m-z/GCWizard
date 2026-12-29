@@ -1,0 +1,12 @@
+{
+  "tool.ragbaby": "Ragbaby Cipher",
+  "ragbaby.input": "Text",
+  "ragbaby.key": "Key",
+  "ragbaby.alphabet": "Alphabet",
+  "ragbaby.alphabet_24": "Original: 24 letters, J becomes I, X becomes W",
+  "ragbaby.alphabet_26": "26 letters",
+  "ragbaby.alphabet_36": "26 letters and digits",
+  "ragbaby.result": "Text",
+  "ragbaby.secret_alphabet": "Alphabet from the key",
+  "ragbaby.keywords": "polyalphabetic ragbabycipher substitution"
+}

@@ -136,6 +136,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Vigenère:** Enthielt der Schlüssel Leer- oder Satzzeichen, blieb das Ende längerer Texte unverschlüsselt. In beiden
   Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt. Autokey ist kein eigenes Tool mehr, sondern eine Variante; alte
   Links führen dorthin.
+- **Porta und Jägerzaun:** Bei Porta mit 22 Buchstaben gehörten viele Schlüsselbuchstaben (L bis Z) zum falschen Alphabet. Der
+  Jägerzaun ließ Punkte weg und vertauschte ab 33 Latten die Reihenfolge. In beiden Apps berichtigt (Vorschlag von
+  Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

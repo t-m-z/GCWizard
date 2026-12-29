@@ -1,0 +1,9 @@
+{
+  "tool.echo": "Echo Cipher",
+  "echo.input": "Text",
+  "echo.key": "Key (all characters around the circle)",
+  "error_echo_short": "The text needs at least two characters.",
+  "error_echo_even": "The key needs an odd number of characters.",
+  "error_echo_character": "Every character of the text must occur in the key.",
+  "echo.keywords": "echoes reflections mirrored mirrors cylinder cylindrical curved circles polygons lightbeams lightrays laserrays laserbeams"
+}

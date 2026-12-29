@@ -1,0 +1,8 @@
+{
+  "tool.railfence": "Rail Fence (Zigzag)",
+  "railfence.input": "Text",
+  "railfence.key": "Key (number of rails)",
+  "railfence.password": "Password (optional)",
+  "railfence.offset": "Offset",
+  "railfence.keywords": "railfence redefence zigzag transposition"
+}
