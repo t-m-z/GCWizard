@@ -145,6 +145,11 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
       'minimum': ?min,
       'maximum': ?max,
     },
+    SeedFieldKind(long: true) => {
+      'type': 'string',
+      'pattern': r'^[0-9a-fA-F]{32}$',
+      'description': 'Seed: the same seed gives the same random values.',
+    },
     SeedFieldKind() => {
       'type': 'integer',
       'minimum': 0,

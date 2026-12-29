@@ -162,11 +162,16 @@ const int maxSeed = 0xFFFFFFFF;
 
 /// Startzahl für Zufallswerte (`int`, 0 bis [maxSeed]). Ein Lauf kennt keinen
 /// Zufall (RUN-006): Gleiche Startzahl, gleiches Ergebnis. Eine neue wählt die
-/// App auf Knopfdruck; darum gibt es keinen Startwert. Für Passwörter ist sie
-/// zu klein.
+/// App auf Knopfdruck; darum gibt es keinen Startwert.
+///
+/// Für Passwörter ist sie zu klein: Alle Startzahlen ließen sich durchprobieren.
+/// Mit [long] ist sie 128 Bit groß, als `String` aus 32 Hexadezimalziffern.
 final class SeedFieldKind extends FieldKind {
-  const SeedFieldKind();
+  final bool long;
+  const SeedFieldKind({this.long = false});
 }
+
+final _longSeed = RegExp(r'^[0-9a-fA-F]{32}$');
 
 /// Das übliche Feld dazu, gleich in allen Tools mit Zufall.
 const seedField = FieldSpec('seed', 'seed.label', SeedFieldKind());
@@ -519,6 +524,11 @@ Result<Object> _check(
         return _error('error_field_range', id);
       }
       return Ok(value);
+    case SeedFieldKind(long: true):
+      if (value is! String) return _error('error_field_type', id);
+      return _longSeed.hasMatch(value)
+          ? Ok(value.toLowerCase())
+          : _error('error_seed_long', id);
     case SeedFieldKind():
       if (value is! num) return _error('error_field_type', id);
       if (value is! int) return _error('error_field_integer', id);

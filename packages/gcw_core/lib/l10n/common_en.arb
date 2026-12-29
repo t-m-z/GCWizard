@@ -327,6 +327,7 @@
   "time_zone.utc_p1300": "UTC+13:00 (NZDT)",
   "time_zone.utc_p1345": "UTC+13:45 (CHADT)",
   "time_zone.utc_p1400": "UTC+14:00",
+  "error_seed_long": "The seed needs 32 hexadecimal digits (0–9, a–f).",
   "seed.label": "Seed",
   "seed.new": "Roll again",
   "seed.helper": "Same seed, same result",

@@ -16,6 +16,11 @@ typedef SeedSource = int Function();
 
 int randomSeed() => Random.secure().nextInt(maxSeed + 1);
 
+/// 128 Bit als 32 Hexadezimalziffern, für `SeedFieldKind(long: true)`.
+String longSeed(SeedSource newSeed) =>
+    [for (var i = 0; i < 4; i++) newSeed().toRadixString(16).padLeft(8, '0')]
+        .join();
+
 class GcwSeedField extends StatelessWidget {
   const GcwSeedField({
     super.key,
@@ -29,7 +34,7 @@ class GcwSeedField extends StatelessWidget {
   final Widget input;
   final TextEditingController controller;
   final String locale;
-  final SeedSource newSeed;
+  final String Function() newSeed;
 
   @override
   Widget build(BuildContext context) => Column(
@@ -39,7 +44,7 @@ class GcwSeedField extends StatelessWidget {
       const SizedBox(height: GcwMetrics.space8),
       FilledButton.icon(
         key: const ValueKey('seed.new'),
-        onPressed: () => controller.text = '${newSeed()}',
+        onPressed: () => controller.text = newSeed(),
         icon: const Icon(Icons.casino_outlined),
         label: Text(tr(locale, 'seed.new')),
       ),

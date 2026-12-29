@@ -1,0 +1,8 @@
+{
+  "tool.randomizer_double": "Random decimal numbers",
+  "randomizer_double.keywords": "floating point real",
+  "randomizer_double.from": "From",
+  "randomizer_double.to": "To",
+  "randomizer_double.sum": "Sum",
+  "randomizer_double.average": "Average"
+}

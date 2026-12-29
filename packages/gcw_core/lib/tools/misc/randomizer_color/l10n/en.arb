@@ -1,0 +1,8 @@
+{
+  "tool.randomizer_color": "Random color",
+  "randomizer_color.keywords": "colour colours code",
+  "randomizer_color.color": "Color",
+  "randomizer_color.hex": "Hexadecimal",
+  "randomizer_color.rgb": "RGB",
+  "randomizer_color.cmyk": "CMYK"
+}
