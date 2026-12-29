@@ -2727,5 +2727,16 @@
   "member.epoch_time_excel_time": "Excel-Zeit",
   "epoch_time.excel_time.keywords": "microsoft lotus tage 1900 seriell",
   "error_epoch_time_unix": "Für Zeitpunkte vor dem 01.01.1970, 00:00:00 UTC gibt es hier keine UNIX-Zeit.",
-  "error_epoch_time_excel": "Excel kennt keine Zeitpunkte vor dem 01.01.1900, 00:00:00."
+  "error_epoch_time_excel": "Excel kennt keine Zeitpunkte vor dem 01.01.1900, 00:00:00.",
+  "tool.gauss_weber_telegraph": "Nadeltelegraphen",
+  "gauss_weber_telegraph.input": "Text oder Codes",
+  "gauss_weber_telegraph.keywords": "telegraph telegrafie telegraphie elektrisch nadel ausschlag",
+  "member.gauss_weber_telegraph_gauss_weber": "Gauß-Weber, 5 Zeichen, + −",
+  "member.gauss_weber_telegraph_gauss_weber_adapted": "Gauß-Weber, 5 Zeichen, l r",
+  "member.gauss_weber_telegraph_gauss_weber_short": "Gauß-Weber, 1 bis 4 Zeichen, + −",
+  "member.gauss_weber_telegraph_gauss_weber_short_adapted": "Gauß-Weber, 1 bis 4 Zeichen, l r",
+  "member.gauss_weber_telegraph_schilling_canstatt": "Schilling von Canstatt",
+  "member.gauss_weber_telegraph_wheatstone_cooke_one": "Wheatstone-Cooke, 1 Nadel",
+  "member.gauss_weber_telegraph_wheatstone_cooke_two": "Wheatstone-Cooke, 2 Nadeln",
+  "member.gauss_weber_telegraph_wheatstone_cooke_five": "Wheatstone-Cooke, 5 Nadeln"
 }

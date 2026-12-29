@@ -1,0 +1,13 @@
+{
+  "tool.gauss_weber_telegraph": "Needle Telegraphs",
+  "gauss_weber_telegraph.input": "Text or codes",
+  "gauss_weber_telegraph.keywords": "telegraph telegraphy electric needle deflection",
+  "member.gauss_weber_telegraph_gauss_weber": "Gauss-Weber, 5 signs, + −",
+  "member.gauss_weber_telegraph_gauss_weber_adapted": "Gauss-Weber, 5 signs, l r",
+  "member.gauss_weber_telegraph_gauss_weber_short": "Gauss-Weber, 1 to 4 signs, + −",
+  "member.gauss_weber_telegraph_gauss_weber_short_adapted": "Gauss-Weber, 1 to 4 signs, l r",
+  "member.gauss_weber_telegraph_schilling_canstatt": "Schilling von Canstatt",
+  "member.gauss_weber_telegraph_wheatstone_cooke_one": "Wheatstone-Cooke, 1 needle",
+  "member.gauss_weber_telegraph_wheatstone_cooke_two": "Wheatstone-Cooke, 2 needles",
+  "member.gauss_weber_telegraph_wheatstone_cooke_five": "Wheatstone-Cooke, 5 needles"
+}
