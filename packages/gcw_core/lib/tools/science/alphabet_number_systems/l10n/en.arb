@@ -1,0 +1,11 @@
+{
+  "tool.alphabet_number_systems": "Letters as numbers",
+  "member.alphabet_number_systems_hebrew": "Hebrew numbers",
+  "alphabet_number_systems.hebrew.keywords": "hebrew jewish",
+  "member.alphabet_number_systems_milesian": "Milesian numbers (Greek)",
+  "alphabet_number_systems.milesian.keywords": "milesian ionic alexandrian greece",
+  "alphabet_number_systems.number": "Number (1 to 999)",
+  "alphabet_number_systems.letters": "Letters",
+  "error_alphabet_number_systems_character": "The character “{character}” is not a number here.",
+  "alphabet_number_systems.keywords": "numeral system"
+}
