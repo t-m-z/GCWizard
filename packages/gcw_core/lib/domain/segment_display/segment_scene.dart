@@ -5,6 +5,7 @@
 library;
 
 import '../../src/painter_scene.dart';
+import '../../src/display_input.dart';
 import 'segment_display.dart';
 
 const _a = [(1.0, 0.0), (61.0, 0.0), (53.0, 8.0), (9.0, 8.0)];
@@ -93,12 +94,13 @@ const _outlines16 = {
 /// Zeichnet eine Anzeige der Bauart [type]; [lit] nennt die leuchtenden
 /// Segmente in Grundbeschriftung.
 ///
-/// Jedes Segment ist eine Trefferzone mit seinem Namen. Die Beschriftung einer
-/// Variante ändert nur Namen, darum zeichnet sie wie ihre Grundform.
+/// Jedes Segment ist eine Trefferzone mit seinem Namen, nach [names] in der
+/// Beschriftung einer Variante; gezeichnet wird sie wie ihre Grundform.
 PainterScene segmentDisplayScene(
   SegmentDisplayType type,
-  Iterable<String> lit,
-) {
+  Iterable<String> lit, {
+  Map<String, String>? names,
+}) {
   final on = lit.toSet();
   PainterTone tone(String segment) =>
       on.contains(segment) ? PainterTone.active : PainterTone.inactive;
@@ -109,7 +111,23 @@ PainterScene segmentDisplayScene(
   };
   return PainterScene(76.5, 99, [
     for (final MapEntry(key: segment, value: points) in outlines.entries)
-      PainterPolygon(points, id: segment, tone: tone(segment)),
-    PainterCircle(72, 94, 4.5, id: 'dp', tone: tone('dp')),
+      PainterPolygon(
+        points,
+        id: names?[segment] ?? segment,
+        tone: tone(segment),
+      ),
+    PainterCircle(72, 94, 4.5, id: names?['dp'] ?? 'dp', tone: tone('dp')),
   ]);
+}
+
+/// Eingabe durch Antippen, in der Beschriftung von [type].
+DisplayInput segmentDisplayInput(SegmentDisplayType type) {
+  final names = segmentLabels(type);
+  return DisplayInput(
+    segments: names.values.toList(),
+    scene: (lit) => segmentDisplayScene(type, [
+      for (final MapEntry(key: segment, value: name) in names.entries)
+        if (lit.contains(name)) segment,
+    ], names: names),
+  );
 }

@@ -140,6 +140,12 @@ Map<String, Object?> _formatKeys(ToolBody body, FieldSpec field) {
 Map<String, Object?> fieldSchema(FieldSpec field) => {
   ...switch (field.kind) {
     TextFieldKind() || CoordinateFieldKind() => {'type': 'string'},
+    DisplayFieldKind() => {
+      'type': 'string',
+      'description':
+          'Lit segments of each character, separated by spaces; '
+          '- is a character without segments.',
+    },
     IntegerFieldKind(:final min, :final max) => {
       'type': 'integer',
       'minimum': ?min,

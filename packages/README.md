@@ -265,13 +265,24 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   auch am Ostrand der Zonen 3, 6, 9 usw. Unlesbare Zeichen, Orte außerhalb der Erde und falsche Prüfziffern werden
   abgelehnt. Außerhalb Frankreichs zeigt DFCI einen Strich (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **MapCode:** Zwischen Gebiet und Code gehört ein Leerzeichen (`NLD 49.4V`). Gebiete als bloße Nummer liest der Neubau
-  nicht, weil sonst andere Zahlen als MapCode gelten (Vorschlag von Claude, gilt mit dem Merge).
+  nicht, weil sonst andere Zahlen als MapCode gelten (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Bezugssystem umrechnen:** Das Ergebnis erscheint nur in Formaten, die zu jedem Ellipsoid passen: Grad, UTM, MGRS und
-  XYZ. Schweizer Gitter, Rijksdriehoek, Geohash usw. gelten nur für ihr eigenes Bezugssystem oder für WGS84 (Vorschlag von
-  Claude, gilt mit dem Merge).
+  XYZ. Schweizer Gitter, Rijksdriehoek, Geohash usw. gelten nur für ihr eigenes Bezugssystem oder für WGS84 (von Thomas (TMZ)
+  am 29.12.2026 gemergt).
+- **Telegrafen:** Berichtigt nach den Bildern der Symboltabellen: `N` bei Pasley, `7` bei Steinheil, `P`, `R`, `W`, `X` und
+  `Z` der Murray-Tafel der Royal Navy und die `2` der Tafel nach Roucoux. In der alten App waren sie falsch oder nicht zu
+  lesen. Tafeln mit gleichem Inhalt stehen nur einmal in der Auswahl. Zeichen ohne Bedeutung werden □
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **Winkeralphabet:** Ein Leerzeichen wird zur Ruhestellung. Das Umschaltzeichen für Buchstaben steht nur noch nach
+  Ziffern; die alte App begann damit jeden Text und las es dann selbst als J (Vorschlag von Claude, gilt mit dem Merge).
+- **Eingabe durch Antippen:** Der Wert ist Text, je Zeichen die Namen der gesetzten Segmente, `-` für ein leeres Zeichen
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **Murray nach Fischer:** `Ö` und `Ü` sind im Tool gegenüber den Bildern der Symboltabellen vertauscht. Die Vorlagen ließen
+  sich nicht als Bild lesen; das Tool folgt der alten App.
+- **Murray, Geocaching Toolbox 2:** Beim `I` war eine Klappe doppelt genannt. 1, 3, 5, 6 ist aus der Reihe erschlossen.
 - **Reverse Wherigo (day1976):** Die letzte Stelle von Breite und Länge wiederholt die vorletzte. So machen es beide Apps
   und die Beispiele in den Tests, der Ort weicht dadurch bis zu 40 m ab. Es fehlt ein echter Code zum Vergleich.
 - **ED50:** Für die Verschiebung (−102, −102, −129) gibt es in der EPSG-Datenbank keinen Eintrag mit genau diesen Werten.

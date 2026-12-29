@@ -39,6 +39,7 @@ final class ToolForm extends ChangeNotifier {
         case DateTimeFieldKind():
           _spreadDateTime(field.id, start?.toString() ?? '');
         case TextFieldKind() ||
+            DisplayFieldKind() ||
             IntegerFieldKind() ||
             SeedFieldKind() ||
             DecimalFieldKind() ||
@@ -370,7 +371,7 @@ final class ToolForm extends ChangeNotifier {
         return ref == null ? null : (files.resolve(ref) ?? ref);
       case DateTimeFieldKind(:final time):
         return _dateTimeText(field.id, time: time);
-      case TextFieldKind():
+      case TextFieldKind() || DisplayFieldKind():
         return _text[field.id]!.text;
       case SeedFieldKind(long: true):
         final text = _text[field.id]!.text.trim();

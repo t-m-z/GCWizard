@@ -251,6 +251,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
       !_form.activeFields.any(
         (f) =>
             f.kind is TextFieldKind ||
+            f.kind is DisplayFieldKind ||
             f.kind is IntegerFieldKind ||
             f.kind is SeedFieldKind ||
             f.kind is DecimalFieldKind ||
@@ -566,6 +567,12 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         error: errorField == field.id ? runError : null,
                         filePicker: widget.services.filePicker,
                         newSeed: widget.services.newSeed,
+                        displayInput: switch (widget.entry.tool) {
+                          final HasDisplayInput tool => tool.displayInput(
+                            _form.values(),
+                          ),
+                          _ => null,
+                        },
                       ),
                     ),
                   ),

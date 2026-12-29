@@ -57,6 +57,7 @@ final class ToolViewController {
     final field = definition.body.fields.firstWhere((f) => f.id == id);
     switch (field.kind) {
       case TextFieldKind() ||
+          DisplayFieldKind() ||
           IntegerFieldKind() ||
           SeedFieldKind() ||
           DecimalFieldKind() ||

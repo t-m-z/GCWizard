@@ -18,6 +18,7 @@
 /// | `FileFieldKind`       | `GcwFileField` (Port)          | Dateiauswahl        |
 /// | `DateTimeFieldKind`   | `GcwDateTimeField`             | `GcwDateTimeInput`  |
 /// | `SeedFieldKind`       | `GcwSeedField`                 | `GcwNumberInput`    |
+/// | `DisplayFieldKind`    | `GcwDisplayField`              | `GcwPainter`        |
 ///
 /// Ein Rahmen- oder Theme-Wechsel ändert nur diese Datei und `theme.dart`,
 /// nie einen Tool-Ordner (U1, Szenario 13).
@@ -31,6 +32,7 @@ import '../l10n.dart';
 import '../tool_form.dart';
 import 'coordinate_field.dart';
 import 'date_time_field.dart';
+import 'display_field.dart';
 import 'file_field.dart';
 import 'multi_select_field.dart';
 import 'seed_field.dart';
@@ -47,7 +49,11 @@ final class FieldRenderContext {
     this.error,
     this.filePicker = const UnwiredFilePicker(),
     this.newSeed = randomSeed,
+    this.displayInput,
   });
+
+  /// Zeichnung zum Antippen für `DisplayFieldKind`, vom Tool.
+  final DisplayInput? displayInput;
 
   /// Dateiauswahl für `FileFieldKind` (UI-029).
   final FilePickerPort filePicker;
@@ -147,6 +153,13 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     controller: c.form.textController(c.field.id),
     locale: c.locale,
     newSeed: long ? () => longSeed(c.newSeed) : () => '${c.newSeed()}',
+  ),
+  DisplayFieldKind() => GcwDisplayField(
+    input: _textInput(c, helper: c.text('display.helper')),
+    controller: c.form.textController(c.field.id),
+    locale: c.locale,
+    label: c.text(c.field.labelKey),
+    display: c.displayInput,
   ),
   FileFieldKind() => GcwFileField(
     field: c.field,
