@@ -7,7 +7,7 @@ import '../../src/painter_scene.dart';
 import '../../src/result.dart';
 
 /// Text, Schreibweise und Bilder. [text] fehlt beim Verschlüsseln, [codes] beim
-/// Entschlüsseln. [also] nennt zu einem Zeichen weitere Bedeutungen oder, mit
+/// Entschlüsseln. [readings] sind weitere Lesarten mit Überschrift. [also] nennt zu einem Zeichen weitere Bedeutungen oder, mit
 /// eigener Überschrift [alsoKey], die Bedeutung jedes Zeichens.
 ToolOutput displayOutput(
   Iterable<Iterable<String>> displays, {
@@ -15,13 +15,17 @@ ToolOutput displayOutput(
   required String name,
   String? text,
   String? codes,
+  String codesKey = 'display.codes',
+  List<(String labelKey, String text)> readings = const [],
   List<(String, String)> also = const [],
   String alsoKey = 'display.also',
 }) {
   if (displays.isEmpty) return const TextOutput('');
   return SectionsOutput([
     if (text != null) (labelKey: 'result', output: TextOutput(text)),
-    if (codes != null) (labelKey: 'display.codes', output: TextOutput(codes)),
+    for (final (labelKey, text) in readings)
+      (labelKey: labelKey, output: TextOutput(text)),
+    if (codes != null) (labelKey: codesKey, output: TextOutput(codes)),
     (
       labelKey: 'display.signs',
       output: SceneOutput(

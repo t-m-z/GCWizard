@@ -290,15 +290,27 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Preußischer Telegraf:** Zwei Codes waren verschrieben: `4.14.10` und `4.24.20`. Meldungen mit Stationsnummer gehen auch
   mit angetippten Zeichen (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Predator:** `q`, `r` und `V` folgen den Bildern der Symboltabelle. In der alten App waren je ein oder zwei Striche
-  falsch, und `V` war nicht von `R` zu unterscheiden (Vorschlag von Claude, gilt mit dem Merge).
+  falsch, und `V` war nicht von `R` zu unterscheiden (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Maya-Kalender:** Die Lange Zählung steht wie in der Kalenderumrechnung ohne führende Nullen da, der Beginn als
-  `0.0.0.0.0` statt `13.0.0.0.0`. Die Korrelation ist ein Feld des Tools statt einer Einstellung (Vorschlag von Claude,
-  gilt mit dem Merge).
+  `0.0.0.0.0` statt `13.0.0.0.0`. Die Korrelation ist ein Feld des Tools statt einer Einstellung (von Thomas (TMZ) am
+  29.12.2026 gemergt).
 - **Zamonische Zahlen:** Eine 8 oder 9 zwischen den Oktalziffern ist ein Fehler; die alte App ließ sie weg und rechnete
-  mit dem Rest (Vorschlag von Claude, gilt mit dem Merge).
+  mit dem Rest (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Braille:** „Braille“ und „Braille-Punktnummern“ sind ein Tool, weil man die Punkte antippen und auch als Zahlen
+  schreiben kann. Schreiben und Lesen passen jetzt zusammen und folgen den Regelwerken der drei Sprachen („Das System der
+  deutschen Brailleschrift“, „Unified English Braille“, „Code braille français uniformisé“) und den Tabellen von liblouis
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **Braille, Mehrdeutiges:** Englisch `ea`, `bb`, `cc`, `ff` und `gg` gelten nur zwischen zwei Buchstaben, sonst ist die
+  Zelle ein Satzzeichen. Deutsch `346` ist `ie`, allein vor einer Zahl `§`. Gleich geschriebene Klammern und
+  Anführungszeichen wechseln sich beim Lesen ab (Vorschlag von Claude, gilt mit dem Merge).
+- **Noten:** Das Ergebnis steht auf Deutsch, Englisch, Italienisch und mit Oktave da, weil Ergebnisse nicht übersetzt
+  werden. Beim Schreiben wählt man, ob ein bloßes `B` der Ton unter H ist (Vorgabe) oder H. Was kein Notenname ist, wird
+  gemeldet statt weggelassen (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **Symboltabelle Braille (Euro):** Das Bild zum kleinen `e` zeigt `135`, das ist `o`; richtig ist `15`. Das Bild zum
+  geschützten Leerzeichen zeigt `368`, bei liblouis ist das der weiche Trennstrich.
 - **Predator:** `d` und `B`, `s` und `y` sowie `t` und `C` teilen sich je ein Zeichen, auch in der Symboltabelle. Ob das
   am Film oder an der Tabelle liegt, ist offen.
 - **Symboltabelle Preußischer Telegraf:** Die Buchstaben sind gegenüber dem Tool gespiegelt, die Ziffern nicht. Das Tool
