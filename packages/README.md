@@ -189,8 +189,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Vanity:** Die Tastenziffern der Zahlwörter werden aus den Buchstaben berechnet; 22 waren in der alten App falsch.
   Einzeltasten lösen Umlaute auf, statt sie wegzulassen. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Zahlwörter:** Rund 60 Wörter der alten App waren falsch geschrieben oder hatten falsche Werte; berichtigt. Der
-  Umrechner schreibt Klingonisch ab 10.000, Maori und Rumänisch jetzt richtig (Vorschlag von Claude, gilt mit dem
-  Merge).
+  Umrechner schreibt Klingonisch ab 10.000, Maori und Rumänisch jetzt richtig. Von Thomas (TMZ) am 29.12.2026
+  gemergt.
+- **Blutalkohol:** Die Formeln von Seidl, Watson und Eicker hatten in der alten App falsche Zahlen oder Vorzeichen;
+  berichtigt (Vorschlag von Claude, gilt mit dem Merge).
+- **Humidex und Windchill:** Der Hinweis richtet sich immer nach °C, auch wenn das Ergebnis in °F erscheint (Vorschlag
+  von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
@@ -200,6 +204,9 @@ Noch zu prüfen:
 - **Fernschreiber:** In den Tabellen der alten App teilen sich bei Murray „(“ und „)“ den Code 30, bei ITA-2 (1929) liegt P
   auf 24 statt 31, und beim Teletypesetter fehlen die Ziffern 1 und 3. Quellen dafür fehlen; die Stellen sind in
   `gcw_core/lib/domain/teletypewriter/codes.dart` vermerkt.
+- **Blutalkohol nach Eicker:** Das Körperwasser nimmt hier mit dem Alter ab (− 0,07 je Jahr), die alte App rechnete mit
+  +. Dafür spricht, dass die Formel nur so bei 33 Jahren mit Watson übereinstimmt; eine Quelle mit der Formel fehlt.
+- **Feuchtkugeltemperatur:** Der Hinweis ab 25 °C klingt strenger als der ab 27 °C. Vielleicht sind beide vertauscht.
 - **Enigma D:** Das Crypto Museum nennt für alle drei Walzen den Übertrag Z, beide Apps benutzen wie bei der K die
   Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
 - **Beatnik:** Rücksprünge zählen beide Apps ab dem Befehl. Ein Beispiel auf esolangs.org („Infinite loop“) geht nur auf,

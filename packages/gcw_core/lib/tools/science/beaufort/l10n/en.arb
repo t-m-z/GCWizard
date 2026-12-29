@@ -1,0 +1,10 @@
+{
+  "tool.beaufort": "Wind force (Beaufort)",
+  "beaufort.direction": "Direction",
+  "beaufort.direction_to": "Speed to Beaufort",
+  "beaufort.direction_from": "Beaufort to speed",
+  "beaufort.value": "Speed or Beaufort",
+  "error_beaufort_speed": "The speed must not be negative.",
+  "error_beaufort_force": "Please enter a whole number from 0 to 17.",
+  "beaufort.keywords": "wind storm hurricane bft weather knots"
+}

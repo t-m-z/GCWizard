@@ -1,0 +1,13 @@
+{
+  "group.weather": "Weather",
+  "weather.temperature": "Temperature",
+  "weather.temperature_unit": "Unit of temperature",
+  "weather.humidity": "Humidity (%)",
+  "weather.output_unit": "Result in",
+  "weather.hint": "Hint",
+  "weather.wind_speed": "Wind speed",
+  "weather.wind_unit": "Unit of wind speed",
+  "error_weather_temperature": "The temperature must be between -100 °C and 100 °C.",
+  "error_weather_humidity": "The humidity must be between 0 % and 100 %.",
+  "error_weather_wind": "The wind speed must be between 0 and 100 m/s."
+}

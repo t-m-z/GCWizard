@@ -880,3 +880,32 @@ const numeralWordSearchField = FieldSpec(
   ]),
   defaultValue: 'whole',
 );
+
+/// Lufttemperatur, Einheit und Luftfeuchtigkeit der Wetter-Rechner.
+const temperatureField = FieldSpec(
+  'temperature',
+  'weather.temperature',
+  DecimalFieldKind(),
+  defaultValue: 30.0,
+);
+
+const temperatureUnitField = FieldSpec(
+  'temperature_unit',
+  'weather.temperature_unit',
+  UnitFieldKind(category: 'temperature'),
+  defaultValue: 'celsius',
+);
+
+const humidityField = FieldSpec(
+  'humidity',
+  'weather.humidity',
+  DecimalFieldKind(),
+  defaultValue: 60.0,
+);
+
+const outputTemperatureUnitField = FieldSpec(
+  'output_unit',
+  'weather.output_unit',
+  UnitFieldKind(category: 'temperature'),
+  defaultValue: 'celsius',
+);

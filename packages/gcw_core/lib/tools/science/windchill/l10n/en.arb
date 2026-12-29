@@ -1,0 +1,11 @@
+{
+  "tool.windchill": "Windchill",
+  "windchill.result": "Apparent temperature",
+  "windchill.index_white": "No frostbite to be expected.",
+  "windchill.index_lightblue": "Frostbite within 30 minutes to be expected.",
+  "windchill.index_blue": "Frostbite within 10 minutes to be expected.",
+  "windchill.index_darkblue": "Frostbite within 5 minutes to be expected.",
+  "windchill.high_temperature": "Valid only for temperatures up to 10 °C.",
+  "windchill.low_wind": "Valid only for wind speeds from 5 km/h (1.4 m/s).",
+  "windchill.keywords": "cold apparent temperature weather wind"
+}

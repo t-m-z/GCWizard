@@ -1,0 +1,7 @@
+{
+  "alcohol.volume": "Volume",
+  "alcohol.volume_unit": "Unit of volume",
+  "alcohol.abv": "Alcohol by volume (%)",
+  "error_alcohol_positive": "The value must be greater than 0.",
+  "error_alcohol_abv": "The alcohol by volume must be above 0 % and at most 100 %."
+}

@@ -1,0 +1,13 @@
+{
+  "tool.humidex": "Humidex",
+  "humidex.result": "Humidex",
+  "humidex.dew_point": "Dew point",
+  "humidex.index_white": "No discomfort.",
+  "humidex.index_green": "Little to no discomfort.",
+  "humidex.index_yellow": "Some discomfort.",
+  "humidex.index_orange": "Great discomfort; avoid exertion.",
+  "humidex.index_red": "Dangerous; heat stroke quite possible.",
+  "humidex.low_temperature": "To get valid values the temperature should be above 21 °C or 70 °F.",
+  "humidex.low_humidity": "To get valid values the humidity should be above 20 %.",
+  "humidex.keywords": "heat apparent temperature weather humidity dew point"
+}
