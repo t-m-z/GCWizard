@@ -1,0 +1,111 @@
+/// Enigma: Verschlüsselungsmaschine mit Walzen: Metadaten.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const _rotors = ChoiceFieldKind([
+  Choice('none', 'enigma.none'),
+  Choice('i', 'enigma.rotor_i'),
+  Choice('ii', 'enigma.rotor_ii'),
+  Choice('iii', 'enigma.rotor_iii'),
+  Choice('iv', 'enigma.rotor_iv'),
+  Choice('v', 'enigma.rotor_v'),
+  Choice('vi', 'enigma.rotor_vi'),
+  Choice('vii', 'enigma.rotor_vii'),
+  Choice('viii', 'enigma.rotor_viii'),
+  Choice('beta', 'enigma.rotor_beta'),
+  Choice('gamma', 'enigma.rotor_gamma'),
+  Choice('k_i', 'enigma.rotor_k_i'),
+  Choice('k_ii', 'enigma.rotor_k_ii'),
+  Choice('k_iii', 'enigma.rotor_k_iii'),
+  Choice('swiss_i', 'enigma.rotor_swiss_i'),
+  Choice('swiss_ii', 'enigma.rotor_swiss_ii'),
+  Choice('swiss_iii', 'enigma.rotor_swiss_iii'),
+  Choice('railway_i', 'enigma.rotor_railway_i'),
+  Choice('railway_ii', 'enigma.rotor_railway_ii'),
+  Choice('railway_iii', 'enigma.rotor_railway_iii'),
+  Choice('t_i', 'enigma.rotor_t_i'),
+  Choice('t_ii', 'enigma.rotor_t_ii'),
+  Choice('t_iii', 'enigma.rotor_t_iii'),
+  Choice('t_iv', 'enigma.rotor_t_iv'),
+  Choice('t_v', 'enigma.rotor_t_v'),
+  Choice('t_vi', 'enigma.rotor_t_vi'),
+  Choice('t_vii', 'enigma.rotor_t_vii'),
+  Choice('t_viii', 'enigma.rotor_t_viii'),
+  Choice('g_i', 'enigma.rotor_g_i'),
+  Choice('g_ii', 'enigma.rotor_g_ii'),
+  Choice('g_iii', 'enigma.rotor_g_iii'),
+  Choice('g260_i', 'enigma.rotor_g260_i'),
+  Choice('g260_ii', 'enigma.rotor_g260_ii'),
+  Choice('g260_iii', 'enigma.rotor_g260_iii'),
+]);
+
+const enigmaDefinition = ToolDefinition(
+  id: 'enigma',
+  aliases: [ToolAlias('Enigma_enigma')],
+  titleKey: 'tool.enigma',
+  category: 'crypto',
+  body: FormBody([
+    FieldSpec('input', 'enigma.input', TextFieldKind(multiline: true)),
+    FieldSpec('rotor1', 'enigma.rotor1', _rotors, defaultValue: 'none'),
+    FieldSpec('rotor2', 'enigma.rotor2', _rotors, defaultValue: 'i'),
+    FieldSpec('rotor3', 'enigma.rotor3', _rotors, defaultValue: 'ii'),
+    FieldSpec('rotor4', 'enigma.rotor4', _rotors, defaultValue: 'iii'),
+    FieldSpec('rings', 'enigma.rings', TextFieldKind(), defaultValue: 'AAA'),
+    FieldSpec(
+      'positions',
+      'enigma.positions',
+      TextFieldKind(),
+      defaultValue: 'AAA',
+    ),
+    FieldSpec(
+      'reflector',
+      'enigma.reflector',
+      ChoiceFieldKind([
+        Choice('none', 'enigma.none'),
+        Choice('a', 'enigma.reflector_a'),
+        Choice('b', 'enigma.reflector_b'),
+        Choice('c', 'enigma.reflector_c'),
+        Choice('b_thin', 'enigma.reflector_b_thin'),
+        Choice('c_thin', 'enigma.reflector_c_thin'),
+        Choice('k', 'enigma.reflector_k'),
+        Choice('railway', 'enigma.reflector_railway'),
+        Choice('t', 'enigma.reflector_t'),
+        Choice('g', 'enigma.reflector_g'),
+      ]),
+      defaultValue: 'b',
+    ),
+    FieldSpec(
+      'reflector_position',
+      'enigma.reflector_position',
+      TextFieldKind(),
+      defaultValue: 'A',
+    ),
+    FieldSpec(
+      'entry',
+      'enigma.entry',
+      ChoiceFieldKind([
+        Choice('abc', 'enigma.entry_abc'),
+        Choice('qwertzu', 'enigma.entry_qwertzu'),
+        Choice('t', 'enigma.entry_t'),
+      ]),
+      defaultValue: 'abc',
+    ),
+    FieldSpec(
+      'plugboard',
+      'enigma.plugboard',
+      TextFieldKind(),
+      defaultValue: '',
+    ),
+  ]),
+  keywords: ['enigma.keywords'],
+  licenses: [
+    ToolLicenseOnlineArticle(
+      author: 'en.wikipedia.org and contributors',
+      title: 'Enigma machine',
+      sourceUrl: 'https://en.wikipedia.org/w/index.php?title=Enigma_machine&oldid=1226502398',
+      licenseType: ToolLicenseType.ccBySa4,
+    ),
+  ],
+);

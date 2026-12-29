@@ -1,0 +1,9 @@
+{
+  "tool.universalproductcode": "UPC (Universal Product Code)",
+  "universalproductcode.input": "Text",
+  "universalproductcode.digits": "Digits only",
+  "universalproductcode.code": "Whole UPC-A code with margins",
+  "universalproductcode.bars": "As bars (1 = black)",
+  "error_upc_invalid": "This is not a valid UPC code.",
+  "universalproductcode.keywords": "barcode products upca"
+}
