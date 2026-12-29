@@ -137,7 +137,8 @@ vv    <>v *<
         'expectedOutput' :
         BefungeOutput(
             Output: '',
-            Error: 'befunge_error_infinite_loop', Iteration: '', curPosX: '', curPosY: '',
+            // the program waits for more input after the last character
+            Error: 'befunge_error_no_input', Iteration: '', curPosX: '', curPosY: '',
             BefungeStack: [], PC: [], Command: [], Mnemonic: [])},
 
       // https://esolangs.org/w/index.php?title=Talk:Befunge&oldid=38327
@@ -360,4 +361,46 @@ v                                    >
     }
   });
 
+
+  group("Befunge.reference", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      // input is read from the front, ~ consumes its character
+      {'code': '&.&.~,~,@', 'input': '12 -3 xy', 'expectedOutput': '12 -3 xy', 'error': ''},
+      {'code': '&.@', 'input': 'x', 'expectedOutput': '', 'error': 'befunge_error_invalid_input'},
+      // division rounds towards zero, the sign of the remainder is that of the dividend
+      {'code': '07-2/.07-2%.@', 'input': '', 'expectedOutput': '-3 -1', 'error': ''},
+      {'code': '10%@', 'input': '', 'expectedOutput': '', 'error': 'befunge_error_no_input'},
+      // skip over the edge
+      {'code': '<${' ' * 74}@.12#', 'input': '', 'expectedOutput': '1', 'error': ''},
+      // row 25 does not exist
+      {'code': '052*52*+5+g@', 'input': '', 'expectedOutput': '\n\nget( 0|25)', 'error': 'befunge_error_access_out_of_bounds'},
+      {'code': '>\n' * 25 + '@', 'input': '', 'expectedOutput': '', 'error': 'befunge_error_syntax_invalidprogram'},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('code: ${elem['code']}, input: ${elem['input']}', () {
+        var _actual = interpretBefunge(elem['code'] as String, input: elem['input'] as String);
+        expect(_actual.Output, elem['expectedOutput']);
+        expect(_actual.Error, elem['error']);
+      });
+    }
+
+    test('? moves in all four directions', () {
+      var program = ['?1.@${' ' * 73}@.2', '3', '.', '@', ...List.filled(18, ''), '@', '.', '4'].join('\n');
+      var _actual = {for (var i = 0; i < 300; i++) interpretBefunge(program).Output};
+      expect(_actual, {'1', '2', '3', '4'});
+    });
+
+    test('generated programs print their text', () {
+      for (var i = 33; i < 256; i++) {
+        var text = String.fromCharCode(i);
+        if (text.trim().isEmpty) continue;
+        expect(interpretBefunge(generateBefunge(text)).Output, text);
+      }
+      for (var length = 1; length <= 160; length++) {
+        var text = 'A\$b' .padRight(length, 'xyz{').substring(0, length);
+        expect(interpretBefunge(generateBefunge(text)).Output, text);
+      }
+    });
+  });
 }

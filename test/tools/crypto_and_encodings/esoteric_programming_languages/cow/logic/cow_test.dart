@@ -53,4 +53,24 @@ void main() {
       });
     }
   });
+
+  group("Cow.interpretCow input and executed commands:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'code': 'oom OOM moO Moo Moo', 'input': '-12x', 'expectedOutput': '-12\nx', 'error': ''},
+      {'code': 'Moo', 'input': '', 'expectedOutput': '', 'error': 'common_programming_error_no_input'},
+      {'code': 'oom', 'input': '', 'expectedOutput': '', 'error': 'common_programming_error_no_input'},
+      {'code': 'oom', 'input': 'x', 'expectedOutput': '', 'error': 'common_invalid_input'},
+      // mOO executes a jump
+      {'code': 'OOM mOO', 'input': '', 'expectedOutput': '0\n', 'error': 'cow_error_nomatchingMOO'},
+      {'code': 'MoO MoO MoO MoO MoO MoO MoO mOO OOM', 'input': '', 'expectedOutput': '7\n', 'error': ''},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('code: ${elem['code']}, input: ${elem['input']}', () {
+        var _actual = interpretCow(elem['code'] as String, STDIN: elem['input'] as String);
+        expect(_actual.output, elem['expectedOutput']);
+        expect(_actual.error, elem['error']);
+      });
+    }
+  });
 }

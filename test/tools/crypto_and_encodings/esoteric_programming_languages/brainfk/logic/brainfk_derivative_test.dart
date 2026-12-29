@@ -13,18 +13,27 @@ void main() {
       {'code': 'Ook. ook? OOK. OOK. ook! oOk!.! !  ? OOk? Ooooo k! !....?', 'derivative': BRAINFKDERIVATIVE_OOK, 'expectedOutput': '>+-,[].+>'},
       {'code': 'Ook. ook? OOKa. Aber dann OOK. ook! oOk!.! !  Und so? OOk? Ooooo k! !....?', 'derivative': BRAINFKDERIVATIVE_OOK, 'expectedOutput': '>+-,[].+>'},
 
-      {'code': '010011112112', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
-      {'code': '01 00 11 11 21 12', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
-      {'code': '010 011 1121     1   2', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
-      {'code': '0310 011 1444121     1   2', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
+      {'code': '010011112012', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
+      {'code': '01 00 11 11 20 12', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
+      {'code': '010 011 1120     1   2', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
+      {'code': '0310 011 1444120     1   2', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><++,]'},
+
+      // https://esolangs.org/wiki/Trivial_brainfuck_substitution
+      {'code': '0100111021200212', 'derivative': BRAINFKDERIVATIVE_TERNARY, 'expectedOutput': '><+-.,[]'},
+      {'code': 'Rechts Links Addition Subtraktion Ausgabe Eingabe Schleifenanfang Schleifenende', 'derivative': BRAINFKDERIVATIVE_GERMAN, 'expectedOutput': '><+-.,[]'},
+      {'code': 'AAAH AAAAGH FUCK SHIT !!!!!! WHAT?! OW OWIE', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '><+-.,[]'},
+      {'code': 'b t bf pl ! ? *gasp* *pomf*', 'derivative': BRAINFKDERIVATIVE_FLUFFLEPUFF, 'expectedOutput': '><+-.,[]'},
+      {'code': 'OwO °w° UwU QwQ @w@ >w< ~w~ ¯w¯', 'derivative': BRAINFKDERIVATIVE_UWU, 'expectedOutput': '><+-.,[]'},
+      {'code': 'Addition + - [ Subtraktion', 'derivative': BRAINFKDERIVATIVE_GERMAN, 'expectedOutput': '+-'},
+      {'code': 'anganawooski', 'derivative': BRAINFKDERIVATIVE_NAGAWOOSKI, 'expectedOutput': '.<>+-'},
 
       {'code': 'pipi pi pi ka pi pikapi pi ka pika pipi chu', 'derivative': BRAINFKDERIVATIVE_PIKALANG, 'expectedOutput': '>++-+,+-[>]'},
       {'code': 'pipipipikapipikapipikapikapipichu', 'derivative': BRAINFKDERIVATIVE_PIKALANG, 'expectedOutput': '>+,,,-+<'},
       {'code': 'pipi pi    pi ka pi PikaPi glu Pi man ka manda    pika pipi chu', 'derivative': BRAINFKDERIVATIVE_PIKALANG, 'expectedOutput': '>++-+,+-[>]'},
 
-      {'code': 'AAAAGH F*CK WHAT?', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
-      {'code': 'AAAAGHF*CKWHAT?', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
-      {'code': 'aaaaghf*ckwhat?', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
+      {'code': 'AAAAGH FUCK WHAT?!', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
+      {'code': 'AAAAGHFUCKWHAT?!', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
+      {'code': 'aaaaghfuckwhat?!', 'derivative': BRAINFKDERIVATIVE_SCREAMCODE, 'expectedOutput': '<+,'},
 
       {'code': 'aAaA AAAA aaAA aAaa aaaa aaaA AAAA AAaa aAaA AAaa AaAa', 'derivative': BRAINFKDERIVATIVE_AAA, 'expectedOutput': '>+[,.]+<><-'},
       {'code': 'aAaAAAAAaaAAaAaaaaaaaaaAAAAAAAaaaAaAAAaaAaAa', 'derivative': BRAINFKDERIVATIVE_AAA, 'expectedOutput': '>+[,.]+<><-'},

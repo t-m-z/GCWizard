@@ -93,7 +93,7 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
     BigInt x;
     BigInt y;
     BigInt value;
-    List<String> STDIN = input.split(' ');
+    int inputPosition = 0;
     List<String> STDOUT = [];
 
     bool stringMode = false;
@@ -103,6 +103,32 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
     _x = 0;
     _y = 0;
     _iterations = 0;
+
+    BefungeOutput stop(String error) {
+      _BefungeStack.add(stack.toString());
+      return BefungeOutput(
+          Output: STDOUT.join('').trim(),
+          Error: error,
+          Iteration: _iterations.toString(),
+          curPosX: _x.toString(),
+          curPosY: _y.toString(),
+          BefungeStack: _BefungeStack,
+          PC: _PC,
+          Command: _Command,
+          Mnemonic: _Mnemonic);
+    }
+
+    // next number of the input, numbers are separated by whitespace
+    ({BigInt? number, String error}) readNumber() {
+      var word = RegExp(r'\s*(\S+)\s?').matchAsPrefix(input, inputPosition);
+      if (word == null) return (number: null, error: _BEFUNGE_ERROR_NO_INPUT);
+
+      var number = BigInt.tryParse(word.group(1)!);
+      if (number == null) return (number: null, error: _BEFUNGE_ERROR_INVALID_INPUT);
+
+      inputPosition = word.end;
+      return (number: number, error: '');
+    }
 
     _BefungeStack = [];
     _PC = [];
@@ -230,35 +256,11 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
               a = stack.pop();
               b = stack.pop();
               if (a == BigInt.zero) {
-                if (STDIN.isEmpty) {
-                  _BefungeStack.add(stack.toString());
-                  return BefungeOutput(
-                      Output: STDOUT.join('').trim(),
-                      Error: _BEFUNGE_ERROR_NO_INPUT,
-                      Iteration: _iterations.toString(),
-                      curPosX: _x.toString(),
-                      curPosY: _y.toString(),
-                      BefungeStack: _BefungeStack,
-                      PC: _PC,
-                      Command: _Command,
-                      Mnemonic: _Mnemonic);
-                }
-
-                if (int.tryParse(STDIN.last) == null) {
-                  _BefungeStack.add(stack.toString());
-                  return BefungeOutput(
-                      Output: STDOUT.join('').trim(),
-                      Error: _BEFUNGE_ERROR_INVALID_INPUT,
-                      Iteration: _iterations.toString(),
-                      curPosX: _x.toString(),
-                      curPosY: _y.toString(),
-                      BefungeStack: _BefungeStack,
-                      PC: _PC,
-                      Command: _Command,
-                      Mnemonic: _Mnemonic);
-                }
-
-                a = BigInt.from(int.parse(STDIN.last));
+                // division by zero: the divisor is taken from the input
+                var divisor = readNumber();
+                if (divisor.number == null) return stop(divisor.error);
+                if (divisor.number == BigInt.zero) return stop(_BEFUNGE_ERROR_INVALID_INPUT);
+                a = divisor.number!;
               }
 
               stack.push(b ~/ a);
@@ -268,7 +270,15 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
             case '%': // modulo
               a = stack.pop();
               b = stack.pop();
-              stack.push(b % a);
+              if (a == BigInt.zero) {
+                // division by zero: the divisor is taken from the input
+                var divisor = readNumber();
+                if (divisor.number == null) return stop(divisor.error);
+                if (divisor.number == BigInt.zero) return stop(_BEFUNGE_ERROR_INVALID_INPUT);
+                a = divisor.number!;
+              }
+
+              stack.push(b.remainder(a));
               _Mnemonic.add('mod ' + b.toString() + ', ' + a.toString());
               break;
 
@@ -317,8 +327,8 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
               break;
 
             case '#': // skip - do nothing
-              _x = _x + dx;
-              _y = _y + dy;
+              _calculateNewX(dx);
+              _calculateNewY(dy);
               _Mnemonic.add('skip');
               break;
 
@@ -328,7 +338,7 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
               break;
 
             case '?': // move random
-              switch (random.nextInt(3)) {
+              switch (random.nextInt(4)) {
                 case 0:
                   dx = 1;
                   dy = 0;
@@ -350,54 +360,16 @@ BefungeOutput interpretBefunge(String program, {String input = ''}) {
               break;
 
             case '&': // input decimal
-              if (STDIN.isEmpty || STDIN.join('').isEmpty) {
-                _BefungeStack.add(stack.toString());
-                return BefungeOutput(
-                    Output: STDOUT.join('').trim(),
-                    Error: _BEFUNGE_ERROR_NO_INPUT,
-                    Iteration: _iterations.toString(),
-                    curPosX: _x.toString(),
-                    curPosY: _y.toString(),
-                    BefungeStack: _BefungeStack,
-                    PC: _PC,
-                    Command: _Command,
-                    Mnemonic: _Mnemonic);
-              }
-
-              if (int.tryParse(STDIN.last) == null) {
-                _BefungeStack.add(stack.toString());
-                return BefungeOutput(
-                    Output: STDOUT.join('').trim(),
-                    Error: _BEFUNGE_ERROR_INVALID_INPUT,
-                    Iteration: _iterations.toString(),
-                    curPosX: _x.toString(),
-                    curPosY: _y.toString(),
-                    BefungeStack: _BefungeStack,
-                    PC: _PC,
-                    Command: _Command,
-                    Mnemonic: _Mnemonic);
-              }
-
-              stack.push(BigInt.from(int.parse(STDIN.last)));
-              STDIN.removeLast();
+              var number = readNumber();
+              if (number.number == null) return stop(number.error);
+              stack.push(number.number!);
               _Mnemonic.add('input int');
               break;
 
             case '~': // input char
-              if (STDIN.isEmpty || STDIN.join('').isEmpty) {
-                _BefungeStack.add(stack.toString());
-                return BefungeOutput(
-                    Output: STDOUT.join('').trim(),
-                    Error: _BEFUNGE_ERROR_NO_INPUT,
-                    Iteration: _iterations.toString(),
-                    curPosX: _x.toString(),
-                    curPosY: _y.toString(),
-                    BefungeStack: _BefungeStack,
-                    PC: _PC,
-                    Command: _Command,
-                    Mnemonic: _Mnemonic);
-              }
-              stack.push(BigInt.from(STDIN.last[0].codeUnitAt(0)));
+              if (inputPosition >= input.length) return stop(_BEFUNGE_ERROR_NO_INPUT);
+              stack.push(BigInt.from(input.codeUnitAt(inputPosition)));
+              inputPosition++;
               _Mnemonic.add('input char');
               break;
 
@@ -548,11 +520,11 @@ bool _infiniteLoop() {
 }
 
 bool _outOfBounds() {
-  return (_y > _SCREENHEIGHT || _x > _SCREENWIDTH);
+  return (_y >= _SCREENHEIGHT || _x >= _SCREENWIDTH);
 }
 
 bool _outOfBoundsAccess({required BigInt y, required BigInt x}) {
-  return (y > BigInt.from(_SCREENHEIGHT) || y < BigInt.zero || x > BigInt.from(_SCREENWIDTH) || x < BigInt.zero);
+  return (y >= BigInt.from(_SCREENHEIGHT) || y < BigInt.zero || x >= BigInt.from(_SCREENWIDTH) || x < BigInt.zero);
 }
 
 void _put({required BigInt y, required BigInt x, required BigInt value}) {
@@ -578,17 +550,8 @@ List<BigInt> _fillProgram(String program) {
 }
 
 bool _correctBefungeProgramLength(String program) {
-  int i = 1;
-  if (program.length > BEFUNGE_MAX_LENGTH_PROGRAM) {
-    return false;
-  } else {
-    for (String line in program.split('\n')) {
-      if (line.length > _SCREENWIDTH) return false;
-    }
-    i++;
-  }
-  if (i > _SCREENHEIGHT) return false;
-  return true;
+  var lines = program.trimRight().split('\n');
+  return lines.length <= _SCREENHEIGHT && lines.every((line) => line.length <= _SCREENWIDTH);
 }
 
 String generateBefunge(String OutputText) {
@@ -604,6 +567,8 @@ String generateBefunge(String OutputText) {
     }
   });
 
+  // the last arrow must not be placed on the edge of the torus
+  if (code.length % (_SCREENWIDTH - 2) == _SCREENWIDTH - 3) code = code + ' ';
   code = code + 'v';
 
   // refactor program into the correct pg format - 80x25 torus

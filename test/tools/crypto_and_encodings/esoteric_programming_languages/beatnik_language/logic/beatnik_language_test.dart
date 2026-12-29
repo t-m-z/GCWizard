@@ -188,4 +188,9 @@ DIE IRONIE IST UNSER VERLUST AN STARKER ETHIK - SO ZIEMLICH.''';
   });
 
 
+
+  test('Beatnik: push may be the last command', () {
+    var _actual = interpretBeatnik(scrabbleID_EN, '5 65', '');
+    expect(_actual.output.join(''), '');
+  });
 }

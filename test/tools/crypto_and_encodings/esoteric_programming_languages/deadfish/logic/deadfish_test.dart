@@ -25,6 +25,9 @@ void main() {
       {'expectedOutput' : 'Hallo Welt', 'input' : 'iisiiiisiiiiiiiioiiiiiiiiiiiiiiiiiiiiiiiiioiiiiiiiiiiiooiiiodddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddoiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiioiiiiiiiiiiiiiioiiiiiiioiiiiiiiio'},
       {'expectedOutput' : 'H', 'input' : 'IISIIIISIIIIIIIIO'},
 
+      // https://esolangs.org/wiki/Deadfish: 256 becomes 0
+      {'expectedOutput' : '0', 'input' : 'iissso'},
+      {'expectedOutput' : '288', 'input' : 'diissisdo'},
       {'expectedOutput' : '0 0', 'input' : 'Otto'},
       {'expectedOutput' : '0 0 0 1 0 1 2 2 4 3', 'input' : 'Otto, Odilo und Otila wohnen in Honolulu in ihrem orangenen Domizil'},
     ];

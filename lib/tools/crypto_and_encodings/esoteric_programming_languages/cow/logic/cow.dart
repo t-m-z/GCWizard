@@ -41,6 +41,8 @@ const _ERROR_COW_LOOPNOTOPEND = 'cow_error_nomatchingMOO';
 const _ERROR_COW_LOOPNOTCLOSED = 'cow_error_nomatchingmoo';
 const _ERROR_COW_MEMORYOUTOFBOUNDS = 'common_programming_error_memoryoutofbounds';
 const _ERROR_COW_INFINITELOOP = 'common_programming_error_infinite_loop';
+const _ERROR_COW_NOINPUT = 'common_programming_error_no_input';
+const _ERROR_COW_INVALIDINPUT = 'common_invalid_input';
 const _ERROR_COW_MAXITERATIONS = 'common_programming_error_maxiterations';
 
 const _commandsMooToInteger = {
@@ -199,8 +201,9 @@ int _execCommand(
         _halt = true;
       } else {
         if (_memoryBlocksArray[_currentBlockIndex] >= 0 && _memoryBlocksArray[_currentBlockIndex] <= 11) {
-          _execCommand(
-              _memoryBlocksArray[_currentBlockIndex], instructionsArray, instructionIndex, instructionIndex, STDIN);
+          // the executed command may be a jump
+          return _execCommand(
+              _memoryBlocksArray[_currentBlockIndex], instructionsArray, instructionIndex, numberOfInstructions, STDIN);
         } else {
           _error = _ERROR_COW_INVALIDCODE;
           _halt = true;
@@ -212,8 +215,13 @@ int _execCommand(
       // If current memory block has a 0 in it, read a single ASCII character from STDIN and store it in the current memory block.
       // If the current memory block is not 0, then print the ASCII character that corresponds to the value in the current memory block to STDOUT.
       if (_memoryBlocksArray[_currentBlockIndex] == 0) {
-        _memoryBlocksArray[_currentBlockIndex] = STDIN.codeUnitAt(_inputPointer);
-        _inputPointer++;
+        if (_inputPointer < STDIN.length) {
+          _memoryBlocksArray[_currentBlockIndex] = STDIN.codeUnitAt(_inputPointer);
+          _inputPointer++;
+        } else {
+          _error = _ERROR_COW_NOINPUT;
+          _halt = true;
+        }
       } else {
         _STDOUT = _STDOUT + String.fromCharCode(_memoryBlocksArray[_currentBlockIndex] % 256);
       }
@@ -284,12 +292,14 @@ int _execCommand(
 
     case 11: // oom
       // Read an integer from STDIN and put it into the current memory block
-      String digit = '';
-      while (int.tryParse(STDIN[_inputPointer]) != null) {
-        digit = digit + STDIN[_inputPointer];
-        _inputPointer++;
+      var number = RegExp(r'\s*([+-]?\d{1,15})').matchAsPrefix(STDIN, _inputPointer);
+      if (number != null) {
+        _memoryBlocksArray[_currentBlockIndex] = int.parse(number.group(1)!);
+        _inputPointer = number.end;
+      } else {
+        _error = STDIN.substring(_inputPointer).trim().isEmpty ? _ERROR_COW_NOINPUT : _ERROR_COW_INVALIDINPUT;
+        _halt = true;
       }
-      _memoryBlocksArray[_currentBlockIndex] = int.parse(digit);
       break;
 
     default:

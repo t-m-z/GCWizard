@@ -47,12 +47,14 @@ String decodeDeadfish(String text) {
     switch (character) {
       case 'i':
         memory++;
+        if (memory == 256) memory = 0; // https://esolangs.org/wiki/Deadfish
         break;
       case 'd':
         memory = max(0, memory - 1);
         break;
       case 's':
         memory *= memory;
+        if (memory == 256) memory = 0;
         break;
       case 'o':
         if (memory < 32 || memory > 255) isASCII = false;
