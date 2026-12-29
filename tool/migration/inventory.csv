@@ -953,9 +953,9 @@ hashes_identification,hashes_identification,HashIdentification_hashes_identifica
 hashes_overview,hashes_overview,HashOverview_hashes_overview,HashOverview,,single,,C,open,text,,no,,,lib/tools/crypto_and_encodings/hashes/hashes_overview/widget/hashes_overview.dart
 heatindex,heatindex,HeatIndex_heatindex,HeatIndex,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/heat_index/widget/heat_index.dart
 hexadecimal,hexadecimal,Hexadecimal_hexadecimal,Hexadecimal,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag integer text,,no,science_and_technology/numeral_bases,,lib/tools/science_and_technology/hexadecimal/widget/hexadecimal.dart
-hill,hill,Hill_hill,Hill,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,science_and_technology/divisor,,lib/tools/crypto_and_encodings/hill/widget/hill.dart
+hill,hill,Hill_hill,Hill,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,science_and_technology/divisor,,lib/tools/crypto_and_encodings/hill/widget/hill.dart
 hohoho,hohoho,Hohoho_hohoho,Hohoho,,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/hohoho/widget/hohoho.dart
-homophone,homophone,Homophone_homophone,Homophone,CRYPTOGRAPHY,single,,C,open,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/homophone/widget/homophone.dart
+homophone,homophone,Homophone_homophone,Homophone,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/homophone/widget/homophone.dart
 houdini,houdini,Houdini_houdini,Houdini,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/houdini/widget/houdini.dart
 humidex,humidex,Humidex_humidex,Humidex,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/humidex/widget/humidex.dart
 hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
@@ -982,7 +982,7 @@ look_and_say,look_and_say,LookAndSayText_look_and_say,LookAndSayText,,single,,C,
 major_system,major_system,MajorSystem_major_system,MajorSystem,CRYPTOGRAPHY,single,,C,open,flag text,,yes,,,lib/tools/crypto_and_encodings/major_system/widget/major_system.dart
 malbolge,malbolge,Malbolge_malbolge,Malbolge,,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/malbolge/widget/malbolge.dart
 mathematical_constants,mathematical_constants,MathematicalConstants_mathematical_constants,MathematicalConstants,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,no,,,lib/tools/science_and_technology/mathematical_constants/widget/mathematical_constants.dart
-mexicanarmycipherwheel,mexicanarmycipherwheel,MexicanArmyCipherWheel_mexicanarmycipherwheel,MexicanArmyCipherWheel,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/mexican_army_cipher_wheel/widget/mexican_army_cipher_wheel.dart
+mexicanarmycipherwheel,mexicanarmycipherwheel,MexicanArmyCipherWheel_mexicanarmycipherwheel,MexicanArmyCipherWheel,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/mexican_army_cipher_wheel/widget/mexican_army_cipher_wheel.dart
 midi,midi,MIDI_midi,MIDI,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec|choice|flag integer,,no,,,lib/tools/science_and_technology/midi/midi_overview/widget/midi_overview.dart
 morbit,morbit,Morbit_morbit,Morbit,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/morbit/widget/morbit.dart
 morse,morse,Morse_morse,Morse,,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/morse/widget/morse.dart
@@ -1008,7 +1008,7 @@ pollux,pollux,Pollux_pollux,Pollux,CRYPTOGRAPHY,single,,C,open,codec|choice|flag
 polybios,polybios,Polybios_polybios,Polybios,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/polybios/widget/polybios.dart
 porta,porta,Porta_porta,Porta,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/porta/widget/porta.dart
 postcode,postcode,Postcode_postcode,Postcode,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution science_and_technology/cross_sums,,lib/tools/science_and_technology/postcode/widget/postcode.dart
-primealphabet,primealphabet,PrimeAlphabet_primealphabet,PrimeAlphabet,CRYPTOGRAPHY,single,,C,open,choice codec|choice|flag text,,yes,crypto_and_encodings/homophone,,lib/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart
+primealphabet,primealphabet,PrimeAlphabet_primealphabet,PrimeAlphabet,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag text,,yes,crypto_and_encodings/homophone,,lib/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart
 primes_integerfactorization,primes_integerfactorization,IntegerFactorization_primes_integerfactorization,IntegerFactorization,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/primes/primes_integerfactorization/widget/primes_integerfactorization.dart
 primes_isprime,primes_isprime,IsPrime_primes_isprime,IsPrime,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/primes/primes_isprime/widget/primes_isprime.dart
 primes_nearestprime,primes_nearestprime,NearestPrime_primes_nearestprime,NearestPrime,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/primes/primes_nearestprime/widget/primes_nearestprime.dart
@@ -1053,7 +1053,7 @@ scrabbleoverview,scrabbleoverview,ScrabbleOverview_scrabbleoverview,ScrabbleOver
 shadowlength,shadowlength,ShadowLength_shadowlength,ShadowLength,,single,,C,open,coordinate unit,,no,coords/map_view coords/waypoint_projection science_and_technology/unit_converter,,lib/tools/science_and_technology/astronomy/shadow_length/widget/shadow_length.dart
 skytale,skytale,Skytale_skytale,Skytale,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/skytale/widget/skytale.dart
 slash_and_pipe,slash_and_pipe,SlashAndPipe_slash_and_pipe,SlashAndPipe,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/slash_and_pipe/widget/slash_and_pipe.dart
-solitaire,solitaire,Solitaire_solitaire,Solitaire,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/solitaire/widget/solitaire.dart
+solitaire,solitaire,Solitaire_solitaire,Solitaire,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/solitaire/widget/solitaire.dart
 sort,sort,Sort_sort,Sort,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag flag text,,no,,,lib/tools/science_and_technology/sort/widget/sort.dart
 spelling_alphabets_crypt,spelling_alphabets_crypt,SpellingAlphabetsCrypt_spelling_alphabets_crypt,SpellingAlphabetsCrypt,,single,,C,open,codec|choice|flag text,,no,crypto_and_encodings/substitution,,lib/tools/science_and_technology/spelling_alphabets/spelling_alphabets_crypt/widget/spelling_alphabets_crypt.dart
 spelling_alphabets_list,spelling_alphabets_list,SpellingAlphabetsList_spelling_alphabets_list,SpellingAlphabetsList,,single,,C,open,,,no,,,lib/tools/science_and_technology/spelling_alphabets/spelling_alphabets_list/widget/spelling_alphabets_list.dart

@@ -1,0 +1,17 @@
+{
+  "tool.hill": "Hill Cipher",
+  "hill.input": "Text",
+  "hill.key": "Key",
+  "hill.size": "Matrix size",
+  "hill.alphabet": "Alphabet",
+  "hill.fill": "Fill character",
+  "hill.text": "Text",
+  "hill.text_one_way": "Text (key not invertible: cannot be decrypted)",
+  "hill.matrix": "Key matrix",
+  "hill.values": "Values",
+  "error_hill_alphabet": "The alphabet needs at least two different characters.",
+  "error_hill_key_empty": "The key contains no character of the alphabet.",
+  "error_hill_key": "This key does not yield an invertible matrix, so nothing can be decrypted.",
+  "error_hill_fill": "The fill character must be exactly one character of the alphabet.",
+  "hill.keywords": "lesterhill polygraphic polyalphabetic substitution linear algebra matrix"
+}

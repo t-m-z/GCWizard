@@ -1,0 +1,11 @@
+{
+  "tool.mexicanarmycipherwheel": "Mexican Army Cipher Wheel",
+  "mexicanarmycipherwheel.input": "Text",
+  "mexicanarmycipherwheel.ring1": "Number below A, ring 1",
+  "mexicanarmycipherwheel.ring2": "Number below A, ring 2",
+  "mexicanarmycipherwheel.ring3": "Number below A, ring 3",
+  "mexicanarmycipherwheel.ring4": "Number below A, ring 4 (100 = 00)",
+  "mexicanarmycipherwheel.text": "Text",
+  "mexicanarmycipherwheel.table": "Numbers per letter",
+  "mexicanarmycipherwheel.keywords": "mexicanarmy mexico disk disc"
+}
