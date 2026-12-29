@@ -160,7 +160,7 @@ const _VanityToNLD = {
   '7868': 'PUNT',
 };
 const _VanityToNOR = {
-  '685': 'NUL',
+  '6855': 'NULL',
   '36': 'EN',
   '388': 'ETT',
   '86': 'TO',

@@ -31,7 +31,7 @@ void main(){
       { 'input': 'mrrzazampxevozampuzamvol', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 22408, numbersystem: '', title: '', error: '')},
     // selmade
       { 'input': 'mrrzazamrrvozapuzamrrvol', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 23464, numbersystem: '', title: '', error: '')},
-      { 'input': 'mrrzazamrrvozapuzamun', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 23424, numbersystem: '', title: '', error: '')},
+      { 'input': 'mrrzazamrrvozapuzamun', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 23426, numbersystem: '', title: '', error: '')},
       { 'input': 'mevozapxezamevomun', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 1234, numbersystem: '', title: '', error: '')},
       { 'input': 'zazamevozapuzapuvopey', 'language': NumeralWordsLanguage.NAVI,        'expectedOutput': OutputConvertToNumber(number: 5555, numbersystem: '', title: '', error: '')},
 
