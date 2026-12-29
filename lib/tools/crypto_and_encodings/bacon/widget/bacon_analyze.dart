@@ -81,7 +81,7 @@ class _BaconAnalyzeState extends State<BaconAnalyze> {
         : BaconType.FULL;
     Widget outputWidget;
 
-    _analyzeText = _testText(_currentInput);
+    _analyzeText = !isBaconCode(_currentInput);
 
     String _inputWordwiseUpperLower =
         analyzeBaconCodeWordwiseUpperLowerCase(_currentInput);
@@ -276,20 +276,11 @@ class _BaconAnalyzeState extends State<BaconAnalyze> {
     } else {
       _output = decodeBacon(_currentInput,
           inverse: _inversMode,
-          binary: false,
+          binary: isBaconBinaryCode(_currentInput),
           type: type);
       outputWidget = GCWDefaultOutput(child: _output);
     }
 
     return outputWidget;
-  }
-
-  bool _testText(String code) {
-    if ((code.toUpperCase().replaceAll('A', '').replaceAll('B', '') == '') ||
-        (code.toUpperCase().replaceAll('0', '').replaceAll('1', '') == '')) {
-      return false;
-    } else {
-      return true;
-    }
   }
 }

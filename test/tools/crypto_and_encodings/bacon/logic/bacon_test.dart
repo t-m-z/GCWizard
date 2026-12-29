@@ -369,4 +369,20 @@ void main() {
       });
     }
   });
+
+  group("Bacon.isBaconCode:", () {
+    for (var (input, code, binary) in [
+      ('AAAAB BAAAA', true, false),
+      ('aaaab\nbaaaa', true, false),
+      ('00001 10000', true, true),
+      ('0000110000', true, true),
+      ('AAAAB 10000', false, false),
+      ('Am Berg', false, false),
+    ]) {
+      test('input: $input', () {
+        expect(isBaconCode(input), code);
+        expect(isBaconBinaryCode(input), binary);
+      });
+    }
+  });
 }

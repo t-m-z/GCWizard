@@ -25,6 +25,7 @@ void main() {
       {'input' : 'ABCDEF', 'format' : InputFormat.AUTO, 'key' : 'FE', "keyFormat" : InputFormat.AUTO, 'expectedOutput' : '.Úð', 'outputFormat' : OutputFormat.TEXT, 'errorCode' : ErrorCode.OK},
 
       {'input' : '01000001 01000010 01000011 01000100 01000101 01000110', 'format' : InputFormat.AUTO, 'key' : 'FE', "keyFormat" : InputFormat.AUTO, 'expectedOutput' : '72 55 5C DD 7D 1E', 'outputFormat' : OutputFormat.HEX, 'errorCode' : ErrorCode.OK},
+      {'input' : '010000010100001001000011010001000100010101000110', 'format' : InputFormat.BINARY, 'key' : 'FE', "keyFormat" : InputFormat.AUTO, 'expectedOutput' : '72 55 5C DD 7D 1E', 'outputFormat' : OutputFormat.HEX, 'errorCode' : ErrorCode.OK},
       {'input' : '01000001 01000010 01000011 01000100 01000101 01000110', 'format' : InputFormat.BINARY, 'key' : 'FE', "keyFormat" : InputFormat.AUTO, 'expectedOutput' : '72 55 5C DD 7D 1E', 'outputFormat' : OutputFormat.HEX, 'errorCode' : ErrorCode.OK},
       {'input' : '01000001 01000010 01000011 01000100 01000101 01000110', 'format' : InputFormat.BINARY, 'key' : 'FE', "keyFormat" : InputFormat.BINARY, 'expectedOutput' : '', 'outputFormat' : OutputFormat.HEX, 'errorCode' : ErrorCode.KEY_FORMAT},
       {'input' : '01000001 01000010 01000011 01000100 01000101 01000110', 'format' : InputFormat.BINARY, 'key' : '11111110', "keyFormat" : InputFormat.AUTO, 'expectedOutput' : '72 55 5C DD 7D 1E', 'outputFormat' : OutputFormat.HEX, 'errorCode' : ErrorCode.OK},
