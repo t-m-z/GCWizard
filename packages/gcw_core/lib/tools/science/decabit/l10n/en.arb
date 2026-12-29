@@ -1,0 +1,10 @@
+{
+  "tool.decabit": "Decabit",
+  "decabit.input": "Text",
+  "decabit.numeric": "Numbers instead of text",
+  "decabit.plus": "Sign for +",
+  "decabit.minus": "Sign for -",
+  "error_decabit_signs": "The signs for + and - must be different and must not be empty.",
+  "error_decabit_number": "Decabit has no {number}. Possible are 0 to {max}.",
+  "decabit.keywords": "ripplecontrol zellweger ascom power"
+}

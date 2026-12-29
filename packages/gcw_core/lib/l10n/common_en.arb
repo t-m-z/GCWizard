@@ -357,5 +357,20 @@
   "square.merge_no_q": "Q is dropped",
   "square.key": "Key or custom alphabet",
   "square.text": "Text",
-  "square.grid": "Used square"
+  "square.grid": "Used square",
+  "group.language_games": "Language games",
+  "byte_cipher.input_format": "Input format",
+  "byte_cipher.key": "Key",
+  "byte_cipher.key_format": "Key format",
+  "byte_cipher.iv": "Initialisation vector",
+  "byte_cipher.iv_format": "Vector format",
+  "byte_cipher.output_format": "Result format",
+  "byte_cipher.format_auto": "Detect automatically",
+  "byte_cipher.format_text": "Text",
+  "byte_cipher.format_hex": "Hexadecimal",
+  "byte_cipher.format_binary": "Binary",
+  "byte_cipher.format_decimal": "Decimal (0 to 255)",
+  "error_byte_cipher_no_key": "Please enter a key.",
+  "error_byte_cipher_text": "The text contains a character that does not fit into one byte. Latin letters and umlauts are possible.",
+  "error_byte_cipher_format": "The input does not match the selected format."
 }
