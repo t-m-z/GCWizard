@@ -1,0 +1,8 @@
+{
+  "tool.skytale": "Skytale",
+  "skytale.input": "Text",
+  "skytale.rows": "Perimeter (rows)",
+  "skytale.width": "Characters per field (strip width)",
+  "skytale.columns": "Columns (0 = as many as needed)",
+  "skytale.keywords": "scytale stick transposition"
+}

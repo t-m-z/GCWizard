@@ -883,7 +883,7 @@ brainfk,brainfk,Brainfk_brainfk,Brainfk,,single,,C,open,codec|choice|flag text,,
 burrowswheeler,burrowswheeler,BurrowsWheeler_burrowswheeler,BurrowsWheeler,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/burrows_wheeler/widget/burrows_wheeler.dart
 caesar,caesar,Caesar_caesar,Caesar,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,no,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/caesar/widget/caesar.dart
 catan,catan,Catan_catan,Catan,GAMES,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/games/catan/widget/catan.dart
-chao,chao,Chao_chao,Chao,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/reverse,,lib/tools/crypto_and_encodings/chao/widget/chao.dart
+chao,chao,Chao_chao,Chao,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/reverse,,lib/tools/crypto_and_encodings/chao/widget/chao.dart
 chef,chef,Chef_chef,Chef,,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/chef_language/widget/chef_language.dart
 chickenlanguage,chickenlanguage,ChickenLanguage_chickenlanguage,ChickenLanguage,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/chicken_language/widget/chicken_language.dart
 chronogram,chronogram,Chronogram_chronogram,Chronogram,,single,,C,open,flag text,,yes,,,lib/tools/crypto_and_encodings/roman_numbers/chronogram/widget/chronogram.dart
@@ -936,7 +936,7 @@ dna_nucleicacidsequence,dna_nucleicacidsequence,DNANucleicAcidSequence_dna_nucle
 dtmf,dtmf,DTMF_dtmf,DTMF,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/science_and_technology/dtmf/widget/dtmf.dart
 duckspeak,duckspeak,DuckSpeak_duckspeak,DuckSpeak,,single,,C,open,codec|choice|flag text,,yes,science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/language_games/duck_speak/widget/duck_speak.dart
 earwigo_textdeobfuscation,earwigo_textdeobfuscation,EarwigoTextDeobfuscation_earwigo_textdeobfuscation,EarwigoTextDeobfuscation,,single,,C,open,codec|choice|flag text,,no,wherigo,,lib/tools/wherigo/earwigo_text_deobfuscation/widget/earwigo_text_deobfuscation.dart
-echo,echo,Echo_echo,Echo,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/echo/widget/echo.dart
+echo,echo,Echo_echo,Echo,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/echo/widget/echo.dart
 elementsofgeocaching_dataview,elementsofgeocaching_dataview,ElementsOfGeocachingDataView_elementsofgeocaching_dataview,ElementsOfGeocachingDataView,,single,,C,open,codec|choice|flag,,no,crypto_and_encodings/roman_numbers/roman_numbers science_and_technology/unit_converter,,lib/tools/science_and_technology/periodic_table/periodic_table_data_view/widget/elements_of_geocaching_data_view.dart
 enclosedareas,enclosedareas,EnclosedAreas_enclosedareas,EnclosedAreas,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/enclosed_areas/widget/enclosed_areas.dart
 enigma,enigma,Enigma_enigma,Enigma,CRYPTOGRAPHY,single,,C,open,choice flag integer text,,yes,,,lib/tools/crypto_and_encodings/enigma/widget/enigma.dart
@@ -970,7 +970,7 @@ ipcodes,ipcodes,IPCodes_ipcodes,IPCodes,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,
 judoon,judoon,Judoon_judoon,Judoon,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/language_games/judoon/widget/judoon.dart
 juno,juno,Juno_juno,Juno,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/juno/widget/juno.dart
 jupiter,jupiter,Jupiter_jupiter,Jupiter,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/jupiter/widget/jupiter.dart
-kamasutra,kamasutra,Kamasutra_kamasutra,Kamasutra,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/kamasutra/widget/kamasutra.dart
+kamasutra,kamasutra,Kamasutra_kamasutra,Kamasutra,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/kamasutra/widget/kamasutra.dart
 kaprekar,kaprekar,Kaprekar_kaprekar,Kaprekar,SCIENCE_AND_TECHNOLOGY,single,,C,open,integer,,no,,,lib/tools/science_and_technology/kaprekar/widget/kaprekar.dart
 karol_robot,karol_robot,KarolRobot_karol_robot,KarolRobot,,single,,C,open,codec|choice|flag text,,yes,images_and_files/binary2image,,lib/tools/crypto_and_encodings/esoteric_programming_languages/karol_robot/widget/karol_robot.dart
 kenny,kenny,Kenny_kenny,Kenny,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/kenny/widget/kenny.dart
@@ -1006,7 +1006,7 @@ playfair,playfair,Playfair_playfair,Playfair,CRYPTOGRAPHY,single,,C,open,codec|c
 pokemon_code,pokemon_code,Pokemon_pokemon_code,Pokemon,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/pokemon/widget/pokemon.dart
 pollux,pollux,Pollux_pollux,Pollux,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/pollux/widget/pollux.dart
 polybios,polybios,Polybios_polybios,Polybios,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/polybios/widget/polybios.dart
-porta,porta,Porta_porta,Porta,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/porta/widget/porta.dart
+porta,porta,Porta_porta,Porta,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/porta/widget/porta.dart
 postcode,postcode,Postcode_postcode,Postcode,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution science_and_technology/cross_sums,,lib/tools/science_and_technology/postcode/widget/postcode.dart
 primealphabet,primealphabet,PrimeAlphabet_primealphabet,PrimeAlphabet,CRYPTOGRAPHY,single,,C,open,choice codec|choice|flag text,,yes,crypto_and_encodings/homophone,,lib/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart
 primes_integerfactorization,primes_integerfactorization,IntegerFactorization_primes_integerfactorization,IntegerFactorization,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/primes/primes_integerfactorization/widget/primes_integerfactorization.dart
@@ -1019,8 +1019,8 @@ protocolbuffer,protocolbuffer,ProtocolBuffer_protocolbuffer,ProtocolBuffer,CRYPT
 punycode,punycode,Punycode_punycode,Punycode,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/punycode/widget/punycode.dart
 quadratic_equation,quadratic_equation,QuadraticEquation_quadratic_equation,QuadraticEquation,SCIENCE_AND_TECHNOLOGY,single,,C,open,text,,no,,,lib/tools/science_and_technology/quadratic_equation/widget/quadratic_equation.dart
 rabbit,rabbit,Rabbit_rabbit,Rabbit,CRYPTOGRAPHY,single,,C,open,text,,yes,crypto_and_encodings/rc4,,lib/tools/crypto_and_encodings/rabbit/widget/rabbit.dart
-ragbaby,ragbaby,Ragbaby_ragbaby,Ragbaby,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/ragbaby/widget/ragbaby.dart
-railfence,railfence,RailFence_railfence,RailFence,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/rail_fence/widget/rail_fence.dart
+ragbaby,ragbaby,Ragbaby_ragbaby,Ragbaby,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/ragbaby/widget/ragbaby.dart
+railfence,railfence,RailFence_railfence,RailFence,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/rail_fence/widget/rail_fence.dart
 ralcolorcodes,ralcolorcodes,RALColorCodes_ralcolorcodes,RALColorCodes,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/colors/ral_color_codes/widget/ral_color_codes.dart
 randomizer_cards,randomizer_cards,RandomizerCards_randomizer_cards,RandomizerCards,,single,,C,open,choice codec|choice|flag coordinate decimal flag integer text unit,,yes,coords/map_view coords/waypoint_projection crypto_and_encodings/alphabet_values science_and_technology/colors science_and_technology/colors/color_tool science_and_technology/cross_sums science_and_technology/unit_converter,,lib/tools/general_tools/randomizer/widget/randomizer_cards.dart
 randomizer_coin,randomizer_coin,RandomizerCoin_randomizer_coin,RandomizerCoin,,single,,C,open,choice codec|choice|flag coordinate decimal flag integer text unit,,yes,coords/map_view coords/waypoint_projection crypto_and_encodings/alphabet_values science_and_technology/colors science_and_technology/colors/color_tool science_and_technology/cross_sums science_and_technology/unit_converter,,lib/tools/general_tools/randomizer/widget/randomizer_coin.dart
@@ -1035,7 +1035,7 @@ rc4,rc4,RC4_rc4,RC4,CRYPTOGRAPHY,single,,C,open,text,,yes,science_and_technology
 regex,regex,RegEx_regex,RegEx,SCIENCE_AND_TECHNOLOGY,single,,C,open,flag text,,yes,,,lib/tools/science_and_technology/regex/widget/regex.dart
 resistor_colorcodecalculator,resistor_colorcodecalculator,ResistorColorCodeCalculator_resistor_colorcodecalculator,ResistorColorCodeCalculator,,single,,C,open,integer,,no,science_and_technology/unit_converter,,lib/tools/science_and_technology/resistor/resistor_colorcodecalculator/widget/resistor_colorcodecalculator.dart
 resistor_eia96,resistor_eia96,ResistorEIA96_resistor_eia96,ResistorEIA96,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/resistor/resistor_eia96/widget/resistor_eia96.dart
-reverse,reverse,Reverse_reverse,Reverse,CRYPTOGRAPHY,single,,C,open,text,,yes,,,lib/tools/crypto_and_encodings/reverse/widget/reverse.dart
+reverse,reverse,Reverse_reverse,Reverse,CRYPTOGRAPHY,single,,C,migrated,text,,yes,,,lib/tools/crypto_and_encodings/reverse/widget/reverse.dart
 right_ascension_to_degree,right_ascension_to_degree,RightAscensionToDegree_right_ascension_to_degree,RightAscensionToDegree,,single,,C,open,codec|choice|flag integer,,yes,,,lib/tools/science_and_technology/astronomy/right_ascension_to_degree/widget/right_ascension_to_degree.dart
 robberlanguage,robberlanguage,RobberLanguage_robberlanguage,RobberLanguage,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/robber_language/widget/robber_language.dart
 romannumbers,romannumbers,RomanNumbers_romannumbers,RomanNumbers,,single,,C,open,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution,roman,lib/tools/crypto_and_encodings/roman_numbers/roman_numbers/widget/roman_numbers.dart
@@ -1051,7 +1051,7 @@ rsa_primes_calculator,rsa_primes.calculator,RSAPrimesCalculator_rsa_primes.calcu
 rsa_rsa,rsa_rsa,RSA_rsa_rsa,RSA,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/rsa/rsa/widget/rsa.dart
 scrabbleoverview,scrabbleoverview,ScrabbleOverview_scrabbleoverview,ScrabbleOverview,,single,,C,open,codec|choice|flag text,,yes,science_and_technology/cross_sums,,lib/tools/games/scrabble/widget/scrabble_overview.dart
 shadowlength,shadowlength,ShadowLength_shadowlength,ShadowLength,,single,,C,open,coordinate unit,,no,coords/map_view coords/waypoint_projection science_and_technology/unit_converter,,lib/tools/science_and_technology/astronomy/shadow_length/widget/shadow_length.dart
-skytale,skytale,Skytale_skytale,Skytale,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/skytale/widget/skytale.dart
+skytale,skytale,Skytale_skytale,Skytale,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/skytale/widget/skytale.dart
 slash_and_pipe,slash_and_pipe,SlashAndPipe_slash_and_pipe,SlashAndPipe,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/slash_and_pipe/widget/slash_and_pipe.dart
 solitaire,solitaire,Solitaire_solitaire,Solitaire,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/solitaire/widget/solitaire.dart
 sort,sort,Sort_sort,Sort,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag flag text,,no,,,lib/tools/science_and_technology/sort/widget/sort.dart

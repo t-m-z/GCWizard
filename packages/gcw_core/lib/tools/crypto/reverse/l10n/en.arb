@@ -1,0 +1,9 @@
+{
+  "tool.reverse": "Reverse",
+  "reverse.input": "Text",
+  "reverse.order": "Order",
+  "reverse.order_all": "Everything: 12 345 → 543 21",
+  "reverse.order_blocks": "Blocks: 12 345 → 345 12",
+  "reverse.order_in_blocks": "In each block: 12 345 → 21 543",
+  "reverse.keywords": "reversed backwards inversed inverted inverse"
+}

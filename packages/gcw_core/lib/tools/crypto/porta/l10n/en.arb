@@ -1,0 +1,13 @@
+{
+  "tool.porta": "Porta Cipher",
+  "porta.input": "Text",
+  "porta.key": "Key",
+  "porta.alphabet": "Alphabet",
+  "porta.alphabet_26": "26 letters",
+  "porta.alphabet_22": "Original without J, K, U, W",
+  "porta.table": "Table",
+  "porta.table_original": "Original",
+  "porta.table_reverse": "Reverse",
+  "error_porta_key": "The key contains no letter of the alphabet.",
+  "porta.keywords": "giovannibattistadellaporta vigenere polygraphic polyalphabetic substitution"
+}

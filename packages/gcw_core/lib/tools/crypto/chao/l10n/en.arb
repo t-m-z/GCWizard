@@ -1,0 +1,14 @@
+{
+  "tool.chao": "Chaocipher",
+  "chao.input": "Text",
+  "chao.cipher_alphabet": "Cipher text alphabet",
+  "chao.cipher_alphabet_az": "A–Z",
+  "chao.cipher_alphabet_za": "Z–A",
+  "chao.cipher_alphabet_custom": "Custom cipher text alphabet",
+  "chao.plain_alphabet": "Plain text alphabet",
+  "chao.plain_alphabet_az": "A–Z",
+  "chao.plain_alphabet_za": "Z–A",
+  "chao.plain_alphabet_custom": "Custom plain text alphabet",
+  "error_chao_alphabet": "The alphabet needs exactly 26 different characters.",
+  "chao.keywords": "chao chaocipher john francis byrne"
+}
