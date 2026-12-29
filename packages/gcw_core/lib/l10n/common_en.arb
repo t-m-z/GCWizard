@@ -324,5 +324,9 @@
   "time_zone.utc_p1245": "UTC+12:45 (CHAST)",
   "time_zone.utc_p1300": "UTC+13:00 (NZDT)",
   "time_zone.utc_p1345": "UTC+13:45 (CHADT)",
-  "time_zone.utc_p1400": "UTC+14:00"
+  "time_zone.utc_p1400": "UTC+14:00",
+  "seed.label": "Seed",
+  "seed.new": "Roll again",
+  "seed.helper": "Same seed, same result",
+  "group.randomizer": "Randomizers"
 }

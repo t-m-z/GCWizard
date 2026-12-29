@@ -1,0 +1,11 @@
+{
+  "tool.randomizer_dice": "Dice Thrower",
+  "randomizer_dice.sides": "Dice",
+  "randomizer_dice.d4": "4 sides",
+  "randomizer_dice.d6": "6 sides",
+  "randomizer_dice.d8": "8 sides",
+  "randomizer_dice.d10": "10 sides",
+  "randomizer_dice.d12": "12 sides",
+  "randomizer_dice.d20": "20 sides",
+  "randomizer_dice.keywords": "dice d6 d20 thrower"
+}

@@ -251,6 +251,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
         (f) =>
             f.kind is TextFieldKind ||
             f.kind is IntegerFieldKind ||
+            f.kind is SeedFieldKind ||
             f.kind is DecimalFieldKind ||
             f.kind is CoordinateFieldKind ||
             f.kind is DateTimeFieldKind ||
@@ -563,6 +564,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         clipboard: widget.services.clipboard,
                         error: errorField == field.id ? runError : null,
                         filePicker: widget.services.filePicker,
+                        newSeed: widget.services.newSeed,
                       ),
                     ),
                   ),

@@ -145,6 +145,12 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
       'minimum': ?min,
       'maximum': ?max,
     },
+    SeedFieldKind() => {
+      'type': 'integer',
+      'minimum': 0,
+      'maximum': maxSeed,
+      'description': 'Seed: the same seed gives the same random values.',
+    },
     DecimalFieldKind() => {'type': 'number'},
     FlagFieldKind() => {'type': 'boolean'},
     ChoiceFieldKind(:final options) => _enum([for (final o in options) o.id]),

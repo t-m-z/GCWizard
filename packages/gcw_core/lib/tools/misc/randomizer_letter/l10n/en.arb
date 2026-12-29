@@ -1,0 +1,17 @@
+{
+  "tool.randomizer_letter": "Random letters",
+  "randomizer_letter.alphabet": "Alphabet",
+  "randomizer_letter.alphabet_az": "A–Z",
+  "randomizer_letter.alphabet_de": "German",
+  "randomizer_letter.alphabet_da": "Danish",
+  "randomizer_letter.alphabet_fr": "French",
+  "randomizer_letter.alphabet_es": "Spanish",
+  "randomizer_letter.alphabet_pl": "Polish",
+  "randomizer_letter.alphabet_el": "Greek",
+  "randomizer_letter.alphabet_ru": "Russian",
+  "randomizer_letter.case": "Upper and lower case",
+  "randomizer_letter.case_small": "Lower case",
+  "randomizer_letter.case_capital": "Upper case",
+  "randomizer_letter.case_both": "Both",
+  "randomizer_letter.keywords": "letters alphabet"
+}

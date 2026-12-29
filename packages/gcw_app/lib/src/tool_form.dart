@@ -40,6 +40,7 @@ final class ToolForm extends ChangeNotifier {
           _spreadDateTime(field.id, start?.toString() ?? '');
         case TextFieldKind() ||
             IntegerFieldKind() ||
+            SeedFieldKind() ||
             DecimalFieldKind() ||
             CoordinateFieldKind():
           _textController(field.id).text = start?.toString() ?? '';
@@ -341,17 +342,23 @@ final class ToolForm extends ChangeNotifier {
   }
 
   /// Gibt es etwas, das sich zu speichern bzw. zu rechnen lohnt? Eine Datei
-  /// zählt nur, solange sie noch da ist (sonst kein Lauf, kein Fehler).
+  /// zählt nur, solange sie noch da ist (sonst kein Lauf, kein Fehler). Ohne
+  /// Startzahl ist noch nicht gewürfelt.
   bool get hasInput =>
-      _text.entries.any(
-        (e) =>
-            e.value.text.isNotEmpty &&
-            activeFields.any((f) => f.id == e.key.split('.').first),
-      ) ||
-      activeFields.any(
-        (f) =>
-            f.kind is FileFieldKind && fileRef(f.id) != null && !fileGone(f.id),
-      );
+      !activeFields.any(
+        (f) => f.kind is SeedFieldKind && _text[f.id]!.text.trim().isEmpty,
+      ) &&
+      (_text.entries.any(
+            (e) =>
+                e.value.text.isNotEmpty &&
+                activeFields.any((f) => f.id == e.key.split('.').first),
+          ) ||
+          activeFields.any(
+            (f) =>
+                f.kind is FileFieldKind &&
+                fileRef(f.id) != null &&
+                !fileGone(f.id),
+          ));
 
   Object? _raw(FieldSpec field) {
     switch (field.kind) {
@@ -364,7 +371,7 @@ final class ToolForm extends ChangeNotifier {
         return _dateTimeText(field.id);
       case TextFieldKind():
         return _text[field.id]!.text;
-      case IntegerFieldKind() || DecimalFieldKind():
+      case IntegerFieldKind() || SeedFieldKind() || DecimalFieldKind():
         final text = _text[field.id]!.text.trim();
         if (text.isEmpty) return null;
         return num.tryParse(text.replaceAll(',', '.')) ?? text;

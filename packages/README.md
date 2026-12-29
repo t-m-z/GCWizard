@@ -126,6 +126,13 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Nadel. In beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
 - **Fernschreiber:** Falsch waren einzelne Codes oder Umschaltcodes bei Baudot, ITA-1, ITA-2, ITA-3, ITA-4, CCIR 476, TTS
   und ALGOL (Liste in Pull Request 58). In beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
+- **Scrabble:** Falsch waren einzelne Werte in den Ausgaben Englisch, Französisch, Deutsch (1955-1987), Schwedisch und
+  Finnisch (Liste in Pull Request 62). In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Whirlpool:** Der Hash eines leeren Textes war falsch, der Fehler steckt in `pointycastle`. In beiden Apps umgangen, von
+  Thomas (TMZ) am 29.12.2026 gemergt.
+- **Zufall:** Tools mit Zufallswerten haben ein Feld für die Startzahl (`seedField`), ein Knopf würfelt eine neue. So bleibt
+  RUN-006 (kein Zufall im Lauf) gültig, und geteilte Links zeigen dasselbe Ergebnis. Entschieden von Thomas (TMZ) am
+  29.12.2026.
 
 Noch zu prüfen:
 
