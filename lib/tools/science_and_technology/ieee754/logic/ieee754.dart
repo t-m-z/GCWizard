@@ -1,8 +1,6 @@
 import 'dart:math';
 import 'dart:typed_data';
 
-import 'package:gc_wizard/tools/science_and_technology/numeral_bases/logic/numeral_bases.dart';
-
 String encodeIEEE754(double number, bool bitLength32) {
   var byteData = ByteData(8);
   if (bitLength32) {
@@ -43,14 +41,24 @@ double decodeIEEE754(String binary) {
 }
 
 num _decode(String binary, int eBits, int mBits) {
-  num result = 0.0;
   int s = binary[0] == '1' ? -1 : 1;
-  num b = pow(2, eBits - 1) - 1;
-  num e = int.parse(convertBase(binary.substring(1, eBits + 1), 2, 10)) - b;
-  num m = int.parse(convertBase(binary.substring(eBits), 2, 10)) / pow(2, mBits);
-  if (m < 1) m = m + 1;
+  int maxE = (1 << eBits) - 1;
+  int e = int.parse(binary.substring(1, eBits + 1), radix: 2);
+  double m = BigInt.parse(binary.substring(eBits + 1), radix: 2) / BigInt.two.pow(mBits);
 
-  result = s * pow(2, e) * m;
+  if (e == maxE) {
+    return m == 0 ? s * double.infinity : double.nan;
+  }
 
-  return result;
+  // Zero and subnormal numbers have no implicit leading 1
+  if (e == 0) {
+    e = 1;
+  } else {
+    m += 1;
+  }
+
+  // Two steps, since the power alone may be too small for a double
+  int exponent = e - maxE ~/ 2;
+  int half = exponent ~/ 2;
+  return s * m * pow(2.0, half) * pow(2.0, exponent - half);
 }

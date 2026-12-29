@@ -396,6 +396,9 @@ String encodeUFI(UFI ufi) {
 
   var f = convertBase(ufi.formulationNumber, 10, 2);
   f = f.padLeft(28, '0');
+  if (f.length > 28) {
+    throw Exception('ufi_invalidufi');
+  }
 
   var ufiPayloadBinary = f + g + c + n + '0';
   var ufiPayload = convertBase(ufiPayloadBinary, 2, 10);
@@ -445,6 +448,9 @@ bool _validateUFI(String ufi) {
   int x = 0;
   for (int i = 0; i < ufi.length; i++) {
     var u = _UFI_BASE31.indexOf(ufi[i]);
+    if (u < 0) {
+      return false;
+    }
     x += (i + 1) * u;
   }
 

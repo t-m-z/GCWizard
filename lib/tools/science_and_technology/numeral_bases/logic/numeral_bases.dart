@@ -61,6 +61,11 @@ String convertBase(String input, int startBase, int destinationBase, {String? in
   var number = input.replaceAll(',', '.').split('.');
 
   if (number.length == 2 && (destinationBase < 0 || startBase < 0)) {
+    if (destinationBase > 0 && destinationBase != 10) {
+      return _negaFractionToBase(number[0] + number[1], number[1].length, startBase, destinationBase, usedInputAlphabet,
+          usedOutputAlphabet);
+    }
+
     var d = _negaDoubleToDec(number[0], number[1], startBase, usedInputAlphabet);
     var output = _decToNegaDouble(d, destinationBase, usedOutputAlphabet);
 
@@ -80,6 +85,25 @@ String convertBase(String input, int startBase, int destinationBase, {String? in
 
     return intPart + realPart;
   }
+}
+
+// Converts a number with a negative base and decimal places into a positive base. Calculates with an exact fraction.
+String _negaFractionToBase(
+    String digits, int places, int startBase, int destinationBase, String inputAlphabet, String outputAlphabet) {
+  const maxPlaces = 50;
+
+  var numerator = _intBaseToDec(digits, startBase, inputAlphabet);
+  var denominator = BigInt.from(startBase).pow(places);
+  var scaled = numerator * BigInt.from(destinationBase).pow(maxPlaces) ~/ denominator;
+  var out = _intDecToBase(scaled.abs(), destinationBase, outputAlphabet).padLeft(maxPlaces + 1, outputAlphabet[0]);
+
+  var intPart = out.substring(0, out.length - maxPlaces);
+  var realPart = out.substring(out.length - maxPlaces);
+  while (realPart.length > 1 && realPart.endsWith(outputAlphabet[0])) {
+    realPart = realPart.substring(0, realPart.length - 1);
+  }
+
+  return (scaled.isNegative ? '-' : '') + intPart + '.' + realPart;
 }
 
 double _negaDoubleToDec(String intPart, String floatPart, int base, String alphabet) {

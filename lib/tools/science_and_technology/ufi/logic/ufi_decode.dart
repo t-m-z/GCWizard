@@ -238,7 +238,7 @@ String _vDecodeSK(String value) {
 
 String _vDecodeGB(String value) {
   BigInt d = BigInt.parse(value) - BigInt.two.pow(40);
-  if (d > BigInt.zero) {
+  if (d >= BigInt.zero) {
     var dStr = d.toString();
     if (dStr.length <= 9) {
       return dStr.padLeft(9, '0');
@@ -250,11 +250,7 @@ String _vDecodeGB(String value) {
     }
   } else {
     var str = value;
-    if (str.length < 3) {
-      throw Exception();
-    } else if (str.length == 3) {
-      str = '0' + str;
-    }
+    str = str.padLeft(4, '0');
 
     var d = str.substring(str.length - 3);
 
@@ -271,9 +267,7 @@ String _vDecodeGB(String value) {
 }
 
 String _vDecodeCY(String value) {
-  if (value.length < 8) {
-    throw Exception();
-  }
+  value = value.padLeft(8, '0');
 
   var d = value.substring(value.length - 8);
   var l = value.substring(0, value.length - 8);
@@ -285,9 +279,7 @@ String _vDecodeCY(String value) {
 }
 
 String _vDecodeES(String value) {
-  if (value.length < 7) {
-    throw Exception();
-  }
+  value = value.padLeft(7, '0');
 
   var d = value.substring(value.length - 7);
 
@@ -303,13 +295,11 @@ String _vDecodeES(String value) {
   var c2 = c % 36;
   var c1 = c ~/ 36;
 
-  return _alphaNumValueCharAt(c1) + _alphaNumValueCharAt(c2) + d;
+  return _alphaNumValueCharAt(c1) + d + _alphaNumValueCharAt(c2);
 }
 
 String _vDecodeFR(String value) {
-  if (value.length < 9) {
-    throw Exception();
-  }
+  value = value.padLeft(9, '0');
 
   var d = value.substring(value.length - 9);
 
@@ -331,7 +321,7 @@ String _vDecodeFR(String value) {
 String _vDecodeIE(String value) {
   if (value.length > 9) {
     var numerical = BigInt.parse(value) - BigInt.two.pow(33);
-    var numStr = numerical.toString();
+    var numStr = numerical.toString().padLeft(7, '0');
 
     var d = numStr.substring(numStr.length - 7);
 
@@ -350,9 +340,7 @@ String _vDecodeIE(String value) {
 
     return d + _alphabetValueCharAt(c1) + (c2 > 0 ? _alphabetValueCharAt(c2) : '');
   } else {
-    if (value.length < 6) {
-      throw Exception();
-    }
+    value = value.padLeft(6, '0');
 
     var d = value.substring(value.length - 6);
 
@@ -397,7 +385,7 @@ String _vDecodeIE(String value) {
 }
 
 String _vDecodeIS(String value) {
-  return convertIntToBase(value, 36, outputAlphabet: _ALPHANUM);
+  return convertIntToBase(value, 36, outputAlphabet: _ALPHANUM).padLeft(6, '0');
 }
 
 String _vDecodeCompany(String value) {

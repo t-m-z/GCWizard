@@ -50,4 +50,18 @@ void main() {
       });
     }
   });
+
+  group("IEEE754.decodeSpecialValues:", () {
+    test('zero, infinity, NaN, subnormal numbers, 128 bit', () {
+      expect(decodeIEEE754('0' * 32), 0.0);
+      expect(decodeIEEE754('1' + '0' * 31).isNegative, true);
+      expect(decodeIEEE754('0' + '1' * 8 + '0' * 23), double.infinity);
+      expect(decodeIEEE754('1' + '1' * 8 + '0' * 23), double.negativeInfinity);
+      expect(decodeIEEE754('0' + '1' * 8 + '1' + '0' * 22), isNaN);
+      expect(decodeIEEE754('0' * 31 + '1'), 1.401298464324817e-45);
+      expect(decodeIEEE754('0' * 63 + '1'), double.minPositive);
+      expect(decodeIEEE754('0' + '1' * 10 + '0' + '1' * 52), double.maxFinite);
+      expect(decodeIEEE754('1' + '1' + '0' * 14 + '1' + '0' * 111), -3.0);
+    });
+  });
 }
