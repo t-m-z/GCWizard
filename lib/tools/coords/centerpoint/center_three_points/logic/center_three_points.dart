@@ -51,19 +51,7 @@ LatLng _getSphericalStartPoint(LatLng p1, LatLng p2, LatLng p3) {
 
   // there a two points on sphere (v and -v).
   // choose the one which lies closer to center of gravity
-  LatLng candidate1 = _toLatLng(centerV);
-  LatLng candidate2 = _toLatLng(centerV * -1.0);
-
-  LatLng centroid = LatLng(
-      (p1.latitude + p2.latitude + p3.latitude) / 3.0,
-      (p1.longitude + p2.longitude + p3.longitude) / 3.0
-  );
-
-  // check for right hemisphere
-  double d1 = pow(candidate1.latitude - centroid.latitude, 2) + pow(candidate1.longitude - centroid.longitude, 2).toDouble();
-  double d2 = pow(candidate2.latitude - centroid.latitude, 2) + pow(candidate2.longitude - centroid.longitude, 2).toDouble();
-
-  return d1 < d2 ? candidate1 : candidate2;
+  return centerV.dot(a + b + c) < 0 ? _toLatLng(centerV * -1.0) : _toLatLng(centerV);
 }
 
 Vector3 _toCartesian(LatLng loc) {

@@ -22,7 +22,12 @@ void main() async {
       {'coord1': LatLng(38.6354371601, -42.330168972), 'coord2': LatLng(55.8881704836, 22.3103825218), 'coord3': LatLng(-12.3483461684, 12.8507896202),
         'expectedOutput': CenterPointDistance(LatLng(22.64930970170015, -2.1015397981253727), 4200906.419948776)},
       {'coord1': const LatLng(50.269379, 8.383377), 'coord2': const LatLng(50.263548, 8.389584), 'coord3': const LatLng(50.262632, 8.372956),
-        'expectedOutput': CenterPointDistance(LatLng(50.264123796723936, 8.38113136386326), 606.0888202459223)}
+        'expectedOutput': CenterPointDistance(LatLng(50.264123796723936, 8.38113136386326), 606.0888202459223)},
+      // date line and pole: same side of the earth as the points
+      {'coord1': const LatLng(1, 179), 'coord2': const LatLng(-1, 179.5), 'coord3': const LatLng(0, -179),
+        'expectedOutput': CenterPointDistance(const LatLng(0.1457400157, 179.8252524938), 131761.34731939045)},
+      {'coord1': const LatLng(85.501403, -142.551693), 'coord2': const LatLng(67.773924, -151.517478), 'coord3': const LatLng(89, -149.661022),
+        'expectedOutput': CenterPointDistance(const LatLng(50.401366086242064, 132.79730807407304), 4393509.690668509)}
     ];
 
     for (var elem in _inputsToExpected) {

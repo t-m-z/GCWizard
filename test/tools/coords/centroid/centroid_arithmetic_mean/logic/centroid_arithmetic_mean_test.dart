@@ -10,7 +10,9 @@ void main() {
     List<Map<String, Object?>> _inputsToExpected = [
       {'coords' : [const LatLng(34.088869, 33.3238855), const LatLng(68.3433821667, 5.3754655667), const LatLng(54.3917007667, -11.53589395)], 'expectedOutput': const LatLng(52.274651, 9.054486)},
       {'coords' : [const LatLng(34.088869, -157.6761145), const LatLng(68.3433821667, 174.3754655667), const LatLng(54.3917007667, 157.4641061)], 'expectedOutput': const LatLng(52.274651, 178.054486)},
-      {'coords' : [const LatLng(34.088869, 157.6761145), const LatLng(68.3433821667, -174.3754655667), const LatLng(54.3917007667, -157.4641061)], 'expectedOutput': const LatLng(52.274651, -178.054486)}
+      {'coords' : [const LatLng(34.088869, 157.6761145), const LatLng(68.3433821667, -174.3754655667), const LatLng(54.3917007667, -157.4641061)], 'expectedOutput': const LatLng(52.274651, -178.054486)},
+      {'coords' : [const LatLng(20, 80), const LatLng(30, 110)], 'expectedOutput': const LatLng(25, 95)},
+      {'coords' : [const LatLng(20, -80), const LatLng(30, -110)], 'expectedOutput': const LatLng(25, -95)}
     ];
 
     for (var elem in _inputsToExpected) {
