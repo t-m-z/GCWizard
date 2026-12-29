@@ -33,20 +33,17 @@ class _UICWagonCodePassengerWagonCategory {
     var number5 = int.parse(number[4]);
     var number6 = int.parse(number[5]);
 
-    type = _getType(number5, number6);
-    if (type == _UICWagonCodePassengerCategoryType.SPECIAL) {
-      special = _getSpecial(this.number);
-      if (special != null && special == false) {
-        type = _UICWagonCodePassengerCategoryType.INVALID;
-      }
-    } else {
-      special = null;
-    }
-
-    clazz = _getClass(number5, number6);
     compartments = _getCompartements(number5, number6);
     axles = _getAxles(this.number);
-    private = _getPrivate(number5, number6); // acc. to deutsche-reisezugwagen.de
+    special = _getSpecial(this.number) ? true : null;
+    // Codes that are neither special nor have compartments or axles are not assigned
+    var isAssigned = special != null ||
+        const ['01', '02', '03', '05'].contains(this.number) ||
+        compartments != UICWagonCodePassengerCategoryCompartements.UNDEFINED ||
+        axles != UICWagonCodePassengerCategoryAxles.UNDEFINED;
+    type = isAssigned ? _getType(number5, number6) : _UICWagonCodePassengerCategoryType.INVALID;
+    clazz = isAssigned ? _getClass(number5, number6) : UICWagonCodePassengerCategoryClass.UNDEFINED;
+    private = isAssigned && _getPrivate(number5, number6); // acc. to deutsche-reisezugwagen.de
   }
 
   bool _getSpecial(String number) {
@@ -101,7 +98,7 @@ class _UICWagonCodePassengerWagonCategory {
           case 9: return UICWagonCodePassengerCategoryCompartements.EQUAL_9;
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
           case 1: return UICWagonCodePassengerCategoryCompartements.GREATER_EQUAL_11;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       case 2:
         switch(number6) {
@@ -112,7 +109,7 @@ class _UICWagonCodePassengerWagonCategory {
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
           case 1: return UICWagonCodePassengerCategoryCompartements.EQUAL_11;
           case 2: return UICWagonCodePassengerCategoryCompartements.GREATER_EQUAL_12;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       case 3:
         switch(number6) {
@@ -122,31 +119,33 @@ class _UICWagonCodePassengerWagonCategory {
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
           case 1: return UICWagonCodePassengerCategoryCompartements.EQUAL_11;
           case 2: return UICWagonCodePassengerCategoryCompartements.GREATER_EQUAL_12;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       case 4:
         switch(number6) {
           case 4: return UICWagonCodePassengerCategoryCompartements.LESS_EQUAL_9;
           case 9: return UICWagonCodePassengerCategoryCompartements.LESS_EQUAL_9;
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       case 5:
         switch(number6) {
           case 9: return UICWagonCodePassengerCategoryCompartements.LESS_EQUAL_9;
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
           case 1: return UICWagonCodePassengerCategoryCompartements.EQUAL_11;
-          case 2: return UICWagonCodePassengerCategoryCompartements.EQUAL_12;
-          case 5: return UICWagonCodePassengerCategoryCompartements.GREATER_12;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          case 2: return UICWagonCodePassengerCategoryCompartements.GREATER_EQUAL_12;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       case 7:
         switch(number6) {
           case 0: return UICWagonCodePassengerCategoryCompartements.EQUAL_10;
           case 1: return UICWagonCodePassengerCategoryCompartements.EQUAL_11;
           case 2: return UICWagonCodePassengerCategoryCompartements.EQUAL_12;
+          case 3:
+          case 4:
+          case 6: return UICWagonCodePassengerCategoryCompartements.LESS_10;
           case 5: return UICWagonCodePassengerCategoryCompartements.GREATER_12;
-          default: return UICWagonCodePassengerCategoryCompartements.INVALID;
+          default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
         }
       default: return UICWagonCodePassengerCategoryCompartements.UNDEFINED;
     }
@@ -204,6 +203,13 @@ class _UICWagonCodePassengerWagonCategory {
           case 4: return UICWagonCodePassengerCategoryClass.FIRST_SECOND;
           case 9: return UICWagonCodePassengerCategoryClass.FIRST;
           default: return UICWagonCodePassengerCategoryClass.INVALID;
+        }
+      case 5: return UICWagonCodePassengerCategoryClass.SECOND;
+      case 7:
+        switch (number6) {
+          case 3: return UICWagonCodePassengerCategoryClass.SECOND;
+          case 4: return UICWagonCodePassengerCategoryClass.FIRST;
+          default: return UICWagonCodePassengerCategoryClass.UNDEFINED;
         }
       default: return UICWagonCodePassengerCategoryClass.UNDEFINED;
     }
@@ -299,17 +305,17 @@ class UICWagonCodePassengerWagon extends UICWagonCodeWagon {
 
   UICWagonCodePassengerGaugeChangeMode _getGaugeChangeMode(String code) {
     switch (code) {
-      case '85':
-      case '86': return UICWagonCodePassengerGaugeChangeMode.BOGIE_CHANGE;
-      case '95':
-      case '96': return UICWagonCodePassengerGaugeChangeMode.AXLE_ADJUSTMENT;
+      case '58':
+      case '68': return UICWagonCodePassengerGaugeChangeMode.BOGIE_CHANGE;
+      case '59':
+      case '69': return UICWagonCodePassengerGaugeChangeMode.AXLE_ADJUSTMENT;
       default: return UICWagonCodePassengerGaugeChangeMode.UNDEFINED;
     }
   }
 
   bool _getPressurized(String code) {
     switch (code) {
-      case '71':
+      case '70':
       case '73': return true;
       default: return false;
     }
@@ -351,6 +357,7 @@ class UICWagonCodePassengerWagon extends UICWagonCodeWagon {
       case '55': return _UICWagonCodePassengerWagonTypes.HISTORIC;
       case '60':
       case '63': return _UICWagonCodePassengerWagonTypes.MAINTENANCE;
+      case '65': return _UICWagonCodePassengerWagonTypes.CAR_TRANSPORT;
       case '75': return _UICWagonCodePassengerWagonTypes.MISC;
       default: return _UICWagonCodePassengerWagonTypes.INVALID;
     }

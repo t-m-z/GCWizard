@@ -1969,7 +1969,7 @@ const List<_UICWagonCodeVKM> UICWagonCodesVKM = [
   _UICWagonCodeVKM("KAFTT", "Falkenhahn Baugesellschaft mbH", "DE"),
   _UICWagonCodeVKM("KAGO", "A. Kaufmann AG", "CH"),
   _UICWagonCodeVKM("KALE", "KALENAKLIYAT SEYAHAT VE TURIZM A.Ş.", "TR"),
-  _UICWagonCodeVKM("KALI", "K+S Minerals and Agriculture GmbH\n\nK+S Minerals and Agriculture GmbH", "DE"),
+  _UICWagonCodeVKM("KALI", "K+S Minerals and Agriculture GmbH", "DE"),
   _UICWagonCodeVKM("KALV", "Kalvacha Gas / Кълвача Газ", "BG"),
   _UICWagonCodeVKM("KALVN", "Kalvacha Energia / Кълвача Енергия", "BG"),
   _UICWagonCodeVKM("KAM", "Karel Mikolášek", "CZ"),

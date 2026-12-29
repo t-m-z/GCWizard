@@ -308,7 +308,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     "68": {
       "1": "mnoos",
       "6": "als",
-      "7": "agnpps "
+      "7": "agnpps"
     },
     "69": {
       "1": "mnpps",
@@ -1218,7 +1218,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     },
     "29": {
       "2": "nss",
-      "3": "bns(1)",
+      "3": "bns",
       "8": "fiirrs",
       "9": "firrs"
     },
@@ -1970,7 +1970,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "3": "bps",
       "4": "kkmms",
       "5": "glns",
-      "9": "lmms "
+      "9": "lmms"
     },
     "55": {
       "3": "bgs",
@@ -2231,7 +2231,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "6": "aaadkp",
       "7": "s",
       "8": "gmmnss",
-      "9": "ggmqqrss "
+      "9": "ggmqqrss"
     },
     "03": {
       "0": "m",
@@ -2503,7 +2503,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     "31": {
       "1": "nps",
       "4": "gjns",
-      "6": "imns    ",
+      "6": "imns",
       "7": "mps",
       "8": "amp",
       "9": "ggmrrss"
@@ -2970,7 +2970,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     },
     "82": {
       "1": "efks",
-      "3": "aaeffrs(1)",
+      "3": "aaeffrs",
       "5": "fgns",
       "6": "immns",
       "9": "aadkms"
@@ -3106,7 +3106,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "9": "aagss"
     },
     "99": {
-      "4": "lnp(1)",
+      "4": "lnp",
       "5": "gqss",
       "6": "hhhmnss",
       "7": "dggmqqrss",
@@ -3823,7 +3823,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "0": "k"
     },
     "10": {
-      "0": "°"
+      "0": ""
     },
     "11": {
       "7": "a",
@@ -3842,7 +3842,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "8": "as"
     },
     "17": {
-      "0": "°"
+      "0": ""
     },
     "18": {
       "0": "b"
@@ -3909,7 +3909,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "7": "as"
     },
     "36": {
-      "3": "ccpp  ",
+      "3": "ccpp",
       "6": "alns",
       "7": "as",
       "8": "accpp",
@@ -4683,7 +4683,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "9": "aqs"
     },
     "65": {
-      "0": "°",
+      "0": "",
       "1": "c",
       "3": "cs",
       "4": "cs",
@@ -5017,7 +5017,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     "20": {
       "0": "bceqs",
       "4": "cehqs",
-      "5": "°"
+      "5": ""
     },
     "21": {
       "0": "bdes",
@@ -5696,7 +5696,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
     "82": {
       "2": "afgpps",
       "3": "afoos",
-      "9": "affikk "
+      "9": "affikk"
     },
     "83": {
       "2": "afgpps",
@@ -5704,7 +5704,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "9": "as"
     },
     "84": {
-      "0": "°",
+      "0": "",
       "3": "afpps",
       "9": "a"
     },
@@ -5722,7 +5722,7 @@ const Map<String, Map<String, Map<String, String>>> UICWagonCodesFreightClassifi
       "9": "afis"
     },
     "89": {
-      "0": "°",
+      "0": "",
       "6": "a",
       "9": "afiks"
     },

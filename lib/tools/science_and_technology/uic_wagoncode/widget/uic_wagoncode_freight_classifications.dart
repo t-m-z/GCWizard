@@ -101,49 +101,15 @@ class _UICWagonCodeFreightClassificationsState extends State<UICWagonCodeFreight
     );
   }
 
-  String _letterToNumberCategory(String letter) {
-    return {
-      'E': '5',
-      'F': '6',
-      'G': '1',
-      'H': '2',
-      'I': '8',
-      'K': '3',
-      'L': '4',
-      'O': '3',
-      'R': '3',
-      'S': '4',
-      'T': '0',
-      'U': '9',
-      'Z': '7'
-    }[letter]!;
-  }
-
   Widget _buildOutput() {
     if (_currentMode == GCWSwitchPosition.left) {
-      var category = '';
-      if (_currentCategory != '-') {
-        category = _letterToNumberCategory(_currentCategory);
-      }
-
-      var searchableCategories = category.isEmpty ? '1234567890'.split('').toList() : [category];
-      var uicNumbers = <String>[];
-      for (var cat in searchableCategories) {
-        var classifications = <String>[];
-        for (var classification in UICWagonCodesFreightClassificationCodes[cat]!.entries) {
-          classifications.addAll(
-            classification.value.entries.where((element) => element.value == _currentClassification).map((e) => e.key + classification.key)
-          );
-        }
-        uicNumbers.addAll(classifications.map((e) => cat + e));
-      }
-
-      uicNumbers.sort();
+      var category = _currentCategory == '-' ? null : _currentCategory;
+      var uicNumbers = uicFreightClassificationNumbers(_currentClassification, categoryLetter: category);
 
       List<List<String>> classificationData = [];
       if (uicNumbers.isNotEmpty) {
         var uic = UICWagonCodeFreightWagon(('0' * 4) + uicNumbers.first + ('0' * 4));
-        classificationData = category.isEmpty ? [] : [
+        classificationData = category == null ? [] : [
           [uic.category.letterCode, i18n(context, uic.category.name)]
         ];
         for (var description in uic.classification.descriptions.entries) {

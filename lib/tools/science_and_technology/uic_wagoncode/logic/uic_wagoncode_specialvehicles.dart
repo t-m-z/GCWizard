@@ -98,13 +98,13 @@ class UICWagonCodeSpecialVehicle extends UICWagonCode {
 
     if (
       const [
-        '17', '18', '48', '49', '67', '68', '69', '88', '89', '97', '98', '99'
+        '09', '17', '18', '48', '49', '67', '68', '69', '78', '79', '88', '89', '97', '98', '99'
       ].contains(subtypeCode)
     ) {
       return null;
     }
 
-    if (subtypeCode.endsWith('0') || subtypeCode == '09') {
+    if (subtypeCode.endsWith('0')) {
       return 'common_other';
     }
 
