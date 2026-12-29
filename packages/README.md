@@ -239,10 +239,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Länderkürzel). Nicht vergebene Codes heißen „nicht vergeben“ (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Tastaturen:** Maßgeblich sind die Tabellen von X.Org (xkeyboard-config). Danach sind mehrere Tasten der alten App
   berichtigt, vor allem die Ziffernreihe von Dvorak, die um eine Taste verschoben war. Zeichen, die es auf einer der beiden
-  Tastaturen nicht gibt, werden genannt statt still ausgelassen (Vorschlag von Claude, gilt mit dem Merge).
+  Tastaturen nicht gibt, werden genannt statt still ausgelassen (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Sternbilder:** Die Breitengrade, von denen aus ein Sternbild ganz zu sehen ist, sind aus den Grenzen der IAU gerechnet.
-  Die Liste der alten App wich bei mehreren stark ab, etwa bei der Giraffe um 33 Grad (Vorschlag von Claude, gilt mit dem
-  Merge).
+  Die Liste der alten App wich bei mehreren stark ab, etwa bei der Giraffe um 33 Grad (von Thomas (TMZ) am 29.12.2026
+  gemergt).
+- **Wherigo-Texte:** Umlaute zählen bei Earwigo und Urwigo wie in Lua als zwei Bytes. Die alte App zählte sie bei gsub_wig
+  als ein Zeichen und machte bei Urwigo aus ä ein å (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

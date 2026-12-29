@@ -1,0 +1,10 @@
+{
+  "tool.hashes_identification": "Hash identification",
+  "hashes_identification.hash": "Hash",
+  "hashes_identification.hashes": "Possible by length",
+  "hashes_identification.hmac": "With a key (HMAC)",
+  "hashes_identification.algorithm": "Algorithm",
+  "hashes_identification.keywords": "checksum md5 sha identify type",
+  "error_hashes_identification_hex": "A hash only contains the digits 0 to 9 and the letters A to F.",
+  "error_hashes_identification_length": "No known algorithm yields {count} characters."
+}

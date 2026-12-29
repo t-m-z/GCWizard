@@ -1,7 +1,7 @@
 // Klaviertasten und Gitarrengriffe, verglichen mit der alten App.
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/tools/science/guitarstrings/logic/tabs.dart';
-import 'package:gcw_core/tools/science/piano/logic/piano_keys.dart';
+import 'package:gcw_core/domain/music/piano_keys.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
@@ -99,6 +99,62 @@ void main() {
       expect(
         (await runOk('piano', {'value': '89'}) as TableOutput).rows,
         hasLength(2),
+      );
+    });
+  });
+
+  group('MIDI', () {
+    Future<List<List<String>>> find(String show, [String search = '*']) async =>
+        (await runOk('midi', {
+          'show': show,
+          'search': search,
+        }) as TableOutput).rows;
+
+    test('Noten', () async {
+      expect(await find('notes'), hasLength(128));
+      expect((await find('notes')).last, ['127', 'G9', 'g6']);
+      expect(await find('notes', '60'), [
+        ['midi.number', '60'],
+        ['midi.color', 'midi.color_white'],
+        ['midi.frequency', '261.62557'],
+        ['midi.scientific', 'C4'],
+        ['midi.helmholtz', 'c′'],
+        ['midi.german', 'c1'],
+        ['midi.italian', 'Do3'],
+        ['midi.piano', '40'],
+        ['midi.keyboard', '25'],
+      ]);
+      expect((await find('notes', 'a#4')).first, ['midi.number', '70']);
+      expect((await find('notes', 'cis1')).first, ['midi.number', '61']);
+      // C2 heißt international und auf Deutsch ein anderer Ton.
+      expect(await find('notes', 'C2'), [
+        ['12', 'C0', 'C2'],
+        ['36', 'C2', 'C'],
+      ]);
+      // Diese Zeilen waren in der alten App falsch.
+      expect(
+        await find('notes', '124'),
+        contains(equals(['midi.german', 'e6'])),
+      );
+      expect(
+        await find('notes', '103'),
+        contains(equals(['midi.piano', '83'])),
+      );
+    });
+
+    test('Klänge', () async {
+      expect(await find('instruments'), hasLength(128));
+      expect(await find('percussion'), hasLength(47));
+      expect(await find('instruments', '57'), [
+        ['57', 'Trumpet'],
+      ]);
+      expect((await find('percussion', 'cymbal')).first, [
+        '49',
+        'Crash Cymbal 1',
+      ]);
+      expect(
+        (await runErr('midi', {'search': 'xyz'})).code,
+        'error_midi_nothing',
       );
     });
   });
