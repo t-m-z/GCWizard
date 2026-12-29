@@ -856,14 +856,14 @@ affine,affine,Affine_affine,Affine,CRYPTOGRAPHY,single,,C,migrated,choice codec|
 alcoholmass,alcoholmass,AlcoholMass_alcoholmass,AlcoholMass,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,decimal,,no,science_and_technology/unit_converter,,lib/tools/science_and_technology/alcohol_mass/widget/alcohol_mass.dart
 amsco,amsco,Amsco_amsco,Amsco,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/amsco/widget/amsco.dart
 asciivalues,asciivalues,ASCIIValues_asciivalues,ASCIIValues,CRYPTOGRAPHY,single,,C,migrated,,,no,,,lib/tools/crypto_and_encodings/charsets/ascii_values/widget/ascii_values.dart
-astronomy_astrotimes,astronomy_astrotimes,AstroTimes_astronomy_astrotimes,AstroTimes,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/astrotimes/widget/astrotimes.dart
+astronomy_astrotimes,astronomy_astrotimes,AstroTimes_astronomy_astrotimes,AstroTimes,,single,,C,migrated,coordinate,,no,,,lib/tools/science_and_technology/astronomy/astrotimes/widget/astrotimes.dart
 astronomy_easter_easterdate,astronomy_easter_easterdate,EasterDate_astronomy_easter_easterdate,EasterDate,,single,,C,migrated,integer,,no,,,lib/tools/science_and_technology/astronomy/easter/easter_date/widget/easter_date.dart
 astronomy_easter_easteryears,astronomy_easter_easteryears,EasterYears_astronomy_easter_easteryears,EasterYears,,single,,C,migrated,,,no,,,lib/tools/science_and_technology/astronomy/easter/easter_years/widget/easter_years.dart
-astronomy_moonposition,astronomy_moonposition,MoonPosition_astronomy_moonposition,MoonPosition,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/moon_position/widget/moon_position.dart
-astronomy_moonriseset,astronomy_moonriseset,MoonRiseSet_astronomy_moonriseset,MoonRiseSet,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/moon_rise_set/widget/moon_rise_set.dart
-astronomy_seasons,astronomy_seasons,Seasons_astronomy_seasons,Seasons,,single,,C,open,integer,,no,,,lib/tools/science_and_technology/astronomy/seasons/widget/seasons.dart
-astronomy_sunposition,astronomy_sunposition,SunPosition_astronomy_sunposition,SunPosition,,single,,C,open,coordinate,,yes,,,lib/tools/science_and_technology/astronomy/sun_position/widget/sun_position.dart
-astronomy_sunriseset,astronomy_sunriseset,SunRiseSet_astronomy_sunriseset,SunRiseSet,,single,,C,open,coordinate,,no,,,lib/tools/science_and_technology/astronomy/sun_rise_set/widget/sun_rise_set.dart
+astronomy_moonposition,astronomy_moonposition,MoonPosition_astronomy_moonposition,MoonPosition,,single,,C,migrated,coordinate,,no,,,lib/tools/science_and_technology/astronomy/moon_position/widget/moon_position.dart
+astronomy_moonriseset,astronomy_moonriseset,MoonRiseSet_astronomy_moonriseset,MoonRiseSet,,single,,C,migrated,coordinate,,no,,,lib/tools/science_and_technology/astronomy/moon_rise_set/widget/moon_rise_set.dart
+astronomy_seasons,astronomy_seasons,Seasons_astronomy_seasons,Seasons,,single,,C,migrated,integer,,no,,,lib/tools/science_and_technology/astronomy/seasons/widget/seasons.dart
+astronomy_sunposition,astronomy_sunposition,SunPosition_astronomy_sunposition,SunPosition,,single,,C,migrated,coordinate,,yes,,,lib/tools/science_and_technology/astronomy/sun_position/widget/sun_position.dart
+astronomy_sunriseset,astronomy_sunriseset,SunRiseSet_astronomy_sunriseset,SunRiseSet,,single,,C,migrated,coordinate,,no,,,lib/tools/science_and_technology/astronomy/sun_rise_set/widget/sun_rise_set.dart
 atbash,atbash,Atbash_atbash,Atbash,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,atbasch,lib/tools/crypto_and_encodings/atbash/widget/atbash.dart
 atomicnumberstotext,atomicnumberstotext,AtomicNumbersToText_atomicnumberstotext,AtomicNumbersToText,,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/science_and_technology/periodic_table/atomic_numbers_to_text/widget/atomic_numbers_to_text.dart
 avemaria,avemaria,AveMaria_avemaria,AveMaria,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/avemaria/widget/avemaria.dart
@@ -1050,7 +1050,7 @@ rsa_phi_calculator,rsa_phi.calculator,RSAPhiCalculator_rsa_phi.calculator,RSAPhi
 rsa_primes_calculator,rsa_primes.calculator,RSAPrimesCalculator_rsa_primes.calculator,RSAPrimesCalculator,,single,,C,migrated,,,no,science_and_technology/primes/primes_integerfactorization,,lib/tools/crypto_and_encodings/rsa/rsa_primes_calculator/widget/rsa_primes_calculator.dart
 rsa_rsa,rsa_rsa,RSA_rsa_rsa,RSA,,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/rsa/rsa/widget/rsa.dart
 scrabbleoverview,scrabbleoverview,ScrabbleOverview_scrabbleoverview,ScrabbleOverview,,single,,C,migrated,codec|choice|flag text,,yes,science_and_technology/cross_sums,,lib/tools/games/scrabble/widget/scrabble_overview.dart
-shadowlength,shadowlength,ShadowLength_shadowlength,ShadowLength,,single,,C,open,coordinate unit,,no,coords/map_view coords/waypoint_projection science_and_technology/unit_converter,,lib/tools/science_and_technology/astronomy/shadow_length/widget/shadow_length.dart
+shadowlength,shadowlength,ShadowLength_shadowlength,ShadowLength,,single,,C,migrated,coordinate unit,,no,coords/map_view coords/waypoint_projection science_and_technology/unit_converter,,lib/tools/science_and_technology/astronomy/shadow_length/widget/shadow_length.dart
 skytale,skytale,Skytale_skytale,Skytale,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/skytale/widget/skytale.dart
 slash_and_pipe,slash_and_pipe,SlashAndPipe_slash_and_pipe,SlashAndPipe,,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/slash_and_pipe/widget/slash_and_pipe.dart
 solitaire,solitaire,Solitaire_solitaire,Solitaire,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/solitaire/widget/solitaire.dart

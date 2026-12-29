@@ -1,0 +1,14 @@
+{
+  "tool.astronomy_seasons": "Seasons",
+  "astronomy_seasons.keywords": "spring summer autumn fall winter equinox solstice",
+  "astronomy_seasons.starts": "Start of the seasons",
+  "astronomy_seasons.season": "Season",
+  "astronomy_seasons.spring": "Spring (March)",
+  "astronomy_seasons.summer": "Summer (June)",
+  "astronomy_seasons.autumn": "Autumn (September)",
+  "astronomy_seasons.winter": "Winter (December)",
+  "astronomy_seasons.perihelion": "Closest to the sun (perihelion)",
+  "astronomy_seasons.aphelion": "Farthest from the sun (aphelion)",
+  "astronomy_seasons.distance_km": "Distance in km",
+  "astronomy_seasons.distance_au": "Distance in AU"
+}

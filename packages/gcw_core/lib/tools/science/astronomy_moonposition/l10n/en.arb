@@ -1,0 +1,17 @@
+{
+  "tool.astronomy_moonposition": "Position and phase of the moon",
+  "astronomy_moonposition.keywords": "azimuth lunar full new age",
+  "astronomy_moonposition.position": "Position",
+  "astronomy_moonposition.phase": "Phase",
+  "astronomy_moonposition.number": "Phase number",
+  "astronomy_moonposition.age": "Age",
+  "astronomy_moonposition.illumination": "Illumination",
+  "astronomy_moonposition.phase_1": "New moon",
+  "astronomy_moonposition.phase_2": "Waxing crescent",
+  "astronomy_moonposition.phase_3": "First quarter",
+  "astronomy_moonposition.phase_4": "Waxing gibbous",
+  "astronomy_moonposition.phase_5": "Full moon",
+  "astronomy_moonposition.phase_6": "Waning gibbous",
+  "astronomy_moonposition.phase_7": "Last quarter",
+  "astronomy_moonposition.phase_8": "Waning crescent"
+}

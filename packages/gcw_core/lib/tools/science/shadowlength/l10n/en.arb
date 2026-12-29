@@ -1,0 +1,11 @@
+{
+  "tool.shadowlength": "Shadow length",
+  "shadowlength.keywords": "sun tree tower",
+  "shadowlength.height": "Height of the object",
+  "shadowlength.unit": "Unit of length",
+  "shadowlength.length": "Length of the shadow",
+  "shadowlength.bearing": "Direction of the shadow",
+  "shadowlength.tip": "Tip of the shadow",
+  "shadowlength.sun": "Position of the sun",
+  "error_no_shadow": "No shadow: the sun is below the horizon."
+}

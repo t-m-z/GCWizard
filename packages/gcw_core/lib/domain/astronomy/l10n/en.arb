@@ -1,3 +1,21 @@
 {
-  "group.astronomy": "Astronomy"
+  "group.astronomy": "Astronomy",
+  "astronomy.location": "Location",
+  "astronomy.datetime": "Date and time",
+  "astronomy.quantity": "Quantity",
+  "astronomy.value": "Value",
+  "astronomy.event": "Event",
+  "astronomy.time": "Time",
+  "astronomy.azimuth": "Azimuth (direction)",
+  "astronomy.altitude": "Altitude above horizon",
+  "astronomy.ecliptic_longitude": "Ecliptic longitude",
+  "astronomy.ecliptic_latitude": "Ecliptic latitude",
+  "astronomy.right_ascension": "Right ascension",
+  "astronomy.declination": "Declination",
+  "astronomy.diameter": "Apparent diameter",
+  "astronomy.distance_centers": "Distance to Earth center",
+  "astronomy.distance": "Distance to location",
+  "astronomy.distance_surface": "Surface to location",
+  "astronomy.culmination": "Highest point",
+  "error_astronomy_year": "Only the years -2000 to 6000 can be calculated."
 }
