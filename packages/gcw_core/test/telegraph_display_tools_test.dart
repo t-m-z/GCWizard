@@ -26,6 +26,29 @@ void main() {
     ('telegraph_popham', 'A7Z', 'a 1a 4f', <String, Object?>{}),
     ('telegraph_steinheil', 'ESCH7', 'e bdeg cefh', <String, Object?>{}),
     ('semaphore_telegraph', 'J 1', 'l1r3 l5r5 l1r2 l4r5', <String, Object?>{}),
+    ('telegraph_chappe', '10', '3070 10505l', <String, Object?>{}),
+    ('telegraph_chappe', '65 92', '101o505u 101l505a', {'code': 'numbers'}),
+    ('telegraph_chappe', 'AQ', '101r505l 404r808r', {'code': 'alphabet'}),
+    (
+      'telegraph_chappe_foybreguet',
+      'BUT',
+      '101l50 101r505o 101a505o',
+      <String, Object?>{},
+    ),
+    ('telegraph_edelcrantz', 'ön', '737 422', <String, Object?>{}),
+    (
+      'telegraph_edelcrantz',
+      '46',
+      '773 771',
+      {'code': 'year_1808', 'night': true},
+    ),
+    (
+      'telegraph_ohlsen',
+      'fienden har seiret.\nvi have lidt meget.',
+      '073 068',
+      <String, Object?>{},
+    ),
+    ('telegraph_prussia', 'TÜR', '498 573 418', <String, Object?>{}),
     ('segmentdisplay_7segments', '10', 'bc abcdef', <String, Object?>{}),
   ];
   for (final (id, text, codes, more) in cases) {
@@ -65,6 +88,29 @@ void main() {
     });
     final table = output.sections.last.output as TableOutput;
     expect(table.rows.first, ['a', 'J, I']);
+  });
+
+  test('Codebuch: Tabelle mit allen Lesarten', () async {
+    final output = await _run('telegraph_edelcrantz', {
+      'mode': 'decode',
+      'code': 'year_1808',
+      'segments': '041 172',
+    });
+    expect(_text(output), 'blif\u25a1');
+    final table = output.sections.last.output as TableOutput;
+    expect(table.rows, [
+      ['041', 'blif / blef'],
+      ['172', '\u25a1'],
+    ]);
+  });
+
+  test('Codebuch: Der Fehler zeigt ein Beispiel', () async {
+    final error = await runErr('telegraph_prussia', {
+      'mode': 'decode',
+      'segments': '010 4.4',
+    });
+    expect(error.code, 'error_display_code');
+    expect(error.fields['sign'], '4.4');
   });
 
   test('Unlesbares nennt das Zeichen und die Segmente', () async {

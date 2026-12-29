@@ -7,7 +7,8 @@ import '../../src/painter_scene.dart';
 import '../../src/result.dart';
 
 /// Text, Schreibweise und Bilder. [text] fehlt beim Verschlüsseln, [codes] beim
-/// Entschlüsseln. [also] nennt zu einem Zeichen weitere Bedeutungen.
+/// Entschlüsseln. [also] nennt zu einem Zeichen weitere Bedeutungen oder, mit
+/// eigener Überschrift [alsoKey], die Bedeutung jedes Zeichens.
 ToolOutput displayOutput(
   Iterable<Iterable<String>> displays, {
   required PainterScene Function(Set<String> lit) scene,
@@ -15,6 +16,7 @@ ToolOutput displayOutput(
   String? text,
   String? codes,
   List<(String, String)> also = const [],
+  String alsoKey = 'display.also',
 }) {
   if (displays.isEmpty) return const TextOutput('');
   return SectionsOutput([
@@ -30,7 +32,7 @@ ToolOutput displayOutput(
     ),
     if (also.isNotEmpty)
       (
-        labelKey: 'display.also',
+        labelKey: alsoKey,
         output: TableOutput(
           const ['display.sign', 'display.meanings'],
           [
@@ -49,6 +51,18 @@ Result<List<Set<String>>> readDisplays(
 }) {
   final (:displays, :unreadable) = input.read(text);
   if (unreadable == null) return Ok(displays);
+  if (input.notation case final notation?) {
+    return Err(
+      AppException(
+        'error_display_code',
+        fields: {
+          'field': field,
+          'sign': unreadable,
+          'example': notation.example,
+        },
+      ),
+    );
+  }
   return Err(
     AppException(
       'error_display_unreadable',

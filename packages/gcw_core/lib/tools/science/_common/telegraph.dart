@@ -2,6 +2,7 @@
 library;
 
 import '../../../domain/optical_telegraphs/display_code.dart';
+import '../../../domain/optical_telegraphs/telegraph_book.dart';
 import '../../../domain/segment_display/display_output.dart';
 import '../../../src/display_input.dart';
 import '../../../src/fields.dart';
@@ -67,3 +68,41 @@ List<(String, String)> _also(
   }
   return [for (final MapEntry(:key, :value) in rows.entries) (key, value)];
 }
+
+/// Zeichen eines Telegrafen mit Codebuch.
+ToolOutput telegraphCodes(Telegraph telegraph, List<String> codes) =>
+    telegraphSigns(telegraph, displaysOf(telegraph.input, codes));
+
+/// Liest Zeichen mit einem Codebuch. [textsOf] nennt zu einem Code alle
+/// Lesarten, die übliche zuerst; die Tabelle zeigt sie je Zeichen.
+Result<ToolOutput> telegraphMeanings(
+  Telegraph telegraph,
+  String segments,
+  List<String> Function(String code) textsOf, {
+  String separator = '',
+}) => readDisplays(telegraph.input, segments).map((displays) {
+  final codes = [
+    for (final display in displays) telegraph.input.notation!.write(display),
+  ];
+  final texts = [
+    for (final code in codes)
+      switch (code == null ? const <String>[] : textsOf(code)) {
+        [] => const [unknownDisplay],
+        final texts => texts,
+      },
+  ];
+  return displayOutput(
+    displays,
+    scene: telegraph.scene,
+    name: telegraph.id,
+    text: texts.map((t) => t.first).join(separator),
+    also: [
+      for (final (i, display) in displays.indexed)
+        (
+          codes[i] ?? telegraph.input.writeDisplay(display),
+          texts[i].join(' / '),
+        ),
+    ],
+    alsoKey: 'display.meanings',
+  );
+});

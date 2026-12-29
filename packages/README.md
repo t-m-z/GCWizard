@@ -272,14 +272,31 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Telegrafen:** Berichtigt nach den Bildern der Symboltabellen: `N` bei Pasley, `7` bei Steinheil, `P`, `R`, `W`, `X` und
   `Z` der Murray-Tafel der Royal Navy und die `2` der Tafel nach Roucoux. In der alten App waren sie falsch oder nicht zu
   lesen. Tafeln mit gleichem Inhalt stehen nur einmal in der Auswahl. Zeichen ohne Bedeutung werden □
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Winkeralphabet:** Ein Leerzeichen wird zur Ruhestellung. Das Umschaltzeichen für Buchstaben steht nur noch nach
-  Ziffern; die alte App begann damit jeden Text und las es dann selbst als J (Vorschlag von Claude, gilt mit dem Merge).
+  Ziffern; die alte App begann damit jeden Text und las es dann selbst als J (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Eingabe durch Antippen:** Der Wert ist Text, je Zeichen die Namen der gesetzten Segmente, `-` für ein leeres Zeichen
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Telegrafen mit Codebuch:** Man tippt Zeichen an oder schreibt ihren Code, etwa `013` oder `A5.3B7C4.3`. Verschlüsselt
+  wird wie in der alten App Buchstabe für Buchstabe, bei Ohlsen in ganzen Sätzen. Codes ohne Bedeutung werden □. Die Sätze
+  der Museumsfassung von Edelcrantz stehen auf Englisch, weil Ergebnisse nicht übersetzt werden (Vorschlag von Claude,
+  gilt mit dem Merge).
+- **Foy-Breguet:** Elf Buchstaben der alten App stimmten nicht mit den Bildern der Symboltabelle überein, sieben Paare
+  waren nicht zu unterscheiden. Es gelten die Bilder, damit bleiben zwei Paare. Die Tafel steht nur noch in diesem Tool,
+  nicht zusätzlich bei Chappe (Vorschlag von Claude, gilt mit dem Merge).
+- **Edelcrantz, 1808 und Museum:** 004, 005 und 006 sind 4, 5 und 6; vorher stand dort 3, 4 und 5, und die 6 fehlte. 1808
+  sind 765 und 774 ä und ö statt å und o. Beides ist aus der Reihenfolge erschlossen. Hat ein Code mehrere Lesarten,
+  gilt die erste (`b` vor `bb`), die Tabelle zeigt alle (Vorschlag von Claude, gilt mit dem Merge).
+- **Preußischer Telegraf:** Zwei Codes waren verschrieben: `4.14.10` und `4.24.20`. Meldungen mit Stationsnummer gehen auch
+  mit angetippten Zeichen (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **Symboltabelle Preußischer Telegraf:** Die Buchstaben sind gegenüber dem Tool gespiegelt, die Ziffern nicht. Das Tool
+  folgt der üblichen Zählung (rechts 1 bis 3, links 4 bis 6). Vermutlich zeigen die Bilder die Rückseite des Mastes.
+- **Symboltabelle Chappe (Buchstaben):** Beim K fehlt der untere Flügel, darum gleicht es der 4.
+- **Foy-Breguet:** A und W sowie S und Z teilen sich ein Zeichen, auch in der Symboltabelle. Eine Quelle fehlt.
+- **Edelcrantz 1808:** Viele Wörter haben å oder o, wo ä oder ö stehen müsste. Sie sind unverändert übernommen.
 - **Murray nach Fischer:** `Ö` und `Ü` sind im Tool gegenüber den Bildern der Symboltabellen vertauscht. Die Vorlagen ließen
   sich nicht als Bild lesen; das Tool folgt der alten App.
 - **Murray, Geocaching Toolbox 2:** Beim `I` war eine Klappe doppelt genannt. 1, 3, 5, 6 ist aus der Reihe erschlossen.

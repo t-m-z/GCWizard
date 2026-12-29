@@ -7,37 +7,11 @@ library;
 
 import '../../src/display_input.dart';
 import '../../src/painter_scene.dart';
-
-typedef _Outline = List<(double, double)>;
-
-// Masten, Köpfe und Rahmen gehören zum Bild und leuchten nie.
-const _mast = 0xFF9E9E9E;
-const _frame = 0xFF000000;
-const _invisible = 0x00000000;
-
-PainterTone _tone(bool on) => on ? PainterTone.active : PainterTone.inactive;
-
-/// Die Arme aus [arms]; ohne [all] nur die gesetzten.
-List<PainterShape> _arms(
-  Map<String, _Outline> arms,
-  Set<String> lit, {
-  required bool all,
-}) => [
-  for (final MapEntry(key: name, value: outline) in arms.entries)
-    if (all || lit.contains(name))
-      PainterPolygon(outline, id: name, tone: _tone(lit.contains(name))),
-];
-
-_Outline _rect(double x, double y, double width, double height) => [
-  (x, y),
-  (x + width, y),
-  (x + width, y + height),
-  (x, y + height),
-];
+import 'scene_parts.dart';
 
 // --- Pasley ---------------------------------------------------------------
 
-const _pasleyArms = <String, _Outline>{
+const _pasleyArms = <String, Outline>{
   '1': [(30, 88), (80, 88), (80, 102), (30, 102)],
   '2': [(50, 40), (90, 80), (80, 90), (40, 50)],
   '3': [(102, 30), (102, 80), (88, 80), (88, 30)],
@@ -49,12 +23,12 @@ const _pasleyArms = <String, _Outline>{
 
 PainterScene _pasley(Set<String> lit, {required bool all}) =>
     PainterScene(190, 230, [
-      const PainterCircle(95, 95, 13, color: _mast),
+      const PainterCircle(95, 95, 13, color: mastColor),
       const PainterPolygon([
         ...[(20.0, 210.0), (90.0, 210.0), (90.0, 120.0), (100.0, 120.0)],
         ...[(100.0, 210.0), (170.0, 210.0), (170.0, 220.0), (20.0, 220.0)],
-      ], color: _mast),
-      ..._arms(_pasleyArms, lit, all: all),
+      ], color: mastColor),
+      ...armShapes(_pasleyArms, lit, all: all),
     ]);
 
 PainterScene pasleyScene(Set<String> lit) => _pasley(lit, all: false);
@@ -66,7 +40,7 @@ final pasleyInput = DisplayInput(
 
 // --- Popham ---------------------------------------------------------------
 
-const _pophamArms = <String, _Outline>{
+const _pophamArms = <String, Outline>{
   '1': [(40, 45), (45, 50), (20, 70), (10, 62)],
   '2': [(10, 35), (40, 35), (40, 45), (10, 45)],
   '3': [(45, 30), (20, 10), (10, 15), (40, 35)],
@@ -90,8 +64,8 @@ PainterScene _popham(Set<String> lit, {required bool all}) =>
         ...[(60.0, 45.0), (55.0, 50.0), (55.0, 100.0), (60.0, 105.0)],
         ...[(60.0, 115.0), (55.0, 120.0), (55.0, 160.0), (100.0, 160.0)],
         ...[(100.0, 170.0), (0.0, 170.0)],
-      ], color: _mast),
-      ..._arms(_pophamArms, lit, all: all),
+      ], color: mastColor),
+      ...armShapes(_pophamArms, lit, all: all),
     ]);
 
 PainterScene pophamScene(Set<String> lit) => _popham(lit, all: false);
@@ -111,12 +85,12 @@ const _murrayShutters = {
 
 PainterScene murrayScene(Set<String> lit) => PainterScene(80, 90, [
   for (final (x, y) in _murrayShutters.values)
-    PainterPolygon(_rect(x - 1.5, y - 1.5, 33, 23), color: _frame),
+    PainterPolygon(rectOutline(x - 1.5, y - 1.5, 33, 23), color: frameColor),
   for (final MapEntry(key: name, value: (x, y)) in _murrayShutters.entries)
     PainterPolygon(
-      _rect(x, y, 30, 20),
+      rectOutline(x, y, 30, 20),
       id: name,
-      tone: _tone(lit.contains(name)),
+      tone: toneOf(lit.contains(name)),
     ),
 ]);
 
@@ -141,7 +115,7 @@ const _steinheilLines = [
 
 PainterScene steinheilScene(Set<String> lit) => PainterScene(105, 80, [
   for (final MapEntry(key: name, value: (x, y)) in _steinheilPoints.entries)
-    PainterCircle(x, y, 10, id: name, tone: _tone(lit.contains(name))),
+    PainterCircle(x, y, 10, id: name, tone: toneOf(lit.contains(name))),
   for (final line in _steinheilLines)
     if (lit.contains(line[0]) && lit.contains(line[1]))
       _line(_steinheilPoints[line[0]]!, _steinheilPoints[line[1]]!),
@@ -167,7 +141,7 @@ final steinheilInput = DisplayInput(
 // --- Winkeralphabet -------------------------------------------------------
 
 /// Arm mit Flagge und dazu die größere Fläche, auf die man tippen kann.
-const _flags = <String, ({_Outline flag, _Outline zone})>{
+const _flags = <String, ({Outline flag, Outline zone})>{
   'l1': (
     flag: [(90, 10), (140, 10), (140, 120), (130, 120), (130, 60), (90, 60)],
     zone: [(185, 120), (130, 120), (11, 0), (185, 0)],
@@ -224,17 +198,17 @@ const _flags = <String, ({_Outline flag, _Outline zone})>{
 
 PainterScene _semaphore(Set<String> lit, {required bool all}) =>
     PainterScene(370, 262, [
-      const PainterCircle(185, 55, 25, color: _mast),
-      const PainterCircle(185, 120, 35, color: _mast),
+      const PainterCircle(185, 55, 25, color: mastColor),
+      const PainterCircle(185, 120, 35, color: mastColor),
       for (final MapEntry(key: name, value: (:flag, :zone)) in _flags.entries)
         if (all || lit.contains(name)) ...[
-          PainterPolygon(flag, tone: _tone(lit.contains(name))),
+          PainterPolygon(flag, tone: toneOf(lit.contains(name))),
           if (all)
             PainterPolygon(
               zone,
               id: name,
-              tone: _tone(lit.contains(name)),
-              color: _invisible,
+              tone: toneOf(lit.contains(name)),
+              color: invisible,
             ),
         ],
     ]);
