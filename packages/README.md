@@ -175,7 +175,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   (TMZ) am 29.12.2026 gemergt.
 - **Chef:** Schleifen enden wie in der alten App auch bei negativen Mengen; die Sprachbeschreibung sagt „ungleich null“,
   verbreitete Rezepte verlassen sich aber darauf. Ausgießen und Beilagen kopieren die Werte, wie es die Beschreibung
-  verlangt (Vorschlag von Claude, gilt mit dem Merge).
+  verlangt. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Permutierte Kombinationen:** Ohne Duplikate zählen „AB“ und „BA“ aus „ABA“ als eine Auswahl, weil sie dieselben
+  Anordnungen haben. Die alte App zählte sie doppelt (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

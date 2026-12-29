@@ -1,0 +1,5 @@
+{
+  "tool.primes_nearestprime": "Nearest prime number",
+  "primes_nearestprime.number": "Number",
+  "primes_nearestprime.keywords": "nearest closest prime"
+}

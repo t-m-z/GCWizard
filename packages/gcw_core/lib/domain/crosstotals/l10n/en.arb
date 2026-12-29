@@ -30,5 +30,18 @@
   "crosstotals.other": "Additional Calculations",
   "crosstotals.calculation": "Calculation",
   "crosstotals.value": "Value",
-  "crosstotals.show": "Show Sums"
+  "crosstotals.show": "Show Sums",
+  "group.cross_sums": "Cross sums",
+  "crosssum_range.expected": "Cross sum to find",
+  "crosssum_range.start": "Range from",
+  "crosssum_range.end": "Range to",
+  "crosssum_range.count": "Count",
+  "crosssum_range.numbers": "Numbers",
+  "crosssum_range.first_numbers": "The first 10,000 numbers",
+  "crosssum_range.cross_sum": "Cross sum",
+  "crosssum_range.frequency": "Frequency",
+  "crosssum_range.sort": "Sort by",
+  "crosssum_range.sort_cross_sum": "Cross sum",
+  "crosssum_range.sort_frequency": "Frequency",
+  "error_crosssum_range_length": "The range may contain at most {max} numbers."
 }

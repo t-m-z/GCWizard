@@ -1,0 +1,5 @@
+{
+  "error_whole_number": "Please enter whole numbers only.",
+  "error_whole_number_min": "The number must be at least {min}.",
+  "error_whole_number_length": "At most {max} digits per number."
+}

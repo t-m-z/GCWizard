@@ -1,0 +1,5 @@
+{
+  "tool.primes_nthprime": "n-th prime number",
+  "primes_nthprime.position": "Position n",
+  "primes_nthprime.keywords": "nth prime position"
+}

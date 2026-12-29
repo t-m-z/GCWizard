@@ -9,6 +9,7 @@ const crossSumDefinition = ToolDefinition(
   aliases: [ToolAlias('CrossSum_crosssum_crosssum')],
   titleKey: 'tool.crosssum_crosssum',
   category: 'math',
+  groups: ['group.cross_sums'],
   body: FormBody([
     FieldSpec(
       'number',

@@ -17,6 +17,9 @@ List<int> primesUpTo(int limit) {
   return primes;
 }
 
+/// Die ersten 78.499 Primzahlen, bis zur ersten über einer Million.
+final List<int> primesToMillion = primesUpTo(1000003);
+
 final _smallPrimes = [for (final prime in primesUpTo(1000)) BigInt.from(prime)];
 
 /// Ist [n] eine Primzahl? Test nach Miller und Rabin mit den ersten 25

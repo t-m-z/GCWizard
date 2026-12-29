@@ -1,0 +1,7 @@
+{
+  "tool.primes_integerfactorization": "Prime factorization",
+  "primes_integerfactorization.number": "Number",
+  "primes_integerfactorization.factors": "Prime factors",
+  "primes_integerfactorization.product": "As a product",
+  "primes_integerfactorization.keywords": "integer factorization prime factors divisors"
+}
