@@ -1,0 +1,18 @@
+{
+  "tool.music_notes": "Musical Notes",
+  "music_notes.clef": "Clef",
+  "music_notes.treble": "Treble clef",
+  "music_notes.alto": "Alto clef",
+  "music_notes.bass": "Bass clef",
+  "music_notes.naming": "Meaning of B",
+  "music_notes.b_german": "German: B is Bb",
+  "music_notes.b_english": "English: B is B natural",
+  "music_notes.names": "Note names",
+  "music_notes.german": "German",
+  "music_notes.english": "English",
+  "music_notes.italian": "Italian",
+  "music_notes.octaves": "With octave",
+  "error_music_notes_unknown": "“{note}” is not a note name. Write for example C, F#, Bb4 or Sol.",
+  "error_music_notes_range": "The note “{note}” is too high or too low for this clef.",
+  "music_notes.keywords": "music notes notation staff clef sharp flat tones"
+}

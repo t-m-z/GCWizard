@@ -1,0 +1,14 @@
+{
+  "tool.braille": "Braille and Fakoo",
+  "braille.language": "Language",
+  "braille.simple": "Simple (A–Z and 0–9)",
+  "braille.german": "German",
+  "braille.english": "English",
+  "braille.french": "French",
+  "braille.euro": "Computer Braille (8 dots)",
+  "braille.fakoo": "Fakoo (9 dots)",
+  "braille.dots": "Dot numbers",
+  "braille.only_letters": "Letters only",
+  "braille.only_digits": "Digits only",
+  "braille.keywords": "braille fakoo dots points tactile blind eurobraille dot numbers"
+}

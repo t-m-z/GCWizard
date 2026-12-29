@@ -199,6 +199,38 @@ void main() {
       expect(text(), '');
     });
 
+    String segments(WidgetTester tester) => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const ValueKey('field:segments')),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .controller
+        .text;
+    Future<void> tapAt(WidgetTester tester, double x, double y) async {
+      final box = tester.getRect(find.byType(GcwPainter).first);
+      await tester.tapAt(box.topLeft + Offset(x * box.width, y * box.height));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('Braille: Punkte antippen', (tester) async {
+      await pumpTool(tester, 'braille', values: {'mode': 'decode'});
+      // Punkt 1 und Punkt 5; die Nummern liegen über den Punkten.
+      await tapAt(tester, 15 / 60, 15 / 90);
+      await tapAt(tester, 45 / 60, 45 / 90);
+      expect(segments(tester), '15');
+    });
+
+    testWidgets('Noten: Note und Kreuz antippen', (tester) async {
+      await pumpTool(tester, 'music_notes', values: {'mode': 'decode'});
+      // C4 auf der ersten Hilfslinie.
+      await tapAt(tester, 370 / 400, (25 + 20 * 15) / 455);
+      expect(segments(tester), 'C4');
+      await tapAt(tester, 125 / 400, (25 + 11 * 15) / 455);
+      expect(segments(tester), 'C#4');
+    });
+
     testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
       await pumpTool(tester, 'flag_lookup');
       await enter(tester, 'code', 'DE');
