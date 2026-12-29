@@ -540,9 +540,9 @@ final _CODEBOOK_EDELCRANTZ_1808 = {
   '001': '1',
   '002': '2',
   '003': '3',
-  '004': '3',
-  '005': '4',
-  '006': '5',
+  '004': '4',
+  '005': '5',
+  '006': '6',
   '007': '7',
   '010': 'år ni i ordning?',
   '011': '8',
@@ -1076,7 +1076,7 @@ final _CODEBOOK_EDELCRANTZ_1808 = {
   '762': 'ång',
   '763': 'år',
   '764': 'åt',
-  '765': 'å',
+  '765': 'ä',
   '766': 'åg',
   '766': 'ågg',
   '767': '',
@@ -1086,7 +1086,7 @@ final _CODEBOOK_EDELCRANTZ_1808 = {
   '772': 'år',
   '773': 'åt',
   '773': 'ått',
-  '774': 'o',
+  '774': 'ö',
   '775': 'om',
   '776': 'on',
   '777': ' ',
@@ -1609,9 +1609,9 @@ const _CODEBOOK_EDELCRANTZ_MUSEUM = {
   '001': '1',
   '002': '2',
   '003': '3',
-  '004': '3',
-  '005': '4',
-  '006': '5',
+  '004': '4',
+  '005': '5',
+  '006': '6',
   '007': '7',
   '010': ' ',
   '011': '8',
@@ -1776,6 +1776,11 @@ String _nightTime(String code) {
   }
 }
 
+String _decodeCode(String code, Map<String, String> codebook, bool daytime) {
+  if (!RegExp(r'^a?[0-7]{3}$').hasMatch(code)) return UNKNOWN_ELEMENT;
+  return codebook[daytime ? code : _nightTime(code)] ?? UNKNOWN_ELEMENT;
+}
+
 Segments encodeEdelcrantzTelegraph(String input, EdelcrantzCodebook language, bool daytime) {
   if (input.isEmpty) return Segments.Empty();
 
@@ -1828,15 +1833,7 @@ SegmentsText decodeVisualEdelcrantzTelegraph(List<String>? inputs, EdelcrantzCod
   for (var element in inputs) {
     segment = _stringToSegment(element);
     displays.add(segment);
-    if (CODEBOOK[segmentToCode(segment)] != null) {
-      if (daytime) {
-        text = text + CODEBOOK[segmentToCode(segment)]!;
-      } else {
-        text = text + CODEBOOK[_nightTime(segmentToCode(segment))]!;
-      }
-    } else {
-      text = text + UNKNOWN_ELEMENT;
-    }
+    text += _decodeCode(segmentToCode(segment), CODEBOOK, daytime);
   }
 
   return SegmentsText(displays: displays, text: text);
@@ -1862,15 +1859,7 @@ SegmentsText decodeTextEdelcrantzTelegraph(String inputs, EdelcrantzCodebook lan
   }
 
   inputs.split(' ').forEach((element) {
-    if (CODEBOOK[element] != null) {
-      if (daytime) {
-        text += CODEBOOK[element]!;
-      } else {
-        text += CODEBOOK[_nightTime(element)] ?? '';
-      }
-    } else {
-      text += UNKNOWN_ELEMENT;
-    }
+    text += _decodeCode(element, CODEBOOK, daytime);
     displays.add(_buildShutters(element));
   });
   return SegmentsText(displays: displays, text: text);

@@ -18,14 +18,14 @@ const _CODEBOOK_PRUSSIA = {
   '04.10': '',
   '04.20': 'DIE DEPESCHE WIRD ABGEBROCHEN.',
   '04.30': 'DIE DEPESCHE IST NICHT VERSTANDEN WORDEN.',
-  '4.141.0': 'DER TELEGRAPHIST KANN DEN TELEGRAPHEN VERLASSEN.',
+  '4.14.10': 'DER TELEGRAPHIST KANN DEN TELEGRAPHEN VERLASSEN.',
   '4.14.20': '',
   '4.14.30': 'ES SIND HIER FEHLER VORGEFALLEN, DIE DEPESCHE WIRD WIEDER ANGEFANGEN.',
   '4.15.10': 'WIR WIEDERHOLEN ## ZEICHEN.',
   '4.15.20': '',
   '4.15.30': '',
   '4.24.10': '',
-  '4.242.0': 'FORTSETZUNG DER ABGEBROCHENEN DEPESCHE.',
+  '4.24.20': 'FORTSETZUNG DER ABGEBROCHENEN DEPESCHE.',
   '4.24.30': '',
   '4.25.10': '',
   '4.25.20': '',
@@ -2365,11 +2365,7 @@ SegmentsText decodeVisualPrussianTelegraph(List<String> inputs) {
     segment = _stringToSegment(element);
     displays.add(segment);
     code = segmentToCode(segment);
-    if (_CODEBOOK_PRUSSIA[code] != null) {
-      text = text + _CODEBOOK_PRUSSIA[code]!;
-    } else {
-      text = text + UNKNOWN_ELEMENT;
-    }
+    text = text + _decodeCode(code);
   }
   return SegmentsText(displays: displays, text: text);
 }
@@ -2379,7 +2375,6 @@ SegmentsText decodeTextPrussianTelegraph(String inputs) {
 
   var displays = <List<String>>[];
   String text = '';
-  String decodedElement = '';
   inputs
       .replaceAll('A', '')
       .replaceAll('a', '')
@@ -2389,33 +2384,21 @@ SegmentsText decodeTextPrussianTelegraph(String inputs) {
       .replaceAll('c', '')
       .split(' ')
       .forEach((element) {
-    //check for messages with station number: xy(5.2|5.3|4.1|4.3)
-    if (element.length == 5) {
-      if (int.tryParse(element.substring(0, 2)) != null &&
-          (element.endsWith('5.2') ||
-              element.endsWith('5.3') ||
-              element.endsWith('4.1') ||
-              element.endsWith('4.2') ||
-              element.endsWith('4.3'))) {
-        text = text + _CODEBOOK_PRUSSIA['00' + element.substring(2)]!.replaceAll('##', element.substring(0, 2));
-      }
-    } else if (_CODEBOOK_PRUSSIA[element] != null) {
-      decodedElement = _CODEBOOK_PRUSSIA[element]!;
-      if (decodedElement.contains('##')) {
-        decodedElement = _replaceNumber(decodedElement, element);
-      }
-      text = text + decodedElement;
-    } else {
-      text = text + UNKNOWN_ELEMENT;
-    }
+    text = text + _decodeCode(element);
     displays.add(_buildShutters(element));
   });
   return SegmentsText(displays: displays, text: text);
 }
 
-String _replaceNumber(String plainText, code) {
-  String number = '++';
-  return plainText.replaceAll('##', number);
+String _decodeCode(String code) {
+  // messages with station number: 124.3 is 004.3 for station 12
+  var station = RegExp(r'^(\d\d)([45]\.[1-3])$').firstMatch(code);
+  if (station != null) {
+    var message = _CODEBOOK_PRUSSIA['00' + station.group(2)!];
+    if (message != null) return message.replaceAll('##', station.group(1)!);
+  }
+
+  return _CODEBOOK_PRUSSIA[code]?.replaceAll('##', '++') ?? UNKNOWN_ELEMENT;
 }
 
 List<String> _stringToSegment(String input) {

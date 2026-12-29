@@ -381,8 +381,8 @@ List<String> _buildShutters(String segments) {
         codepoint = codepoint - 6;
         break;
       case 7:
+        resultElement.add('a1u');
         resultElement.add('b1u');
-        resultElement.add('c1u');
         codepoint = codepoint - 7;
         break;
       case 8:
