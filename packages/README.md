@@ -133,6 +133,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Zufall:** Tools mit Zufallswerten haben ein Feld für die Startzahl (`seedField`), ein Knopf würfelt eine neue. So bleibt
   RUN-006 (kein Zufall im Lauf) gültig, und geteilte Links zeigen dasselbe Ergebnis. Entschieden von Thomas (TMZ) am
   29.12.2026.
+- **Vigenère:** Enthielt der Schlüssel Leer- oder Satzzeichen, blieb das Ende längerer Texte unverschlüsselt. Im Neubau
+  berichtigt (Vorschlag von Claude, gilt mit dem Merge). Autokey ist kein eigenes Tool mehr, sondern eine Variante; alte
+  Links führen dorthin.
 
 Noch zu prüfen:
 
