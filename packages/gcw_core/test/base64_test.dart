@@ -36,6 +36,24 @@ void main() {
       mode: 'decode',
       expected: 'abc',
     ),
+    (
+      name: 'decode: Füllzeichen dürfen fehlen',
+      input: 'Y2FjaGU',
+      mode: 'decode',
+      expected: 'cache',
+    ),
+    (
+      name: 'decode: UTF-8',
+      input: 'w7xiZXI=',
+      mode: 'decode',
+      expected: 'über',
+    ),
+    (
+      name: 'decode: Latin-1, wenn es kein UTF-8 ist',
+      input: 'Y2FjaGUgbGllZ3Qg/GJlciBkZW0gU2ltcw==',
+      mode: 'decode',
+      expected: 'cache liegt über dem Sims',
+    ),
   ];
 
   // Ein eigener Test je Fall: `--name` filtert, ein Fehler stoppt nicht den Rest.
@@ -51,6 +69,6 @@ void main() {
       'mode': 'decode',
     }, ctx).toList();
     expect(events.single, isA<RunError>());
-    expect((events.single as RunError).error.code, 'error_base64_invalid');
+    expect((events.single as RunError).error.code, 'error_base_character');
   });
 }

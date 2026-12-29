@@ -1,0 +1,5 @@
+{
+  "error_base_character": "The character “{character}” does not occur in this encoding.",
+  "error_base_length": "The input is incomplete: The last character does not fit.",
+  "error_base_number": "Base58 encodes whole numbers only."
+}
