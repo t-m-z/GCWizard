@@ -115,8 +115,9 @@ void main() {
       {'input' : '', 'expectedOutput' : ''},
 
       {'expectedOutput' : 'SEES', 'input' : '... . . ...'},
-      {'expectedOutput' : 'AB DEQ', 'input' : '.- -... -.-. | -.. . ..-.'},
-      {'expectedOutput' : 'AB DEQ', 'input' : '.- -... -.-. / -.. . ..-.'},
+      {'expectedOutput' : 'ABJ DEQ', 'input' : '.- -... -.-. | -.. . ..-.'},
+      {'expectedOutput' : 'ABJ DEQ', 'input' : '.- -... -.-. / -.. . ..-.'},
+      {'expectedOutput' : 'LT0', 'input' : '– - ―'},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -132,6 +133,7 @@ void main() {
       {'input' : '', 'expectedOutput' : ''},
 
       {'expectedOutput' : 'SEES', 'input' : '..-- . . ..--'},
+      {'expectedOutput' : 'SOS', 'input' : '..-- ... ..--'},
       {'expectedOutput' : 'T5W LE7', 'input' : '.- -... -.-. | -.. . ..-.'},
       {'expectedOutput' : 'T5W LE7', 'input' : '.- -... -.-. / -.. . ..-.'},
       {'expectedOutput' : 'T5W LE7', 'input' : '.-AB58-...    -.-. |bbbb-..@. ..-.'},
@@ -140,6 +142,19 @@ void main() {
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']}', () {
         var _actual = decodeMorse(elem['input'] as String, type: MorseType.STEINHEIL);
+        expect(_actual, elem['expectedOutput']);
+      });
+    }
+  });
+
+  group("Morse.decodeMorse.MORSE1838:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      {'input' : '... –  -. . -...', 'expectedOutput' : 'ALNE8'},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () {
+        var _actual = decodeMorse(elem['input'] as String, type: MorseType.MORSE1838);
         expect(_actual, elem['expectedOutput']);
       });
     }

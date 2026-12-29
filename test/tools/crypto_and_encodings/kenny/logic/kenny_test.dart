@@ -53,6 +53,8 @@ void main() {
       {'input' : 'mmm', 'replaceCharacters': ['m', 'p', 'f', 'a'], 'expectedOutput' : 'a', 'caseSensitive' : true},
 
       {'input' : 'm', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'm', 'caseSensitive' : true},
+      {'input' : 'fPx', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'fPx', 'caseSensitive' : true},
+      {'input' : 'ßPP', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'ßPP', 'caseSensitive' : true},
       {'input' : 'mm', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'mm', 'caseSensitive' : true},
       {'input' : 'mmm', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'a', 'caseSensitive' : true},
       {'input' : 'mmmp', 'replaceCharacters': ['m', 'p', 'f'], 'expectedOutput' : 'ap', 'caseSensitive' : true},
