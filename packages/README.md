@@ -180,7 +180,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Anordnungen haben. Die alte App zählte sie doppelt. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Tag des Jahres:** Die Woche ab dem 1. Januar war in der alten App in Jahren, die mit einem Sonntag beginnen, um eins zu
   hoch und nach Schalttagen montags falsch. Berichtigt, ebenso drei Namen der Hochzeitstage: Mahagoni (stand als
-  „Opal“), Zobel („Säbel“) und Veilchen („Violett“) (Vorschlag von Claude, gilt mit dem Merge).
+  „Opal“), Zobel („Säbel“) und Veilchen („Violett“). Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Kalenderumrechnung:** Monatsnamen, Wochentage und Excel-Zahl der alten App waren zum Teil falsch; berichtigt. Im
+  Haab-Kalender der Maya heißt der erste Tag eines Monats 0 (0 Pop), die alte App schrieb 5 Uayeb oder 20 Pop
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
