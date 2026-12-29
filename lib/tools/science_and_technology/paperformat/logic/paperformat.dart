@@ -94,8 +94,8 @@ const Map<String, FormatInfo> DIND_FORMAT = {
 };
 
 const Map<String, FormatInfo> US_FORMAT = {
-  'Tabloid': FormatInfo(17 * _inchFactor, 11 * _inchFactor),
-  'Ledger': FormatInfo(11 * _inchFactor, 17 * _inchFactor),
+  'Tabloid': FormatInfo(11 * _inchFactor, 17 * _inchFactor),
+  'Ledger': FormatInfo(17 * _inchFactor, 11 * _inchFactor),
   'Legal': FormatInfo(8.5 * _inchFactor, 14 * _inchFactor),
   'Letter': FormatInfo(8.5 * _inchFactor, 11 * _inchFactor),
   'Junior Legal': FormatInfo(8 * _inchFactor, 5 * _inchFactor),

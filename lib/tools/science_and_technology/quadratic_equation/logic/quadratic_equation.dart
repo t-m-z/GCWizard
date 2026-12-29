@@ -45,7 +45,8 @@ Map<String, String> solveQuadraticEquation(String currentA, String currentB, Str
     result['quadratic_equation_hint_caution'] = 'quadratic_equation_hint_a_null';
     if (b == 0) {
       result['quadratic_equation_hint_caution'] = 'quadratic_equation_hint_a_b_null';
-      result['x'] = '0.0';
+      // a = b = 0: every number solves the equation if c = 0, otherwise none does.
+      if (c == 0) result['x'] = '0.0';
     } else {
       if (-c / b == 0.0) {
         result['x'] = '0.0';

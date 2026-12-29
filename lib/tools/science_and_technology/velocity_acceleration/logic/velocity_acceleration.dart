@@ -4,7 +4,11 @@ double velocity({required double time, double? distance, double? acceleration}) 
   if (acceleration != null) {
     return acceleration * time;
   } else {
-    return distance ?? 0.0 * time;
+    if (time == 0.0) {
+      return double.nan;
+    }
+
+    return (distance ?? 0.0) / time;
   }
 }
 
