@@ -1635,7 +1635,18 @@ void main() {
             elem['startBase'] as int,
             elem['destinationBase'] as int,
           );
-          expect(actual, elem['expectedOutput']);
+          final expected = elem['expectedOutput'] as String;
+          if (!expected.contains('.')) {
+            expect(actual, expected);
+          } else {
+            // Die alte App rechnete Nachkommastellen mit double; die letzten
+            // Stellen sind darum nicht vergleichbar.
+            final base = elem['destinationBase'] as int;
+            expect(
+              _valueOf(actual, base),
+              closeTo(_valueOf(expected, base), 1e-12),
+            );
+          }
         },
       );
     }
@@ -2097,4 +2108,21 @@ void main() {
       );
     }
   });
+}
+
+double _valueOf(String text, int base) {
+  const digits =
+      '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+  final negative = text.startsWith('-');
+  final parts = (negative ? text.substring(1) : text).split('.');
+  var value = 0.0;
+  for (final char in parts[0].split('')) {
+    value = value * base + digits.indexOf(char);
+  }
+  var place = 1.0;
+  for (final char in parts.length > 1 ? parts[1].split('') : <String>[]) {
+    place /= base;
+    value += digits.indexOf(char) * place;
+  }
+  return negative ? -value : value;
 }

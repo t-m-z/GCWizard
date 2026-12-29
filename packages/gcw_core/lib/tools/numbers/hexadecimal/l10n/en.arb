@@ -1,0 +1,6 @@
+{
+  "tool.hexadecimal": "Hexadecimal numbers",
+  "hexadecimal.input": "Numbers",
+  "hexadecimal.length": "Length",
+  "hexadecimal.keywords": "hex hexadecimal base 16 byte decimal"
+}

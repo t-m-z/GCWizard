@@ -1,0 +1,6 @@
+{
+  "tool.ipaddress": "IP addresses and subnet masks",
+  "ipaddress.address": "IP address",
+  "ipaddress.mask": "Subnet mask or bits",
+  "ipaddress.keywords": "network subnet broadcast ipv4 cidr"
+}

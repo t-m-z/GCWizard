@@ -1,0 +1,12 @@
+{
+  "tool.ufi": "UFI (Unique Formula Identifier)",
+  "ufi.ufi": "UFI",
+  "ufi.country": "Country",
+  "ufi.company": "Company key",
+  "ufi.number": "VAT number or key",
+  "ufi.vat": "VAT number",
+  "ufi.formulation": "Formulation number",
+  "error_ufi_vat": "This VAT number does not fit the selected country.",
+  "error_ufi_company": "A company key is a number up to 2199023255551.",
+  "ufi.keywords": "poison centre mixture chemical formulation vat product echa"
+}

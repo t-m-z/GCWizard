@@ -1,0 +1,13 @@
+{
+  "tool.numeralbases": "Numeral systems",
+  "numeralbases.input": "Numbers",
+  "numeralbases.from": "From base (−62 to 62)",
+  "numeralbases.to": "To base (−62 to 62)",
+  "numeralbases.output": "Result",
+  "numeralbases.output_frequent": "Frequent bases (2–20, 60)",
+  "numeralbases.output_single": "One base",
+  "numeralbases.base": "Base",
+  "numeralbases.number": "Number",
+  "error_numeralbases_base": "The base must not be −1, 0 or 1.",
+  "numeralbases.keywords": "radix binary octal hexadecimal decimal positional convert"
+}

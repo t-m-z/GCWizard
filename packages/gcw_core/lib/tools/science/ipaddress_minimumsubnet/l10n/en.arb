@@ -1,0 +1,6 @@
+{
+  "tool.ipaddress_minimumsubnet": "Common network of two IPs",
+  "ipaddress_minimumsubnet.first": "First IP address",
+  "ipaddress_minimumsubnet.second": "Second IP address",
+  "ipaddress_minimumsubnet.keywords": "network subnet mask ipv4 cidr smallest"
+}

@@ -1,49 +1,30 @@
 /// Umrechnung zwischen Zahlensystemen (ARC-027, ADR-0026).
 ///
-/// Gemeinsame Logik vieler Tools aus mehreren Kategorien, darum hier und nicht
-/// in einem `_common`-Ordner. Übernommen aus der alten App
-/// (`science_and_technology/numeral_bases`); gleiche Eingaben liefern gleiche
-/// Ergebnisse.
+/// Gemeinsame Logik vieler Tools aus mehreren Kategorien. Gerechnet wird mit
+/// ganzen Zahlen beliebiger Größe, auch die Nachkommastellen: Ein Wert ist hier
+/// ein Bruch, kein `double`.
 library;
 
 import 'dart:math';
 
+import '../../src/result.dart';
+
 const _alphabet =
     '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-const _numbers = '0123456789';
 
-String _sanitizeInput(String input, int startBase, String alphabet) {
-  input = input.replaceAll(',', '.');
-
-  if (input.startsWith('.')) input = '0' + input;
-
-  if (input.endsWith('.')) input += '0';
-
-  if (startBase.abs() <= alphabet.indexOf('a')) {
-    input = input.toUpperCase();
-  }
-
-  return input;
-}
+/// So viele Nachkommastellen dürfen es sein, wenn der Wert damit genau stimmt.
+const _exactPlaces = 50;
 
 /// Rechnet die Dezimalzahl [input] in die Basis [destinationBase] um.
 String convertIntToBase(
   String input,
   int destinationBase, {
   String? outputAlphabet,
-}) {
-  return convertBase(
-    input,
-    10,
-    destinationBase,
-    outputAlphabet: outputAlphabet,
-  );
-}
+}) => convertBase(input, 10, destinationBase, outputAlphabet: outputAlphabet);
 
 /// Rechnet [input] aus der Basis [startBase] in eine Dezimalzahl um.
-String convertBaseToInt(String input, int startBase, {String? inputAlphabet}) {
-  return convertBase(input, startBase, 10, inputAlphabet: inputAlphabet);
-}
+String convertBaseToInt(String input, int startBase, {String? inputAlphabet}) =>
+    convertBase(input, startBase, 10, inputAlphabet: inputAlphabet);
 
 /// Rechnet [input] von [startBase] nach [destinationBase] um.
 ///
@@ -51,6 +32,10 @@ String convertBaseToInt(String input, int startBase, {String? inputAlphabet}) {
 /// Basis 36 ist Groß-/Kleinschreibung egal. Ungültige Ziffern oder Basen
 /// ergeben den leeren Text. Eine negative Zahl zu einer negativen Basis ist nicht
 /// definiert und wirft eine [FormatException].
+///
+/// Nachkommastellen, die nicht aufgehen, sind gerundet: so genau wie die
+/// Eingabe, mindestens auf 15 Dezimalstellen. Gerundete Zahlen ergeben beim
+/// Zurückrechnen wieder die ursprüngliche.
 String convertBase(
   String input,
   int startBase,
@@ -58,290 +43,162 @@ String convertBase(
   String? inputAlphabet,
   String? outputAlphabet,
 }) {
-  if (input == '') return '';
-
-  var usedInputAlphabet = inputAlphabet ?? _alphabet;
-  var usedOutputAlphabet = outputAlphabet ?? _alphabet;
-
-  if (startBase.abs() > usedInputAlphabet.length ||
-      destinationBase.abs() > usedOutputAlphabet.length) {
+  final from = inputAlphabet ?? _alphabet;
+  final to = outputAlphabet ?? _alphabet;
+  if (startBase.abs() < 2 ||
+      destinationBase.abs() < 2 ||
+      startBase.abs() > from.length ||
+      destinationBase.abs() > to.length) {
     return '';
   }
+  var text = input.replaceAll(',', '.');
+  if (startBase.abs() <= from.indexOf('a')) text = text.toUpperCase();
+  final negative = text.startsWith('-');
+  if (negative) text = text.substring(1);
+  final parts = text.split('.');
+  if (parts.length > 2 || parts.every((part) => part.isEmpty)) return '';
 
-  input = _sanitizeInput(input, startBase, usedInputAlphabet);
-
-  final hasIllegalCharacter = input
-      .split('')
-      .any(
-        (character) =>
-            character != '.' &&
-            usedInputAlphabet.indexOf(character) >= startBase.abs(),
-      );
-
-  if (hasIllegalCharacter) return '';
-
-  if (startBase == destinationBase) return input;
-
-  if (!RegExp('-?[$usedInputAlphabet]+([.,][$usedInputAlphabet]*)?')
-      .hasMatch(input))
-    return '';
-
-  if (startBase.abs() < 2 || destinationBase.abs() < 2) {
-    return '';
+  final base = BigInt.from(startBase);
+  var numerator = BigInt.zero;
+  for (final char in parts.join().split('')) {
+    final digit = from.indexOf(char);
+    if (digit < 0 || digit >= startBase.abs()) return '';
+    numerator = numerator * base + BigInt.from(digit);
   }
-
-  if (startBase < 0 && input.startsWith('-')) {
+  if (negative && startBase < 0) {
     throw const FormatException(
       'Negative Values on negative bases are not defined',
     );
   }
+  if (negative) numerator = -numerator;
 
-  // handle ',' and '.' both as decimalpoint
-  var number = input.replaceAll(',', '.').split('.');
-
-  if (number.length == 2 && (destinationBase < 0 || startBase < 0)) {
-    var d = _negaDoubleToDec(
-      number[0],
-      number[1],
-      startBase,
-      usedInputAlphabet,
-    );
-    var output = _decToNegaDouble(d, destinationBase, usedOutputAlphabet);
-
-    return output;
-  } else {
-    var intPart = _intDecToBase(
-      _intBaseToDec(number[0], startBase, usedInputAlphabet),
-      destinationBase,
-      usedOutputAlphabet,
-    );
-    var realPart = '';
-
-    if (number.length == 2) {
-      if (number[0].startsWith('-') && !intPart.startsWith('-')) {
-        intPart = '-' + intPart;
-      }
-
-      realPart =
-          '.' +
-          _doubleDecToBase(
-            _doubleBaseToDec(number[1], startBase, usedInputAlphabet),
-            destinationBase,
-            usedOutputAlphabet,
-          );
-    }
-
-    return intPart + realPart;
+  final places = parts.length == 2 ? parts[1].length : 0;
+  if (places == 0) return _digits(numerator, destinationBase, to);
+  var denominator = base.pow(places);
+  if (denominator.isNegative) {
+    numerator = -numerator;
+    denominator = -denominator;
   }
+  return _fraction(
+    numerator,
+    denominator,
+    destinationBase,
+    to,
+    // Eine Stelle weniger als der Kehrwert der Eingabe, damit das
+    // Zurückrechnen wieder die Eingabe ergibt.
+    (places * log(startBase.abs()) / log(destinationBase.abs()) + 1e-9).floor(),
+    longInput: places * log(startBase.abs()) >= 15 * ln10 - 1e-9,
+  );
 }
 
-double _negaDoubleToDec(
-  String intPart,
-  String floatPart,
-  int base,
+String _fraction(
+  BigInt numerator,
+  BigInt denominator,
+  int destinationBase,
+  String alphabet,
+  int inputPlaces, {
+  required bool longInput,
+}) {
+  final base = BigInt.from(destinationBase);
+  String at(int places) => _placed(
+    numerator * base.pow(places),
+    denominator,
+    places,
+    base,
+    alphabet,
+  );
+  final minimum = (15 * ln10 / log(destinationBase.abs()) - 1e-9).ceil();
+  final rounded = at(max(inputPlaces, minimum));
+  // Endet die Zahl vorher mit Nullen, war die Eingabe selbst schon gerundet.
+  if (longInput || rounded.split('.').last.length < minimum - 2) {
+    return rounded;
+  }
+  var scaled = numerator;
+  for (var places = 0; places <= _exactPlaces; places++) {
+    if (scaled % denominator == BigInt.zero) return at(places);
+    scaled *= base;
+  }
+  return rounded;
+}
+
+/// [scaled] / [denominator] gerundet, das Komma [places] Stellen von rechts.
+String _placed(
+  BigInt scaled,
+  BigInt denominator,
+  int places,
+  BigInt base,
   String alphabet,
 ) {
-  if (base == 10 && alphabet.startsWith(_numbers)) {
-    return double.parse(intPart + '.' + floatPart);
+  final rounded =
+      (scaled.abs() * BigInt.two + denominator) ~/ (denominator * BigInt.two);
+  var digits = _digits(
+    scaled.isNegative ? -rounded : rounded,
+    base.toInt(),
+    alphabet,
+  );
+  final sign = digits.startsWith('-') ? '-' : '';
+  digits = digits.substring(sign.length).padLeft(places + 1, alphabet[0]);
+  final whole = digits.substring(0, digits.length - places);
+  var rest = digits.substring(digits.length - places);
+  while (rest.endsWith(alphabet[0])) {
+    rest = rest.substring(0, rest.length - 1);
   }
+  return rest.isEmpty ? '$sign$whole' : '$sign$whole.$rest';
+}
 
-  int sign = 1;
-
-  if (intPart.startsWith('-')) {
-    sign = -1;
-    intPart = intPart.substring(1);
+/// Die ganze Zahl [value] zur Basis [destinationBase].
+String _digits(BigInt value, int destinationBase, String alphabet) {
+  if (value == BigInt.zero) return alphabet[0];
+  final base = BigInt.from(destinationBase);
+  final negative = value.isNegative && destinationBase > 0;
+  var rest = negative ? -value : value;
+  final digits = <String>[];
+  while (rest != BigInt.zero) {
+    // Der Rest ist nie negativ, auch nicht bei negativer Basis.
+    final digit = rest % base;
+    digits.add(alphabet[digit.toInt()]);
+    rest = (rest - digit) ~/ base;
   }
+  return '${negative ? '-' : ''}${digits.reversed.join()}';
+}
 
-  double output = 0;
-  String num = intPart + floatPart;
+/// So viele Zeichen darf eine Eingabe haben; mehr dauert zu lange.
+const maxNumeralBaseInput = 2000;
 
-  for (int i = intPart.length - 1; i >= floatPart.length * -1; i--) {
-    output += alphabet.indexOf(num[0]) * pow(base, i);
-
-    if (num.length > 1) {
-      num = num.substring(1);
-    } else {
-      num = '';
+/// Die Zahlen in [text], getrennt durch Leerzeichen, Semikolon oder einen
+/// Bindestrich hinter einer Ziffer. Jede muss zur Basis [base] passen.
+Result<List<String>> numbersInBase(String text, int base, String field) {
+  if (text.length > maxNumeralBaseInput) {
+    return Err(
+      AppException(
+        'error_numeral_base_length',
+        fields: {'field': field, 'max': maxNumeralBaseInput},
+      ),
+    );
+  }
+  final numbers = text
+      .replaceAll('−', '-')
+      .replaceAllMapped(RegExp('([0-9A-Za-z.,])-+'), (match) => '${match[1]} ')
+      .split(RegExp(r'[;\s]+'))
+      .where((number) => number.isNotEmpty)
+      .toList();
+  for (final number in numbers) {
+    if (number.startsWith('-') && base < 0) {
+      return Err(
+        AppException(
+          'error_numeral_base_negative',
+          fields: {'field': field, 'number': number},
+        ),
+      );
+    }
+    if (convertBase(number, base, 10).isEmpty) {
+      return Err(
+        AppException(
+          'error_numeral_base_number',
+          fields: {'field': field, 'number': number, 'base': base},
+        ),
+      );
     }
   }
-
-  return output * sign;
-}
-
-String _decToNegaDouble(double num, int base, String alphabet) {
-  String numString = num.toString();
-
-  if (base == 10 && alphabet.startsWith(_numbers)) {
-    return numString;
-  }
-
-  var number = numString.split('.');
-  BigInt bigB = BigInt.from(base);
-  int count = 0;
-
-  BigInt floatA = BigInt.parse(number[0] + number[1]);
-  String helpFloatB = '1';
-
-  for (int i = 0; i < number[1].length; i++) {
-    helpFloatB += '0';
-  }
-
-  BigInt floatB = BigInt.parse(helpFloatB);
-  BigInt ggT = floatA.gcd(floatB);
-  BigInt p = floatA ~/ ggT;
-  BigInt q = floatB ~/ ggT;
-
-  BigInt negaB = bigB.abs();
-  BigInt low = BigInt.from(-1) * (q * negaB ~/ (negaB * BigInt.one));
-  BigInt high = q ~/ (negaB + BigInt.one);
-
-  BigInt a = p ~/ q;
-  BigInt r = p.remainder(q);
-
-  if (r.compareTo(low) < 0) {
-    r = r + q;
-    a = a - BigInt.one;
-  } else if (r.compareTo(high) > 0) {
-    r = r - q;
-    a = a + BigInt.one;
-  }
-
-  String output = a.toString() + ".";
-
-  while (count < 50 && r != BigInt.zero) {
-    BigInt help = r * bigB;
-    a = help ~/ q;
-    r = help.remainder(q);
-
-    if (r.compareTo(low) < 0) {
-      r = r * q;
-      a = a - BigInt.one;
-    } else if (r.compareTo(high) > 0) {
-      r = r - q;
-      a = a + BigInt.one;
-    }
-
-    output += alphabet[a.abs().toInt()];
-    ++count;
-  }
-
-  number = output.split('.');
-  output =
-      _intDecToBase(BigInt.parse(number[0]), base, alphabet) + '.' + number[1];
-
-  return output;
-}
-
-BigInt _intBaseToDec(String num, int base, String alphabet) {
-  if (base == 10 && alphabet.startsWith(_numbers)) {
-    return BigInt.parse(num);
-  }
-
-  int sign = 1;
-
-  if (num.startsWith('-')) {
-    sign = -1;
-    num = num.substring(1);
-  }
-
-  BigInt i = BigInt.zero;
-  int j = 0;
-
-  while (num.isNotEmpty) {
-    i +=
-        BigInt.from(alphabet.indexOf(num[num.length - 1])) *
-        BigInt.from(base).pow(j);
-    j++;
-    num = num.substring(0, num.length - 1);
-  }
-
-  return i * BigInt.from(sign);
-}
-
-BigInt _bigIntMod(BigInt x, BigInt y) {
-  if (y.sign == -1) {
-    y = -y;
-  }
-
-  if (x.sign == -1) {
-    x = -x;
-    return -(x % y);
-  } else {
-    return x % y;
-  }
-}
-
-String _intDecToBase(BigInt num, int base, String alphabet) {
-  if (num == BigInt.zero) {
-    return alphabet[0];
-  }
-
-  if ((base == 10) && (alphabet.startsWith(_numbers)) && (num > BigInt.zero)) {
-    return num.toString();
-  }
-
-  String sign = '';
-  String out = '';
-
-  if ((num < BigInt.zero) && (base > 0)) {
-    num = -num;
-    sign = '-';
-  }
-
-  BigInt bigB = BigInt.from(base);
-  while (num != BigInt.zero) {
-    BigInt help = num;
-    num = num ~/ bigB;
-    int r = _bigIntMod(help, bigB).toInt();
-
-    if (r < 0) {
-      num = num + BigInt.one;
-      r += base.abs();
-    }
-
-    out = alphabet[r] + out;
-  }
-
-  return sign + out;
-}
-
-double _doubleBaseToDec(String num, int base, String alphabet) {
-  if (base == 10 && alphabet.startsWith(_numbers)) {
-    return double.parse('0.$num');
-  }
-
-  double i = 0;
-  int j = -1;
-
-  while (num.isNotEmpty) {
-    i += alphabet.indexOf(num[0]) * pow(base, j);
-    j--;
-
-    if (num.length > 1) {
-      num = num.substring(1);
-    } else {
-      num = '';
-    }
-  }
-
-  return i;
-}
-
-String _doubleDecToBase(double num, int base, String alphabet) {
-  if ((base == 10 && alphabet.startsWith(_numbers)) ||
-      (num == 0 && alphabet.startsWith('0'))) {
-    return num.toString().substring(2);
-  }
-
-  int i = 0;
-  String out = '';
-
-  while ((i < 50) && (num.abs() > 0)) {
-    num *= base;
-    out += alphabet[num.abs().floor()];
-    num -= num.floor();
-    i++;
-  }
-
-  return out;
+  return Ok(numbers);
 }
