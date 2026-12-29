@@ -125,7 +125,7 @@ class _WetBulbTemperatureState extends State<WetBulbTemperature> {
           if (WBT > WBT_HEAT_STRESS[WBT_HEATSTRESS_CONDITION.GREEN]!) {
             if (WBT > WBT_HEAT_STRESS[WBT_HEATSTRESS_CONDITION.ORANGE]!) {
               if (WBT > WBT_HEAT_STRESS[WBT_HEATSTRESS_CONDITION.RED]!) {
-                if (WBT > WBT_HEAT_STRESS[WBT_HEATSTRESS_CONDITION.RED]!) {
+                if (WBT > WBT_HEAT_STRESS[WBT_HEATSTRESS_CONDITION.DARK_RED]!) {
                   return 'wet_bulb_temperature_index_wbt_dark_red';
                 } else {
                   return 'wet_bulb_temperature_index_wbt_red';

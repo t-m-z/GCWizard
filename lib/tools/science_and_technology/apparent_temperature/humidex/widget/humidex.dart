@@ -83,7 +83,7 @@ class _HumidexState extends State<Humidex> {
 
     var hint = [hintT, hintH].where((element) => element.isNotEmpty).join('\n');
 
-    String hintHumidex = _calculateHintHumidex(humidex);
+    String hintHumidex = _calculateHintHumidex(humidex_c);
 
     return Column(
       children: [
@@ -128,7 +128,7 @@ class _HumidexState extends State<Humidex> {
             padding: const EdgeInsets.only(right: DOUBLE_DEFAULT_MARGIN),
             child: GCWIconButton(
               icon: Icons.wb_sunny,
-              iconColor: _colorHumidex(humidex),
+              iconColor: _colorHumidex(humidex_c),
               backgroundColor: const Color(0xFF4d4d4d),
               onPressed: () {},
             ),
