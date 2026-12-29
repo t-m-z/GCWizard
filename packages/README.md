@@ -143,8 +143,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   falsch und ließ bei Z–A im Feld 3x10 Punkt und Schrägstrich weg. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026
   gemergt.
 - **Hill und Mexican-Army-Scheibe:** Hill lehnte Alphabete mit primer Länge ab, etwa A–Z mit Umlauten, und rechnete ab Größe 7
-  ungenau. Die Scheibe konnte im vierten Ring Zahlen des dritten ausgeben. In beiden Apps berichtigt (Vorschlag von Claude,
-  gilt mit dem Merge).
+  ungenau. Die Scheibe konnte im vierten Ring Zahlen des dritten ausgeben. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026
+  gemergt.
+- **Codetafeln der DDR:** Die Zebra-Tafel der alten App verschob W bis Z um eins. Juno, Jupiter und HV A lasen Codewörter nach
+  Ziffern falsch und hingen bei manchen Zahlen fest. Verglichen mit https://scz.bplaced.net/m.html. In beiden Apps berichtigt
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
