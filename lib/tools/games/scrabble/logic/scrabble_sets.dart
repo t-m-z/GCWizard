@@ -71,7 +71,7 @@ const Map<String, ScrabbleSet> scrabbleSets = {
     'C': _LetterAttribute(3, 2),
     'D': _LetterAttribute(2, 4),
     'E': _LetterAttribute(1, 12),
-    'F': _LetterAttribute(4, 4),
+    'F': _LetterAttribute(4, 2),
     'G': _LetterAttribute(2, 3),
     'H': _LetterAttribute(4, 2),
     'I': _LetterAttribute(1, 9),
@@ -227,7 +227,7 @@ const Map<String, ScrabbleSet> scrabbleSets = {
     'D': _LetterAttribute(1, 6),
     'E': _LetterAttribute(1, 16),
     'F': _LetterAttribute(3, 3),
-    'G': _LetterAttribute(1, 3),
+    'G': _LetterAttribute(2, 3),
     'H': _LetterAttribute(2, 5),
     'I': _LetterAttribute(1, 9),
     'J': _LetterAttribute(6, 1),
@@ -315,8 +315,8 @@ const Map<String, ScrabbleSet> scrabbleSets = {
   scrabbleID_F: ScrabbleSet(scrabbleID_F, 'common_language_french', {
     ' ': _LetterAttribute(0, 2),
     'A': _LetterAttribute(1, 9),
-    'B': _LetterAttribute(2, 2),
-    'C': _LetterAttribute(2, 2),
+    'B': _LetterAttribute(3, 2),
+    'C': _LetterAttribute(3, 2),
     'D': _LetterAttribute(2, 3),
     'E': _LetterAttribute(1, 15),
     'F': _LetterAttribute(4, 2),
@@ -706,6 +706,7 @@ const Map<String, ScrabbleSet> scrabbleSets = {
     'T': _LetterAttribute(1, 9),
     'U': _LetterAttribute(3, 4),
     'V': _LetterAttribute(4, 2),
+    'W': _LetterAttribute(8, 1),
     'Y': _LetterAttribute(4, 2),
     '\u00C4': _LetterAttribute(2, 5), //Ä
     '\u00D6': _LetterAttribute(7, 1), //Ö
@@ -736,8 +737,8 @@ const Map<String, ScrabbleSet> scrabbleSets = {
     'X': _LetterAttribute(8, 1),
     'Y': _LetterAttribute(7, 1),
     'Z': _LetterAttribute(10, 1),
-    '\u00C4': _LetterAttribute(2, 2), //Ä
-    '\u00D6': _LetterAttribute(7, 2), //Ö
+    '\u00C4': _LetterAttribute(3, 2), //Ä
+    '\u00D6': _LetterAttribute(4, 2), //Ö
     '\u00DC': _LetterAttribute(0, 0), //Ü //There's no real letter but the rules allow them as blanko
     '\u00C5': _LetterAttribute(4, 2), //Å
     '\u00C6': _LetterAttribute(0, 0), //There's no real letter but the rules allow them as blanko

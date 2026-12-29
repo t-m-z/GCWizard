@@ -48,4 +48,32 @@ void main() {
       });
     }
   });
+
+  // https://en.wikipedia.org/wiki/Scrabble_letter_distributions
+  group("Scrabble.sets:", () {
+    test('values', () {
+      expect(scrabbleTextToLetterValues('BC', scrabbleID_F), [3, 3]);
+      expect(scrabbleTextToLetterValues('G', scrabbleID_D55_87), [2]);
+      expect(scrabbleTextToLetterValues('\u00C4\u00D6', scrabbleID_SWE), [3, 4]);
+      expect(scrabbleTextToLetterValues('W', scrabbleID_FIN), [8]);
+    });
+
+    var numberTiles = {
+      scrabbleID_EN: 100,
+      scrabbleID_ENSuperScrabble: 200,
+      scrabbleID_D: 102,
+      scrabbleID_D1955: 100,
+      scrabbleID_D55_87: 119,
+      scrabbleID_DNorthAmerica: 100,
+      scrabbleID_F: 102,
+      scrabbleID_FIN: 101,
+      scrabbleID_SWE: 100,
+    };
+    numberTiles.forEach((version, expected) {
+      test('number of tiles: $version', () {
+        var letters = scrabbleSets[version]!.letters.values;
+        expect(letters.fold<int>(0, (sum, letter) => sum + letter.frequency), expected);
+      });
+    });
+  });
 }
