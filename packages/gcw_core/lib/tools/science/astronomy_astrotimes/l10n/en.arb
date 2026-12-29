@@ -1,0 +1,21 @@
+{
+  "tool.astronomy_astrotimes": "Astronomical times",
+  "astronomy_astrotimes.keywords": "julian date sidereal universal",
+  "astronomy_astrotimes.utc": "Universal time (UTC)",
+  "astronomy_astrotimes.jd2000_ut": "Days since J2000.0 (UT)",
+  "astronomy_astrotimes.jd2000_tt": "Days since J2000.0 (TT)",
+  "astronomy_astrotimes.gast": "Greenwich sidereal time (GAST)",
+  "astronomy_astrotimes.last": "Local sidereal time (LAST)",
+  "astronomy_astrotimes.jd_ut": "Julian date (UT)",
+  "astronomy_astrotimes.jd_tt": "Julian date (TT)",
+  "astronomy_astrotimes.delta_t": "ΔT = TT − UT",
+  "astronomy_astrotimes.rjd": "Reduced JD (RJD)",
+  "astronomy_astrotimes.mjd": "Modified JD (MJD)",
+  "astronomy_astrotimes.tjd": "Truncated JD (TJD)",
+  "astronomy_astrotimes.dublin": "Dublin JD",
+  "astronomy_astrotimes.cnes": "CNES JD",
+  "astronomy_astrotimes.ccsds": "CCSDS JD",
+  "astronomy_astrotimes.mjd2000": "Modified JD2000 (MJD2000)",
+  "astronomy_astrotimes.centuries": "Julian centuries (TT)",
+  "astronomy_astrotimes.millennia": "Julian millennia (TT)"
+}

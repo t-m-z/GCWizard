@@ -1,0 +1,13 @@
+{
+  "tool.astronomy_sunriseset": "Sunrise and sunset",
+  "astronomy_sunriseset.keywords": "twilight dawn dusk transit culmination noon",
+  "astronomy_sunriseset.sunrise": "Sunrise",
+  "astronomy_sunriseset.sunset": "Sunset",
+  "astronomy_sunriseset.height": "Altitude at highest point",
+  "astronomy_sunriseset.astronomical_morning": "Astronomical dawn",
+  "astronomy_sunriseset.nautical_morning": "Nautical dawn",
+  "astronomy_sunriseset.civil_morning": "Civil dawn",
+  "astronomy_sunriseset.astronomical_evening": "Astronomical dusk",
+  "astronomy_sunriseset.nautical_evening": "Nautical dusk",
+  "astronomy_sunriseset.civil_evening": "Civil dusk"
+}

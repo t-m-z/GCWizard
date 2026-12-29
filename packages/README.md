@@ -223,8 +223,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Seemeilen: Kreise am Pol, sich berührende Kreise und manche Schnitte von Linie und Kreis waren falsch.
   Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Napoleon-Punkte:** Der erste gehört immer zu den Dreiecken außen auf den Seiten, der zweite zu denen innen. In der
-  alten App hing das davon ab, in welcher Reihenfolge die Ecken eingegeben wurden (Vorschlag von Claude, gilt mit dem
-  Merge).
+  alten App hing das davon ab, in welcher Reihenfolge die Ecken eingegeben wurden Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Dämmerung:** Sie gilt für die Nacht vor und nach dem Höchststand der Sonne am gewählten Tag. Wird es nicht dunkel genug,
+  steht dort ein Strich. Die alte App nannte dann die Uhrzeit der nächsten passenden Nacht, auch Wochen später
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

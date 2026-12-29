@@ -1,0 +1,4 @@
+{
+  "tool.astronomy_sunposition": "Position of the sun",
+  "astronomy_sunposition.keywords": "azimuth elevation solar"
+}
