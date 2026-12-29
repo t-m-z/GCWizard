@@ -140,8 +140,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Jägerzaun ließ Punkte weg und vertauschte ab 33 Latten die Reihenfolge. In beiden Apps berichtigt, von Thomas (TMZ)
   am 29.12.2026 gemergt.
 - **Gespreiztes Schachbrett:** Die alte App verlor Leerzeichen, wenn der Schlüssel einen Schrägstrich enthielt, las Ziffern dann
-  falsch und ließ bei Z–A im Feld 3x10 Punkt und Schrägstrich weg. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit
-  dem Merge).
+  falsch und ließ bei Z–A im Feld 3x10 Punkt und Schrägstrich weg. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026
+  gemergt.
+- **Hill und Mexican-Army-Scheibe:** Hill lehnte Alphabete mit primer Länge ab, etwa A–Z mit Umlauten, und rechnete ab Größe 7
+  ungenau. Die Scheibe konnte im vierten Ring Zahlen des dritten ausgeben. In beiden Apps berichtigt (Vorschlag von Claude,
+  gilt mit dem Merge).
 
 Noch zu prüfen:
 

@@ -42,7 +42,11 @@ Future<ToolOutput> runOk(
   AssetSource? assets,
 }) async {
   final event = await runTool(id, values, assets: assets);
-  expect(event, isA<RunDone>(), reason: '$event');
+  expect(
+    event,
+    isA<RunDone>(),
+    reason: event is RunError ? '$id: ${event.error.code}' : '$event',
+  );
   return (event as RunDone).output;
 }
 

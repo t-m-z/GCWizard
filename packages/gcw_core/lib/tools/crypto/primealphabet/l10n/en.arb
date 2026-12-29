@@ -1,0 +1,9 @@
+{
+  "tool.primealphabet": "Prime Alphabet",
+  "primealphabet.input": "Text",
+  "primealphabet.first": "First prime (for A)",
+  "primealphabet.last": "Last prime",
+  "error_primealphabet_letter": "There is no prime for {letter}. Choose a larger last prime.",
+  "error_primealphabet_limit": "Numbers above {max} are not supported.",
+  "primealphabet.keywords": "primesalphabet primenumberalphabet primenumbersalphabet primealphabet"
+}

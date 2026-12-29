@@ -1,0 +1,9 @@
+{
+  "tool.solitaire": "Solitaire",
+  "solitaire.input": "Text",
+  "solitaire.key": "Key",
+  "solitaire.text": "Text",
+  "solitaire.stream": "Keystream",
+  "solitaire.deck": "Deck afterwards (53 and 54 = jokers)",
+  "solitaire.keywords": "carddeck cardgame streamcipher joker cryptonomicon pontifex bruceschneier nealstephenson"
+}
