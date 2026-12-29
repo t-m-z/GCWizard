@@ -1,0 +1,12 @@
+{
+  "tool.major_system": "Major System",
+  "major_system.input": "Text",
+  "major_system.language": "Language",
+  "major_system.language_de": "German",
+  "major_system.language_en": "English",
+  "major_system.language_fr": "French",
+  "major_system.language_pl": "Polish",
+  "major_system.capitalized_only": "Capitalised words only",
+  "major_system.cleaned": "Text used",
+  "major_system.keywords": "number phonetic mnemonic memory herigone nouns"
+}

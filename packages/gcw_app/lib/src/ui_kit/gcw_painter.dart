@@ -77,6 +77,12 @@ class GcwPainter extends StatelessWidget {
 /// Breite einer Zeichnung in einer Reihe und im gespeicherten Bild.
 const _rowWidth = 56.0, _pngWidth = 200.0;
 
+/// Dasselbe für große Zeichnungen, längste Seite.
+const _largeSide = 480.0, _largePngSide = 1600.0;
+
+double _widthFor(PainterScene scene, double side) =>
+    side * math.min(1, scene.width / scene.height);
+
 /// Mehrere Zeichnungen nebeneinander, mit Umbruch. Für Screenreader ist die
 /// Reihe **ein** Bild mit [description].
 class GcwPainterRow extends StatelessWidget {
@@ -84,10 +90,14 @@ class GcwPainterRow extends StatelessWidget {
     super.key,
     required this.scenes,
     required this.description,
+    this.large = false,
   });
 
   final List<PainterScene> scenes;
   final String description;
+
+  /// Jede Zeichnung so breit wie möglich.
+  final bool large;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -101,7 +111,7 @@ class GcwPainterRow extends StatelessWidget {
       children: [
         for (final scene in scenes)
           SizedBox(
-            width: _rowWidth,
+            width: large ? _widthFor(scene, _largeSide) : _rowWidth,
             child: GcwPainter(scene: scene, semanticLabel: ''),
           ),
       ],
@@ -113,13 +123,19 @@ class GcwPainterRow extends StatelessWidget {
 Future<Uint8List> scenesToPng(
   List<PainterScene> scenes, {
   int columns = 10,
+  bool large = false,
 }) async {
-  const gap = _pngWidth / 7; // wie in der Anzeige
-  double heightOf(PainterScene s) => s.height * _pngWidth / s.width;
+  // Untereinander, sonst wie in der Anzeige.
+  if (large) columns = 1;
+  final sceneWidth = large
+      ? scenes.map((s) => _widthFor(s, _largePngSide)).reduce(math.max)
+      : _pngWidth;
+  final gap = large ? 0.0 : sceneWidth / 7;
+  double heightOf(PainterScene s) => s.height * sceneWidth / s.width;
   final perRow = math.min(columns, scenes.length);
   final rowHeight = scenes.map(heightOf).reduce(math.max);
   final rows = (scenes.length / perRow).ceil();
-  final width = gap + perRow * (_pngWidth + gap);
+  final width = gap + perRow * (sceneWidth + gap);
   final height = gap + rows * (rowHeight + gap);
 
   final recorder = ui.PictureRecorder();
@@ -128,10 +144,10 @@ Future<Uint8List> scenesToPng(
     canvas
       ..save()
       ..translate(
-        gap + i % perRow * (_pngWidth + gap),
+        gap + i % perRow * (sceneWidth + gap),
         gap + i ~/ perRow * (rowHeight + gap),
       );
-    _ScenePainter(scene, null).paint(canvas, Size(_pngWidth, heightOf(scene)));
+    _ScenePainter(scene, null).paint(canvas, Size(sceneWidth, heightOf(scene)));
     canvas.restore();
   }
   final picture = recorder.endRecording();

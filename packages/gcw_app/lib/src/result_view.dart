@@ -148,15 +148,16 @@ class _GcwResultViewState extends State<GcwResultView> {
           copyable: false,
         ),
       ],
-      SceneOutput(:final scenes, :final name) => [
+      SceneOutput(:final scenes, :final name, :final large) => [
         GcwResultSection(
           label: label ?? tr(locale, 'result'),
           text: output.display,
           scenes: scenes,
+          largeScenes: large,
           copyable: false,
           file: () async => FileValue(
             '$name.png',
-            await scenesToPng(scenes),
+            await scenesToPng(scenes, large: large),
             mime: 'image/png',
           ),
         ),

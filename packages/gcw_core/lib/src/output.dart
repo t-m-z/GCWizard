@@ -210,7 +210,16 @@ final class SceneOutput extends ToolOutput {
   @override
   final String display;
 
-  const SceneOutput(this.scenes, {required this.name, required this.display});
+  /// Ein ganzes Bild statt kleiner Zeichen: Jede Zeichnung nutzt die Breite,
+  /// die da ist.
+  final bool large;
+
+  const SceneOutput(
+    this.scenes, {
+    required this.name,
+    required this.display,
+    this.large = false,
+  });
 
   @override
   String? get copy => null;

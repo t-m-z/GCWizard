@@ -1,0 +1,10 @@
+{
+  "tool.navajo": "Navajo Code",
+  "navajo.input": "Text",
+  "navajo.source": "Scope",
+  "navajo.source_alphabet": "Alphabet only",
+  "navajo.source_dictionary": "Whole dictionary",
+  "navajo.text": "Text",
+  "navajo.ambiguous": "Words with several meanings",
+  "navajo.keywords": "windtalkers codetalkers navaho"
+}

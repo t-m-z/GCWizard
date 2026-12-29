@@ -1,0 +1,7 @@
+{
+  "tool.gccode": "Geocache Code",
+  "gccode.input": "GC code or ID",
+  "error_gccode_code": "This is not a valid GC code.",
+  "error_gccode_id": "Please enter a whole number from 0 to 1,000,000,000,000,000.",
+  "gccode.keywords": "geocachingcode gccode base31 hexadecimal cacheid"
+}

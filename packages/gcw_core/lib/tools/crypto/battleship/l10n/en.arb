@@ -1,0 +1,16 @@
+{
+  "tool.battleship": "Battleship Code",
+  "battleship.input": "Text",
+  "battleship.coordinates": "Coordinates",
+  "battleship.coordinates_numbers": "Numbers, e.g. 2,1 6,1",
+  "battleship.coordinates_letters": "Spreadsheet, e.g. B1 F1",
+  "battleship.source": "Input",
+  "battleship.source_text": "Text",
+  "battleship.source_drawing": "Drawing made of characters",
+  "battleship.picture": "Picture",
+  "battleship.characters": "Copy as characters",
+  "error_battleship_char": "There is no dot pattern for “{char}”.",
+  "error_battleship_pair": "“{pair}” is not a valid coordinate.",
+  "error_battleship_size": "“{pair}” is outside: at most {max} columns and rows are possible.",
+  "battleship.keywords": "schiffeversenken grid table microsoftexcel coordinates"
+}

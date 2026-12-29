@@ -1,0 +1,9 @@
+{
+  "tool.navajolist": "Navajo List",
+  "navajolist.source": "Scope",
+  "navajolist.source_alphabet": "Alphabet only",
+  "navajolist.source_dictionary": "Whole dictionary",
+  "navajolist.english": "English",
+  "navajolist.navajo": "Navajo",
+  "navajolist.keywords": "windtalkers codetalkers navaho dictionary"
+}
