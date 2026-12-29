@@ -3,6 +3,7 @@
 import 'package:gcw_app/platform/map/map_surface.dart';
 import 'package:gcw_app/src/file_picker_port.dart';
 import 'package:gcw_app/src/history.dart';
+import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/usage.dart';
 import 'package:gcw_core/gcw_core.dart';
@@ -16,6 +17,7 @@ AppServices inMemoryServices({
   AssetSource? assets,
   KeyValueStore? storage,
   FilePickerPort? filePicker,
+  LocationPort location = const UnwiredLocation(),
   int Function()? newSeed,
   UrlOpener? openUrl,
   FileSaver? saveFile,
@@ -34,6 +36,7 @@ AppServices inMemoryServices({
     now: now ?? () => DateTime(2026, 1, 1),
     newId: newId ?? () => 'id-${++counter}',
     filePicker: filePicker ?? const UnwiredFilePicker(),
+    location: location,
     newSeed: newSeed ?? () => 42,
     openUrl: openUrl ?? (_) async => false,
     saveFile: saveFile ?? (_) async => false,

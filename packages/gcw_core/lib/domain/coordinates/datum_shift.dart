@@ -34,7 +34,7 @@ const gaussKruegerShifts = [
     105.0,
     414.0,
     8.3e-6,
-  ), // GK 1: DHDN 2001
+  ), // GK 1: DHDN 1995
   DatumShift(
     'Bessel 1841',
     -0.202,
@@ -44,7 +44,7 @@ const gaussKruegerShifts = [
     73.7,
     418.2,
     6.7e-6,
-  ), // GK 2: DHDN 1995
+  ), // GK 2: DHDN 2001
   DatumShift(
     'Bessel 1841',
     -0.105,
@@ -78,6 +78,11 @@ const gaussKruegerShifts = [
 ];
 
 /// Bezugssysteme nach WGS84; die Reihenfolge ist die der alten App.
+///
+/// Maßgeblich ist die EPSG-Datenbank. Danach haben S42/83 1995 (EPSG:1674) und
+/// IRL 1965 (EPSG:1641) andere Drehwinkel als in der alten App. Für ED50 fehlt
+/// dort ein Eintrag mit diesen Werten; mit dem umgekehrten Vorzeichen der alten
+/// App lägen sie 15 m neben den anderen Einträgen für ED50, so nur 1 bis 6 m.
 const datumShifts = [
   DatumShift(
     'Bessel 1841',
@@ -101,9 +106,9 @@ const datumShifts = [
   ), // DHDN (Potsdam) 1995
   DatumShift(
     'Krasovsky 1940',
-    0.02,
-    -0.26,
-    -0.13,
+    -0.02,
+    0.25,
+    0.13,
     24.0,
     -123.0,
     -94.0,
@@ -151,9 +156,9 @@ const datumShifts = [
   ), // OSGB36
   DatumShift(
     'Airy Modified',
-    -0.202,
-    -0.045,
-    2.455,
+    1.042,
+    0.214,
+    0.631,
     482.53,
     -130.596,
     564.557,
@@ -161,9 +166,9 @@ const datumShifts = [
   ), // IRL 1965
   DatumShift(
     'Hayford 1924',
-    -0.4,
-    0.2,
-    -0.4,
+    0.4,
+    -0.2,
+    0.4,
     -102.0,
     -102.0,
     -129.0,
@@ -180,6 +185,21 @@ const datumShifts = [
     0.0e-6,
   ), // Clarke 1866
 ];
+
+/// Bezugssysteme zur Auswahl; `null` ist WGS84 selbst.
+final Map<String, DatumShift?> datums = {
+  'wgs84': null,
+  'dhdn_2001': datumShifts[0],
+  'dhdn_1995': datumShifts[1],
+  'mgi': datumShifts[4],
+  'lv95': datumShifts[5],
+  's42_2001': datumShifts[3],
+  's42_1995': datumShifts[2],
+  'osgb36': datumShifts[6],
+  'irl_1965': datumShifts[7],
+  'ed50': datumShifts[8],
+  'nad27': datumShifts[9],
+};
 
 /// Rechnet [coord] vom System der Verschiebung nach WGS84 um, mit [back]
 /// umgekehrt.

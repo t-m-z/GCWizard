@@ -5,6 +5,7 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/src/app_scope.dart';
+import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/tabs_controller.dart';
 import 'package:gcw_app/src/tool_page.dart';
 import 'package:gcw_app/src/views/custom_views.dart';
@@ -14,6 +15,14 @@ import 'package:material_ui/material_ui.dart';
 
 import 'support/pump.dart';
 import 'support/test_services.dart';
+
+final class _FakeLocation implements LocationPort {
+  late StreamController<LocationReading> current;
+
+  @override
+  Stream<LocationReading> readings() =>
+      (current = StreamController<LocationReading>()).stream;
+}
 
 void main() {
   setUp(resetViewCache);
@@ -43,6 +52,44 @@ void main() {
         if (d.body case CustomBody(:final kind)) kind,
     };
     expect(kinds, containsAll([CustomKind.input, CustomKind.output]));
+  });
+
+  testWidgets('Einmessen: Messungen landen im Feld, Fehler im Klartext', (
+    tester,
+  ) async {
+    final location = _FakeLocation();
+    await pumpTool(
+      tester,
+      'coords_averaging',
+      services: inMemoryServices(location: location),
+    );
+    final button = find.byKey(const ValueKey('coords_averaging.measure'));
+    await tester.tap(button);
+    await tester.pump();
+    expect(find.text('Waiting for the location …'), findsOneWidget);
+    location.current.add((point: const Coordinate(52.5, 13.25), accuracy: 5));
+    location.current.add((point: const Coordinate(52.6, 13.25), accuracy: 5));
+    await tester.pump();
+    expect(
+      find.text('52.5000000, 13.2500000; 5.0\n52.6000000, 13.2500000; 5.0'),
+      findsOneWidget,
+    );
+    expect(find.text('Stop measuring'), findsOneWidget);
+    await tester.tap(button);
+    await tester.pump();
+    expect(location.current.hasListener, isFalse);
+    expect(find.text('Start measuring'), findsOneWidget);
+
+    await tester.tap(button);
+    await tester.pump();
+    location.current.addError(const LocationException(LocationProblem.denied));
+    await tester.pump();
+    expect(find.text('Start measuring'), findsOneWidget);
+    expect(
+      find.text('The app is not allowed to read the location.'),
+      findsOneWidget,
+    );
+    await run(tester);
   });
 
   testWidgets('Farbwähler: Regler schreiben HSV und behalten den Farbton', (

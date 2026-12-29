@@ -85,6 +85,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
 | `url_launcher` | Links im Browser öffnen | `lib/platform/open_url.dart` |
 | `file_picker` | Dateien wählen und speichern | `lib/platform/files.dart` |
+| `location` | Eigener Standort | `lib/platform/location.dart` |
 | `flutter_map` (mit `latlong2`) | Karte zu Koordinaten | `lib/platform/map/flutter_map_surface.dart` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
 
@@ -246,13 +247,24 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Wherigo-Texte:** Umlaute zählen bei Earwigo und Urwigo wie in Lua als zwei Bytes. Die alte App zählte sie bei gsub_wig
   als ein Zeichen und machte bei Urwigo aus ä ein å (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Konstanten:** Die beiden alten Tools sind eins, dazu alle Beiträge zum Erweiterungspunkt. Physikalische Werte nach
-  CODATA 2018 (Vorschlag von Claude, gilt mit dem Merge).
+  CODATA 2018 (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Ballistik:** „Nach Newton“ rechnet den Luftwiderstand gegen die Flugrichtung. Die alte App rechnete waagerecht und
   senkrecht getrennt und kam zu weit (Fußball mit 68 m/s und 18°: 76 statt 65 m). Das bleibt als „Nach Newton,
-  vereinfacht“ wählbar (Vorschlag von Claude, gilt mit dem Merge).
+  vereinfacht“ wählbar (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Bezugssysteme:** Bei S42/83 (1995), IRL 1965 und ED50 hatten Drehwinkel der alten App ein falsches Vorzeichen oder
+  stammten aus einer anderen Zeile. Maßgeblich ist die EPSG-Datenbank. Die Ergebnisse ändern sich um rund 18, 69 und 37 m.
+  Bei Gauß-Krüger waren die Namen vertauscht: GK 1 ist DHDN 1995, GK 2 ist DHDN 2001 (Vorschlag von Claude, gilt mit dem
+  Merge).
+- **Formeln:** `e^2+1` ist (e^2)+1, die alte App rechnete e^3. `arcsindeg`, `arccosdeg` und `arctandeg` liefern Grad, die
+  alte App rechnete stattdessen die Eingabe um. `2^3!` bleibt wie in der alten App (2^3)! (Vorschlag von Claude, gilt mit
+  dem Merge).
+- **Variable Koordinate:** Kombinationen, die keine gültige Koordinate ergeben (etwa 75 Minuten), fallen weg. Die alte App
+  deutete sie um und zeigte Punkte an ganz anderen Orten (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **ED50:** Für die Verschiebung (−102, −102, −129) gibt es in der EPSG-Datenbank keinen Eintrag mit genau diesen Werten.
+  Mit den berichtigten Drehwinkeln liegt das Ergebnis 1 bis 6 m neben EPSG 1133, vorher 13 bis 18 m.
 - **Tastaturen Dvorak Typ I und Ristome:** Für beide fehlt eine Quelle mit allen Tasten. Bei Typ I ist die unterste Reihe
   gegenüber der alten App um eine Taste nach rechts gerückt, weil j bis z nur so wie bei Dvorak und Typ II liegen, und auf
   der Taste neben der Eingabetaste stehen bei den Varianten 2 und 3 wie bei Variante 1 „-“ und „_“.

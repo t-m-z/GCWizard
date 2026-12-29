@@ -1,0 +1,17 @@
+{
+  "tool.coords_variablecoordinate": "Variable coordinate",
+  "coords_variablecoordinate.coordinate": "Coordinate with formulas in [ ]",
+  "coords_variablecoordinate.variables": "Variables, e.g. A = 0-9, 12",
+  "coords_variablecoordinate.padding": "Decimal minutes",
+  "coords_variablecoordinate.padding_right": "20.12 stays 20.120",
+  "coords_variablecoordinate.padding_left": "20.12 becomes 20.012",
+  "coords_variablecoordinate.bearing": "Bearing (°), may be a formula",
+  "coords_variablecoordinate.distance": "Distance, may be a formula",
+  "coords_variablecoordinate.unit": "Unit of the distance",
+  "coords_variablecoordinate.reverse": "Reverse",
+  "coords_variablecoordinate.result": "Coordinates",
+  "coords_variablecoordinate.values": "Variables",
+  "coords_variablecoordinate.keywords": "interpolate unknown formula bearing projection mystery",
+  "error_coords_variablecoordinate_many": "Too many combinations, at most {max} are possible.",
+  "error_coords_variablecoordinate_none": "No coordinate recognised. Read, for example: “{text}”. Put formulas in [ ], then N and E stay as they are."
+}

@@ -16,6 +16,7 @@ import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fields/field_renderer.dart';
+import '../location_port.dart';
 import '../tool_form.dart';
 
 /// Was eine View vom Rahmen braucht, bewusst schmal (ISP).
@@ -26,6 +27,7 @@ final class ToolViewController {
     required this.locale,
     required this.clipboard,
     required this.state,
+    this.location = const UnwiredLocation(),
     this.onStart,
     this.onCancel,
     this.onOpenTool,
@@ -35,6 +37,9 @@ final class ToolViewController {
   final ToolForm form;
   final String locale;
   final ClipboardService clipboard;
+
+  /// Eigener Standort des Geräts.
+  final LocationPort location;
 
   /// Lauf-Zustand, nur lesen.
   final RunState state;

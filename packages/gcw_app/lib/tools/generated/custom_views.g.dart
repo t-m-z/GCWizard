@@ -5,31 +5,40 @@
 // ignore_for_file: unused_import
 import '../../src/views/symbol_painter.dart';
 import '../../src/views/tool_view.dart';
-import '../jobs/slow_counter/view.dart' deferred as v0;
-import '../math/divide/view.dart' deferred as v1;
-import '../science/colors/view.dart' deferred as v2;
-import '../symbol_tables/color_honey/painter.dart' deferred as p3;
-import '../symbol_tables/color_tokki/painter.dart' deferred as p4;
-import '../symbol_tables/puzzle/painter.dart' deferred as p5;
-import '../symbol_tables/stippelcode/painter.dart' deferred as p6;
-import '../symbol_tables/tenctonese_cursive/painter.dart' deferred as p7;
-import '../symbols/flag_lookup/painter.dart' deferred as p8;
+import '../coords/coords_averaging/view.dart' deferred as v0;
+import '../jobs/slow_counter/view.dart' deferred as v1;
+import '../math/divide/view.dart' deferred as v2;
+import '../science/colors/view.dart' deferred as v3;
+import '../symbol_tables/color_honey/painter.dart' deferred as p4;
+import '../symbol_tables/color_tokki/painter.dart' deferred as p5;
+import '../symbol_tables/puzzle/painter.dart' deferred as p6;
+import '../symbol_tables/stippelcode/painter.dart' deferred as p7;
+import '../symbol_tables/tenctonese_cursive/painter.dart' deferred as p8;
+import '../symbols/flag_lookup/painter.dart' deferred as p9;
 
 /// Tool-IDs mit eigener View.
-const Set<String> customViewIds = {'slow_counter', 'divide', 'colors'};
+const Set<String> customViewIds = {
+  'coords_averaging',
+  'slow_counter',
+  'divide',
+  'colors',
+};
 
 /// Lädt das Modul der View eines Tools und liefert die View.
 Future<ToolViewBuilder> loadCustomViewModule(String id) async {
   switch (id) {
-    case 'slow_counter':
+    case 'coords_averaging':
       await v0.loadLibrary();
       return v0.createView();
-    case 'divide':
+    case 'slow_counter':
       await v1.loadLibrary();
       return v1.createView();
-    case 'colors':
+    case 'divide':
       await v2.loadLibrary();
       return v2.createView();
+    case 'colors':
+      await v3.loadLibrary();
+      return v3.createView();
   }
   throw ArgumentError.value(id, 'id', 'keine View');
 }
@@ -48,23 +57,23 @@ const Set<String> symbolPainterIds = {
 Future<SymbolPainterBuilder> loadSymbolPainterModule(String id) async {
   switch (id) {
     case 'symboltables_color_honey':
-      await p3.loadLibrary();
-      return p3.createPainter();
-    case 'symboltables_color_tokki':
       await p4.loadLibrary();
       return p4.createPainter();
-    case 'symboltables_puzzle':
+    case 'symboltables_color_tokki':
       await p5.loadLibrary();
       return p5.createPainter();
-    case 'symboltables_stippelcode':
+    case 'symboltables_puzzle':
       await p6.loadLibrary();
       return p6.createPainter();
-    case 'symboltables_tenctonese_cursive':
+    case 'symboltables_stippelcode':
       await p7.loadLibrary();
       return p7.createPainter();
-    case 'flag_lookup':
+    case 'symboltables_tenctonese_cursive':
       await p8.loadLibrary();
       return p8.createPainter();
+    case 'flag_lookup':
+      await p9.loadLibrary();
+      return p9.createPainter();
   }
   throw ArgumentError.value(id, 'id', 'kein Maler');
 }
