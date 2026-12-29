@@ -80,4 +80,15 @@ void main() {
       });
     }
   });
+
+  // https://cryptomuseum.com/crypto/nema/files/nema_example_1.pdf and nema_example_2.pdf
+  test('NEMA.oper: examples of the Crypto Museum', () {
+    for (var (innerKey, outerKey, cipher) in [
+      ('12-A 13-B 14-C 15-D', 'AICUGKXOSY', 'DNOQO TBKXB CNMKB CMWTX'),
+      ('18-B 12-C 17-F 14-E', 'EJTJIPQEQZ', 'EMLAP PNHGY IXJXS JLUSX'),
+    ]) {
+      expect(nema('BRIDGEY146XDESTROYED', NEMA_TYPE.OPER, innerKey, outerKey).output.trim(), cipher);
+      expect(nema(cipher, NEMA_TYPE.OPER, innerKey, outerKey).output.trim(), 'BRIDG EYQRZ XDEST ROYED');
+    }
+  });
 }

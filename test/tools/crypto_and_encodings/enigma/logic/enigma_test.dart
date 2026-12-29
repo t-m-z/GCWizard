@@ -133,4 +133,40 @@ void main() {
       });
     }
   });
+
+  group("Enigma.stepping", () {
+    String positions(List<(String, String, String)> rotors, String input) {
+      // rotors from left to right: name, ring, position
+      var key = EnigmaKey([
+        for (var (name, ring, position) in rotors.reversed)
+          EnigmaRotorConfiguration(getEnigmaRotorByName(name), offset: ring, setting: position),
+      ]);
+      return calculateEnigma(input, key).value.reversed.map((setting) => alphabet_AZIndexes[setting + 1]).join();
+    }
+
+    const I = 'I, Enigma I \'Wehrmacht\'', II = 'II, Enigma I \'Wehrmacht\'', III = 'III, Enigma I \'Wehrmacht\'';
+
+    test('notch of the left rotor has no effect', () {
+      expect(positions([(I, 'A', 'Q'), (II, 'A', 'A'), (III, 'A', 'A')], 'XXX'), 'QAD');
+    });
+    test('Greek rotors never move', () {
+      expect(positions([('Greek B \'Beta\', M4 \'Shark\'', 'A', 'V'), (I, 'A', 'Q'), (II, 'A', 'A'), (III, 'A', 'A')], 'XXX'), 'VQAD');
+    });
+  });
+
+  // message of U 264, 1942-11-25
+  test('Enigma M4', () {
+    var key = EnigmaKey([
+      for (var (name, ring, position) in [
+        ('ETW, M4 \'Shark\'', 'A', 'A'),
+        (defaultRotorStandard, 'V', 'A'),
+        ('IV, M3 \'Wehrmacht\'', 'A', 'N'),
+        ('II, Enigma I \'Wehrmacht\'', 'A', 'J'),
+        ('Greek B \'Beta\', M4 \'Shark\'', 'A', 'V'),
+        ('UKW B \'thin\', M4 \'Shark\'', 'A', 'A'),
+      ])
+        EnigmaRotorConfiguration(getEnigmaRotorByName(name), offset: ring, setting: position),
+    ], plugboard: {'A': 'T', 'B': 'L', 'D': 'F', 'G': 'J', 'H': 'M', 'N': 'W', 'O': 'P', 'Q': 'Y', 'R': 'Z', 'V': 'X'});
+    expect(calculateEnigma('NCZW VUSX PNYM INHZ XMQX SFWX WLKJ AHSH', key).text, 'VONVONJLOOKSJHFFTTTEINSEINSDREIZ');
+  });
 }
