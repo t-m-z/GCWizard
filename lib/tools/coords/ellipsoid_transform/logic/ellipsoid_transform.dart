@@ -68,9 +68,9 @@ class EllipsoidTransformation {
 
 const List<_TransformationData> _transformationsGK = [
   _TransformationData(
-      ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -1.040, -0.350, 3.080, 582.0, 105.0, 414.0, 8.3e-6), //GK1 2001
+      ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -1.040, -0.350, 3.080, 582.0, 105.0, 414.0, 8.3e-6), //GK1 1995, EPSG:1673
   _TransformationData(
-      ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -0.202, -0.045, 2.455, 598.1, 73.7, 418.2, 6.7e-6), //GK2 1995
+      ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -0.202, -0.045, 2.455, 598.1, 73.7, 418.2, 6.7e-6), //GK2 2001, EPSG:1777
   _TransformationData(ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -0.105, -0.013, 2.378, 584.8, 67.0, 400.3,
       10.29e-6), //GK3 D-Nord
   _TransformationData(
@@ -124,8 +124,8 @@ const List<_TransformationData> _transformations = [
       6.7e-6), //DHDN(Potsdam) 2001
   _TransformationData(ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -1.04, -0.35, 3.08, 582.0, 105.0, 414.0,
       8.3e-6), //DHDN(Potsdam) 2001
-  _TransformationData(ELLIPSOID_NAME_KRASOVSKY1940, ELLIPSOID_NAME_WGS84, 0.02, -0.26, -0.13, 24.0, -123.0, -94.0,
-      1.1e-6), //DHDN(Potsdam) 2001
+  _TransformationData(ELLIPSOID_NAME_KRASOVSKY1940, ELLIPSOID_NAME_WGS84, -0.02, 0.25, 0.13, 24.0, -123.0, -94.0,
+      1.1e-6), //S42/83(Pulkowo) 1995, EPSG:1674
   _TransformationData(ELLIPSOID_NAME_KRASOVSKY1940, ELLIPSOID_NAME_WGS84, 0.063, 0.247, 0.041, 24.9, -126.4, -93.2,
       1.01e-6), //DHDN(Potsdam) 2001
   _TransformationData(ELLIPSOID_NAME_BESSEL1841, ELLIPSOID_NAME_WGS84, -5.137, -1.474, -5.297, 577.326, 90.129, 463.919,
@@ -134,10 +134,10 @@ const List<_TransformationData> _transformations = [
       0.0e-6), //DHDN(Potsdam) 2001
   _TransformationData(ELLIPSOID_NAME_AIRY1830, ELLIPSOID_NAME_WGS84, -0.1502, -0.247, -0.8421, 446.448, -125.157,
       542.06, -20.4894e-6), //DHDN(Potsdam) 2001
-  _TransformationData(ELLIPSOID_NAME_AIRYMODIFIED, ELLIPSOID_NAME_WGS84, -0.202, -0.045, 2.455, 482.53, -130.596,
-      564.557, 8.15e-6), //DHDN(Potsdam) 2001
-  _TransformationData(ELLIPSOID_NAME_HAYFORD1924, ELLIPSOID_NAME_WGS84, -0.4, 0.2, -0.4, -102.0, -102.0, -129.0,
-      2.5e-6), //DHDN(Potsdam) 2001
+  _TransformationData(ELLIPSOID_NAME_AIRYMODIFIED, ELLIPSOID_NAME_WGS84, 1.042, 0.214, 0.631, 482.53, -130.596,
+      564.557, 8.15e-6), //IRL 1965, EPSG:1641
+  _TransformationData(ELLIPSOID_NAME_HAYFORD1924, ELLIPSOID_NAME_WGS84, 0.4, -0.2, 0.4, -102.0, -102.0, -129.0,
+      2.5e-6), //ED50
   _TransformationData(
       ELLIPSOID_NAME_CLARKE1866, ELLIPSOID_NAME_WGS84, 0.0, 0.0, 0.0, -8.0, 160.0, 176.0, 0.0e-6) //Clarke 1866
 ];
@@ -235,7 +235,7 @@ LatLng ellipsoidTransformLatLng(LatLng coord, int transformationIndex, bool back
   double T = atan(mV.z * a / (s * b));
 
   _lat = atan((mV.z + e2 * a * a / b * pow(sin(T), 3)) / (s - e2 * a * pow(cos(T), 3)));
-  _lon = atan(mV.y / mV.x);
+  _lon = atan2(mV.y, mV.x);
 
   return LatLng(radianToDeg(_lat), radianToDeg(_lon));
 }
