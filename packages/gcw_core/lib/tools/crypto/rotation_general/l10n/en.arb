@@ -1,0 +1,6 @@
+{
+  "tool.rotation_general": "ROT-X",
+  "rotation_general.input": "Text",
+  "rotation_general.key": "Key",
+  "rotation_general.keywords": "rotx rotn rotation caesar rotate shift"
+}

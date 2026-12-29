@@ -1,0 +1,6 @@
+{
+  "tool.rotation_rotxyz": "ROT-XYZ",
+  "rotation_rotxyz.input": "Text",
+  "rotation_rotxyz.key": "Key, for example 1,3,5 or ACE",
+  "rotation_rotxyz.keywords": "rotx rotn rotation rotate shift vigenere"
+}

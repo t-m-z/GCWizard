@@ -328,5 +328,21 @@
   "seed.label": "Seed",
   "seed.new": "Roll again",
   "seed.helper": "Same seed, same result",
-  "group.randomizer": "Randomizers"
+  "group.randomizer": "Randomizers",
+  "letters.alphabet": "Alphabet",
+  "letters.alphabet_az": "A–Z (26 letters)",
+  "letters.alphabet_de": "German (A–Z, Ä, Ö, Ü, ß)",
+  "letters.alphabet_da": "Danish (A–Z, Æ, Ø, Å)",
+  "letters.alphabet_en": "English (A–Z, Ï)",
+  "letters.alphabet_fr": "French (A–Z and 16 letters with accents)",
+  "letters.alphabet_pl": "Polish (32 letters)",
+  "letters.alphabet_es": "Spanish (A–Z, Ñ)",
+  "letters.alphabet_el": "Greek (24 letters)",
+  "letters.alphabet_el_accents": "Greek with accents (31 letters)",
+  "letters.alphabet_ru": "Russian (33 letters)",
+  "letters.alphabet_custom": "Custom (field below)",
+  "letters.custom_alphabet": "Custom alphabet",
+  "letters.shifted": "Shifted",
+  "letters.reverse": "Reverse",
+  "letters.reverse_key": "Key of the reverse"
 }

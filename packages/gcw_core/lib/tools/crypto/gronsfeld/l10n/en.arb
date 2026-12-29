@@ -1,0 +1,11 @@
+{
+  "tool.gronsfeld": "Gronsfeld Cipher",
+  "gronsfeld.input": "Text",
+  "gronsfeld.key": "Key (digits)",
+  "gronsfeld.variant": "Key shorter than the text",
+  "gronsfeld.variant_repeat": "Repeat",
+  "gronsfeld.variant_autokey": "Autokey: append the text",
+  "gronsfeld.first_value": "Value of the first letter (A)",
+  "error_gronsfeld_key": "The key contains no digits.",
+  "gronsfeld.keywords": "gronsfeld vigenere rotation rotate shift"
+}
