@@ -193,22 +193,21 @@ class _GcwResultViewState extends State<GcwResultView> {
     };
   }
 
-  /// Zellen mit Textschlüsseln übersetzt und nach der ersten solchen Spalte
-  /// sortiert.
+  /// Zellen mit Textschlüsseln übersetzt; wenn die Ausgabe es will, nach der
+  /// ersten solchen Spalte sortiert.
   List<List<String>> _translatedRows(TableOutput table) {
     final translated = table.translatedColumns;
     if (translated.isEmpty) return table.rows;
-    return sortRows(
-      [
-        for (final row in table.rows)
-          [
-            for (final (i, cell) in row.indexed)
-              translated.contains(i) ? tr(widget.locale, cell) : cell,
-          ],
-      ],
-      translated.first,
-      GcwSortDirection.ascending,
-    );
+    final rows = [
+      for (final row in table.rows)
+        [
+          for (final (i, cell) in row.indexed)
+            translated.contains(i) ? tr(widget.locale, cell) : cell,
+        ],
+    ];
+    return table.sortTranslated
+        ? sortRows(rows, translated.first, GcwSortDirection.ascending)
+        : rows;
   }
 
   /// Koordinate im gewählten Format, darunter die Formatwahl. Kopiert wird sie
