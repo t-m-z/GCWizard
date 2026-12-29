@@ -519,7 +519,7 @@ const List<List<int>> nema_iv_oper = [
     12,
     6,
     12,
-    12,
+    22,
     19,
     1
   ]

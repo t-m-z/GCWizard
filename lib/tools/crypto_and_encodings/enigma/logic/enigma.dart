@@ -23,6 +23,8 @@ const String defaultRotorStandard = 'I, Enigma I \'Wehrmacht\'';
 const String defaultRotorEntryRotor = 'ETW, Enigma I \'Wehrmacht\'';
 const String defaultRotorReflector = 'UKW B, M3 + M4 \'Wehrmacht\'';
 
+// Wiring source: https://cryptomuseum.com/crypto/enigma/wiring.htm
+// Entry rotors are listed there by key: key Q is wired to contact A, hence A -> J.
 const List<EnigmaRotor> allEnigmaRotors = [
   // Enigma I, M3, M4 (Kriegsmarine)
   EnigmaRotor(defaultRotorEntryRotor, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', type: EnigmaRotorType.ENTRY_ROTOR),
@@ -46,7 +48,7 @@ const List<EnigmaRotor> allEnigmaRotors = [
   EnigmaRotor('UKW C \'thin\', M4 \'Shark\'', 'RDOBJNTKVEHMLFCWZAXGYIPSUQ', type: EnigmaRotorType.REFLECTOR),
 
   // Modell 'Tirpitz'
-  EnigmaRotor('ETW (T), Enigma T \'Tirpitz\'', 'KZROUQHYAIGBLWVSTDXFPNMCJE', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('ETW (T), Enigma T \'Tirpitz\'', 'ILXRZTKGJYAMWVDUFCPQEONSHB', type: EnigmaRotorType.ENTRY_ROTOR),
   EnigmaRotor('I (T), Enigma T \'Tirpitz\'', 'KPTYUELOCVGRFQDANJMBSWHZXI', turnovers: 'EKQWZ'),
   EnigmaRotor('II (T), Enigma T \'Tirpitz\'', 'UPHZLWEQMTDJXCAKSOIGVBYFNR', turnovers: 'FLRWZ'),
   EnigmaRotor('III (T), Enigma T \'Tirpitz\'', 'QUDLYRFEKONVZAXWHMGPJBSICT', turnovers: 'EKQWZ'),
@@ -58,28 +60,28 @@ const List<EnigmaRotor> allEnigmaRotors = [
   EnigmaRotor('UKW (T), Enigma T \'Tirpitz\'', 'GEKPBTAUMOCNILJDXZYFHWVQSR', type: EnigmaRotorType.REFLECTOR),
 
   // Enigma G (Abwehr)
-  EnigmaRotor('ETW (G), Enigma G \'Abwehr\'', 'QWERTZUIOASDFGHJKPYXCVBNML', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('ETW (G), Enigma G \'Abwehr\'', 'JWULCMNOHPQZYXIRADKEGVBTSF', type: EnigmaRotorType.ENTRY_ROTOR),
   EnigmaRotor('I (G), Enigma G \'Abwehr\'', 'DMTWSILRUYQNKFEJCAZBPGXOHV', turnovers: 'ABCEFGIKLOPQSUVWZ'),
   EnigmaRotor('II (G), Enigma G \'Abwehr\'', 'HQZGPJTMOBLNCIFDYAWVEUSRKX', turnovers: 'ACDFGHKMNQSTVYZ'),
   EnigmaRotor('III (G), Enigma G \'Abwehr\'', 'UQNTLSZFMREHDPXKIBVYGJCWOA', turnovers: 'AEFHKMNRUWX'),
   EnigmaRotor('UKW (G), Enigma G \'Abwehr\'', 'RULQMZJSYGOCETKWDAHNBXPVIF', type: EnigmaRotorType.REFLECTOR),
 
   // Enigma G312 (Abwehr); Source: cryptomuseum.com
-  EnigmaRotor('ETW (G), Enigma G312 \'Abwehr\'', 'QWERTZUIOASDFGHJKPYXCVBNML', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('ETW (G), Enigma G312 \'Abwehr\'', 'JWULCMNOHPQZYXIRADKEGVBTSF', type: EnigmaRotorType.ENTRY_ROTOR),
   EnigmaRotor('I (G), Enigma G312 \'Abwehr\'', 'DMTWSILRUYQNKFEJCAZBPGXOHV', turnovers: 'SUVWZABCEFGIKLOPQ'),
   EnigmaRotor('II (G), Enigma G312 \'Abwehr\'', 'HQZGPJTMOBLNCIFDYAWVEUSRKX', turnovers: 'STVYZACDFGHKMNQ'),
   EnigmaRotor('III (G), Enigma G312 \'Abwehr\'', 'UQNTLSZFMREHDPXKIBVYGJCWOA', turnovers: 'UWXAEFHKMNR'),
   EnigmaRotor('UKW (G), Enigma G312 \'Abwehr\'', 'RULQMZJSYGOCETKWDAHNBXPVIF', type: EnigmaRotorType.REFLECTOR),
 
   // Enigma G260 (Abwehr); Source: cryptomuseum.com
-  EnigmaRotor('ETW (G), Enigma G260 \'Abwehr\'', 'QWERTZUIOASDFGHJKPYXCVBNML', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('ETW (G), Enigma G260 \'Abwehr\'', 'JWULCMNOHPQZYXIRADKEGVBTSF', type: EnigmaRotorType.ENTRY_ROTOR),
   EnigmaRotor('I (G), Enigma G260 \'Abwehr\'', 'RCSPBLKQAUMHWYTIFZVGOJNEXD', turnovers: 'SUVWZABCEFGIKLOPQ'),
   EnigmaRotor('II (G), Enigma G260 \'Abwehr\'', 'WCMIBVPJXAROSGNDLZKEYHUFQT', turnovers: 'STVYZACDFGHKMNQ'),
   EnigmaRotor('III (G), Enigma G260 \'Abwehr\'', 'FVDHZELSQMAXOKYIWPGCBUJTNR', turnovers: 'UWXAEFHKMNR'),
   EnigmaRotor('UKW (G), Enigma G260 \'Abwehr\'', 'IMETCGFRAYSQBZXWLHKDVUPOJN', type: EnigmaRotorType.REFLECTOR),
 
   // Enigma Reichsbahn
-  EnigmaRotor('ETW, Enigma \'Reichsbahn\'', 'QWERTZUIOASDFGHJKPYXCVBNML', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('ETW, Enigma \'Reichsbahn\'', 'JWULCMNOHPQZYXIRADKEGVBTSF', type: EnigmaRotorType.ENTRY_ROTOR),
   EnigmaRotor('I, Enigma \'Reichsbahn\'', 'JGDQOXUSCAMIFRVTPNEWKBLZYH', turnovers: 'N'),
   EnigmaRotor('II, Enigma \'Reichsbahn\'', 'NTZPSFBOKMWRCJDIVLAEYUXHGQ', turnovers: 'E'),
   EnigmaRotor('III, Enigma \'Reichsbahn\'', 'JVIUBHTCDYAKEQZPOSGXNRMWFL', turnovers: 'Y'),
@@ -94,10 +96,10 @@ const List<EnigmaRotor> allEnigmaRotors = [
   EnigmaRotor('UKW (D), Enigma D', 'IMETCGFRAYSQBZXWLHKDVUPOJN', turnovers: 'N', type: EnigmaRotorType.REFLECTOR),
 
   // Enigma Swiss-K
-  EnigmaRotor('ETW, Enigma Swiss-K', 'QWERTZUIOASDFGHJKPYXCVBNML', type: EnigmaRotorType.ENTRY_ROTOR),
-  EnigmaRotor('I, Enigma Swiss-K', 'LPGSZMHAEOQKVXRFYBUTNICJDW', turnovers: 'Y'),
-  EnigmaRotor('II, Enigma Swiss-K', 'SLVGBTFXJQOHEWIRZYAMKPCNDU', turnovers: 'E'),
-  EnigmaRotor('III, Enigma Swiss-K', 'CJGDPSHKTURAWZXFMYNQOBVLIE', turnovers: 'N'),
+  EnigmaRotor('ETW, Enigma Swiss-K', 'JWULCMNOHPQZYXIRADKEGVBTSF', type: EnigmaRotorType.ENTRY_ROTOR),
+  EnigmaRotor('I, Enigma Swiss-K', 'PEZUOHXSCVFMTBGLRINQJWAYDK', turnovers: 'Y'),
+  EnigmaRotor('II, Enigma Swiss-K', 'ZOUESYDKFWPCIQXHMVBLGNJRAT', turnovers: 'E'),
+  EnigmaRotor('III, Enigma Swiss-K', 'EHRVXGAOBQUSIMZFLYNWKTPDJC', turnovers: 'N'),
   EnigmaRotor('UKW, Enigma Swiss-K', 'IMETCGFRAYSQBZXWLHKDVUPOJN', type: EnigmaRotorType.REFLECTOR),
 ];
 
@@ -174,7 +176,13 @@ bool _rotorConfigCausesTurnover(EnigmaRotorConfiguration configuration) {
   return configuration.rotor.turnovers.contains(letter);
 }
 
+// The Greek rotors of the M4 never move
+bool _isMoving(EnigmaRotorConfiguration configuration) => !configuration.rotor.name.startsWith('Greek');
+
 void _stepping(List<EnigmaRotorConfiguration> configurations) {
+  configurations = configurations.where(_isMoving).toList();
+  if (configurations.isEmpty) return;
+
   int i = 0;
   bool selfTurnover = false;
   bool turnoverThroughPrevious = false;
@@ -183,7 +191,9 @@ void _stepping(List<EnigmaRotorConfiguration> configurations) {
 
     selfTurnover = _rotorConfigCausesTurnover(currentConfig);
 
-    if (i == 0 || selfTurnover || turnoverThroughPrevious) currentConfig.setting = (currentConfig.setting + 1) % 26;
+    // There is no pawl to the left of the last rotor, so its own notch has no effect (double step)
+    var doubleStep = selfTurnover && i < configurations.length - 1;
+    if (i == 0 || doubleStep || turnoverThroughPrevious) currentConfig.setting = (currentConfig.setting + 1) % 26;
 
     turnoverThroughPrevious = selfTurnover;
 

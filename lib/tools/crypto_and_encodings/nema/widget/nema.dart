@@ -31,8 +31,8 @@ class _NEMAState extends State<NEMA> {
   String _currentOuterKey = '';
 
   String _currentSpace = 'XY';
-  String _currentShiftToLetter = 'Y';
-  String _currentShiftToDigit = 'X';
+  String _currentShiftToLetter = 'X';
+  String _currentShiftToDigit = 'Y';
 
   final MaskTextInputFormatter _MASKINPUTFORMATTER_innerKey =
       MaskTextInputFormatter(
