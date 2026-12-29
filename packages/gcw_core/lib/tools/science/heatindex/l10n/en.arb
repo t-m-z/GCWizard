@@ -1,0 +1,12 @@
+{
+  "tool.heatindex": "Heat index",
+  "heatindex.result": "Apparent temperature",
+  "heatindex.index_white": "Everything is fine.",
+  "heatindex.index_light_yellow": "Caution – Longer periods of time and physical activity can cause signs of exhaustion.",
+  "heatindex.index_yellow": "Extreme caution – There is a possibility of heat damage such as sunstroke, heat spasm and heat collapse.",
+  "heatindex.index_orange": "Danger – Sunstroke, heat spasm and heat collapse are likely; Heat stroke is possible.",
+  "heatindex.index_red": "Extreme Danger – heat stroke and sunstroke are likely.",
+  "heatindex.low_temperature": "To get valid values the temperature should be above 27 °C or 80 °F.",
+  "heatindex.low_humidity": "To get valid values the humidity should be above 40 %.",
+  "heatindex.keywords": "heat apparent temperature weather humidity"
+}

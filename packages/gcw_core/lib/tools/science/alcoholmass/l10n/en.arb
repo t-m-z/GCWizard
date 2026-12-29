@@ -1,0 +1,11 @@
+{
+  "tool.alcoholmass": "Alcohol mass",
+  "alcoholmass.calculate": "Calculate",
+  "alcoholmass.calculate_mass": "Mass of alcohol",
+  "alcoholmass.calculate_volume": "Volume of the drink",
+  "alcoholmass.calculate_abv": "Alcohol by volume",
+  "alcoholmass.mass": "Mass of alcohol",
+  "alcoholmass.mass_unit": "Unit of mass",
+  "error_alcoholmass_full": "That much alcohol does not fit into this volume.",
+  "alcoholmass.keywords": "alcohol ethanol beer wine percent grams"
+}

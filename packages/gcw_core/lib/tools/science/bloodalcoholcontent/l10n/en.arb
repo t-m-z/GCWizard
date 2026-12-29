@@ -1,0 +1,15 @@
+{
+  "tool.bloodalcoholcontent": "Blood alcohol content (BAC)",
+  "bloodalcoholcontent.person": "Person",
+  "bloodalcoholcontent.person_men": "Men",
+  "bloodalcoholcontent.person_women": "Women, adolescents",
+  "bloodalcoholcontent.person_children": "Children, babies",
+  "bloodalcoholcontent.weight": "Weight",
+  "bloodalcoholcontent.weight_unit": "Unit of weight",
+  "bloodalcoholcontent.height": "Height",
+  "bloodalcoholcontent.height_unit": "Unit of height",
+  "bloodalcoholcontent.age": "Age (years)",
+  "bloodalcoholcontent.method": "Method",
+  "bloodalcoholcontent.permille": "Per mille",
+  "bloodalcoholcontent.keywords": "permille alcohol bac widmark watson seidl"
+}

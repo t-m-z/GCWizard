@@ -113,6 +113,8 @@ class _GcwTableState extends State<GcwTable> {
 
     Widget head(int i, GcwTableColumn c) {
       final active = i == column;
+      // Bei einer einzelnen Zeile gibt es nichts zu sortieren.
+      final sortable = c.sortable && rows.length > 1;
       final icon = !active
           ? Icons.unfold_more
           : direction == GcwSortDirection.ascending
@@ -122,7 +124,7 @@ class _GcwTableState extends State<GcwTable> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Flexible(child: Text(c.label, style: theme.textTheme.labelLarge)),
-          if (c.sortable) ...[
+          if (sortable) ...[
             const SizedBox(width: GcwMetrics.space4),
             Icon(
               icon,
@@ -132,7 +134,7 @@ class _GcwTableState extends State<GcwTable> {
           ],
         ],
       );
-      return c.sortable
+      return sortable
           ? InkWell(
               key: ValueKey('gcw_table.sort.$i'),
               onTap: () => _tap(i),
@@ -154,10 +156,16 @@ class _GcwTableState extends State<GcwTable> {
     return Table(
       key: const ValueKey('gcw_table'),
       // So breit wie der längste Text, höchstens die halbe Tabelle. Sonst
-      // bleibt auf dem Handy kein Platz für die Werte.
-      columnWidths: const {
-        0: MinColumnWidth(IntrinsicColumnWidth(), FractionColumnWidth(0.5)),
-      },
+      // bleibt auf dem Handy kein Platz für die Werte. Eine einzige Spalte
+      // bekommt die ganze Breite.
+      columnWidths: widget.columns.length == 1
+          ? null
+          : const {
+              0: MinColumnWidth(
+                IntrinsicColumnWidth(),
+                FractionColumnWidth(0.5),
+              ),
+            },
       defaultVerticalAlignment: TableCellVerticalAlignment.middle,
       border: TableBorder(
         horizontalInside: BorderSide(color: theme.colorScheme.outlineVariant),

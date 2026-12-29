@@ -1,0 +1,15 @@
+{
+  "tool.summersimmerindex": "Summer Simmer Index",
+  "summersimmerindex.result": "Apparent temperature",
+  "summersimmerindex.index_1": "Slightly cool – most people feel well.",
+  "summersimmerindex.index_2": "Comfortable – almost everybody feels well.",
+  "summersimmerindex.index_3": "Slightly warm – most people feel well.",
+  "summersimmerindex.index_4": "Increased discomfort.",
+  "summersimmerindex.index_5": "Caution Heat exhaustion – continuing activity could result in heat stroke.",
+  "summersimmerindex.index_6": "Danger – Heat stroke is probable with continued activity.",
+  "summersimmerindex.index_7": "Extreme Danger – Heat stroke is imminent.",
+  "summersimmerindex.index_8": "Circulatory collapse imminent.",
+  "summersimmerindex.low_temperature": "To get valid values the temperature should be above 18 °C or 64 °F.",
+  "summersimmerindex.low_humidity": "To get valid values the humidity should be above 40 %.",
+  "summersimmerindex.keywords": "heat apparent temperature weather humidity"
+}

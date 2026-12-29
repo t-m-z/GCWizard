@@ -1,0 +1,13 @@
+{
+  "tool.wet_bulb_temperature": "Wet-bulb temperature",
+  "wet_bulb_temperature.result": "Wet-bulb temperature",
+  "wet_bulb_temperature.index_black": "All is fine.",
+  "wet_bulb_temperature.index_purple": "All is fine – however, remember to stay hydrated.",
+  "wet_bulb_temperature.index_blue": "Still fine – take care and drink a glass of water per hour.",
+  "wet_bulb_temperature.index_light_blue": "All is fine – however take care and think of drinking water.",
+  "wet_bulb_temperature.index_green": "Increased risk – take care and drink a bottle of water per hour.",
+  "wet_bulb_temperature.index_orange": "Risk – cool down and drink a bottle of water per hour.",
+  "wet_bulb_temperature.index_red": "High risk – work is forbidden, cool down and drink a bottle of water per hour.",
+  "wet_bulb_temperature.index_dark_red": "Very High risk – immediately stop working, cool down and drink a bottle of water per hour.",
+  "wet_bulb_temperature.keywords": "heat apparent temperature weather humidity"
+}
