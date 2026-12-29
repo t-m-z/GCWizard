@@ -146,7 +146,7 @@ class _UICWagonCodeState extends State<UICWagonCode> {
               [i18n(context, 'uic_specialvehicle_putableintotrains'), i18n(context, 'uic_specialvehicle_putableintotrains_' + enumName(specialData.putableIntoTrains.toString()).toLowerCase())],
               [i18n(context, 'uic_specialvehicle_selfdriving'), i18n(context, specialData.selfDriving ? 'common_yes' : 'common_no')],
               if (specialData.maxSpeedInSelfDrive != null) [i18n(context, 'uic_specialvehicle_maxspeedselfdrive'), i18n(context, 'uic_specialvehicle_maxspeedselfdrive_' + enumName(specialData.maxSpeedInSelfDrive.toString()).toLowerCase())],
-              [i18n(context, 'uic_tractiveunit_class_code'), i18n(context, specialData.railAndRoad ? 'common_yes' : 'common_no')],
+              [i18n(context, 'uic_specialvehicle_roadrail'), i18n(context, specialData.railAndRoad ? 'common_yes' : 'common_no')],
               if (specialData.railAndRoadDrive != null) [i18n(context, 'uic_specialvehicle_roadrail_drive'), i18n(context, 'uic_specialvehicle_roadrail_drive_' + enumName(specialData.railAndRoadDrive.toString()).toLowerCase())],
             ]),
             GCWTextDivider(text: i18n(context, 'uic_individual')),
@@ -206,7 +206,7 @@ class _UICWagonCodeState extends State<UICWagonCode> {
               [i18n(context, 'uic_passenger_passengertype'), i18n(context, 'uic_passenger_passengertype_' + enumName(passengerData.passengerWagonType.toString()).toLowerCase())],
               [i18n(context, 'uic_passenger_internationalusage'), i18n(context, 'uic_passenger_internationalusage_' + enumName(passengerData.internationalUsage.toString()).toLowerCase())],
               if (passengerData.gaugeType != UICWagonCodePassengerGaugeType.UNDEFINED) [i18n(context, 'uic_gaugetype'), i18n(context, 'uic_passenger_gaugetype_' + enumName(passengerData.gaugeType.toString()).toLowerCase())],
-              if (passengerData.gaugeChangeMode != UICWagonCodePassengerGaugeChangeMode.UNDEFINED) [i18n(context, 'uic_gaugechangemode'), i18n(context, 'uic_passenger_gaugechangemode_' + enumName(passengerData.gaugeChangeMode.toString()).toLowerCase())],
+              if (passengerData.gaugeChangeMode != UICWagonCodePassengerGaugeChangeMode.UNDEFINED) [i18n(context, 'uic_passenger_gaugechangemode'), i18n(context, 'uic_passenger_gaugechangemode_' + enumName(passengerData.gaugeChangeMode.toString()).toLowerCase())],
             ]),
             GCWTextDivider(text: i18n(context, 'uic_category')),
             GCWColumnedMultilineOutput(data: [

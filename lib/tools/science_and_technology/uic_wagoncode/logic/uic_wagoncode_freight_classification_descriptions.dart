@@ -99,7 +99,7 @@ const Map<String, Map<String, List<String>>> _UICWagonCodeFreightClassificationD
     'uic_freight_codes_i_5': ['Z'],
   },
   'ii': {
-    'uic_freight_codes_i_1': ['H'],
+    'uic_freight_codes_ii_1': ['H'],
     'uic_freight_codes_ii_2': ['I'],
   },
   'j': {
@@ -142,9 +142,9 @@ const Map<String, Map<String, List<String>>> _UICWagonCodeFreightClassificationD
     'uic_freight_codes_m_10': ['Sr'],
   },
   'mm': {
-    'uic_freight_codes_a_1': ['K', 'O', 'L'],
-    'uic_freight_codes_a_2': ['R', 'S'],
-    'uic_freight_codes_a_3': ['La', 'Laa', 'Sa', 'Saa'],
+    'uic_freight_codes_mm_1': ['K', 'O', 'L'],
+    'uic_freight_codes_mm_2': ['R', 'S'],
+    'uic_freight_codes_mm_3': ['La', 'Laa', 'Sa', 'Saa'],
   },
   'n': {
     'uic_freight_codes_n_1': ['I'],

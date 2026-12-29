@@ -126,6 +126,27 @@ class _UICWagenCodeFreightClassification {
   }
 }
 
+/// All classification numbers for the given letters, optionally only those of one category
+List<String> uicFreightClassificationNumbers(String classification, {String? categoryLetter}) {
+  if (classification.isEmpty && categoryLetter == null) return [];
+
+  var numbers = <String>[];
+  UICWagonCodesFreightClassificationCodes.forEach((category, codes) {
+    codes.forEach((lastDigits, letters) {
+      letters.forEach((secondDigit, value) {
+        if (value != classification) return;
+
+        var number = category + secondDigit + lastDigits;
+        if (categoryLetter == null || UICWagonCodeFreightWagon('0000${number}0000').category.letterCode == categoryLetter) {
+          numbers.add(number);
+        }
+      });
+    });
+  });
+
+  return numbers..sort();
+}
+
 class UICWagonCodeFreightWagon extends UICWagonCodeWagon {
   late final _UICWagonCodeFreightGaugeType gaugeType;
   late final _UICWagonCodeFreightAxleType axleType;

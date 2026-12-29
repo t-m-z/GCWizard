@@ -11,7 +11,7 @@ const Map<String, String> _UICWagenCodesPassengerLetterCodesCategories = {
   'S': 'uic_passenger_letters_category_s',
   'Salon':'uic_passenger_letters_category_salon',
   'SR': 'uic_passenger_letters_category_sr',
-  'WLA': 'uic_passenger_letters_categorywla',
+  'WLA': 'uic_passenger_letters_category_wla',
   'WLB': 'uic_passenger_letters_category_wlb',
   'WLAB': 'uic_passenger_letters_category_wlab',
   'WR': 'uic_passenger_letters_category_wr',
