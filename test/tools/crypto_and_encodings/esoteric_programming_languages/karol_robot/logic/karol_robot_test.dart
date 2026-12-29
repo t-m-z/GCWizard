@@ -40,7 +40,7 @@ void main() {
             '###999#####9#####999###9###9##99999#####\n'
             '##9###9###9#9###9###9##9###9##9#########\n'
             '##9######9###9##9######9###9##9#########\n'
-            '##9######99999##9######999#9##999#######\n'
+            '##9######99999##9######99999##999#######\n'
             '##9######9###9##9######9###9##9#########\n'
             '##9###9##9###9##9###9##9###9##9#########\n'
             '###999###9###9###999###9###9##99999#####\n'
@@ -56,7 +56,7 @@ void main() {
             '###999#####9#####999###9###9##99999#####\n'
             '##9###9###9#9###9###9##9###9##9#########\n'
             '##9######9###9##9######9###9##9#########\n'
-            '##9######99999##9######999#9##999#######\n'
+            '##9######99999##9######99999##999#######\n'
             '##9######9###9##9######9###9##9#########\n'
             '##9###9##9###9##9###9##9###9##9#########\n'
             '###999###9###9###999###9###9##99999#####\n'
@@ -75,7 +75,7 @@ void main() {
             '##9######99999##9######9###############\n'
             '##9######9###9##9######9###9##9999#####\n'
             '##9###9##9###9##9###9##9###9##9########\n'
-            '###999###9###9###999###999#9##9########\n'
+            '###999###9###9###999###99999##9########\n'
             '#######################9###9##99#######\n'
             '#######################9###9##9########\n'
             '#######################9###9##9########\n'
@@ -146,8 +146,8 @@ void main() {
             '##I##\n'
             '##J##\n'
             '##K##\n'
-            '##L##\n'
             '##M##\n'
+            '##L##\n'
             '##N##\n'
             '##O##\n'
             '#####'},
@@ -171,7 +171,7 @@ void main() {
             '##D##\n'
             '##E##\n'
             '##F##\n'
-            '##8##\n'
+            '##G##\n'
             '##H##\n'
             '##I##\n'
             '##J##\n'
@@ -199,17 +199,17 @@ void main() {
             '##A##\n'
             '##B##\n'
             '##D##\n'
-            '##8##\n'
-            '##8##\n'
-            '##8##\n'
-            '##8##\n'
-            '##8##\n'
-            '##8##\n'
+            '##E##\n'
+            '##F##\n'
+            '##G##\n'
+            '##H##\n'
+            '##I##\n'
+            '##J##\n'
             '##K##\n'
+            '##M##\n'
             '##L##\n'
-            '##8##\n'
             '##N##\n'
-            '##8##\n'
+            '##O##\n'
             '#####'},
     ];
 
@@ -238,5 +238,47 @@ void main() {
         expect(_actual, elem['expectedOutput']);
       });
     }
+  });
+
+  group("KarolRobot.robust:", () {
+    // drawing without the frame of '#'
+    List<String> picture(String program) {
+      var rows = KarolRobotOutputDecode(program).split('\n').where((row) => row.contains(RegExp('[^#]'))).toList();
+      var left = rows.map((row) => row.indexOf(RegExp('[^#]'))).reduce((a, b) => a < b ? a : b);
+      var right = rows.map((row) => row.lastIndexOf(RegExp('[^#]'))).reduce((a, b) => a > b ? a : b);
+      return rows.map((row) => row.substring(left, right + 1)).toList();
+    }
+
+    test('line breaks separate commands', () {
+      expect(picture('markesetzen\nlinksdrehen\r\nschritt\nmarkesetzen'), ['99']);
+    });
+    test('unknown words, waiting and additional spaces keep the mark', () {
+      expect(picture('markesetzen  warten(500)  abc schritt  markesetzen '), ['9', '9']);
+    });
+    test('leaves the start to the left and upwards', () {
+      expect(picture('markesetzen rechtsdrehen schritt markesetzen rechtsdrehen schritt markesetzen'), ['9#', '99']);
+    });
+    test('colors', () {
+      expect(picture('hinlegen(dunkelorange) schritt hinlegen(hellorange) schritt hinlegen(dark green) schritt '
+          'hinlegen(rouge foncé)'), ['L', 'M', 'G', 'E']);
+    });
+    test('letters H, O, U and line after a comma', () {
+      expect(picture(KarolRobotOutputEncode('H,\nI', KAREL_LANGUAGES.DEU)), [
+        '9###9####',
+        '9###9####',
+        '9###9####',
+        '99999####',
+        '9###9####',
+        '9###9###9',
+        '9###9##9#',
+        '999######',
+        '#9#######',
+        '#9#######',
+        '#9#######',
+        '#9#######',
+        '#9#######',
+        '999######',
+      ]);
+    });
   });
 }

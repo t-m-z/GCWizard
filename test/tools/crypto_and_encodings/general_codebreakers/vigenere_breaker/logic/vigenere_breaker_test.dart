@@ -1,5 +1,6 @@
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/crypto_and_encodings/general_codebreakers/vigenere_breaker/logic/vigenere_breaker.dart';
+import 'package:gc_wizard/tools/crypto_and_encodings/vigenere/logic/vigenere.dart';
 
 void main() {
   group("vigenere_breaker.encrypt:", () {
@@ -51,5 +52,18 @@ void main() {
       });
     }
 
+  });
+
+  group("vigenere_breaker.autokey_first_letter:", () {
+    test('first key letter is not taken from the plaintext', () {
+      const plaintext = 'It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of '
+          'foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of light.';
+      for (var key in ['KEY', 'WALD', 'CACHE', 'SCHATZ', 'ZEBRA', 'MUSTER']) {
+        var ciphertext = encryptVigenere(plaintext, key, true);
+        var actual = break_cipher(ciphertext, VigenereBreakerType.AUTOKEYVIGENERE, VigenereBreakerAlphabet.ENGLISH, 3, 15, true, counterFunction: () {});
+        expect(actual.key, key);
+        expect(actual.plaintext, plaintext);
+      }
+    });
   });
 }

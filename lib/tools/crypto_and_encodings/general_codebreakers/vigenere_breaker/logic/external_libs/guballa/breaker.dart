@@ -65,7 +65,6 @@ BreakerResult break_vigenere(
 BreakerResult break_vigenereAutoKey(
     List<int> cipher_bin, int keyLength, List<List<int>> vigenereSquare, List<List<int>> bigrams) {
   var key = <int>[];
-  var best_fitness_0 = 0;
   var best_key_ch1_0 = 0;
   var best_key_ch1 = 0;
   var best_key_ch2 = 0;
@@ -105,7 +104,6 @@ BreakerResult break_vigenereAutoKey(
       }
     }
     if (key_idx == 0) {
-      best_fitness_0 = best_fitness;
       best_key_ch1_0 = best_key_ch1;
       key.add(0); // just a placeholder
     } else {
@@ -114,7 +112,8 @@ BreakerResult break_vigenereAutoKey(
     prev_best_fitness = best_fitness;
     prev_best_key_ch2 = best_key_ch2;
   }
-  key[0] = (best_fitness > best_fitness_0) ? best_key_ch2 : best_key_ch1_0;
+  // Unlike in break_vigenere, best_key_ch2 of the last pair already belongs to the plaintext.
+  key[0] = best_key_ch1_0;
 
   return BreakerResult(key: key);
 }
