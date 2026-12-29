@@ -1,0 +1,21 @@
+{
+  "tool.coords_ellipsoidtransform": "Change datum",
+  "coords_ellipsoidtransform.coordinate": "Coordinate",
+  "coords_ellipsoidtransform.from": "From",
+  "coords_ellipsoidtransform.to": "To",
+  "coords_ellipsoidtransform.wgs84": "WGS84",
+  "coords_ellipsoidtransform.dhdn_2001": "DHDN (Potsdam) 2001",
+  "coords_ellipsoidtransform.dhdn_1995": "DHDN (Potsdam) 1995",
+  "coords_ellipsoidtransform.mgi": "MGI (Austria)",
+  "coords_ellipsoidtransform.lv95": "LV95 (Switzerland)",
+  "coords_ellipsoidtransform.s42_2001": "S42/83 (Pulkovo) 2001",
+  "coords_ellipsoidtransform.s42_1995": "S42/83 (Pulkovo) 1995",
+  "coords_ellipsoidtransform.osgb36": "OSGB36 (Great Britain)",
+  "coords_ellipsoidtransform.irl_1965": "IRL 1965 (Ireland)",
+  "coords_ellipsoidtransform.ed50": "ED50 (Europe)",
+  "coords_ellipsoidtransform.nad27": "NAD27 (North America)",
+  "coords_ellipsoidtransform.result": "Coordinate",
+  "coords_ellipsoidtransform.ellipsoid": "Ellipsoid",
+  "coords_ellipsoidtransform.keywords": "ellipsoid datum helmert transformation potsdam bessel krasovsky convert",
+  "error_coords_ellipsoidtransform_format": "This format always converts to WGS84. Choose WGS84 as “From”."
+}

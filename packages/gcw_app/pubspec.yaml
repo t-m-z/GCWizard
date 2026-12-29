@@ -25,6 +25,9 @@ dependencies:
   # Dateien wählen und speichern; Import nur in lib/platform/files.dart (Q4).
   # Freigabe: Maintainer 2026-12-28.
   file_picker: ^13.6.3
+  # Eigener Standort; Import nur in lib/platform/location.dart (Q4, ARCH-005).
+  # Freigabe: Maintainer 2026-12-29.
+  location: ^10.2.0
   # Karte; Import nur in lib/platform/map/flutter_map_surface.dart (Q4, ADR-0013).
   # Freigabe: Maintainer 2026-12-28. latlong2 ist ihr Koordinatentyp.
   flutter_map: ^8.4.0

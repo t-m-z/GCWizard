@@ -224,6 +224,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     locale: AppScope.of(context).locale,
     clipboard: widget.services.clipboard,
     state: _session.controller.state,
+    location: widget.services.location,
     onStart: _run,
     onCancel: _session.cancel,
     onOpenTool: widget.onOpenTool,

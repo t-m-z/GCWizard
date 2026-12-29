@@ -57,18 +57,22 @@ BigInt countCombinations(Variables variables) => variables.values.fold(
 /// klein ist bei den Namen der Variablen egal. Klammern fallen weg.
 Iterable<String> expandVariables(String mask, Variables variables) sync* {
   final parts = _split(mask, variables.keys);
+  for (final values in assignments(variables)) {
+    yield [
+      for (final (:text, :variable) in parts)
+        variable == null ? text : values[variable],
+    ].join();
+  }
+}
+
+/// Alle Belegungen der Variablen; die letzte zählt am schnellsten.
+Iterable<Map<String, int>> assignments(Variables variables) sync* {
   final names = variables.keys.toList();
   final indexes = [for (final _ in names) 0];
   while (true) {
-    final text = StringBuffer();
-    for (final (text: part, :variable) in parts) {
-      text.write(
-        variable == null
-            ? part
-            : variables[variable]![indexes[names.indexOf(variable)]],
-      );
-    }
-    yield text.toString();
+    yield {
+      for (final (i, name) in names.indexed) name: variables[name]![indexes[i]],
+    };
     var i = names.length - 1;
     while (i >= 0 && indexes[i] == variables[names[i]]!.length - 1) {
       indexes[i--] = 0;

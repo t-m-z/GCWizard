@@ -1,6 +1,12 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Kartenkacheln; die Vorlage erlaubt das Netz nur in Debug und Profile. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Eigener Standort (Paket location). Es bringt auch Rechte für eine
+         Messung im Hintergrund mit; die App misst nur, solange sie offen ist. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" tools:node="remove"/>
     <application
         android:label="@string/app_name"
         android:name="${applicationName}"

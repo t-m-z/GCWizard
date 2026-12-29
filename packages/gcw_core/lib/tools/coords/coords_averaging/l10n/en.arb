@@ -1,0 +1,16 @@
+{
+  "tool.coords_averaging": "Measure a coordinate",
+  "coords_averaging.measurements": "Coordinate; accuracy (m)",
+  "coords_averaging.start": "Start measuring",
+  "coords_averaging.stop": "Stop measuring",
+  "coords_averaging.waiting": "Waiting for the location …",
+  "coords_averaging.denied": "The app is not allowed to read the location.",
+  "coords_averaging.off": "Location is switched off on this device.",
+  "coords_averaging.failed": "The location cannot be determined.",
+  "coords_averaging.average": "Averaged coordinate",
+  "coords_averaging.accuracy": "Calculated accuracy",
+  "coords_averaging.count": "Measurements",
+  "coords_averaging.measurement": "Measurement",
+  "coords_averaging.keywords": "location gps measure average accuracy",
+  "error_coords_averaging_line": "Cannot read this line: “{line}”. A valid example is 52.1234, 13.5678; 5."
+}

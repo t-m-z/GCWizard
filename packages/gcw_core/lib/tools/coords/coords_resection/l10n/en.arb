@@ -1,0 +1,12 @@
+{
+  "tool.coords_resection": "Resection",
+  "coords_resection.a": "Coordinate A",
+  "coords_resection.angle_ab": "Angle between A and B (°)",
+  "coords_resection.b": "Coordinate B",
+  "coords_resection.angle_bc": "Angle between B and C (°)",
+  "coords_resection.c": "Coordinate C",
+  "coords_resection.position": "Position",
+  "coords_resection.keywords": "position angle bearing survey three-point problem",
+  "error_coords_resection_equal": "This point is the same as another one.",
+  "error_coords_resection_none": "No position found that fits both angles."
+}

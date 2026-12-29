@@ -13,6 +13,7 @@ import 'package:gcw_core/gcw_core.dart' as core;
 import 'package:gcw_core/gcw_core.dart';
 
 import '../platform/files.dart' as platform;
+import '../platform/location.dart' as platform;
 import '../platform/map/flutter_map_surface.dart';
 import '../platform/map/map_surface.dart';
 import '../platform/open_url.dart' as platform;
@@ -21,6 +22,7 @@ import 'fields/seed_field.dart';
 import 'file_picker_port.dart';
 import 'flavor.dart';
 import 'history.dart';
+import 'location_port.dart';
 import 'prefs_key_value_store.dart';
 import 'profile.dart';
 import 'retention_settings.dart';
@@ -60,6 +62,9 @@ final class AppServices {
   /// Dateiauswahl der Plattform (UI-029).
   final FilePickerPort filePicker;
 
+  /// Eigener Standort (ARCH-005).
+  final LocationPort location;
+
   final UrlOpener openUrl;
   final FileSaver saveFile;
 
@@ -87,6 +92,7 @@ final class AppServices {
     FavoritesStore? favorites,
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
+    this.location = const UnwiredLocation(),
     this.newSeed = randomSeed,
   }) : favorites = favorites ?? FavoritesStore(storage),
        profile = ProfileStore(storage),
@@ -110,6 +116,7 @@ final class AppServices {
       saveFile: platform.saveFile,
       mapSurface: const FlutterMapSurface(),
       filePicker: const platform.PlatformFilePicker(),
+      location: const platform.PlatformLocation(),
     );
   }
 
