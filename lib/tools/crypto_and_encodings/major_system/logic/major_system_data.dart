@@ -63,7 +63,7 @@ const Map<String, String> _specialTranslationsEN = {
   'sh': 'j', 'ch': 'j', 'ck': 'k', 'ph': 'f', 'th': 't'
 };
 
-const _splitLettersEN = 'aeiouwhxy';
+const _splitLettersEN = 'aeiouwxy';
 
 const Map<String, String> _translationFR = {
   's': '0', 'z': '0', 't': '1', 'd': '1', 'n': '2', 'm': '3',
@@ -75,7 +75,7 @@ const Map<String, String> _specialTranslationsFR = {
   'gn': 'n', 'ng': 'n', 'ch': 'j', 'sh': 'j', 'ph': 'f'
 };
 
-const _splitLettersFR = 'aeiouwhxy';
+const _splitLettersFR = 'aeiouwxy';
 
 const Map<String, String> _translationPL = {
   's': '0', 'z': '0', 't': '1', 'd': '1', 'n': '2',

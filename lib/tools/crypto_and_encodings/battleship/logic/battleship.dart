@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:gc_wizard/tools/science_and_technology/numeral_bases/logic/numeral_bases.dart';
 import 'package:gc_wizard/utils/data_type_utils/integer_type_utils.dart';
 
@@ -17,7 +19,7 @@ int _excelModeToInt(String excelNumber) {
       if (i == 0) {
         result = (excelNumber.codeUnitAt(i) - 64);
       } else {
-        result = result * 26 + (excelNumber.codeUnitAt(1) - 64);
+        result = result * 26 + (excelNumber.codeUnitAt(i) - 64);
       }
     }
   }
@@ -25,11 +27,13 @@ int _excelModeToInt(String excelNumber) {
 }
 
 String _intToExcelMode(int number) {
-  if (number < 27) {
-    return String.fromCharCode(number + 64);
-  } else {
-    return String.fromCharCode(number ~/ 26 + 64) + String.fromCharCode(number % 26 + 64);
+  var result = '';
+  while (number > 0) {
+    number--;
+    result = String.fromCharCode(number % 26 + 65) + result;
+    number ~/= 26;
   }
+  return result;
 }
 
 List<String> _splitPair(String pair) {
@@ -127,10 +131,6 @@ String decodeBattleship(String text, bool numberMode) {
           rowsError = true;
         }
         world[column.toString() + '|' + row.toString()] = '#';
-        if (startWithZero) {
-          maxColumn = maxColumn + 1;
-          maxRow = maxRow + 1;
-        }
       }
       if (rowsError) {
         maxRow = _BATTLESHIP_MAX_ROWS;
@@ -140,6 +140,10 @@ String decodeBattleship(String text, bool numberMode) {
       }
     }
   });
+  if (startWithZero) {
+    maxColumn = min(maxColumn + 1, _BATTLESHIP_MAX_COLUMNS);
+    maxRow = min(maxRow + 1, _BATTLESHIP_MAX_ROWS);
+  }
   List<List<String>> binaryWorld =
       List.generate(maxColumn, (y) => List.generate(maxRow, (x) => ' ', growable: false), growable: false);
   world.forEach((key, value) {
@@ -227,7 +231,7 @@ String _convertLineToGraphic(String textLine) {
 
   for (int i = 0; i < textLine.length; i++) {
     for (int j = 0; j < 9; j++) {
-      lines[j] = lines[j] + _BATTLESHIP_ALPHABET[textLine[i]]![j] + ' ';
+      lines[j] = lines[j] + (_BATTLESHIP_ALPHABET[textLine[i]] ?? _BATTLESHIP_ALPHABET[' ']!)[j] + ' ';
     }
   }
   for (int j = 0; j < 9; j++) {

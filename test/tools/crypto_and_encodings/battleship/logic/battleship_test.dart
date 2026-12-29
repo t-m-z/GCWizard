@@ -126,10 +126,9 @@ void main() {
       },
 
       {'input': '1,0 0,1 2,1 1,2', 'expectedOutput':
-        ' #   \n' +
-        '# #  \n' +
-        ' #   \n' +
-        '     '
+        ' # \n' +
+        '# #\n' +
+        ' # '
       },
     ];
 
@@ -208,5 +207,24 @@ void main() {
       });
     }
   });
-  
+
+  group("Battleship.spreadsheetColumns:", () {
+    for (var column in [1, 26, 27, 52, 53, 78, 702, 703, 999]) {
+      test('column: $column', () {
+        var graphic = ' ' * (column - 1) + '#';
+        var coordinates = encodeBattleship(graphic, false, false);
+        expect(coordinates, matches(RegExp(r'^[A-Z]+1$')));
+        expect(decodeBattleship(coordinates, false), graphic);
+      });
+    }
+
+    test('names', () {
+      expect(encodeBattleship(' ' * 51 + '#', false, false), 'AZ1');
+      expect(encodeBattleship(' ' * 702 + '#', false, false), 'AAA1');
+    });
+  });
+
+  test('Battleship: characters without a pattern', () {
+    expect(encodeBattleship('a@b', true, true), encodeBattleship('a b', true, true));
+  });
 }

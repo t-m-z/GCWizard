@@ -163,6 +163,9 @@ const int _delimiter = 0x2D; // '-'
       return (output: '', errorText: 'Overflow');
     }
     n += i ~/ outLen;
+    if (n > 0x10FFFF || (n >= 0xD800 && n <= 0xDFFF)) {
+      return (output: '', errorText: 'invalid code point');
+    }
     i %= outLen;
 
     output.insert(i, n);

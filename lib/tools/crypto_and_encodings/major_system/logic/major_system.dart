@@ -22,7 +22,8 @@ class MajorSystemLogic {
   String decrypt() {
     if (text.isEmpty) return '';
 
-    final cleanedText = preparedText();
+    // ß sounds like s, but must not form 'sch' together with a following 'ch'
+    final cleanedText = _prepareText(text.replaceAll('ß', 'z'));
     StringBuffer decoded = StringBuffer();
 
     var wordList = cleanedText.split(' ');
@@ -34,8 +35,10 @@ class MajorSystemLogic {
     return decoded.toString().trim();
   }
 
-  String preparedText() {
-    final normalizedText = removeDiacritics(text);
+  String preparedText() => _prepareText(text);
+
+  String _prepareText(String input) {
+    final normalizedText = removeDiacritics(input);
     final words =
     normalizedText.split(_nonLetterChars).where((word) => word.isNotEmpty);
 
