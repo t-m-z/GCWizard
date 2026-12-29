@@ -1,0 +1,9 @@
+{
+  "tool.atomicnumberstotext": "Atomic numbers and symbols",
+  "atomicnumberstotext.table": "Table",
+  "atomicnumberstotext.table_elements": "Chemical elements",
+  "atomicnumberstotext.table_geocaching": "Geocaching",
+  "atomicnumberstotext.text": "Symbols (case matters)",
+  "atomicnumberstotext.numbers": "Atomic numbers",
+  "atomicnumberstotext.keywords": "periodic table chemical elements symbol"
+}

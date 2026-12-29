@@ -1,0 +1,8 @@
+{
+  "tool.dna_nucleicacidsequence": "DNA and mRNA",
+  "dna_nucleicacidsequence.input": "Text or bases",
+  "dna_nucleicacidsequence.type": "Type",
+  "dna_nucleicacidsequence.type_dna": "DNA (ACGT)",
+  "dna_nucleicacidsequence.type_mrna": "mRNA (ACGU)",
+  "dna_nucleicacidsequence.keywords": "nucleic acid sequence amino acid codon triplet genetic code acgt acgu"
+}

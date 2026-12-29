@@ -1,0 +1,5 @@
+{
+  "tool.dna_aminoacids": "Amino acid symbols",
+  "dna_aminoacids.input": "Text or symbols",
+  "dna_aminoacids.keywords": "dna three letter code ala glu met"
+}
