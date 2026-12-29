@@ -130,11 +130,12 @@ class _GcwResultViewState extends State<GcwResultView> {
         for (final s in sections)
           ..._sections(s.output, tr(locale, s.labelKey)),
       ],
-      TableOutput(:final columnKeys) => [
+      TableOutput(:final columnKeys, :final colorColumns) => [
         GcwResultSection(
           label: label ?? tr(locale, 'result'),
           columns: [for (final key in columnKeys) tr(locale, key)],
           rows: _translatedRows(output),
+          colorColumns: colorColumns,
         ),
       ],
       // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf

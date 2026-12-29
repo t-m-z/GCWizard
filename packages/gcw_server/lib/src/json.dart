@@ -25,12 +25,19 @@ Map<String, Object?> outputJson(ToolOutput output) => {
     NumberOutput(:final value) => value,
     // Tabelle: Spaltenköpfe bleiben Textschlüssel (der Client übersetzt).
     // Zellen in `translatedColumns` sind ebenfalls Textschlüssel.
-    TableOutput(:final columnKeys, :final rows, :final translatedColumns) => {
-      'columns': columnKeys,
-      'rows': rows,
-      if (translatedColumns.isNotEmpty)
-        'translatedColumns': [...translatedColumns],
-    },
+    TableOutput(
+      :final columnKeys,
+      :final rows,
+      :final translatedColumns,
+      :final colorColumns,
+    ) =>
+      {
+        'columns': columnKeys,
+        'rows': rows,
+        if (translatedColumns.isNotEmpty)
+          'translatedColumns': [...translatedColumns],
+        if (colorColumns.isNotEmpty) 'colorColumns': [...colorColumns],
+      },
     SectionsOutput(:final sections) => [
       for (final s in sections)
         {'label': s.labelKey, 'output': outputJson(s.output)},

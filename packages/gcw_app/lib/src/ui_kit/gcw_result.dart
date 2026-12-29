@@ -29,6 +29,7 @@ final class GcwResultSection {
     this.text,
     this.columns,
     this.rows,
+    this.colorColumns = const {},
     this.copy,
     this.image,
     this.copyable = true,
@@ -63,6 +64,9 @@ final class GcwResultSection {
   final String? text;
   final List<String>? columns;
   final List<List<String>>? rows;
+
+  /// Spalten der Tabelle mit Farbwerten wie `#FF8000`.
+  final Set<int> colorColumns;
 
   /// Exakter Kopierwert des Kerns (`ToolOutput.copy`, OUT-003). Fehlt er,
   /// gilt der angezeigte Text.
@@ -167,7 +171,11 @@ class GcwResult extends StatelessWidget {
               ] else
                 GcwTable(
                   columns: [
-                    for (final c in section.columns!) GcwTableColumn(c),
+                    for (final (i, c) in section.columns!.indexed)
+                      GcwTableColumn(
+                        c,
+                        color: section.colorColumns.contains(i),
+                      ),
                   ],
                   rows: section.rows!,
                 ),

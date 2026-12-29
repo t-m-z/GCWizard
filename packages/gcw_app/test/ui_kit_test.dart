@@ -346,6 +346,36 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Farbspalte: neben dem Farbwert steht die Farbe', (tester) async {
+    for (final count in [2, 200]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: GcwTable(
+                columns: const [
+                  GcwTableColumn('Farbe'),
+                  GcwTableColumn('Wert', color: true),
+                ],
+                rows: [
+                  ['Rot', '#FF0000'],
+                  for (var i = 1; i < count; i++) ['$i', 'keine'],
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      final swatch = find.byWidgetPredicate(
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration! as BoxDecoration).color == const Color(0xFFFF0000),
+      );
+      expect(swatch, findsOneWidget, reason: '$count Zeilen');
+    }
+  });
+
   testWidgets('lange Tabelle baut nur sichtbare Zeilen und sortiert', (
     tester,
   ) async {

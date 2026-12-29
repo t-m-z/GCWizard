@@ -73,6 +73,9 @@ final class TableOutput extends ToolOutput {
   /// [sortTranslated] ist `false`; der Kern kennt die Sprache nicht.
   final Set<int> translatedColumns;
 
+  /// Spalten mit Farbwerten wie `#FF8000`. Die App zeigt die Farbe daneben.
+  final Set<int> colorColumns;
+
   /// `false` behält die Reihenfolge der Zeilen auch bei übersetzten Spalten.
   final bool sortTranslated;
 
@@ -80,6 +83,7 @@ final class TableOutput extends ToolOutput {
     this.columnKeys,
     this.rows, {
     this.translatedColumns = const {},
+    this.colorColumns = const {},
     this.sortTranslated = true,
   }) : assert(rows.every((row) => row.length == columnKeys.length));
 

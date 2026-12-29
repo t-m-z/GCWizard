@@ -45,6 +45,39 @@ void main() {
     expect(kinds, containsAll([CustomKind.input, CustomKind.output]));
   });
 
+  testWidgets('Farbwähler: Regler schreiben HSV und behalten den Farbton', (
+    tester,
+  ) async {
+    await pumpTool(tester, 'colors');
+    Slider slider(String part) =>
+        tester.widget(find.byKey(ValueKey('colors.$part')));
+    Color? preview() =>
+        (tester
+                    .widget<Container>(
+                      find.byKey(const ValueKey('colors.preview')),
+                    )
+                    .decoration!
+                as BoxDecoration)
+            .color;
+
+    // Voreinstellung 255, 155, 0; dann eine Eingabe von Hand.
+    expect(preview(), const Color(0xFFFF9B00));
+    await enter(tester, 'value', '0, 0, 255');
+    await tester.pump();
+    expect(preview(), const Color(0xFF0000FF));
+    expect(slider('hue').value, 240);
+
+    // Schwarz und zurück: Farbton und Sättigung bleiben.
+    slider('value').onChanged!(0);
+    await tester.pump();
+    expect(preview(), const Color(0xFF000000));
+    slider('value').onChanged!(100);
+    await tester.pump();
+    expect(preview(), const Color(0xFF0000FF));
+    await run(tester);
+    expect(find.text('#0000FF'), findsWidgets);
+  });
+
   testWidgets('Eingabe-View: a ÷ b nebeneinander, Standardfelder, Ergebnis', (
     tester,
   ) async {
