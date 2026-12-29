@@ -30,6 +30,7 @@ dev_dependencies:
 flutter:
   assets:
     - lib/domain/check_digits/assets/
+    - lib/domain/irrational_numbers/assets/
     - lib/domain/number_sequences/assets/
     - lib/tools/symbol_tables/adlam/assets/
     - lib/tools/symbol_tables/albhed/assets/

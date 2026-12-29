@@ -1,0 +1,6 @@
+{
+  "tool.irrationalnumbers_search": "Irrational numbers: search occurrences",
+  "irrationalnumbers_search.keywords": "irrationalnumbers decimals digits",
+  "irrationalnumbers_search.digits": "Digits (. for any digit)",
+  "irrationalnumbers_search.first": "Show matches from number"
+}
