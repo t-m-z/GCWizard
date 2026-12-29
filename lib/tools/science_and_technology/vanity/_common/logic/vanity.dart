@@ -49,9 +49,9 @@ Map<String, String> _getCharMap(Map<PhoneCaseMode, Map<String, String>> language
 }
 
 String? _getNewState(Map<String, Map<String, String>> stateModel, String state, String character) {
-  if ([' ', '\n', '¶'].contains(character)) return stateModel[state]?['_'];
+  if ([' ', '\n', '¶'].contains(character)) return stateModel[state]?['_'] ?? stateModel[state]?['x'];
 
-  if (['.', '!', '?'].contains(character)) return stateModel[state]?['?'];
+  if (['.', '!', '?'].contains(character)) return stateModel[state]?['?'] ?? stateModel[state]?['x'];
 
   return stateModel[state]?['x'];
 }
@@ -90,7 +90,7 @@ String? _getNewState(Map<String, Map<String, String>> stateModel, String state, 
     if (characters != null) {
       if (characters.length == 1 && block.length > 1) {
         output += characters;
-        currentState = _getNewState(stateModel, currentState!, firstLetter);
+        currentState = _getNewState(stateModel, currentState!, characters);
         currentMode = _getModeFromState(currentState);
         currentCharmap = _getCharMap(languageCharmap, currentMode!);
 

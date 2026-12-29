@@ -131,6 +131,10 @@ void main() {
 
       {'model': phoneModelByName(NAME_PHONEMODEL_MOTOROLA_V600), 'language': PhoneInputLanguage.EXTENDED, 'input' : '00 ## 9999 0 111 # * 0 22 5', 'expectedOutput' : const (mode: PhoneCaseMode.UPPER_CASE, text: '#+! BJ')},
 
+      {'model': phoneModelByName(NAME_PHONEMODEL_MOTOROLA_RAZRV3), 'language': PhoneInputLanguage.GERMAN, 'input' : '**', 'expectedOutput' : const (mode: PhoneCaseMode.CAMEL_CASE, text: '  ')},
+      {'model': phoneModelByName(NAME_PHONEMODEL_SAMSUNG_GTE1170), 'language': PhoneInputLanguage.ENGLISH, 'input' : '### 8 ********* 77', 'expectedOutput' : const (mode: PhoneCaseMode.NUMBERS, text: '8\n77')},
+      {'model': phoneModelByName(NAME_PHONEMODEL_SONYERICSSON_T300), 'language': PhoneInputLanguage.GERMAN, 'input' : '222 11 * # * 2', 'expectedOutput' : const (mode: PhoneCaseMode.LOWER_CASE, text: 'C? a')},
+
       {'model': phoneModelByName(NAME_PHONEMODEL_NOKIA_1650), 'language': PhoneInputLanguage.GERMAN, 'input' : '222 AAA ## 333 a 1 0', 'expectedOutput' : const (mode: PhoneCaseMode.CAMEL_CASE, text: 'Cf. ')},
       {'model': phoneModelByName(NAME_PHONEMODEL_SIEMENS_A65), 'language': PhoneInputLanguage.GERMAN, 'input' : '222 ### # &%/()33mmmm3 ## 44 # 5 0 # 1 Abc 7777', 'expectedOutput' : const (mode: PhoneCaseMode.LOWER_CASE, text: 'c333HJ. S')},
     ];

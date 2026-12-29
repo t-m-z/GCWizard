@@ -67,6 +67,24 @@ void main(){
           VanityWordsDecodeOutput('?', '', '', false),
           VanityWordsDecodeOutput('33473', 'DEGRÉ', '°', false),
         ]},
+      {'input' : '6463', 'language' : NumeralWordsLanguage.ENG,
+        'expectedOutput' : [
+          VanityWordsDecodeOutput('6463', 'NINE', '9', false),
+        ]},
+      {'input' : '87647 6383', 'language' : NumeralWordsLanguage.FRA,
+        'expectedOutput' : [
+          VanityWordsDecodeOutput('87647', 'TROIS', '3', false),
+          VanityWordsDecodeOutput('6383', 'NEUF', '9', false),
+        ]},
+      {'input' : '8933 63436', 'language' : NumeralWordsLanguage.NLD,
+        'expectedOutput' : [
+          VanityWordsDecodeOutput('8933', 'TWEE', '2', false),
+          VanityWordsDecodeOutput('63436', 'NEGEN', '9', false),
+        ]},
+      {'input' : '6655', 'language' : NumeralWordsLanguage.SWE,
+        'expectedOutput' : [
+          VanityWordsDecodeOutput('6655', 'NOLL', '0', false),
+        ]},
     ];
 
     for (var elem in _inputsToExpected) { // Mark test
