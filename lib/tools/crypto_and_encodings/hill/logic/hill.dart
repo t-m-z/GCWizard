@@ -4,7 +4,6 @@
 import 'dart:core';
 import 'dart:math';
 
-import 'package:gc_wizard/tools/science_and_technology/divisor/logic/divisor.dart';
 import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/complex_return_types.dart';
 import 'package:gc_wizard/utils/constants.dart';
@@ -53,18 +52,9 @@ StringText _decryptHillCipher(String message, String key, int matrixSize, Map<St
 
   // Get inverted key matrix from the key string
   var keyMatrix = _getKeyMatrix(key, matrixSize, alphabet);
-  var keyMatrixInverted = matrixInvert(keyMatrix);
-  if ((keyMatrixInverted == null) || !_validKeyMatrix(keyMatrix, alphabet.length)) {
+  var keyMatrixInverted = _invertKeyMatrix(keyMatrix, alphabet.length);
+  if (keyMatrixInverted == null) {
     return StringText('InvalidKeyMatrix', '');
-  }
-
-  var determinant = matrixDeterminant(keyMatrix);
-  var inversDeterminant = _multiplicativeInverseOfDeterminant(determinant.round(), alphabet.length);
-
-  for (int i = 0; i < matrixSize; i++) {
-    for (int j = 0; j < matrixSize; j++) {
-      keyMatrixInverted[i][j] = (keyMatrixInverted[i][j] * determinant * inversDeterminant) % alphabet.length;
-    }
   }
 
   return _convertMessage(message, alphabet, keyMatrixInverted, fillCharacter);
@@ -79,8 +69,7 @@ StringText _encryptHillCipher(String message, String key, int matrixSize, Map<St
   var errorText = cipherText.text;
 
   if (errorText.isEmpty) {
-    var keyMatrixInverted = matrixInvert(keyMatrix);
-    errorText = ((keyMatrixInverted == null) || !_validKeyMatrix(keyMatrix, alphabet.length)) ? 'InvalidKeyMatrix' : '';
+    errorText = _validKeyMatrix(keyMatrix, alphabet.length) ? '' : 'InvalidKeyMatrix';
   }
   return StringText(errorText, cipherText.value);
 }
@@ -120,6 +109,9 @@ StringText _convertMessage(String message, Map<String, String> alphabet, List<Li
       k1++;
     });
   } while (k < _message.length);
+
+  // Characters after the last letter
+  if (k1 < message.length) convertedText += message.substring(k1);
   return StringText('', convertedText);
 }
 
@@ -210,16 +202,44 @@ String _valueToChar(int value, Map<String, String> alphabet) {
 }
 
 bool _validKeyMatrix(List<List<double>> keyMatrix, int alphabetLength) {
-  var determinant = matrixDeterminant(keyMatrix);
-  var inversDeterminant = _multiplicativeInverseOfDeterminant(determinant.round(), alphabetLength);
-  if (inversDeterminant == 0) return false;
+  return _invertKeyMatrix(keyMatrix, alphabetLength) != null;
+}
 
-  var _divisors = divisors(alphabetLength);
-  _divisors.remove(1);
-  _divisors.remove(alphabetLength);
-  if (_divisors.isEmpty) return false;
+// Inverse of the key matrix modulo the length of the alphabet, or null. Uses integers only, because the determinant of
+// a big matrix is too large for an exact double. The Euclidean algorithm between the rows needs no division, so it also
+// works if the length of the alphabet is not a prime number.
+List<List<double>>? _invertKeyMatrix(List<List<double>> keyMatrix, int modulo) {
+  if (modulo < 2) return null;
 
-  return true;
+  var size = keyMatrix.length;
+  var rows = List<List<int>>.generate(
+      size, (i) => keyMatrix[i].map((value) => value.round()).toList() + List<int>.generate(size, (j) => i == j ? 1 : 0));
+
+  void subtractRow(int target, int source, int factor) {
+    for (int j = 0; j < 2 * size; j++) {
+      rows[target][j] = (rows[target][j] - factor * rows[source][j]) % modulo;
+    }
+  }
+
+  for (int column = 0; column < size; column++) {
+    for (int row = column + 1; row < size; row++) {
+      while (rows[row][column] != 0) {
+        subtractRow(column, row, rows[column][column] ~/ rows[row][column]);
+        var swap = rows[column];
+        rows[column] = rows[row];
+        rows[row] = swap;
+      }
+    }
+
+    if (rows[column][column].gcd(modulo) != 1) return null;
+    var inverse = rows[column][column].modInverse(modulo);
+    rows[column] = rows[column].map((value) => value * inverse % modulo).toList();
+    for (int row = 0; row < column; row++) {
+      subtractRow(row, column, rows[row][column]);
+    }
+  }
+
+  return rows.map((row) => row.sublist(size).map((value) => value.toDouble()).toList()).toList();
 }
 
 String _removeNonAlphabetCharacters(String text, Map<String, String> alphabet ) {
@@ -237,11 +257,4 @@ List<List<double>>? _matrixMultiplication(List<List<double>> keyMatrix, List<Lis
     }
   }
   return resultMatrix;
-}
-
-int _multiplicativeInverseOfDeterminant(int matrixDeterminant, int modulo) {
-  for (int i = 1; i < modulo; i++) {
-    if (((matrixDeterminant * i) % modulo) == 1) return i;
-  }
-  return 0;
 }
