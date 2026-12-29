@@ -123,6 +123,8 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
 - **Wheatstone-Cooke-Telegraph:** Falsch waren W mit fünf Nadeln, A mit zwei Nadeln und die Ausgabe `null` mit einer
   Nadel. In beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
+- **Fernschreiber:** Falsch waren einzelne Codes oder Umschaltcodes bei Baudot, ITA-1, ITA-2, ITA-3, ITA-4, CCIR 476, TTS
+  und ALGOL (Liste in Pull Request 58). In beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
 
 Noch zu prüfen:
 
