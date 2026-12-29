@@ -35,6 +35,7 @@ flutter:
     - lib/domain/irrational_numbers/assets/
     - lib/domain/number_sequences/assets/
     - lib/tools/crypto/substitutionbreaker/assets/
+    - lib/tools/science/uic_wagoncode_vkm/assets/
     - lib/tools/symbol_tables/adlam/assets/
     - lib/tools/symbol_tables/albhed/assets/
     - lib/tools/symbol_tables/alchemy/assets/

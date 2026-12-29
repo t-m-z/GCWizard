@@ -233,10 +233,15 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   auch das Passwort (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Farben:** Aus HSI wird wieder genau die Farbe, die man umgerechnet hat; die alte App wich um bis zu 4 Stufen ab. Bei
   Pantone kommen 59 fehlende Farben dazu (100 bis 143, 1205 bis 1405 und Black). Zu den xkcd-Farben steht nur noch ihr
-  Name; die alte App zeigte dort RAL-Namen und RAL-Nummern anderer Farben (Vorschlag von Claude, gilt mit dem Merge).
+  Name; die alte App zeigte dort RAL-Namen und RAL-Nummern anderer Farben (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **UIC-Wagennummern:** Maßgeblich sind die Tabellen der Europäischen Eisenbahnagentur und der OTIF. Danach sind mehrere
+  Angaben der alten App berichtigt (Heizung, Spurwechsel, druckdichte Wagen, Schlafwagen, Kennbuchstaben mm und ii,
+  Länderkürzel). Nicht vergebene Codes heißen „nicht vergeben“ (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **UIC-Reisezugwagen:** Bei den Gattungen 17, 28 und 38 nennt die alte App höchstens 7 oder 8 Abteile, die Tabelle der
+  Europäischen Eisenbahnagentur mindestens. Einen Lesefehler beim Auslesen der PDF kann ich nicht ausschließen.
 - **Wheatstone-Cooke-Telegraph, zwei Nadeln:** C und D sind vielleicht vertauscht. In der Symboltabelle
   `cookewheatstone_2` hat C dieselbe Form wie L und U, und D dieselbe wie M und V; in der Codetabelle
   (`gauss_weber_telegraph/codes.dart`) ist es umgekehrt. Es fehlt eine Quelle, die das entscheidet.

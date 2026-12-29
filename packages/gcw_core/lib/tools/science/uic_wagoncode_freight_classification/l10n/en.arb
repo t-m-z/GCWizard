@@ -1,0 +1,6 @@
+{
+  "tool.uic_wagoncode_freight_classification": "UIC freight wagon types",
+  "uic_wagoncode_freight_classification.keywords": "railway train wagon category index letters",
+  "uic_wagoncode_freight_classification.code": "Digits or letters",
+  "error_uic_not_freight": "This vehicle number does not belong to a freight wagon."
+}
