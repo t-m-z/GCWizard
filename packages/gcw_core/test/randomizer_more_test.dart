@@ -1,6 +1,5 @@
 // Zufallsgeneratoren aus Welle C: Karten, Münze, Farbe, Koordinaten,
 // Kommazahlen, Listen, Passwörter, Schere-Stein-Papier, Text.
-import 'package:gcw_core/domain/colors/colors.dart';
 import 'package:gcw_core/domain/coordinates/geodesy.dart';
 import 'package:gcw_core/domain/randomizer/password.dart';
 import 'package:gcw_core/domain/randomizer/seeded_random.dart';

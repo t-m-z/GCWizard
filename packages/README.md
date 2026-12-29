@@ -228,9 +228,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   steht dort ein Strich. Die alte App nannte dann die Uhrzeit der nächsten passenden Nacht, auch Wochen später.
   Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Zufallskoordinaten:** Jede gleich große Fläche wird gleich oft getroffen. In der alten App häuften sich die Punkte in der
-  Mitte des Umkreises und nahe den Polen (Vorschlag von Claude, gilt mit dem Merge).
+  Mitte des Umkreises und nahe den Polen (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Passwörter:** Ihre Startzahl hat 128 statt 32 Bit, sonst ließen sich alle durchprobieren. Wer die Startzahl kennt, kennt
-  auch das Passwort (Vorschlag von Claude, gilt mit dem Merge).
+  auch das Passwort (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Farben:** Aus HSI wird wieder genau die Farbe, die man umgerechnet hat; die alte App wich um bis zu 4 Stufen ab. Bei
+  Pantone kommen 59 fehlende Farben dazu (100 bis 143, 1205 bis 1405 und Black). Zu den xkcd-Farben steht nur noch ihr
+  Name; die alte App zeigte dort RAL-Namen und RAL-Nummern anderer Farben (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

@@ -1,0 +1,13 @@
+{
+  "group.colors": "Colors",
+  "colors.search": "Number, name or color value",
+  "colors.found": "Colors found",
+  "colors.similar": "Similar colors, closest first",
+  "colors.code": "Color",
+  "colors.name": "Name",
+  "colors.color": "Color value",
+  "error_color_hex": "A hexadecimal value has 3 or 6 digits, for example #FF8000.",
+  "error_color_numbers": "Enter one number for each part of the color, for example 255, 128, 0.",
+  "error_color_range": "A number is outside the range of this color space.",
+  "error_color_not_found": "No color with this number or name found."
+}

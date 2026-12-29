@@ -21,9 +21,12 @@ import '../tokens.dart';
 
 /// Beschreibung einer Spalte. Zielbild: Breite, Ausrichtung, sichtbar, Filter.
 final class GcwTableColumn {
-  const GcwTableColumn(this.label, {this.sortable = true});
+  const GcwTableColumn(this.label, {this.sortable = true, this.color = false});
   final String label;
   final bool sortable;
+
+  /// Die Zellen sind Farbwerte wie `#FF8000`; daneben steht die Farbe.
+  final bool color;
 }
 
 /// Sortierrichtung; `null` = Originalreihenfolge.
@@ -181,7 +184,7 @@ class _GcwTableState extends State<GcwTable> {
                 ? BoxDecoration(color: theme.colorScheme.surfaceContainerLow)
                 : null,
             children: [
-              for (final cell in row) _pad(SelectableText(cell, style: mono)),
+              for (final (i, cell) in row.indexed) _cell(i, cell, mono),
             ],
           ),
       ],
@@ -240,9 +243,7 @@ class _GcwTableState extends State<GcwTable> {
                     color: index.isOdd
                         ? theme.colorScheme.surfaceContainerLow
                         : Colors.transparent,
-                    child: line(
-                      (i) => _pad(SelectableText(rows[index][i], style: mono)),
-                    ),
+                    child: line((i) => _cell(i, rows[index][i], mono)),
                   ),
                 ),
               ),
@@ -266,6 +267,31 @@ class _GcwTableState extends State<GcwTable> {
     final width = painter.width.ceilToDouble();
     painter.dispose();
     return width;
+  }
+
+  Widget _cell(int column, String cell, TextStyle? style) {
+    final text = SelectableText(cell, style: style);
+    final color = widget.columns[column].color
+        ? int.tryParse(cell.replaceFirst('#', ''), radix: 16)
+        : null;
+    if (color == null) return _pad(text);
+    return _pad(
+      Wrap(
+        spacing: GcwMetrics.space8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: Color(0xFF000000 | color),
+              border: Border.all(color: Theme.of(context).colorScheme.outline),
+            ),
+          ),
+          text,
+        ],
+      ),
+    );
   }
 
   Widget _pad(Widget child) => Padding(

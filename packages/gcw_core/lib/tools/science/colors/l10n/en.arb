@@ -1,0 +1,22 @@
+{
+  "tool.colors": "Color converter",
+  "colors.keywords": "colour space picker code hex rgb cmyk hsv",
+  "colors.space": "Color space",
+  "colors.value": "Values or #hexadecimal",
+  "colors.parts": "Values",
+  "colors.spaces": "In all color spaces",
+  "colors.space_hex": "Hexadecimal",
+  "colors.picker_hue": "Hue",
+  "colors.picker_saturation": "Saturation",
+  "colors.picker_value": "Brightness",
+  "colors.space_rgb": "RGB (red, green, blue)",
+  "colors.space_hsv": "HSV (hue, saturation, value)",
+  "colors.space_hsl": "HSL (hue, saturation, lightness)",
+  "colors.space_hsi": "HSI (hue, saturation, intensity)",
+  "colors.space_cmyk": "CMYK (cyan, magenta, yellow, black)",
+  "colors.space_cmy": "CMY (cyan, magenta, yellow)",
+  "colors.space_yuv": "YUV (luminance, blue, red)",
+  "colors.space_ypbpr": "YPbPr (luminance, blue, red)",
+  "colors.space_ycbcr": "YCbCr (luminance, blue, red)",
+  "colors.space_yiq": "YIQ (luminance, cyan–orange, magenta–green)"
+}
