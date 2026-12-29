@@ -29,12 +29,7 @@ final class CoordinateValue {
     final parsed = parseCoordinate(format, text.trim(), options);
     return parsed != null
         ? Ok(parsed)
-        : Err(
-            AppException(
-              'error_coordinate_invalid',
-              fields: {'field': fieldId},
-            ),
-          );
+        : Err(AppException(format.errorKey, fields: {'field': fieldId}));
   }
 }
 
@@ -69,7 +64,8 @@ typedef RecognizedCoordinate = ({
 
 /// Formate, die [text] lesen können, in der Reihenfolge von [formats]
 /// (EXT-012, COMP-004). Von den Gradschreibweisen zählt nur der erste Treffer:
-/// Sie überschneiden sich, `52 12 20 12` sind Grad und Minuten.
+/// Sie überschneiden sich, `52 12 20 12` sind Grad und Minuten. Treffer
+/// außerhalb des Gebiets eines Formats zählen nur, wenn es keine anderen gibt.
 List<RecognizedCoordinate> recognizeCoordinates(
   List<CoordinateFormatInfo> formats,
   String text,
@@ -78,11 +74,15 @@ List<RecognizedCoordinate> recognizeCoordinates(
   var degrees = false;
   for (final format in formats) {
     final prefix = format.parseMode == CoordinateParseMode.prefix;
-    if (prefix && degrees) continue;
+    if ((prefix && degrees) || !format.mayRead(text)) continue;
     final coordinate = format.parse(text, format.options(), whole: !prefix);
     if (coordinate == null) continue;
     degrees |= prefix;
     found.add((format: format, coordinate: coordinate));
   }
-  return found;
+  final likely = [
+    for (final hit in found)
+      if (hit.format.covers(hit.coordinate)) hit,
+  ];
+  return likely.isEmpty ? found : likely;
 }

@@ -62,6 +62,20 @@ final class CoordinateFormatInfo {
   /// Erlaubte Untertypen (z. B. GK 1 bis GK 5); leer = keine.
   final List<CoordinateSubtype> subtypes;
 
+  /// Untertyp, wenn keiner gewählt ist; `null` = der erste.
+  final String? defaultSubtype;
+
+  /// Meldung, wenn sich ein Text nicht lesen lässt. Formate mit Prüfsumme oder
+  /// engem Gebiet sagen damit, woran es liegen kann.
+  final String errorKey;
+
+  /// Liest zwei beliebige Zahlen als Koordinate, etwa Rechts- und Hochwert.
+  final bool bareNumbers;
+
+  /// Wo das Format benutzt wird; `null` = überall. Zählt nur beim Erkennen:
+  /// Zahlen, die einen Ort außerhalb ergeben, sind wohl anders gemeint.
+  final CoordinateArea? area;
+
   /// Wie der Text erkannt wird (ganze Eingabe oder Präfix).
   final CoordinateParseMode parseMode;
 
@@ -75,22 +89,57 @@ final class CoordinateFormatInfo {
     this.format, {
     this.parts = const [],
     this.subtypes = const [],
+    this.defaultSubtype,
+    this.errorKey = 'error_coordinate_invalid',
+    this.bareNumbers = false,
+    this.area,
     this.parseMode = CoordinateParseMode.whole,
   });
 
-  /// Optionen mit dem ersten Untertyp, wenn [subtype] fehlt.
+  /// Optionen mit dem üblichen Untertyp, wenn [subtype] fehlt.
   CoordinateOptions options([String? subtype]) => CoordinateOptions(
-    subtype: subtype ?? (subtypes.isEmpty ? null : subtypes.first.key),
+    subtype: subtype ?? defaultSubtype ?? subtypes.firstOrNull?.key,
   );
 
   /// Die Werte der Teilfelder für [coordinate], in der Reihenfolge von
-  /// [parts]. Sie stecken alle im formatierten Text; Zeichen wie `°` und
-  /// Beschriftungen wie `R:` gehören nicht dazu.
-  List<String> partValues(Coordinate coordinate, CoordinateOptions options) =>
-      coordinateTokens(format(coordinate, options))
-          .where((token) => !token.endsWith(':'))
-          .toList();
+  /// [parts]. Sie stehen im formatierten Text vorn; Zeichen wie `°` und
+  /// Beschriftungen wie `R:` gehören nicht dazu. Ein Format ohne Teilfelder
+  /// liefert alles.
+  List<String> partValues(Coordinate coordinate, CoordinateOptions options) {
+    final values = coordinateTokens(format(coordinate, options))
+        .where((token) => !token.endsWith(':'));
+    return parts.isEmpty ? values.toList() : values.take(parts.length).toList();
+  }
+
+  /// Ob [text] ohne gewähltes Format hierher gehören kann. Eine Ziffer muss
+  /// vorkommen, sonst wäre fast jedes Wort ein Bosch-Code.
+  bool mayRead(String text) => _digit.hasMatch(text);
+
+  /// Ob [coordinate] im Gebiet des Formats liegt.
+  bool covers(Coordinate coordinate) => switch (area) {
+    null => true,
+    final a =>
+      coordinate.latitude >= a.south &&
+          coordinate.latitude <= a.north &&
+          coordinate.longitude >= a.west &&
+          coordinate.longitude <= a.east,
+  };
+
+  /// Ob [text] nur aus Zahlen besteht, obwohl jedes Zahlenpaar passt. Dann sagt
+  /// ein Treffer allein noch nichts.
+  bool isGuess(String text) => bareNumbers && !_letter.hasMatch(text);
 }
+
+final _digit = RegExp(r'\d');
+final _letter = RegExp('[A-Za-z]');
+
+/// Rechteck in Grad, in dem ein Format benutzt wird.
+typedef CoordinateArea = ({
+  double south,
+  double north,
+  double west,
+  double east,
+});
 
 /// Zerlegt einen Koordinatentext an Leerraum und Gradzeichen.
 List<String> coordinateTokens(String input) => input

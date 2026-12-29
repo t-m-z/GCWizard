@@ -18,16 +18,21 @@ Result<List<Coordinate>> readCoordinates(List<CoordinateValue> values) {
 }
 
 /// Erkennt das Format von [text]. Anders als beim Einfügen muss alles zur
-/// Koordinate gehören, damit eine zweite nicht unbemerkt wegfällt.
+/// Koordinate gehören, damit eine zweite nicht unbemerkt wegfällt. Ein Ort
+/// außerhalb des Gebiets seines Formats zählt nur, wenn sonst nichts passt.
 Coordinate? readCoordinateText(
   String text,
   List<CoordinateFormatInfo> formats,
 ) {
+  Coordinate? outside;
   for (final format in formats) {
+    if (!format.mayRead(text)) continue;
     final found = format.parse(text.trim(), format.options(), whole: true);
-    if (found != null) return found;
+    if (found == null) continue;
+    if (format.covers(found)) return found;
+    outside ??= found;
   }
-  return null;
+  return outside;
 }
 
 /// Eine Koordinate je Zeile, das Format erkennt jede Zeile für sich. Leere

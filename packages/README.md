@@ -253,16 +253,22 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   vereinfacht“ wählbar (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Bezugssysteme:** Bei S42/83 (1995), IRL 1965 und ED50 hatten Drehwinkel der alten App ein falsches Vorzeichen oder
   stammten aus einer anderen Zeile. Maßgeblich ist die EPSG-Datenbank. Die Ergebnisse ändern sich um rund 18, 69 und 37 m.
-  Bei Gauß-Krüger waren die Namen vertauscht: GK 1 ist DHDN 1995, GK 2 ist DHDN 2001 (Vorschlag von Claude, gilt mit dem
-  Merge).
+  Bei Gauß-Krüger waren die Namen vertauscht: GK 1 ist DHDN 1995, GK 2 ist DHDN 2001 (von Thomas (TMZ) am 29.12.2026
+  gemergt).
 - **Formeln:** `e^2+1` ist (e^2)+1, die alte App rechnete e^3. `arcsindeg`, `arccosdeg` und `arctandeg` liefern Grad, die
-  alte App rechnete stattdessen die Eingabe um. `2^3!` bleibt wie in der alten App (2^3)! (Vorschlag von Claude, gilt mit
-  dem Merge).
+  alte App rechnete stattdessen die Eingabe um. `2^3!` bleibt wie in der alten App (2^3)! (von Thomas (TMZ) am
+  29.12.2026 gemergt).
 - **Variable Koordinate:** Kombinationen, die keine gültige Koordinate ergeben (etwa 75 Minuten), fallen weg. Die alte App
-  deutete sie um und zeigte Punkte an ganz anderen Orten (Vorschlag von Claude, gilt mit dem Merge).
+  deutete sie um und zeigte Punkte an ganz anderen Orten (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Koordinatenformate:** XYZ liefert auch westlich von Greenwich die richtige Länge, Lambert 72 benutzt das belgische
+  Bezugssystem (vorher rund 220 m daneben), und der Makaney-Code rundet wie der Standard, statt abzuschneiden. MGRS geht
+  auch am Ostrand der Zonen 3, 6, 9 usw. Unlesbare Zeichen, Orte außerhalb der Erde und falsche Prüfziffern werden
+  abgelehnt. Außerhalb Frankreichs zeigt DFCI einen Strich (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **Reverse Wherigo (day1976):** Die letzte Stelle von Breite und Länge wiederholt die vorletzte. So machen es beide Apps
+  und die Beispiele in den Tests, der Ort weicht dadurch bis zu 40 m ab. Es fehlt ein echter Code zum Vergleich.
 - **ED50:** Für die Verschiebung (−102, −102, −129) gibt es in der EPSG-Datenbank keinen Eintrag mit genau diesen Werten.
   Mit den berichtigten Drehwinkeln liegt das Ergebnis 1 bis 6 m neben EPSG 1133, vorher 13 bis 18 m.
 - **Tastaturen Dvorak Typ I und Ristome:** Für beide fehlt eine Quelle mit allen Tasten. Bei Typ I ist die unterste Reihe
