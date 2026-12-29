@@ -37,7 +37,9 @@ BoolText? breakHash(String input, String? searchMask, Map<String, String>? subst
   }
 
   input = input.toLowerCase();
-  var expander = VariableStringExpander(searchMask, substitutions, onAfterExpandedText: (expandedText) {
+  if (substitutions.values.any((value) => !VARIABLESTRING.hasMatch(value))) return BoolText('', false);
+
+  String? checkText(String expandedText) {
     var withoutBrackets = expandedText.replaceAll(RegExp(r'[\[\]]'), '');
     var hashValue = hashFunction(withoutBrackets).toLowerCase();
 
@@ -46,7 +48,19 @@ BoolText? breakHash(String input, String? searchMask, Map<String, String>? subst
     } else {
       return null;
     }
-  }, breakCondition: VariableStringExpanderBreakCondition.BREAK_ON_FIRST_FOUND, sendAsyncPort: sendAsyncPort);
+  }
+
+  if (substitutions.isEmpty) {
+    // nothing to expand, only the search mask itself can match
+    var text = checkText(searchMask);
+    return BoolText(text ?? '', text != null);
+  }
+
+  var expander = VariableStringExpander(searchMask, substitutions,
+      onAfterExpandedText: checkText,
+      breakCondition: VariableStringExpanderBreakCondition.BREAK_ON_FIRST_FOUND,
+      keepCase: true,
+      sendAsyncPort: sendAsyncPort);
 
   var results = expander.run();
 

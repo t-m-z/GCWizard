@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /*
  * Port from https://github.com/Krevo/WherigoTools/blob/master/readustring.php
  * Port from Dennis Treysa
@@ -52,7 +54,13 @@ String luaStringToString(String pString) {
 }
 
 String readustring(String input, String dtable) {
-  return _udecrypt(luaStringToString(input), luaStringToString(dtable));
+  return decodeUtf8Characters(_udecrypt(luaStringToString(input), luaStringToString(dtable)));
+}
+
+/// Joins bytes that belong to one UTF-8 character: 'Ã¤' (from '\195\164') gets 'ä'
+String decodeUtf8Characters(String text) {
+  return text.replaceAllMapped(RegExp('[\u00C2-\u00DF][\u0080-\u00BF]|[\u00E0-\u00EF][\u0080-\u00BF]{2}|[\u00F0-\u00F4][\u0080-\u00BF]{3}'),
+      (match) => utf8.decode(match.group(0)!.codeUnits, allowMalformed: true));
 }
 
 /*

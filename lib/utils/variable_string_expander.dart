@@ -5,7 +5,7 @@ import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_param
 import 'package:gc_wizard/utils/complex_return_types.dart';
 
 final RegExp VARIABLESTRING =
-RegExp(r'^\s*\d+\s*(\s*\-\s*\d+\s*(\s*#\s*\d+\s*)?)?(\s*,\s*\d+\s*(\s*\-\s*\d+\s*(\s*#\s*\d+\s*)?)?)*$');
+RegExp(r'^\s*\d+\s*(\s*\-\s*\d+\s*(\s*#\s*0*[1-9]\d*\s*)?)?(\s*,\s*\d+\s*(\s*\-\s*\d+\s*(\s*#\s*0*[1-9]\d*\s*)?)?)*$');
 
 enum VariableStringExpanderBreakCondition { RUN_ALL, BREAK_ON_FIRST_FOUND }
 
@@ -60,17 +60,21 @@ class VariableStringExpander {
 
   VariableStringExpanderBreakCondition breakCondition;
   bool orderAndUnique;
+  // if false, the variable groups are converted to upper case
+  bool keepCase;
 
   VariableStringExpander(this._input, this._substitutions,
       {this.onAfterExpandedText,
         this.breakCondition = VariableStringExpanderBreakCondition.RUN_ALL,
         this.orderAndUnique = true,
+        this.keepCase = false,
         this.sendAsyncPort}) {
     onAfterExpandedText ??= (e) => e;
   }
 
   final List<List<String>> _expandedVariableGroups = [];
   final List<String> _substitutionKeys = [];
+  final List<RegExp> _substitutionPatterns = [];
 
   List<String> _variableGroups = [];
   int _countVariableGroups = -1;
@@ -216,8 +220,8 @@ class VariableStringExpander {
       _variableGroup = _variableGroups[_variableGroupIndex];
 
       for (_variableValueIndex = 0; _variableValueIndex < _variableValueIndexes.length; _variableValueIndex++) {
-        _variableGroup = _variableGroup.toUpperCase().replaceAll(
-          _substitutionKeys[_variableValueIndex],
+        _variableGroup = (keepCase ? _variableGroup : _variableGroup.toUpperCase()).replaceAll(
+          keepCase ? _substitutionPatterns[_variableValueIndex] : _substitutionKeys[_variableValueIndex],
           _expandedVariableGroups[_variableValueIndex][_variableValueIndexes[_variableValueIndex]],
         );
       }
@@ -240,6 +244,7 @@ class VariableStringExpander {
       }
 
       _substitutionKeys.add(substitution.key.toUpperCase());
+      _substitutionPatterns.add(RegExp(RegExp.escape(substitution.key), caseSensitive: false));
       var group = _expandVariableGroup(substitution.value);
 
       if (group.isNotEmpty) {

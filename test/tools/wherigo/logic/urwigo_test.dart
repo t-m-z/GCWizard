@@ -47,4 +47,14 @@ void main() {
       });
     }
   });
+
+  test('Wherigo.Urwigo: umlauts are not obfuscated', () {
+    var dtable = String.fromCharCodes([for (var i = 0; i < 127; i++) (i * 5 + 3) % 127])
+        .replaceAll('\\', r'\\')
+        .replaceAll('"', r'\"');
+    var obfuscated = obfuscateUrwigoText('Käse €', dtable);
+    expect(obfuscated, contains(r'\195\164'));
+    expect(deobfuscateUrwigoText(obfuscated, dtable), 'Käse €');
+    expect(deobfuscateUrwigoText(obfuscated.replaceAll(r'\195\164', 'ä'), dtable), 'Käse €');
+  });
 }
