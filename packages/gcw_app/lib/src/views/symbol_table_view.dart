@@ -58,9 +58,16 @@ class _SymbolTableViewState extends State<SymbolTableView> {
     _ => null,
   };
 
-  /// Das Textfeld, in das die Symbole schreiben (das erste).
-  FieldSpec? get _textField =>
-      widget.body.fields.where((f) => f.kind is TextFieldKind).firstOrNull;
+  /// Das Textfeld, in das die Symbole schreiben (das erste der Richtung).
+  FieldSpec? get _textField => widget.body.fields
+      .where((f) => f.kind is TextFieldKind && f.activeIn(widget.form.mode))
+      .firstOrNull;
+
+  /// Steht hier ein Text, gehören die Symbole zu ihm statt zum Textfeld.
+  String? get _symbolText => switch (widget.entry.tool) {
+    final HasSymbolText tool => tool.symbolText(widget.form.values()),
+    _ => null,
+  };
 
   @override
   void initState() {
@@ -176,7 +183,9 @@ class _SymbolTableViewState extends State<SymbolTableView> {
   /// Bild-Tabelle: Knöpfe und Symbolfolge stehen über dem Raster, damit sie
   /// auch bei Hunderten Symbolen neben dem Textfeld sichtbar bleiben.
   Widget _imageCard(BuildContext context, SymbolTable table, String text) {
-    final field = _textField;
+    final other = _symbolText;
+    final field = other == null ? _textField : null;
+    final shown = other ?? text;
     return Card(
       key: const ValueKey('symbols.view'),
       child: Padding(
@@ -184,30 +193,33 @@ class _SymbolTableViewState extends State<SymbolTableView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            const SizedBox(width: double.infinity),
             if (field != null)
               SymbolTextActions(
                 controller: widget.form.textController(field.id),
                 locale: widget.locale,
               ),
-            if (text.isNotEmpty) ...[
+            if (shown.isNotEmpty) ...[
               Text(
                 tr(widget.locale, 'symbols_encoded'),
                 style: Theme.of(context).textTheme.labelLarge,
               ),
-              _sheet(context, table, text) ??
+              _sheet(context, table, shown) ??
                   SymbolSequence(
                     key: const ValueKey('symbols.sequence'),
                     table: table,
-                    text: text,
+                    text: shown,
                   ),
             ],
-            const SizedBox(height: GcwMetrics.space12),
-            Text(
-              tr(widget.locale, 'symbols_table'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: GcwMetrics.space8),
-            SymbolGrid(table: table, onTap: _append),
+            if (other == null) ...[
+              const SizedBox(height: GcwMetrics.space12),
+              Text(
+                tr(widget.locale, 'symbols_table'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: GcwMetrics.space8),
+              SymbolGrid(table: table, onTap: _append),
+            ],
           ],
         ),
       ),

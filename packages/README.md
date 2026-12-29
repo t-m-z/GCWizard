@@ -279,19 +279,28 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Telegrafen mit Codebuch:** Man tippt Zeichen an oder schreibt ihren Code, etwa `013` oder `A5.3B7C4.3`. Verschlüsselt
   wird wie in der alten App Buchstabe für Buchstabe, bei Ohlsen in ganzen Sätzen. Codes ohne Bedeutung werden □. Die Sätze
-  der Museumsfassung von Edelcrantz stehen auf Englisch, weil Ergebnisse nicht übersetzt werden (Vorschlag von Claude,
-  gilt mit dem Merge).
+  der Museumsfassung von Edelcrantz stehen auf Englisch, weil Ergebnisse nicht übersetzt werden (von Thomas
+  (TMZ) am 29.12.2026 gemergt).
 - **Foy-Breguet:** Elf Buchstaben der alten App stimmten nicht mit den Bildern der Symboltabelle überein, sieben Paare
   waren nicht zu unterscheiden. Es gelten die Bilder, damit bleiben zwei Paare. Die Tafel steht nur noch in diesem Tool,
-  nicht zusätzlich bei Chappe (Vorschlag von Claude, gilt mit dem Merge).
+  nicht zusätzlich bei Chappe (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Edelcrantz, 1808 und Museum:** 004, 005 und 006 sind 4, 5 und 6; vorher stand dort 3, 4 und 5, und die 6 fehlte. 1808
   sind 765 und 774 ä und ö statt å und o. Beides ist aus der Reihenfolge erschlossen. Hat ein Code mehrere Lesarten,
-  gilt die erste (`b` vor `bb`), die Tabelle zeigt alle (Vorschlag von Claude, gilt mit dem Merge).
+  gilt die erste (`b` vor `bb`), die Tabelle zeigt alle (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Preußischer Telegraf:** Zwei Codes waren verschrieben: `4.14.10` und `4.24.20`. Meldungen mit Stationsnummer gehen auch
-  mit angetippten Zeichen (Vorschlag von Claude, gilt mit dem Merge).
+  mit angetippten Zeichen (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Predator:** `q`, `r` und `V` folgen den Bildern der Symboltabelle. In der alten App waren je ein oder zwei Striche
+  falsch, und `V` war nicht von `R` zu unterscheiden (Vorschlag von Claude, gilt mit dem Merge).
+- **Maya-Kalender:** Die Lange Zählung steht wie in der Kalenderumrechnung ohne führende Nullen da, der Beginn als
+  `0.0.0.0.0` statt `13.0.0.0.0`. Die Korrelation ist ein Feld des Tools statt einer Einstellung (Vorschlag von Claude,
+  gilt mit dem Merge).
+- **Zamonische Zahlen:** Eine 8 oder 9 zwischen den Oktalziffern ist ein Fehler; die alte App ließ sie weg und rechnete
+  mit dem Rest (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
+- **Predator:** `d` und `B`, `s` und `y` sowie `t` und `C` teilen sich je ein Zeichen, auch in der Symboltabelle. Ob das
+  am Film oder an der Tabelle liegt, ist offen.
 - **Symboltabelle Preußischer Telegraf:** Die Buchstaben sind gegenüber dem Tool gespiegelt, die Ziffern nicht. Das Tool
   folgt der üblichen Zählung (rechts 1 bis 3, links 4 bis 6). Vermutlich zeigen die Bilder die Rückseite des Mastes.
 - **Symboltabelle Chappe (Buchstaben):** Beim K fehlt der untere Flügel, darum gleicht es der 4.

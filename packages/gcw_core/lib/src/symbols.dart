@@ -69,6 +69,13 @@ abstract interface class HasSymbolHooks {
   SymbolTableHooks get symbolHooks;
 }
 
+/// Ein Tool, dessen Symbole zu etwas anderem gehören als dem Text im Feld.
+abstract interface class HasSymbolText {
+  /// Der Text, dessen Symbole zu sehen sind; `null`: der Text im Feld, und die
+  /// Symbole lassen sich antippen. [values] sind die Rohwerte des Formulars.
+  String? symbolText(Map<String, Object?> values);
+}
+
 /// Liest eine Tabelle aus JSON (`[{"code":…, "name":…}]`). Kaputte Einträge
 /// fehlen; kaputtes JSON wirft `FormatException` (der Aufrufer entscheidet).
 List<SymbolEntry> parseSymbolTable(String json) {

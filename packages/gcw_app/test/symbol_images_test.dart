@@ -67,6 +67,26 @@ void main() {
     expect(_images(tester), 2);
   });
 
+  testWidgets('Zamonische Zahlen: Symbole der Oktalzahl', (tester) async {
+    await pumpTool(
+      tester,
+      'zamoniannumbers',
+      services: inMemoryServices(assets: _assets('zamonian')),
+      size: const Size(500, 1400),
+    );
+    await enter(tester, 'number', '8');
+    await tester.pumpAndSettle();
+    expect(_images(tester), 2);
+    expect(find.byType(SymbolGrid), findsNothing);
+    // Beim Entschlüsseln tippt man die Symbole an.
+    await tester.tap(find.text('Decode'));
+    await tester.pumpAndSettle();
+    await _tap(tester, 'symbols.tile.1.png');
+    await _tap(tester, 'symbols.tile.7.png');
+    expect(_images(tester), 2);
+    expect(find.text('15'), findsOneWidget);
+  });
+
   testWidgets('lange Namen stehen ganz da, auf Deutsch übersetzt', (
     tester,
   ) async {
