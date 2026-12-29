@@ -12,6 +12,15 @@ void main() {
         'expectedOutput' : [[11], [5, 6], [3, 2, 4], [1, 2, 0, 4]],
         'solutionCount': 5
       },
+      // given bricks of the last row stay unchanged, no duplicates
+      {'input' : [[13], [null, null], [8, null, null]],
+        'expectedOutput' : [[13], [8, 5], [8, 0, 5]],
+        'solutionCount': 3
+      },
+      {'input' : [[63], [null, 36], [13, 14, null], [9, 3, null, null]],
+        'expectedOutput' : null,
+        'solutionCount': null
+      },
     ];
 
     for (var elem in _inputsToExpected) {
