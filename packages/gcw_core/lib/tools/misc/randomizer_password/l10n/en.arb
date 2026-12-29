@@ -1,0 +1,13 @@
+{
+  "tool.randomizer_password": "Password generator",
+  "randomizer_password.keywords": "password passphrase security",
+  "randomizer_password.length": "Length",
+  "randomizer_password.capitals": "A–Z",
+  "randomizer_password.small": "a–z",
+  "randomizer_password.digits": "0–9",
+  "randomizer_password.space": "Space",
+  "randomizer_password.special": "Special characters",
+  "randomizer_password.special_characters": "Which special characters",
+  "randomizer_password.entropy": "Estimated strength in bits",
+  "error_password_characters": "Choose at least one kind of character."
+}

@@ -1,0 +1,11 @@
+{
+  "tool.randomizer_coords": "Random coordinates",
+  "randomizer_coords.keywords": "coordinate location point",
+  "randomizer_coords.area": "Area",
+  "randomizer_coords.bounds": "Between two corners",
+  "randomizer_coords.circle": "Within a circle",
+  "randomizer_coords.first": "North-west corner or center",
+  "randomizer_coords.second": "South-east corner (two corners only)",
+  "randomizer_coords.distance": "Radius (circle only)",
+  "randomizer_coords.unit": "Unit of the radius"
+}

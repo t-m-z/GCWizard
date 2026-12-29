@@ -1,0 +1,14 @@
+{
+  "tool.randomizer_lists": "Shuffle and draw from lists",
+  "randomizer_lists.keywords": "order teams names raffle",
+  "randomizer_lists.items": "List (one entry per line)",
+  "randomizer_lists.action": "Action",
+  "randomizer_lists.shuffle": "Shuffle",
+  "randomizer_lists.draw": "Draw entries",
+  "randomizer_lists.groups": "Spread over groups",
+  "randomizer_lists.group_size": "Groups of fixed size",
+  "randomizer_lists.number": "Count or group size",
+  "randomizer_lists.limit": "Limit for groups (0 = none)",
+  "randomizer_lists.group": "Group",
+  "randomizer_lists.members": "Entries"
+}

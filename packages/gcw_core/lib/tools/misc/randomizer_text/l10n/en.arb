@@ -1,0 +1,9 @@
+{
+  "tool.randomizer_text": "Shuffle text",
+  "randomizer_text.keywords": "anagram scramble letters lines",
+  "randomizer_text.text": "Text",
+  "randomizer_text.scope": "Shuffle",
+  "randomizer_text.characters": "All characters",
+  "randomizer_text.lines": "Only lines",
+  "randomizer_text.remove_spaces": "Remove spaces"
+}

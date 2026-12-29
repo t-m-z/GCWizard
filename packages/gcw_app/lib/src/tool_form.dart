@@ -372,6 +372,9 @@ final class ToolForm extends ChangeNotifier {
         return _dateTimeText(field.id, time: time);
       case TextFieldKind():
         return _text[field.id]!.text;
+      case SeedFieldKind(long: true):
+        final text = _text[field.id]!.text.trim();
+        return text.isEmpty ? null : text;
       case IntegerFieldKind() || SeedFieldKind() || DecimalFieldKind():
         final text = _text[field.id]!.text.trim();
         if (text.isEmpty) return null;

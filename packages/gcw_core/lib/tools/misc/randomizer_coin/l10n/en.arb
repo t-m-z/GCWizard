@@ -1,0 +1,9 @@
+{
+  "tool.randomizer_coin": "Coin toss",
+  "randomizer_coin.keywords": "coin flip heads tails",
+  "randomizer_coin.side": "Side",
+  "randomizer_coin.tosses": "Single tosses",
+  "randomizer_coin.heads": "Heads",
+  "randomizer_coin.tails": "Tails",
+  "randomizer_coin.edge": "Edge"
+}

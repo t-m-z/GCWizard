@@ -59,6 +59,16 @@ final class SeededRandom {
     }
   }
 
+  /// Gleichverteilt von 0 bis unter 1, mit 53 Bit wie `Random.nextDouble`.
+  double nextDouble() =>
+      ((next32() >> 5) * 0x4000000 + (next32() >> 6)) / 0x20000000000000;
+
+  /// Dieselben Elemente in zufälliger Reihenfolge.
+  List<T> shuffle<T>(List<T> list) => [
+    for (final index in draw(list.length, list.length, repeat: false))
+      list[index],
+  ];
+
   /// [count] Zahlen von 0 bis [max] - 1. Ohne [repeat] ist jede höchstens
   /// einmal dabei, darum können es weniger sein.
   List<int> draw(int count, int max, {required bool repeat}) {

@@ -138,15 +138,15 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     locale: c.locale,
     errorText: c.errorText,
   ),
-  SeedFieldKind() => GcwSeedField(
+  SeedFieldKind(:final long) => GcwSeedField(
     input: _textInput(
       c,
-      type: GcwInputType.decimal,
+      type: long ? GcwInputType.text : GcwInputType.decimal,
       helper: c.text('seed.helper'),
     ),
     controller: c.form.textController(c.field.id),
     locale: c.locale,
-    newSeed: c.newSeed,
+    newSeed: long ? () => longSeed(c.newSeed) : () => '${c.newSeed()}',
   ),
   FileFieldKind() => GcwFileField(
     field: c.field,

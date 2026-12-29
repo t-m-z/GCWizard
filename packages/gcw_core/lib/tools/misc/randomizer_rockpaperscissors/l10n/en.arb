@@ -1,0 +1,17 @@
+{
+  "tool.randomizer_rockpaperscissors": "Rock, paper, scissors",
+  "randomizer_rockpaperscissors.keywords": "roshambo",
+  "randomizer_rockpaperscissors.version": "Version",
+  "randomizer_rockpaperscissors.original": "Original",
+  "randomizer_rockpaperscissors.with_spock": "With lizard and Spock",
+  "randomizer_rockpaperscissors.left": "Left",
+  "randomizer_rockpaperscissors.right": "Right",
+  "randomizer_rockpaperscissors.winner": "Winner",
+  "randomizer_rockpaperscissors.draw": "Draw",
+  "randomizer_rockpaperscissors.games": "Single rounds",
+  "randomizer_rockpaperscissors.rock": "Rock",
+  "randomizer_rockpaperscissors.paper": "Paper",
+  "randomizer_rockpaperscissors.scissors": "Scissors",
+  "randomizer_rockpaperscissors.lizard": "Lizard",
+  "randomizer_rockpaperscissors.spock": "Spock"
+}

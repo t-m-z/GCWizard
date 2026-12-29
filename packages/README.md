@@ -225,8 +225,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Napoleon-Punkte:** Der erste gehört immer zu den Dreiecken außen auf den Seiten, der zweite zu denen innen. In der
   alten App hing das davon ab, in welcher Reihenfolge die Ecken eingegeben wurden Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Dämmerung:** Sie gilt für die Nacht vor und nach dem Höchststand der Sonne am gewählten Tag. Wird es nicht dunkel genug,
-  steht dort ein Strich. Die alte App nannte dann die Uhrzeit der nächsten passenden Nacht, auch Wochen später
-  (Vorschlag von Claude, gilt mit dem Merge).
+  steht dort ein Strich. Die alte App nannte dann die Uhrzeit der nächsten passenden Nacht, auch Wochen später.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Zufallskoordinaten:** Jede gleich große Fläche wird gleich oft getroffen. In der alten App häuften sich die Punkte in der
+  Mitte des Umkreises und nahe den Polen (Vorschlag von Claude, gilt mit dem Merge).
+- **Passwörter:** Ihre Startzahl hat 128 statt 32 Bit, sonst ließen sich alle durchprobieren. Wer die Startzahl kennt, kennt
+  auch das Passwort (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
