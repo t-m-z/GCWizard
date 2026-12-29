@@ -394,5 +394,7 @@
   "byte_cipher.format_decimal": "Decimal (0 to 255)",
   "error_byte_cipher_no_key": "Please enter a key.",
   "error_byte_cipher_text": "The text contains a character that does not fit into one byte. Latin letters and umlauts are possible.",
-  "error_byte_cipher_format": "The input does not match the selected format."
+  "error_byte_cipher_format": "The input does not match the selected format.",
+  "number_signs.number": "Number",
+  "number_signs.digits": "Separate digits"
 }

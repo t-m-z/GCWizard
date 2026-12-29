@@ -1,5 +1,7 @@
-/// Bausteine für die Zeichnungen der Telegrafen.
+/// Bausteine für Zeichnungen aus Segmenten, Armen und Strichen.
 library;
+
+import 'dart:math';
 
 import '../../src/painter_scene.dart';
 
@@ -29,3 +31,34 @@ Outline rectOutline(double x, double y, double width, double height) => [
   (x + width, y + height),
   (x, y + height),
 ];
+
+/// Eine Linie mit der Strichstärke [width].
+Outline strokeOutline(
+  (double, double) from,
+  (double, double) to,
+  double width,
+) {
+  final dx = to.$1 - from.$1, dy = to.$2 - from.$2;
+  final scale = width / 2 / sqrt(dx * dx + dy * dy);
+  final nx = -dy * scale, ny = dx * scale;
+  return [
+    (from.$1 + nx, from.$2 + ny),
+    (to.$1 + nx, to.$2 + ny),
+    (to.$1 - nx, to.$2 - ny),
+    (from.$1 - nx, from.$2 - ny),
+  ];
+}
+
+/// Ein Kreis als Linie mit der Strichstärke [width].
+Outline ringOutline(double x, double y, double radius, double width) {
+  const steps = 60;
+  (double, double) at(double radius, int step) {
+    final angle = 2 * pi * step / steps;
+    return (x + radius * cos(angle), y + radius * sin(angle));
+  }
+
+  return [
+    for (var i = 0; i <= steps; i++) at(radius + width / 2, i),
+    for (var i = steps; i >= 0; i--) at(radius - width / 2, i),
+  ];
+}

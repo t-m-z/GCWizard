@@ -1,0 +1,20 @@
+{
+  "tool.mayacalendar": "Maya Calendar",
+  "mayacalendar.correlation": "Correlation",
+  "mayacalendar.thompson": "Thompson (584283)",
+  "mayacalendar.smiley": "Smiley (482699)",
+  "mayacalendar.weitzel": "Weitzel (774078)",
+  "mayacalendar.days": "Number of days",
+  "mayacalendar.dates": "Dates",
+  "mayacalendar.count": "Count",
+  "mayacalendar.value": "Value",
+  "mayacalendar.long_count": "Long count",
+  "mayacalendar.tzolkin": "Tzolkin",
+  "mayacalendar.haab": "Haab",
+  "mayacalendar.julian_day": "Julian date",
+  "mayacalendar.gregorian": "Gregorian",
+  "mayacalendar.julian": "Julian",
+  "error_mayacalendar_uinal": "The last but one sign counts months of 20 days and goes up to 17, not {value}.",
+  "error_mayacalendar_range": "Dates can only be calculated up to day {max}.",
+  "mayacalendar.keywords": "maya mayan calendar long count haab tzolkin baktun date"
+}
