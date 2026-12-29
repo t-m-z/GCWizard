@@ -78,8 +78,8 @@ List<double> _makaneyToLatLon(String str) {
 }
 
 String _latLonToMakaney(double lat, double lon) {
-  var _lat = _decimalToBase33((lat * 10000).floor());
-  var _lon = _decimalToBase33((lon * 10000).floor());
+  var _lat = _decimalToBase33((lat * 10000).round());
+  var _lon = _decimalToBase33((lon * 10000).round());
 
   if (_lon.startsWith('-')) {
     return _lat + _lon;

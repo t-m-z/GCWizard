@@ -138,13 +138,13 @@ ReverseWherigoWaldmeisterCoordinate _latLonToReverseWIGWaldmeister(LatLng coord)
     _a4 = 4;
     __lat *= -1;
     __lon *= -1;
-  } else if (__lat < 0 && __lon > 0) {
+  } else if (__lat < 0) {
     _a4 = 2;
     __lat *= -1;
-  } else if (__lat > 0 && __lon < 0) {
+  } else if (__lon < 0) {
     _a4 = 3;
     __lon *= -1;
-  } else if (__lat >= 0 && __lon >= 0) {
+  } else {
     _a4 = 1;
   }
 

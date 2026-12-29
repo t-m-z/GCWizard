@@ -47,6 +47,8 @@ LatLng? __makaneyToLatLon(MakaneyCoordinate makaney) {
   if (!regexCheck.hasMatch(_text)) {
     return null;
   }
+  // The alphabet of the Makaney Code has no v
+  if (_text.contains('v')) return null;
 
   var latLon = _makaneyToLatLon(_text);
 

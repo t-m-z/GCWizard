@@ -46,8 +46,7 @@ class MGRSCoordinate extends BaseCoordinate {
 }
 
 String _constructDigraph(int zone, double easting, double northing) {
-  var _letter = ((zone - 1) * 8 + easting).floor();
-  _letter = _letter - 24 * (_letter / 24.0).floor() - 1;
+  var _letter = ((zone - 1) * 8 + easting.floor() - 1) % 24;
 
   var _digraph = digraphLettersEast[_letter];
   _letter = northing.floor();

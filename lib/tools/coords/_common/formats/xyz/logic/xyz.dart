@@ -52,8 +52,7 @@ LatLng _xyzToLatLon(XYZCoordinate xyz, Ellipsoid ells) {
   var r = sqrt(p * p + z * z);
   var m = atan((z / p) * ((1 - ells.f) + (ells.e2 * ells.a) / r));
 
-  var lon = atan(y / x);
-  if (lon < 0) lon = pi + lon;
+  var lon = atan2(y, x);
 
   var lat_top = z * (1 - ells.f) + ells.e2 * ells.a * sin(m) * sin(m) * sin(m);
   var lat_bottom = (1 - ells.f) * (p - ells.e2 * ells.a * cos(m) * cos(m) * cos(m));
