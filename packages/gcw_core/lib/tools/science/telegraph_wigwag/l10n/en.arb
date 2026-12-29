@@ -1,0 +1,13 @@
+{
+  "tool.telegraph_wigwag": "Wigwag",
+  "telegraph_wigwag.input": "Text or codes",
+  "telegraph_wigwag.code": "Code",
+  "telegraph_wigwag.original": "Original, 2 signs",
+  "telegraph_wigwag.general_1860": "General 1860, 3 signs",
+  "telegraph_wigwag.general_1872": "General 1872, 4 signs",
+  "telegraph_wigwag.text": "Text",
+  "telegraph_wigwag.also": "Ambiguous codes",
+  "telegraph_wigwag.digit": "Digit",
+  "telegraph_wigwag.command": "Command",
+  "telegraph_wigwag.keywords": "flag signaling semaphore myer us army telegraph"
+}
