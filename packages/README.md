@@ -182,7 +182,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   hoch und nach Schalttagen montags falsch. Berichtigt, ebenso drei Namen der Hochzeitstage: Mahagoni (stand als
   „Opal“), Zobel („Säbel“) und Veilchen („Violett“). Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Kalenderumrechnung:** Monatsnamen, Wochentage und Excel-Zahl der alten App waren zum Teil falsch; berichtigt. Im
-  Haab-Kalender der Maya heißt der erste Tag eines Monats 0 (0 Pop), die alte App schrieb 5 Uayeb oder 20 Pop
+  Haab-Kalender der Maya heißt der erste Tag eines Monats 0 (0 Pop), die alte App schrieb 5 Uayeb oder 20 Pop.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Wigwag und Buchstabiertafeln:** Einzelne Codes, Buchstaben und Wörter der alten App waren falsch; berichtigt
   (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
@@ -197,6 +199,9 @@ Noch zu prüfen:
   Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
 - **Beatnik:** Rücksprünge zählen beide Apps ab dem Befehl. Ein Beispiel auf esolangs.org („Infinite loop“) geht nur auf,
   wenn man ab der Zahl dahinter zählt, andere Beispiele gehen mit der jetzigen Zählung auf.
+- **Wigwag:** Die alte App datiert den Code mit zwei Zeichen auf 1856 und den mit drei Zeichen auf 1860. Wikipedia nennt
+  den ersten „General Service Code“ von 1864 und einen Code mit drei Zeichen von 1872.
+- **Französische Buchstabiertafeln:** In den Tafeln für Belgien, die Schweiz und Québec fehlen die Wörter für V und Y.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 

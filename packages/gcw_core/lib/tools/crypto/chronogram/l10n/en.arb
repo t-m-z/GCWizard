@@ -1,0 +1,10 @@
+{
+  "tool.chronogram": "Chronogram",
+  "chronogram.input": "Text",
+  "chronogram.ju_to_iv": "Read J, U as I, V",
+  "chronogram.y_to_ii": "Read Y as II",
+  "chronogram.w_to_vv": "Read W as VV",
+  "chronogram.sum": "Sum",
+  "chronogram.letters": "Letters found",
+  "chronogram.keywords": "roman numerals year inscription"
+}

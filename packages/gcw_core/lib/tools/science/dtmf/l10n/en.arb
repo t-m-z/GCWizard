@@ -1,0 +1,5 @@
+{
+  "tool.dtmf": "DTMF",
+  "dtmf.input": "Keys or frequencies",
+  "dtmf.keywords": "dual tone multi frequency telephone dialing"
+}
