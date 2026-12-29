@@ -330,6 +330,7 @@ void main() {
       ['binary'],
       ['scenes'],
       ['coordinate'],
+      ['coordinates'],
       ['map'],
     ]);
   });

@@ -1,0 +1,11 @@
+{
+  "tool.coords_segmentline": "Segment line",
+  "coords_segmentline.start": "Start point",
+  "coords_segmentline.end": "End point",
+  "coords_segmentline.segments": "Number of segments",
+  "coords_segmentline.unit": "Unit of length",
+  "coords_segmentline.length": "Segment length",
+  "coords_segmentline.dividers": "Dividing points",
+  "coords_segmentline.divider": "Dividing point",
+  "coords_segmentline.keywords": "divide line sections"
+}

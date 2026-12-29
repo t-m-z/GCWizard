@@ -2,9 +2,9 @@
 /// (Loxodrome) und Richtungen auf WGS84.
 library;
 
-import '../../../domain/coordinates/fixed_number.dart';
 import '../../../domain/coordinates/course.dart';
 import '../../../domain/coordinates/geodesy.dart';
+import '../../../domain/coordinates/output.dart';
 import '../../../src/fields.dart';
 import '../../../src/map_scene.dart';
 import '../../../src/output.dart';
@@ -43,23 +43,20 @@ final class DistanceBearingTool extends CalcTool<DistanceBearingModel> {
       case Err(:final error):
         return Err(error);
     }
-    final unit = ctx.catalogs.unitCategories
-        .firstWhere((c) => c.key == 'length')
-        .unitByKey(model.unit);
     final result = model.course.distanceBearingOf(a, b, Ellipsoid.wgs84);
     return Ok(
       SectionsOutput([
         (
           labelKey: 'distance_bearing.distance',
-          output: _number(result.distance / unit.factor, ' ${unit.symbol}'),
+          output: lengthOutput(result.distance, model.unit, ctx),
         ),
         (
           labelKey: 'distance_bearing.bearing_ab',
-          output: _number(result.bearingAToB, '°'),
+          output: fixedOutput(result.bearingAToB, '°'),
         ),
         (
           labelKey: 'distance_bearing.bearing_ba',
-          output: _number(result.bearingBToA, '°'),
+          output: fixedOutput(result.bearingBToA, '°'),
         ),
         (
           labelKey: 'result.map',
@@ -76,13 +73,6 @@ final class DistanceBearingTool extends CalcTool<DistanceBearingModel> {
       ]),
     );
   }
-
-  /// Wie in der alten App: acht Stellen zum Kopieren, vier mit Einheit in der
-  /// Anzeige.
-  TextOutput _number(double value, String symbol) => TextOutput(
-    formatFixed(value, integers: 1, min: 1, max: 8),
-    display: '${formatFixed(value, integers: 1, min: 1, max: 4)}$symbol',
-  );
 }
 
 ToolEntry createEntry() => const ToolEntry(DistanceBearingTool());

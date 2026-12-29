@@ -1,0 +1,15 @@
+{
+  "tool.coords_segmentbearings": "Segment bearings",
+  "coords_segmentbearings.start": "Start point",
+  "coords_segmentbearings.bearing_1": "Bearing 1: ° or coordinate",
+  "coords_segmentbearings.bearing_2": "Bearing 2 (clockwise)",
+  "coords_segmentbearings.segments": "Number of segments",
+  "coords_segmentbearings.distance": "Distance",
+  "coords_segmentbearings.unit": "Unit of length",
+  "coords_segmentbearings.angle": "Angle per segment",
+  "coords_segmentbearings.points": "End points of the segments",
+  "coords_segmentbearings.point": "Segment",
+  "coords_segmentbearings.end": "Bearing",
+  "error_segmentbearings_side": "Neither a bearing in degrees nor a coordinate.",
+  "coords_segmentbearings.keywords": "divide angle direction sector"
+}

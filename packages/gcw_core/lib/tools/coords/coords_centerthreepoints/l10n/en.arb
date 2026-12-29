@@ -1,0 +1,10 @@
+{
+  "tool.coords_centerthreepoints": "Center of three coordinates",
+  "coords_centerthreepoints.a": "Coordinate A",
+  "coords_centerthreepoints.b": "Coordinate B",
+  "coords_centerthreepoints.c": "Coordinate C",
+  "coords_centerthreepoints.unit": "Unit of length",
+  "coords_centerthreepoints.center": "Center point",
+  "coords_centerthreepoints.distance": "Distance to the center",
+  "coords_centerthreepoints.keywords": "middle midpoint circumcircle equidistant"
+}

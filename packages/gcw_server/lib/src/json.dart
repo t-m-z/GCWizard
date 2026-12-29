@@ -44,6 +44,9 @@ Map<String, Object?> outputJson(ToolOutput output) => {
     ),
     SceneOutput(:final scenes) => [for (final s in scenes) _sceneJson(s)],
     CoordinateOutput(:final coordinate) => _coordinateJson(coordinate),
+    CoordinateListOutput(:final coordinates) => [
+      for (final c in coordinates) _coordinateJson(c),
+    ],
     MapOutput(:final scene) => _mapJson(scene),
   },
   if (output is CustomOutput) ...{'kind': output.kind, 'data': output.data},
@@ -93,6 +96,7 @@ Map<String, Object?> _mapJson(MapScene scene) => {
     for (final point in scene.points)
       {
         'label': point.labelKey,
+        'number': ?point.number,
         'role': point.role.name,
         ..._coordinateJson(point.coordinate),
       },
@@ -124,6 +128,7 @@ String outputType(ToolOutput output) => switch (output) {
   BinaryOutput() => 'binary',
   SceneOutput() => 'scenes',
   CoordinateOutput() => 'coordinate',
+  CoordinateListOutput() => 'coordinates',
   MapOutput() => 'map',
 };
 
@@ -138,6 +143,7 @@ final List<ToolOutput> outputSamples = [
   BinaryOutput(Uint8List(0), mime: ''),
   const SceneOutput([], name: '', display: ''),
   const CoordinateOutput(Coordinate(0, 0)),
+  const CoordinateListOutput([]),
   const MapOutput(MapScene(points: [])),
 ];
 
@@ -195,7 +201,8 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
       'properties': {
         'width': {'type': 'number'},
         'height': {'type': 'number'},
-        // Vieleck (`points`) oder Kreis (`center`, `radius`).
+        // Vieleck (`points`), Kreis (`center`, `radius`) oder Text (`center`,
+        // `text`, `size`).
         'shapes': {
           'type': 'array',
           'items': {
@@ -208,6 +215,9 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
               'points': _pointsSchema,
               'center': _pointSchema,
               'radius': {'type': 'number'},
+              'text': {'type': 'string'},
+              'size': {'type': 'number'},
+              'turned': {'type': 'boolean'},
             },
           },
         },
@@ -218,6 +228,10 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
     'type': 'object',
     'required': ['latitude', 'longitude'],
     'properties': _coordinateProperties,
+  },
+  CoordinateListOutput() => {
+    'type': 'array',
+    'items': outputValueSchema(const CoordinateOutput(Coordinate(0, 0))),
   },
   MapOutput() => {
     'type': 'object',
@@ -231,6 +245,7 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
           'properties': {
             'label': {'type': 'string'},
             'role': _enumOf(MapPointRole.values),
+            'number': {'type': 'integer'},
             ..._coordinateProperties,
           },
         },

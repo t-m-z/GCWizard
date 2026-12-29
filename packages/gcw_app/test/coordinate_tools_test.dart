@@ -97,6 +97,45 @@ void main() {
       expect(system(), isNot(contains('\n')));
     });
 
+    testWidgets('mehrere Koordinaten als nummerierte Tabelle', (tester) async {
+      final system = mockSystemClipboard(tester);
+      var drawn = <MapMarker>[];
+      await pumpTool(
+        tester,
+        'coords_segmentline',
+        values: {
+          'start': 'N 0 0.0 E 0 0.0',
+          'end': 'N 0 0.0 E 3 0.0',
+          'segments': 3,
+        },
+        services: inMemoryServices(
+          mapSurface: FakeMapSurface(
+            onBuild: (markers, lines) => drawn = markers,
+            onCommand: (_) {},
+          ),
+        ),
+      );
+      await run(tester);
+      expect(find.text('No.'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('result.format.coords_dmm')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('UTM').last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('31 N'), findsNWidgets(2));
+      final copy = find.byKey(const ValueKey('gcw_copy')).at(1);
+      await tester.ensureVisible(copy);
+      await tester.tap(copy);
+      await tester.pumpAndSettle();
+      expect(system()!.split('\n'), hasLength(2));
+
+      final open = find.byKey(const ValueKey('result.map'));
+      await tester.ensureVisible(open);
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(drawn, hasLength(4));
+      expect(find.text('Dividing point 2'), findsWidgets);
+    });
+
     testWidgets('Karte öffnet erst auf Wunsch', (tester) async {
       var drawn = <MapMarker>[];
       var paths = <List<Coordinate>>[];
