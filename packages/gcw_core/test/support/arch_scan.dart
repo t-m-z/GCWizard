@@ -57,6 +57,13 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
+    'gcw_core/lib/domain/hashes/hashes.dart',
+    '2026-12-29',
+    'package:pointycastle berechnet Hashes wie in der alten App (DEP-008: '
+        'reines Dart ist im Kern erlaubt; vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
     'gcw_core/lib/src/qr.dart',
     '2026-12-28',
     'package:qr berechnet QR-Codes (NAV-032; DEP-008: reines Dart ist im Kern '
@@ -415,8 +422,10 @@ List<Violation> composedKeyViolations(String file, String source) {
 }
 
 /// Dotted-Schlüssel-Literale (`'tool.x'`, `'x.y'`, `'error_x'`) einer Datei.
+/// Alte IDs in `ToolAlias` können Punkte enthalten, sind aber keine Schlüssel.
 Set<String> keyLiterals(String source) {
-  final text = stripComments(source);
+  final text = stripComments(source)
+      .replaceAll(RegExp(r"ToolAlias\(\s*'[^']*'"), 'ToolAlias(');
   return {
     for (final m in RegExp(
       r'''['"]([a-z][a-z_0-9]*(?:\.[A-Za-z_0-9]+)+|error_[a-z_0-9]+)['"]''',

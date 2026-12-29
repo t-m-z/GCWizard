@@ -276,6 +276,11 @@ void main() {
       expect(locationOf(tester), '/category/cryptography');
       expect(_key('search'), findsOneWidget); // ab 13 Einträgen (ui:APP-92)
       expect(_key('tool.rotation_rot13'), findsNothing); // steckt in der Gruppe
+      await tester.dragUntilVisible(
+        _key('group.group.letter_codes'),
+        find.byType(CustomScrollView),
+        const Offset(0, -200),
+      );
       await _tap(tester, _key('group.group.letter_codes'));
       expect(locationOf(tester), '/group/letter_codes');
       expect(_key('search'), findsNothing); // unter 13 Einträgen
