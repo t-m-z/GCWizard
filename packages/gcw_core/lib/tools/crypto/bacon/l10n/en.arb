@@ -1,0 +1,12 @@
+{
+  "tool.bacon": "Bacon Cipher",
+  "bacon.input": "Text",
+  "bacon.alphabet": "Alphabet",
+  "bacon.alphabet_original": "24 letters (I=J, U=V)",
+  "bacon.alphabet_full": "26 letters",
+  "bacon.signs": "Signs",
+  "bacon.signs_ab": "A and B",
+  "bacon.signs_01": "0 and 1",
+  "bacon.swapped": "Swap the signs",
+  "bacon.keywords": "francisbacon baconian steganography"
+}

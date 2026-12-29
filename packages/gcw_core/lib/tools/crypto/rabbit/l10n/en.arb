@@ -1,0 +1,5 @@
+{
+  "tool.rabbit": "Rabbit Cipher",
+  "rabbit.input": "Text",
+  "rabbit.keywords": "streamcipher secretrabbit"
+}

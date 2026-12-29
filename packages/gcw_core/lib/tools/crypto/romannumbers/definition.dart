@@ -1,0 +1,17 @@
+/// Römische Zahlen mit und ohne Subtraktionsregel: Metadaten.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const romanNumbersDefinition = ToolDefinition(
+  id: 'romannumbers',
+  aliases: [ToolAlias('RomanNumbers_romannumbers'), ToolAlias('roman')],
+  titleKey: 'tool.romannumbers',
+  category: 'crypto',
+  codec: true,
+  body: FormBody([
+    FieldSpec('input', 'romannumbers.input', TextFieldKind(multiline: true)),
+  ]),
+  keywords: ['romannumbers.keywords'],
+);

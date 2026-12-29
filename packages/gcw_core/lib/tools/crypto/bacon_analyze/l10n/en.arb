@@ -1,0 +1,14 @@
+{
+  "tool.bacon_analyze": "Bacon Cipher: Analyse Text",
+  "bacon_analyze.input": "Text",
+  "bacon_analyze.alphabet": "Alphabet",
+  "bacon_analyze.alphabet_original": "24 letters (I=J, U=V)",
+  "bacon_analyze.alphabet_full": "26 letters",
+  "bacon_analyze.swapped": "Swap A and B",
+  "bacon_analyze.words_case": "First letters, upper or lower case",
+  "bacon_analyze.words_half": "First letters, A–M or N–Z",
+  "bacon_analyze.letters_case": "All letters, upper or lower case",
+  "bacon_analyze.letters_half": "All letters, A–M or N–Z",
+  "bacon_analyze.code": "Its code",
+  "bacon_analyze.keywords": "francisbacon baconian steganography hidden"
+}

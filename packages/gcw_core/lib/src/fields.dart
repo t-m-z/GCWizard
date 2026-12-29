@@ -659,3 +659,50 @@ const timeZones = [
   Choice('utc_p1345', 'time_zone.utc_p1345'),
   Choice('utc_p1400', 'time_zone.utc_p1400'),
 ];
+
+// Gemeinsame Felder der Stromchiffren (RC4, Rabbit).
+
+const byteCipherAuto = 'auto', byteCipherText = 'text';
+
+const _byteFormats = [
+  Choice(byteCipherText, 'byte_cipher.format_text'),
+  Choice('hex', 'byte_cipher.format_hex'),
+  Choice('binary', 'byte_cipher.format_binary'),
+  Choice('decimal', 'byte_cipher.format_decimal'),
+];
+const _byteInputFormats = ChoiceFieldKind([
+  Choice(byteCipherAuto, 'byte_cipher.format_auto'),
+  ..._byteFormats,
+]);
+
+const byteCipherInputFormat = FieldSpec(
+  'input_format',
+  'byte_cipher.input_format',
+  _byteInputFormats,
+  defaultValue: byteCipherAuto,
+);
+const byteCipherKey = FieldSpec('key', 'byte_cipher.key', TextFieldKind());
+const byteCipherKeyFormat = FieldSpec(
+  'key_format',
+  'byte_cipher.key_format',
+  _byteInputFormats,
+  defaultValue: byteCipherAuto,
+);
+const byteCipherIv = FieldSpec(
+  'iv',
+  'byte_cipher.iv',
+  TextFieldKind(),
+  defaultValue: '',
+);
+const byteCipherIvFormat = FieldSpec(
+  'iv_format',
+  'byte_cipher.iv_format',
+  _byteInputFormats,
+  defaultValue: byteCipherAuto,
+);
+const byteCipherOutputFormat = FieldSpec(
+  'output_format',
+  'byte_cipher.output_format',
+  ChoiceFieldKind(_byteFormats),
+  defaultValue: byteCipherText,
+);

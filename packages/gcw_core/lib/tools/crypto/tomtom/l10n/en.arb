@@ -1,0 +1,8 @@
+{
+  "tool.tomtom": "TomTom Code",
+  "tomtom.input": "Text",
+  "tomtom.slash": "Sign for /",
+  "tomtom.backslash": "Sign for \\",
+  "error_stroke_signs": "The signs for the strokes must be different and must not be empty.",
+  "tomtom.keywords": "atomtom strokes slash"
+}

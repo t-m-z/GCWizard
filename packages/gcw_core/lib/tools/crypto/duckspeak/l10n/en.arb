@@ -1,0 +1,9 @@
+{
+  "tool.duckspeak": "Duck Speak",
+  "duckspeak.input": "Text",
+  "duckspeak.version": "Version",
+  "duckspeak.version_text": "Text",
+  "duckspeak.version_digits": "Digits only",
+  "error_duckspeak_char": "“{char}” cannot be written in duck speak. Letters, digits, punctuation and umlauts are possible.",
+  "duckspeak.keywords": "duckish ducklanguage nak gamelanguage"
+}

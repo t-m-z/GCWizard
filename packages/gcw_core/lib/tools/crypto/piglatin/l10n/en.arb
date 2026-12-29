@@ -1,0 +1,5 @@
+{
+  "tool.piglatin": "Pig Latin",
+  "piglatin.input": "Text",
+  "piglatin.keywords": "gamelanguage secretlanguage"
+}

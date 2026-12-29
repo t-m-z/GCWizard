@@ -1,0 +1,5 @@
+{
+  "tool.rc4": "RC4",
+  "rc4.input": "Text",
+  "rc4.keywords": "arc4 arcfour https ssh ssl wep wpa ronscode streamcipher"
+}

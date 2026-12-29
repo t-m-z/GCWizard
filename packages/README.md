@@ -153,8 +153,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   unvollständige Gruppen, Pollux verlor Wortlücken. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Major-System, Pokémon-Code, Schiffe versenken, Navajo:** Das Major-System erkannte auf Englisch und Französisch sh, ch und ph
   nicht und las ß und ch als „sch“. Der Pokémon-Code las manche Wörter falsch. Bei Schiffe versenken hieß Spalte 52 „B@“
-  statt „AZ“. Im Navajo-Wörterbuch stand bei ARE die Übersetzung „BIG“ im Code. In beiden Apps berichtigt (Vorschlag von
-  Claude, gilt mit dem Merge).
+  statt „AZ“. Im Navajo-Wörterbuch stand bei ARE die Übersetzung „BIG“ im Code. In beiden Apps berichtigt, von Thomas (TMZ)
+  am 29.12.2026 gemergt.
+- **Slash & Pipe, Bacon-Chiffre im Text, RC4 und Rabbit:** Bei Slash & Pipe hatten J und P sowie K und Q (je nach Tafel)
+  denselben Code wie ein anderer Buchstabe; richtig sind die Formen der Symboltabellen. Die Bacon-Untersuchung erkannte
+  Codes aus 0 und 1 oder mit Leerzeichen nicht. RC4 und Rabbit lasen Binärzahlen ohne Leerzeichen als eine einzige Zahl.
+  In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
