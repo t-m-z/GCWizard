@@ -114,6 +114,20 @@ void main() {
         [2, 8, 7, 5, 3, 1, 4, 3, 5, 8, 9, 6, 1, 9, 8, 5, 6]],
         'solutionCount': 1
       },
+      { // the given numbers contradict each other
+        'input':
+        [[0],
+        [0, 8, 9],
+        [2, 0, 4, 0, 7],
+        [4, 1, 0, 9, 2, 0, 1],
+        [1, 0, 9, 6, 7, 5, 3, 4, 8],
+        [6, 7, 8, 3, 5, 0, 2, 6, 7, 9, 5],
+        [7, 3, 5, 0, 4, 0, 0, 0, 4, 1, 0, 0, 4],
+        [0, 5, 6, 9, 0, 6, 5, 0, 2, 5, 8, 7, 3, 0, 0],
+        [9, 1, 2, 3, 5, 1, 4, 9, 3, 6, 7, 9, 0, 5, 8, 7, 6]],
+        'expectedOutput': null,
+        'solutionCount': null
+      },
     ];
 
     for (var elem in _inputsToExpected) {

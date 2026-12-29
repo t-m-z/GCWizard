@@ -110,7 +110,7 @@ void _solveGuess(List<List<int?>> pyramid, int brick) {
   var lastLayer = pyramid.length - 1;
   var brickValue = pyramid[lastLayer][brick];
   var startValue = (brickValue != null) ? brickValue : 0;
-  var endValue = (brickValue != null) ? brickValue + 1 : _getMaxValue(pyramid, lastLayer, brick);
+  var endValue = (brickValue != null) ? brickValue : _getMaxValue(pyramid, lastLayer, brick);
 
   for (var currentValue = startValue; currentValue <= (endValue ?? 0); currentValue++) {
     pyramid[lastLayer][brick] = currentValue;

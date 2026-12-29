@@ -77,11 +77,21 @@ List<int> _validNumbers(int row, int column) {
   return numbers;
 }
 
+// The given numbers must not contradict each other
+bool _isValid() {
+  return _cellUnits.entries.every((entry) {
+    var value = _board[entry.key.x][entry.key.y];
+    return value == 0 || entry.value.every((p) => _board[p.x][p.y] != value);
+  });
+}
+
 List<List<List<int>>>? solve(List<List<int>> grid, {int? maxSolutions}) {
   if (maxSolutions != null && maxSolutions > 0) _MAX_SOLUTIONS = maxSolutions;
 
   _board = grid;
   _cellUnits = _buildCellUnitMap();
+
+  if (!_isValid()) return null;
 
   final List<List<List<int>>> results = [];
   _searchAll(grid, results);
