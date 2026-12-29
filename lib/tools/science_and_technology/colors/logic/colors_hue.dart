@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:gc_wizard/tools/science_and_technology/colors/logic/colors.dart';
 import 'package:gc_wizard/tools/science_and_technology/colors/logic/colors_rgb.dart';
-import 'package:gc_wizard/utils/math_utils.dart';
 
 enum _HueType { HSV, HSL, HSI }
 
@@ -193,29 +192,18 @@ class HSI extends GCWBaseColor {
     this.intensity = min(1.0, max(0.0, intensity));
   }
 
-  //TODO: Although every source I found has the same formulas, the precision lacks a little bit; finding a better approach!
-  //source: https://www.vocal.com/video/rgb-and-hsvhsihsl-color-space-conversion/
+  // The hue is the same as for HSV and HSL, so the way back has to be linear, too:
+  // https://en.wikipedia.org/wiki/HSL_and_HSV#HSI_to_RGB
   @override
   RGB toRGB() {
-    var red = 0.0;
-    var green = 0.0;
-    var blue = 0.0;
+    var x = 1.0 - ((hue / 60.0) % 2.0 - 1.0).abs();
+    var chroma = 3.0 * intensity * saturation / (1.0 + x);
+    var minimum = intensity * (1.0 - saturation);
+    var pure = HSV(hue, 1.0, 1.0).toRGB();
 
-    if (hue < 120.0) {
-      blue = intensity * (1.0 - saturation);
-      red = intensity * (1 + (saturation * cos(degreesToRadian(hue)) / cos(degreesToRadian(60.0 - hue))));
-      green = 3.0 * intensity - blue - red;
-    } else if (hue < 240.0) {
-      red = intensity * (1.0 - saturation);
-      green = intensity * (1 + (saturation * cos(degreesToRadian(hue - 120.0)) / cos(degreesToRadian(180.0 - hue))));
-      blue = 3.0 * intensity - red - green;
-    } else if (hue <= 360.0) {
-      green = intensity * (1.0 - saturation);
-      blue = intensity * (1 + (saturation * cos(degreesToRadian(hue - 240.0)) / cos(degreesToRadian(300.0 - hue))));
-      red = 3.0 * intensity - green - blue;
-    }
-
-    return RGB(red * 255.0, green * 255.0, blue * 255.0);
+    double component(double percentage) => (minimum + chroma * percentage) * 255.0;
+    return RGB(
+        component(pure.redPercentage), component(pure.greenPercentage), component(pure.bluePercentage));
   }
 
   static HSI fromRGB(RGB rgb) {

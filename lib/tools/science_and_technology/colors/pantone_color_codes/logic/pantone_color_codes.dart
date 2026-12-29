@@ -25,6 +25,7 @@ class PantoneColorExt extends PantoneColor {
 }
 
 const Map<String, PantoneColorExt> PANTONE_COLOR_CODES_WITH_NAMES = {
+  "Black": PantoneColorExt(colorcode: "#2D2926", name: "common_color_black"),
   "Black 1": PantoneColorExt(colorcode: "#2D2926", name: "common_color_black", suffix: "1"),
   "Black 2": PantoneColorExt(colorcode: "#332F21", name: "common_color_black", suffix: "2"),
   "Black 3": PantoneColorExt(colorcode: "#212721", name: "common_color_black", suffix: "3"),
@@ -35,7 +36,7 @@ const Map<String, PantoneColorExt> PANTONE_COLOR_CODES_WITH_NAMES = {
   "Black 0961": PantoneColorExt(colorcode: "#9E978E", name: "common_color_black", suffix: "0961"),
   "Blue 072": PantoneColorExt(colorcode: "#10069F", name: "common_color_blue", suffix: "072"),
   "Blue 0821": PantoneColorExt(colorcode: "#74D1EA", name: "common_color_blue", suffix: "0821"),
-  "Bright Green": PantoneColorExt(colorcode: "#00B08B", name: "common_color_light_grey"),
+  "Bright Green": PantoneColorExt(colorcode: "#00B08B", name: "common_color_light_green"),
   "Bright Orange": PantoneColorExt(colorcode: "#FF5E00", name: "common_color_light_orange"),
   "Bright Red": PantoneColorExt(colorcode: "#F93822", name: "common_color_light_red"),
   "Cool Gray 1":
@@ -67,7 +68,7 @@ const Map<String, PantoneColorExt> PANTONE_COLOR_CODES_WITH_NAMES = {
   "Medium Blue": PantoneColorExt(colorcode: "#0084CA", name: "common_color_blue", prefix: "pantonecolorcodes_medium"),
   "Medium Purple":
       PantoneColorExt(colorcode: "#4E008E", name: "common_color_purple", prefix: "pantonecolorcodes_medium"),
-  "Medium Yellow ":
+  "Medium Yellow":
       PantoneColorExt(colorcode: "#FFD900", name: "common_color_yellow", prefix: "pantonecolorcodes_medium"),
   "Neutral Black":
       PantoneColorExt(colorcode: "#222223", name: "common_color_black", prefix: "pantonecolorcodes_neutral"),
@@ -106,17 +107,75 @@ const Map<String, PantoneColorExt> PANTONE_COLOR_CODES_WITH_NAMES = {
   "Warm Gray 11":
       PantoneColorExt(colorcode: "#6E6259", name: "common_color_grey", suffix: "11", prefix: "pantonecolorcodes_warm"),
   "Warm Red": PantoneColorExt(colorcode: "#F9423A", name: "common_color_red", prefix: "pantonecolorcodes_warm"),
-  "Yellow": PantoneColorExt(colorcode: "#FEDD00", name: "common_color_yellow", prefix: "pantonecolorcodes_warm"),
+  "Yellow": PantoneColorExt(colorcode: "#FEDD00", name: "common_color_yellow"),
   "Yellow 012": PantoneColorExt(colorcode: "#FFD700", name: "common_color_yellow", suffix: "012"),
   "Yellow 0131": PantoneColorExt(colorcode: "#F2F0A1", name: "common_color_yellow", suffix: "0131"),
 };
 
 const Map<String, PantoneColor> PANTONE_COLOR_CODES_ONLY_NUMBERS = {
+  "100": PantoneColor(colorcode: "#F6EB61", name: "100"),
+  "101": PantoneColor(colorcode: "#F7EA48", name: "101"),
+  "102": PantoneColor(colorcode: "#FCE300", name: "102"),
+  "103": PantoneColor(colorcode: "#C5A900", name: "103"),
+  "104": PantoneColor(colorcode: "#AF9800", name: "104"),
+  "105": PantoneColor(colorcode: "#897A27", name: "105"),
+  "106": PantoneColor(colorcode: "#F9E547", name: "106"),
+  "107": PantoneColor(colorcode: "#FBE122", name: "107"),
+  "108": PantoneColor(colorcode: "#FEDB00", name: "108"),
+  "109": PantoneColor(colorcode: "#FFD100", name: "109"),
+  "110": PantoneColor(colorcode: "#DAAA00", name: "110"),
+  "111": PantoneColor(colorcode: "#AA8A00", name: "111"),
+  "112": PantoneColor(colorcode: "#9C8412", name: "112"),
+  "113": PantoneColor(colorcode: "#FAE053", name: "113"),
+  "114": PantoneColor(colorcode: "#FBDD40", name: "114"),
+  "115": PantoneColor(colorcode: "#FDDA24", name: "115"),
+  "116": PantoneColor(colorcode: "#FFCD00", name: "116"),
+  "117": PantoneColor(colorcode: "#C99700", name: "117"),
+  "118": PantoneColor(colorcode: "#AC8400", name: "118"),
+  "119": PantoneColor(colorcode: "#897322", name: "119"),
+  "120": PantoneColor(colorcode: "#FBDB65", name: "120"),
+  "121": PantoneColor(colorcode: "#FDD757", name: "121"),
+  "122": PantoneColor(colorcode: "#FED141", name: "122"),
+  "123": PantoneColor(colorcode: "#FFC72C", name: "123"),
+  "124": PantoneColor(colorcode: "#EAAA00", name: "124"),
+  "125": PantoneColor(colorcode: "#B58500", name: "125"),
+  "126": PantoneColor(colorcode: "#9A7611", name: "126"),
+  "127": PantoneColor(colorcode: "#F3DD6D", name: "127"),
+  "128": PantoneColor(colorcode: "#F3D54E", name: "128"),
+  "129": PantoneColor(colorcode: "#F3D03E", name: "129"),
+  "130": PantoneColor(colorcode: "#F2A900", name: "130"),
+  "131": PantoneColor(colorcode: "#CC8A00", name: "131"),
+  "132": PantoneColor(colorcode: "#A07400", name: "132"),
+  "133": PantoneColor(colorcode: "#6C571B", name: "133"),
+  "134": PantoneColor(colorcode: "#FDD26E", name: "134"),
+  "135": PantoneColor(colorcode: "#FFC658", name: "135"),
+  "136": PantoneColor(colorcode: "#FFBF3F", name: "136"),
+  "137": PantoneColor(colorcode: "#FFA300", name: "137"),
+  "138": PantoneColor(colorcode: "#DE7C00", name: "138"),
+  "139": PantoneColor(colorcode: "#AF6D04", name: "139"),
+  "140": PantoneColor(colorcode: "#74531C", name: "140"),
+  "141": PantoneColor(colorcode: "#F2C75C", name: "141"),
+  "142": PantoneColor(colorcode: "#F1BE48", name: "142"),
+  "143": PantoneColor(colorcode: "#F1B434", name: "143"),
   "144": PantoneColor(colorcode: "#ED8B00", name: "144"),
   "145": PantoneColor(colorcode: "#CF7F00", name: "145"),
   "146": PantoneColor(colorcode: "#A76D11", name: "146"),
   "147": PantoneColor(colorcode: "#715C2A", name: "147"),
   "148": PantoneColor(colorcode: "#FECB8B", name: "148"),
+  "1205": PantoneColor(colorcode: "#F8E08E", name: "1205"),
+  "1215": PantoneColor(colorcode: "#FBD872", name: "1215"),
+  "1225": PantoneColor(colorcode: "#FFC845", name: "1225"),
+  "1235": PantoneColor(colorcode: "#FFB81C", name: "1235"),
+  "1245": PantoneColor(colorcode: "#C69214", name: "1245"),
+  "1255": PantoneColor(colorcode: "#AD841F", name: "1255"),
+  "1265": PantoneColor(colorcode: "#886B25", name: "1265"),
+  "1345": PantoneColor(colorcode: "#FDD086", name: "1345"),
+  "1355": PantoneColor(colorcode: "#FFC56E", name: "1355"),
+  "1365": PantoneColor(colorcode: "#FFB549", name: "1365"),
+  "1375": PantoneColor(colorcode: "#FF9E1B", name: "1375"),
+  "1385": PantoneColor(colorcode: "#D57800", name: "1385"),
+  "1395": PantoneColor(colorcode: "#996017", name: "1395"),
+  "1405": PantoneColor(colorcode: "#6E4C1E", name: "1405"),
   "1485": PantoneColor(colorcode: "#FFAE62", name: "1485"),
   "149": PantoneColor(colorcode: "#FFC27B", name: "149"),
   "1495": PantoneColor(colorcode: "#FF8F1C", name: "1495"),
@@ -1335,7 +1394,7 @@ const Map<String, PantoneColor> PANTONE_COLOR_CODES_ONLY_NUMBERS = {
   "874": PantoneColor(colorcode: "#8B6F4E", name: "874"),
   "875": PantoneColor(colorcode: "#87674F", name: "875"),
   "876": PantoneColor(colorcode: "#8B634B", name: "876"),
-  "877": PantoneColor(colorcode: "#8A8D8F,", name: "877"),
+  "877": PantoneColor(colorcode: "#8A8D8F", name: "877"),
 };
 
 PantoneColor? _pantoneByRGB(GCWBaseColor rgb, List<PantoneColor> pantoneValues) {
@@ -1359,7 +1418,7 @@ List<PantoneColor> findSimilarPantoneColors(GCWBaseColor rgb, List<PantoneColor>
     if (nearestRGBs.length >= 5) {
       for (var nearestRGB in nearestRGBs) {
         var nearestPantone = _pantoneByRGB(nearestRGB, pantoneValues);
-        if (nearestPantone != null) continue;
+        if (nearestPantone != null) out.add(nearestPantone);
       }
 
       return out;
