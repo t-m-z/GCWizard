@@ -418,4 +418,13 @@ void main() {
       });
     }
   });
+
+  group("NumeralBases.convertFractionFromNegativeBase:", () {
+    test('into a positive base', () {
+      // 25H.f in base -46 is 2 * 2116 - 5 * 46 + 17 - 41 / 46 = 4018.1087
+      expect(convertBase('25H.f', -46, 5), startsWith('112033.02324314104421'));
+      expect(convertBase('1.1', -2, 16), '0.8');
+      expect(convertBase('11.1', -2, 16), '-1.8');
+    });
+  });
 }
