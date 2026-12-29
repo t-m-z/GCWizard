@@ -327,4 +327,20 @@ void main() {
       });
     }
   });
+
+  group("Vigenere.keyWithNonLetters:", () {
+    for (var ignoreNonLetters in [true, false]) {
+      test('key is repeated until the end of the text, ignoreNonLetters: $ignoreNonLetters', () {
+        var plain = 'A' * 20;
+        var cipher = 'BCDBCDBCDBCDBCDBCDBC';
+        expect(encryptVigenere(plain, 'B, C - D!', false, ignoreNonLetters: ignoreNonLetters), cipher);
+        expect(decryptVigenere(cipher, 'B, C - D!', false, ignoreNonLetters: ignoreNonLetters), plain);
+      });
+    }
+
+    test('key without letters or numbers changes nothing', () {
+      expect(encryptVigenere('ABC', '?!', true), 'ABC');
+      expect(decryptVigenere('ABC', '?!', true), 'ABC');
+    });
+  });
 }

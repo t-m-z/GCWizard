@@ -21,8 +21,11 @@ List<int> _getKey(String input, String key, int aValue, String alphabet, bool au
       key += input;
     } else {
       if (repeatKey) {
-        while (key.length < input.length) {
+        // count only the usable letters, otherwise the key ends too early
+        var length = keyLetters.length;
+        while (length < input.length) {
           key += key;
+          length *= 2;
         }
       }
     }
@@ -99,6 +102,7 @@ String decryptVigenere(String input, String key, bool autoKey, {int aValue = 0, 
   }
 
   var _key = _getKey(input, key, aValue, _letters, false, autoKey ? false : repeatKey);
+  var hasKey = _key.isNotEmpty; // without usable key encryption changes nothing
   var output = '';
 
   var rotator = Rotator(alphabet: _letters);
@@ -118,7 +122,7 @@ String decryptVigenere(String input, String key, bool autoKey, {int aValue = 0, 
 
     var char = rotator.rotate(input[i], -rot);
     output += char;
-    if (autoKey) {
+    if (autoKey && hasKey) {
       _key.add(_toValueList(char, _letters, aValue).first);
     }
   }
