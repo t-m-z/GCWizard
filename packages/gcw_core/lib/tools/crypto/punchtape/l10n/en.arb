@@ -1,0 +1,14 @@
+{
+  "tool.punchtape": "Punched Tape",
+  "punchtape.keywords": "punchtape paper tape holes teletypewriter teleprinter telex baudot murray ccitt itu ita1 ita2 ita3 ita4 ia5 siemens westernunion tts zuse",
+  "punchtape.code": "Code",
+  "punchtape.mirrored": "Seen from the back",
+  "punchtape.base": "Type the rows as",
+  "punchtape.binary": "Binary",
+  "punchtape.decimal": "Decimal",
+  "punchtape.tape": "Tape, row by row",
+  "punchtape.figures": "Figures only",
+  "punchtape.rising": "Holes in the order 1 2 3 …",
+  "punchtape.falling": "Holes in the order 5 4 3 2 1",
+  "punchtape.strip": "Tape"
+}

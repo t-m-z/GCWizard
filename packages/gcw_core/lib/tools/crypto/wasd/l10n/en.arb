@@ -1,0 +1,23 @@
+{
+  "tool.wasd": "Up-Down-Left-Right (WASD)",
+  "wasd.keywords": "wasd arrows cursor keys keyboard controls draw digits directions compass random walk",
+  "wasd.input": "Digits or path",
+  "wasd.keys": "Keys",
+  "wasd.own_keys": "Own keys, e.g. ULDR",
+  "wasd.keys_custom": "Own keys",
+  "wasd.drawing": "Drawing",
+  "error_wasd_keys": "Enter 4 or 8 different characters: up, left, down, right, then up left, up right, down left, down right",
+  "error_wasd_digit": "“{sign}” is not a digit",
+  "wasd.keys_cursors": "↑←↓→↖↗↙↘",
+  "wasd.keys_nwse": "NWSE",
+  "wasd.keys_nwso": "NWSO",
+  "wasd.keys_arrows": "^<v>",
+  "wasd.keys_wasd": "WASD",
+  "wasd.keys_uldr": "ULDR",
+  "wasd.keys_olur": "OLUR",
+  "wasd.keys_esdf": "ESDF",
+  "wasd.keys_wqse": "WQSE",
+  "wasd.keys_ijmk": "IJMK",
+  "wasd.keys_vlzr": "VLZR",
+  "wasd.keys_numeric": "Number pad (8426)"
+}
