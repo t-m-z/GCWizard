@@ -33,6 +33,8 @@ void main() {
     test('input: ABC, Keccak-512}', () {expect(keccak_512Digest('ABC'), '49a28c786e950ae7a361416c198873a40fdfd374653e396abc2c9d779c13bd786accd1d0e40374222827d6ddabc2032b698edc48e192175352340afb48e40af4');});
     test('input: ABC, Tiger 192}', () {expect(tiger_192Digest('ABC'), 'c7188daee93509ecce198de5a43c8db47210db7e8d8bb8dd');});
     test('input: ABC, Whirlpool 512}', () {expect(whirlpool_512Digest('ABC'), 'd6e73067f0c7f37151c283c95ff41eb4e69fbade1c8e1437a40809b2acc0b9ab0a22690e853ffe7b4a804d7238f48a4984c2e5d745ccc223420b0af5bb3dc3ed');});
+    test('input: empty, MD5}', () {expect(md5Digest(''), 'd41d8cd98f00b204e9800998ecf8427e');});
+    test('input: empty, Whirlpool 512}', () {expect(whirlpool_512Digest(''), '19fa61d75522a4669b44e39c1d2e1726c530232130d407f89afee0964997f7a73e83be698b288febcf88e3e03c4f0757ea8964e59b63d93708b138cc42a66eb3');});
   });
 
   group("Hashes HMac:", () {

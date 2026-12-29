@@ -7,8 +7,12 @@ import 'package:pointycastle/export.dart';
 String _digest(Digest digest, String? data) {
   data ??= '';
 
-  var dataToDigest = utf8.encode(data);
-  return _toHexString(digest.process(Uint8List.fromList(dataToDigest)));
+  var dataToDigest = Uint8List.fromList(utf8.encode(data));
+  // No update for empty data: Whirlpool in PointyCastle miscounts its length then and returns a wrong hash.
+  if (dataToDigest.isNotEmpty) digest.update(dataToDigest, 0, dataToDigest.length);
+  var out = Uint8List(digest.digestSize);
+  digest.doFinal(out, 0);
+  return _toHexString(out);
 }
 
 // Wrapper for PointyCastle library
