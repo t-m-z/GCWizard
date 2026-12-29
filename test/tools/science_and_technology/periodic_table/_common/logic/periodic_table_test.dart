@@ -40,4 +40,24 @@ void main() {
       });
     }
   });
+
+  group("PeriodicTable.elementData:", () {
+    PeriodicTableElement element(String symbol) =>
+        allPeriodicTableElements.firstWhere((element) => element.chemicalSymbol == symbol);
+
+    test('half-life', () {
+      expect(element('Ra').formattedHalfLife, '1602.00 a');
+      expect(element('Pa').formattedHalfLife, '32760.00 a');
+      expect(element('Am').formattedHalfLife, '7370.00 a');
+      expect(element('Bk').formattedHalfLife, '1380.00 a');
+    });
+
+    test('most common isotope and boiling point', () {
+      expect(element('Ga').mostCommonIsotop, 69);
+      expect(element('Sn').mostCommonIsotop, 120);
+      expect(element('Er').mostCommonIsotop, 166);
+      expect(element('Lr').mostCommonIsotop, 266);
+      expect(element('Cu').boilingPoint, 2562);
+    });
+  });
 }
