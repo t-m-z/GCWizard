@@ -30,6 +30,7 @@ final class GcwResultSection {
     this.columns,
     this.rows,
     this.colorColumns = const {},
+    this.images = const {},
     this.copy,
     this.image,
     this.copyable = true,
@@ -67,6 +68,9 @@ final class GcwResultSection {
 
   /// Spalten der Tabelle mit Farbwerten wie `#FF8000`.
   final Set<int> colorColumns;
+
+  /// Bilder zur ersten Spalte der Tabelle: Text der Zelle → PNG.
+  final Map<String, Uint8List> images;
 
   /// Exakter Kopierwert des Kerns (`ToolOutput.copy`, OUT-003). Fehlt er,
   /// gilt der angezeigte Text.
@@ -178,6 +182,7 @@ class GcwResult extends StatelessWidget {
                       ),
                   ],
                   rows: section.rows!,
+                  images: section.images,
                 ),
               ?section.footer,
             ],

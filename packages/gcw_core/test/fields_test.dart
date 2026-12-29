@@ -311,7 +311,11 @@ void main() {
   group('Konstanten und Alphabete (EXT-039/040)', () {
     test('Lichtgeschwindigkeit', () async {
       final output = await runOk('constants', {'constant': 'speed_of_light'});
-      expect((output as TextOutput).value, 'c = 299792458 m/s');
+      expect(output.copy, '299792458\n\nc\n\nm/s');
+      expect(
+        (output as SectionsOutput).sections.first.output.display,
+        '299 792 458',
+      );
     });
 
     test('HALLO mit A–Z = 48', () async {

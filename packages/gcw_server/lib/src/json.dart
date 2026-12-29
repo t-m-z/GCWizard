@@ -30,6 +30,7 @@ Map<String, Object?> outputJson(ToolOutput output) => {
       :final rows,
       :final translatedColumns,
       :final colorColumns,
+      :final images,
     ) =>
       {
         'columns': columnKeys,
@@ -37,6 +38,11 @@ Map<String, Object?> outputJson(ToolOutput output) => {
         if (translatedColumns.isNotEmpty)
           'translatedColumns': [...translatedColumns],
         if (colorColumns.isNotEmpty) 'colorColumns': [...colorColumns],
+        if (images.isNotEmpty)
+          'images': {
+            for (final MapEntry(:key, :value) in images.entries)
+              key: base64Encode(value),
+          },
       },
     SectionsOutput(:final sections) => [
       for (final s in sections)
@@ -176,6 +182,11 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
       'translatedColumns': {
         'type': 'array',
         'items': {'type': 'integer'},
+      },
+      'images': {
+        'type': 'object',
+        'description': 'Bilder zur ersten Spalte (Base64)',
+        'additionalProperties': {'type': 'string', 'format': 'byte'},
       },
     },
   },

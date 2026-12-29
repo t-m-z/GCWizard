@@ -12,6 +12,10 @@ import '../../../unit_registry.g.dart';
 
 final unitConverterDefinition = ToolDefinition(
   id: 'unit_converter',
+  aliases: const [
+    ToolAlias('unitconverter'),
+    ToolAlias('UnitConverter_unitconverter'),
+  ],
   titleKey: 'tool.unit_converter',
   category: 'science',
   body: FormBody([

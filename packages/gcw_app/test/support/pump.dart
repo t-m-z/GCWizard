@@ -170,6 +170,9 @@ Future<void> choose(WidgetTester tester, String fieldId, String label) async {
         .first,
   );
   await tester.pumpAndSettle();
+  // Lange Listen rollen erst zum Eintrag.
+  await tester.ensureVisible(find.text(label).last);
+  await tester.pumpAndSettle();
   await tester.tap(find.text(label).last);
   await tester.pumpAndSettle();
 }

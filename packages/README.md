@@ -244,7 +244,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Die Liste der alten App wich bei mehreren stark ab, etwa bei der Giraffe um 33 Grad (von Thomas (TMZ) am 29.12.2026
   gemergt).
 - **Wherigo-Texte:** Umlaute zählen bei Earwigo und Urwigo wie in Lua als zwei Bytes. Die alte App zählte sie bei gsub_wig
-  als ein Zeichen und machte bei Urwigo aus ä ein å (Vorschlag von Claude, gilt mit dem Merge).
+  als ein Zeichen und machte bei Urwigo aus ä ein å (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Konstanten:** Die beiden alten Tools sind eins, dazu alle Beiträge zum Erweiterungspunkt. Physikalische Werte nach
+  CODATA 2018 (Vorschlag von Claude, gilt mit dem Merge).
+- **Ballistik:** „Nach Newton“ rechnet den Luftwiderstand gegen die Flugrichtung. Die alte App rechnete waagerecht und
+  senkrecht getrennt und kam zu weit (Fußball mit 68 m/s und 18°: 76 statt 65 m). Das bleibt als „Nach Newton,
+  vereinfacht“ wählbar (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
