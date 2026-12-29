@@ -1,0 +1,8 @@
+{
+  "tool.triangle_point_napoleon": "Napoleon points of a triangle",
+  "triangle_point_napoleon.outer": "First Napoleon point (outer)",
+  "triangle_point_napoleon.inner": "Second Napoleon point (inner)",
+  "triangle_point_napoleon.outer_deviation": "Mean deviation (outer)",
+  "triangle_point_napoleon.inner_deviation": "Mean deviation (inner)",
+  "triangle_point_napoleon.keywords": "ellipsoid coordinates equilateral triangles"
+}

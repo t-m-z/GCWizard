@@ -220,8 +220,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Mittelpunkt von drei Koordinaten:** Er liegt immer auf der Seite der Erde, auf der die Punkte liegen. Die alte App
   nahm an der Datumsgrenze und am Pol manchmal die Gegenseite. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Schnittpunkte mit Kreisen:** Gerechnet wird mit eigenen Verfahren auf den Geodäten. Die alte App verwechselte Meter und
-  Seemeilen: Kreise am Pol, sich berührende Kreise und manche Schnitte von Linie und Kreis waren falsch
-  (Vorschlag von Claude, gilt mit dem Merge).
+  Seemeilen: Kreise am Pol, sich berührende Kreise und manche Schnitte von Linie und Kreis waren falsch.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Napoleon-Punkte:** Der erste gehört immer zu den Dreiecken außen auf den Seiten, der zweite zu denen innen. In der
+  alten App hing das davon ab, in welcher Reihenfolge die Ecken eingegeben wurden (Vorschlag von Claude, gilt mit dem
+  Merge).
 
 Noch zu prüfen:
 

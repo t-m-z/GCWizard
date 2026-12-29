@@ -1,0 +1,5 @@
+{
+  "tool.triangle_point_incircle": "Incircle of a triangle",
+  "triangle_point_incircle.center": "Incenter",
+  "triangle_point_incircle.keywords": "ellipsoid coordinates center touchpoint"
+}

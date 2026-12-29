@@ -1,0 +1,6 @@
+{
+  "tool.triangle_point_sidesmidpoint": "Side midpoints of a triangle",
+  "triangle_point_sidesmidpoint.midpoints": "Side midpoints",
+  "triangle_point_sidesmidpoint.midpoint": "Side midpoint",
+  "triangle_point_sidesmidpoint.keywords": "ellipsoid coordinates center median"
+}

@@ -1,0 +1,5 @@
+{
+  "tool.triangle_point_orthocenter": "Orthocenter of a triangle",
+  "triangle_point_orthocenter.orthocenter": "Orthocenter",
+  "triangle_point_orthocenter.keywords": "ellipsoid coordinates altitudes"
+}

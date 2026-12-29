@@ -1,0 +1,14 @@
+{
+  "group.triangles": "Triangles from coordinates",
+  "triangle.a": "Corner A",
+  "triangle.b": "Corner B",
+  "triangle.c": "Corner C",
+  "triangle.unit": "Unit of length",
+  "triangle.side": "Side",
+  "triangle.radius": "Radius",
+  "triangle.touchpoint": "Touchpoint",
+  "triangle.touchpoints": "Touchpoints",
+  "triangle.deviation": "Mean deviation",
+  "error_triangle_invalid": "The three corners do not form a triangle: two are the same or all are on one line.",
+  "error_triangle_no_result": "There is no unique result for this triangle. It is too large."
+}
