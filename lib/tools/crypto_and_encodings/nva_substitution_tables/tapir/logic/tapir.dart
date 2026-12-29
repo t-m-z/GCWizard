@@ -12,7 +12,14 @@ const Map<String, String> _AZToTapir = {
   '\u00DC': '99', // Ü
   '\u00DF': '65', // ß
 };
-final Map<String, String> _TapirToAZ = switchMapKeyValue(_AZToTapir);
+final Map<String, String> _TapirToAZ = {
+  ...switchMapKeyValue(_AZToTapir),
+  '75': 'UNV.',
+  '84': '[CODE]',
+  '85': 'DDR',
+  '86': 'BRD',
+  '87': 'WB',
+};
 
 const Map<String, String> _NumbersToTapir = {
   ' ': '83',

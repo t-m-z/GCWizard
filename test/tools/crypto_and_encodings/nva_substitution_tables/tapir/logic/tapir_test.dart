@@ -33,6 +33,8 @@ void main() {
       {'input' : '05183', 'expectedOutput' : 'ABE'},
       {'input' : '51083', 'expectedOutput' : 'BEA'},
       {'input' : '510', 'expectedOutput' : 'BEA'},
+      {'input' : '85838', 'expectedOutput' : 'DDR'},
+      {'input' : '0860', 'expectedOutput' : 'ABRDA'},
       {'input' : '0', 'expectedOutput' : 'A'},
       {'input' : '51', 'expectedOutput' : 'BE'},
       {'input' : '52', 'expectedOutput' : 'C'},
