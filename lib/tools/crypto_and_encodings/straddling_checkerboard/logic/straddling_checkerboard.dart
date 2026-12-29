@@ -32,7 +32,7 @@ StraddlingCheckerboardOutput encryptStraddlingCheckerboard(
 
     DecodeMatrix = _buildDecodeMatrix(key, columnOrder, matrix4x10, alphabetWord, mode: mode, alphabet: alphabet);
     if (DecodeMatrix['ERROR'] != null) {
-      return StraddlingCheckerboardOutput('straddlingcheckerboard__wrong_key_error', '');
+      return StraddlingCheckerboardOutput('straddlingcheckerboard_wrong_key_error', '');
     }
 
     EncodeMatrix = switchMapKeyValue(DecodeMatrix);
@@ -89,6 +89,7 @@ StraddlingCheckerboardOutput decryptStraddlingCheckerboard(
         if (DecodeMatrix[input[i]] == null) {
           result.add('');
         } else if (DecodeMatrix[input[i]] == ' ') {
+          if (i + 1 >= input.length) break; // incomplete last character
           result.add(DecodeMatrix[input[i] + input[i + 1]] ?? '');
           i++;
         } else {
@@ -98,12 +99,18 @@ StraddlingCheckerboardOutput decryptStraddlingCheckerboard(
         if (DecodeMatrix[input[i]] == null) {
           result.add('');
         } else if (DecodeMatrix[input[i]] == ' ') {
+          if (i + 1 >= input.length) break; // incomplete last character
           if (DecodeMatrix[input[i] + input[i + 1]] == '/') {
+            if (i + 2 >= input.length) break;
             result.add(input[i + 2]);
             i++;
           } else {
             result.add(DecodeMatrix[input[i] + input[i + 1]] ?? '');
           }
+          i++;
+        } else if (DecodeMatrix[input[i]] == '/') {
+          if (i + 1 >= input.length) break;
+          result.add(input[i + 1]);
           i++;
         } else {
           result.add(DecodeMatrix[input[i]] ?? '');
@@ -138,7 +145,7 @@ bool _invalidColumnOrder(String columnOrder) {
   if (columnOrder.length != 10) return true;
 
   for (int i = 1; i < columnOrder.length; i++) {
-    if (columnOrder.substring(0, i - 1).contains(columnOrder[i])) return true;
+    if (columnOrder.substring(0, i).contains(columnOrder[i])) return true;
   }
 
   return false;
@@ -157,43 +164,13 @@ Map<String, String> _buildDecodeMatrix(String key, String columnOrder, bool matr
 
   wholeAlphabet = key + alphabetWord;
   switch (mode) {
+    // Characters which are already in use are skipped below. In the 3x10 matrix digits are written after a '/', so
+    // they must not take the places of '.' and '/'.
     case PolybiosMode.AZ09:
-      if (matrix4x10) {
-        if (wholeAlphabet.contains('.')) {
-          wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-        } else {
-          wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.';
-        }
-      } else if (wholeAlphabet.contains('.')) {
-        if (wholeAlphabet.contains('/')) {
-          wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        } else {
-          wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ/';
-        }
-      } else if (wholeAlphabet.contains('/')) {
-        wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      } else {
-        wholeAlphabet = wholeAlphabet + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ./';
-      }
+      wholeAlphabet += matrix4x10 ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ./';
       break;
     case PolybiosMode.ZA90:
-      if (matrix4x10) {
-        if (wholeAlphabet.contains('.')) {
-          wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210';
-        } else {
-          wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210.';
-        }
-      } else if (wholeAlphabet.contains('.')) {
-        if (wholeAlphabet.contains('/')) {
-          wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210';
-        } else {
-          wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210/';
-        }
-      } else if (wholeAlphabet.contains('/')) {
-        wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210';
-      } else {
-        wholeAlphabet = wholeAlphabet + 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210./';
-      }
+      wholeAlphabet += matrix4x10 ? 'ZYXWVUTSRQPONMLKJIHGFEDCBA9876543210.' : 'ZYXWVUTSRQPONMLKJIHGFEDCBA./';
       break;
     case PolybiosMode.CUSTOM:
       wholeAlphabet = wholeAlphabet + alphabet;
@@ -201,11 +178,6 @@ Map<String, String> _buildDecodeMatrix(String key, String columnOrder, bool matr
         if (!wholeAlphabet.contains('.')) {
           result['ERROR'] = 'invalidLength';
           return result;
-        } else {
-          if (!wholeAlphabet.contains('.') || !wholeAlphabet.contains('/')) {
-            result['ERROR'] = 'invalidLength';
-            return result;
-          }
         }
       }
       break;
