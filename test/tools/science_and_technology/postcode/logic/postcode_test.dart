@@ -35,6 +35,9 @@ void main() {
 
       {'input' : '|.|||||..|||||||||.|.||||||.|||||||||.||.|.|||.|.||||||..|..|||||.|.||||..||||', 'expectedOutput' : const PostcodeResult('','51022','6',false,'202','810','34', PostcodeFormat.Linear80, ErrorCode.Ok)},
       {'input' : '|.|.|||||..|||||||||.|.||||||.|||||||||.||.|.|||.|.||||||..|..|||||.|.||||...|||', 'expectedOutput' : const PostcodeResult('','51022','?',false,'202','810','34', PostcodeFormat.Linear80, ErrorCode.Invalid)},
+
+      // no digit of the postal code is readable
+      {'input' : '||||||||||||||||||||||||||||||||||||', 'expectedOutput' : const PostcodeResult('','','?',false,'','','', PostcodeFormat.Linear36, ErrorCode.Invalid)},
     ];
 
     for (var elem in _inputsToExpected) {
