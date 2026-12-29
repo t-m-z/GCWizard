@@ -33,12 +33,23 @@ List<int> encodeTeletypewriter(String text, String name) {
   return out;
 }
 
-/// Text zu [values]. Unbekannte Codes fallen weg.
-String decodeTeletypewriter(Iterable<int> values, String name) {
+/// Text zu [values]. Unbekannte Codes fallen weg. Mit [figuresOnly] gilt
+/// durchgehend die Ziffernseite, Umschaltcodes zählen nicht.
+String decodeTeletypewriter(
+  Iterable<int> values,
+  String name, {
+  bool figuresOnly = false,
+}) {
   if (name == _ascii) {
     return String.fromCharCodes(values.where((c) => c < 128));
   }
   final code = teletypewriterCodes[name]!;
+  if (figuresOnly && code.figures.isNotEmpty) {
+    final chars = {
+      for (final MapEntry(:key, :value) in code.figures.entries) value: key,
+    };
+    return [for (final value in values) ?chars[value]].join();
+  }
   final pages = [
     for (final (:codes, :shift) in _pages(code))
       (

@@ -62,3 +62,62 @@ Outline ringOutline(double x, double y, double radius, double width) {
     for (var i = steps; i >= 0; i--) at(radius - width / 2, i),
   ];
 }
+
+/// Viele kleine Zeichnungen gleicher Größe als eine, [columns] nebeneinander.
+/// Mit [down] stehen je so viele untereinander, dann folgt die nächste Spalte.
+PainterScene tiledScene(
+  List<PainterScene> scenes, {
+  required int columns,
+  double gap = 0,
+  double lineGap = 0,
+  int? down,
+}) {
+  final width = scenes.map((scene) => scene.width).reduce(max),
+      height = scenes.map((scene) => scene.height).reduce(max);
+  final rows = down ?? (scenes.length / columns).ceil();
+  return PainterScene(
+    columns * (width + gap) - gap,
+    rows * (height + lineGap) - lineGap,
+    [
+      for (final (i, scene) in scenes.indexed)
+        for (final shape in scene.shapes)
+          _shifted(
+            shape,
+            (down == null ? i % columns : i ~/ down) * (width + gap),
+            (down == null ? i ~/ columns : i % down) * (height + lineGap),
+          ),
+    ],
+  );
+}
+
+PainterShape _shifted(PainterShape shape, double dx, double dy) =>
+    switch (shape) {
+      PainterPolygon(:final points) => PainterPolygon(
+        [for (final (x, y) in points) (x + dx, y + dy)],
+        tone: shape.tone,
+        color: shape.color,
+      ),
+      PainterCircle(:final x, :final y, :final radius) => PainterCircle(
+        x + dx,
+        y + dy,
+        radius,
+        tone: shape.tone,
+        color: shape.color,
+      ),
+      PainterText(
+        :final x,
+        :final y,
+        :final text,
+        :final size,
+        :final turned,
+      ) =>
+        PainterText(
+          x + dx,
+          y + dy,
+          text,
+          size: size,
+          turned: turned,
+          tone: shape.tone,
+          color: shape.color,
+        ),
+    };

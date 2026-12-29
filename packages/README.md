@@ -299,13 +299,23 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Braille:** „Braille“ und „Braille-Punktnummern“ sind ein Tool, weil man die Punkte antippen und auch als Zahlen
   schreiben kann. Schreiben und Lesen passen jetzt zusammen und folgen den Regelwerken der drei Sprachen („Das System der
   deutschen Brailleschrift“, „Unified English Braille“, „Code braille français uniformisé“) und den Tabellen von liblouis
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (Vorschlag von Claude, von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Braille, Mehrdeutiges:** Englisch `ea`, `bb`, `cc`, `ff` und `gg` gelten nur zwischen zwei Buchstaben, sonst ist die
   Zelle ein Satzzeichen. Deutsch `346` ist `ie`, allein vor einer Zahl `§`. Gleich geschriebene Klammern und
-  Anführungszeichen wechseln sich beim Lesen ab (Vorschlag von Claude, gilt mit dem Merge).
+  Anführungszeichen wechseln sich beim Lesen ab (Vorschlag von Claude, von Thomas (TMZ) am 29.12.2026 gemergt).
 - **Noten:** Das Ergebnis steht auf Deutsch, Englisch, Italienisch und mit Oktave da, weil Ergebnisse nicht übersetzt
   werden. Beim Schreiben wählt man, ob ein bloßes `B` der Ton unter H ist (Vorgabe) oder H. Was kein Notenname ist, wird
-  gemeldet statt weggelassen (Vorschlag von Claude, gilt mit dem Merge).
+  gemeldet statt weggelassen (Vorschlag von Claude, von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Lochstreifen:** Eine Reihe steht immer so da wie die Binärzahl, links das höchste Bit (54321), beim Code von Baudot
+  (1926) 54 123. Die alte App zeichnete Baudot 1926, IA-5 und ILLIAC seitenverkehrt; dafür gibt es jetzt den Schalter
+  „Von der Rückseite“. Bei Baudot 1926 waren die beiden anderen Leserichtungen falsch umgerechnet. Das Führungsloch liegt
+  ab sieben Löchern zwischen 3 und 4 wie in der Norm ECMA-10 (Vorschlag von Claude, gilt mit dem Merge).
+- **WASD:** Eine Ziffer wird auch erkannt, wenn dieselben Striche in anderer Folge gezeichnet sind, und `.`, `/` und `|`
+  trennen Zeichen wie ein Leerzeichen (Vorschlag von Claude, gilt mit dem Merge).
+- **Druckeridentifizierungscode:** Bei einem Paritätsfehler stehen die Werte der Spalten trotzdem da, nur Datum und
+  Seriennummer fehlen (Vorschlag von Claude, gilt mit dem Merge).
+- **Lüneburger Rechentisch:** Die Rechnung steht als Text im Feld (`27+15`), Tippen auf Münzen und Rechenzeichen ändert
+  ihn. Alle Zwischenschritte stehen im Ergebnis statt hinter Pfeiltasten (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
