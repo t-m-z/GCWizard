@@ -1,4 +1,5 @@
 
+import 'package:collection/collection.dart';
 import 'package:gc_wizard/tools/crypto_and_encodings/morse/logic/morse.dart';
 import 'package:gc_wizard/utils/math_utils.dart';
 import 'package:gc_wizard/utils/string_utils.dart';
@@ -46,7 +47,7 @@ String polluxEncrypt(String input, String key) {
     return '';
   }
 
-  input = input.toUpperCase().replaceAll(RegExp(r'\s'), '');
+  input = input.toUpperCase().trim().replaceAll(RegExp(r'\s+'), ' ');
   var morse = encodeMorse(input).replaceAll(RegExp(r'[^.\-\s]'), '');
   var keyMap = _keyMap(key);
 
@@ -67,9 +68,10 @@ String polluxDecrypt(String input, String key) {
   input = input.replaceAll(RegExp(r'[^0-9]'), '');
   var keyMap = _keyMap(key);
 
+  // Digits without a character in a short key are unknown and separate letters.
   var morse = input.split('').map((character) {
-    return keyMap.entries.firstWhere((e) => e.value.contains(character)).key;
+    return keyMap.entries.firstWhereOrNull((e) => e.value.contains(character))?.key ?? ' ';
   }).join();
 
-  return decodeMorse(morse);
+  return decodeMorse(morse.trim().replaceAll(RegExp(' {2,}'), ' | '));
 }

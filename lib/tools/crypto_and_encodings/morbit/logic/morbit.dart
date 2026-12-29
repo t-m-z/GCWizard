@@ -59,7 +59,8 @@ String morbitDecrypt(String input, String key) {
     return '';
   }
 
-  input = input.replaceAll(RegExp(r'[^0-9]'), '');
+  // There is no digit 0 in Morbit
+  input = input.replaceAll(RegExp(r'[^1-9]'), '');
   var keyMap = _keyMap(key);
 
   var morse = input.split('').map((character) {

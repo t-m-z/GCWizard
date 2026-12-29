@@ -30,6 +30,7 @@ void main() {
       {'input' : '', 'key': '', 'expectedOutput': ''},
 
       {'expectedOutput' : 'A', 'key': 'hamsterad', 'input': '1'},
+      {'expectedOutput' : 'A', 'key': 'hamsterad', 'input': '01'},
       {'expectedOutput' : 'ABC', 'key': 'hamsterad', 'input': '12568 8'},
       {'expectedOutput' : 'HALLE MEINE ENTCHEN', 'key': 'hamsterad', 'input': '55741 57866 24652 66726 48875 668'},
       {'expectedOutput' : '.', 'key': 'hamsterad', 'input': '111'},

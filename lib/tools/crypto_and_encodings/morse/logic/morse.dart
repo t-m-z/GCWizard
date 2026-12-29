@@ -62,16 +62,14 @@ String encodeMorse(String input, {MorseType type = MorseType.MORSE_ITU, String? 
 }
 
 String decodeMorse(String input, {MorseType type = MorseType.MORSE_ITU}) {
-  _Morse1838ToAZ['-'] = '5';
-  _Morse1838ToAZ['-.'] = '6';
-  _Morse1838ToAZ['-..'] = '7';
-  _Morse1838ToAZ['-...'] = '8';
-  _Morse1838ToAZ['-....'] = '9';
-  _Morse1838ToAZ['--'] = '0';
   if (input.isEmpty) return '';
   input = input.replaceAll('\u202F', '~');
-  return normalizeMorseCharacters(input).split(RegExp(r'[^.―~\-·/|]')).map((morse) {
-    morse = morse.replaceAll('~', '\u202F');
+  if (type == MorseType.MORSE1838 || type == MorseType.MORSE1844) {
+    // The long dash is the letter L, normalizing would turn it into T or V
+    input = input.replaceAll('–', '_');
+  }
+  return normalizeMorseCharacters(input).split(RegExp(r'[^.―_~\-·/|]')).map((morse) {
+    morse = morse.replaceAll('~', '\u202F').replaceAll('_', '–');
     if (morse == '|' || morse == '/') return ' ';
     var character = _MORSE_CODETOAZ[type]?[morse];
     return character ?? '';

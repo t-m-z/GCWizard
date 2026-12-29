@@ -10,7 +10,7 @@ void main() {
       {'input' : 'b', 'startsWith': '2369', 'endsWith': '0458', 'numChars': 4},
       {'input' : '0', 'startsWith': '2369', 'endsWith': '2369', 'numChars': 5},
       {'input' : '.', 'startsWith': '0458', 'endsWith': '2369', 'numChars': 7}, // 6 chars, but adding a space after 5th char
-      {'input' : 'Ab 0.', 'startsWith': '0458', 'endsWith': '2369', 'numChars': 23} // 20 chars + 3 spaces
+      {'input' : 'Ab 0.', 'startsWith': '0458', 'endsWith': '2369', 'numChars': 25} // 21 chars + 4 spaces
     ];
 
     for (var elem in _inputsToExpected) {
@@ -30,6 +30,7 @@ void main() {
       {'input' : '', 'expectedOutput': ''},
 
       {'input' : '52', 'expectedOutput': 'A'},
+      {'input' : '52173', 'expectedOutput': 'A T'},
       {'input' : '09', 'expectedOutput': 'A'},
       {'input' : '83', 'expectedOutput': 'A'},
       {'input' : '3548', 'expectedOutput': 'B'},

@@ -18,7 +18,7 @@ const Map<String, String> _AZToMorse = {
   '\u00D1': '--.--', //Ñ
   'CH': '----', '.': '.-.-.-', ',': '--..--', ':': '---...', ';': '-.-.-.', '?': '..--..', '@': '.--.-.',
   '-': '-....-', '_': '..--.-', '(': '-.--.', ')': '-.--.-', '\'': '.----.', '=': '-...-', '+': '.-.-.', '/': '-..-.',
-  '!': '-.-.--', '&': '.-...',
+  '!': '-.-.--', '&': '.-...', '"': '.-..-.',
 };
 
 // Å has same code as À, so À replaces Å in mapping; Å will not occur in this map
@@ -64,7 +64,12 @@ const Map<String, String> _AZToMorse1838 = {
   '0': '..........',
 };
 
-final _Morse1838ToAZ = switchMapKeyValue(_AZToMorse1838);
+final _Morse1838ToAZ = {
+  // digits, if there is no letter with the same code
+  '-....': '9',
+  '-...': '8',
+  ..._firstCharacterOfCode(_AZToMorse1838),
+};
 
 const Map<String, String> _AZToMorse1844 = {
 // https://en.wikipedia.org/wiki/American_Morse_code
@@ -77,7 +82,7 @@ const Map<String, String> _AZToMorse1844 = {
   'G': '--.',
   'H': '....',
   'I': '..',
-  'J': '.-.-',
+  'J': '-.-.',
   'K': '-.-',
   'L': '–',
   'M': '--',
@@ -108,7 +113,7 @@ const Map<String, String> _AZToMorse1844 = {
   ',': '.-.-',
   '?': '-..-.',
   '!': '---.',
-  '&': '. ...',
+  '&': '.\u202F...',
 };
 
 final _Morse1844ToAZ = switchMapKeyValue(_AZToMorse1844);
@@ -151,7 +156,7 @@ const Map<String, String> _AZToSteinheil = {
   'SCH': '.-.-',
 };
 
-final _SteinheilToAZ = switchMapKeyValue(_AZToSteinheil);
+final _SteinheilToAZ = _firstCharacterOfCode(_AZToSteinheil);
 
 const Map<String, String> _AZToGerke = {
   'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.', 'G': '--.', 'H': '....', 'I': '..',
@@ -166,4 +171,12 @@ const Map<String, String> _AZToGerke = {
   'CH': '----',
 };
 
-final _GerkeToAZ = switchMapKeyValue(_AZToGerke);
+final _GerkeToAZ = _firstCharacterOfCode(_AZToGerke);
+
+// Some codes stand for a letter and a digit or for two letters. The first character of the map is used, which is
+// always a letter.
+Map<String, String> _firstCharacterOfCode(Map<String, String> codes) {
+  var characters = <String, String>{};
+  codes.forEach((character, code) => characters.putIfAbsent(code, () => character));
+  return characters;
+}
