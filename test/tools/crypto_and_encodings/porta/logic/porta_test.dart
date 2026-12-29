@@ -10,10 +10,10 @@ void main() {
         'key': 'foxbrown',
         'version': PortaTableVersion.ORIGINAL,
         'classic': true,
-        'expectedOutput': 'INRDNTTGIASLEREB'
+        'expectedOutput': 'IOTDOVVGHLSIDSEA'
       },
       {
-        'input': 'INRDNTTGIASLEREB',
+        'input': 'IOTDOVVGHLSIDSEA',
         'key': 'foxbrown',
         'version': PortaTableVersion.ORIGINAL,
         'classic': true,
@@ -59,4 +59,21 @@ void main() {
     }
   });
 
+
+  group("Porta: classic table", () {
+    test('neighbouring key letters share one of eleven rows', () {
+      var rows = <String>{};
+      for (var pair in 'AB CD EF GH IL MN OP QR ST VX YZ'.split(' ')) {
+        var row = togglePorta('ABCDEFGHILM', pair[0], classic: true);
+        expect(togglePorta('ABCDEFGHILM', pair[1], classic: true), row, reason: pair);
+        rows.add(row);
+      }
+      expect(rows.length, 11);
+    });
+
+    test('key without usable letters', () {
+      expect(togglePorta('ABC', 'JK', classic: true), '');
+      expect(togglePorta('ABC', '12'), '');
+    });
+  });
 }
