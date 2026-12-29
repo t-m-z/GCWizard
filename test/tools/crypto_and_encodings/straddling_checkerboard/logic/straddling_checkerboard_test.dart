@@ -74,4 +74,37 @@ void main() {
       });
     }
   });
+
+  group("round trip", () {
+    for (var mode in [PolybiosMode.AZ09, PolybiosMode.ZA90]) {
+      for (var matrix4x10 in [true, false]) {
+        for (var key in matrix4x10 ? ['geo cash', 'g.eo cas'] : ['geo casht', 'a/b cdefg', 'a.b cdefg']) {
+          test('key: $key, matrix4x10: $matrix4x10, mode: $mode', () {
+            var encoded = encryptStraddlingCheckerboard('FINAL AM SEE 42', key, '', '', matrix4x10, mode: mode, alphabet: '');
+            var decoded = decryptStraddlingCheckerboard(encoded.output, key, '', '', matrix4x10, mode: mode, alphabet: '');
+            expect(decoded.output, 'FINAL AM SEE 42');
+          });
+        }
+      }
+    }
+
+    test('custom alphabet 4x10 without slash', () {
+      var alphabet = 'ZYXWVUTSRQPONMLKJIHGFEDCBA.0123456789';
+      var encoded = encryptStraddlingCheckerboard('SEE 42', 'geoctis', '', '', true, mode: PolybiosMode.CUSTOM, alphabet: alphabet);
+      var decoded = decryptStraddlingCheckerboard(encoded.output, 'geoctis', '', '', true, mode: PolybiosMode.CUSTOM, alphabet: alphabet);
+      expect(decoded.output, 'SEE 42');
+    });
+  });
+
+  group("invalid input", () {
+    test('repeated column', () {
+      var _actual = encryptStraddlingCheckerboard('test', 'roastbcd', '', '0012345678', false, alphabet: '');
+      expect(_actual.output, 'straddlingcheckerboard_wrong_order_error');
+    });
+
+    test('incomplete last character', () {
+      expect(decryptStraddlingCheckerboard('480348', 'roastbcd', '', '', false, alphabet: '').output, 'TEST');
+      expect(decryptStraddlingCheckerboard('480348', 'roastbc', '', '', true, alphabet: '').output, isNot(contains('error')));
+    });
+  });
 }
