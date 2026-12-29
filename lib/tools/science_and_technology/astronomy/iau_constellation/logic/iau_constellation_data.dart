@@ -86,7 +86,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_ara",
       position: "S",
       area: 237.057,
-      visibility: "25° N - 90° S",
+      visibility: "22° N - 90° S",
       magnitudo: 2.85),
   Constellation(
       ConstellationName: "Aries",
@@ -116,7 +116,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_bootes",
       position: "N",
       area: 906.831,
-      visibility: "90° N - 50° S",
+      visibility: "90° N - 35° S",
       magnitudo: -0.05),
   Constellation(
       ConstellationName: "Caelum",
@@ -136,7 +136,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_camelopardalis",
       position: "N",
       area: 756.828,
-      visibility: "90° N - 37° S",
+      visibility: "90° N - 4° S",
       magnitudo: 4.03),
   Constellation(
       ConstellationName: "Cancer",
@@ -146,7 +146,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_cancer",
       position: "N",
       area: 505.872,
-      visibility: "90° N - 60° S",
+      visibility: "90° N - 57° S",
       magnitudo: 3.52),
   Constellation(
       ConstellationName: "Canes Venatici",
@@ -176,7 +176,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_canis_minor",
       position: "N s",
       area: 183.367,
-      visibility: "89° N - 77° S",
+      visibility: "90° N - 77° S",
       magnitudo: 0.37),
   Constellation(
       ConstellationName: "Capricornus",
@@ -226,7 +226,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_cepheus",
       position: "N",
       area: 587.787,
-      visibility: "90° N - 10° S",
+      visibility: "90° N - 1° S",
       magnitudo: 2.45),
   Constellation(
       ConstellationName: "Cetus",
@@ -236,7 +236,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_cetus",
       position: "S n",
       area: 1231.41,
-      visibility: "70° N - 90° S",
+      visibility: "65° N - 80° S",
       magnitudo: 2.04),
   Constellation(
       ConstellationName: "Chamaeleon",
@@ -256,7 +256,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_circinus",
       position: "S",
       area: 93.353,
-      visibility: "20° N - 90° S",
+      visibility: "19° N - 90° S",
       magnitudo: 3.19),
   Constellation(
       ConstellationName: "Columba",
@@ -266,7 +266,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_columba",
       position: "S",
       area: 270.184,
-      visibility: "41° N - 90° S",
+      visibility: "47° N - 90° S",
       magnitudo: 2.65),
   Constellation(
       ConstellationName: "Coma Berenices",
@@ -276,7 +276,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_coma_berenices",
       position: "N",
       area: 386.475,
-      visibility: "90° N - 56° S",
+      visibility: "90° N - 57° S",
       magnitudo: 4.26),
   Constellation(
       ConstellationName: "Corona Australis",
@@ -286,7 +286,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_corona_australis",
       position: "S",
       area: 127.696,
-      visibility: "44° N - 90° S",
+      visibility: "45° N - 90° S",
       magnitudo: 4.1),
   Constellation(
       ConstellationName: "Corona Borealis",
@@ -346,7 +346,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_delphinus",
       position: "N",
       area: 188.549,
-      visibility: "90° N - 70° S",
+      visibility: "90° N - 69° S",
       magnitudo: 3.63),
   Constellation(
       ConstellationName: "Dorado",
@@ -366,7 +366,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_draco",
       position: "N",
       area: 1082.95,
-      visibility: "90° N - 15° S",
+      visibility: "90° N - 4° S",
       magnitudo: 2.24),
   Constellation(
       ConstellationName: "Equuleus",
@@ -386,7 +386,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_eridanus",
       position: "S n",
       area: 1137.92,
-      visibility: "32° N - 89° S",
+      visibility: "32° N - 90° S",
       magnitudo: 0.5),
   Constellation(
       ConstellationName: "Fornax",
@@ -396,7 +396,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_fornax",
       position: "S",
       area: 397.502,
-      visibility: "50° N - 90° S",
+      visibility: "51° N - 90° S",
       magnitudo: 3.87),
   Constellation(
       ConstellationName: "Gemini",
@@ -406,7 +406,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_gemini",
       position: "N",
       area: 513.761,
-      visibility: "90° N - 60° S",
+      visibility: "90° N - 55° S",
       magnitudo: 1.16),
   Constellation(
       ConstellationName: "Grus",
@@ -416,7 +416,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_grus",
       position: "S",
       area: 365.513,
-      visibility: "35° N - 90° S",
+      visibility: "34° N - 90° S",
       magnitudo: 1.74),
   Constellation(
       ConstellationName: "Hercules",
@@ -436,7 +436,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_horologium",
       position: "S",
       area: 248.885,
-      visibility: "20° N - 90° S",
+      visibility: "23° N - 90° S",
       magnitudo: 3.85),
   Constellation(
       ConstellationName: "Hydra",
@@ -446,7 +446,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_hydra",
       position: "S n",
       area: 1302.84,
-      visibility: "55° N - 83° S",
+      visibility: "54° N - 83° S",
       magnitudo: 1.98),
   Constellation(
       ConstellationName: "Hydrus",
@@ -476,7 +476,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_lacerta",
       position: "N",
       area: 200.688,
-      visibility: "90° N - 40° S",
+      visibility: "90° N - 33° S",
       magnitudo: 3.77),
   Constellation(
       ConstellationName: "Leo",
@@ -496,7 +496,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_leo_minor",
       position: "N",
       area: 231.956,
-      visibility: "90° N - 48° S",
+      visibility: "90° N - 49° S",
       magnitudo: 3.83),
   Constellation(
       ConstellationName: "Lepus",
@@ -506,7 +506,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_lepus",
       position: "S",
       area: 290.291,
-      visibility: "60° N - 90° S",
+      visibility: "63° N - 90° S",
       magnitudo: 2.58),
   Constellation(
       ConstellationName: "Libra",
@@ -536,7 +536,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_lynx",
       position: "N",
       area: 545.386,
-      visibility: "90° N - 35° S",
+      visibility: "90° N - 28° S",
       magnitudo: 3.13),
   Constellation(
       ConstellationName: "Lyra",
@@ -546,7 +546,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_lyra",
       position: "N",
       area: 286.476,
-      visibility: "90° N - 29° S",
+      visibility: "90° N - 42° S",
       magnitudo: 0.03),
   Constellation(
       ConstellationName: "Mensa",
@@ -576,7 +576,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_monoceros",
       position: "S N",
       area: 481.569,
-      visibility: "75° N - 85° S",
+      visibility: "79° N - 78° S",
       magnitudo: 3.76),
   Constellation(
       ConstellationName: "Musca",
@@ -586,7 +586,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_musca",
       position: "S",
       area: 138.355,
-      visibility: "10° N - 90° S",
+      visibility: "14° N - 90° S",
       magnitudo: 2.69),
   Constellation(
       ConstellationName: "Norma",
@@ -606,7 +606,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_octans",
       position: "S",
       area: 291.045,
-      visibility: "05° N - 90° S",
+      visibility: "00° N - 90° S",
       magnitudo: 3.76),
   Constellation(
       ConstellationName: "Ophiuchus",
@@ -616,7 +616,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_ophiuchus",
       position: "S N",
       area: 948.34,
-      visibility: "80° N - 80° S",
+      visibility: "60° N - 76° S",
       magnitudo: 2.08),
   Constellation(
       ConstellationName: "Orion",
@@ -626,7 +626,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_orion",
       position: "N S",
       area: 594.12,
-      visibility: "85° N - 75° S",
+      visibility: "79° N - 67° S",
       magnitudo: 0.12),
   Constellation(
       ConstellationName: "Pavo",
@@ -646,7 +646,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_pegasus",
       position: "N",
       area: 1120.79,
-      visibility: "90° N - 65° S",
+      visibility: "90° N - 53° S",
       magnitudo: 2.38),
   Constellation(
       ConstellationName: "Perseus",
@@ -656,7 +656,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_perseus",
       position: "N",
       area: 614.997,
-      visibility: "90° N - 35° S",
+      visibility: "90° N - 31° S",
       magnitudo: 1.79),
   Constellation(
       ConstellationName: "Phoenix",
@@ -676,7 +676,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_pictor",
       position: "S",
       area: 246.739,
-      visibility: "25° N - 90° S",
+      visibility: "26° N - 90° S",
       magnitudo: 3.27),
   Constellation(
       ConstellationName: "Pisces",
@@ -696,7 +696,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_piscis_austrinus",
       position: "S",
       area: 245.375,
-      visibility: "50° N - 90° S",
+      visibility: "54° N - 90° S",
       magnitudo: 1.16),
   Constellation(
       ConstellationName: "Puppis",
@@ -736,7 +736,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_sagitta",
       position: "N",
       area: 79.923,
-      visibility: "90° N - 70° S",
+      visibility: "90° N - 68° S",
       magnitudo: 3.51),
   Constellation(
       ConstellationName: "Sagittarius",
@@ -746,7 +746,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_sagittarius",
       position: "S",
       area: 867.432,
-      visibility: "55° N - 90° S",
+      visibility: "45° N - 90° S",
       magnitudo: 1.85),
   Constellation(
       ConstellationName: "Scorpius",
@@ -766,7 +766,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_sculptor",
       position: "S",
       area: 474.764,
-      visibility: "50° N - 90° S",
+      visibility: "51° N - 90° S",
       magnitudo: 4.27),
   Constellation(
       ConstellationName: "Scutum",
@@ -776,7 +776,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_scutum",
       position: "S",
       area: 109.114,
-      visibility: "74° N - 64° S",
+      visibility: "74° N - 90° S",
       magnitudo: 3.85),
   Constellation(
       ConstellationName: "Serpens",
@@ -796,7 +796,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_sextans",
       position: "S N",
       area: 313.515,
-      visibility: "78° N - 83° S",
+      visibility: "78° N - 84° S",
       magnitudo: 4.49),
   Constellation(
       ConstellationName: "Taurus",
@@ -806,7 +806,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_taurus",
       position: "N s",
       area: 797.249,
-      visibility: "90° N - 65° S",
+      visibility: "89° N - 59° S",
       magnitudo: 0.85),
   Constellation(
       ConstellationName: "Telescopium",
@@ -826,7 +826,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_triangulum",
       position: "N",
       area: 131.847,
-      visibility: "90° N - 50° S",
+      visibility: "90° N - 53° S",
       magnitudo: 3),
   Constellation(
       ConstellationName: "Triangulum Australe",
@@ -866,7 +866,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_ursa_minor",
       position: "N",
       area: 255.864,
-      visibility: "90° N - 10° S",
+      visibility: "90° N - 0° S",
       magnitudo: 1.97),
   Constellation(
       ConstellationName: "Vela",
@@ -896,7 +896,7 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_volans",
       position: "S",
       area: 141.354,
-      visibility: "14° N - 90° S",
+      visibility: "15° N - 90° S",
       magnitudo: 3.77),
   Constellation(
       ConstellationName: "Vulpecula",
@@ -906,6 +906,6 @@ final List<Constellation> allConstellations = [
       name: "iau_constellation_vulpecula",
       position: "N",
       area: 268.165,
-      visibility: "90° N - 55° S",
+      visibility: "90° N - 61° S",
       magnitudo: 4.44)
 ];

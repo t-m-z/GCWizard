@@ -351,7 +351,7 @@ PostcodeResult _decode(String code, PostcodeFormat format) {
           code,
           postalCode,
           postalCodeCheckSum.isEmpty ? '?' : postalCodeCheckSum,
-          postalCodeCheckSum == _calcChecksum(postalCode),
+          !invalidData && postalCodeCheckSum == _calcChecksum(postalCode),
           '', '', '',
           PostcodeFormat.Linear30,
           invalidData ? ErrorCode.Invalid : ErrorCode.Ok);
@@ -377,7 +377,7 @@ PostcodeResult _decode(String code, PostcodeFormat format) {
           code,
           postalCode,
           postalCodeCheckSum.isEmpty ? '?' : postalCodeCheckSum,
-          postalCodeCheckSum == _calcChecksum(postalCode),
+          !invalidData && postalCodeCheckSum == _calcChecksum(postalCode),
           '', '', '',
           PostcodeFormat.Linear36,
           invalidData ? ErrorCode.Invalid : ErrorCode.Ok);
@@ -414,7 +414,7 @@ PostcodeResult _decode(String code, PostcodeFormat format) {
           code,
           postalCode,
           postalCodeCheckSum.isEmpty ? '?' : postalCodeCheckSum,
-          postalCodeCheckSum == _calcChecksum(postalCode),
+          !invalidData && postalCodeCheckSum == _calcChecksum(postalCode),
           _decode8421(numbers[5]) + _decode8421(numbers[4]) + _decode8421(numbers[3]),
           _decode8421(numbers[2]) + _decode8421(numbers[1]) + _decode8421(numbers[0]),
           '',
@@ -455,7 +455,7 @@ PostcodeResult _decode(String code, PostcodeFormat format) {
           code,
           postalCode,
           postalCodeCheckSum.isEmpty ? '?' : postalCodeCheckSum,
-          postalCodeCheckSum == _calcChecksum(postalCode),
+          !invalidData && postalCodeCheckSum == _calcChecksum(postalCode),
           _decode8421(numbers[7]) + _decode8421(numbers[6]) + _decode8421(numbers[5]),
           _decode8421(numbers[4]) + _decode8421(numbers[3]) + _decode8421(numbers[2]),
           _decode8421(numbers[1]) + _decode8421(numbers[0]),
@@ -473,6 +473,8 @@ bool _checkDataValid(List<String> numbers) {
 }
 
 String _calcChecksum(String postalCode) {
+  // none of the digits could be read
+  if (postalCode.isEmpty) return '';
   return ((10 - (crossSum([int.parse(postalCode)]).toInt() % 10)) % 10).toString();
 }
 
