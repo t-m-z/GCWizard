@@ -67,7 +67,13 @@ final class NumberOutput extends ToolOutput {
 final class TableOutput extends ToolOutput {
   final List<String> columnKeys;
   final List<List<String>> rows;
-  TableOutput(this.columnKeys, this.rows)
+
+  /// Spalten, deren Zellen Textschlüssel sind, zum Beispiel Ländernamen. Die App
+  /// übersetzt sie und sortiert die Tabelle nach der ersten davon; der Kern
+  /// kennt die Sprache nicht.
+  final Set<int> translatedColumns;
+
+  TableOutput(this.columnKeys, this.rows, {this.translatedColumns = const {}})
     : assert(rows.every((row) => row.length == columnKeys.length));
 
   @override
@@ -76,8 +82,17 @@ final class TableOutput extends ToolOutput {
     for (final row in rows) row.join('\t'),
   ].join('\n');
 
+  /// Für Verlauf und Vorschau, ohne die unlesbaren Textschlüssel.
   @override
-  String get display => copy;
+  String get display => translatedColumns.isEmpty
+      ? copy
+      : [
+          for (final row in rows)
+            [
+              for (final (i, cell) in row.indexed)
+                if (!translatedColumns.contains(i) && cell.isNotEmpty) cell,
+            ].join(' '),
+        ].join(', ');
 }
 
 /// Mehrere Ausgaben eines Laufs, je mit Überschrift (Textschlüssel). Jeder

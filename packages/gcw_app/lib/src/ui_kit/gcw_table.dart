@@ -14,6 +14,7 @@ library;
 
 import 'dart:math' as math;
 
+import 'package:gcw_core/gcw_core.dart' show normalizeSearch;
 import 'package:material_ui/material_ui.dart';
 
 import '../tokens.dart';
@@ -35,9 +36,18 @@ List<List<String>> sortRows(
   GcwSortDirection direction,
 ) {
   final numeric = rows.every((r) => num.tryParse(r[column].trim()) != null);
+  // Umlaute und Akzente ordnen sich beim Grundbuchstaben ein: „Ägypten“ steht
+  // unter A, nicht hinter Z.
+  final keys = numeric
+      ? const <String, String>{}
+      : {
+          for (final row in rows)
+            row[column]: '${normalizeSearch(row[column])} ${row[column]}'
+                .toLowerCase(),
+        };
   int compare(List<String> a, List<String> b) => numeric
       ? num.parse(a[column].trim()).compareTo(num.parse(b[column].trim()))
-      : a[column].toLowerCase().compareTo(b[column].toLowerCase());
+      : keys[a[column]]!.compareTo(keys[b[column]]!);
   // `List.sort` ist in Dart nicht stabil. Bei Gleichstand entscheidet darum
   // die Originalposition, damit gleiche Werte ihre Reihenfolge behalten.
   final sign = direction == GcwSortDirection.ascending ? 1 : -1;

@@ -1,0 +1,22 @@
+{
+  "tool.countries": "Country codes",
+  "countries.keywords": "country countries nation state code list",
+  "countries.name": "Country",
+  "member.countries_callingcode": "Calling codes",
+  "countries.callingcode": "Code",
+  "countries.callingcode.keywords": "phone telephone dialing prefix",
+  "member.countries_vehiclecode": "Vehicle registration codes",
+  "countries.vehiclecode": "Code",
+  "countries.vehiclecode.keywords": "car license plate oval",
+  "member.countries_isocode": "ISO codes (2 and 3 letters, number)",
+  "countries.isocode_2": "2",
+  "countries.isocode_3": "3",
+  "countries.isocode_n": "#",
+  "countries.isocode.keywords": "iso3166 alpha2 alpha3",
+  "member.countries_ioccode": "IOC codes (Olympics)",
+  "countries.ioccode": "Code",
+  "countries.ioccode.keywords": "olympic games committee",
+  "member.countries_embassycodes_ger": "Diplomatic plates (Germany)",
+  "countries.embassycodes_ger": "Number",
+  "countries.embassycodes_ger.keywords": "embassy diplomat car license plate"
+}

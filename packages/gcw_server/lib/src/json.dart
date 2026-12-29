@@ -24,9 +24,12 @@ Map<String, Object?> outputJson(ToolOutput output) => {
     TextOutput(:final value) => value,
     NumberOutput(:final value) => value,
     // Tabelle: Spaltenköpfe bleiben Textschlüssel (der Client übersetzt).
-    TableOutput(:final columnKeys, :final rows) => {
+    // Zellen in `translatedColumns` sind ebenfalls Textschlüssel.
+    TableOutput(:final columnKeys, :final rows, :final translatedColumns) => {
       'columns': columnKeys,
       'rows': rows,
+      if (translatedColumns.isNotEmpty)
+        'translatedColumns': [...translatedColumns],
     },
     SectionsOutput(:final sections) => [
       for (final s in sections)
@@ -147,6 +150,10 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
           'type': 'array',
           'items': {'type': 'string'},
         },
+      },
+      'translatedColumns': {
+        'type': 'array',
+        'items': {'type': 'integer'},
       },
     },
   },

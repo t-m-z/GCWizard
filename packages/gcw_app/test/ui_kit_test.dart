@@ -88,6 +88,20 @@ void main() {
     expect(sortRows(rows, 1, GcwSortDirection.descending).first, ['2', 'c']);
   });
 
+  test('sortRows: Umlaute und Akzente beim Grundbuchstaben', () {
+    final rows = [
+      for (final name in ['Zypern', 'Österreich', 'Oman', 'Ägypten', 'Åland'])
+        [name],
+    ];
+    expect(sortRows(rows, 0, GcwSortDirection.ascending).map((r) => r.single), [
+      'Ägypten',
+      'Åland',
+      'Österreich', // Umlaute zählen wie in der Suche: ö = oe
+      'Oman',
+      'Zypern',
+    ]);
+  });
+
   test('letterOf: Umlaute zählen als Grundbuchstabe, Rest unter #', () {
     expect(letterOf('Ägyptisch'), 'A');
     expect(letterOf('rot-13'), 'R');
