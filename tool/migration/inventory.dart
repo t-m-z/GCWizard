@@ -243,7 +243,8 @@ void _classify(_Entry entry, Map<String, String> families, Map<String, List<Stri
     ..markers.addAll(usage.markers)
     ..foreignTools = usage.foreignTools
     ..hasTests = usage.hasTests
-    ..migrated = sources.migratedTools.contains(entry.family.isNotEmpty ? entry.family : entry.newId);
+    ..migrated = sources.migratedTools.contains(entry.family.isNotEmpty ? entry.family : entry.newId) ||
+        sources.definitions.any((text) => text.contains("'${entry.legacyStorageKey}'"));
 }
 
 bool _exists(String path) => Directory(path).existsSync();
@@ -265,6 +266,9 @@ class _Usage {
 class _SourceIndex {
   final classes = <String, _Declaration>{};
   final migratedTools = <String>{};
+
+  /// Definitions of migrated tools; their aliases also name tools that moved into the family of another tool.
+  final definitions = <String>[];
   final _contents = <String, String>{};
   final _testDirectories = <String>{};
   final _usages = <String, _Usage>{};
@@ -289,6 +293,9 @@ class _SourceIndex {
       migratedTools.addAll(_dartFiles(_coreToolsPath)
           .where((path) => path.endsWith('/run.dart'))
           .map((path) => path.split('/').reversed.elementAt(1)));
+      definitions.addAll(_dartFiles(_coreToolsPath)
+          .where((path) => path.endsWith('/definition.dart'))
+          .map((path) => File(path).readAsStringSync()));
     }
   }
 

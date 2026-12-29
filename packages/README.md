@@ -119,6 +119,16 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Prüfziffern:** ISBN-10, EAN-8, GTIN-14, SSCC, Nummern mit Prüfziffer 0 und der Vorschlag zur IBAN waren in der alten
   App falsch. Der Neubau rechnet nach den Normen, die alte App bekommt eine eigene Korrektur. Entschieden von Thomas (TMZ)
   am 28.12.2026.
+- **Excel-Zeit:** Daten vor dem 01.03.1900 lagen in der alten App einen Tag daneben, viele Uhrzeiten eine Sekunde. In
+  beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
+- **Wheatstone-Cooke-Telegraph:** Falsch waren W mit fünf Nadeln, A mit zwei Nadeln und die Ausgabe `null` mit einer
+  Nadel. In beiden Apps berichtigt. Entschieden von Thomas (TMZ) am 29.12.2026.
+
+Noch zu prüfen:
+
+- **Wheatstone-Cooke-Telegraph, zwei Nadeln:** C und D sind vielleicht vertauscht. In der Symboltabelle
+  `cookewheatstone_2` hat C dieselbe Form wie L und U, und D dieselbe wie M und V; in der Codetabelle
+  (`gauss_weber_telegraph/codes.dart`) ist es umgekehrt. Es fehlt eine Quelle, die das entscheidet.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 
