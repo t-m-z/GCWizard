@@ -956,7 +956,7 @@ hexadecimal,hexadecimal,Hexadecimal_hexadecimal,Hexadecimal,SCIENCE_AND_TECHNOLO
 hill,hill,Hill_hill,Hill,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,science_and_technology/divisor,,lib/tools/crypto_and_encodings/hill/widget/hill.dart
 hohoho,hohoho,Hohoho_hohoho,Hohoho,,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/hohoho/widget/hohoho.dart
 homophone,homophone,Homophone_homophone,Homophone,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/homophone/widget/homophone.dart
-houdini,houdini,Houdini_houdini,Houdini,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/houdini/widget/houdini.dart
+houdini,houdini,Houdini_houdini,Houdini,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/houdini/widget/houdini.dart
 humidex,humidex,Humidex_humidex,Humidex,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/humidex/widget/humidex.dart
 hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
 iataicao,iataicao,IATAICAOSearch_iataicao,IATAICAOSearch,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/iata_icao_search/widget/iata_icao_search.dart
@@ -973,7 +973,7 @@ jupiter,jupiter,Jupiter_jupiter,Jupiter,CRYPTOGRAPHY,single,,C,migrated,codec|ch
 kamasutra,kamasutra,Kamasutra_kamasutra,Kamasutra,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/kamasutra/widget/kamasutra.dart
 kaprekar,kaprekar,Kaprekar_kaprekar,Kaprekar,SCIENCE_AND_TECHNOLOGY,single,,C,open,integer,,no,,,lib/tools/science_and_technology/kaprekar/widget/kaprekar.dart
 karol_robot,karol_robot,KarolRobot_karol_robot,KarolRobot,,single,,C,open,codec|choice|flag text,,yes,images_and_files/binary2image,,lib/tools/crypto_and_encodings/esoteric_programming_languages/karol_robot/widget/karol_robot.dart
-kenny,kenny,Kenny_kenny,Kenny,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/kenny/widget/kenny.dart
+kenny,kenny,Kenny_kenny,Kenny,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/kenny/widget/kenny.dart
 keyboard_layout,keyboard_layout,KeyboardLayout_keyboard_layout,KeyboardLayout,,single,,C,open,text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_layout/widget/keyboard_layout.dart
 keyboard_numbers,keyboard_numbers,KeyboardNumbers_keyboard_numbers,KeyboardNumbers,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart
 larrabee,larrabee,Larrabee_larrabee,Larrabee,,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/vigenere,,lib/tools/crypto_and_encodings/larrabee/widget/larrabee.dart
@@ -984,8 +984,8 @@ malbolge,malbolge,Malbolge_malbolge,Malbolge,,single,,C,open,codec|choice|flag f
 mathematical_constants,mathematical_constants,MathematicalConstants_mathematical_constants,MathematicalConstants,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,no,,,lib/tools/science_and_technology/mathematical_constants/widget/mathematical_constants.dart
 mexicanarmycipherwheel,mexicanarmycipherwheel,MexicanArmyCipherWheel_mexicanarmycipherwheel,MexicanArmyCipherWheel,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/mexican_army_cipher_wheel/widget/mexican_army_cipher_wheel.dart
 midi,midi,MIDI_midi,MIDI,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec|choice|flag integer,,no,,,lib/tools/science_and_technology/midi/midi_overview/widget/midi_overview.dart
-morbit,morbit,Morbit_morbit,Morbit,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/morbit/widget/morbit.dart
-morse,morse,Morse_morse,Morse,,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/morse/widget/morse.dart
+morbit,morbit,Morbit_morbit,Morbit,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/morbit/widget/morbit.dart
+morse,morse,Morse_morse,Morse,,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/morse/widget/morse.dart
 navajo,navajo,Navajo_navajo,Navajo,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/navajo/widget/navajo.dart
 navajolist,navajolist,NavajoList_navajolist,NavajoList,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/navajo/widget/navajo_list.dart
 nema,nema,NEMA_nema,NEMA,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/nema/widget/nema.dart
@@ -1004,7 +1004,7 @@ piano,piano,Piano_piano,Piano,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec
 piglatin,piglatin,PigLatin_piglatin,PigLatin,,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/pig_latin/widget/pig_latin.dart
 playfair,playfair,Playfair_playfair,Playfair,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/polybios,,lib/tools/crypto_and_encodings/playfair/widget/playfair.dart
 pokemon_code,pokemon_code,Pokemon_pokemon_code,Pokemon,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/pokemon/widget/pokemon.dart
-pollux,pollux,Pollux_pollux,Pollux,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/pollux/widget/pollux.dart
+pollux,pollux,Pollux_pollux,Pollux,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/pollux/widget/pollux.dart
 polybios,polybios,Polybios_polybios,Polybios,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/polybios/widget/polybios.dart
 porta,porta,Porta_porta,Porta,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/porta/widget/porta.dart
 postcode,postcode,Postcode_postcode,Postcode,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution science_and_technology/cross_sums,,lib/tools/science_and_technology/postcode/widget/postcode.dart
@@ -1090,7 +1090,7 @@ uic_wagoncode_passenger_lettercodes,uic_wagoncode_passenger_lettercodes,UICWagon
 uic_wagoncode_vkm,uic_wagoncode_vkm,UICWagonCodeVKM_uic_wagoncode_vkm,UICWagonCodeVKM,,single,,C,open,choice codec|choice|flag text,,no,,,lib/tools/science_and_technology/uic_wagoncode/widget/uic_wagoncode_vkm.dart
 unitconverter,unitconverter,UnitConverter_unitconverter,UnitConverter,SCIENCE_AND_TECHNOLOGY,single,,C,open,decimal,,no,,,lib/tools/science_and_technology/unit_converter/widget/unit_converter.dart
 universalproductcode,universalproductcode,UniversalProductCode_universalproductcode,UniversalProductCode,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,images_and_files/binary2image,,lib/tools/crypto_and_encodings/universal_product_code/widget/universal_product_code.dart
-upsidedown,upsidedown,UpsideDown_upsidedown,UpsideDown,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/upsidedown/widget/upsidedown.dart
+upsidedown,upsidedown,UpsideDown_upsidedown,UpsideDown,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/upsidedown/widget/upsidedown.dart
 urwigo_hashbreaker,urwigo_hashbreaker,UrwigoHashBreaker_urwigo_hashbreaker,UrwigoHashBreaker,,single,,C,open,codec|choice|flag integer text,,no,wherigo wherigo/krevo,,lib/tools/wherigo/urwigo_hashbreaker/widget/urwigo_hashbreaker.dart
 urwigo_textdeobfuscation,urwigo_textdeobfuscation,UrwigoTextDeobfuscation_urwigo_textdeobfuscation,UrwigoTextDeobfuscation,,single,,C,open,codec|choice|flag text,,no,wherigo,,lib/tools/wherigo/urwigo_text_deobfuscation/widget/urwigo_text_deobfuscation.dart
 vanity_multitap,vanity_multitap,VanityMultitap_vanity_multitap,VanityMultitap,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/vanity/vanity_multitap/widget/vanity_multitap.dart
@@ -1106,7 +1106,7 @@ whitespace_language,whitespace_language,WhitespaceLanguage_whitespace_language,W
 windchill,windchill,Windchill_windchill,Windchill,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/windchill/widget/windchill.dart
 word_search,word_search,WordSearch_word_search,WordSearch,GAMES,single,,C,open,flag text,,yes,,,lib/tools/games/word_search/widget/word_search.dart
 xkcdcolorcodes,xkcdcolorcodes,XKCDColorCodes_xkcdcolorcodes,XKCDColorCodes,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/colors/xkcd_color_codes/widget/xkcd_color_codes.dart
-zalgo_text,zalgo_text,ZalgoText_zalgo_text,ZalgoText,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/zalgo_text/widget/zalgo_text.dart
+zalgo_text,zalgo_text,ZalgoText_zalgo_text,ZalgoText,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/zalgo_text/widget/zalgo_text.dart
 zebra,zebra,Zebra_zebra,Zebra,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/zebra/widget/zebra.dart
 zodiac,zodiac,Zodiac_zodiac,Zodiac,,single,,C,open,choice codec|choice|flag,,no,,,lib/tools/uncategorized/zodiac/widget/zodiac.dart
 animated_image,animated_image,AnimatedImage_animated_image,AnimatedImage,IMAGES_AND_FILES,exception,,D,open,codec|choice|flag file integer,FormBody+Datei async file,yes,,,lib/tools/images_and_files/animated_image/widget/animated_image.dart

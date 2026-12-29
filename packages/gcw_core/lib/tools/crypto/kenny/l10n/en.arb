@@ -1,0 +1,10 @@
+{
+  "tool.kenny": "Kenny's Code",
+  "kenny.input": "Text",
+  "kenny.key1": "Characters for 0",
+  "kenny.key2": "Characters for 1",
+  "kenny.key3": "Characters for 2",
+  "kenny.case_sensitive": "Case sensitive",
+  "error_kenny_key": "Three different characters or strings are needed.",
+  "kenny.keywords": "kennyscode southpark mpf mfp fmp fpm pmf pfm"
+}

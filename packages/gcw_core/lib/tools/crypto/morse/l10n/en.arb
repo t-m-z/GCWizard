@@ -1,0 +1,13 @@
+{
+  "tool.morse": "Morse",
+  "morse.input": "Text",
+  "morse.code": "Version",
+  "morse.code_itu": "International (ITU)",
+  "morse.code_patent1838": "Morse, patent (1838)",
+  "morse.code_vail1844": "American (1844)",
+  "morse.code_gerke": "Gerke (1848)",
+  "morse.code_steinheil": "Steinheil",
+  "morse.text": "Text",
+  "morse.ambiguous": "Codes with several meanings",
+  "morse.keywords": "dots dashes samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse telegraph"
+}
