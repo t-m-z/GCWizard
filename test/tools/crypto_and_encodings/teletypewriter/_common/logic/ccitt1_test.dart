@@ -78,7 +78,9 @@ void main() {
       {'input' : '', 'expectedOutput' : ''},
 
       {'input' : 'A 1', 'expectedOutput' : '1 8 1'},
-      {'input' : '3', 'expectedOutput' : '8 6'},
+      {'input' : '3', 'expectedOutput' : '8 4'},
+      {'input' : '6', 'expectedOutput' : '8 9'},
+      {'input' : 'YJ', 'expectedOutput' : '4 9'},
       {'input' : '¹', 'expectedOutput' : '8 11'},
     ];
 
@@ -95,7 +97,8 @@ void main() {
       {'input' : <int>[], 'expectedOutput' : ''},
 
       {'expectedOutput' : 'A 1', 'input' : [1, 8, 1]},
-      {'expectedOutput' : '3', 'input' : [8, 6]},
+      {'expectedOutput' : '3', 'input' : [8, 4]},
+      {'expectedOutput' : 'IYBJ', 'input' : [6, 4, 12, 9]},
       {'expectedOutput' : '¹', 'input' : [8, 11]},
       {'expectedOutput' : '¹', 'input' : [8, 23]},
     ];
