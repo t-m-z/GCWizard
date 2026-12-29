@@ -59,7 +59,9 @@ class _Kitchen {
     int ingredientIndex = 0;
     List<String> input = additionalIngredients.split(' ');
 
-    Map<String, _Ingredient> ingredients = recipe.getIngredients();
+    // every run of a recipe starts with fresh ingredients
+    Map<String, _Ingredient> ingredients =
+        recipe.getIngredients().map((name, ingredient) => MapEntry(name, _Ingredient._copy(ingredient)));
     var methods = recipe.getMethods();
     var loops = <_LoopData>[];
     _Component? c;
@@ -209,7 +211,7 @@ class _Kitchen {
         case _CHEF_Method.LiquefyBowl:
         case _CHEF_Method.SchuesselErhitzen:
           mixingbowls[m.mixingbowl!].liquefy();
-          bakingdishes[m.mixingbowl!].liquefy();
+          if (m.mixingbowl! < bakingdishes.length) bakingdishes[m.mixingbowl!].liquefy();
           liquefyMissing = false;
           break;
 
@@ -341,6 +343,7 @@ class _Kitchen {
           try {
             _Kitchen k = _Kitchen(recipes, recipes[m.auxrecipe!.toLowerCase()]!, mixingbowls, bakingdishes, language);
             _Container? con = k.cook(additionalIngredients, language, depth + 1);
+            meal.addAll(k.meal); // an auxiliary recipe may serve, too
             if (k.exception) {
               valid = false;
               exception = true;

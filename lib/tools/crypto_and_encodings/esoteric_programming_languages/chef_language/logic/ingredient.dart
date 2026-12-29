@@ -79,6 +79,11 @@ class _Ingredient {
     }
   }
 
+  _Ingredient._copy(_Ingredient other)
+      : _name = other._name,
+        _amount = other._amount,
+        _state = other._state;
+
   int? getAmount() {
     return _amount;
   }

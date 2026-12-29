@@ -67,6 +67,18 @@ List<String> _getAuxiliaryRecipe(
   return output;
 }
 
+/// Returns an ingredient which is not yet in use. If all are in use, they get numbers.
+String _unusedItem(List<String> items, Map<String, String> used, Random random) {
+  for (int number = 1;; number++) {
+    var unused = items.map((item) => number == 1 ? item : '$item $number').where((item) => used[item] == null).toList();
+    if (unused.isEmpty) continue;
+
+    var item = unused[random.nextInt(unused.length)];
+    used[item] = item;
+    return item;
+  }
+}
+
 String generateChef(String language, String title, String remark, String time, String temperature,
     String outputToGenerate, bool auxiliary) {
   int value = 0;
@@ -78,6 +90,7 @@ String generateChef(String language, String title, String remark, String time, S
   Map<String, List<String>> auxiliaryRecipes = <String, List<String>>{}; // store the auxiliary recipes
 
   Map<int, String> amount = <int, String>{}; // store the already got value
+  Map<int, String> amountDry = <int, String>{}; // the same for numbers, they need dry ingredients
   Map<String, String> ingredientListed = <String, String>{}; // store the already used ingredients
 
   List<String> itemList = <String>[]; // List with all ingredients
@@ -124,8 +137,8 @@ String generateChef(String language, String title, String remark, String time, S
       ingredientList.add(32.toString() + ' ml Ambra');
     }
 
-    // divide output into groups of digits and non-digits
-    RegExp expr = RegExp(r'(([\D]+)|([\d]+))+?'); // any non digit | any digit
+    // divide output into groups of digits and non-digits, leading zeros are characters
+    RegExp expr = RegExp(r'([\D]+|0(?=\d)|[\d]+)'); // any non digit | leading zero | any digit
     expr.allMatches(outputToGenerate).forEach((match) {
       if (match.group(1) != null) {
         outputElements.add(match.group(1)!);
@@ -158,11 +171,7 @@ String generateChef(String language, String title, String remark, String time, S
           value = value + 48;
           if (amount[value] == null) {
             // value was not used before <=> a new digit
-            item = itemListLiquid.elementAt(random.nextInt(itemListLiquid.length));
-            while (ingredientListed[item] != null) {
-              item = itemListLiquid.elementAt(random.nextInt(itemListLiquid.length));
-            }
-            ingredientListed[item] = item;
+            item = _unusedItem(itemListLiquid, ingredientListed, random);
             measure = itemListMeasuresLiquid.elementAt(random.nextInt(itemListMeasuresLiquid.length));
             ingredientList.add(value.toString() + ' ' + measure + ' ' + item);
             amount[value] = item;
@@ -172,35 +181,15 @@ String generateChef(String language, String title, String remark, String time, S
             methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
           }
         } else if (value < 100) {
-          // => number 10-99 => store number as char with charcode 10 - 99 => dry, unspecific ingredients
-          if (amount[value] == null) {
-            // value was not used before <=> a new a new number
-            item = itemListDry.elementAt(random.nextInt(itemListDry.length));
+          // => number 10-99 => dry ingredient, so that the number itself is served
+          if (amountDry[value] == null) {
+            // value was not used before <=> a new number
+            item = _unusedItem(itemListDry, ingredientListed, random);
             measure = itemListMeasuresDry.elementAt(random.nextInt(itemListMeasuresDry.length));
-            while (ingredientListed[item] != null) {
-              item = itemListDry.elementAt(random.nextInt(itemListDry.length));
-            }
-            ingredientListed[item] = item;
             ingredientList.add(value.toString() + ' ' + measure + ' ' + item);
-            amount[value] = item;
-            methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
-          } else {
-            // number was already processed
-            if (itemListLiquid.contains(amount[value])) {
-              // value is used with liquid => process and get new dry ingredient
-              item = itemListDry.elementAt(random.nextInt(itemListDry.length));
-              measure = itemListMeasuresDry.elementAt(random.nextInt(itemListMeasuresDry.length));
-              while (ingredientListed[item] != null) {
-                item = itemListDry.elementAt(random.nextInt(itemListDry.length));
-              }
-              ingredientListed[item] = item;
-              ingredientList.add(value.toString() + ' ' + measure + ' ' + item);
-              amount[value] = item;
-              methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
-            } else {
-              methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
-            }
+            amountDry[value] = item;
           }
+          methodList.add(_getText(_CHEF_textId.Put, amountDry[value]!, language));
         } else {
           // value >= 100 => auxiliary recipe to provide number: pour, clean, serve with, pour
 
@@ -246,14 +235,8 @@ String generateChef(String language, String title, String remark, String time, S
           value = element.codeUnitAt(0);
           if (amount[value] == null) {
             // a new character
-            item = itemListLiquid.elementAt(random.nextInt(itemListLiquid.length)); // get liquid item [measure,name]
+            item = _unusedItem(itemListLiquid, ingredientListed, random);
             measure = itemListMeasuresLiquid.elementAt(random.nextInt(itemListMeasuresLiquid.length));
-
-            while (ingredientListed[item] != null) {
-              // ingredient already in use
-              item = itemListLiquid.elementAt(random.nextInt(itemListLiquid.length));
-            }
-            ingredientListed[item] = item;
             ingredientList.add(value.toString() + ' ' + measure + ' ' + item);
             amount[value] = item;
             methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
@@ -281,12 +264,8 @@ String generateChef(String language, String title, String remark, String time, S
     for (var element in outputElements) {
       value = element.codeUnitAt(0);
       if (amount[value] == null) {
-        item = itemList.elementAt(random.nextInt(itemList.length));
+        item = _unusedItem(itemList, ingredientListed, random);
         measure = itemListMeasure.elementAt(random.nextInt(itemListMeasure.length));
-        while (ingredientListed[item] != null) {
-          item = itemList.elementAt(random.nextInt(itemList.length));
-        }
-        ingredientListed[item] = item;
         ingredientList.add(value.toString() + ' ' + measure + ' ' + item);
         amount[value] = item;
         methodList.add(_getText(_CHEF_textId.Put, amount[value]!, language));
@@ -338,7 +317,7 @@ bool isValid(String input) {
 }
 
 CHEFOutputInterpret interpretChef(String language, String? recipe, String? input) {
-  if (recipe == null || recipe.isEmpty) return CHEFOutputInterpret(output: <String>[], recipe: '');
+  if (recipe == null || recipe.trim().isEmpty) return CHEFOutputInterpret(output: <String>[], recipe: '');
   return _decodeChef(language, normalizeUmlauts(recipe.toLowerCase().replaceAll(RegExp(r' +'), ' ')), input ?? '');
 }
 

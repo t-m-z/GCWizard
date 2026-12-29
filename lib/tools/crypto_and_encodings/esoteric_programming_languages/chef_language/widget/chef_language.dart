@@ -204,7 +204,7 @@ class _ChefState extends State<Chef> {
                   'chef_error_structure_recipe',
                   'chef_error_structure_recipe_missing_title'
                 ]);
-              } else if (_currentOutputGenerator.isEmpty) {
+              } else if (_currentOutputToGenerate.isEmpty) {
                 _currentOutputGenerator = chefBuildOutputText(context, [
                   'chef_error_structure_recipe',
                   'chef_error_structure_recipe_missing_output'
