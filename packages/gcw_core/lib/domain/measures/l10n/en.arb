@@ -1,0 +1,4 @@
+{
+  "error_measures_negative": "The value must not be negative.",
+  "error_measures_undefined": "There is no result for these values."
+}

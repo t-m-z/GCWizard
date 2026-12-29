@@ -1,0 +1,15 @@
+{
+  "tool.quadratic_equation": "Quadratic equation",
+  "quadratic_equation.a": "a (of x²)",
+  "quadratic_equation.b": "b (of x)",
+  "quadratic_equation.c": "c (constant)",
+  "quadratic_equation.x": "x",
+  "quadratic_equation.x1": "x₁",
+  "quadratic_equation.x2": "x₂",
+  "quadratic_equation.hint": "Hint",
+  "quadratic_equation.complex": "The solutions are complex numbers.",
+  "quadratic_equation.linear": "a is 0, so the equation is linear.",
+  "quadratic_equation.every_number": "a, b and c are 0, every number is a solution.",
+  "error_quadratic_equation_no_solution": "If a and b are 0 and c is not, there is no solution.",
+  "quadratic_equation.keywords": "solve equation ax²+bx+c=0 quadratic formula roots"
+}

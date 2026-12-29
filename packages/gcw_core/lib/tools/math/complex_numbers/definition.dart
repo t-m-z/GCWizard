@@ -1,0 +1,48 @@
+/// Komplexe Zahlen: Metadaten.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const complexNumbersDefinition = ToolDefinition(
+  id: 'complex_numbers',
+  aliases: [ToolAlias('ComplexNumbers_complex_numbers')],
+  titleKey: 'tool.complex_numbers',
+  category: 'math',
+  body: FormBody([
+    FieldSpec(
+      'direction',
+      'complex_numbers.direction',
+      ChoiceFieldKind([
+        Choice('polar', 'complex_numbers.direction_polar'),
+        Choice('cartesian', 'complex_numbers.direction_cartesian'),
+      ]),
+      defaultValue: 'polar',
+    ),
+    FieldSpec(
+      'real',
+      'complex_numbers.real',
+      DecimalFieldKind(),
+      defaultValue: 3.0,
+    ),
+    FieldSpec(
+      'imaginary',
+      'complex_numbers.imaginary',
+      DecimalFieldKind(),
+      defaultValue: 4.0,
+    ),
+    FieldSpec(
+      'radius',
+      'complex_numbers.radius',
+      DecimalFieldKind(),
+      defaultValue: 5.0,
+    ),
+    FieldSpec(
+      'angle',
+      'complex_numbers.angle',
+      DecimalFieldKind(),
+      defaultValue: 60.0,
+    ),
+  ]),
+  keywords: ['complex_numbers.keywords'],
+);

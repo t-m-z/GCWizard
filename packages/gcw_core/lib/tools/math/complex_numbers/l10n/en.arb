@@ -1,0 +1,11 @@
+{
+  "tool.complex_numbers": "Complex numbers",
+  "complex_numbers.direction": "Convert to",
+  "complex_numbers.direction_polar": "Polar coordinates (r, φ)",
+  "complex_numbers.direction_cartesian": "Cartesian (a + b·i)",
+  "complex_numbers.real": "Real part a",
+  "complex_numbers.imaginary": "Imaginary part b",
+  "complex_numbers.radius": "Radius r",
+  "complex_numbers.angle": "Angle φ (°)",
+  "complex_numbers.keywords": "complex polar cartesian imaginary modulus"
+}

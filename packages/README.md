@@ -192,9 +192,14 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Umrechner schreibt Klingonisch ab 10.000, Maori und Rumänisch jetzt richtig. Von Thomas (TMZ) am 29.12.2026
   gemergt.
 - **Blutalkohol:** Die Formeln von Seidl, Watson und Eicker hatten in der alten App falsche Zahlen oder Vorzeichen;
-  berichtigt (Vorschlag von Claude, gilt mit dem Merge).
-- **Humidex und Windchill:** Der Hinweis richtet sich immer nach °C, auch wenn das Ergebnis in °F erscheint (Vorschlag
-  von Claude, gilt mit dem Merge).
+  berichtigt. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Humidex und Windchill:** Der Hinweis richtet sich immer nach °C, auch wenn das Ergebnis in °F erscheint. Von Thomas (TMZ)
+  am 29.12.2026 gemergt.
+- **Geschwindigkeit und Beschleunigung:** Die alte App gab bei „Geschwindigkeit aus Strecke und Zeit“ die Strecke aus und
+  rechnete bei „Zeit aus Strecke und Geschwindigkeit“ mit der Beschleunigung; berichtigt (Vorschlag von Claude, gilt mit
+  dem Merge).
+- **Papierformate:** Tabloid ist hochkant (11 × 17 Zoll), Ledger quer (17 × 11 Zoll); in der alten App waren beide
+  vertauscht (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

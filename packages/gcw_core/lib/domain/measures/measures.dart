@@ -3,6 +3,7 @@
 library;
 
 import '../../src/output.dart';
+import '../../src/result.dart';
 import '../../src/run_contract.dart';
 import '../../src/units.dart';
 
@@ -34,3 +35,26 @@ String roundedText(double value) => displayNumber(
         : value.toStringAsPrecision(3),
   ),
 );
+
+/// Auf [digits] Nachkommastellen gerundet, ohne Nullen am Ende.
+String decimalText(double value, int digits) {
+  final text = value.toStringAsFixed(digits);
+  if (text.contains('e') || !text.contains('.')) return text;
+  final short = text.replaceFirst(RegExp(r'\.?0+$'), '');
+  return short == '-0' ? '0' : short;
+}
+
+/// Fehler, wenn einer der Werte negativ ist. Der Schlüssel ist das Feld.
+AppException? negativeValue(Map<String, double> values) {
+  for (final MapEntry(key: field, :value) in values.entries) {
+    if (!(value >= 0)) {
+      return AppException('error_measures_negative', fields: {'field': field});
+    }
+  }
+  return null;
+}
+
+/// Das Ergebnis, oder ein Fehler, wenn durch 0 geteilt wurde und Ähnliches.
+Result<double> definedValue(double value) => value.isFinite
+    ? Ok(value)
+    : const Err(AppException('error_measures_undefined'));

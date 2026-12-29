@@ -1,0 +1,14 @@
+{
+  "tool.projectiles": "Projectiles and bullets",
+  "projectiles.calculate": "Calculate",
+  "projectiles.calculate_energy": "Kinetic energy",
+  "projectiles.calculate_mass": "Mass",
+  "projectiles.calculate_velocity": "Velocity",
+  "projectiles.mass": "Mass",
+  "projectiles.mass_unit": "Unit of mass",
+  "projectiles.velocity": "Velocity",
+  "projectiles.velocity_unit": "Unit of velocity",
+  "projectiles.energy": "Kinetic energy",
+  "projectiles.energy_unit": "Unit of energy",
+  "projectiles.keywords": "bullet muzzle energy kinetic airsoft"
+}

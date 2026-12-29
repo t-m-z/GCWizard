@@ -1,0 +1,23 @@
+{
+  "tool.paperformat": "Paper formats",
+  "paperformat.series": "Series",
+  "paperformat.series_a": "DIN A",
+  "paperformat.series_b": "DIN B",
+  "paperformat.series_c": "DIN C",
+  "paperformat.series_d": "DIN D",
+  "paperformat.series_us": "US",
+  "paperformat.series_ansi": "US ANSI",
+  "paperformat.series_arch": "US ARCH",
+  "paperformat.unit": "Unit",
+  "paperformat.unit_millimeter": "mm and cm²",
+  "paperformat.unit_meter": "m and m²",
+  "paperformat.unit_inch": "Inches",
+  "paperformat.name": "Name",
+  "paperformat.size_millimeter": "Size (mm)",
+  "paperformat.size_meter": "Size (m)",
+  "paperformat.size_inch": "Size (in)",
+  "paperformat.area_millimeter": "Area (cm²)",
+  "paperformat.area_meter": "Area (m²)",
+  "paperformat.area_inch": "Area (in²)",
+  "paperformat.keywords": "din a4 a3 letter legal envelope paper sheet iso 216"
+}

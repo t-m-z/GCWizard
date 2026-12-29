@@ -1,0 +1,12 @@
+{
+  "tool.right_ascension_to_degree": "Right ascension to degrees",
+  "right_ascension_to_degree.direction": "Convert to",
+  "right_ascension_to_degree.direction_degrees": "Degrees",
+  "right_ascension_to_degree.direction_right_ascension": "Right ascension (h:min:s)",
+  "right_ascension_to_degree.value": "Right ascension or degrees",
+  "right_ascension_to_degree.format": "Format",
+  "right_ascension_to_degree.degrees": "Degrees",
+  "error_right_ascension_format": "Please enter the right ascension as hours, minutes and seconds, for example 4:27:40.386.",
+  "error_right_ascension_degrees": "Please enter degrees, for example 66.918275 or 66° 55' 5.79\".",
+  "right_ascension_to_degree.keywords": "astronomy star coordinates hour angle equatorial ra"
+}
