@@ -947,7 +947,7 @@ gcd,gcd,GCD_gcd,GCD,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,,,yes,,,lib/tools/
 geohashing,geohashing,Geohashing_geohashing,Geohashing,CRYPTOGRAPHY,single,,C,open,codec|choice|flag decimal integer,,yes,coords/map_view crypto_and_encodings/hashes,,lib/tools/coords/geohashing/widget/geohashing.dart
 gray,gray,Gray_gray,Gray,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/gray/widget/gray.dart
 gronsfeld,gronsfeld,Gronsfeld_gronsfeld,Gronsfeld,,single,,C,migrated,codec|choice|flag flag integer text,,yes,crypto_and_encodings/general_codebreakers/substitution_breaker crypto_and_encodings/rotation crypto_and_encodings/vigenere,,lib/tools/crypto_and_encodings/gronsfeld/widget/gronsfeld.dart
-guitarstrings,guitarstrings,GuitarStrings_guitarstrings,GuitarStrings,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/guitar_strings/widget/guitar_strings.dart
+guitarstrings,guitarstrings,GuitarStrings_guitarstrings,GuitarStrings,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,choice codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/guitar_strings/widget/guitar_strings.dart
 hashes_hashbreaker,hashes_hashbreaker,HashBreaker_hashes_hashbreaker,HashBreaker,GENERAL_CODEBREAKERS,single,,C,open,text,async,yes,,,lib/tools/crypto_and_encodings/hashes/hash_breaker/widget/hash_breaker.dart
 hashes_identification,hashes_identification,HashIdentification_hashes_identification,HashIdentification,,single,,C,open,text,,no,,,lib/tools/crypto_and_encodings/hashes/hashes_identification/widget/hashes_identification.dart
 hashes_overview,hashes_overview,HashOverview_hashes_overview,HashOverview,,single,,C,open,text,,no,,,lib/tools/crypto_and_encodings/hashes/hashes_overview/widget/hashes_overview.dart
@@ -959,9 +959,9 @@ homophone,homophone,Homophone_homophone,Homophone,CRYPTOGRAPHY,single,,C,migrate
 houdini,houdini,Houdini_houdini,Houdini,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/houdini/widget/houdini.dart
 humidex,humidex,Humidex_humidex,Humidex,,single,,C,migrated,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/humidex/widget/humidex.dart
 hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
-iataicao,iataicao,IATAICAOSearch_iataicao,IATAICAOSearch,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/iata_icao_search/widget/iata_icao_search.dart
-iau_constellation,iau_constellation,IAUAllConstellations_iau_constellation,IAUAllConstellations,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_all_constellations.dart
-iau_single_constellation,iau_constellation,IAUSingleConstellation_iau_constellation,IAUSingleConstellation,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_single_constellations.dart
+iataicao,iataicao,IATAICAOSearch_iataicao,IATAICAOSearch,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/science_and_technology/iata_icao_search/widget/iata_icao_search.dart
+iau_constellation,iau_constellation,IAUAllConstellations_iau_constellation,IAUAllConstellations,,single,,C,migrated,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_all_constellations.dart
+iau_single_constellation,iau_constellation,IAUSingleConstellation_iau_constellation,IAUSingleConstellation,,single,,C,migrated,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_single_constellations.dart
 icecodes,icecodes,IceCodes_icecodes,IceCodes,,single,,C,migrated,,,no,,,lib/tools/science_and_technology/icecodes/widget/icecodes.dart
 ieee754,ieee754,IEEE754_ieee754,IEEE754,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,codec|choice|flag decimal text,,yes,crypto_and_encodings/reverse science_and_technology/numeral_bases,,lib/tools/science_and_technology/ieee754/widget/ieee754.dart
 ipaddress,ipaddress,IPAddress_ipaddress,IPAddress,,single,,C,migrated,codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/ip_address/widget/ip_address.dart
@@ -974,8 +974,8 @@ kamasutra,kamasutra,Kamasutra_kamasutra,Kamasutra,CRYPTOGRAPHY,single,,C,migrate
 kaprekar,kaprekar,Kaprekar_kaprekar,Kaprekar,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,integer,,no,,,lib/tools/science_and_technology/kaprekar/widget/kaprekar.dart
 karol_robot,karol_robot,KarolRobot_karol_robot,KarolRobot,,single,,C,migrated,codec|choice|flag text,,yes,images_and_files/binary2image,,lib/tools/crypto_and_encodings/esoteric_programming_languages/karol_robot/widget/karol_robot.dart
 kenny,kenny,Kenny_kenny,Kenny,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution science_and_technology/numeral_bases,,lib/tools/crypto_and_encodings/kenny/widget/kenny.dart
-keyboard_layout,keyboard_layout,KeyboardLayout_keyboard_layout,KeyboardLayout,,single,,C,open,text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_layout/widget/keyboard_layout.dart
-keyboard_numbers,keyboard_numbers,KeyboardNumbers_keyboard_numbers,KeyboardNumbers,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart
+keyboard_layout,keyboard_layout,KeyboardLayout_keyboard_layout,KeyboardLayout,,single,,C,migrated,text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_layout/widget/keyboard_layout.dart
+keyboard_numbers,keyboard_numbers,KeyboardNumbers_keyboard_numbers,KeyboardNumbers,,single,,C,migrated,codec|choice|flag text,,no,,,lib/tools/science_and_technology/keyboard/keyboard_numbers/widget/keyboard_numbers.dart
 larrabee,larrabee,Larrabee_larrabee,Larrabee,,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/vigenere,,lib/tools/crypto_and_encodings/larrabee/widget/larrabee.dart
 lcm,lcm,LCM_lcm,LCM,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,,,yes,,,lib/tools/science_and_technology/lcm/widget/lcm.dart
 look_and_say,look_and_say,LookAndSayText_look_and_say,LookAndSayText,,single,,C,migrated,flag integer text,,no,,,lib/tools/science_and_technology/number_sequences/look_and_say/widget/look_and_say_text.dart
@@ -1000,14 +1000,14 @@ pantonecolorcodes,pantonecolorcodes,PantoneColorCodes_pantonecolorcodes,PantoneC
 paperformat,paperformat,PaperFormats_paperformat,PaperFormats,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,,,no,science_and_technology/unit_converter,,lib/tools/science_and_technology/paperformat/widget/paperformat.dart
 periodictable_dataview,periodictable_dataview,PeriodicTableDataView_periodictable_dataview,PeriodicTableDataView,,single,,C,migrated,codec|choice|flag,,no,crypto_and_encodings/roman_numbers/roman_numbers science_and_technology/unit_converter,,lib/tools/science_and_technology/periodic_table/periodic_table_data_view/widget/periodic_table_data_view.dart
 physical_constants,physical_constants,PhysicalConstants_physical_constants,PhysicalConstants,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,no,,,lib/tools/science_and_technology/physical_constants/widget/physical_constants.dart
-piano,piano,Piano_piano,Piano,SCIENCE_AND_TECHNOLOGY,single,,C,open,choice codec|choice|flag,,no,,,lib/tools/science_and_technology/piano/widget/piano.dart
+piano,piano,Piano_piano,Piano,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,choice codec|choice|flag,,no,,,lib/tools/science_and_technology/piano/widget/piano.dart
 piglatin,piglatin,PigLatin_piglatin,PigLatin,,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/pig_latin/widget/pig_latin.dart
 playfair,playfair,Playfair_playfair,Playfair,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/polybios,,lib/tools/crypto_and_encodings/playfair/widget/playfair.dart
 pokemon_code,pokemon_code,Pokemon_pokemon_code,Pokemon,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/pokemon/widget/pokemon.dart
 pollux,pollux,Pollux_pollux,Pollux,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/morse,,lib/tools/crypto_and_encodings/pollux/widget/pollux.dart
 polybios,polybios,Polybios_polybios,Polybios,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/polybios/widget/polybios.dart
 porta,porta,Porta_porta,Porta,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/porta/widget/porta.dart
-postcode,postcode,Postcode_postcode,Postcode,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution science_and_technology/cross_sums,,lib/tools/science_and_technology/postcode/widget/postcode.dart
+postcode,postcode,Postcode_postcode,Postcode,SCIENCE_AND_TECHNOLOGY,single,,C,migrated,codec|choice|flag integer text,,yes,crypto_and_encodings/substitution science_and_technology/cross_sums,,lib/tools/science_and_technology/postcode/widget/postcode.dart
 primealphabet,primealphabet,PrimeAlphabet_primealphabet,PrimeAlphabet,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag text,,yes,crypto_and_encodings/homophone,,lib/tools/crypto_and_encodings/prime_alphabet/widget/prime_alphabet.dart
 primes_integerfactorization,primes_integerfactorization,IntegerFactorization_primes_integerfactorization,IntegerFactorization,,single,,C,migrated,integer,,no,,,lib/tools/science_and_technology/primes/primes_integerfactorization/widget/primes_integerfactorization.dart
 primes_isprime,primes_isprime,IsPrime_primes_isprime,IsPrime,,single,,C,migrated,integer,,no,,,lib/tools/science_and_technology/primes/primes_isprime/widget/primes_isprime.dart
