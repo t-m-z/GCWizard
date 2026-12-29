@@ -15,6 +15,7 @@ import 'package:gcw_app/src/app_scope.dart';
 import 'package:gcw_app/src/l10n.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/tool_page.dart';
+import 'package:gcw_app/src/ui_kit/gcw_grouped_list.dart';
 import 'package:gcw_app/src/views/custom_views.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -123,9 +124,11 @@ Future<void> openFromList(WidgetTester tester, String title) async {
       row,
       500,
       maxScrolls: 200,
+      // Die Liste selbst; ihr Kopf kann eigens scrollen (UIX-SCR-012).
       scrollable: find
-          .byWidgetPredicate(
-            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          .descendant(
+            of: find.byWidgetPredicate((w) => w is GcwGroupedList),
+            matching: find.byType(Scrollable),
           )
           .first,
     );

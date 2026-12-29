@@ -2612,5 +2612,14 @@
   "error_checkdigits_character": "Das Zeichen „{character}“ ist an dieser Stelle nicht erlaubt.",
   "error_checkdigits_nothing_missing": "Bitte jede fehlende Stelle durch ein ? ersetzen.",
   "error_checkdigits_too_many": "Es dürfen höchstens {max} Stellen fehlen.",
-  "error_checkdigits_none_found": "Keine passende Nummer gefunden."
+  "error_checkdigits_none_found": "Keine passende Nummer gefunden.",
+  "tool.rotation": "Rotation: ROT-5, ROT-18, ROT-47",
+  "rotation.input": "Text",
+  "rotation.keywords": "rotx rotn rotation rotierend verschieben",
+  "member.rotation_rot5": "ROT-5 (Ziffern)",
+  "rotation.rot5.keywords": "rot5",
+  "member.rotation_rot18": "ROT-18 (Buchstaben und Ziffern)",
+  "rotation.rot18.keywords": "rot18",
+  "member.rotation_rot47": "ROT-47 (ASCII-Zeichen)",
+  "rotation.rot47.keywords": "rot47"
 }

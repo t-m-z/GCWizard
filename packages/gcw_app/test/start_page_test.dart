@@ -251,7 +251,11 @@ void main() {
     await _tap(tester, _key('start.customize'));
     expect(_key('customize.sheet'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    for (final page in ['/tools', '/category/cryptography']) {
+    for (final page in [
+      '/tools',
+      '/category/cryptography',
+      '/category/symbol_tables',
+    ]) {
       await visit(tester, page);
       expect(tester.takeException(), isNull, reason: page);
     }
@@ -269,10 +273,11 @@ void main() {
       expect(find.text('${toolDefinitions.length} tools'), findsOneWidget);
       await _tap(tester, _key('category.cryptography'));
       expect(locationOf(tester), '/category/cryptography');
-      expect(_key('search'), findsNothing); // unter 13 Einträgen (ui:APP-92)
+      expect(_key('search'), findsOneWidget); // ab 13 Einträgen (ui:APP-92)
       expect(_key('tool.rotation_rot13'), findsNothing); // steckt in der Gruppe
       await _tap(tester, _key('group.group.letter_codes'));
       expect(locationOf(tester), '/group/letter_codes');
+      expect(_key('search'), findsNothing); // unter 13 Einträgen
       await _tap(tester, _key('tool.rotation_rot13'));
       expect(locationOf(tester), '/tool/rotation_rot13');
       await _tap(tester, find.byType(BackButton));

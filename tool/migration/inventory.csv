@@ -827,10 +827,10 @@ suitablenumbers_numbersequence_range,suitablenumbers_numbersequence_range,Number
 superperfect_numbers_numbersequence_range,superperfect_numbers_numbersequence_range,NumberSequenceSuperPerfectNumbersRange_numbersequence_range,NumberSequenceSuperPerfectNumbersRange,,family_member,numbersequence_range,B,migrated,,,no,,,lib/tools/science_and_technology/number_sequences/superperfect_numbers/widget/superperfect_numbers.dart
 taxicabnumbers_numbersequence_range,taxicabnumbers_numbersequence_range,NumberSequenceTaxicabNumbersRange_numbersequence_range,NumberSequenceTaxicabNumbersRange,,family_member,numbersequence_range,B,migrated,,,no,,,lib/tools/science_and_technology/number_sequences/taxicab/widget/taxicab_numbers.dart
 weird_numbers_numbersequence_range,weird_numbers_numbersequence_range,NumberSequenceWeirdNumbersRange_numbersequence_range,NumberSequenceWeirdNumbersRange,,family_member,numbersequence_range,B,migrated,,,no,,,lib/tools/science_and_technology/number_sequences/weird_numbers/widget/weird_numbers.dart
-rotation_rot13,rotation_rot13,Rot13_rotation_rot13,Rot13,,family_member,rotation,B,open,,,no,,rot13,lib/tools/crypto_and_encodings/rotation/rot13/widget/rot13.dart
-rotation_rot18,rotation_rot18,Rot18_rotation_rot18,Rot18,,family_member,rotation,B,open,,,no,,rot18,lib/tools/crypto_and_encodings/rotation/rot18/widget/rot18.dart
-rotation_rot47,rotation_rot47,Rot47_rotation_rot47,Rot47,,family_member,rotation,B,open,,,no,,rot47,lib/tools/crypto_and_encodings/rotation/rot47/widget/rot47.dart
-rotation_rot5,rotation_rot5,Rot5_rotation_rot5,Rot5,,family_member,rotation,B,open,,,no,,rot5,lib/tools/crypto_and_encodings/rotation/rot5/widget/rot5.dart
+rotation_rot13,rotation_rot13,Rot13_rotation_rot13,Rot13,,family_member,rotation,B,migrated,,,no,,rot13,lib/tools/crypto_and_encodings/rotation/rot13/widget/rot13.dart
+rotation_rot18,rotation_rot18,Rot18_rotation_rot18,Rot18,,family_member,rotation,B,migrated,,,no,,rot18,lib/tools/crypto_and_encodings/rotation/rot18/widget/rot18.dart
+rotation_rot47,rotation_rot47,Rot47_rotation_rot47,Rot47,,family_member,rotation,B,migrated,,,no,,rot47,lib/tools/crypto_and_encodings/rotation/rot47/widget/rot47.dart
+rotation_rot5,rotation_rot5,Rot5_rotation_rot5,Rot5,,family_member,rotation,B,migrated,,,no,,rot5,lib/tools/crypto_and_encodings/rotation/rot5/widget/rot5.dart
 beghilos,beghilos,Beghilos_beghilos,Beghilos,CRYPTOGRAPHY,family_member,segmentdisplay_output,B,open,codec|choice|flag text,,yes,science_and_technology/segment_display/7_segment_display,,lib/tools/crypto_and_encodings/beghilos/widget/beghilos.dart
 algol,algol,ALGOL_algol,ALGOL,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/algol/widget/algol.dart
 ccitt,ccitt,CCITTTeletypewriter_ccitt,CCITTTeletypewriter,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt_teletypewriter/widget/ccitt_teletypewriter.dart
