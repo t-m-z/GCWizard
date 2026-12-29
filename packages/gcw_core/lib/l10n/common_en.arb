@@ -338,6 +338,7 @@
   "display.also": "Also possible",
   "display.sign": "Sign",
   "display.meanings": "Meanings",
+  "error_display_code": "“{sign}” is not a sign. A sign looks like this: {example}",
   "error_display_unreadable": "“{sign}” is not a sign. Allowed: {segments}",
   "segmentdisplay.text": "Text",
   "segmentdisplay.segments": "Segments",

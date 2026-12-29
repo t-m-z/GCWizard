@@ -9,9 +9,6 @@ import '../l10n.dart';
 import '../tokens.dart';
 import '../ui_kit/gcw_painter.dart';
 
-/// Größte Breite und Höhe der Zeichnung.
-const _side = 240.0;
-
 class GcwDisplayField extends StatelessWidget {
   const GcwDisplayField({
     super.key,
@@ -43,7 +40,8 @@ class GcwDisplayField extends StatelessWidget {
     final text = controller.text;
     final scene = display.scene(display.current(text));
     final scale =
-        _side / (scene.width > scene.height ? scene.width : scene.height);
+        display.side /
+        (scene.width > scene.height ? scene.width : scene.height);
     IconButton button(String id, IconData icon, String Function()? change) =>
         IconButton(
           key: ValueKey('display.$id'),

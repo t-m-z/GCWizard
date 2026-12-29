@@ -12,6 +12,14 @@ import 'painter_scene.dart';
 /// Ein Zeichen ohne gesetztes Segment.
 const emptyDisplay = '-';
 
+/// Codes statt Segmentnamen. [read] liefert `null` für alles, was kein Code ist,
+/// [write] für Zeichen ohne Code. [example] steht in der Fehlermeldung.
+typedef DisplayNotation = ({
+  Set<String>? Function(String token) read,
+  String? Function(Set<String> lit) write,
+  String example,
+});
+
 /// Beschreibt, was in einem `DisplayFieldKind` zu sehen ist und was ein Tippen
 /// bewirkt.
 final class DisplayInput {
@@ -26,10 +34,19 @@ final class DisplayInput {
   /// Welche Segmente nach dem Tippen auf [segment] gesetzt sind.
   final Set<String> Function(Set<String> lit, String segment) tap;
 
+  /// Kürzere Schreibweise eines Zeichens, etwa `703`; ohne sie stehen die Namen
+  /// der Segmente im Text.
+  final DisplayNotation? notation;
+
+  /// Länge der längeren Seite der Zeichnung in logischen Pixeln.
+  final double side;
+
   const DisplayInput({
     required this.segments,
     required this.scene,
     this.tap = toggleSegment,
+    this.notation,
+    this.side = 240,
   });
 
   /// Schaltet genau ein Segment um.
@@ -39,6 +56,7 @@ final class DisplayInput {
   /// Liest ein Zeichen; `null`, wenn etwas kein Segment ist.
   Set<String>? readDisplay(String token) {
     if (token == emptyDisplay) return const {};
+    if (notation?.read(token) case final lit?) return lit;
     final longestFirst = [...segments]
       ..sort((a, b) => b.length.compareTo(a.length));
     final text = token.toLowerCase().replaceAll(',', '');
@@ -57,6 +75,14 @@ final class DisplayInput {
   /// Schreibt ein Zeichen.
   String writeDisplay(Iterable<String> lit) {
     final on = lit.toSet();
+    if (notation case final notation?) {
+      final code = notation.write(on);
+      // Nur wenn der Code genau dieses Zeichen ergibt.
+      final back = code == null ? null : notation.read(code);
+      if (back != null && back.length == on.length && back.containsAll(on)) {
+        return code!;
+      }
+    }
     final text = segments.where(on.contains).join();
     return text.isEmpty ? emptyDisplay : text;
   }

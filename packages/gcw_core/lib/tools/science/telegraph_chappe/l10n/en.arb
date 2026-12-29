@@ -1,0 +1,9 @@
+{
+  "tool.telegraph_chappe": "Chappe Telegraph",
+  "telegraph_chappe.keywords": "telegraph semaphore optical arms france claude chappe 1792 1794 1809 kulibin russia 1795",
+  "telegraph_chappe.code": "Code table",
+  "telegraph_chappe.digits": "Digits, 1794",
+  "telegraph_chappe.numbers": "Codes 1 to 92, 1809",
+  "telegraph_chappe.ascii": "1809 read as ASCII",
+  "telegraph_chappe.alphabet": "Letters, digits / Kulibin"
+}
