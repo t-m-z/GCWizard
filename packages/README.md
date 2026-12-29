@@ -137,8 +137,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt. Autokey ist kein eigenes Tool mehr, sondern eine Variante; alte
   Links führen dorthin.
 - **Porta und Jägerzaun:** Bei Porta mit 22 Buchstaben gehörten viele Schlüsselbuchstaben (L bis Z) zum falschen Alphabet. Der
-  Jägerzaun ließ Punkte weg und vertauschte ab 33 Latten die Reihenfolge. In beiden Apps berichtigt (Vorschlag von
-  Claude, gilt mit dem Merge).
+  Jägerzaun ließ Punkte weg und vertauschte ab 33 Latten die Reihenfolge. In beiden Apps berichtigt, von Thomas (TMZ)
+  am 29.12.2026 gemergt.
+- **Gespreiztes Schachbrett:** Die alte App verlor Leerzeichen, wenn der Schlüssel einen Schrägstrich enthielt, las Ziffern dann
+  falsch und ließ bei Z–A im Feld 3x10 Punkt und Schrägstrich weg. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit
+  dem Merge).
 
 Noch zu prüfen:
 

@@ -344,5 +344,18 @@
   "letters.custom_alphabet": "Custom alphabet",
   "letters.shifted": "Shifted",
   "letters.reverse": "Reverse",
-  "letters.reverse_key": "Key of the reverse"
+  "letters.reverse_key": "Key of the reverse",
+  "square.order": "Remaining characters",
+  "square.order_az09": "A–Z, 0–9",
+  "square.order_za90": "Z–A, 9–0",
+  "square.order_09az": "0–9, A–Z",
+  "square.order_90za": "9–0, Z–A",
+  "square.merge": "Missing letter (5x5)",
+  "square.merge_j_i": "J becomes I",
+  "square.merge_c_k": "C becomes K",
+  "square.merge_w_vv": "W becomes VV",
+  "square.merge_no_q": "Q is dropped",
+  "square.key": "Key or custom alphabet",
+  "square.text": "Text",
+  "square.grid": "Used square"
 }

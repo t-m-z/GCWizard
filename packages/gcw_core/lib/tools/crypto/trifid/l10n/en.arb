@@ -1,0 +1,11 @@
+{
+  "tool.trifid": "Trifid Cipher",
+  "trifid.input": "Text",
+  "trifid.order": "Remaining characters",
+  "trifid.order_az": "A–Z and +",
+  "trifid.order_za": "Z–A and +",
+  "trifid.block": "Block size",
+  "trifid.grid": "Used squares",
+  "error_trifid_key": "Besides A–Z there is room for only one other character.",
+  "trifid.keywords": "felix delastelle polybios polybius square transposition"
+}
