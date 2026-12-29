@@ -9,8 +9,8 @@ void main() {
       {'input' : '', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'expectedOutput' : ''},
 
       {'input' : 'gcwizard', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_1, 'expectedOutput' : '//\\ \\\\\\\\ \\\\\\/ ///\\ /\\\\/ \\\\ \\/ /\\'},
-      {'input' : 'gcwizard', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_2, 'expectedOutput' : '[/// |] [\\/ |] [/ /] [| \\\\]  [\\\\  |] [\\ \\] [/\\ |]'},
-      {'input' : 'gcwizard', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'expectedOutput' : '||/|\\  |||/ |/\\||  /|||\\ \\|/|| |/||\\'},
+      {'input' : 'gcwizard', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_2, 'expectedOutput' : '[/// |] [\\/ |] [/ /] [| \\\\]  [\\\\ |] [\\ \\] [/\\ |]'},
+      {'input' : 'gcwizard', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'expectedOutput' : '||/|\\  |\\||/ |/\\||  /|||\\ \\|/|| |/||\\'},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -28,8 +28,12 @@ void main() {
       {'input' : '', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'expectedOutput' : ''},
 
       {'expectedOutput' : 'GCWIZARD', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_1, 'input' : '//\\ \\\\\\\\ \\\\\\/ ///\\ /\\\\/ \\\\ \\/ /\\'},
-      {'expectedOutput' : 'GCWIRD', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_2, 'input' : '[/// |] [\\/ |] [/ /] [| \\\\]  [\\\\  |] [\\ \\] [/\\ |]'},
-      {'expectedOutput' : 'GWIARD', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'input' : '||/|\\  |||/ |/\\||  /|||\\ \\|/|| |/||\\'},
+      {'expectedOutput' : 'GCWIARD', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_2, 'input' : '[/// |] [\\/ |] [/ /] [| \\\\]  [\\\\ |] [\\ \\] [/\\ |]'},
+      {'expectedOutput' : 'GWIARD', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_5, 'input' : '||/|\\  |\\||/ |/\\||  /|||\\ \\|/|| |/||\\'},
+
+      {'expectedOutput' : 'A10B', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_1, 'input' : r'\\ \/\/\/ / /\/ /\/\/\ \\\'},
+      // letters without a numeral are skipped in numeral mode
+      {'expectedOutput' : '1', 'version' : GaussWeberTelegraphMode.WHEATSTONE_COOKE_1, 'input' : r'\/\/\/ \\ /'},
     ];
 
     for (var elem in _inputsToExpected) {

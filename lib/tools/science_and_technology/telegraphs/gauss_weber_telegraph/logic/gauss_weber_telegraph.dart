@@ -218,14 +218,15 @@ const Map<String, String> _WHEATSTONE_COOKE_5 = {
   'S': '|\\|/|',
   'T': '||\\|/',
   'U': '\\||/|',
-  'W': '|||/',
+  'W': '|\\||/',
   'Y': '\\|||/',
 };
 
 const Map<String, String> _WHEATSTONE_COOKE_2 = {
   // https://en.wikipedia.org/wiki/Cooke_and_Wheatstone_telegraph
-  'A': '[\\\\  |]',
+  'A': '[\\\\ |]',
   'B': '[\\\\\\ |]',
+  // TODO: To be checked: C and D may be swapped. The symbol table cookewheatstone_2 shows them the other way round.
   'C': '[\\/ |]',
   'D': '[/\\ |]',
   'E': '[/ |]',
@@ -360,7 +361,7 @@ String decodeGaussWeberTelegraph(String input, GaussWeberTelegraphMode mode) {
         letter = false;
         return '';
       } else {
-        if (!letter) character = _WHEATSTONE_COOKE_LETTER_2_NUMERAL[character];
+        if (!letter) character = _WHEATSTONE_COOKE_LETTER_2_NUMERAL[character] ?? '';
       }
       return character;
     }).join();
