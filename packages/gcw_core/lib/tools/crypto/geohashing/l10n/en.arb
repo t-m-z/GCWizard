@@ -1,0 +1,9 @@
+{
+  "tool.geohashing": "Geohashing",
+  "geohashing.field": "Coordinate in the graticule",
+  "geohashing.date": "Date",
+  "geohashing.dow_jones": "Dow Jones opening (0: unknown)",
+  "geohashing.source": "Day of the opening value",
+  "geohashing.point": "Geohash",
+  "geohashing.keywords": "xkcd 426 dow jones graticule"
+}

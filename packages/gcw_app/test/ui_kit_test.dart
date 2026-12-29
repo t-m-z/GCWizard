@@ -1,5 +1,7 @@
 // UI-Kit-Bausteine: GcwTextInput (Kontextmenü, Zwischenablage), GcwChoice
 // (auto-Regel), GcwResult/GcwTable (Abschnitte, Sortieren). UI-027, STATE-039.
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -345,6 +347,37 @@ void main() {
     expect(value.left - table.left, lessThanOrEqualTo(170));
     expect(tester.takeException(), isNull);
   });
+
+  for (final count in [1, GcwTable.virtualFrom]) {
+    testWidgets('Tabelle: Bild zur ersten Spalte, $count Zeilen', (
+      tester,
+    ) async {
+      final png = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'
+        '+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: GcwTable(
+                columns: const [
+                  GcwTableColumn('Symbol'),
+                  GcwTableColumn('Bedeutung'),
+                ],
+                rows: [
+                  for (var i = 0; i < count; i++) ['$i', 'Text $i'],
+                ],
+                images: {'0': png},
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(find.byType(Image), findsOneWidget);
+      expect(find.text('Text 0'), findsOneWidget);
+    });
+  }
 
   testWidgets('Farbspalte: neben dem Farbwert steht die Farbe', (tester) async {
     for (final count in [2, 200]) {

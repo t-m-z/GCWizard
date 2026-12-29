@@ -13,6 +13,7 @@
 library;
 
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:gcw_core/gcw_core.dart' show normalizeSearch;
 import 'package:material_ui/material_ui.dart';
@@ -63,7 +64,12 @@ List<List<String>> sortRows(
 }
 
 class GcwTable extends StatefulWidget {
-  const GcwTable({super.key, required this.columns, required this.rows});
+  const GcwTable({
+    super.key,
+    required this.columns,
+    required this.rows,
+    this.images = const {},
+  });
 
   /// Ab so vielen Zeilen rollt die Tabelle in einem eigenen Fenster und baut
   /// nur die sichtbaren Zeilen (ADR-0014). Es fehlt keine Zeile.
@@ -74,6 +80,12 @@ class GcwTable extends StatefulWidget {
 
   final List<GcwTableColumn> columns;
   final List<List<String>> rows;
+
+  /// Bilder zur ersten Spalte: Text der Zelle → PNG, dunkel auf hell.
+  final Map<String, Uint8List> images;
+
+  /// Kantenlänge dieser Bilder.
+  static const double imageSize = 56;
 
   @override
   State<GcwTable> createState() => _GcwTableState();
@@ -209,7 +221,10 @@ class _GcwTableState extends State<GcwTable> {
         );
         final first = math.min(
           math.max(
-            _textWidth(context, longest, mono),
+            math.max(
+              _textWidth(context, longest, mono),
+              widget.images.isEmpty ? 0 : GcwTable.imageSize,
+            ),
             // Kopf mit Sortierzeichen
             _textWidth(
                   context,
@@ -271,6 +286,32 @@ class _GcwTableState extends State<GcwTable> {
 
   Widget _cell(int column, String cell, TextStyle? style) {
     final text = SelectableText(cell, style: style);
+    if (column == 0) {
+      if (widget.images[cell] case final image?) {
+        return _pad(
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: GcwTable.imageSize,
+                height: GcwTable.imageSize,
+                color: Colors.white,
+                child: Image.memory(
+                  image,
+                  fit: BoxFit.contain,
+                  gaplessPlayback: true,
+                  excludeFromSemantics: true,
+                  errorBuilder: (_, _, _) =>
+                      const Icon(Icons.broken_image_outlined),
+                ),
+              ),
+              text,
+            ],
+          ),
+        );
+      }
+    }
     final color = widget.columns[column].color
         ? int.tryParse(cell.replaceFirst('#', ''), radix: 16)
         : null;

@@ -20,6 +20,13 @@ final class ConstantInfo {
   final String symbol;
   final String value;
   final String unit;
+
+  /// Standardunsicherheit in derselben Schreibweise wie [value]; leer, wenn
+  /// der Wert genau ist.
+  final String uncertainty;
+
+  /// Weitere Namen als Textschlüssel.
+  final List<String> nameKeys;
   const ConstantInfo(
     this.key,
     this.labelKey, {
@@ -27,5 +34,7 @@ final class ConstantInfo {
     required this.symbol,
     required this.value,
     this.unit = '',
+    this.uncertainty = '',
+    this.nameKeys = const [],
   });
 }

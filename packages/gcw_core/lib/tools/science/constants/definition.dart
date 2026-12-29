@@ -8,6 +8,16 @@ import '../../../src/tool.dart';
 
 final constantsDefinition = ToolDefinition(
   id: 'constants',
+  aliases: const [
+    ToolAlias('mathematical_constants', {'constant': 'pi'}),
+    ToolAlias('MathematicalConstants_mathematical_constants', {
+      'constant': 'pi',
+    }),
+    ToolAlias('physical_constants', {'constant': 'speed_of_light'}),
+    ToolAlias('PhysicalConstants_physical_constants', {
+      'constant': 'speed_of_light',
+    }),
+  ],
   titleKey: 'tool.constants',
   category: 'science',
   body: FormBody([
@@ -24,4 +34,12 @@ final constantsDefinition = ToolDefinition(
   keywords: ['constants.keywords'], // Suchbegriffe als ARB-Text (L10N-012)
   groups: ['group.science'],
   order: 20,
+  licenses: const [
+    ToolLicenseOnlineArticle(
+      author: 'National Institute of Standards and Technology (NIST)',
+      title: 'Fundamental Physical Constants (CODATA 2018)',
+      sourceUrl: 'https://physics.nist.gov/cuu/Constants/index.html',
+      licenseType: ToolLicenseType.publicDomain,
+    ),
+  ],
 );

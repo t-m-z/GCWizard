@@ -76,6 +76,10 @@ final class TableOutput extends ToolOutput {
   /// Spalten mit Farbwerten wie `#FF8000`. Die App zeigt die Farbe daneben.
   final Set<int> colorColumns;
 
+  /// Bilder zur ersten Spalte: Text der Zelle → PNG. Die App zeigt das Bild
+  /// über dem Text.
+  final Map<String, Uint8List> images;
+
   /// `false` behält die Reihenfolge der Zeilen auch bei übersetzten Spalten.
   final bool sortTranslated;
 
@@ -84,6 +88,7 @@ final class TableOutput extends ToolOutput {
     this.rows, {
     this.translatedColumns = const {},
     this.colorColumns = const {},
+    this.images = const {},
     this.sortTranslated = true,
   }) : assert(rows.every((row) => row.length == columnKeys.length));
 

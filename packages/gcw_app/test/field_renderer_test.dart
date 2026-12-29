@@ -124,7 +124,7 @@ void main() {
       await pumpTool(tester, 'constants');
       await choose(tester, 'constant', 'Speed of light');
       await run(tester);
-      expect(find.text('c = 299792458 m/s'), findsOneWidget);
+      expect(find.text('299 792 458'), findsOneWidget);
     });
 
     testWidgets('Buchstabenwerte: deutsches Alphabet', (tester) async {
