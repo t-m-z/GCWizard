@@ -769,3 +769,28 @@ const spellingAlphabetField = FieldSpec(
   ]),
   defaultValue: 'nato',
 );
+
+/// Sprache der Zahlwörter aus `domain/phone_keys/`.
+const phoneWordLanguageField = FieldSpec(
+  'language',
+  'phone_keys.language',
+  ChoiceFieldKind([
+    Choice('danish', 'phone_keys.danish'),
+    Choice('german', 'phone_keys.german'),
+    Choice('english', 'phone_keys.english'),
+    Choice('esperanto', 'phone_keys.esperanto'),
+    Choice('french', 'phone_keys.french'),
+    Choice('italian', 'phone_keys.italian'),
+    Choice('latin', 'phone_keys.latin'),
+    Choice('dutch', 'phone_keys.dutch'),
+    Choice('norwegian', 'phone_keys.norwegian'),
+    Choice('polish', 'phone_keys.polish'),
+    Choice('portuguese', 'phone_keys.portuguese'),
+    Choice('russian', 'phone_keys.russian'),
+    Choice('swedish', 'phone_keys.swedish'),
+    Choice('solresol', 'phone_keys.solresol'),
+    Choice('spanish', 'phone_keys.spanish'),
+    Choice('volapuk', 'phone_keys.volapuk'),
+  ]),
+  defaultValue: 'german',
+);
