@@ -12,6 +12,18 @@ void main() {
           const LatLng(48.738596, 8.005247),
           const LatLng(48.770895, 8.014967)
         ]},
+      // returned the same point twice
+      {'coord1': const LatLng(81.388956, -56.027471), 'bearing': 238.91185522415833, 'center': const LatLng(81.359503, -55.983477), 'radius': 3915.3844399358127,
+        'expectedOutput': [
+          const LatLng(81.394471, -55.966292),
+          const LatLng(81.373540, -56.197486)
+        ]},
+      // returned no point
+      {'coord1': const LatLng(50.191963, -48.129967), 'bearing': 45.35314425508499, 'center': const LatLng(50.192147, -48.129668), 'radius': 29.481758492692695,
+        'expectedOutput': [
+          const LatLng(50.191964, -48.129966),
+          const LatLng(50.192336, -48.129379)
+        ]},
     ];
 
     for (var elem in _inputsToExpected) {

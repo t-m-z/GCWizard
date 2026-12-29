@@ -31,8 +31,8 @@ double _getArcExtent(_LLPoint center, double radius, double startCrs, double end
   tempEndCrs = _modpos(endCrs, _M_2PI);
 
   //Calculate the start/end points of the given arc
-  startPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), tempStartCrs, radius / _NMI_IN_METERS, ellipsoid));
-  endPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), tempEndCrs, radius / _NMI_IN_METERS, ellipsoid));
+  startPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), tempStartCrs, radius * _NMI_IN_METERS, ellipsoid));
+  endPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), tempEndCrs, radius * _NMI_IN_METERS, ellipsoid));
 
   //Check if the arc start and end points are within tolerance of each other
   var distBear = distanceBearing(startPoint.toLatLng(), endPoint.toLatLng(), ellipsoid);
@@ -92,8 +92,8 @@ bool _ptIsOnArc(_LLPoint center, double radius, double startCrs, double endCrs, 
   double arcExtent, subExtent;
 
   //Calculate the start/end points of the given arc
-  startPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), startCrs, radius / _NMI_IN_METERS, ellipsoid));
-  endPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), endCrs, radius / _NMI_IN_METERS, ellipsoid));
+  startPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), startCrs, radius * _NMI_IN_METERS, ellipsoid));
+  endPoint = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), endCrs, radius * _NMI_IN_METERS, ellipsoid));
 
   //Check if the test point is within the neighborhood of the arc start point
   var distBear = distanceBearing(startPoint.toLatLng(), testPt.toLatLng(), ellipsoid);
@@ -114,7 +114,7 @@ bool _ptIsOnArc(_LLPoint center, double radius, double startCrs, double endCrs, 
 
   //Check if the test point is outside the neighborhood around the arc for a distance of tol
   //The arc extent may be assumed to be a full circle at this point
-  if ((radius/_NMI_IN_METERS-distToPoint).abs() > tol) {
+  if ((radius - distToPoint / _NMI_IN_METERS).abs() > tol) {
     //test point is outside neighborhood around arc and thus cannot be on the arc
     return false;
   }

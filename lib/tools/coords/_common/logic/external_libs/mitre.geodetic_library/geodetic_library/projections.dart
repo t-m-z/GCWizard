@@ -72,7 +72,7 @@ _ProjectToGeoReturn _projectToGeo(_LLPoint pt1, double geoStartAz, _LLPoint pt3,
     return _ProjectToGeoReturn(pt2, double.nan, distFromPoint);
   } else if (approxDist23 < (300.0 / 6076.0) && pt1IsAtPole == 0) {
     /* pt3 is near geodesic.  Move start point back 10 nm and check again */
-    newPt1 = _LLPoint.fromLatLng(projectionRadian(pt1.toLatLng(), geoStartAz + _M_PI, 10.0, ellipsoid));
+    newPt1 = _LLPoint.fromLatLng(projectionRadian(pt1.toLatLng(), geoStartAz + _M_PI, 10.0 * _NMI_IN_METERS, ellipsoid));
     if (_ptIsOnGeo(pt1, newPt1, pt3, _LineType.INFINITE, tol, ellipsoid))  {
       /* point to be projected already lies on geodesic, so return it */
       /* NOTE: crsFromPoint undefined, distFromPoint == 0 in this case */
@@ -182,10 +182,10 @@ _ProjectToGeoReturn _projectToGeo(_LLPoint pt1, double geoStartAz, _LLPoint pt3,
     pt2 = _LLPoint.fromLatLng(projectionRadian(pt1.toLatLng(), geoStartAz, dist12 * _NMI_IN_METERS, ellipsoid));
 
     //determine the course and distance info with respect to pt2
-    distBear = distanceBearing(pt1.toLatLng(), pt3.toLatLng(), ellipsoid);
+    distBear = distanceBearing(pt2.toLatLng(), pt3.toLatLng(), ellipsoid);
     crs32 = distBear.bearingAToBInRadian;
     crsFromPoint = distBear.bearingBToAInRadian;
-    distFromPoint = distBear.distance;
+    distFromPoint = distBear.distance / _NMI_IN_METERS;
 
     return _ProjectToGeoReturn(pt2, crsFromPoint, distFromPoint);
   } else {
