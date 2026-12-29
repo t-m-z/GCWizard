@@ -13,48 +13,47 @@ OutputBallistics calculateBallisticsNoDrag({
 }) {
   // https://de.wikipedia.org/wiki/Wurfparabel
   // http://www.dsemmler.de/Software/OnlineApps/SchieferWurf.php
+  // The flight ends on the ground, startHeight below the start.
 
-  double time = 0.0;
-  double height = 0.0;
-  double maxSpeed = 0.0;
-  double maxHeight = 0.0;
 
   angle = angle * pi / 180;
 
+  // vertical velocity for a flight of the given duration
+  double verticalVelocity(double duration) => acceleration * duration / 2 - startHeight / duration;
+
   switch (dataMode) {
     case BALLISTICS_DATA_MODE.ANGLE_DURATION_TO_DISTANCE_VELOCITY:
-      velocity = acceleration * duration / 2 / sin(angle);
-      distance = velocity * cos(angle) * duration;
+      velocity = verticalVelocity(duration) / sin(angle);
       break;
     case BALLISTICS_DATA_MODE.ANGLE_VELOCITY_TO_DISTANCE_DURATION:
-      duration = velocity * 2 * sin(angle) / acceleration;
-      distance = velocity * cos(angle) * duration;
       break;
     case BALLISTICS_DATA_MODE.ANGLE_DISTANCE_TO_DURATION_VELOCITY:
-      velocity = sqrt(distance * acceleration / 2 / sin(angle) / cos(angle));
-      duration = distance / velocity / cos(angle);
+      velocity = distance / cos(angle) * sqrt(acceleration / 2 / (startHeight + distance * tan(angle)));
       break;
     case BALLISTICS_DATA_MODE.DURATION_DISTANCE_TO_ANGLE_VELOCITY:
-      angle = atan(acceleration * duration * duration / distance / 2);
-      velocity = distance / duration / cos(angle);
+      var vertical = verticalVelocity(duration);
+      var horizontal = distance / duration;
+      angle = atan2(vertical, horizontal);
+      velocity = sqrt(vertical * vertical + horizontal * horizontal);
       break;
     case BALLISTICS_DATA_MODE.DURATION_VELOCITY_TO_ANGLE_DISTANCE:
-      angle = asin(duration * acceleration / velocity / 2);
-      distance = duration * velocity * cos(angle);
+      angle = asin(verticalVelocity(duration) / velocity);
       break;
     case BALLISTICS_DATA_MODE.VELOCITY_DISTANCE_TO_ANGLE_DURATION:
-      angle = asin(distance * acceleration / velocity / velocity) / 2;
-      duration = distance / velocity / cos(angle);
+      // quadratic equation for tan(angle), the smaller angle of two
+      var drop = acceleration * distance * distance / 2 / velocity / velocity;
+      var root = sqrt(distance * distance - 4 * drop * (drop - startHeight));
+      angle = distance == 0 ? 0 : atan((distance - root) / 2 / drop);
       break;
   }
   double v0x = velocity * cos(angle);
   double v0y = velocity * sin(angle);
 
-  height = v0y * v0y / 2 / acceleration;
-  maxHeight = startHeight + height;
-  time = sqrt(2 * height / acceleration) + sqrt(2 * maxHeight / acceleration);
+  double maxHeight = startHeight + (v0y > 0 ? v0y * v0y / 2 / acceleration : 0);
+  double landingSpeed = sqrt(v0y * v0y + 2 * acceleration * startHeight);
+  double time = v0y / acceleration + landingSpeed / acceleration;
   distance = time * v0x;
-  maxSpeed = sqrt(2 * acceleration * maxHeight + v0x * v0x);
+  double maxSpeed = sqrt(landingSpeed * landingSpeed + v0x * v0x);
 
   return OutputBallistics(
       Time: time,
@@ -182,68 +181,36 @@ OutputBallistics calculateBallisticsNewton(
 //    end;
 // end;
 
-  double maxSpeed = -1.0;
-
-  double T = 0.0; // Time
-  double H = 0.0; // Height
-  double W = 0.0; // Width,
-  double k = 0.0;
-  double Voo = 0.0; // V unendlich
-  double Vxo = 0.0; // Vx Start
-  double Vyo = 0.0; // Vx Start
-  double Tu = 0.0; // Zeit bis Scheitel
-
-  // iterationswerte
-  double T1, T2, Tm, H2, Hm;
-
-  double XofT(double T) {
-    return Voo * Voo / g * log(1 + Vxo * g * T / (Voo * Voo));
-  }
-
-  double YofTup(double T) {
-    return Voo * Voo / g * log(cos(g * (Tu - T) / Voo) / cos(g * Tu / Voo));
-  }
-
-  double YofTdown(double T) {
-   return Voo * Voo / g * (-g * (T - Tu) / Voo - log((1 + exp(-2 * g * (T - Tu) / Voo)) / 2 * cos(g * Tu / Voo)));
-  }
-
-  Vyo = V0 * sin(Winkel / 180 * pi);
-  Vxo = V0 * cos(Winkel / 180 * pi);
+  double Vyo = V0 * sin(Winkel / 180 * pi); // Vy Start
+  double Vxo = V0 * cos(Winkel / 180 * pi); // Vx Start
 
   if (a == 0 || rho == 0 || Masse == 0) {
     return OutputBallistics(Time: 0.0, maxHeight: 0.0, Distance: 0.0, maxSpeed: 0.0, Speed: 0.0, Angle: 0.0);
   }
 
   a = (a * a * pi) / 4;
-  k = rho * cw * a / 2;
-
-  Voo = sqrt(Masse * g / k);
-  Tu = Voo / g * atan(Vyo / Voo); // Time of Scheitelpunkt
-
-  H = YofTup(Tu); // Height at Scheitelpunkt
-
-  T = Tu;
-  T1 = Tu;
-  T2 = Tu * 1.5;
-  H2 = YofTdown(T2);
-  while (H2 > 0) {
-    T1 = T2;
-    T2 += Tu / 2;
-    H2 = YofTdown(T2);
+  double k = rho * cw * a / 2;
+  if (k == 0) {
+    return calculateBallisticsNoDrag(
+        dataMode: BALLISTICS_DATA_MODE.ANGLE_VELOCITY_TO_DISTANCE_DURATION,
+        velocity: V0, angle: Winkel, acceleration: g, startHeight: startHeight, duration: 0, distance: 0);
   }
 
-  do {
-    Tm = (T1 + T2) / 2;
-    Hm = YofTdown(Tm);
-    if (Hm > 0) {
-      T1 = Tm;
-    } else {
-      T2 = Tm;
-    }
-  } while (Hm.abs() > 0.01);
-  T = (T1 + T2) / 2;
-  W = XofT(T);
+  double Voo = sqrt(Masse * g / k); // V unendlich
+  double scale = Voo * Voo / g;
+  double rising = max(0, Vyo);
+  double Tu = Voo / g * atan(rising / Voo); // Zeit bis Scheitel
+  double H = startHeight + scale / 2 * log(1 + pow(rising / Voo, 2)); // Height at Scheitelpunkt
+
+  // Vertical speed at the start of the fall and on the ground, in units of Voo
+  double start = max(0, -Vyo) / Voo;
+  double end = sqrt(1 + (start * start - 1) * exp(-2 * H / scale));
+  double T = Tu + Voo / g * (log((1 + end) / (1 + start)) + H / scale); // Time
+  double W = scale * log(1 + Vxo * T / scale); // Width
+
+  double landingX = Vxo / (1 + Vxo * T / scale);
+  double landingY = Voo * end;
+  double maxSpeed = max(V0, sqrt(landingX * landingX + landingY * landingY));
 
   return OutputBallistics(Time: T, maxHeight: H, Distance: W, maxSpeed: maxSpeed, Speed: V0, Angle: 0.0);
 }

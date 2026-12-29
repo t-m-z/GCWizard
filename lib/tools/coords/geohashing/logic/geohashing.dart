@@ -106,9 +106,10 @@ Future<double?> dowJonesIndex(DateTime date) async {
 
 /// For every location east of Longitude -30
 /// (Europe, Africa, Asia, and Australia), use the Dow opening from
-/// the previous day — even if a new one becomes available
+/// the previous day — even if a new one becomes available.
+/// The rule applies since 2008-05-27.
 bool w30RuleNecessary(Geohashing geohashing) {
-  return geohashing.longitude > -30;
+  return geohashing.longitude > -30 && !geohashing.date.isBefore(DateTime(2008, 5, 27));
 }
 
 double _hexToDec(String input) {

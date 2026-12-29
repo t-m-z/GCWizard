@@ -76,7 +76,9 @@ class _WeatherSymbolsState extends State<WeatherSymbols> {
               symbol: Image.memory(image.values.first.bytes),
             ),
           ),
-          i18n(context, 'weathersymbols_${_currentWeatherSymbolClazz}_${image.keys.first}')
+          // the symbols of 'ww' are numbered 00, 01, ..., the texts 0, 1, ...
+          i18n(context,
+              'weathersymbols_${_currentWeatherSymbolClazz}_${int.tryParse(image.keys.first) ?? image.keys.first}')
         ];
       }).toList(),
       copyColumn: 2,
