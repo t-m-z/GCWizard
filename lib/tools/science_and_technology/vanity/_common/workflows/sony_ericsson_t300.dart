@@ -33,7 +33,7 @@ ABC_e --> ABC_e_: _
 ABC_e --> abc_e: *
 
 ABC_e_ --> ABC_e_: _
-ABC_e_ --> abc_E : *
+ABC_e_ --> abc_E: *
 ABC_e_ --> ABC: x
 ABC_e_ --> ABC_e: ?
 
