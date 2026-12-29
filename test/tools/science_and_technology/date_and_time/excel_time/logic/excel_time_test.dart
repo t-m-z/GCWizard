@@ -11,6 +11,11 @@ void main() {
       {'date' : DateTime.utc(1970, 1, 1, 1, 0, 0), 'expectedOutput' : 25569.041666666668},
       {'date' : DateTime.utc(1970, 1, 16, 1, 11, 57), 'expectedOutput' : 25584.049965277776},
       {'date' : DateTime.utc(1968, 4, 22, 19, 13, 0), 'expectedOutput' : 24950.800694444446},
+      {'date' : DateTime.utc(1900, 1, 1, 0, 0, 0), 'expectedOutput' : 1.0},
+      {'date' : DateTime.utc(1900, 1, 1, 12, 0, 0), 'expectedOutput' : 1.5},
+      {'date' : DateTime.utc(1900, 2, 28, 0, 0, 0), 'expectedOutput' : 59.0},
+      {'date' : DateTime.utc(1900, 3, 1, 0, 0, 0), 'expectedOutput' : 61.0},
+      {'date' : DateTime.utc(9999, 12, 31, 0, 0, 0), 'expectedOutput' : 2958465.0},
       {'date' : DateTime.utc(1900, 2, 29, 0, 0, 0), 'expectedOutput' : 61.0}, // DateTime converts the invalid Date 29.2.1900 to 1.3.1900
       {'date' : DateTime.utc(1899, 12, 31, 0, 0, 0), 'expectedOutput' : 'dates_calendar_excel_error'},
     ];
@@ -26,12 +31,14 @@ void main() {
   group("ExcelTimeStampToDate:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'expectedOutput' : DateTime.utc(2023, 6, 22, 17, 40, 31), 'ExcelTimeStamp' : 45099.73646990741},
-      {'expectedOutput' : DateTime.utc(2021, 9, 5, 7, 47, 30), 'ExcelTimeStamp' : 44444.32466435185},
+      {'expectedOutput' : DateTime.utc(2021, 9, 5, 7, 47, 31), 'ExcelTimeStamp' : 44444.32466435185},
+      {'expectedOutput' : DateTime.utc(2021, 9, 5, 9, 1, 51), 'ExcelTimeStamp' : 44444.37628472},
+      {'expectedOutput' : DateTime.utc(1900, 1, 1, 0, 0, 0), 'ExcelTimeStamp' : 1.0},
       {'expectedOutput' : DateTime.utc(1900, 2, 27, 0, 0, 0), 'ExcelTimeStamp' : 58.0},
       {'expectedOutput' : DateTime.utc(1900, 2, 28, 0, 0, 0), 'ExcelTimeStamp' : 59.0},
       {'expectedOutput' : DateTime.utc(1900, 3, 1, 0, 0, 0), 'ExcelTimeStamp' : 60.0}, // DateTime converts the invalid Date 29.2.1900 to 1.3.1900
       {'expectedOutput' : DateTime.utc(1900, 3, 1, 0, 0, 0), 'ExcelTimeStamp' : 61.0},
-      {'expectedOutput' : DateTime.utc(1970, 1, 16, 1, 11, 56), 'ExcelTimeStamp' : 25584.049965277776},
+      {'expectedOutput' : DateTime.utc(1970, 1, 16, 1, 11, 57), 'ExcelTimeStamp' : 25584.049965277776},
       {'expectedOutput' : DateTime.utc(1970, 1, 1, 1, 0, 0), 'ExcelTimeStamp' : 25569.041666666668},
     ];
 
@@ -43,4 +50,19 @@ void main() {
     }
   });
 
+  test('Every second of a day survives the conversion', () {
+    for (var second = 0; second < 86400; second++) {
+      var date = DateTime.utc(2023, 6, 22).add(Duration(seconds: second));
+      expect(ExcelTimeToDateTimeUTC(DateTimeUTCToExcelTime(date).timeStamp).gregorianDateTimeUTC, date);
+    }
+  });
+
+  test('Only day 60 is the fictitious 1900-02-29', () {
+    for (var stamp in [59.0, 59.99, 61.0]) {
+      expect(ExcelTimeToDateTimeUTC(stamp).error, '');
+    }
+    for (var stamp in [60.0, 60.99]) {
+      expect(ExcelTimeToDateTimeUTC(stamp).error, 'EXCEL_BUG');
+    }
+  });
 }
