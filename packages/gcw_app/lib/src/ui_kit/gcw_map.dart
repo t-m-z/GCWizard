@@ -133,7 +133,8 @@ class _GcwMapState extends State<GcwMap> {
       );
 
   MapMarker _marker(MapPoint point) {
-    final label = tr(widget.locale, point.labelKey);
+    final name = tr(widget.locale, point.labelKey);
+    final label = point.number == null ? name : '$name ${point.number}';
     final coordinate = widget.format.format(
       point.coordinate,
       widget.format.options(),

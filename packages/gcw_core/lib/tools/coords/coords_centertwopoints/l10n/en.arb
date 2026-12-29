@@ -1,0 +1,9 @@
+{
+  "tool.coords_centertwopoints": "Center of two coordinates",
+  "coords_centertwopoints.a": "Coordinate A",
+  "coords_centertwopoints.b": "Coordinate B",
+  "coords_centertwopoints.unit": "Unit of length",
+  "coords_centertwopoints.center": "Center point",
+  "coords_centertwopoints.distance": "Distance to the center",
+  "coords_centertwopoints.keywords": "middle midpoint"
+}

@@ -14,10 +14,14 @@ final class MapPoint {
   /// Beschriftung als Textschlüssel.
   final String labelKey;
   final MapPointRole role;
+
+  /// Zählt gleichartige Punkte: Die Zahl steht hinter der Beschriftung.
+  final int? number;
   const MapPoint(
     this.coordinate,
     this.labelKey, {
     this.role = MapPointRole.input,
+    this.number,
   });
 }
 

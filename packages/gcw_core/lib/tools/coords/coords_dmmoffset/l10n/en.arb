@@ -1,0 +1,8 @@
+{
+  "tool.coords_dmmoffset": "DMM offset",
+  "coords_dmmoffset.start": "Start",
+  "coords_dmmoffset.latitude": "Latitude: 1/1000 minutes",
+  "coords_dmmoffset.longitude": "Longitude: 1/1000 minutes",
+  "coords_dmmoffset.end": "Result",
+  "coords_dmmoffset.keywords": "minutes add shift offset"
+}

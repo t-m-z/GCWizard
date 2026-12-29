@@ -246,6 +246,20 @@ final class CoordinateOutput extends ToolOutput {
   String get display => copy;
 }
 
+/// Mehrere gleichartige Koordinaten in fester Reihenfolge, zum Beispiel die
+/// Teilpunkte einer Strecke. `copy` und `display`: eine Zeile je Koordinate.
+final class CoordinateListOutput extends ToolOutput {
+  final List<Coordinate> coordinates;
+  const CoordinateListOutput(this.coordinates);
+
+  @override
+  String get copy =>
+      [for (final c in coordinates) CoordinateOutput(c).copy].join('\n');
+
+  @override
+  String get display => copy;
+}
+
 /// Eine Karte zum Ergebnis. Zu kopieren gibt es nichts, die Werte stehen in
 /// eigenen Abschnitten.
 final class MapOutput extends ToolOutput {

@@ -1,0 +1,5 @@
+{
+  "error_coordinate_line": "No coordinate recognised: “{line}”",
+  "error_coordinates_balanced": "The points are spread around the earth in a way that there is no center of gravity.",
+  "coordinates.lines": "Coordinates, one per line"
+}

@@ -213,7 +213,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Farbringe auf Widerständen:** Die Toleranzen folgen IEC 60062:2016, also Orange 0,05 %, Gelb 0,02 % und Grau 0,01 %.
   Das frühere Grau mit 0,05 % ist ein eigener Eintrag. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Wörtersuche:** Wörter dürfen sich überlappen, auch in derselben Zeile („ABC“ und „CDE“ in „ABCDE“). Die alte App
-  fand dort nur das erste (Vorschlag von Claude, gilt mit dem Merge).
+  fand dort nur das erste. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Zentroid (arithmetisches Mittel):** Längen werden nur an der Datumsgrenze umgerechnet. Die alte App tat es auch weit
+  weg davon, sobald Länge und Schwerpunkt zusammen über 180° lagen: 80° und 110° Ost ergaben 85° West statt 95° Ost
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **Mittelpunkt von drei Koordinaten:** Er liegt immer auf der Seite der Erde, auf der die Punkte liegen. Die alte App
+  nahm an der Datumsgrenze und am Pol manchmal die Gegenseite (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

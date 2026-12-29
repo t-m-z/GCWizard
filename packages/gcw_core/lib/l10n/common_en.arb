@@ -268,6 +268,8 @@
   "error_file_too_large": "The file is too large.",
   "error_image_damaged": "The image is damaged or stored in a variant that cannot be read here.",
   "result.map": "Map",
+  "result.number": "No.",
+  "result.coordinate": "Coordinate",
   "map.open": "Open in map",
   "map.close": "Close map",
   "map.attribution": "© OpenStreetMap contributors",

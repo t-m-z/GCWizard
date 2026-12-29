@@ -163,7 +163,14 @@ class _GcwResultViewState extends State<GcwResultView> {
         ),
       ],
       CoordinateOutput(:final coordinate) => [
-        _coordinateSection(coordinate, label ?? tr(locale, 'result')),
+        _coordinateSection([coordinate], label ?? tr(locale, 'result')),
+      ],
+      CoordinateListOutput(:final coordinates) => [
+        _coordinateSection(
+          coordinates,
+          label ?? tr(locale, 'result'),
+          numbered: true,
+        ),
       ],
       MapOutput(:final scene) => [
         GcwResultSection(
@@ -211,20 +218,32 @@ class _GcwResultViewState extends State<GcwResultView> {
         : rows;
   }
 
-  /// Koordinate im gewählten Format, darunter die Formatwahl. Kopiert wird sie
-  /// in einer Zeile, wie in der alten App.
-  GcwResultSection _coordinateSection(Coordinate coordinate, String label) {
+  /// Koordinaten im gewählten Format, darunter die Formatwahl. Kopiert wird je
+  /// Koordinate eine Zeile, wie in der alten App. [numbered]: als Tabelle.
+  GcwResultSection _coordinateSection(
+    List<Coordinate> coordinates,
+    String label, {
+    bool numbered = false,
+  }) {
     final locale = widget.locale;
     final format =
         _format ??
         coordinateFormatByKey(widget.coordinateFormat ?? '') ??
         catalogs.defaultFormat!;
     final options = format.options(_format == null ? null : _subtype);
-    final text = format.format(coordinate, options);
+    final texts = [for (final c in coordinates) format.format(c, options)];
     return GcwResultSection(
       label: label,
-      text: text,
-      copy: text.replaceAll('\n', ' '),
+      text: numbered ? null : texts.single,
+      columns: numbered
+          ? [tr(locale, 'result.number'), tr(locale, 'result.coordinate')]
+          : null,
+      rows: numbered
+          ? [
+              for (final (i, text) in texts.indexed) ['${i + 1}', text],
+            ]
+          : null,
+      copy: texts.map((text) => text.replaceAll('\n', ' ')).join('\n'),
       footer: GcwCoordinateFormatChoice(
         locale: locale,
         label: tr(locale, 'coord.output_format'),
