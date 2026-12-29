@@ -96,7 +96,7 @@ bool isValidEllipsoidTriangle(EllipsoidTriangle triangle, Ellipsoid ellipsoid) {
 bool isClockwiseOrderedEllipsoidTriangle(EllipsoidTriangle triangle, Ellipsoid ellipsoid) {
   var area = polygonArea(
     triangle.points, ellipsoid
-  ).abs();
+  );
 
   return area < 0;
 }
