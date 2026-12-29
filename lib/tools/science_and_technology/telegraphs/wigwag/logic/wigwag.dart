@@ -126,7 +126,7 @@ const Map<String, int> _generalCode1872 = {
   'USESHORTPOLEANDSMALLFLAG': 11143,
   'USELONGPOLEANDLARGEFLAG': 11114,
   'SENDFASTER': 23111,
-  'DIDYOUUNDERSTAND': 23111,
+  'DIDYOUUNDERSTAND': 22311,
   'USEWHITEFLAG': 22223,
   'USEBLACKFLAG': 22342,
   'USEREDFLAG': 11111,
@@ -136,7 +136,7 @@ const Map<String, int> _generalCode1872 = {
   '4': 11143,
   '5': 11114,
   '6': 23111,
-  '7': 23111,
+  '7': 22311,
   '8': 22223,
   '9': 22342,
   '0': 11111,
@@ -197,6 +197,7 @@ String encodeWigWag(String plainText, WigWagCodebook language) {
       .replaceAll('ARE YOU READY', 'AREYOUREADY')
       .replaceAll('I AM READY', 'IAMREADY')
       .replaceAll('WORK FASTER', 'WORKFASTER')
+      .replaceAll('SEND FASTER', 'SENDFASTER')
       .replaceAll('DID YOU UNDERSTAND', 'DIDYOUUNDERSTAND')
       .replaceAll('USE WHITE FLAG', 'USEWHITEFLAG')
       .replaceAll('USE RED FLAG', 'USEREDFLAG')
@@ -204,6 +205,7 @@ String encodeWigWag(String plainText, WigWagCodebook language) {
       .replaceAll('WAIT', 'WAIT')
       .replaceAll('USE SHORT POLE AND SMALL FLAG', 'USESHORTPOLEANDSMALLFLAG')
       .replaceAll('USE LONG POLE AND BIG FLAG', 'USELONGPOLEANDLARGEFLAG')
+      .replaceAll('USE LONG POLE AND LARGE FLAG', 'USELONGPOLEANDLARGEFLAG')
       .split(' ');
 
   for (int i = 0; i < encode.length; i++) {
@@ -212,7 +214,8 @@ String encodeWigWag(String plainText, WigWagCodebook language) {
     } else {
       var encodeElement = encode[i].split('');
       for (int j = 0; j < encodeElement.length; j++) {
-        output.add(codebook[encodeElement[j]].toString());
+        var code = codebook[encodeElement[j]];
+        if (code != null) output.add(code.toString());
       }
     }
   }
@@ -257,5 +260,5 @@ String decodeWigWag(List<int> cypherText, WigWagCodebook language) {
       .replaceAll('USEBLACKFLAG', 'USE BLACK FLAG')
       .replaceAll('WAIT', 'WAIT')
       .replaceAll('USESHORTPOLEANDSMALLFLAG', 'USE SHORT POLE AND SMALL FLAG')
-      .replaceAll('USELONGPOLEANDBIGFLAG', 'USE LONG POLE AND LARGE FLAG');
+      .replaceAll('USELONGPOLEANDLARGEFLAG', 'USE LONG POLE AND LARGE FLAG');
 }

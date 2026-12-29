@@ -3,6 +3,12 @@
 import 'package:gc_wizard/tools/crypto_and_encodings/substitution/logic/substitution.dart';
 import 'package:gc_wizard/tools/science_and_technology/spelling_alphabets/_common/spelling_alphabets_data.dart';
 
+// The Russian alphabets use latin letters where they look like the cyrillic ones.
+const _cyrillicToKey = {
+  'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', //
+  'Р': 'P', 'С': 'C', 'Т': 'T', 'У': 'Y', 'Х': 'X', 'Ь': 'b',
+};
+
 String encodeSpellingAlphabets(String plain, SPELLING language) {
 
   if (plain.isEmpty) return '';
@@ -32,8 +38,10 @@ String encodeSpellingAlphabets(String plain, SPELLING language) {
       alphabet = Map.fromEntries(_alphabet);
   }
 
+  final isRussian = language == SPELLING.RUS || language == SPELLING.RUSLAT;
   plain.toUpperCase().split('').forEach((letter) {
-    if (alphabet[letter] != null) {
+    if (isRussian) letter = _cyrillicToKey[letter] ?? letter;
+    if (alphabet[letter]?.isNotEmpty ?? false) {
       result.add(alphabet[letter]!.toUpperCase());
     }
     if (language == SPELLING.GRCLAT || language == SPELLING.GRC) {

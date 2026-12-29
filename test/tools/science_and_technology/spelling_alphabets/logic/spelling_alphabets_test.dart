@@ -9,6 +9,11 @@ void main() {
 
       {'input' : 'gc wizard ist toll', 'language': SPELLING.NATO, 'expectedOutput' : 'GOLF CHARLIE WHISKEY INDIA ZULU ALFA ROMEO DELTA INDIA SIERRA TANGO TANGO OSCAR LIMA LIMA'},
 
+      {'input' : 'abei', 'language': SPELLING.ITU1927, 'expectedOutput' : 'AMSTERDAM BALTIMORE EDISON ITALIA'},
+      {'input' : 'щука', 'language': SPELLING.RUS, 'expectedOutput' : 'ЩУКА УЛЬЯНА КИЛОВАТТ АНТОН'},
+      {'input' : 'Ь', 'language': SPELLING.RUS, 'expectedOutput' : 'ЗНАК'},
+      {'input' : 'avy', 'language': SPELLING.FRACAN, 'expectedOutput' : 'ALICE'},
+
       {'input' : 'gc wizard ist toll', 'language': SPELLING.GRC, 'expectedOutput' : 'ΊΣΚΙΟΣ ΖΕΥΣ ΑΣΤΉΡ ΊΣΚΙΟΣ ΤΊΓΡΗΣ ΤΊΓΡΗΣ ΟΣΜΉ'},
       {'input' : 'gc wizard ist toll', 'language': SPELLING.GRCLAT, 'expectedOutput' : 'ÍSKIOS ZEFS ASTÍR ÍSKIOS TÍGRIS TÍGRIS OSMÍ'},
 
