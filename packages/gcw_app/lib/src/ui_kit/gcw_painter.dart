@@ -172,9 +172,10 @@ final class _ScenePainter extends CustomPainter {
     final scale = size.width / scene.width;
     for (final shape in scene.shapes) {
       final paint = Paint()
-        ..color = switch (shape.tone) {
-          PainterTone.active => _activeColor,
-          PainterTone.inactive => _inactiveColor,
+        ..color = switch (shape) {
+          PainterShape(:final color?) => Color(color),
+          PainterShape(tone: PainterTone.active) => _activeColor,
+          PainterShape(tone: PainterTone.inactive) => _inactiveColor,
         };
       switch (shape) {
         case PainterPolygon(:final points):

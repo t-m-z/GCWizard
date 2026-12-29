@@ -50,7 +50,8 @@ Map<String, Object?> outputJson(ToolOutput output) => {
   if (_showsDisplay(output)) 'display': output.display,
 };
 
-/// Formen wie im Kern; `tone` sagt nur, ob eine Form leuchtet, nicht die Farbe.
+/// Formen wie im Kern. `tone` sagt nur, ob eine Form leuchtet; `color` (ARGB)
+/// steht nur da, wenn die Farbe zum Inhalt gehört.
 Map<String, Object?> _sceneJson(PainterScene scene) => {
   'width': scene.width,
   'height': scene.height,
@@ -59,6 +60,7 @@ Map<String, Object?> _sceneJson(PainterScene scene) => {
       {
         'id': ?shape.id,
         'tone': shape.tone.name,
+        'color': ?shape.color,
         ...switch (shape) {
           PainterPolygon(:final points) => {
             'points': [
@@ -196,6 +198,7 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
             'properties': {
               'id': {'type': 'string'},
               'tone': _enumOf(PainterTone.values),
+              'color': {'type': 'integer'},
               'points': _pointsSchema,
               'center': _pointSchema,
               'radius': {'type': 'number'},

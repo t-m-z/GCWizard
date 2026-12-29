@@ -14,7 +14,11 @@ sealed class PainterShape {
   /// Name der Trefferzone. `null` heißt: nicht antippbar.
   final String? id;
   final PainterTone tone;
-  const PainterShape({this.id, this.tone = PainterTone.active});
+
+  /// Eigene Farbe (ARGB) statt der Farbe zu [tone], wenn sie zum Inhalt gehört,
+  /// zum Beispiel ein farbiger Stein.
+  final int? color;
+  const PainterShape({this.id, this.tone = PainterTone.active, this.color});
 
   /// Liegt der Punkt in der Form?
   bool contains(double x, double y);
@@ -26,7 +30,7 @@ sealed class PainterShape {
 /// Gefüllte Fläche; der letzte Punkt schließt an den ersten an.
 final class PainterPolygon extends PainterShape {
   final List<(double, double)> points;
-  const PainterPolygon(this.points, {super.id, super.tone});
+  const PainterPolygon(this.points, {super.id, super.tone, super.color});
 
   @override
   bool contains(double x, double y) {
@@ -50,13 +54,21 @@ final class PainterPolygon extends PainterShape {
     [for (final (x, y) in points) (width - x, height - y)],
     id: id,
     tone: tone,
+    color: color,
   );
 }
 
 /// Gefüllter Kreis.
 final class PainterCircle extends PainterShape {
   final double x, y, radius;
-  const PainterCircle(this.x, this.y, this.radius, {super.id, super.tone});
+  const PainterCircle(
+    this.x,
+    this.y,
+    this.radius, {
+    super.id,
+    super.tone,
+    super.color,
+  });
 
   @override
   bool contains(double x, double y) {
@@ -65,8 +77,14 @@ final class PainterCircle extends PainterShape {
   }
 
   @override
-  PainterCircle upsideDown(double width, double height) =>
-      PainterCircle(width - x, height - y, radius, id: id, tone: tone);
+  PainterCircle upsideDown(double width, double height) => PainterCircle(
+    width - x,
+    height - y,
+    radius,
+    id: id,
+    tone: tone,
+    color: color,
+  );
 }
 
 /// Zeichnung mit eigenem Maß; die App skaliert sie auf den Platz.

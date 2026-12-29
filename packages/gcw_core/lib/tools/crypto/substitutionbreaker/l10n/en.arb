@@ -1,0 +1,19 @@
+{
+  "tool.substitutionbreaker": "Substitution breaker",
+  "substitutionbreaker.input": "Encrypted text",
+  "substitutionbreaker.language": "Language of the plain text",
+  "substitutionbreaker.language_de": "German",
+  "substitutionbreaker.language_en": "English",
+  "substitutionbreaker.language_fr": "French",
+  "substitutionbreaker.language_es": "Spanish",
+  "substitutionbreaker.language_nl": "Dutch",
+  "substitutionbreaker.language_pl": "Polish",
+  "substitutionbreaker.language_el": "Greek",
+  "substitutionbreaker.language_ru": "Russian",
+  "substitutionbreaker.text": "Plain text",
+  "substitutionbreaker.key": "Plain and cipher alphabet",
+  "substitutionbreaker.rules": "Rules for “Substitution”",
+  "substitutionbreaker.keywords": "substitution crack solve codebreaker cryptogram monoalphabetic",
+  "error_substitutionbreaker_short": "The text needs at least four letters of this language.",
+  "error_substitutionbreaker_asset": "The table for this language is missing."
+}

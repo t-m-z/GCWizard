@@ -1,0 +1,14 @@
+{
+  "tool.karol_robot": "Karel the Robot",
+  "karol_robot.language": "Language of the commands",
+  "karol_robot.language_de": "German",
+  "karol_robot.language_en": "English",
+  "karol_robot.language_fr": "French",
+  "karol_robot.program": "Program",
+  "karol_robot.picture": "Picture",
+  "karol_robot.unknown": "Unknown commands (skipped)",
+  "karol_robot.keywords": "robot karol karel move beeper brick",
+  "error_karol_robot_character": "Karel cannot write the character “{character}”.",
+  "error_karol_robot_empty": "The program puts down nothing and sets no mark.",
+  "error_karol_robot_size": "The picture becomes too large (2000 by 2000 cells at most)."
+}
