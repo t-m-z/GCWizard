@@ -465,7 +465,7 @@ Serves 1.''';
       {'language' : 'ENG', 'input' : '',   'recipe' : stiringredient,   'isValid' : true, 'expectedOutput' : ['6524321']},
       {'language' : 'ENG', 'input' : '',   'recipe' : clean,   'isValid' : true, 'expectedOutput' : ['']},
       {'language' : 'ENG', 'input' : '',   'recipe' : loop,   'isValid' : true, 'expectedOutput' : ['2560']},
-      {'language' : 'ENG', 'input' : '',   'recipe' : serve,   'isValid' : true, 'expectedOutput' : ['55555555555555555555555555555555']},
+      {'language' : 'ENG', 'input' : '',   'recipe' : serve,   'isValid' : true, 'expectedOutput' : ['50102010301020104010201030102010']},
       {'language' : 'ENG', 'input' : '',   'recipe' : refrigerate,   'isValid' : true, 'expectedOutput' : []},
       {'language' : 'ENG', 'input' : '',   'recipe' : refrigeratenumber,   'isValid' : true, 'expectedOutput' : ['PA']},
     ];
@@ -1353,7 +1353,7 @@ Portionen: 1.''';
       {'language' : 'DEU', 'input' : '',   'recipe' : ruehreZutat,   'isValid' : true, 'expectedOutput' : ['6524321']},
       {'language' : 'DEU', 'input' : '',   'recipe' : saeubere,   'isValid' : true, 'expectedOutput' : ['']},
       {'language' : 'DEU', 'input' : '+',   'recipe' : schleife,   'isValid' : true, 'expectedOutput' : ['2560']},
-      {'language' : 'DEU', 'input' : '+',   'recipe' : serviere,   'isValid' : true, 'expectedOutput' : ['55555555555555555555555555555555']},
+      {'language' : 'DEU', 'input' : '+',   'recipe' : serviere,   'isValid' : true, 'expectedOutput' : ['50102010301020104010201030102010']},
       {'language' : 'DEU', 'input' : '',   'recipe' : gefriere,   'isValid' : true, 'expectedOutput' : []},
       {'language' : 'DEU', 'input' : '',   'recipe' : gefriereNummer,   'isValid' : true, 'expectedOutput' : ['PA']},
     ];
@@ -2001,7 +2001,7 @@ Pour contents of the mixing bowl into the baking dish.
 Refrigerate for 1 hour.''';
 
     List<Map<String, Object?>> _inputsToExpected = [
-      {'language' : 'ENG', 'input' : '',  'recipe' : HelloWorld, 'expectedOutput' : ['Hello world!']},
+      {'language' : 'ENG', 'input' : '',  'recipe' : HelloWorld, 'expectedOutput' : ['Hello', 'Hello world!']},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -3310,7 +3310,28 @@ Portionen: 1''';
     }
   });
 
+  group("chef_language.generateAndInterpret", () {
+    var manyCharacters = String.fromCharCodes([for (var i = 33; i < 250; i++) i]);
+    for (var text in ['N 52° 08.123 E 013° 45.678', '65A65A 32 007', 'n 437 e 708', manyCharacters]) {
+      for (var language in ['ENG', 'DEU']) {
+        for (var auxiliary in [true, false]) {
+          test('$language $auxiliary $text', () {
+            var recipe = generateChef(language, 'Test', '', '', '', text, auxiliary);
+            expect(interpretChef(language, recipe, '').output.first, text);
+          });
+        }
+      }
+    }
+  });
+
+  group("chef_language.copies", () {
+    test('changes after pouring do not change the baking dish', () {
+      var recipe = 'Test.\n\nIngredients.\n3 g salt\n\nMethod.\nPut salt into mixing bowl.\n'
+          'Pour contents of the mixing bowl into the baking dish.\nAdd salt.\n\nServes 1.';
+      expect(interpretChef('ENG', recipe, '').output.first, '3');
+    });
+    test('blank recipe', () {
+      expect(interpretChef('ENG', '\n \n', '').output, isEmpty);
+    });
+  });
 }
-
-
-

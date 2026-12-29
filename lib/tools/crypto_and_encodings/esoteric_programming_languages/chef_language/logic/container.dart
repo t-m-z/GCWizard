@@ -5,7 +5,7 @@ class _Container {
 
   _Container(_Container? container) {
     _contents = <_Component>[];
-    if (container != null) _contents.addAll(container._contents);
+    combine(container);
   }
 
   void push(_Component? c) {
@@ -30,7 +30,8 @@ class _Container {
   }
 
   void combine(_Container? c) {
-    if (c != null) _contents.addAll(c._contents);
+    // copy the values, otherwise later changes would show up in both containers
+    if (c != null) _contents.addAll(c._contents.map((component) => component.clone()).toList());
   }
 
   void liquefy() {
