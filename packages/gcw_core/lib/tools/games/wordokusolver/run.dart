@@ -31,8 +31,13 @@ final class WordokuTool extends CalcTool<WordokuModel>
   @override
   BoardInput boardInput(Map<String, Object?> values) => numberBoardInput(
     sudokuBoard,
-    switch (wordokuSymbols('${values['letters'] ?? ''}', const {})) {
-      Ok(:final value) => value,
+    // Buchstaben, die schon auf dem Brett stehen, gehen vor. Sortiert, damit
+    // die Tasten beim Tippen ihren Platz behalten.
+    switch (wordokuSymbols(
+      '${values['letters'] ?? ''}',
+      signsOn('${values['board'] ?? ''}'),
+    )) {
+      Ok(:final value) => value..sort(),
       Err() => const [],
     },
     squareBoardScene,

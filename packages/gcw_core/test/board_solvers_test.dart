@@ -4,6 +4,7 @@ import 'package:gcw_core/tools/games/numberpyramidsolver/logic/pyramid.dart';
 import 'package:gcw_core/tools/games/numberpyramidsolver/logic/pyramid_board.dart';
 import 'package:gcw_core/tools/games/numberpyramidsolver/run.dart';
 import 'package:gcw_core/tools/games/sudokusolver/run.dart';
+import 'package:gcw_core/tools/games/wordokusolver/run.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
@@ -162,6 +163,15 @@ void main() {
         more: {'letters': 'abc'},
       );
       expect(text.split('').toSet(), {...'XABC12345'.split('')});
+    });
+
+    test('Tasten: Buchstaben vom Brett gehen vor', () {
+      List<String> keys(String board) => const WordokuTool().boardInput({
+        'board': board,
+        'letters': 'ABCDEFGHI',
+      }).keys;
+      expect(keys('').join(), 'ABCDEFGHI');
+      expect(keys('.GS...R.N...RHU...E.......W.A').join(), 'AEGHNRSUW');
     });
 
     test('zehn verschiedene Buchstaben', () async {
