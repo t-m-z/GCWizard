@@ -300,7 +300,7 @@ const Map<String, int> _AZToBaudot_54123 = {
   'A': 4,
   'B': 9,
   'C': 13,
-  'D': 30,
+  'D': 15,
   'E': 2,
   'É': 6,
   'F': 11,
@@ -561,14 +561,14 @@ const Map<String, int> _AZToCCITT_ITA1_EU = {
   'I': 6,
   'O': 7,
   'U': 5,
-  'Y': 6,
+  'Y': 4,
   'B': 12,
   'C': 13,
   'D': 15,
   'F': 14,
   'G': 10,
   'H': 11,
-  'J': 12,
+  'J': 9,
   'K': 25,
   'L': 27,
   'M': 26,
@@ -594,14 +594,14 @@ const Map<String, int> _NumbersToCCITT_ITA1_EU = {
   //'': 6, o with double underscore
   '5': 7,
   '4': 5,
-  '3': 6,
+  '3': 4,
   '8': 12,
   '9': 13,
   '0': 15,
   //'': 14, f with double underscore
   '7': 10,
   //'': 11, h with double underscore
-  '6': 12,
+  '6': 9,
   '(': 25,
   '=': 27,
   ')': 26,
@@ -627,14 +627,14 @@ const Map<String, int> _AZToCCITT_ITA1_UK = {
   'I': 6,
   'O': 7,
   'U': 5,
-  'Y': 6,
+  'Y': 4,
   'B': 12,
   'C': 13,
   'D': 15,
   'F': 14,
   'G': 10,
   'H': 11,
-  'J': 12,
+  'J': 9,
   'K': 25,
   'L': 27,
   'M': 26,
@@ -660,14 +660,14 @@ const Map<String, int> _NumbersToCCITT_ITA1_UK = {
   '3/': 6,
   '5': 7,
   '4': 5,
-  '3': 6,
+  '3': 4,
   '8': 12,
   '9': 13,
   '0': 15,
   '5/': 14,
   '7': 10,
   '¹': 11,
-  '6': 12,
+  '6': 9,
   '(': 25,
   '=': 27,
   ')': 26,
@@ -688,8 +688,8 @@ final Map<int, String> _CCITT_ITA1_UKToNumbers =
 const Map<String, int> _AZToCCITT_ITA2_MTK2 = {
   //according to ENG Wikipedia, Bit-Order 54321
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
   'E': 1,
   'A': 3,
   'S': 5,
@@ -722,8 +722,8 @@ final Map<int, String> _CCITT_ITA2_MTK2ToAZ = switchMapKeyValue(_AZToCCITT_ITA2_
 const Map<String, int> _NumbersToCCITT_MTK2 = {
   //according to ENG Wikipedia, Bit-Order 54321
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
   '3': 1,
   '-': 3,
   '\'': 5,
@@ -756,17 +756,17 @@ final Map<int, String> _CCITT_MTK2ToNumbers = switchMapKeyValue(_NumbersToCCITT_
 const Map<String, int> _AZCyrillicToCCITT_ITA2_MTK2 = {
   //according to ENG Wikipedia, Bit-Order 54321
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
-  'E': 1,
-  'A': 3,
+  '\r': 8,
+  '\n': 2,
+  'Е': 1,
+  'А': 3,
   'С': 5,
   'И': 6,
   'У': 7,
   'Д': 9,
   'Р': 10,
   'Й': 11,
-  'Ч': 12,
+  'Н': 12,
   'Ф': 13,
   'Ц': 14,
   'К': 15,
@@ -790,8 +790,8 @@ final Map<int, String> _CCITT_ITA2_MTK2ToCyrillicAZ = switchMapKeyValue(_AZCyril
 const Map<String, int> _AZToCCITT_USTTY = {
   //according to ENG Wikipedia, Bit-Order 54321
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
   'E': 1,
   'A': 3,
   'S': 5,
@@ -824,11 +824,15 @@ final Map<int, String> _CCITT_USTTYToAZ = switchMapKeyValue(_AZToCCITT_USTTY);
 const Map<String, int> _NumbersToCCITT_ITA2_USTTY = {
   //according to ENG Wikipedia, Bit-Order 54321
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
   '3': 1,
   '-': 3,
-  '@': 5,
+  '🔔': 5, // Bell
+  '\$': 9,
+  '!': 13,
+  '#': 20,
+  '&': 26,
   '8': 6,
   '7': 7,
   '4': 10,
@@ -977,8 +981,8 @@ const Map<String, int> _AZToCCITT_ITA2_1931 = {
   'Y': 21,
   'Z': 17,
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
 };
 final Map<int, String> _CCITT_ITA2_1931ToAZ = switchMapKeyValue(_AZToCCITT_ITA2_1931);
 
@@ -1009,8 +1013,8 @@ const Map<String, int> _AZToCCITT_ITA3 = {
   'X': 52,
   'Y': 84,
   'Z': 70,
-  '\n': 97,
-  '\r': 13,
+  '\n': 13,
+  '\r': 97,
   ' ': 11
 };
 final Map<int, String> _CCITT_ITA3ToAZ = switchMapKeyValue(_AZToCCITT_ITA3);
@@ -1042,8 +1046,8 @@ const Map<String, int> _AZToCCITT_ITA4 = {
   'X': 58,
   'Y': 42,
   'Z': 34,
-  '\n': 16,
-  '\r': 4,
+  '\n': 4,
+  '\r': 16,
   ' ': 8
 };
 final Map<int, String> _CCITT_ITA4ToAZ = switchMapKeyValue(_AZToCCITT_ITA4);
@@ -1077,8 +1081,8 @@ const Map<String, int> _AZToCCIR476 = {
   'Y': 43,
   'Z': 99,
   ' ': 92,
-  '\r': 108,
-  '\n': 120,
+  '\r': 120,
+  '\n': 108,
 };
 final Map<int, String> _CCIR476ToAZ = switchMapKeyValue(_AZToCCIR476);
 
@@ -1109,8 +1113,9 @@ const Map<String, int> _NumbersToCCIR476 = {
   '/': 58,
   '6': 43,
   '+': 99,
-  '\r': 108,
-  '\n': 120,
+  ' ': 92,
+  '\r': 120,
+  '\n': 108,
 };
 final Map<int, String> _CCIR476ToNumbers = switchMapKeyValue(_NumbersToCCIR476);
 
@@ -1143,8 +1148,8 @@ const Map<String, int> _AZToALGOL = {
   'Y': 21,
   'Z': 17,
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
 };
 final Map<int, String> _ALGOLToAZ = switchMapKeyValue(_AZToALGOL);
 
@@ -1176,8 +1181,8 @@ const Map<String, int> _NumbersToALGOL = {
   '6': 21,
   '+': 17,
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
 };
 final Map<int, String> _ALGOLToNumbers = switchMapKeyValue(_NumbersToALGOL);
 
@@ -1307,8 +1312,8 @@ const Map<String, int> _NumbersToCCITT_ITA2_1931 = {
   '6': 21,
   '+': 17,
   ' ': 4,
-  '\r': 2,
-  '\n': 8,
+  '\r': 8,
+  '\n': 2,
 };
 final Map<int, String> _CCITT_ITA2_1931ToNumbers = switchMapKeyValue(_NumbersToCCITT_ITA2_1931);
 
@@ -1339,14 +1344,14 @@ const Map<String, int> _NumbersToCCITT_ITA3 = {
   '/': 52,
   '6': 84,
   '+': 70,
-  '\n': 97,
-  '\r': 13,
+  '\n': 13,
+  '\r': 97,
   ' ': 11
 };
 final Map<int, String> _CCITT_ITA3ToNumbers = switchMapKeyValue(_NumbersToCCITT_ITA3);
 
 const Map<String, int> _NumbersToCCITT_ITA4 = {
-  '-': 64,
+  '-': 6,
   '?': 50,
   ':': 28,
   //'': 18,
@@ -1372,8 +1377,8 @@ const Map<String, int> _NumbersToCCITT_ITA4 = {
   '/': 58,
   '6': 42,
   '+': 34,
-  '\n': 16,
-  '\r': 4,
+  '\n': 4,
+  '\r': 16,
   ' ': 8
 };
 final Map<int, String> _CCITT_ITA4ToNumbers = switchMapKeyValue(_NumbersToCCITT_ITA4);
@@ -1664,9 +1669,9 @@ const Map<TeletypewriterCodebook, int> _NUMBERS_FOLLOW = {
   TeletypewriterCodebook.CCITT_ITA4: 54,
   TeletypewriterCodebook.CCIR476: 54,
   TeletypewriterCodebook.Z22: 27,
-  TeletypewriterCodebook.TTS: 54,
+  TeletypewriterCodebook.TTS: 62,
   TeletypewriterCodebook.ILLIAC: 27,
-  TeletypewriterCodebook.ALGOL: 62,
+  TeletypewriterCodebook.ALGOL: 27,
 };
 const Map<TeletypewriterCodebook, int> _LETTERS_FOLLOW = {
   TeletypewriterCodebook.BAUDOT_54123: 16,
@@ -1683,11 +1688,11 @@ const Map<TeletypewriterCodebook, int> _LETTERS_FOLLOW = {
   TeletypewriterCodebook.CCITT_ITA2_USTTY: 31,
   TeletypewriterCodebook.CCITT_ITA3: 56,
   TeletypewriterCodebook.CCITT_ITA4: 62,
-  TeletypewriterCodebook.CCIR476: 127,
+  TeletypewriterCodebook.CCIR476: 90,
   TeletypewriterCodebook.Z22: 31,
   TeletypewriterCodebook.TTS: 54,
   TeletypewriterCodebook.ILLIAC: 20,
-  TeletypewriterCodebook.ALGOL: 54,
+  TeletypewriterCodebook.ALGOL: 31,
 };
 
 Map<int, String> _addSpecialEntries(Map<int, String> source, Map<int, String> special) {
@@ -1961,7 +1966,9 @@ String encodeTeletypewriter(String input, TeletypewriterCodebook language) {
     case TeletypewriterCodebook.TTS:
     case TeletypewriterCodebook.Z22:
     case TeletypewriterCodebook.ALGOL:
-      removeAccents(input.toUpperCase()).split('').forEach((character) {
+      // TTS has separate codes for upper and lower case
+      if (language != TeletypewriterCodebook.TTS) input = input.toUpperCase();
+      removeAccents(input).split('').forEach((character) {
         if (isLetterMode) {
           var code = _EncodeAZ(language, character);
           if (code != null) return out.add(code);
@@ -2034,7 +2041,8 @@ String encodeTeletypewriter_ZC1(String input) {
 
   List<int> out = [];
   input.split('').forEach((character) {
-    return out.add(_AZToZC1[character]!);
+    var code = _AZToZC1[character];
+    if (code != null) out.add(code);
   });
 
   return out.join(' ');
@@ -2143,7 +2151,7 @@ String decodeTeletypewriter(List<int> values, TeletypewriterCodebook language, {
 
           if (isLetterMode) {
             out += _DecodeAZ(language, value) ?? '';
-          } if (isCyrillicMode) {
+          } else if (isCyrillicMode) {
             out += _CCITT_ITA2_MTK2ToCyrillicAZ[value] ?? '';
           } else {
             out += _DecodeNumber(language, value) ?? '';

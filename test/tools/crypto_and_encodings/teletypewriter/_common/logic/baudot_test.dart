@@ -45,6 +45,7 @@ void main() {
 
       {'input' : 'ABC', 'expectedOutput' : '4 9 13'},
       {'input' : 'abC', 'expectedOutput' : '4 9 13'},
+      {'input' : 'DL', 'expectedOutput' : '15 30'},
       {'input' : 'a b C', 'expectedOutput' : '4 16 9 16 13'},
 
       {'input' : '123', 'expectedOutput' : '8 4 2 1'},
