@@ -81,12 +81,16 @@ List<Uint8List> searchWordList(String text, String wordList, int searchDirection
 
 List<Uint8List> _searchWords(String text, List<String> wordList, int id) {
   var matrix = _buildResultMatrix(text);
-  var regex = RegExp('(' + wordList.join('|') + ')');
+  // One pattern per word, so that words may overlap. A dot matches any letter.
+  var patterns = wordList.map((word) => RegExp(word.split('.').map(RegExp.escape).join('.'))).toList();
 
   _splitLines(text).forEachIndexed((index, line) {
-    var matches = regex.allMatches(line);
-    for (var match in matches) {
-      matrix[index] = _setResults(matrix[index], match.start, match.end, id);
+    for (var pattern in patterns) {
+      var match = pattern.firstMatch(line);
+      while (match != null) {
+        matrix[index] = _setResults(matrix[index], match.start, match.end, id);
+        match = pattern.allMatches(line, match.start + 1).firstOrNull;
+      }
     }
   });
   return matrix;
