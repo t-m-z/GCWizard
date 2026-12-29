@@ -9,7 +9,8 @@ KaprekarRoutine kaprekarsRoutine(int number){
   int count = 0;
   String currentNumber = number.toString().padLeft(4, '0');
   List<List<String>> numbers = [];
-  while (number != 6174) {
+  // Four equal digits lead to 0 and stay there.
+  while (number != 6174 && !(count > 0 && number == 0)) {
     count++;
     number = kaprekarsRoutineStep(currentNumber);
     currentNumber = number.toString().padLeft(4, '0');
