@@ -98,8 +98,12 @@ Segments encodeSemaphore(String input) {
   List<String> inputs = input.toUpperCase().split('');
   List<List<String>> result = [];
   bool number_follows = false;
-  bool letter_follows = false;
+  bool letter_follows = true;
   for (int i = 0; i < inputs.length; i++) {
+    if (inputs[i] == ' ') {
+      result.add(_CODEBOOK_SEMAPHORE['symboltables_semaphore_rest']!);
+      continue;
+    }
     if (_LETTER.contains(inputs[i]) && !letter_follows) {
       letter_follows = true;
       number_follows = false;
@@ -169,7 +173,7 @@ SegmentsChars decodeSemaphore(List<String> inputs) {
         } else if (_NUMBER.contains(symbol)) {
           charH = symbol;
         } else {
-          charH = _DIGIT2LETTER[symbol]!;
+          charH = _DIGIT2LETTER[symbol] ?? UNKNOWN_ELEMENT;
         }
 
         char += charH;

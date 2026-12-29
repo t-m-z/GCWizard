@@ -45,7 +45,7 @@ const Map<String, List<String>> _CODEBOOK_STEINHEIL_V1 = {
   '9': ['b', 'c', 'h'],
 };
 
-Map<String, List<String>> _CODEBOOK_STEINHEIL = {
+const Map<String, List<String>> _CODEBOOK_STEINHEIL = {
   'A': ['b', 'e', 'g', ],
   'B': ['b', 'c', 'e', 'h'],
   'C': ['c', 'e', 'f'],
@@ -78,7 +78,7 @@ Map<String, List<String>> _CODEBOOK_STEINHEIL = {
   '4': ['a', 'b', 'c', 'h'],
   '5': ['a', 'f', 'g', 'h'],
   '6': ['b', 'e', 'g', 'h'],
-  '7': ['c', 'd', 'e', 'f'],
+  '7': ['c', 'e', 'f', 'h'],
   '8': ['d', 'e', 'f', 'g'],
   '9': ['a', 'b', 'g'],
 };
@@ -87,11 +87,14 @@ Segments encodeSteinheil(String input) {
   List<String> inputs = input.toUpperCase().replaceAll('SCH', '#').replaceAll('CH', '§').split('');
   List<List<String>> result = [];
 
-  _CODEBOOK_STEINHEIL['#'] = ['b', 'd', 'e', 'g']; // SCH
-  _CODEBOOK_STEINHEIL['§'] = ['e', 'f', 'g', 'h']; // CH
+  final codebook = {
+    ..._CODEBOOK_STEINHEIL,
+    '#': _CODEBOOK_STEINHEIL['SCH']!,
+    '§': _CODEBOOK_STEINHEIL['CH']!,
+  };
   for (int i = 0; i < inputs.length; i++) {
-    if (_CODEBOOK_STEINHEIL[inputs[i]] != null) {
-      result.add(_CODEBOOK_STEINHEIL[inputs[i].toUpperCase()]!);
+    if (codebook[inputs[i]] != null) {
+      result.add(codebook[inputs[i]]!);
     }
   }
   return Segments(displays: result);

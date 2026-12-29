@@ -28,7 +28,7 @@ const Map<String, List<String>> _PASLEY = {
   'K': ['3', '7'],
   'L': ['4', '7'],
   'M': ['5', '7'],
-  'N': ['6', '5'],
+  'N': ['6', '7'],
   'O': ['1', '2'],
   'P': ['1', '3'],
   'Q': ['1', '4'],
@@ -101,6 +101,7 @@ Segments encodePasley(String input) {
   List<List<String>> result = [];
 
   for (int i = 0; i < inputs.length; i++) {
+    if (_PASLEY[inputs[i]] == null) continue;
     if (letter) {
       if (_LETTER.contains(inputs[i])) {
         result.add(_PASLEY[inputs[i].toUpperCase()]!);
@@ -174,6 +175,6 @@ String? _decode(String code, bool letter) {
   if (letter) {
     return code;
   } else {
-    return _LetterToDigit[code];
+    return _LetterToDigit[code] ?? UNKNOWN_ELEMENT;
   }
 }
