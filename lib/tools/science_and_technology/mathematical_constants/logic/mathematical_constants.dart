@@ -39,7 +39,7 @@ const Map<String, MathematicalConstant> MATHEMATICAL_CONSTANTS = {
   ),
   'mathematical_constants_i': MathematicalConstant(
     symbol: 'i',
-    value: '\u221a–1',
+    value: '\u221a-1',
   ),
   'mathematical_constants_pi': MathematicalConstant(
       symbol: '\u03c0',
@@ -66,11 +66,11 @@ const Map<String, MathematicalConstant> MATHEMATICAL_CONSTANTS = {
       ],
       tool: 'pau'),
   'mathematical_constants_copelanderdos': MathematicalConstant(
-      symbol: 'C_10_',
+      symbol: 'C_CE_',
       value: '0.23571 11317 19232 93137 41434 75359 61677 ...'),
   'mathematical_constants_champernowne': MathematicalConstant(
       symbol: 'C_10_',
-      value: '0.01234 56789 10111 21314 15161 71819 20212...'),
+      value: '0.12345 67891 01112 13141 51617 18192 02122 ...'),
   'mathematical_constants_e': MathematicalConstant(
       symbol: 'e',
       value: '2.71828 18284 59045 23536 02874 71352 66249 ...',
@@ -141,7 +141,7 @@ const Map<String, MathematicalConstant> MATHEMATICAL_CONSTANTS = {
   ),
   'mathematical_constants_universalparabolic': MathematicalConstant(
     symbol: 'P_2_',
-    value: '2.29558 71493 92638 07403 42980 49189 49039 ...',
+    value: '2.29558 71493 92638 07403 42980 49189 49038 ...',
   ),
   'mathematical_constants_porter': MathematicalConstant(
     value: '1.46707 80794  ...',
