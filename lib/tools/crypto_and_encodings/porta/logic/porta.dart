@@ -25,7 +25,7 @@ String togglePorta(String text, String key, { PortaTableVersion version = PortaT
   if (text.isEmpty || key.isEmpty || table == null) { return ""; }
 
   StringBuffer output = StringBuffer();
-  int rowLength = table[0].length;
+  String alphabet = table[0] + table[1];
   text = text.toUpperCase().replaceAll(RegExp('[^A-Z]'), '');
   key = key.toUpperCase().replaceAll(RegExp('[^A-Z]'), '');
 
@@ -34,8 +34,11 @@ String togglePorta(String text, String key, { PortaTableVersion version = PortaT
     key = key.replaceAll(RegExp('[JKUW]'), '');
   }
 
+  if (key.isEmpty) return '';
+
   for (var i = 0; i < text.length; i++) {
-    var row = ((key[i % key.length].codeUnitAt(0) - 65) ~/ 2) % rowLength + 1;
+    // each pair of neighbouring key letters shares one row
+    var row = alphabet.indexOf(key[i % key.length]) ~/ 2 + 1;
     output.write( (table[row].contains(text[i]))
         ? table[0][table[row].indexOf(text[i])]
         : table[row][table[0].indexOf(text[i])]

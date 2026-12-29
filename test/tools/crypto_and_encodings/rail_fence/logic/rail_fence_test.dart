@@ -63,4 +63,17 @@ void main() {
       });
     }
   });
+
+  group("RailFence.pointsAndManyRails:", () {
+    test('points are kept', () {
+      var cipher = encryptRailFence('N 52.12.345', 3);
+      expect(cipher.length, 11);
+      expect(decryptRailFence(cipher, 3), 'N 52.12.345');
+    });
+
+    test('more rails than characters change nothing', () {
+      expect(encryptRailFence('ABCDEF', 40), 'ABCDEF');
+      expect(decryptRailFence('ABCDEF', 40), 'ABCDEF');
+    });
+  });
 }

@@ -1,3 +1,5 @@
+const _EMPTY_CELL = ''; // no character of the text, not even a point
+
 String _sanitizePassword(String? password, int key) {
   password ??= '';
 
@@ -12,7 +14,11 @@ String _sanitizePassword(String? password, int key) {
 
 List<List<String>> _applyPasswordToMatrix(List<List<String>> matrix, String password) {
   var orderedPassword = password.split('').asMap().entries.toList();
-  orderedPassword.sort((a, b) => a.value.compareTo(b.value));
+  // List.sort is not stable: equal letters must keep their order
+  orderedPassword.sort((a, b) {
+    var order = a.value.compareTo(b.value);
+    return order != 0 ? order : a.key.compareTo(b.key);
+  });
 
   var indexedPassword = orderedPassword.asMap().entries.toList();
   indexedPassword.sort((a, b) => a.value.key.compareTo(b.value.key));
@@ -26,7 +32,7 @@ List<List<String>> _applyPasswordToMatrix(List<List<String>> matrix, String pass
 }
 
 List<List<String>> _fillMatrix(String input, int key) {
-  var matrix = List<List<String>>.generate(key, (index) => List<String>.generate(input.length, (index) => '.'));
+  var matrix = List<List<String>>.generate(key, (index) => List<String>.generate(input.length, (index) => _EMPTY_CELL));
 
   var currentRow = 0;
   var goDown = true;
@@ -69,7 +75,7 @@ String encryptRailFence(String input, int key, {int? offset, String? password}) 
   var out = '';
   for (var row in matrix) {
     for (var cell in row) {
-      if (cell != '.') out += cell;
+      if (cell != _EMPTY_CELL) out += cell;
     }
   }
 
@@ -100,7 +106,7 @@ String decryptRailFence(String input, int key, {int? offset, String? password}) 
   var out = '';
   for (i = 0; i < input.length + offset; i++) {
     for (int j = 0; j < key; j++) {
-      if (matrix[j][i] != '.') out += matrix[j][i];
+      if (matrix[j][i] != _EMPTY_CELL) out += matrix[j][i];
     }
   }
 
