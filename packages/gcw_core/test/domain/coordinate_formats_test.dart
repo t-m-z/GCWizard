@@ -25,6 +25,8 @@ const _tolerance = {
   'coords_dfcigrid': 0.03,
   'coords_gars': 0.0834,
   'coords_makaney': 1.1e-4,
+  // Höchstens 7,3 m, bei 80° Breite sind das so viele Grad in der Länge.
+  'coords_mapcode': 4e-4,
   'coords_reversewhereigo_waldmeister': 1e-5,
   'coords_reversewherigo_10y_waldmeister': 1e-5,
   'coords_reversewhereigo_day1976': 4e-4,

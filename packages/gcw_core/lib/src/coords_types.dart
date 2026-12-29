@@ -69,6 +69,11 @@ final class CoordinateFormatInfo {
   /// engem Gebiet sagen damit, woran es liegen kann.
   final String errorKey;
 
+  /// Übliche Schreibweise in Grad oder Metern, die zu jedem Ellipsoid passt.
+  /// Die übrigen Formate gelten für WGS84 oder haben ihr eigenes
+  /// Bezugssystem.
+  final bool anyEllipsoid;
+
   /// Liest zwei beliebige Zahlen als Koordinate, etwa Rechts- und Hochwert.
   final bool bareNumbers;
 
@@ -91,6 +96,7 @@ final class CoordinateFormatInfo {
     this.subtypes = const [],
     this.defaultSubtype,
     this.errorKey = 'error_coordinate_invalid',
+    this.anyEllipsoid = false,
     this.bareNumbers = false,
     this.area,
     this.parseMode = CoordinateParseMode.whole,

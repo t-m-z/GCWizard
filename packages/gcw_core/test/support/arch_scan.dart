@@ -64,6 +64,13 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
+    'gcw_core/lib/domain/coordinates/formats/mapcode.dart',
+    '2026-12-29',
+    'package:archive entpackt die Rechtecke der Gebiete: 0,2 statt 0,9 MB '
+        '(DEP-008; Paket vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
     'gcw_core/lib/domain/hashes/hashes.dart',
     '2026-12-29',
     'package:pointycastle berechnet Hashes wie in der alten App (DEP-008: '

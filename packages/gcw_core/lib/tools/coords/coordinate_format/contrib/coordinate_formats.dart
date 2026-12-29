@@ -16,6 +16,7 @@ import '../../../../domain/coordinates/formats/gauss_krueger.dart';
 import '../../../../domain/coordinates/formats/geocodes.dart';
 import '../../../../domain/coordinates/formats/geohex.dart';
 import '../../../../domain/coordinates/formats/lambert.dart';
+import '../../../../domain/coordinates/formats/mapcode.dart';
 import '../../../../domain/coordinates/formats/mercator.dart';
 import '../../../../domain/coordinates/formats/mgrs.dart';
 import '../../../../domain/coordinates/formats/reverse_wherigo.dart';
@@ -32,6 +33,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.dms',
     parseDms,
     formatDms,
+    anyEllipsoid: true,
     parseMode: CoordinateParseMode.prefix,
     parts: [
       CoordinatePart('latDir', 'coord.part.latDir'),
@@ -49,6 +51,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.dmm',
     parseDmm,
     formatDmm,
+    anyEllipsoid: true,
     parseMode: CoordinateParseMode.prefix,
     parts: [
       CoordinatePart('latDir', 'coord.part.latDir'),
@@ -64,6 +67,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.dec',
     parseDec,
     formatDec,
+    anyEllipsoid: true,
     parseMode: CoordinateParseMode.prefix,
   ),
   const CoordinateFormatInfo(
@@ -71,6 +75,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.utm',
     parseUtm,
     formatUtm,
+    anyEllipsoid: true,
     parts: [
       CoordinatePart('lonZone', 'coord.part.lonZone', numeric: true),
       CoordinatePart('latZone', 'coord.part.latZone'),
@@ -83,6 +88,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.mgrs',
     parseMgrs,
     formatMgrs,
+    anyEllipsoid: true,
     parts: [
       CoordinatePart('zone', 'coord.part.zone_band'),
       CoordinatePart('square', 'coord.part.square'),
@@ -129,6 +135,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.xyz',
     parseXyz,
     formatXyz,
+    anyEllipsoid: true,
     parts: [
       CoordinatePart('x', 'coord.part.x', numeric: true),
       CoordinatePart('y', 'coord.part.y', numeric: true),
@@ -302,6 +309,13 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.dfcigrid',
     parseDfciGrid,
     formatDfciGrid,
+  ),
+  const CoordinateFormatInfo(
+    'coords_mapcode',
+    'coord.mapcode',
+    parseMapcode,
+    formatMapcode,
+    subtypes: mapcodeSubtypes,
   ),
   // Zuletzt: Fast jedes Wort ist auch ein Geohash.
   const CoordinateFormatInfo(

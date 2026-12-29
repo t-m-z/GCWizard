@@ -263,7 +263,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Koordinatenformate:** XYZ liefert auch westlich von Greenwich die richtige Länge, Lambert 72 benutzt das belgische
   Bezugssystem (vorher rund 220 m daneben), und der Makaney-Code rundet wie der Standard, statt abzuschneiden. MGRS geht
   auch am Ostrand der Zonen 3, 6, 9 usw. Unlesbare Zeichen, Orte außerhalb der Erde und falsche Prüfziffern werden
-  abgelehnt. Außerhalb Frankreichs zeigt DFCI einen Strich (Vorschlag von Claude, gilt mit dem Merge).
+  abgelehnt. Außerhalb Frankreichs zeigt DFCI einen Strich (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **MapCode:** Zwischen Gebiet und Code gehört ein Leerzeichen (`NLD 49.4V`). Gebiete als bloße Nummer liest der Neubau
+  nicht, weil sonst andere Zahlen als MapCode gelten (Vorschlag von Claude, gilt mit dem Merge).
+- **Bezugssystem umrechnen:** Das Ergebnis erscheint nur in Formaten, die zu jedem Ellipsoid passen: Grad, UTM, MGRS und
+  XYZ. Schweizer Gitter, Rijksdriehoek, Geohash usw. gelten nur für ihr eigenes Bezugssystem oder für WGS84 (Vorschlag von
+  Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
