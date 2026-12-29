@@ -13,6 +13,8 @@ void main() {
       {'input' : 'Ab1', 'expectedOutput' : 17.862588931160627},
       {'input' : 'A 1', 'expectedOutput' : 19.70956682499284},
       {'input' : 'a1', 'expectedOutput' : 10.339850002884624},
+      {'input' : '¡', 'expectedOutput' : 6.569855608330948},
+      {'input' : '\u0080', 'expectedOutput' : 0.0},
       {'input' : 'à1', 'expectedOutput' : 13.428491035332245},
     ];
 
@@ -22,5 +24,22 @@ void main() {
         expect(doubleEquals(_actual, elem['expectedOutput'] as double), true);
       });
     }
+  });
+
+  group("RandomizerPassword.passwordGenerator:", () {
+    test('emojis stay complete', () {
+      var password = passwordGenerator('a😀', 200);
+      expect(password.runes.length, 200);
+      expect(password.runes.toSet(), 'a😀'.runes.toSet());
+    });
+  });
+
+  group("RandomizerText.shuffleString:", () {
+    test('emojis stay complete', () {
+      for (var i = 0; i < 20; i++) {
+        var text = shuffleString('ab c😀🎉', true);
+        expect(text.runes.toList()..sort(), 'abc😀🎉'.runes.toList()..sort());
+      }
+    });
   });
 }
