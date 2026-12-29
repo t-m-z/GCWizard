@@ -175,6 +175,12 @@ void main() {
         brainfk('mierda', 'Mas - Iniciar\n Bucle + Terminar Bucle'),
         '+[]',
       );
+      // Ohne Leerzeichen mehrdeutig, gelesen wie in der alten App.
+      expect(
+        brainfk('pikalang', 'pipipipikapipikapipikapikapipichu'),
+        '>+,,,-+<',
+      );
+      expect(brainfk('nagawooski', 'anganawooski'), '.<>+-');
       expect(brainfk('nak', 'Nak. Nak? Nak!\nNak!'), '>-');
     });
 

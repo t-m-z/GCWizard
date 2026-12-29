@@ -5,7 +5,13 @@
 /// Ternary, ScreamCode, Fluffle Puff, UwU.
 library;
 
+import '../substitution/substitution.dart';
+
 const _commands = '><+-.,[]';
+
+/// Kein Wort ist der Anfang eines anderen: von links nach rechts eindeutig.
+bool _prefixFree(Iterable<String> words) =>
+    words.every((a) => words.every((b) => a == b || !b.startsWith(a)));
 
 final class BrainfkVariant {
   const BrainfkVariant(
@@ -47,12 +53,22 @@ final class BrainfkVariant {
     }
     // Befehle dürfen Leerzeichen enthalten; ein Umbruch ist dasselbe.
     code = code.replaceAll(RegExp(r'\s+'), ' ');
-    // Von links nach rechts, das längste passende Wort zuerst.
-    final byLength = signs.keys.toList()
-      ..sort((a, b) => b.length.compareTo(a.length));
-    return RegExp(byLength.map(RegExp.escape).join('|'))
-        .allMatches(code)
-        .map((match) => signs[match[0]])
+    if (_prefixFree(signs.keys)) {
+      return RegExp(signs.keys.map(RegExp.escape).join('|'))
+          .allMatches(code)
+          .map((match) => signs[match[0]])
+          .join();
+    }
+    // Ohne Trennzeichen mehrdeutig: das längste Wort zuerst, im ganzen Text.
+    // Ersetztes bekommt eigene Zeichen, damit Befehlszeichen im übrigen Text
+    // nicht mitzählen.
+    final marks = {
+      for (final MapEntry(:key, :value) in signs.entries)
+        key: String.fromCharCode(0xE000 + _commands.indexOf(value)),
+    };
+    return substitution(code, marks).codeUnits
+        .where((unit) => unit >= 0xE000 && unit < 0xE008)
+        .map((unit) => _commands[unit - 0xE000])
         .join();
   }
 
