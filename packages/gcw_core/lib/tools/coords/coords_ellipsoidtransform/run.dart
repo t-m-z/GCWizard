@@ -33,7 +33,7 @@ final class CoordsEllipsoidtransformTool
   Result<ToolOutput> run(CoordsEllipsoidtransformModel model, RunContext ctx) {
     final from = datums[model.from], to = datums[model.to];
     final CoordinateValue(:format, :options) = model.coordinate;
-    if (from != null && format.subtypes.isNotEmpty) {
+    if (from != null && !format.anyEllipsoid) {
       return const Err(
         AppException(
           'error_coords_ellipsoidtransform_format',
@@ -63,9 +63,9 @@ final class CoordsEllipsoidtransformTool
           )
         else
           // Die Formatwahl der App rechnet mit WGS84. Formate mit eigenem
-          // Bezugssystem (Gauß-Krüger) passen hier nicht.
+          // Bezugssystem wie Gauß-Krüger und Codes wie Geohash passen hier nicht.
           for (final format in ctx.catalogs.coordinateFormats)
-            if (format.subtypes.isEmpty)
+            if (format.anyEllipsoid)
               (
                 labelKey: format.titleKey,
                 output: TextOutput(

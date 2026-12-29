@@ -45,6 +45,34 @@ void main() {
       expect(error.code, 'error_coordinate_invalid');
       expect(error.fields['field'], 'input');
     });
+
+    test('alle Formate: jedes einmal, mit üblichem Untertyp', () async {
+      final output = await runOk('coordinate_format', {
+        'input': '52.5162, 13.3777',
+        'format': 'coords_dec',
+        'all': true,
+      }) as SectionsOutput;
+      expect(output.sections, hasLength(3));
+      expect(output.sections.first.output, isA<CoordinateOutput>());
+      final rows = (output.sections[1].output as TableOutput).rows;
+      expect(
+        rows.map((row) => row.first),
+        coordinateFormats.map((format) => format.titleKey),
+      );
+      expect(rows.every((row) => row.last.isNotEmpty), isTrue);
+      expect(output.sections.last.output, isA<MapOutput>());
+    });
+
+    test('an den Polen und der Datumsgrenze bricht kein Format ab', () async {
+      for (final text in ['90, 0', '-90, 180', '0, -180', '84, 179.9999999']) {
+        final output = await runOk('coordinate_format', {
+          'input': text,
+          'format': 'coords_dec',
+          'all': true,
+        });
+        expect(output, isA<SectionsOutput>(), reason: text);
+      }
+    });
   });
 
   group('Distanz und Peilung', () {

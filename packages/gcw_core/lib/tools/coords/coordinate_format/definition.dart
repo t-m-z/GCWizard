@@ -12,12 +12,22 @@ const coordinateFormatDefinition = ToolDefinition(
   category: 'coords',
   body: FormBody([
     FieldSpec('input', 'coordinate_format.input', CoordinateFieldKind()),
+    FieldSpec(
+      'all',
+      'coordinate_format.all',
+      FlagFieldKind(),
+      defaultValue: false,
+    ),
   ]),
   keywords: [
     'coordinate_format.keywords',
   ], // Suchbegriffe als ARB-Text (L10N-012)
   groups: ['group.coordinates'],
   order: 10,
+  aliases: [
+    ToolAlias('coords_formatconverter'),
+    ToolAlias('FormatConverter_coords_formatconverter'),
+  ],
   licenses: [
     ToolLicenseOnlineArticle(
       author: 'Hartwig Koch, Frank Naberfeld\n(Robert Bosch GmbH)',
@@ -135,6 +145,13 @@ const coordinateFormatDefinition = ToolDefinition(
       sourceUrl: 'https://web.archive.org/web/20240903110359/https://github.com/google/s2-geometry-library-java/tree/master',
       licenseType: ToolLicenseType.apache2,
       licenseUrl: 'https://web.archive.org/web/20240903110701/https://github.com/google/s2-geometry-library-java/tree/master?tab=Apache-2.0-1-ov-file',
+    ),
+    ToolLicensePortedCode(
+      author: 'Stichting Mapcode Foundation (mapcode.com)',
+      title: 'mapcode-js',
+      licenseType: ToolLicenseType.apache2,
+      licenseUrl: 'https://web.archive.org/web/20250630133145/https://github.com/mapcode-foundation/mapcode-js/blob/master/LICENSE',
+      sourceUrl: 'https://web.archive.org/web/20240303102849/https://github.com/mapcode-foundation/mapcode-js',
     ),
     ToolLicenseOnlineArticle(
       author: 'IOGP',

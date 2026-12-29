@@ -205,12 +205,27 @@ void main() {
       'to': to,
     }) as SectionsOutput).sections;
 
+    test('Format mit eigenem Bezugssystem nur von WGS84 aus', () async {
+      final error = await runErr('coords_ellipsoidtransform', {
+        'coordinate': '2600000 1200000',
+        'format': 'coords_swissgrid',
+        'from': 'dhdn_2001',
+        'to': 'wgs84',
+      });
+      expect(error.code, 'error_coords_ellipsoidtransform_format');
+    });
+
     test('nach WGS84 und zurück', () async {
       final there = await run('52.5, 13.4', 'wgs84', 'dhdn_2001');
       expect(there.map((s) => s.labelKey), contains('coord.utm'));
       expect(
         there.map((s) => s.labelKey),
         isNot(contains('coord.gausskrueger')),
+      );
+      // Eigenes Bezugssystem oder Code für WGS84: hier wären sie falsch.
+      expect(
+        there.map((s) => s.labelKey),
+        isNot(anyElement(anyOf('coord.swissgrid', 'coord.geohash'))),
       );
       final text =
           (there.firstWhere((s) => s.labelKey == 'coord.dec').output

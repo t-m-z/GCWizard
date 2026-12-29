@@ -1,5 +1,8 @@
 {
   "tool.coordinate_format": "Coordinate format",
+  "coordinate_format.all": "Show all formats",
+  "coordinate_format.result": "Result",
+  "coordinate_format.all_result": "All formats",
   "coordinate_format.input": "Coordinate",
   "coord.part.latDir": "N/S",
   "coord.part.lonDir": "E/W",
@@ -52,6 +55,9 @@
   "coord.lambert.93_cc50": "Lambert-93: CC50",
   "coord.lambert.ntf": "Lambert II (NTF, Paris)",
   "coord.dutchgrid": "RD (Rijksdriehoek)",
+  "coord.mapcode": "MapCode",
+  "coord.mapcode.local": "Local",
+  "coord.mapcode.international": "International",
   "coord.maidenhead": "Maidenhead Locator (QTH)",
   "coord.mercator": "Mercator",
   "coord.naturalareacode": "Natural Area Code (NAC)",
