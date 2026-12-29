@@ -72,7 +72,10 @@ Coordinate? intersectGeodesics(Geodesic a, Geodesic b, Ellipsoid ellipsoid) {
     );
     final distance = between.s12;
     if (distance < 1e-9) {
-      final parallel = sin(degToRadian(pointA.azi2 - pointB.azi2)).abs();
+      // An einem Pol zählen die Richtungen vom jeweiligen Längengrad aus.
+      final turn =
+          _signed(pointA.lon2 - pointB.lon2) * sin(degToRadian(pointA.lat2));
+      final parallel = sin(degToRadian(pointA.azi2 - pointB.azi2 - turn)).abs();
       return parallel < 1e-12 ? null : (a: a, b: b);
     }
     // Kugeldreieck aus den beiden Punkten und dem gesuchten.
@@ -249,7 +252,6 @@ Future<Coordinate?> crossBearing(
   return best;
 }
 
-/// Newton-Verfahren mit gedämpften Schritten nach Norden und Osten.
 Coordinate? _crossBearingFrom(
   Coordinate start,
   Coordinate a,
@@ -257,32 +259,57 @@ Coordinate? _crossBearingFrom(
   Coordinate b,
   double bearingB,
   Ellipsoid ellipsoid,
-) {
-  (double, double) errors(Coordinate p) => (
+) => solveOnEllipsoid(
+  start,
+  ellipsoid,
+  errors: (p) => (
     _signed(distanceBearing(p, a, ellipsoid).bearingAToB - bearingA),
     _signed(distanceBearing(p, b, ellipsoid).bearingAToB - bearingB),
-  );
+  ),
+  reach: (p) => min(
+    distanceBearing(p, a, ellipsoid).distance,
+    distanceBearing(p, b, ellipsoid).distance,
+  ),
+  angles: true,
+  goal: 1e-11,
+  tolerance: 1e-7,
+);
+
+/// Sucht ab [start] den Punkt, an dem beide [errors] null sind: Newton-Verfahren
+/// mit gedämpften Schritten nach Norden und Osten.
+///
+/// Mit [angles] sind die Fehler Winkel in Grad, sonst Längen in Metern.
+/// [reach] ist die Größenordnung in Metern, in der sich die Fehler ändern;
+/// [goal] beendet die Suche, bis [tolerance] gilt das Ergebnis.
+Coordinate? solveOnEllipsoid(
+  Coordinate start,
+  Ellipsoid ellipsoid, {
+  required (double, double) Function(Coordinate) errors,
+  required double Function(Coordinate) reach,
+  bool angles = false,
+  required double goal,
+  required double tolerance,
+}) {
   double size((double, double) e) => max(e.$1.abs(), e.$2.abs());
+  double change(double from, double to) =>
+      angles ? _signed(to - from) : to - from;
 
   var point = start;
   var error = errors(point);
   var before = double.infinity;
-  for (var i = 0; i < 60 && size(error) > 1e-11; i++) {
+  for (var i = 0; i < 60 && size(error) > goal; i++) {
     // Ohne Lösung in der Nähe wird es kaum noch besser: aufgeben.
     if (i % 6 == 5) {
-      if (size(error) > before / 2) return null;
+      if (size(error) > before / 2) break;
       before = size(error);
     }
-    final reach = min(
-      distanceBearing(point, a, ellipsoid).distance,
-      distanceBearing(point, b, ellipsoid).distance,
-    );
-    if (reach < 1e-6) return null;
-    final h = max(reach * 1e-5, 1e-3);
+    final scale = reach(point);
+    if (scale < 1e-6) return null;
+    final h = max(scale * 1e-5, 1e-3);
     final north = errors(projection(point, 0, h, ellipsoid));
     final east = errors(projection(point, 90, h, ellipsoid));
-    final a1 = _signed(north.$1 - error.$1), a2 = _signed(east.$1 - error.$1);
-    final b1 = _signed(north.$2 - error.$2), b2 = _signed(east.$2 - error.$2);
+    final a1 = change(error.$1, north.$1), a2 = change(error.$1, east.$1);
+    final b1 = change(error.$2, north.$2), b2 = change(error.$2, east.$2);
     final determinant = a1 * b2 - a2 * b1;
     if (determinant == 0) return null;
     final stepNorth = -h * (error.$1 * b2 - error.$2 * a2) / determinant;
@@ -290,7 +317,7 @@ Coordinate? _crossBearingFrom(
     final direction = radianToDeg(atan2(stepEast, stepNorth));
     var length = min(
       sqrt(stepNorth * stepNorth + stepEast * stepEast),
-      max(reach, 1e5),
+      max(scale, 1e5),
     );
     var moved = false;
     for (var half = 0; half < 40; half++, length /= 2) {
@@ -305,5 +332,14 @@ Coordinate? _crossBearingFrom(
     }
     if (!moved) break;
   }
-  return size(error) < 1e-7 ? point : null;
+  return size(error) < tolerance ? point : null;
+}
+
+/// Abstand von [point] zur Geodäte in Metern: positiv rechts von ihr, negativ
+/// links.
+double signedDistance(Coordinate point, Geodesic line, Ellipsoid ellipsoid) {
+  final (point: foot, :bearing) = _foot(point, line, ellipsoid);
+  final side = distanceBearing(foot, point, ellipsoid);
+  final right = sin(degToRadian(side.bearingAToB - bearing)) >= 0;
+  return right ? side.distance : -side.distance;
 }

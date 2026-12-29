@@ -1,8 +1,7 @@
 /// Geodäten und Loxodromen auf dem Ellipsoid nach Charles Karney (GeographicLib, MIT/X11).
 ///
 /// Übernommene Dart-Portierung der alten App. Sie enthält nur die Teile, die
-/// migrierte Tools brauchen; Flächen und Schnittpunkte kommen mit ihren Tools
-/// dazu. Die Dateien unter `geographic_lib/` folgen der Vorlage in
+/// migrierte Tools brauchen. Die Dateien unter `geographic_lib/` folgen der Vorlage in
 /// Java und C++ und behalten deren Namen und Aufbau.
 library;
 
@@ -48,6 +47,42 @@ GeodesicData geodeticDirect(
     ellipsoid.a,
     ellipsoid.f,
   ).direct(coord.latitude, coord.longitude, bearing, arcmode, distance);
+}
+
+/// Fläche eines Vielecks aus Geodäten in Quadratmetern, von den beiden Seiten
+/// die kleinere. Positiv, wenn [points] gegen den Uhrzeigersinn laufen.
+double polygonArea(List<Coordinate> points, Ellipsoid ellipsoid) {
+  final geodesic = _Geodesic(ellipsoid.a, ellipsoid.f);
+  final whole = geodesic.ellipsoidArea();
+  // Je Seite die Fläche bis zum Äquator. Wer dabei einen Pol umrundet, kreuzt
+  // den Nullmeridian eine ungerade Zahl von Malen.
+  var sum = 0.0;
+  var crossings = 0;
+  for (final (i, from) in points.indexed) {
+    final to = points[(i + 1) % points.length];
+    sum += geodesic
+        .inverse(
+          from.latitude,
+          from.longitude,
+          to.latitude,
+          to.longitude,
+          outmask: _GeodesicMask.DISTANCE | _GeodesicMask.AREA,
+        )
+        .S12;
+    final turn = _GeoMath.AngDiff(from.longitude, to.longitude);
+    final lon1 = _GeoMath.AngNormalize(from.longitude);
+    final lon2 = _GeoMath.AngNormalize(to.longitude);
+    if (turn > 0 && ((lon1 < 0 && lon2 >= 0) || (lon1 > 0 && lon2 == 0))) {
+      crossings++;
+    } else if (turn < 0 && lon1 >= 0 && lon2 < 0) {
+      crossings++;
+    }
+  }
+  sum = sum.remainder(whole);
+  if (crossings.isOdd) sum += (sum < 0 ? 1 : -1) * whole / 2;
+  sum = -sum;
+  if (sum > whole / 2) return sum - whole;
+  return sum <= -whole / 2 ? sum + whole : sum;
 }
 
 ({double s12, double azi12}) rhumbInverse(

@@ -1,0 +1,9 @@
+{
+  "tool.triangle_point_excircles": "Excircles of a triangle",
+  "triangle_point_excircles.centers": "Excenters",
+  "triangle_point_excircles.center": "Excenter",
+  "triangle_point_excircles.extended": "Touchpoints on extended sides",
+  "triangle_point_excircles.extended_point": "On extended side",
+  "triangle_point_excircles.circle_side": "Excircle, side",
+  "triangle_point_excircles.keywords": "ellipsoid coordinates center touchpoint"
+}
