@@ -1,170 +1,94 @@
 part of 'package:gc_wizard/tools/crypto_and_encodings/numeral_words/_common/logic/numeral_words.dart';
 
-OutputConvertToNumeralWord _encodeMaori(int currentNumber) {
-  List<String> numeralWord = [];
-  List<String> digits = currentNumber.toString().split('');
-  int digit = 0;
-  int tenth = 0;
-  Map<String, String> numWords = switchMapKeyValue(_MAOWordToNum);
-
-  if (numWords[currentNumber.toString()] != null) {
-    numeralWord.add(numWords[currentNumber.toString()]!);
-  } else {
-    for (int i = digits.length; i > 0; i--) {
-      digit = int.parse(digits[digits.length - i]);
-      tenth = pow(10, i - 1).toInt();
-      if (digit != 0) {
-        if (tenth == 1000) {
-          if (digit == 1) {
-            numeralWord.add('kotahi mano');
-          } else {
-            numeralWord.add(numWords[digit.toString()]! + ' ' + 'mano');
-          }
-        } else if (tenth == 10) {
-          int digit0 = int.parse(digits[digits.length - 1]);
-          if (digit == 1) {
-            numeralWord.add(numWords[tenth.toString()]! + ' ' + 'ma' + ' ' + numWords[digit0.toString()]!);
-          } else {
-            numeralWord.add(numWords[digit.toString()]! + ' ' + numWords[tenth.toString()]! + ' ' + 'ma' + ' ' + numWords[digit0.toString()]!);
-          }
-          break;
-        } else {
-          if (numWords[(digit * tenth).toString()] != null) {
-            numeralWord.add(numWords[(digit * tenth).toString()]!);
-          } else {
-            numeralWord.add(numWords[digit.toString()]! + ' ' + numWords[tenth.toString()]!);
-          }
-        }
-      }
-
-    }
-  }
-
-  return OutputConvertToNumeralWord(
-      numeralWord: numeralWord.join(' '),
-      targetNumberSystem: '',
-      title: '',
-      errorMessage: '');
-}
-
 OutputConvertToNumber _decodeMaori(String element) {
-  // kotahi mano iwa rau waru tekau ma rua
-  element = element.toLowerCase().replaceAll(' ', '').replaceAll('.', '').replaceAll(',', '');
-  List<String> maoriElements = [];
-  int number = 0;
-  int detailedNumber = 0;
-  if (_isMaori(element)) {
-    if (element.contains('piriona')) {
-      maoriElements = element.split('piriona');
-      detailedNumber = _getMaoriNumber(maoriElements[0]);
-      element = maoriElements[1];
-      number = number + 1000000000 * detailedNumber;
-    }
-
-    if (element.contains('miriona')) {
-      maoriElements = element.split('miriona');
-      detailedNumber = _getMaoriNumber(maoriElements[0]);
-      element = maoriElements[1];
-      number = number + 1000000 * detailedNumber;
-    }
-
-    if (element.contains('mano')) {
-      maoriElements = element.split('mano');
-      detailedNumber = _getMaoriNumber(maoriElements[0]);
-      element = maoriElements[1].trim();
-      number = number + 1000 * detailedNumber;
-    }
-    number = number + _getMaoriNumber(element);
-    return OutputConvertToNumber(number: number, numbersystem: '', title: '', error: '');
-  } else {
+  int? number = _readMaoriWord(_foldNumeralWord(element).trim().replaceAll(RegExp(r'\s+'), ' '));
+  if (number == null) {
     return OutputConvertToNumber(number: 0, numbersystem: '', title: '', error: '');
   }
+  return OutputConvertToNumber(number: number, numbersystem: '', title: '', error: '');
 }
 
-int _getMaoriNumber(String element){
-  if (_isMaori(element)) {
-    int hundred = 0;
-    int ten = 0;
-    int one = 0;
-    List<String> maoriNumber = [];
-
-    if (element.contains('rau')) {
-      maoriNumber = element.split('rau');
-      if (maoriNumber[0].isNotEmpty) {
-        if (int.tryParse(_MAOWordToNum[maoriNumber[0]]!) != null) {
-          hundred = int.parse(_MAOWordToNum[maoriNumber[0]]!);
-          maoriNumber[1].isNotEmpty ? element = maoriNumber[1] : element = '';
-        } else {
-          hundred = 0;
-        }
-      } else {
-        hundred = 1;
-      }
-    }
-    if (element.contains('tekau')) {
-      maoriNumber = element.split('tekau');
-      if (maoriNumber.length == 2 && maoriNumber[0].isNotEmpty) {
-        if (int.tryParse(_MAOWordToNum[maoriNumber[0]]!) != null) {
-          ten = int.parse(_MAOWordToNum[maoriNumber[0]]!);
-          maoriNumber[1].isNotEmpty ? element = maoriNumber[1] : element = '';
-        } else {
-          ten = 0;
-        }
-      } else {
-        ten = 1;
-      }
-    }
-    if (element.contains('rima')) {
-      one = 5;
-    } else if (element.contains('ma')) {
-      maoriNumber = element.split('ma');
-      if (maoriNumber[1].isNotEmpty) {
-        if (int.tryParse(_MAOWordToNum[maoriNumber[1]]!) != null) {
-          one = int.parse(_MAOWordToNum[maoriNumber[1]]!);
-        } else {
-          one = 0;
-        }
-      }
-    } else {
-      if (_MAOWordToNum[element] != null) {
-        if (int.tryParse(_MAOWordToNum[element]!) != null) {
-          one = int.parse(_MAOWordToNum[element]!);
-        } else {
-          one = 0;
-        }
-      }
-    }
-
-    return hundred * 100 + ten * 10 + one;
-  } else {
-    return 0;
-  }
+OutputConvertToNumeralWord _encodeMaori(int currentNumber) {
+  return OutputConvertToNumeralWord(
+      numeralWord: _writeMaori(currentNumber), targetNumberSystem: '', title: '', errorMessage: '');
 }
 
-bool _isMaori(String element) {
-  if (element != '') {
-    element = element
-        .replaceAll(' ', '')
-        .replaceAll(',', '')
-        .replaceAll('.', '')
-        .replaceAll('mano', '')
-        .replaceAll('kore', '')
-        .replaceAll('kotahi', '')
-        .replaceAll('rua', '')
-        .replaceAll('toru', '')
-        .replaceAll('wha', '')
-        .replaceAll('rima', '')
-        .replaceAll('ono', '')
-        .replaceAll('whitu', '')
-        .replaceAll('waru', '')
-        .replaceAll('iwa', '')
-        .replaceAll('tekau', '')
-        .replaceAll('tahi', '')
-        .replaceAll('rau', '')
-        .replaceAll('ma', '')
-        .replaceAll('miriona', '')
-        .replaceAll('piriona', '');
-    return (element.isEmpty);
+int? _readMaoriWord(String text) => text == 'kore' ? 0 : _readMaori(text);
+
+const _maoriOnes = [
+  'kore',
+  'tahi',
+  'rua',
+  'toru',
+  'wha',
+  'rima',
+  'ono',
+  'whitu',
+  'waru',
+  'iwa',
+];
+const _maoriUnits = [
+  (1000000000, 'piriona'),
+  (1000000, 'miriona'),
+  (1000, 'mano'),
+];
+
+String _writeMaori(int number) {
+  if (number == 0) return 'kore';
+  final parts = <String>[];
+  for (final (factor, unit) in _maoriUnits) {
+    final count = number ~/ factor;
+    if (count == 0) continue;
+    parts.add('${count == 1 ? 'kotahi' : _maoriBelow1000(count)} $unit');
+    number %= factor;
   }
-  return false;
+  if (number > 0) parts.add(_maoriBelow1000(number));
+  return parts.join(' ');
+}
+
+String _maoriBelow1000(int number) {
+  final hundreds = number ~/ 100;
+  final tens = number % 100 ~/ 10;
+  final ones = number % 10;
+  return [
+    if (hundreds > 0) '${hundreds == 1 ? 'kotahi' : _maoriOnes[hundreds]} rau',
+    if (tens == 1) 'tekau',
+    if (tens > 1) '${_maoriOnes[tens]} tekau',
+    if (ones > 0) '${tens > 0 ? 'ma ' : ''}${_maoriOnes[ones]}',
+  ].join(' ');
+}
+
+final _maoriPart = () {
+  final one = '(${['kotahi', ..._maoriOnes.skip(1)].join('|')})';
+  return RegExp(
+    '^(?:$one?(rau))?(?:$one?(tekau)(?:ma(?:kore|$one))?|(?:ma)?$one)?\$',
+  );
+}();
+
+int? _readMaori(String text) {
+  var rest = text.replaceAll(RegExp('[ -]'), '');
+  if (rest.isEmpty) return null;
+  var sum = 0;
+  for (final (factor, unit) in _maoriUnits) {
+    final at = rest.indexOf(unit);
+    if (at < 0) continue;
+    final count = at == 0 ? 1 : _readMaoriPart(rest.substring(0, at));
+    if (count == null) return null;
+    sum += count * factor;
+    rest = rest.substring(at + unit.length);
+  }
+  if (rest.isEmpty) return sum;
+  final last = _readMaoriPart(rest);
+  return last == null ? null : sum + last;
+}
+
+int? _readMaoriPart(String text) {
+  final match = _maoriPart.firstMatch(text);
+  if (match == null || text.isEmpty) return null;
+  int one(String? word) =>
+      word == null || word == 'kotahi' ? 1 : _maoriOnes.indexOf(word);
+  final ones = match[5] ?? match[6];
+  return (match[2] == null ? 0 : one(match[1]) * 100) +
+      (match[4] == null ? 0 : one(match[3]) * 10) +
+      (ones == null ? 0 : one(ones));
 }

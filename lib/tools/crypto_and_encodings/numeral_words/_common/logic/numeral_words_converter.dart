@@ -1,5 +1,7 @@
 part of 'package:gc_wizard/tools/crypto_and_encodings/numeral_words/_common/logic/numeral_words.dart';
 
+String _foldNumeralWord(String text) => removeAccents(text.toLowerCase()).replaceAll(RegExp("['’ʼ`´]"), '');
+
 OutputConvertToNumber decodeNumeralWordToNumber(NumeralWordsLanguage _currentLanguage, String currentDecodeInput) {
   if (currentDecodeInput.isEmpty) return OutputConvertToNumber(number: 0, numbersystem: '', title: '', error: '');
 

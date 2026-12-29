@@ -1,8 +1,6 @@
-import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/tools/science_and_technology/numeral_bases/logic/numeral_bases.dart';
-import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/constants.dart';
 import 'package:gc_wizard/utils/string_utils.dart';
 
@@ -717,12 +715,4 @@ NumeralWordsOutput _isNumeralWordTable(String input, NumeralWordsLanguage langua
     }
   });
   return NumeralWordsOutput(state, output, _languageList?[language]);
-}
-
-Map<String, String> _normalize(Map<String, String> table, NumeralWordsLanguage language) {
-  Map<String, String> result = {};
-  table.forEach((key, value) {
-    result[_normalizeNumeralWord(key, language)] = _normalizeNumeralWord(value, language);
-  });
-  return result;
 }
