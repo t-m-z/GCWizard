@@ -33,6 +33,12 @@ class CoordinateAveragingLogic {
     _distanceFromAverageCoordsSum = 0.0;
   }
 
+  static double _normalizeLon(double lon) {
+    if (lon > 180) return lon - 360;
+    if (lon < -180) return lon + 360;
+    return lon;
+  }
+
   bool addMeasurement(LatLng coord, double? accuracy) {
     if (accuracy == null || !isValidLatLng(coord)) {
       return false;
@@ -47,12 +53,14 @@ class CoordinateAveragingLogic {
     final invertedAccuracy = 1 / (accuracy == 0 ? 1 : accuracy);
 
     _weightedLatSum += coord.latitude * invertedAccuracy;
-    _weightedLonSum += coord.longitude * invertedAccuracy;
+    // relative to the first point, otherwise 179°E and 179°W would result in 0°
+    final reference = _measuredValues.first.coord.longitude;
+    _weightedLonSum += _normalizeLon(coord.longitude - reference) * invertedAccuracy;
     _invertedAccuracySum += invertedAccuracy;
 
     final averagedCoord = LatLng(
       _weightedLatSum / _invertedAccuracySum,
-      _weightedLonSum / _invertedAccuracySum,
+      _normalizeLon(reference + _weightedLonSum / _invertedAccuracySum),
     );
 
     var distance = distanceBearing(

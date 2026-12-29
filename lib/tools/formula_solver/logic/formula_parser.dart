@@ -113,9 +113,9 @@ class FormulaParser {
     'sindeg': (List<double> numbers) => sin(degreesToRadian(numbers.first)),
     'cosdeg': (List<double> numbers) => cos(degreesToRadian(numbers.first)),
     'tandeg': (List<double> numbers) => tan(degreesToRadian(numbers.first)),
-    'arcsindeg': (List<double> numbers) => asin(degreesToRadian(numbers.first)),
-    'arccosdeg': (List<double> numbers) => acos(degreesToRadian(numbers.first)),
-    'arctandeg': (List<double> numbers) => atan(degreesToRadian(numbers.first)),
+    'arcsindeg': (List<double> numbers) => radianToDegrees(asin(numbers.first)),
+    'arccosdeg': (List<double> numbers) => radianToDegrees(acos(numbers.first)),
+    'arctandeg': (List<double> numbers) => radianToDegrees(atan(numbers.first)),
     'nth': (List<double> numbers) {
       if (numbers.length == 1) return numbers.first;
 
@@ -469,6 +469,40 @@ class FormulaParser {
     }
   }
 
+  // The parser takes everything after "e^" as exponent: e^2+1 would be e^3.
+  // So, e^2+1 is changed to e(2)+1.
+  static String _encloseExponents(String formula) {
+    var matches = RegExp(r'(?<![\w.$])e\s*\^').allMatches(formula).toList();
+    for (var match in matches.reversed) {
+      var end = _endOfExponent(formula, match.end);
+      if (end == null) continue;
+      formula = formula.substring(0, match.start) +
+          'e(' +
+          formula.substring(match.end, end) +
+          ')' +
+          formula.substring(end);
+    }
+    return formula;
+  }
+
+  static int? _endOfExponent(String formula, int start) {
+    var match = RegExp(r'[\s+-]*[\w.$]*\s*').matchAsPrefix(formula, start)!;
+    var end = match.end;
+
+    if (end < formula.length && '({'.contains(formula[end])) {
+      var depth = 0;
+      do {
+        if ('({'.contains(formula[end])) depth++;
+        if (')}'.contains(formula[end])) depth--;
+        end++;
+      } while (depth > 0 && end < formula.length);
+      if (depth > 0) return null;
+    }
+
+    var power = RegExp(r'\s*\^').matchAsPrefix(formula, end);
+    return power == null ? end : _endOfExponent(formula, power.end);
+  }
+
   static String _evaluateFormula(String formula) {
     // Remove Brackets; the formula evaluation only needs the internal content
     var hasBrackets = formula.startsWith('[') && formula.endsWith(']');
@@ -479,7 +513,7 @@ class FormulaParser {
     } catch (e) {}
 
     formula = _evaluateTextFunctions(formula);
-    Expression expression = parser.parse(formula.toLowerCase());
+    Expression expression = parser.parse(_encloseExponents(formula.toLowerCase()));
     var evaluator = RealEvaluator(_context);
     var result = evaluator.evaluate(expression);
 
