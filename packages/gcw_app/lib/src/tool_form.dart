@@ -103,7 +103,7 @@ final class ToolForm extends ChangeNotifier {
   ];
 
   static final _dateTimeShape = RegExp(
-    r'^(-?[^-]*)-([^-]*)-([^T ]*)[T ]([^:]*):([^:]*):([^:]*)$',
+    r'^(-?[^-]*)-([^-]*)-([^T ]*)(?:[T ]([^:]*):([^:]*):([^:]*))?$',
   );
 
   /// Verteilt ein Datum auf die Teilfelder, auch ein unvollständiges oder
@@ -115,7 +115,8 @@ final class ToolForm extends ChangeNotifier {
         ? [text]
         : [
             for (var i = 1; i <= dateTimeParts.length; i++)
-              '${int.tryParse(match[i]!) ?? match[i]}', // ohne führende Null
+              if (match[i] case final part?)
+                '${int.tryParse(part) ?? part}', // ohne führende Null
           ];
     for (final (i, part) in dateTimeParts.indexed) {
       _textController('$id.$part').text = i < values.length ? values[i] : '';
@@ -124,7 +125,7 @@ final class ToolForm extends ChangeNotifier {
 
   /// Rohwert aus den Teilfeldern. Hier wird nur zusammengesetzt; ob es den Tag
   /// gibt, prüft der Kern.
-  String _dateTimeText(String id) {
+  String _dateTimeText(String id, {required bool time}) {
     final [year, month, day, hour, minute, second] = [
       for (final part in dateTimeParts) _text['$id.$part']!.text.trim(),
     ];
@@ -133,8 +134,8 @@ final class ToolForm extends ChangeNotifier {
         ? ''
         : year.substring(sign.length).padLeft(4, '0');
     String two(String text) => text.length == 1 ? '0$text' : text;
-    return '$sign$digits-${two(month)}-${two(day)}'
-        'T${two(hour)}:${two(minute)}:${two(second)}';
+    final date = '$sign$digits-${two(month)}-${two(day)}';
+    return time ? '${date}T${two(hour)}:${two(minute)}:${two(second)}' : date;
   }
 
   /// Felder der gewählten Richtung; ohne Codec sind es alle.
@@ -367,8 +368,8 @@ final class ToolForm extends ChangeNotifier {
         // der Kern meldet dann `error_file_gone` für genau dieses Feld.
         final ref = fileRef(field.id);
         return ref == null ? null : (files.resolve(ref) ?? ref);
-      case DateTimeFieldKind():
-        return _dateTimeText(field.id);
+      case DateTimeFieldKind(:final time):
+        return _dateTimeText(field.id, time: time);
       case TextFieldKind():
         return _text[field.id]!.text;
       case IntegerFieldKind() || SeedFieldKind() || DecimalFieldKind():

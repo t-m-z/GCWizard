@@ -1,4 +1,5 @@
-/// Datum und Uhrzeit (`DateTimeFieldKind`, UI-139/141/143): sechs Zahlenfelder.
+/// Datum und Uhrzeit (`DateTimeFieldKind`, UI-139/141/143): sechs Zahlenfelder,
+/// ohne Uhrzeit drei.
 ///
 /// Zahlenfelder statt des Auswahldialogs von Flutter, weil Rätseldaten oft
 /// außerhalb seines Bereichs liegen. Datum und Uhrzeit bilden je eine Zeile,
@@ -44,8 +45,10 @@ class GcwDateTimeField extends StatelessWidget {
           ),
           const SizedBox(height: GcwMetrics.space8),
           _row(const ['datetime.year', 'datetime.month', 'datetime.day']),
-          const SizedBox(height: GcwMetrics.space8),
-          _row(const ['datetime.hour', 'datetime.minute', 'datetime.second']),
+          if (field.kind case DateTimeFieldKind(time: true)) ...[
+            const SizedBox(height: GcwMetrics.space8),
+            _row(const ['datetime.hour', 'datetime.minute', 'datetime.second']),
+          ],
           if (errorText != null)
             Padding(
               padding: const EdgeInsets.only(top: GcwMetrics.space4),

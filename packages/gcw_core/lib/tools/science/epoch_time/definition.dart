@@ -15,6 +15,7 @@ const epochTimeDefinition = ToolDefinition(
   ],
   titleKey: 'tool.epoch_time',
   category: 'science',
+  groups: ['group.dates'],
   codec: true,
   body: FamilyBody(
     [

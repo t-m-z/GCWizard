@@ -38,6 +38,20 @@ void main() {
     expect(find.text('2023-06-17 20:24:32'), findsOneWidget);
   });
 
+  testWidgets('Nur ein Datum: drei Teilfelder, keine Uhrzeit', (tester) async {
+    await pumpTool(tester, 'dates_weekday', values: {'date': '2026-12-29'});
+    await tester.pump(liveDebounce);
+    await tester.pumpAndSettle();
+    expect(find.text('Tuesday'), findsOneWidget);
+    expect(field('date.day'), findsOneWidget);
+    expect(field('date.hour'), findsNothing);
+
+    await enter(tester, 'date.day', '30');
+    await tester.pump(liveDebounce);
+    await tester.pumpAndSettle();
+    expect(find.text('Wednesday'), findsOneWidget);
+  });
+
   test('Formular: Datum aus Teilfeldern, Unlesbares bleibt sichtbar', () {
     final form = ToolForm(
       definition,

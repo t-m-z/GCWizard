@@ -149,8 +149,12 @@ final class AlphabetFieldKind extends FieldKind {
 ///
 /// Die Zeitzone gehört **nicht** in den Wert, sie ist ein eigenes Feld
 /// (`timeZoneField`). Ein Startwert ist fest, nie „jetzt“ (ARCH-013).
+///
+/// Ohne [time] nur das Datum: `2023-06-17`. Eine Uhrzeit darf dabeistehen und
+/// zählt nicht, der Wert ist immer 0 Uhr.
 final class DateTimeFieldKind extends FieldKind {
-  const DateTimeFieldKind();
+  final bool time;
+  const DateTimeFieldKind({this.time = true});
 }
 
 /// Größte Startzahl: 32 Bit, auf jeder Plattform genau.
@@ -524,9 +528,9 @@ Result<Object> _check(
       return catalogs.alphabets.any((a) => a.key == value)
           ? Ok(value)
           : _error('error_choice_unknown', id, value: value);
-    case DateTimeFieldKind():
+    case DateTimeFieldKind(:final time):
       if (value is! String) return _error('error_field_type', id);
-      final parsed = parseDateTime(value);
+      final parsed = time ? parseDateTime(value) : parseDate(value);
       return parsed == null ? _error('error_field_date', id) : Ok(parsed);
     case FileFieldKind(:final maxBytes) && final kind:
       // Ein Verweis, der bis hierher unaufgelöst blieb, ist weg (Neustart,
@@ -559,6 +563,11 @@ Result<Object> _check(
 final _dateTime = RegExp(
   r'^([+-]?\d{4,6})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)$',
 );
+
+/// Liest `2023-06-17`; eine Uhrzeit dahinter zählt nicht. `null` wie bei
+/// [parseDateTime].
+DateTime? parseDate(String text) =>
+    parseDateTime('${text.trim().split(RegExp('[T ]')).first}T00:00:00');
 
 /// Liest `2023-06-17T20:24:32`. `null`, wenn der Text anders aussieht oder es
 /// den Tag oder die Uhrzeit nicht gibt (31. Februar, 25 Uhr): `DateTime` würde

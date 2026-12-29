@@ -1,0 +1,10 @@
+{
+  "tool.dates_timecalculator": "Time calculator",
+  "dates_timecalculator.first": "Duration 1 (days:h:min:s)",
+  "dates_timecalculator.second": "Duration 2 (days:h:min:s)",
+  "dates_timecalculator.operation": "Operation",
+  "dates_timecalculator.operation_add": "Add",
+  "dates_timecalculator.operation_subtract": "Subtract",
+  "error_duration": "Please enter a duration like 1:12:30:00 (days:hours:minutes:seconds).",
+  "dates_timecalculator.keywords": "time duration add subtract sum"
+}

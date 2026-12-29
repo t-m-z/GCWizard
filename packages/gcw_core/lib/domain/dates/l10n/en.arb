@@ -1,0 +1,20 @@
+{
+  "group.dates": "Date and time",
+  "dates.date": "Date",
+  "dates.year": "Year",
+  "dates.weekday": "Weekday",
+  "dates.days": "Days",
+  "dates.hours": "Hours",
+  "dates.minutes": "Minutes",
+  "dates.seconds": "Seconds",
+  "dates.weeks": "Weeks",
+  "dates.unit": "Unit",
+  "dates.value": "Value",
+  "dates.weekday_1": "Monday",
+  "dates.weekday_2": "Tuesday",
+  "dates.weekday_3": "Wednesday",
+  "dates.weekday_4": "Thursday",
+  "dates.weekday_5": "Friday",
+  "dates.weekday_6": "Saturday",
+  "dates.weekday_7": "Sunday"
+}

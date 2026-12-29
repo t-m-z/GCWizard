@@ -177,7 +177,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   verbreitete Rezepte verlassen sich aber darauf. Ausgießen und Beilagen kopieren die Werte, wie es die Beschreibung
   verlangt. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Permutierte Kombinationen:** Ohne Duplikate zählen „AB“ und „BA“ aus „ABA“ als eine Auswahl, weil sie dieselben
-  Anordnungen haben. Die alte App zählte sie doppelt (Vorschlag von Claude, gilt mit dem Merge).
+  Anordnungen haben. Die alte App zählte sie doppelt. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Tag des Jahres:** Die Woche ab dem 1. Januar war in der alten App in Jahren, die mit einem Sonntag beginnen, um eins zu
+  hoch und nach Schalttagen montags falsch. Berichtigt, ebenso drei Namen der Hochzeitstage: Mahagoni (stand als
+  „Opal“), Zobel („Säbel“) und Veilchen („Violett“) (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

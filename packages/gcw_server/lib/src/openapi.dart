@@ -166,11 +166,15 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
           for (final unit in c.units) unit.key,
     ]),
     AlphabetFieldKind() => _enum([for (final a in alphabets) a.key]),
-    DateTimeFieldKind() => {
+    DateTimeFieldKind(:final time) => {
       'type': 'string',
-      'pattern': r'^[+-]?\d{4,6}-\d\d-\d\d[T ]\d\d:\d\d:\d\d$',
+      'pattern': time
+          ? r'^[+-]?\d{4,6}-\d\d-\d\d[T ]\d\d:\d\d:\d\d$'
+          : r'^[+-]?\d{4,6}-\d\d-\d\d$',
       'description': [
-        'Date and time without time zone, 2023-06-17T20:24:32.',
+        time
+            ? 'Date and time without time zone, 2023-06-17T20:24:32.'
+            : 'Date, 2023-06-17.',
         if (field.mode case final mode?) 'Only with mode $mode.',
       ].join(' '),
     },
