@@ -66,6 +66,7 @@ const Map<String, String> _AZToHVA1970 = {
   '\u00DF': '18', // ß
   ':': '31',
   '.': '32',
+  '-': '34',
   ',': '35',
   '(': '36',
   ')': '36',
@@ -151,6 +152,10 @@ String _encodeHVA(String input, bool codeHVA1950) {
   while (i < input.length) {
     String? code = codebook(input, i, _CodeToHVA);
     if (code != null) {
+      if (!isLetterMode) {
+        out.add(_LETTERS_NUMBER_SWITCH);
+        isLetterMode = true;
+      }
       out.add(_CodeToHVA[code]!);
       i += code.length;
     } else {
@@ -240,49 +245,46 @@ String _decodeHVA(String input, bool codeHVA1950) {
 
   int i = 0;
   while (i < input.length) {
-    String? character;
-    var code = input.substring(i, i + 1);
+    if (isLetterMode) {
+      if (i + 1 < input.length) {
+        var code = input.substring(i, i + 2);
+        if (code == _LETTERS_NUMBER_SWITCH) {
+          isLetterMode = false;
+          i += 2;
+          continue;
+        }
 
-    if (i + 1 < input.length) {
-      code = input.substring(i, i + 2);
-      if (code == _LETTERS_NUMBER_SWITCH) {
-        isLetterMode = !isLetterMode;
-        i += 2;
-        continue;
-      } else {
-        if (isLetterMode) {
-          character = _HVAToAZ[code];
-          if (character != null) {
-            out += character;
-            i += 2;
-            continue;
-          } else {
-            code = input.substring(i, i + 1);
-            character = _HVAToAZ[code];
-            if (character != null) {
-              out += character;
-              i += 1;
-              continue;
-            }
-          }
-        } else {
-          code = input.substring(i, i + 3);
-          character = _HVAToNumbers[code];
-          if (character != null) {
-            out += character;
-            i += 3;
-            continue;
-          } else {
-            out += UNKNOWN_ELEMENT;
-            i += 2;
-            continue;
-          }
+        var character = _HVAToAZ[code];
+        if (character != null) {
+          out += character;
+          i += 2;
+          continue;
         }
       }
-    } else {
-      out += UNKNOWN_ELEMENT;
+
+      out += _HVAToAZ[input[i]] ?? UNKNOWN_ELEMENT;
       i++;
-      continue;
+    } else {
+      if (i + 2 < input.length) {
+        var character = _HVAToNumbers[input.substring(i, i + 3)];
+        if (character != null) {
+          out += character;
+          i += 3;
+          continue;
+        }
+      }
+
+      if (i + 1 < input.length) {
+        var code = input.substring(i, i + 2);
+        if (code == _LETTERS_NUMBER_SWITCH) {
+          isLetterMode = true;
+          i += 2;
+          continue;
+        }
+      }
+
+      out += UNKNOWN_ELEMENT;
+      i += 3;
     }
   }
 

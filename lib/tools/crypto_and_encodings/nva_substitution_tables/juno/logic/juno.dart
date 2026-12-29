@@ -58,6 +58,10 @@ String _encodeJuno(String input) {
   while (i < input.length) {
     String? code = codebook(input, i, TITANZToCode);
     if (code != null) {
+      if (!isLetterMode) {
+        out.add(_LETTERS_NUMBER_SWITCH);
+        isLetterMode = true;
+      }
       out.add(_CODE_FOLLOW);
       out.add(TITANZToCode[code]!);
       i += code.length;
@@ -131,74 +135,64 @@ String _decodeJuno(String input) {
 
   int i = 0;
   while (i < input.length) {
-    String? character;
-    var code = input.substring(i, i + 1);
     if (isLetterMode) {
-      if (code == _CODE_FOLLOW) {
-        if (i + 4 < input.length) {
-          code = input.substring(i + 1, i + 4);
-          character = CodeToTITANZ[code];
-          out += character ?? UNKNOWN_ELEMENT;
+      if (input[i] == _CODE_FOLLOW) {
+        if (i + 4 <= input.length) {
+          out += CodeToTITANZ[input.substring(i + 1, i + 4)] ?? UNKNOWN_ELEMENT;
           i += 4;
-          continue;
         } else {
           out += UNKNOWN_ELEMENT;
           i++;
-          continue;
         }
-      } else {
-        if (i + 1 < input.length) {
-          code = input.substring(i, i + 2);
-          if (code == _LETTERS_NUMBER_SWITCH) {
-            isLetterMode = !isLetterMode;
-            i += 2;
-            continue;
-          } else {
-            if (isLetterMode) {
-              character = _JunoToAZ[code];
-              if (character != null) {
-                out += character;
-                i += 2;
-                continue;
-              } else {
-                code = input.substring(i, i + 1);
-                character = _JunoToAZ[code];
-                if (character != null) {
-                  out += character;
-                  i += 1;
-                  continue;
-                }
-              }
-            }
-          }
-        } else {
-          out += UNKNOWN_ELEMENT;
-          i++;
-          continue;
-        }
+        continue;
       }
-    } else {
+
       if (i + 1 < input.length) {
-        code = input.substring(i, i + 2);
+        var code = input.substring(i, i + 2);
         if (code == _LETTERS_NUMBER_SWITCH) {
-          isLetterMode = !isLetterMode;
-          i+= 2;
+          isLetterMode = false;
+          i += 2;
+          continue;
+        }
+
+        var character = _JunoToAZ[code] ?? _JunoToNumbers[code];
+        if (character != null) {
+          out += character;
+          i += 2;
           continue;
         }
       }
+
+      out += _JunoToAZ[input[i]] ?? UNKNOWN_ELEMENT;
+      i++;
+    } else {
       if (i + 2 < input.length) {
-        code = input.substring(i, i + 3);
-        character = _JunoToNumbers[code];
+        var character = _JunoToNumbers[input.substring(i, i + 3)];
         if (character != null) {
           out += character;
           i += 3;
           continue;
-        } else {
-          out += UNKNOWN_ELEMENT;
-          i+= 3;
+        }
+      }
+
+      if (i + 1 < input.length) {
+        var code = input.substring(i, i + 2);
+        if (code == _LETTERS_NUMBER_SWITCH) {
+          isLetterMode = true;
+          i += 2;
+          continue;
+        }
+
+        var character = _JunoToNumbers[code];
+        if (character != null) {
+          out += character;
+          i += 2;
           continue;
         }
       }
+
+      out += UNKNOWN_ELEMENT;
+      i += 3;
     }
   }
 

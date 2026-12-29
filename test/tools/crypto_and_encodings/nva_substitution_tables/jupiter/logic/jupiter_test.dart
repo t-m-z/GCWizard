@@ -5,6 +5,8 @@ void main() {
   group("Jupiter.encryptJupiter:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'input' : '', 'expectedOutput' : ''},
+      {'input' : 'A:', 'expectedOutput' : '08993'},
+      {'input' : '5 TREFF', 'expectedOutput' : '89555 89678 59090'},
 
       {'input' : 'aeinrs', 'expectedOutput' : '01234 59090'},
       {'input' : 'nord 453', 'expectedOutput' : '38147 38944 45553 33899 09090'},
@@ -26,6 +28,15 @@ void main() {
   group("Jupiter.decryptJupiter:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'input' : '', 'expectedOutput' : ''},
+      {'input' : '0899389', 'expectedOutput' : 'A:'},
+      {'input' : '0930', 'expectedOutput' : 'A:A'},
+      {'input' : '89111 8', 'expectedOutput' : '1□'},
+      {'input' : '89123', 'expectedOutput' : '□'},
+      {'input' : '8955589678', 'expectedOutput' : '5□K'},
+      {'input' : '8955589 6785', 'expectedOutput' : '5TREFF'},
+      {'input' : '6785', 'expectedOutput' : 'TREFF'},
+      {'input' : '70', 'expectedOutput' : 'Ä'},
+      {'input' : '7', 'expectedOutput' : '□'},
 
       {'expectedOutput' : 'AEINRS..', 'input' : '01234 59090'},
       {'expectedOutput' : 'NORD453...', 'input' : '38147 38944 45553 33899 09090'},

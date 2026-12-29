@@ -9,9 +9,9 @@ const Map<String, String> _AZToZebra = {
   'G': '51', 'GE': '52', 'H': '53', 'J': '54', 'K': '55', 'L': '56', 'M': '57',
   'O': '58', 'P': '60', 'Q': '61', 'R': '62', 'RE': '63', 'S': '64',
   'SCH': '65', 'SE': '66', 'ST': '67', 'SU': '68', 'T': '69',
-  'TE': '70', 'U': '71', 'UNG': '73', 'V': '74', 'W': '76', 'X': '77',
-  'Y': '78',
-  'Z': '79',
+  'TE': '70', 'U': '71', 'UNG': '73', 'V': '74', 'W': '75', 'X': '76',
+  'Y': '77',
+  'Z': '78', 'ZE': '79',
   '.': '80',
   ':': '81',
   ',': '82',
@@ -59,6 +59,15 @@ String _encodeZebra(String input) {
   int i = 0;
   while (i < input.length) {
     String? code;
+
+    if (isLetterMode && i + 2 < input.length) {
+      code = _AZToZebra[input.substring(i, i + 3)];
+      if (code != null) {
+        out.add(code);
+        i += 3;
+        continue;
+      }
+    }
 
     if (isLetterMode && i + 1 < input.length) {
       code = _AZToZebra[input.substring(i, i + 2)];
@@ -143,11 +152,8 @@ String _decodeZebra(String input) {
       code = input.substring(i, i + 3);
       character = checkCode(code, isLetterMode, _ZebraToAZ, _ZebraToNumbers);
       i += 3;
-      if (character != null) {
-        out += character;
-        //i += 3;
-        continue;
-      }
+      if (character != null) out += character;
+      continue;
     }
 
     if (i + 1 < input.length) {
