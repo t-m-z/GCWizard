@@ -150,7 +150,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Morse, Kenny, Pollux, Morbit:** Ältere Morsefassungen haben Codes mit mehreren Bedeutungen. Der Neubau liest den Buchstaben
   und nennt die übrigen, die alte App las die Ziffer oder den letzten Buchstaben. J von 1844 war falsch. Kennys Code veränderte
-  unvollständige Gruppen, Pollux verlor Wortlücken. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge).
+  unvollständige Gruppen, Pollux verlor Wortlücken. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Major-System, Pokémon-Code, Schiffe versenken, Navajo:** Das Major-System erkannte auf Englisch und Französisch sh, ch und ph
+  nicht und las ß und ch als „sch“. Der Pokémon-Code las manche Wörter falsch. Bei Schiffe versenken hieß Spalte 52 „B@“
+  statt „AZ“. Im Navajo-Wörterbuch stand bei ARE die Übersetzung „BIG“ im Code. In beiden Apps berichtigt (Vorschlag von
+  Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/src/ui_kit/gcw_painter.dart';
 import 'package:gcw_core/domain/segment_display/segment_display.dart';
 import 'package:gcw_core/domain/segment_display/segment_scene.dart';
+import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -27,6 +28,36 @@ void main() {
   testWidgets('behält das Seitenverhältnis der Szene', (tester) async {
     await pump(tester);
     expect(tester.getSize(find.byType(GcwPainter)), const Size(153, 198));
+  });
+
+  testWidgets('große Zeichnung nutzt die Breite, wird aber nicht zu hoch', (
+    tester,
+  ) async {
+    Future<Size> sizeOf(PainterScene scene, {required bool large}) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Align(
+            child: SizedBox(
+              width: 300,
+              child: GcwPainterRow(
+                scenes: [scene],
+                description: 'Bild',
+                large: large,
+              ),
+            ),
+          ),
+        ),
+      );
+      return tester.getSize(find.byType(GcwPainter));
+    }
+
+    const wide = PainterScene(30, 10, []), high = PainterScene(10, 48, []);
+    expect(
+      await sizeOf(wide, large: false),
+      within(distance: .1, from: const Size(56, 56 / 3)),
+    );
+    expect(await sizeOf(wide, large: true), const Size(300, 100));
+    expect(await sizeOf(high, large: true), const Size(100, 480));
   });
 
   testWidgets('meldet die Form unter dem Finger, daneben nichts', (

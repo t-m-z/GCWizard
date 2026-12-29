@@ -1,0 +1,15 @@
+{
+  "tool.gade": "Gade",
+  "gade.input": "Text",
+  "gade.type": "Method",
+  "gade.type_gade": "Gade",
+  "gade.type_edag": "Edag",
+  "gade.type_lowe": "Lowe",
+  "gade.type_ewol": "Ewol",
+  "gade.letter_values": "Letters as numbers (A = 1)",
+  "gade.letter": "Letter",
+  "gade.digit": "Digit",
+  "gade.parsed": "Input used",
+  "gade.sorted": "Sorted",
+  "gade.keywords": "edag lowe ewol street sort"
+}

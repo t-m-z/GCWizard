@@ -34,6 +34,7 @@ final class GcwResultSection {
     this.copyable = true,
     this.file,
     this.scenes,
+    this.largeScenes = false,
     this.footer,
   }) : assert((text == null) != (rows == null), 'Text oder Tabelle');
 
@@ -47,6 +48,9 @@ final class GcwResultSection {
 
   /// Zeichnungen (`SceneOutput`); [text] ist dann ihre Beschreibung.
   final List<PainterScene>? scenes;
+
+  /// Zeichnungen in voller Breite statt nebeneinander (`SceneOutput.large`).
+  final bool largeScenes;
 
   /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf. Erst
   /// der Knopf erzeugt sie.
@@ -155,6 +159,7 @@ class GcwResult extends StatelessWidget {
               else if (section.scenes case final scenes?)
                 GcwPainterRow(
                   scenes: scenes,
+                  large: section.largeScenes,
                   description: section.text ?? section.label,
                 )
               else if (section.text case final text?) ...[
