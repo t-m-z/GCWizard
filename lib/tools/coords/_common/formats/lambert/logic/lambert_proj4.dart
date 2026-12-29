@@ -23,6 +23,9 @@ String? _getFormatDefinition(CoordinateFormatKey subtype) {
   switch (subtype) {
     case CoordinateFormatKey.LAMBERT_EPSG27572:
       return '+proj=lcc +lat_1=46.8 +lat_0=46.8 +lon_0=0 +k_0=0.99987742 +x_0=600000 +y_0=2200000 +a=6378249.2 +b=6356515 +towgs84=-168,-60,320,0,0,0,0 +pm=paris +units=m +no_defs';
+    // EPSG 31370 with the datum shift from Belge 1972 to WGS84 (EPSG 15929)
+    case CoordinateFormatKey.LAMBERT72:
+      return '+proj=lcc +lat_1=51.16666723333333 +lat_2=49.8333339 +lat_0=90 +lon_0=4.367486666666666 +x_0=150000.013 +y_0=5400088.438 +a=6378388 +rf=297 +towgs84=-106.8686,52.2978,-103.7239,0.3366,-0.457,1.8422,-1.2747 +units=m +no_defs';
   default:
       return  null;
   }

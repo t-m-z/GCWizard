@@ -77,7 +77,8 @@ String _latlonComponentToNACComponent(double component, int precision) {
   var an = component;
   while (a.length < precision) {
     an = an * 30;
-    var ai = an.floor();
+    // 90° and 180° belong to the last cell
+    var ai = min(an.floor(), 29);
 
     a.add(ai);
     an = an - ai;

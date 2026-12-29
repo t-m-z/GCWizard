@@ -30,11 +30,9 @@ void main() {
     {'coord': const LatLng(-89.99999, -179.99999), 'subtype': CoordinateFormatKey.LAMBERT2008, 'text': 'X: 2256702257941.0654\nY: 2298996798804.488'},
     {'coord': const LatLng(50.6569, 11.35443333), 'subtype': CoordinateFormatKey.LAMBERT2008, 'text': 'X: 1143225.7408677062\nY: 672869.2624144716'},
 
-    {'coord': const LatLng(89.99999, 179.99999), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 150029.10278072392\nY: 5400118.066289277'},
-    {'coord': const LatLng(-89.99999, 179.99999), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 2256958628693.345\nY: 2298744579393.1987'},
-    {'coord': const LatLng(89.99999, -179.99999), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 150029.1027727434\nY: 5400118.066297115'},
-    {'coord': const LatLng(-89.99999, -179.99999), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 2256958009518.8125\nY: 2298745187313.77'},
-    {'coord': const LatLng(50.6569, 11.35443333), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 643315.5167699516\nY: 173003.76416015922'},
+    // PROJ 9, EPSG:31370
+    {'coord': const LatLng(50.68, 5.8), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 251148.160300\nY: 153131.944987'},
+    {'coord': const LatLng(51.2, 2.9), 'subtype': CoordinateFormatKey.LAMBERT72, 'text': 'X: 47345.679514\nY: 211017.452640'},
 
     {'coord': const LatLng(89.99999, 179.99999), 'subtype': CoordinateFormatKey.ETRS89LCC, 'text': 'X: 4000028.0945213186\nY: 7701444.002666069'},
     {'coord': const LatLng(-89.99999, 179.99999), 'subtype': CoordinateFormatKey.ETRS89LCC, 'text': 'X: 2461374937477.2266\nY: 2201876602577.6567'},
