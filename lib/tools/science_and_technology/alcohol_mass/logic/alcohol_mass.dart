@@ -58,10 +58,10 @@ double? bloodAlcoholInPermilleWidmarkSeidl(
   double waterRatio;
   switch (gender) {
     case BloodAlcoholGender.WOMEN:
-      waterRatio = 0.31233 - 0.006446 * massOfPersonInKG + 0.004466 * bodyHeightInCM;
+      waterRatio = 0.31223 - 0.006446 * massOfPersonInKG + 0.004466 * bodyHeightInCM;
       break;
     case BloodAlcoholGender.MEN:
-      waterRatio = 0.31608 - 0.004821 * massOfPersonInKG + 0.004432 * bodyHeightInCM;
+      waterRatio = 0.31608 - 0.004821 * massOfPersonInKG + 0.004632 * bodyHeightInCM;
       break;
     default:
       return null;
@@ -91,8 +91,9 @@ double _bloodAlcoholInPermilleWidmarkWatson(
   if (volumeWaterInBodyInL <= 0.0 || massOfPersonInKG <= 0.0) return 0.0;
 
   double _BLOOD_DENSITY_IN_G_PER_CM3 = 1.055;
+  double _WATER_RATIO_OF_BLOOD = 0.8;
   var waterRatio =
-      _BLOOD_DENSITY_IN_G_PER_CM3 * volumeWaterInBodyInL / (_DENSITY_ETHANOL_IN_G_PER_ML * massOfPersonInKG);
+      _BLOOD_DENSITY_IN_G_PER_CM3 * volumeWaterInBodyInL / (_WATER_RATIO_OF_BLOOD * massOfPersonInKG);
 
   return _bloodAlcoholInPermille(waterRatio, alcoholMassInG, massOfPersonInKG);
 }
@@ -125,7 +126,7 @@ double? bloodAlcoholInPermilleWidmarkWatsonEicker(
 
   switch (gender) {
     case BloodAlcoholGender.WOMEN:
-      volumeWaterInBodyInL = 0.203 + 0.07 * age + 0.1069 * bodyHeightInCM + 0.2466 * massOfPersonInKG;
+      volumeWaterInBodyInL = 0.203 - 0.07 * age + 0.1069 * bodyHeightInCM + 0.2466 * massOfPersonInKG;
       break;
     default:
       return null;

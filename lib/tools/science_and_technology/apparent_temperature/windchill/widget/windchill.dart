@@ -74,7 +74,7 @@ class _WindchillState extends State<Windchill> {
 
     String hintWindSpeed = '';
     if (_currentWindSpeed < _validWindSpeed) hintWindSpeed = i18n(context, 'windchill_hint_windspeed');
-    String hintWindchill = hintWindSpeed + '\n' + i18n(context, _calculateHintWindchill(windchill));
+    String hintWindchill = hintWindSpeed + '\n' + i18n(context, _calculateHintWindchill(windchill_c));
 
     return Column(children: <Widget>[
       GCWDefaultOutput(
