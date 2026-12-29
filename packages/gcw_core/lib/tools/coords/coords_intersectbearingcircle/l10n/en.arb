@@ -1,0 +1,9 @@
+{
+  "tool.coords_intersectbearingcircle": "Intersections of line and circle",
+  "coords_intersectbearingcircle.start": "Start of the line",
+  "coords_intersectbearingcircle.bearing": "Bearing of the line (°)",
+  "coords_intersectbearingcircle.center": "Center of the circle",
+  "coords_intersectbearingcircle.radius": "Radius",
+  "coords_intersectbearingcircle.unit": "Unit of length",
+  "coords_intersectbearingcircle.keywords": "bearing"
+}

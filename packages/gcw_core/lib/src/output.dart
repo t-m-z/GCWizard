@@ -250,7 +250,10 @@ final class CoordinateOutput extends ToolOutput {
 /// Teilpunkte einer Strecke. `copy` und `display`: eine Zeile je Koordinate.
 final class CoordinateListOutput extends ToolOutput {
   final List<Coordinate> coordinates;
-  const CoordinateListOutput(this.coordinates);
+
+  /// Ein weiterer Wert je Koordinate, nur zur Ansicht.
+  final ({String labelKey, List<String> values})? details;
+  const CoordinateListOutput(this.coordinates, {this.details});
 
   @override
   String get copy =>

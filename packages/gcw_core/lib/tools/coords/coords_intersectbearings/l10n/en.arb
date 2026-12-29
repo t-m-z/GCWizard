@@ -1,0 +1,8 @@
+{
+  "tool.coords_intersectbearings": "Intersection of two bearings",
+  "coords_intersectbearings.a": "Start of the first line",
+  "coords_intersectbearings.bearing_a": "Bearing of the first line (°)",
+  "coords_intersectbearings.b": "Start of the second line",
+  "coords_intersectbearings.bearing_b": "Bearing of the second line (°)",
+  "coords_intersectbearings.keywords": "lines cross"
+}

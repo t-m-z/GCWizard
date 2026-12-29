@@ -4,6 +4,7 @@ library;
 import '../../src/map_scene.dart';
 import '../../src/output.dart';
 import '../../src/run_contract.dart';
+import '../../src/units.dart';
 import 'fixed_number.dart';
 import 'geodesy.dart';
 
@@ -16,11 +17,47 @@ TextOutput fixedOutput(double value, String symbol) => TextOutput(
 
 /// Eine Länge in Metern, gezeigt in der Einheit mit dem Schlüssel [unitKey].
 TextOutput lengthOutput(double meters, String unitKey, RunContext ctx) {
-  final unit = ctx.catalogs.unitCategories
-      .firstWhere((c) => c.key == 'length')
-      .unitByKey(unitKey);
+  final unit = lengthUnit(unitKey, ctx);
   return fixedOutput(meters / unit.factor, ' ${unit.symbol}');
 }
+
+UnitInfo lengthUnit(String key, RunContext ctx) => ctx.catalogs.unitCategories
+    .firstWhere((c) => c.key == 'length')
+    .unitByKey(key);
+
+/// Ein oder mehrere gefundene Punkte und die Karte dazu.
+SectionsOutput pointsOutput(
+  List<Coordinate> points, {
+  required String labelKey,
+  required List<MapPoint> inputs,
+  required List<MapLine> lines,
+  ({String labelKey, List<String> values})? details,
+}) => SectionsOutput([
+  (
+    labelKey: labelKey,
+    output: points.length == 1 && details == null
+        ? CoordinateOutput(points.single)
+        : CoordinateListOutput(points, details: details),
+  ),
+  (
+    labelKey: 'result.map',
+    output: MapOutput(
+      MapScene(
+        points: [
+          ...inputs,
+          for (final (i, point) in points.indexed)
+            MapPoint(
+              point,
+              labelKey,
+              role: MapPointRole.result,
+              number: points.length == 1 ? null : i + 1,
+            ),
+        ],
+        lines: lines,
+      ),
+    ),
+  ),
+]);
 
 /// Kreis auf dem Ellipsoid als geschlossene Linie für die Karte.
 MapLine circleLine(Coordinate center, double radius, Ellipsoid ellipsoid) =>

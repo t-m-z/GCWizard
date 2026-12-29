@@ -1,0 +1,7 @@
+{
+  "tool.coords_equilateraltriangle": "Equilateral triangle",
+  "coords_equilateraltriangle.a": "Coordinate A",
+  "coords_equilateraltriangle.b": "Coordinate B",
+  "coords_equilateraltriangle.corner": "Third corner",
+  "coords_equilateraltriangle.keywords": "triangle equal sides"
+}

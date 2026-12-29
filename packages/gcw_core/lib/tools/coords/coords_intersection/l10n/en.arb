@@ -1,0 +1,8 @@
+{
+  "tool.coords_intersection": "Intersection (forward)",
+  "coords_intersection.a": "Coordinate A",
+  "coords_intersection.angle_a": "Angle at A (°)",
+  "coords_intersection.b": "Coordinate B",
+  "coords_intersection.angle_b": "Angle at B (°)",
+  "coords_intersection.keywords": "triangulation triangle surveying angle"
+}

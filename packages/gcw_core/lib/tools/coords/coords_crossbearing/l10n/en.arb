@@ -1,0 +1,9 @@
+{
+  "tool.coords_crossbearing": "Cross bearing",
+  "coords_crossbearing.a": "First target point",
+  "coords_crossbearing.bearing_a": "Bearing to the first point (°)",
+  "coords_crossbearing.b": "Second target point",
+  "coords_crossbearing.bearing_b": "Bearing to the second point (°)",
+  "coords_crossbearing.position": "Position",
+  "coords_crossbearing.keywords": "position location compass"
+}

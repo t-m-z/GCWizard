@@ -215,10 +215,13 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Wörtersuche:** Wörter dürfen sich überlappen, auch in derselben Zeile („ABC“ und „CDE“ in „ABCDE“). Die alte App
   fand dort nur das erste. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Zentroid (arithmetisches Mittel):** Längen werden nur an der Datumsgrenze umgerechnet. Die alte App tat es auch weit
-  weg davon, sobald Länge und Schwerpunkt zusammen über 180° lagen: 80° und 110° Ost ergaben 85° West statt 95° Ost
-  (Vorschlag von Claude, gilt mit dem Merge).
+  weg davon, sobald Länge und Schwerpunkt zusammen über 180° lagen: 80° und 110° Ost ergaben 85° West statt 95° Ost.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Mittelpunkt von drei Koordinaten:** Er liegt immer auf der Seite der Erde, auf der die Punkte liegen. Die alte App
-  nahm an der Datumsgrenze und am Pol manchmal die Gegenseite (Vorschlag von Claude, gilt mit dem Merge).
+  nahm an der Datumsgrenze und am Pol manchmal die Gegenseite. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Schnittpunkte mit Kreisen:** Gerechnet wird mit eigenen Verfahren auf den Geodäten. Die alte App verwechselte Meter und
+  Seemeilen: Kreise am Pol, sich berührende Kreise und manche Schnitte von Linie und Kreis waren falsch
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
