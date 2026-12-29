@@ -13,13 +13,14 @@ void main() {
       {'input' : [-2, 3], 'expectedOutput' : 6},
       {'input' : [-2, -3], 'expectedOutput' : 6},
       {'input' : [-2, -3, 4], 'expectedOutput' : 12},
+      {'input' : [4294967296, 4294967297, 3], 'expectedOutput' : '55340232234013556736'}, // more than 64 bit
     ];
 
     for (var elem in _inputsToExpected) {
       test('input: ${elem['input']}', () {
         var _actual = lcmList(elem['input'] as List<int>);
 
-          expect(_actual, elem['expectedOutput'] as int);
+          expect(_actual.toString(), elem['expectedOutput'].toString());
 
       });
     }

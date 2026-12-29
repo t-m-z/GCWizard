@@ -71,7 +71,10 @@ int gcd(int a, int b) {
   return a.abs();
 }
 
-int lcmList(List<int> zahlen) => zahlen.fold(1, lcm);
+BigInt lcmList(List<int> zahlen) => zahlen.map(BigInt.from).fold(BigInt.one, (a, b) {
+      if (a == BigInt.zero || b == BigInt.zero) return BigInt.zero;
+      return (a ~/ a.gcd(b) * b).abs();
+    });
 
 int lcm(int a, int b) {
   if (a == 0 || b == 0) return 0;
