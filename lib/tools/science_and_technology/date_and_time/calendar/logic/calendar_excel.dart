@@ -12,5 +12,7 @@ double ExcelTimestampToJulianDate(int timestamp) {
 }
 
 String JulianDateToExcelTimestamp(double jd) {
-  return (jd - JD_EXCEL_START + 1).toStringAsFixed(0);
+  int days = (jd - JD_EXCEL_START + 1).floor();
+  if (days >= 60) days += 1; // Excel Bug - 1900 is a leap year
+  return days.toString();
 }

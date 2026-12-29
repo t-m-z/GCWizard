@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
 import 'package:gc_wizard/application/theme/theme.dart';
@@ -53,6 +55,7 @@ class _CalendarState extends State<Calendar> {
           onChanged: (value) {
             setState(() {
               _currentCalendarSystem = value;
+              _limitCalendarDate();
             });
           },
           items: CALENDAR_SYSTEM.entries.map((system) {
@@ -128,27 +131,15 @@ class _CalendarState extends State<Calendar> {
     );
   }
 
-  // workaround because GCWCustomDatePicker return month 0..11 instead of 1..12
-  // TODO adjust GCWCustomDatePicker to return 1..12
-  CustomCalendarDate _correctCalendarDate(
-      CustomCalendarDate date, CalendarSystem type) {
-    switch (type) {
-      case CalendarSystem.ISLAMICCALENDAR:
-      case CalendarSystem.PERSIANYAZDEGARDCALENDAR:
-      case CalendarSystem.HEBREWCALENDAR:
-      case CalendarSystem.POTRZEBIECALENDAR:
-      case CalendarSystem.COPTICCALENDAR:
-        return CustomCalendarDate(
-            year: date.year, month: date.month + 1, day: date.day);
-      case CalendarSystem.JULIANDATE:
-      case CalendarSystem.JULIANCALENDAR:
-      case CalendarSystem.MODIFIEDJULIANDATE:
-      case CalendarSystem.GREGORIANCALENDAR:
-      case CalendarSystem.MAYACALENDAR:
-      case CalendarSystem.EXCELTIMESTAMP:
-      case CalendarSystem.UNIXTIMESTAMP:
-        return date;
-    }
+  // the calendars have different numbers of months and days
+  void _limitCalendarDate() {
+    var months = monthNames(_currentCalendarSystem, _currentCalendarDate.year).length;
+    if (months == 0) months = 12;
+    var days = _currentCalendarSystem == CalendarSystem.POTRZEBIECALENDAR ? 10 : 31;
+    _currentCalendarDate = CustomCalendarDate(
+        year: _currentCalendarDate.year,
+        month: min(_currentCalendarDate.month, months),
+        day: min(_currentCalendarDate.day, days));
   }
 
   Widget _buildOutput() {
@@ -162,10 +153,6 @@ class _CalendarState extends State<Calendar> {
       double jd = 0.0;
       var output = <String, Object?>{};
 
-      // workaround because GCWCustomDatePicker return month 0..11 instead of 1..12
-      // TODO adjust GCWCustomDatePicker to return 1..12
-      _currentCalendarDate =
-          _correctCalendarDate(_currentCalendarDate, _currentCalendarSystem);
       switch (_currentCalendarSystem) {
         case CalendarSystem.MODIFIEDJULIANDATE:
           jd = ModifedJulianDateToJulianDate(_currentJulianDate);
@@ -240,26 +227,27 @@ class _CalendarState extends State<Calendar> {
 
         (_currentCalendarSystem != CalendarSystem.ISLAMICCALENDAR)
             ? output['dates_calendar_system_islamiccalendar'] =
-                _DateOutputToString(context, JulianDateToIslamicCalendar(jd),
+                _customDateToString(
+                    JulianDateToIslamicCalendar(jd),
                     CalendarSystem.ISLAMICCALENDAR)
             : null;
 
         (_currentCalendarSystem != CalendarSystem.HEBREWCALENDAR)
             ? output['dates_calendar_system_hebrewcalendar'] =
-                _HebrewDateToString(JulianDateToHebrewCalendar(jd), jd)
+                _HebrewDateToString(JulianDateToHebrewCalendar(jd))
             : null;
 
         (_currentCalendarSystem != CalendarSystem.PERSIANYAZDEGARDCALENDAR)
             ? output['dates_calendar_system_persiancalendar'] =
-                _DateOutputToString(
-                    context,
+                _customDateToString(
                     JulianDateToPersianYazdegardCalendar(jd),
                     CalendarSystem.PERSIANYAZDEGARDCALENDAR)
             : null;
 
         (_currentCalendarSystem != CalendarSystem.COPTICCALENDAR)
             ? output['dates_calendar_system_copticcalendar'] =
-                _DateOutputToString(context, JulianDateToCopticCalendar(jd),
+                _customDateToString(
+                    JulianDateToCopticCalendar(jd),
                     CalendarSystem.COPTICCALENDAR)
             : null;
 
@@ -335,25 +323,20 @@ class _CalendarState extends State<Calendar> {
     }
   }
 
-  String _HebrewDateToString(DateTime? hebrewDate, double jd) {
+  String? _HebrewDateToString(CustomCalendarDate? hebrewDate) {
     if (hebrewDate == null) {
       return i18n(context, 'dates_calendar_error_overflow');
     }
-    if (hebrewDate.year < 0) return i18n(context, 'dates_calendar_error');
+    return _customDateToString(hebrewDate, CalendarSystem.HEBREWCALENDAR);
+  }
 
-    var hebrewMonth =
-        MONTH_NAMES[CalendarSystem.HEBREWCALENDAR]![hebrewDate.month];
-
-    if (!typeOfJewYear(JewishYearLength(jd)).contains('embolistic')) {
-      if (hebrewDate.month > 6) {
-        hebrewMonth =
-            MONTH_NAMES[CalendarSystem.HEBREWCALENDAR]![hebrewDate.month + 1];
-      }
-    }
+  String? _customDateToString(CustomCalendarDate? date, CalendarSystem calendar) {
+    if (date == null) return null;
+    if (date.year < 0) return i18n(context, 'dates_calendar_error');
 
     var locale = Localizations.localeOf(context).toString();
-    return replaceMonthNameWithCustomString(
-        hebrewDate, 'yMMMMd', locale, hebrewMonth);
+    return formatCustomDate(date.year,
+        monthNames(calendar, date.year)[date.month] ?? '', date.day, locale);
   }
 
   String? _DateOutputToString(
@@ -363,13 +346,6 @@ class _CalendarState extends State<Calendar> {
     var locale = Localizations.localeOf(context).toString();
 
     switch (calendar) {
-      case CalendarSystem.ISLAMICCALENDAR:
-      case CalendarSystem.PERSIANYAZDEGARDCALENDAR:
-      case CalendarSystem.COPTICCALENDAR:
-        if (date.year < 0) return i18n(context, 'dates_calendar_error');
-        var monthName = MONTH_NAMES[calendar]![date.month];
-        return replaceMonthNameWithCustomString(
-            date, 'yMMMMd', locale, monthName);
       case CalendarSystem.GREGORIANCALENDAR:
       case CalendarSystem.JULIANCALENDAR:
         return DateFormat('yMMMMd', locale).format(date);

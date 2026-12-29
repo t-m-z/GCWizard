@@ -126,6 +126,18 @@ String replaceMonthNameWithCustomString(DateTime date, String datePattern, Strin
   return dateStr.replaceFirst(monthName, customMonth ?? '');
 }
 
+/// Formats a date of another calendar like [DateFormat.yMMMMd]. Such dates may
+/// have days or months that [DateTime] does not know, e.g. a 13th month.
+String formatCustomDate(int year, String monthName, int day, String locale) {
+  final sample = DateTime(2222, 5, 11);
+  return DateFormat('yMMMMd', locale)
+      .format(sample)
+      .replaceFirst(DateFormat('MMMM', locale).format(sample), '\u0000')
+      .replaceFirst('2222', year.toString())
+      .replaceFirst('11', day.toString())
+      .replaceFirst('\u0000', monthName);
+}
+
 String formatDaysToNearestUnit(double days) {
   var format = NumberFormat('0.00');
 

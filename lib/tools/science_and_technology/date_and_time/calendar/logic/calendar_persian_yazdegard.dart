@@ -1,6 +1,6 @@
 part of 'package:gc_wizard/tools/science_and_technology/date_and_time/calendar/logic/calendar.dart';
 
-DateTime? JulianDateToPersianYazdegardCalendar(double jd) {
+CustomCalendarDate? JulianDateToPersianYazdegardCalendar(double jd) {
 
   if (jd < MIN_JD || jd > MAX_JD) return null;
 
@@ -16,11 +16,7 @@ DateTime? JulianDateToPersianYazdegardCalendar(double jd) {
   int m = intPart((y_diff - intPart(y_diff / epalim) * 5) / 30) + 1;
   int d = y_diff - (m - 1) * 30 - intPart(y_diff / (epalim + 5)) * 5 + 1;
 
-  if (validDateTime(y, m, d)) {
-    return DateTime(y, m, d);
-  } else {
-    return null;
-  }
+  return CustomCalendarDate(year: y, month: m, day: d);
 }
 
 double PersianYazdegardCalendarToJulianDate(CustomCalendarDate date) {

@@ -1,4 +1,8 @@
 import "package:flutter_test/flutter_test.dart";
+import 'package:gc_wizard/tools/science_and_technology/date_and_time/calendar/logic/calendar_constants.dart';
+import 'package:gc_wizard/tools/science_and_technology/maya_calendar/logic/maya_calendar.dart';
+import 'package:gc_wizard/utils/datetime_utils.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:gc_wizard/tools/science_and_technology/date_and_time/calendar/logic/calendar.dart';
 
 void main() {
@@ -125,4 +129,71 @@ void main() {
     }
   });
 
+  group("Calendar.every day exists exactly once:", () {
+    final systems = {
+      CalendarSystem.ISLAMICCALENDAR: (JulianDateToIslamicCalendar, IslamicCalendarToJulianDate),
+      CalendarSystem.PERSIANYAZDEGARDCALENDAR: (JulianDateToPersianYazdegardCalendar, PersianYazdegardCalendarToJulianDate),
+      CalendarSystem.COPTICCALENDAR: (JulianDateToCopticCalendar, CopticCalendarToJulianDate),
+      CalendarSystem.HEBREWCALENDAR: (JulianDateToHebrewCalendar, HebrewCalendarToJulianDate),
+    };
+    systems.forEach((system, convert) {
+      test('$system', () {
+        for (var day = 2451545; day < 2470000; day++) {
+          final date = convert.$1(day - 0.5)!;
+          expect(convert.$2(date), day);
+          expect(monthNames(system, date.year)[date.month], isNotNull);
+        }
+      });
+    });
+  });
+
+  group("Calendar.known dates:", () {
+    String hebrew(double jd) {
+      final date = JulianDateToHebrewCalendar(jd)!;
+      return '${date.day} ${monthNames(CalendarSystem.HEBREWCALENDAR, date.year)[date.month]} ${date.year}';
+    }
+
+    test('Hebrew', () {
+      expect(hebrew(gregorianCalendarToJulianDayNumber(DateTime(2023, 9, 16))), '1 Tishri 5784');
+      expect(hebrew(gregorianCalendarToJulianDayNumber(DateTime(2024, 3, 24))), '14 Adar beth 5784');
+      expect(hebrew(gregorianCalendarToJulianDayNumber(DateTime(2024, 10, 2))), '29 Elul 5784');
+      expect(hebrew(gregorianCalendarToJulianDayNumber(DateTime(2023, 3, 7))), '14 Adar 5783');
+    });
+
+    test('Coptic 13th month', () {
+      final date = JulianDateToCopticCalendar(gregorianCalendarToJulianDayNumber(DateTime(2023, 9, 11)))!;
+      expect(date.toString(), '6.13.1739');
+    });
+
+    test('Excel', () {
+      for (final day in [1, 59, 61, 46385]) {
+        expect(JulianDateToExcelTimestamp(ExcelTimestampToJulianDate(day)), day.toString());
+      }
+    });
+
+    test('Potrzebie', () {
+      final output = JulianDateToPotrzebieCalendar(PotrzebieCalendarToJulianDate(DateTime(201, 2, 7)))!;
+      expect([output.date.year, output.date.month, output.date.day, output.suffix], [201, 2, 7, 'C.M.']);
+      expect(PotrzebieCalendarToJulianDate(DateTime(0, 1, 1)), 2434287);
+    });
+
+    test('Weekday names', () {
+      final monday = Weekday(gregorianCalendarToJulianDayNumber(DateTime(2026, 12, 28)));
+      expect(WEEKDAY_HEBREW[monday], 'Jom Scheni');
+      expect(WEEKDAY_ISLAMIC[monday], 'yaum al-ithnayna');
+      expect(WEEKDAY_PERSIAN[monday], 'do – Schambé');
+    });
+
+    test('Haab', () {
+      expect(MayaLongCountToHaab([13, 0, 0, 0, 0]), '3 Kankin');
+      expect(MayaLongCountToHaab([17]), '0 Pop');
+      expect(MayaLongCountToHaab([16]), '4 Uayeb');
+    });
+
+    test('Formatting', () async {
+      await initializeDateFormatting();
+      expect(formatCustomDate(1739, 'Epagomenai', 6, 'de'), '6. Epagomenai 1739');
+      expect(formatCustomDate(1390, 'Esfand', 35, 'en'), 'Esfand 35, 1390');
+    });
+  });
 }

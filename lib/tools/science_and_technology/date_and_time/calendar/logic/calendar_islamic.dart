@@ -1,6 +1,6 @@
 part of 'package:gc_wizard/tools/science_and_technology/date_and_time/calendar/logic/calendar.dart';
 
-DateTime? JulianDateToIslamicCalendar(double jd) {
+CustomCalendarDate? JulianDateToIslamicCalendar(double jd) {
 
   if (jd < MIN_JD || jd > MAX_JD) return null;
 
@@ -14,11 +14,7 @@ DateTime? JulianDateToIslamicCalendar(double jd) {
   int d = l - intPart((709 * m) / 24);
   int y = 30 * n + j - 30;
 
-  if (validDateTime(y, m, d)) {
-    return DateTime(y, m, d);
-  } else {
-    return null;
-  }
+  return CustomCalendarDate(year: y, month: m, day: d);
 }
 
 double IslamicCalendarToJulianDate(CustomCalendarDate date) {

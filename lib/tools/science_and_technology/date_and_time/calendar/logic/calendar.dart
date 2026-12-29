@@ -30,6 +30,12 @@ class CustomCalendarDate {
   }
 }
 
+/// Names of the months, keys starting with 1. Hebrew leap years have two months Adar.
+Map<int, String> monthNames(CalendarSystem type, int year) {
+  if (type == CalendarSystem.HEBREWCALENDAR && !isJewishLeapYear(year)) return MONTH_HEBREW_COMMON;
+  return MONTH_NAMES[type] ?? {};
+}
+
 // https://www.aoi.uzh.ch/de/islamwissenschaft/studium/tools/kalenderumrechnung/jewish.html
 // cf. Jean Meeus, Astronomical Algorithms, Willmann-Bell 2009 pp. 71–73
 

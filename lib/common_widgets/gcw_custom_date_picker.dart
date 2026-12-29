@@ -132,15 +132,14 @@ class _GCWCustomDatePickerState extends State<GCWCustomDatePicker> {
       case CalendarSystem.POTRZEBIECALENDAR:
       case CalendarSystem.COPTICCALENDAR:
       return GCWDropDownSpinner(
-        index: _currentMonth,
+        index: _currentMonth - 1,
         layout: SpinnerLayout.VERTICAL,
-        items: MONTH_NAMES[type]!.entries.map((entry) {
+        items: monthNames(type, _currentYear).entries.map((entry) {
           return entry.value;
         }).toList(),
         onChanged: (value) {
           setState(() {
-            // TODO adjust value from 0..11 to 1..12
-            _currentMonth = value;
+            _currentMonth = value + 1;
             _setCurrentValueAndEmitOnChange();
             if (_currentMonth.toString().length == 2) {
               FocusScope.of(context).requestFocus(_dayFocusNode);
@@ -173,6 +172,8 @@ class _GCWCustomDatePickerState extends State<GCWCustomDatePicker> {
   }
 
   void _setCurrentValueAndEmitOnChange() {
+    var months = monthNames(widget.type, _currentYear).length;
+    if (months > 0 && _currentMonth > months) _currentMonth = months;
     widget.onChanged(CustomCalendarDate(
         year: _currentYear, month: _currentMonth, day: _currentDay));
   }

@@ -63,13 +63,14 @@ const Map<int, String> MONTH_COPTIC = {
   3: 'Athyr',
   4: 'Cohiac',
   5: 'Tybi',
-  6: 'Mesir',
+  6: 'Mechir',
   7: 'Phamenoth',
   8: 'Pharmouthi',
   9: 'Pachons',
   10: 'Payni',
   11: 'Epiphi',
-  12: 'Mesori'
+  12: 'Mesori',
+  13: 'Epagomenai'
 };
 
 const Map<int, String> MONTH_HEBREW = {
@@ -78,14 +79,29 @@ const Map<int, String> MONTH_HEBREW = {
   3: 'Kislev',
   4: 'Tevet',
   5: 'Shevat',
-  6: 'Adar beth',
-  7: 'Adar aleph',
+  6: 'Adar aleph',
+  7: 'Adar beth',
   8: 'Nisan',
   9: 'Iyar',
   10: 'Sivan',
   11: 'Tammuz',
   12: 'Av',
   13: 'Elul'
+};
+
+const Map<int, String> MONTH_HEBREW_COMMON = {
+  1: 'Tishri',
+  2: 'Heshvan',
+  3: 'Kislev',
+  4: 'Tevet',
+  5: 'Shevat',
+  6: 'Adar',
+  7: 'Nisan',
+  8: 'Iyar',
+  9: 'Sivan',
+  10: 'Tammuz',
+  11: 'Av',
+  12: 'Elul'
 };
 
 const Map<int, String> MONTH_POTRZEBIE = {
@@ -101,32 +117,33 @@ const Map<int, String> MONTH_POTRZEBIE = {
   10: 'Vein',
 };
 
+// 1 = Monday
 const Map<int, String> WEEKDAY_ISLAMIC = {
-  1: 'yaum al-ahad',
-  2: 'yaum al-ithnayna',
-  3: 'yaum ath-thalatha',
-  4: 'yaum al-arba`a',
-  5: 'yaum al-chamis',
-  6: 'yaum al-dschum`a',
-  7: 'yaum as-sabt'
+  1: 'yaum al-ithnayna',
+  2: 'yaum ath-thalatha',
+  3: 'yaum al-arba`a',
+  4: 'yaum al-chamis',
+  5: 'yaum al-dschum`a',
+  6: 'yaum as-sabt',
+  7: 'yaum al-ahad'
 };
 
 const Map<int, String> WEEKDAY_PERSIAN = {
-  1: 'Schambé',
-  2: 'yek – Schambé',
-  3: 'do – Schambé',
-  4: 'ße – Schambé',
-  5: 'tschahár – Schambé',
-  6: 'pansch – Schambé',
-  7: 'Djomé'
+  1: 'do – Schambé',
+  2: 'ße – Schambé',
+  3: 'tschahár – Schambé',
+  4: 'pansch – Schambé',
+  5: 'Djomé',
+  6: 'Schambé',
+  7: 'yek – Schambé'
 };
 
 const Map<int, String> WEEKDAY_HEBREW = {
-  1: 'Jom Rischon',
-  2: 'Jom Scheni',
-  3: 'Jom Schlischi',
-  4: 'Jom Revi’i',
-  5: 'Jom Chamischi',
-  6: 'Jom Schischi',
-  7: 'Schabbat'
+  1: 'Jom Scheni',
+  2: 'Jom Schlischi',
+  3: 'Jom Revi’i',
+  4: 'Jom Chamischi',
+  5: 'Jom Schischi',
+  6: 'Schabbat',
+  7: 'Jom Rischon'
 };
