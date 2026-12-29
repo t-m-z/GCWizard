@@ -849,7 +849,7 @@ zc1,zc1,ZC1_zc1,ZC1,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrat
 vigenere,vigenere,Vigenere_vigenere,Vigenere,,family_member,vigenere_variants,B,migrated,alphabet codec|choice|flag flag integer text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/vigenere/widget/vigenere.dart
 coords_rhumbline_projection,coords_rhumbline_projection,WaypointProjectionRhumbline_coords_rhumbline_projection,WaypointProjectionRhumbline,COORDINATES,family_member,waypoint_projection,B,migrated,,,no,coords/map_view,,lib/tools/coords/rhumb_line/widget/rhumbline_waypoint_projection.dart
 coords_waypointprojection,coords_waypointprojection,WaypointProjectionGeodetic_coords_waypointprojection,WaypointProjectionGeodetic,COORDINATES,family_member,waypoint_projection,B,migrated,,,yes,coords/map_view,,lib/tools/coords/waypoint_projection/widget/waypoint_projection_geodetic.dart
-535,535,Grenztruppen535_535,Grenztruppen535,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/535/widget/535.dart
+535,535,Grenztruppen535_535,Grenztruppen535,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/535/widget/535.dart
 abaddon,abaddon,Abaddon_abaddon,Abaddon,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/abaddon/widget/abaddon.dart
 adfgvx,adfgvx,ADFGVX_adfgvx,ADFGVX,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/polybios,,lib/tools/crypto_and_encodings/adfgvx/widget/adfgvx.dart
 affine,affine,Affine_affine,Affine,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/affine/widget/affine.dart
@@ -958,7 +958,7 @@ hohoho,hohoho,Hohoho_hohoho,Hohoho,,single,,C,open,codec|choice|flag text,,yes,,
 homophone,homophone,Homophone_homophone,Homophone,CRYPTOGRAPHY,single,,C,migrated,choice codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/homophone/widget/homophone.dart
 houdini,houdini,Houdini_houdini,Houdini,CRYPTOGRAPHY,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/houdini/widget/houdini.dart
 humidex,humidex,Humidex_humidex,Humidex,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/humidex/widget/humidex.dart
-hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
+hva,hva,HVA_hva,HVA,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/hva/widget/hva.dart
 iataicao,iataicao,IATAICAOSearch_iataicao,IATAICAOSearch,SCIENCE_AND_TECHNOLOGY,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/iata_icao_search/widget/iata_icao_search.dart
 iau_constellation,iau_constellation,IAUAllConstellations_iau_constellation,IAUAllConstellations,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_all_constellations.dart
 iau_single_constellation,iau_constellation,IAUSingleConstellation_iau_constellation,IAUSingleConstellation,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/astronomy/iau_constellation/widget/iau_single_constellations.dart
@@ -968,8 +968,8 @@ ipaddress,ipaddress,IPAddress_ipaddress,IPAddress,,single,,C,open,codec|choice|f
 ipaddress_minimumsubnet,ipaddress_minimumsubnet,IPAddressMinimumSubnet_ipaddress_minimumsubnet,IPAddressMinimumSubnet,,single,,C,open,codec|choice|flag integer text,,no,,,lib/tools/science_and_technology/ip_address/widget/ip_address_minimumsubnet.dart
 ipcodes,ipcodes,IPCodes_ipcodes,IPCodes,SCIENCE_AND_TECHNOLOGY,single,,C,open,,,no,,,lib/tools/science_and_technology/ip_codes/widget/ip_codes.dart
 judoon,judoon,Judoon_judoon,Judoon,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/crypto_and_encodings/language_games/judoon/widget/judoon.dart
-juno,juno,Juno_juno,Juno,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/juno/widget/juno.dart
-jupiter,jupiter,Jupiter_jupiter,Jupiter,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/jupiter/widget/jupiter.dart
+juno,juno,Juno_juno,Juno,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/juno/widget/juno.dart
+jupiter,jupiter,Jupiter_jupiter,Jupiter,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/jupiter/widget/jupiter.dart
 kamasutra,kamasutra,Kamasutra_kamasutra,Kamasutra,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/kamasutra/widget/kamasutra.dart
 kaprekar,kaprekar,Kaprekar_kaprekar,Kaprekar,SCIENCE_AND_TECHNOLOGY,single,,C,open,integer,,no,,,lib/tools/science_and_technology/kaprekar/widget/kaprekar.dart
 karol_robot,karol_robot,KarolRobot_karol_robot,KarolRobot,,single,,C,open,codec|choice|flag text,,yes,images_and_files/binary2image,,lib/tools/crypto_and_encodings/esoteric_programming_languages/karol_robot/widget/karol_robot.dart
@@ -1063,7 +1063,7 @@ substitution,substitution,Substitution_substitution,Substitution,CRYPTOGRAPHY,si
 substitutionbreaker,substitutionbreaker,SubstitutionBreaker_substitutionbreaker,SubstitutionBreaker,GENERAL_CODEBREAKERS,single,,C,open,text,async,yes,crypto_and_encodings/substitution,substitution_breaker substbreaker substbreak subst_breaker subst_break,lib/tools/crypto_and_encodings/general_codebreakers/substitution_breaker/widget/substitution_breaker.dart
 summersimmerindex,summersimmerindex,SummerSimmerIndex_summersimmerindex,SummerSimmerIndex,,single,,C,open,unit,,yes,science_and_technology/unit_converter,,lib/tools/science_and_technology/apparent_temperature/summer_simmer/widget/summer_simmer.dart
 tapcode,tapcode,TapCode_tapcode,TapCode,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/polybios,,lib/tools/crypto_and_encodings/tap_code/widget/tap_code.dart
-tapir,tapir,Tapir_tapir,Tapir,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/tapir/widget/tapir.dart
+tapir,tapir,Tapir_tapir,Tapir,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/tapir/widget/tapir.dart
 telegraph_gausswebertelegraph,telegraph_gausswebertelegraph,GaussWeberTelegraph_telegraph_gausswebertelegraph,GaussWeberTelegraph,,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/science_and_technology/telegraphs/gauss_weber_telegraph/widget/gauss_weber_telegraph.dart
 telegraph_wigwag,telegraph_wigwag,WigWagSemaphoreTelegraph_telegraph_wigwag,WigWagSemaphoreTelegraph,,single,,C,open,codec|choice|flag text,,no,,,lib/tools/science_and_technology/telegraphs/wigwag/widget/wigwag.dart
 textanalysis,textanalysis,TextAnalysis_textanalysis,TextAnalysis,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/text_analysis/widget/text_analysis.dart
@@ -1107,7 +1107,7 @@ windchill,windchill,Windchill_windchill,Windchill,,single,,C,open,unit,,yes,scie
 word_search,word_search,WordSearch_word_search,WordSearch,GAMES,single,,C,open,flag text,,yes,,,lib/tools/games/word_search/widget/word_search.dart
 xkcdcolorcodes,xkcdcolorcodes,XKCDColorCodes_xkcdcolorcodes,XKCDColorCodes,,single,,C,open,codec|choice|flag,,no,,,lib/tools/science_and_technology/colors/xkcd_color_codes/widget/xkcd_color_codes.dart
 zalgo_text,zalgo_text,ZalgoText_zalgo_text,ZalgoText,CRYPTOGRAPHY,single,,C,open,codec|choice|flag integer text,,yes,,,lib/tools/crypto_and_encodings/zalgo_text/widget/zalgo_text.dart
-zebra,zebra,Zebra_zebra,Zebra,CRYPTOGRAPHY,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/zebra/widget/zebra.dart
+zebra,zebra,Zebra_zebra,Zebra,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/nva_substitution_tables/zebra/widget/zebra.dart
 zodiac,zodiac,Zodiac_zodiac,Zodiac,,single,,C,open,choice codec|choice|flag,,no,,,lib/tools/uncategorized/zodiac/widget/zodiac.dart
 animated_image,animated_image,AnimatedImage_animated_image,AnimatedImage,IMAGES_AND_FILES,exception,,D,open,codec|choice|flag file integer,FormBody+Datei async file,yes,,,lib/tools/images_and_files/animated_image/widget/animated_image.dart
 animated_image_morse_code,animated_image_morse_code,AnimatedImageMorseCode_animated_image_morse_code,AnimatedImageMorseCode,IMAGES_AND_FILES,exception,,D,open,codec|choice|flag file integer text,FormBody+Datei async file,yes,crypto_and_encodings/morse images_and_files/animated_image,,lib/tools/images_and_files/animated_image_morse_code/widget/animated_image_morse_code.dart

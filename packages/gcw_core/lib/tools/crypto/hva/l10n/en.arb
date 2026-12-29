@@ -1,0 +1,9 @@
+{
+  "tool.hva": "HV A",
+  "hva.input": "Text",
+  "hva.key": "OTP key (digits)",
+  "hva.table": "Code table",
+  "hva.table_1950": "1950–1970",
+  "hva.table_1970": "1970–1990",
+  "hva.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+}
