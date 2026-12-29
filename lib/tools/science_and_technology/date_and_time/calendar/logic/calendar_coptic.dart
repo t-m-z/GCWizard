@@ -1,6 +1,6 @@
 part of 'package:gc_wizard/tools/science_and_technology/date_and_time/calendar/logic/calendar.dart';
 
-DateTime? JulianDateToCopticCalendar(double jd) {
+CustomCalendarDate? JulianDateToCopticCalendar(double jd) {
 
   if (jd < MIN_JD || jd > MAX_JD) return null;
 
@@ -14,11 +14,7 @@ DateTime? JulianDateToCopticCalendar(double jd) {
   int cop_m = (cop_m_bar + 1 - 1) % 13 + 1;
   int cop_y = cop_y_bar - 4996 + intPart((13 + 1 - 1 - cop_m) / 13);
 
-  if (validDateTime(cop_y, cop_m, cop_d)) {
-    return DateTime(cop_y, cop_m, cop_d);
-  } else {
-    return null;
-  }
+  return CustomCalendarDate(year: cop_y, month: cop_m, day: cop_d);
 }
 
 double CopticCalendarToJulianDate(CustomCalendarDate date) {

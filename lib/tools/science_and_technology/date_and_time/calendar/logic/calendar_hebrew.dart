@@ -47,7 +47,7 @@ List<int> jewDayAndMonthInYear(int days, int yearlength) {
   var oldSum = days;
   var newSum = days;
   var i = 0;
-  while (newSum > 0 && i < 12) {
+  while (newSum >= 0 && i < mschema.length) {
     oldSum = newSum;
     newSum = oldSum - mschema[i];
     i += 1;
@@ -106,6 +106,8 @@ int cyear2pesach(int xx) {
   return dd;
 }
 
+bool isJewishLeapYear(int year) => (7 * year + 1) % 19 < 7;
+
 int JewishYearLength(double jd) {
   DateTime GregorianDate = julianDayNumberToGregorianCalendar(jd);
   int jyearlength = 0;
@@ -119,7 +121,7 @@ int JewishYearLength(double jd) {
   int pjd = (gregorianCalendarToJulianDayNumber(DateTime(cy, pm, pd)) + 0.5).floor();
   int jnyjd = pjd + 163;
   int jy = cy + 3761;
-  if (jd < jnyjd) {
+  if ((jd + 0.5).floor() < jnyjd) {
     jy = jy - 1;
     int pdprev = cyear2pesach(cy - 1);
     int pmprev = 3;
@@ -145,7 +147,7 @@ int JewishYearLength(double jd) {
   return jyearlength;
 }
 
-DateTime? JulianDateToHebrewCalendar(double jd) {
+CustomCalendarDate? JulianDateToHebrewCalendar(double jd) {
 
   if (jd < MIN_JD || jd > MAX_JD) return null;
 
@@ -167,7 +169,7 @@ DateTime? JulianDateToHebrewCalendar(double jd) {
 
   int jy = cy + 3761;
 
-  if (jd < jnyjd) {
+  if ((jd + 0.5).floor() < jnyjd) {
     jy = jy - 1;
     int pdprev = cyear2pesach(cy - 1);
     int pmprev = 3;
@@ -200,11 +202,7 @@ DateTime? JulianDateToHebrewCalendar(double jd) {
     jday = dateArr[0];
   }
 
-  if (validDateTime(jy, jmonth, jday)) {
-    return DateTime(jy, jmonth, jday);
-  } else {
-    return null;
-  }
+  return CustomCalendarDate(year: jy, month: jmonth, day: jday);
 }
 
 double HebrewCalendarToJulianDate(CustomCalendarDate date) {

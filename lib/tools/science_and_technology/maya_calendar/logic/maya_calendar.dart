@@ -218,9 +218,9 @@ String MayaLongCountToHaab(List<int> longCount) {
   int dayCount = MayaLongCountToMayaDayCount(longCount);
   if (dayCount == 0) return '8 Cumhu';
 
-  dayCount = dayCount + 347;
-  dayCount = 1 + dayCount % 365;
-  return (1 + (dayCount - 1) % 20).toString() + ' ' + (_maya_haab[1 + (dayCount - 1) ~/ 20] ?? '');
+  // the first day of each month is day 0
+  dayCount = (dayCount + 348) % 365;
+  return (dayCount % 20).toString() + ' ' + (_maya_haab[1 + dayCount ~/ 20] ?? '');
 }
 
 String MayaLongCount(List<int> longCount) {
