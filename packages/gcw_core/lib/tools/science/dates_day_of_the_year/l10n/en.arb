@@ -1,0 +1,11 @@
+{
+  "tool.dates_day_of_the_year": "Day of the year",
+  "dates_day_of_the_year.day": "Day of the year",
+  "dates_day_of_the_year.numbers": "Weekday and week as numbers",
+  "dates_day_of_the_year.system": "Counting",
+  "dates_day_of_the_year.weekday_number": "Day",
+  "dates_day_of_the_year.week": "Week",
+  "dates_day_of_the_year.iso": "ISO 8601 (from Monday)",
+  "dates_day_of_the_year.sunday": "From January 1 (from Sunday)",
+  "dates_day_of_the_year.keywords": "ordinal date day number 365 366"
+}

@@ -1,0 +1,8 @@
+{
+  "tool.dates_daycalculator": "Days between two dates",
+  "dates_daycalculator.start": "Start date",
+  "dates_daycalculator.end": "End date",
+  "dates_daycalculator.count_start": "Count the start date",
+  "dates_daycalculator.count_end": "Count the end date",
+  "dates_daycalculator.keywords": "date difference count days"
+}

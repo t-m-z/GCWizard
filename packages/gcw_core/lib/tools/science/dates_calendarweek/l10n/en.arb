@@ -1,0 +1,12 @@
+{
+  "tool.dates_calendarweek": "Calendar week",
+  "dates_calendarweek.system": "Week numbering",
+  "dates_calendarweek.system_iso": "ISO 8601 (from Monday)",
+  "dates_calendarweek.system_us": "US (from Sunday)",
+  "dates_calendarweek.week": "Calendar week",
+  "dates_calendarweek.week_year": "Belongs to the year",
+  "dates_calendarweek.start": "First day",
+  "dates_calendarweek.end": "Last day",
+  "error_calendarweek": "The year does not have this week.",
+  "dates_calendarweek.keywords": "week number cw iso 8601"
+}

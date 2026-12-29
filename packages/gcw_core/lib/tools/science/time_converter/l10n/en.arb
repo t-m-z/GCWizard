@@ -1,0 +1,4 @@
+{
+  "tool.time_converter": "Time converter",
+  "time_converter.keywords": "weeks days hours minutes seconds duration"
+}

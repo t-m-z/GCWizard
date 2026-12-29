@@ -1,0 +1,9 @@
+{
+  "tool.astronomy_easter_easteryears": "Years with Easter date",
+  "astronomy_easter_easteryears.month": "Month",
+  "astronomy_easter_easteryears.month_march": "March",
+  "astronomy_easter_easteryears.month_april": "April",
+  "astronomy_easter_easteryears.day": "Day",
+  "error_easter_day": "Easter Sunday is between March 22 and April 25.",
+  "astronomy_easter_easteryears.keywords": "easter sunday find year"
+}
