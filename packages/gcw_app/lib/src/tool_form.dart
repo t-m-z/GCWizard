@@ -36,6 +36,8 @@ final class ToolForm extends ChangeNotifier {
           _picked[field.id] = start is FileValue
               ? this.files.put(start)
               : AssetRef.tryParse(start);
+        case DateTimeFieldKind():
+          _spreadDateTime(field.id, start?.toString() ?? '');
         case TextFieldKind() ||
             IntegerFieldKind() ||
             DecimalFieldKind() ||
@@ -92,6 +94,51 @@ final class ToolForm extends ChangeNotifier {
       _spreadParts(field.id, _text[field.id]!.text);
     }
   }
+
+  /// Teilfelder von Datum und Uhrzeit (`id.year` …), in dieser Reihenfolge.
+  static const dateTimeParts = [
+    'year', 'month', 'day', //
+    'hour', 'minute', 'second',
+  ];
+
+  static final _dateTimeShape = RegExp(
+    r'^(-?[^-]*)-([^-]*)-([^T ]*)[T ]([^:]*):([^:]*):([^:]*)$',
+  );
+
+  /// Verteilt ein Datum auf die Teilfelder, auch ein unvollständiges oder
+  /// unmögliches (31. Februar) aus einem gespeicherten Tab. Was gar nicht nach
+  /// Datum aussieht, bleibt im ersten Feld sichtbar (DELTA-034).
+  void _spreadDateTime(String id, String text) {
+    final match = _dateTimeShape.firstMatch(text);
+    final values = match == null
+        ? [text]
+        : [
+            for (var i = 1; i <= dateTimeParts.length; i++)
+              '${int.tryParse(match[i]!) ?? match[i]}', // ohne führende Null
+          ];
+    for (final (i, part) in dateTimeParts.indexed) {
+      _textController('$id.$part').text = i < values.length ? values[i] : '';
+    }
+  }
+
+  /// Rohwert aus den Teilfeldern. Hier wird nur zusammengesetzt; ob es den Tag
+  /// gibt, prüft der Kern.
+  String _dateTimeText(String id) {
+    final [year, month, day, hour, minute, second] = [
+      for (final part in dateTimeParts) _text['$id.$part']!.text.trim(),
+    ];
+    final sign = year.startsWith('-') ? '-' : '';
+    final digits = year.isEmpty
+        ? ''
+        : year.substring(sign.length).padLeft(4, '0');
+    String two(String text) => text.length == 1 ? '0$text' : text;
+    return '$sign$digits-${two(month)}-${two(day)}'
+        'T${two(hour)}:${two(minute)}:${two(second)}';
+  }
+
+  /// Felder der gewählten Richtung; ohne Codec sind es alle.
+  Iterable<FieldSpec> get activeFields =>
+      definition.body.fields.where((f) => f.activeIn(mode));
 
   /// Ein Wert je Teilfeld, Zahlen nur in Zahlenfeldern?
   static bool _fitsParts(List<String> values, List<CoordinatePart> parts) =>
@@ -184,6 +231,9 @@ final class ToolForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Setzt Datum und Uhrzeit von außen (eigene Views).
+  void setDateTime(String id, String text) => _spreadDateTime(id, text);
+
   void setMode(String value) {
     mode = value;
     notifyListeners();
@@ -264,7 +314,7 @@ final class ToolForm extends ChangeNotifier {
       if (accepted.contains(modeKey)) modeKey: mode,
       for (final field in definition.body.fields)
         if (field.kind is CoordinateFieldKind) ..._formatValues(field),
-      for (final field in definition.body.fields)
+      for (final field in activeFields)
         if (_raw(field) case final value?) field.id: value,
     };
   }
@@ -293,8 +343,12 @@ final class ToolForm extends ChangeNotifier {
   /// Gibt es etwas, das sich zu speichern bzw. zu rechnen lohnt? Eine Datei
   /// zählt nur, solange sie noch da ist (sonst kein Lauf, kein Fehler).
   bool get hasInput =>
-      _text.values.any((c) => c.text.isNotEmpty) ||
-      definition.body.fields.any(
+      _text.entries.any(
+        (e) =>
+            e.value.text.isNotEmpty &&
+            activeFields.any((f) => f.id == e.key.split('.').first),
+      ) ||
+      activeFields.any(
         (f) =>
             f.kind is FileFieldKind && fileRef(f.id) != null && !fileGone(f.id),
       );
@@ -306,6 +360,8 @@ final class ToolForm extends ChangeNotifier {
         // der Kern meldet dann `error_file_gone` für genau dieses Feld.
         final ref = fileRef(field.id);
         return ref == null ? null : (files.resolve(ref) ?? ref);
+      case DateTimeFieldKind():
+        return _dateTimeText(field.id);
       case TextFieldKind():
         return _text[field.id]!.text;
       case IntegerFieldKind() || DecimalFieldKind():

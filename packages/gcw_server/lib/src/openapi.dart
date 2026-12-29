@@ -102,7 +102,9 @@ Map<String, Object?> inputSchema(ToolDefinition tool) {
     'additionalProperties': false,
     'required': [
       for (final field in body.fields)
-        if (field.defaultValue == null) field.id,
+        // Felder nur einer Richtung kann das Schema nicht als Pflicht zeigen;
+        // der Kern prüft sie (422 `error_field_missing`).
+        if (field.defaultValue == null && field.mode == null) field.id,
       if (body is FamilyBody) memberKey,
     ],
     'properties': {
@@ -158,6 +160,14 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
           for (final unit in c.units) unit.key,
     ]),
     AlphabetFieldKind() => _enum([for (final a in alphabets) a.key]),
+    DateTimeFieldKind() => {
+      'type': 'string',
+      'pattern': r'^[+-]?\d{4,6}-\d\d-\d\d[T ]\d\d:\d\d:\d\d$',
+      'description': [
+        'Date and time without time zone, 2023-06-17T20:24:32.',
+        if (field.mode case final mode?) 'Only with mode $mode.',
+      ].join(' '),
+    },
     // Datei als JSON-Objekt mit Base64 (BUILD-029). Grenzen stehen im Text,
     // weil OpenAPI dafür kein eigenes Feld hat.
     FileFieldKind(:final extensions, :final mimeTypes, :final maxBytes) => {
@@ -178,6 +188,8 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
     },
   },
   'default': ?field.defaultValue,
+  if (field.mode case final mode? when field.kind is! DateTimeFieldKind)
+    'description': 'Only with mode $mode.',
 };
 
 Map<String, Object?> _enum(List<String> values) => {

@@ -12,6 +12,31 @@ void main() {
   group('validateValues je Feldart', () {
     const choices = [Choice('a', 'x'), Choice('b', 'y')];
     final cases = <FieldCase>[
+      (
+        name: 'Datum ok',
+        kind: const DateTimeFieldKind(),
+        raw: '2024-02-29T23:59:59',
+        code: null,
+      ),
+      for (final raw in [
+        '2023-02-29T00:00:00',
+        '2023-01-01T24:00:00',
+        '2023-01-01',
+        '2023-01-01T00:00:00Z',
+        'gestern',
+      ])
+        (
+          name: 'Datum $raw',
+          kind: const DateTimeFieldKind(),
+          raw: raw,
+          code: 'error_field_date',
+        ),
+      (
+        name: 'Datum als Zahl',
+        kind: const DateTimeFieldKind(),
+        raw: 3,
+        code: 'error_field_type',
+      ),
       (name: 'Text ok', kind: const TextFieldKind(), raw: 'x', code: null),
       (
         name: 'Text falsch',
@@ -184,6 +209,64 @@ void main() {
           expect(field.id.startsWith('_'), isFalse, reason: tool.id);
           expect(reserved.contains(field.id), isFalse, reason: tool.id);
         }
+      }
+    });
+
+    test('Felder einer Richtung gelten nur dort', () {
+      const fields = [
+        FieldSpec('plain', 'x', TextFieldKind(), mode: 'encode'),
+        FieldSpec('code', 'x', TextFieldKind(), mode: 'decode'),
+      ];
+      String? codeOf(Map<String, Object?> raw) =>
+          switch (validateValues(fields, raw, codec: true)) {
+            Ok() => null,
+            Err(:final error) => '${error.code} ${error.fields['field']}',
+          };
+      expect(codeOf({'plain': 'a'}), isNull);
+      expect(codeOf({'mode': 'decode', 'code': 'a'}), isNull);
+      expect(codeOf({'code': 'a'}), 'error_field_unknown code');
+      expect(codeOf({'mode': 'decode'}), 'error_field_missing code');
+      expect(codeOf({'mode': 'x', 'plain': 'a'}), 'error_field_type mode');
+    });
+
+    test('nur Codec-Tools haben Felder einer Richtung', () {
+      for (final tool in toolDefinitions) {
+        for (final field in tool.body.fields) {
+          expect(
+            field.mode,
+            tool.codec ? anyOf(isNull, 'encode', 'decode') : isNull,
+            reason: '${tool.id}.${field.id}',
+          );
+        }
+      }
+    });
+
+    test('Datum schreiben und wieder lesen, auch vor dem Jahr 0', () {
+      for (final date in [
+        DateTime.utc(-44, 3, 15, 1, 2, 3),
+        DateTime.utc(1),
+        DateTime.utc(12345, 12, 31),
+      ]) {
+        expect(parseDateTime(formatDateTime(date)), date);
+      }
+    });
+
+    test('Zeitzonen: Abstand, Reihenfolge und Text passen zur ID', () {
+      final offsets = [for (final z in timeZones) timeZoneOffset(z.id)];
+      expect([...offsets]..sort(), offsets);
+      expect(offsets.first, const Duration(hours: -12));
+      expect(offsets.last, const Duration(hours: 14));
+      for (final zone in timeZones) {
+        final minutes = timeZoneOffset(zone.id).inMinutes;
+        final digits =
+            '${minutes.abs() ~/ 60}'.padLeft(2, '0') +
+            ':${minutes.abs() % 60}'.padRight(3, '0');
+        expect(
+          englishTexts[zone.labelKey],
+          startsWith(
+            minutes == 0 ? 'UTC (' : 'UTC${minutes < 0 ? '−' : '+'}$digits',
+          ),
+        );
       }
     });
 

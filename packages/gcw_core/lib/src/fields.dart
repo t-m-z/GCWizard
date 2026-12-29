@@ -81,7 +81,8 @@ final class Choice {
 /// `GcwNumberInput`, `FlagFieldKind` → `GcwSwitch`, `ChoiceFieldKind` →
 /// `GcwChoice`, `MultiFieldKind` → Mehrfachauswahl, `CoordinateFieldKind` →
 /// `GcwCoordinateInput`, `UnitFieldKind` → `GcwUnitInput`,
-/// `AlphabetFieldKind` → `GcwAlphabetChoice`, `FileFieldKind` → `GcwFileField`.
+/// `AlphabetFieldKind` → `GcwAlphabetChoice`, `FileFieldKind` → `GcwFileField`,
+/// `DateTimeFieldKind` → `GcwDateTimeInput`.
 sealed class FieldKind {
   const FieldKind();
 }
@@ -143,6 +144,15 @@ final class AlphabetFieldKind extends FieldKind {
   const AlphabetFieldKind();
 }
 
+/// Datum und Uhrzeit im gregorianischen Kalender (`String`, ISO 8601 ohne
+/// Zeitzone: `2023-06-17T20:24:32`, Jahre vor 0 als `-0044`).
+///
+/// Die Zeitzone gehört **nicht** in den Wert, sie ist ein eigenes Feld
+/// (`timeZoneField`). Ein Startwert ist fest, nie „jetzt“ (ARCH-013).
+final class DateTimeFieldKind extends FieldKind {
+  const DateTimeFieldKind();
+}
+
 /// Eine Datei (`FileValue`: Name, Bytes, optional MIME; ADR-0052, TOOL-054).
 ///
 /// Filter wie das HTML-Attribut `accept`: Die Datei ist zulässig, wenn **kein**
@@ -190,7 +200,21 @@ final class FieldSpec {
   /// und im OpenAPI-Schema.
   final Object? defaultValue;
 
-  const FieldSpec(this.id, this.labelKey, this.kind, {this.defaultValue});
+  /// Nur bei Codec-Tools: Das Feld gehört zu genau einer Richtung (`encode`
+  /// oder `decode`), weil beide Richtungen verschiedene Eingaben brauchen.
+  /// `null` = beide.
+  final String? mode;
+
+  const FieldSpec(
+    this.id,
+    this.labelKey,
+    this.kind, {
+    this.defaultValue,
+    this.mode,
+  });
+
+  /// Gehört das Feld zur Richtung [current]?
+  bool activeIn(String? current) => mode == null || mode == current;
 }
 
 /// Reservierte Schlüssel neben den Feld-IDs.
@@ -239,6 +263,10 @@ final class FieldValues {
   List<String> choices(String id) => (_values[id]! as List).cast<String>();
   String unit(String id) => _values[id]! as String;
   String alphabet(String id) => _values[id]! as String;
+
+  /// Datum und Uhrzeit, wie eingegeben. Das Ergebnis trägt `isUtc`, damit keine
+  /// Zeitzone des Geräts mitrechnet; eine gewählte Zone verrechnet das Tool.
+  DateTime dateTime(String id) => _values[id]! as DateTime;
   FileValue file(String id) => _values[id]! as FileValue;
 
   /// Gewähltes Familienmitglied (nur bei `FamilyBody`).
@@ -253,7 +281,11 @@ final class FieldValues {
   /// Kopie der Werte, z. B. für Verlauf und Tabs.
   Map<String, Object?> toMap() => {
     for (final MapEntry(:key, :value) in _values.entries)
-      key: value is CoordinateValue ? value.text : value,
+      key: switch (value) {
+        CoordinateValue() => value.text,
+        DateTime() => formatDateTime(value),
+        _ => value,
+      },
   };
 }
 
@@ -270,8 +302,16 @@ Result<FieldValues> validateValues(
   bool codec = false,
   Catalogs catalogs = const Catalogs(),
 }) {
+  final Object? mode = codec
+      ? raw[modeKey] ?? 'encode'
+      : null; // Standard: encode
+  if (codec && mode != 'encode' && mode != 'decode') {
+    return _error('error_field_type', modeKey);
+  }
   final accepted = {
-    for (final field in fields) field.id,
+    // Ein Feld der anderen Richtung ist hier unbekannt, nicht nur überflüssig.
+    for (final field in fields)
+      if (field.activeIn(mode as String?)) field.id,
     if (members != null) memberKey,
     if (codec) modeKey,
     ...allCoordinateKeys(fields),
@@ -292,14 +332,11 @@ Result<FieldValues> validateValues(
   }
 
   if (codec) {
-    final mode = raw[modeKey] ?? 'encode'; // sichtbarer Standard: encode
-    if (mode != 'encode' && mode != 'decode') {
-      return _error('error_field_type', modeKey);
-    }
     out[modeKey] = mode;
   }
 
   for (final field in fields) {
+    if (!field.activeIn(mode as String?)) continue;
     final value = raw.containsKey(field.id)
         ? raw[field.id]
         : field.defaultValue;
@@ -410,6 +447,10 @@ Result<Object> _check(
       return catalogs.alphabets.any((a) => a.key == value)
           ? Ok(value)
           : _error('error_choice_unknown', id, value: value);
+    case DateTimeFieldKind():
+      if (value is! String) return _error('error_field_type', id);
+      final parsed = parseDateTime(value);
+      return parsed == null ? _error('error_field_date', id) : Ok(parsed);
     case FileFieldKind(:final maxBytes) && final kind:
       // Ein Verweis, der bis hierher unaufgelöst blieb, ist weg (Neustart,
       // Tab geschlossen): eigener, ruhiger Fehler (NAV-037).
@@ -438,9 +479,106 @@ Result<Object> _check(
   }
 }
 
+final _dateTime = RegExp(
+  r'^([+-]?\d{4,6})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)$',
+);
+
+/// Liest `2023-06-17T20:24:32`. `null`, wenn der Text anders aussieht oder es
+/// den Tag oder die Uhrzeit nicht gibt (31. Februar, 25 Uhr): `DateTime` würde
+/// sonst still auf den nächsten gültigen Tag weiterzählen.
+DateTime? parseDateTime(String text) {
+  final match = _dateTime.firstMatch(text.trim());
+  if (match == null) return null;
+  final [year, month, day, hour, minute, second] = [
+    for (var i = 1; i <= 6; i++) int.parse(match[i]!),
+  ];
+  if (year.abs() > 200000) return null; // Grenze von `DateTime`: ±271821
+  final value = DateTime.utc(year, month, day, hour, minute, second);
+  return value.year == year &&
+          value.month == month &&
+          value.day == day &&
+          value.hour == hour &&
+          value.minute == minute &&
+          value.second == second
+      ? value
+      : null;
+}
+
+/// Schreibt Datum und Uhrzeit nach ISO 8601 ohne Zeitzone und ohne Bruchteile.
+String formatDateTime(DateTime value, {String separator = 'T'}) {
+  String two(int n) => '$n'.padLeft(2, '0');
+  final year = '${value.year.abs()}'.padLeft(4, '0');
+  return '${value.year < 0 ? '-' : ''}$year-${two(value.month)}-'
+      '${two(value.day)}$separator${two(value.hour)}:${two(value.minute)}:'
+      '${two(value.second)}';
+}
+
 Err<T> _error<T>(String code, String field, {Object? value}) => Err(
   AppException(
     code,
     fields: {'field': field, if (value != null) 'value': value},
   ),
 );
+
+/// Feld für die Zeitzone, für Tools mit Datum und Uhrzeit. Der Wert ist die ID
+/// eines Eintrags aus [timeZones]. Es sind bewusst nur Abstände zu UTC, keine
+/// Orte: Sommerzeitregeln gehören dem Betriebssystem, und der Kern kennt weder
+/// Ort noch Uhr (RUN-006).
+const timeZoneField = FieldSpec(
+  'zone',
+  'time_zone',
+  ChoiceFieldKind(timeZones),
+  defaultValue: 'utc',
+);
+
+/// Abstand zu UTC in Minuten zu einer ID aus [timeZones]: `utc_m0330` sind
+/// 3 h 30 min westlich, `utc_p0200` 2 h östlich.
+Duration timeZoneOffset(String id) {
+  if (id == 'utc') return Duration.zero;
+  final hours = int.parse(id.substring(5, 7));
+  final minutes = int.parse(id.substring(7, 9));
+  final offset = Duration(hours: hours, minutes: minutes);
+  return id[4] == 'm' ? -offset : offset;
+}
+
+const timeZones = [
+  Choice('utc_m1200', 'time_zone.utc_m1200'),
+  Choice('utc_m1100', 'time_zone.utc_m1100'),
+  Choice('utc_m1000', 'time_zone.utc_m1000'),
+  Choice('utc_m0930', 'time_zone.utc_m0930'),
+  Choice('utc_m0900', 'time_zone.utc_m0900'),
+  Choice('utc_m0800', 'time_zone.utc_m0800'),
+  Choice('utc_m0700', 'time_zone.utc_m0700'),
+  Choice('utc_m0600', 'time_zone.utc_m0600'),
+  Choice('utc_m0500', 'time_zone.utc_m0500'),
+  Choice('utc_m0400', 'time_zone.utc_m0400'),
+  Choice('utc_m0330', 'time_zone.utc_m0330'),
+  Choice('utc_m0300', 'time_zone.utc_m0300'),
+  Choice('utc_m0230', 'time_zone.utc_m0230'),
+  Choice('utc_m0200', 'time_zone.utc_m0200'),
+  Choice('utc_m0100', 'time_zone.utc_m0100'),
+  Choice('utc', 'time_zone.utc'),
+  Choice('utc_p0100', 'time_zone.utc_p0100'),
+  Choice('utc_p0200', 'time_zone.utc_p0200'),
+  Choice('utc_p0300', 'time_zone.utc_p0300'),
+  Choice('utc_p0330', 'time_zone.utc_p0330'),
+  Choice('utc_p0400', 'time_zone.utc_p0400'),
+  Choice('utc_p0430', 'time_zone.utc_p0430'),
+  Choice('utc_p0500', 'time_zone.utc_p0500'),
+  Choice('utc_p0530', 'time_zone.utc_p0530'),
+  Choice('utc_p0545', 'time_zone.utc_p0545'),
+  Choice('utc_p0600', 'time_zone.utc_p0600'),
+  Choice('utc_p0630', 'time_zone.utc_p0630'),
+  Choice('utc_p0700', 'time_zone.utc_p0700'),
+  Choice('utc_p0800', 'time_zone.utc_p0800'),
+  Choice('utc_p0900', 'time_zone.utc_p0900'),
+  Choice('utc_p0930', 'time_zone.utc_p0930'),
+  Choice('utc_p1000', 'time_zone.utc_p1000'),
+  Choice('utc_p1030', 'time_zone.utc_p1030'),
+  Choice('utc_p1100', 'time_zone.utc_p1100'),
+  Choice('utc_p1200', 'time_zone.utc_p1200'),
+  Choice('utc_p1245', 'time_zone.utc_p1245'),
+  Choice('utc_p1300', 'time_zone.utc_p1300'),
+  Choice('utc_p1345', 'time_zone.utc_p1345'),
+  Choice('utc_p1400', 'time_zone.utc_p1400'),
+];

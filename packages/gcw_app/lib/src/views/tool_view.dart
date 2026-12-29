@@ -56,6 +56,8 @@ final class ToolViewController {
           DecimalFieldKind() ||
           CoordinateFieldKind():
         form.textController(id).text = value?.toString() ?? '';
+      case DateTimeFieldKind():
+        form.setDateTime(id, value?.toString() ?? '');
       default:
         form.pick(field, value);
     }

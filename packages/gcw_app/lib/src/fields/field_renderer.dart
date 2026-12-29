@@ -16,6 +16,7 @@
 /// | `UnitFieldKind`       | Dropdown mit Symbol            | `GcwUnitInput`      |
 /// | `AlphabetFieldKind`   | Dropdown                       | `GcwAlphabetChoice` |
 /// | `FileFieldKind`       | `GcwFileField` (Port)          | Dateiauswahl        |
+/// | `DateTimeFieldKind`   | `GcwDateTimeField`             | `GcwDateTimeInput`  |
 ///
 /// Ein Rahmen- oder Theme-Wechsel ändert nur diese Datei und `theme.dart`,
 /// nie einen Tool-Ordner (U1, Szenario 13).
@@ -28,6 +29,7 @@ import '../file_picker_port.dart';
 import '../l10n.dart';
 import '../tool_form.dart';
 import 'coordinate_field.dart';
+import 'date_time_field.dart';
 import 'file_field.dart';
 import 'multi_select_field.dart';
 import '../ui_kit/gcw_choice.dart';
@@ -124,6 +126,12 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
   AlphabetFieldKind() => _dropdown(c, [
     for (final alphabet in alphabets) (alphabet.key, c.text(alphabet.labelKey)),
   ]),
+  DateTimeFieldKind() => GcwDateTimeField(
+    field: c.field,
+    form: c.form,
+    locale: c.locale,
+    errorText: c.errorText,
+  ),
   FileFieldKind() => GcwFileField(
     field: c.field,
     form: c.form,
