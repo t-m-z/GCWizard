@@ -1,0 +1,8 @@
+{
+  "tool.bifid": "Bifid Cipher",
+  "bifid.input": "Text",
+  "bifid.size": "Square",
+  "bifid.size_5": "5x5: letters",
+  "bifid.size_6": "6x6: letters and digits",
+  "bifid.keywords": "felix delastelle polybios polybius square transposition"
+}

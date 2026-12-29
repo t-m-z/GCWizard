@@ -1,0 +1,18 @@
+{
+  "tool.straddlingcheckerboard": "Straddling Checkerboard",
+  "straddlingcheckerboard.input": "Text",
+  "straddlingcheckerboard.key": "Top row, spaces = gaps",
+  "straddlingcheckerboard.digits": "Digits",
+  "straddlingcheckerboard.digits_escape": "/ before each digit (3x10)",
+  "straddlingcheckerboard.digits_row": "In the board (4x10)",
+  "straddlingcheckerboard.alphabet": "Further characters (optional)",
+  "straddlingcheckerboard.order": "Remaining characters",
+  "straddlingcheckerboard.order_az": "A–Z",
+  "straddlingcheckerboard.order_za": "Z–A",
+  "straddlingcheckerboard.columns": "Order of the columns",
+  "straddlingcheckerboard.grid": "Used checkerboard",
+  "error_straddling_key": "The top row needs 8 different characters (for 4x10: 7) from A–Z, period and slash. Spaces mark the gaps.",
+  "error_straddling_columns": "The order of the columns needs every digit from 0 to 9 exactly once.",
+  "error_straddling_character": "“{character}” has no place in the checkerboard.",
+  "straddlingcheckerboard.keywords": "spy checkerboard argenti"
+}

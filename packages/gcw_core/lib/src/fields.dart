@@ -197,6 +197,33 @@ const customLettersField = FieldSpec(
   defaultValue: '',
 );
 
+/// Reihenfolge, in der die Zeichen nach dem Schlüssel ein Buchstabenquadrat
+/// füllen. Das Quadrat dazu steht in `domain/letter_square/letter_square.dart`.
+const squareOrderField = FieldSpec(
+  'order',
+  'square.order',
+  ChoiceFieldKind([
+    Choice('az09', 'square.order_az09'),
+    Choice('za90', 'square.order_za90'),
+    Choice('09az', 'square.order_09az'),
+    Choice('90za', 'square.order_90za'),
+  ]),
+  defaultValue: 'az09',
+);
+
+/// Welcher Buchstabe im Quadrat mit 25 Feldern entfällt.
+const squareMergeField = FieldSpec(
+  'merge',
+  'square.merge',
+  ChoiceFieldKind([
+    Choice('j_i', 'square.merge_j_i'),
+    Choice('c_k', 'square.merge_c_k'),
+    Choice('w_vv', 'square.merge_w_vv'),
+    Choice('no_q', 'square.merge_no_q'),
+  ]),
+  defaultValue: 'j_i',
+);
+
 /// Eine Datei (`FileValue`: Name, Bytes, optional MIME; ADR-0052, TOOL-054).
 ///
 /// Filter wie das HTML-Attribut `accept`: Die Datei ist zulässig, wenn **kein**

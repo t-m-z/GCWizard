@@ -1,0 +1,6 @@
+{
+  "tool.playfair": "Playfair",
+  "playfair.input": "Text",
+  "playfair.key": "Key",
+  "playfair.keywords": "playfair wheatstone square digraph substitution"
+}

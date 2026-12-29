@@ -8,9 +8,9 @@ Erzeugt mit `dart run tool/migration/inventory.dart`, nicht von Hand ändern. Ei
 | --- | --- | ---: | ---: | ---: |
 | A | Symboltabellen | 372 | 372 | - |
 | B | Familien | 352 | 352 | 84 |
-| C | Einzeltools | 260 | 26 | 142 |
+| C | Einzeltools | 260 | 33 | 142 |
 | D | Sonderfälle | 72 | 2 | 24 |
-|  | Summe | 1056 | 752 | - |
+|  | Summe | 1056 | 759 | - |
 
 Nicht migriert, sondern neu gebaut: 118 Auswahlseiten und 8 App-Seiten.
 
