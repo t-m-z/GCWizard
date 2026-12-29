@@ -286,6 +286,8 @@ malbolgeOutput interpretMalbolge(String program, String STDIN, bool strict) {
 }
 
 malbolgeOutput generateMalbolge(String out_s) {
+  _last_A_val = 0;
+
   String malbolgeProgram = '';
   int C = 0; // current size of Malbolge program. respectively the value of the C register in Malbolge
   int i;

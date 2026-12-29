@@ -48,8 +48,30 @@ class BrainfkDerivatives {
         code = insertEveryNthCharacter(code, fixedSize!, '\u0000');
       }
 
-      code = substitution(code, substitutions, caseSensitive: isCaseSensitive);
-      return code.replaceAll(RegExp(r'[^><+\-.,\[\]]'), '');
+      // everything else in the code is a comment, even if it contains Brainf**k instructions
+      var instructions = {
+        for (var entry in substitutions.entries)
+          if (entry.key.isNotEmpty) (isCaseSensitive ? entry.key : entry.key.toUpperCase()): entry.value
+      };
+      if (!isCaseSensitive) code = code.toUpperCase();
+
+      if (_isPrefixFree(instructions.keys)) {
+        // unambiguous when read from left to right
+        return RegExp(instructions.keys.map(RegExp.escape).join('|'))
+            .allMatches(code)
+            .map((match) => instructions[match.group(0)] ?? '')
+            .join();
+      }
+
+      const brainfkInstructions = '><+-.,[]';
+      const firstMark = 0xE000; // private use area
+      var marks = instructions.map((instruction, brainfk) =>
+          MapEntry(instruction, String.fromCharCode(firstMark + brainfkInstructions.indexOf(brainfk))));
+      return substitution(code, marks)
+          .codeUnits
+          .where((mark) => mark >= firstMark && mark < firstMark + brainfkInstructions.length)
+          .map((mark) => brainfkInstructions[mark - firstMark])
+          .join();
     }
   }
 
@@ -70,6 +92,11 @@ class BrainfkDerivatives {
 
     return substitution(brainfk, switchMapKeyValue(substitutions));
   }
+}
+
+bool _isPrefixFree(Iterable<String> instructions) {
+  return instructions.isNotEmpty &&
+      instructions.every((a) => instructions.every((b) => a == b || !b.startsWith(a)));
 }
 
 String _sanitizeRegExpCharacters(String text) {
@@ -135,12 +162,12 @@ final BrainfkDerivatives BRAINFKDERIVATIVE_DETAILEDFK = BrainfkDerivatives(
     outputCommandDelimiter: '\n');
 
 final BrainfkDerivatives BRAINFKDERIVATIVE_GERMAN = BrainfkDerivatives(
-    pointerShiftRightInstruction: 'Links',
-    pointerShiftLeftInstruction: 'Rechts',
+    pointerShiftRightInstruction: 'Rechts',
+    pointerShiftLeftInstruction: 'Links',
     increaseValueInstruction: 'Addition',
     decreaseValueInstruction: 'Subtraktion',
-    outputInstruction: 'Eingabe',
-    inputInstruction: 'Ausgabe',
+    outputInstruction: 'Ausgabe',
+    inputInstruction: 'Eingabe',
     startLoopInstruction: 'Schleifenanfang',
     endLoopInstruction: 'Schleifenende',
     outputCommandDelimiter: '\n');
@@ -240,8 +267,8 @@ final BrainfkDerivatives BRAINFKDERIVATIVE_TERNARY = BrainfkDerivatives(
     pointerShiftLeftInstruction: '00',
     increaseValueInstruction: '11',
     decreaseValueInstruction: '10',
-    outputInstruction: '20',
-    inputInstruction: '21',
+    outputInstruction: '21',
+    inputInstruction: '20',
     startLoopInstruction: '02',
     endLoopInstruction: '12',
     fixedSize: 2);
@@ -378,10 +405,10 @@ final BrainfkDerivatives BRAINFKDERIVATIVE_ZZZ = BrainfkDerivatives(
 final BrainfkDerivatives BRAINFKDERIVATIVE_SCREAMCODE = BrainfkDerivatives(
     pointerShiftRightInstruction: 'AAAH',
     pointerShiftLeftInstruction: 'AAAAGH',
-    increaseValueInstruction: 'F*CK',
+    increaseValueInstruction: 'FUCK',
     decreaseValueInstruction: 'SHIT',
     outputInstruction: '!!!!!!',
-    inputInstruction: 'WHAT?',
+    inputInstruction: 'WHAT?!',
     startLoopInstruction: 'OW',
     endLoopInstruction: 'OWIE',
     outputCommandDelimiter: ' ');
@@ -389,8 +416,8 @@ final BrainfkDerivatives BRAINFKDERIVATIVE_SCREAMCODE = BrainfkDerivatives(
 final BrainfkDerivatives BRAINFKDERIVATIVE_FLUFFLEPUFF = BrainfkDerivatives(
     pointerShiftRightInstruction: 'b',
     pointerShiftLeftInstruction: 't',
-    increaseValueInstruction: 'pf',
-    decreaseValueInstruction: 'bl',
+    increaseValueInstruction: 'bf',
+    decreaseValueInstruction: 'pl',
     outputInstruction: '!',
     inputInstruction: '?',
     startLoopInstruction: '*gasp*',
@@ -417,7 +444,7 @@ final BrainfkDerivatives BRAINFKDERIVATIVE_UWU = BrainfkDerivatives(
     outputInstruction: '@w@',
     inputInstruction: '>w<',
     startLoopInstruction: '~w~',
-    endLoopInstruction: '-w-',
+    endLoopInstruction: '¯w¯',
     outputCommandDelimiter: ' ',
     fixedSize: 3);
 
@@ -557,7 +584,7 @@ Map<BrainfkDerivatives, BrainfckDerivateDropdown> BRAINFK_DERIVATIVES_DETAILED =
   BRAINFKDERIVATIVE_DETAILEDFK: const BrainfckDerivateDropdown(title: 'DetailedF**k', description: "MOVE THE MEMORY POINTER ONE CELL TO THE RIGHT, MOVE THE MEMORY POINTER ONE CELL TO THE LEFT, INCREMENT THE CELL UNDER THE MEMORY POINTER BY ONE, DECREMENT THE CELL UNDER THE MEMORY POINTER BY ONE, REPLACE THE CELL UNDER THE MEMORY POINTER'S VALUE WITH THE ASCII CHARACTER CODE OF USER INPUT, PRINT THE CELL UNDER THE MEMORY POINTER'S VALUE AS AN ASCII CHARACTER, IF THE CELL UNDER THE MEMORY POINTER'S VALUE IS ZERO INSTEAD OF READING THE NEXT COMMAND IN THE PROGRAM JUMP TO THE CORRESPONDING COMMAND EQUIVALENT TO THE ] COMMAND IN BRAINFUCK, IF THE CELL UNDER THE MEMORY POINTER'S VALUE IS NOT ZERO INSTEAD OF READING THE NEXT COMMAND IN THE PROGRAM JUMP TO THE CORRESPONDING COMMAND EQUIVALENT TO THE [ COMMAND IN BRAINFUCK"),
   BRAINFKDERIVATIVE_FLUFFLEPUFF: const BrainfckDerivateDropdown(title: 'Fluffle Puff', description: 'b, t, bf, pl, !, ?, *gasp*, *pomf*'),
   BRAINFKDERIVATIVE_FKBEES: const BrainfckDerivateDropdown(title: 'f**kbeEs', description: 'f, u, c, k, b, e, E, s'),
-  BRAINFKDERIVATIVE_GERMAN: const BrainfckDerivateDropdown(title: 'GERMAN', description: 'LINKS, RECHTS, ADDITION, SUBTRAKTION, EINGABE, AUSGABE, SCHLEIFENANFANG, SCHLEIFENENDE'),
+  BRAINFKDERIVATIVE_GERMAN: const BrainfckDerivateDropdown(title: 'GERMAN', description: 'RECHTS, LINKS, ADDITION, SUBTRAKTION, AUSGABE, EINGABE, SCHLEIFENANFANG, SCHLEIFENENDE'),
   BRAINFKDERIVATIVE_GIBMEROL: const BrainfckDerivateDropdown(title: 'GibMeRol', description: 'G, i, b, M, e, R, o, l'),
   BRAINFKDERIVATIVE_HTPF: const BrainfckDerivateDropdown(title: 'HTPF', description: '>, <, =, /, , #, &, ;'),
   BRAINFKDERIVATIVE_KENNYSPEAK: const BrainfckDerivateDropdown(title: 'Kenny Speak', description: 'mmp, mmm, mpp, pmm, fmm, fpm, mmf, mpf'),

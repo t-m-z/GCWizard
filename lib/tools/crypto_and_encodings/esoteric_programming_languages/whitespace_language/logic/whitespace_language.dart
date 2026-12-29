@@ -355,7 +355,7 @@ class _Stack {
 
   void _duplicate_nth(int n) {
     if (n > _stack.length - 1) {
-      if (!_loading) const FormatException('common_programming_error_infinite_loop');
+      throw const FormatException('common_programming_error_invalid_opcode');
     } else if (n < 0) {
       if (!_loading) throw const FormatException('ERROR: Invalid operation found');
     }
@@ -439,6 +439,9 @@ class _IO {
 
   void _output_num() {
     var num = _stack_pop();
+    if (num == null) {
+      throw const FormatException('common_programming_error_invalid_opcode');
+    }
     _output += num.toString();
     _dbgOutput('output num', num.toString());
   }
@@ -460,21 +463,23 @@ class _IO {
   void _input_num() {
     _input_required = true;
     _input_required_number = true;
+    while (_input.isNotEmpty && _input.first.trim().isEmpty) {
+      _input.removeAt(0);
+    }
     if (_input.isEmpty) throw const FormatException(_inputRequired);
 
     var b = _stack_pop();
-    var index = _input.indexOf('\n');
-    var index1 = _input.indexOf(' ');
-    if ((index1 >= 0) & (index1 < index)) index = index1;
-    if (index < 0) index = _input.length;
-    if (index >= 0) {
-      var a = int.parse(_input_pop(index + 1));
-      if (b == null) {
-        throw const FormatException('common_programming_error_invalid_opcode');
-      }
-
-      _heap.addAll({b: a});
+    if (b == null) {
+      throw const FormatException('common_programming_error_invalid_opcode');
     }
+    var index = _input.indexWhere((character) => character.trim().isEmpty);
+    if (index < 0) index = _input.length;
+    var a = int.tryParse(_input_pop(index + 1).trim());
+    if (a == null) {
+      throw const FormatException('common_invalid_input');
+    }
+
+    _heap.addAll({b: a});
   }
 
   String _input_pop(int length) {
@@ -720,8 +725,14 @@ class _Arithmetic {
     if (a == null || b == null) {
       throw const FormatException('common_programming_error_invalid_opcode');
     }
-    var c = (b / a).floor();
+    var c = (b - _floorMod(b, a)) ~/ a;
     _stack_append(c);
+  }
+
+  /// Remainder with the sign of the divisor
+  int _floorMod(int b, int a) {
+    var remainder = b.remainder(a);
+    return remainder != 0 && remainder.isNegative != a.isNegative ? remainder + a : remainder;
   }
 
   void _mod() {
@@ -737,7 +748,7 @@ class _Arithmetic {
     if (a == null || b == null) {
       throw const FormatException('common_programming_error_invalid_opcode');
     }
-    var c = b % a;
+    var c = _floorMod(b, a);
     _stack_append(c);
   }
 }
@@ -776,7 +787,11 @@ class _Heap {
 
   void _push() {
     var a = _stack_pop();
-    _stack_append(_heap[a] ?? -1);
+    if (a == null) {
+      throw const FormatException('common_programming_error_invalid_opcode');
+    }
+    // addresses never written to contain 0
+    _stack_append(_heap[a] ?? 0);
     _dbgOutput('heap push', _heap[a].toString());
   }
 }

@@ -54,7 +54,7 @@ void main() {
       {'input' : 'Hello World!',      'expectedOutput' : "ioooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooopooooooooooooooooop<ooo*oop<pooop<pop<oooooooooooooooopoop<oooooo*<ooooo*ooop<ooopooooop<*ooooooooop<oo*op<ooopooooooop<*oopoooooooop<v"},
       {'input' : 'Welcome',           'expectedOutput' : "iooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo*oooooop<ooooooo*oop<pooop<ooooo*oooooooooooooop<*ooooooooooooooooooooooooooooooooop<pooop<*ooop<v"},
       {'input' : 'Der Cache liegt bei N 52 27.345 E 013 09.783',  'expectedOutput' : 'iooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo*opooooooooooooop<oooo*oop<oooooooooooooooooooooooooopp<oooooooo*<ooooooooooooooopoooooooooooooooop<oooooooo*p<oooopoooooop<ooo*ooooop<*oooooooooooooooop<*opop<oo*op<ooooooopooop<o*oop<ooo*op<oo*op<oo*ooooopoop<oooo*oooooooooooooop<ooooooooopooooooooooooooop<*ooooooooooop<*pooooop<ooooooooooo*ooop<o*opop<op<oopoooooop<o*opop<oooo*op<ooooo*ooooopp<poooop<o*pooooop<ooooo*pooooooooop<pop<oopooooop<o*oooooooooopop<ooooooooooo*poooop<oooopop<ooopooooop<o*oopop<o*oopooop<oo*poop<oopop<ooo*opop<pop<oooop<*opop<v'},
-      {'input' : 'Mark mag Malbolge', 'expectedOutput' : 'iooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo*oooopooooooop<*op<oooopoooooooooooooooooooooooooooooooooooooooooooooooooooooooop<ooo*op<ooop<oooooooooooooooooop<oo*oop<ooooooopooooop<ooo*pop<oo*oop<oopooooooop<ooo*op<oooo*ooooooop<*ooooooooooooooooooooooop<ooopop<ooopooop<ooo*oooooooooooooooooooooop<v'},
+      {'input' : 'Mark mag Malbolge', 'expectedOutput' : 'ioooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooopooooooop<*op<oooopoooooooooooooooooooooooooooooooooooooooooooooooooooooooop<ooo*op<ooop<oooo*p<ooooooo*p<oopop<oo*oopooooooop<ooo*op<ooooopoooooooooooooooop<ooo*op<oooo*ooooooop<ooooooooooooooooooooo*oop<*oooop<opp<o*oooooooop<v'},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -65,4 +65,15 @@ void main() {
     }
   });
 
+
+  group("malbolge.generator does not depend on previous runs", () {
+    for (var text in ['Hello World!', 'Welcome', '!', 'GC', 'Mark mag Malbolge']) {
+      test('text: $text', () {
+        var _first = generateMalbolge(text).output.join('');
+        generateMalbolge('Hello World!');
+        expect(generateMalbolge(text).output.join(''), _first);
+        expect(interpretMalbolge(_first, '', false).output, [text]);
+      });
+    }
+  });
 }

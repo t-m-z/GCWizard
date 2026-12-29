@@ -293,7 +293,7 @@ BeatnikOutput interpretBeatnik(String scrabbleVersion, String sourcecode, String
       }
       switch (assembler[pc]) {
         case 5: // push n
-          if (pc + 1 < assembler.length - 1) {
+          if (pc + 1 < assembler.length) {
             pc++;
             stack.push(assembler[pc]);
           } else {
