@@ -1,0 +1,10 @@
+{
+  "tool.vanity_singletap": "Vanity singletap",
+  "vanity_singletap.input": "Text",
+  "vanity_singletap.space": "Key for space",
+  "vanity_singletap.space_0": "0",
+  "vanity_singletap.space_1": "1",
+  "vanity_singletap.space_hash": "#",
+  "vanity_singletap.space_asterisk": "*",
+  "vanity_singletap.keywords": "vanity phone keypad mobile keys t9 phoneword 1-800"
+}

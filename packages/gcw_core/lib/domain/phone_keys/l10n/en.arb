@@ -1,0 +1,22 @@
+{
+  "phone_keys.language": "Language",
+  "phone_keys.digits": "Digits",
+  "phone_keys.word": "Word",
+  "phone_keys.value": "Value",
+  "phone_keys.german": "German",
+  "phone_keys.english": "English",
+  "phone_keys.french": "French",
+  "phone_keys.italian": "Italian",
+  "phone_keys.danish": "Danish",
+  "phone_keys.spanish": "Spanish",
+  "phone_keys.dutch": "Dutch",
+  "phone_keys.norwegian": "Norwegian",
+  "phone_keys.polish": "Polish",
+  "phone_keys.portuguese": "Portuguese",
+  "phone_keys.swedish": "Swedish",
+  "phone_keys.russian": "Russian",
+  "phone_keys.volapuk": "Volapük",
+  "phone_keys.esperanto": "Esperanto",
+  "phone_keys.solresol": "Solresol",
+  "phone_keys.latin": "Latin"
+}

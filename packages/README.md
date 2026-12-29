@@ -184,8 +184,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Kalenderumrechnung:** Monatsnamen, Wochentage und Excel-Zahl der alten App waren zum Teil falsch; berichtigt. Im
   Haab-Kalender der Maya heißt der erste Tag eines Monats 0 (0 Pop), die alte App schrieb 5 Uayeb oder 20 Pop.
   Von Thomas (TMZ) am 29.12.2026 gemergt.
-- **Wigwag und Buchstabiertafeln:** Einzelne Codes, Buchstaben und Wörter der alten App waren falsch; berichtigt
-  (Vorschlag von Claude, gilt mit dem Merge).
+- **Wigwag und Buchstabiertafeln:** Einzelne Codes, Buchstaben und Wörter der alten App waren falsch; berichtigt.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Vanity:** Die Tastenziffern der Zahlwörter werden aus den Buchstaben berechnet; 22 waren in der alten App falsch.
+  Einzeltasten lösen Umlaute auf, statt sie wegzulassen (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
