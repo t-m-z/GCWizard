@@ -1,0 +1,13 @@
+{
+  "tool.epoch_time": "Epoch Time",
+  "epoch_time.date": "Date and time",
+  "epoch_time.timestamp": "Time stamp",
+  "epoch_time.excel_1900": "UTC (only in Excel: 1900 was not a leap year)",
+  "epoch_time.keywords": "timestamp epoch calendar date utc",
+  "member.epoch_time_unix_time": "UNIX Time",
+  "epoch_time.unix_time.keywords": "posix seconds 1970",
+  "member.epoch_time_excel_time": "Excel Time",
+  "epoch_time.excel_time.keywords": "microsoft lotus days 1900 serial",
+  "error_epoch_time_unix": "Dates before 1970-01-01 00:00:00 UTC have no UNIX time here.",
+  "error_epoch_time_excel": "Excel has no dates before 1900-01-01 00:00:00."
+}

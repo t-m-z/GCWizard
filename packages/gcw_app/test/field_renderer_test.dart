@@ -23,7 +23,8 @@ void main() {
           values: {if (body is FamilyBody) memberKey: body.members.first.id},
         );
         expect(tester.takeException(), isNull);
-        for (final field in body.fields) {
+        // Felder nur der anderen Richtung sind nicht zu sehen.
+        for (final field in body.fields.where((f) => f.activeIn('encode'))) {
           final key = 'field:${field.id}';
           expect(
             find.byWidgetPredicate(

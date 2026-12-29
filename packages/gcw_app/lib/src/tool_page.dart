@@ -247,12 +247,13 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
   /// Öffnen); Tools ohne Textfeld rechnen mit ihren Standardwerten.
   bool get _canRun =>
       _form.hasInput ||
-      !_definition.body.fields.any(
+      !_form.activeFields.any(
         (f) =>
             f.kind is TextFieldKind ||
             f.kind is IntegerFieldKind ||
             f.kind is DecimalFieldKind ||
             f.kind is CoordinateFieldKind ||
+            f.kind is DateTimeFieldKind ||
             f.kind is FileFieldKind,
       );
 
@@ -551,7 +552,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: GcwMetrics.space12),
                 ],
-                for (final field in _definition.body.fields)
+                for (final field in _form.activeFields)
                   Padding(
                     padding: const EdgeInsets.only(bottom: GcwMetrics.space12),
                     child: buildField(
