@@ -1,0 +1,6 @@
+{
+  "tool.primes_primeindex": "Position of a prime number",
+  "primes_primeindex.number": "Number",
+  "error_primes_not_prime": "This is not a prime number.",
+  "primes_primeindex.keywords": "prime index position"
+}

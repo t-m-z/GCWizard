@@ -1,0 +1,12 @@
+{
+  "tool.kaprekar": "Kaprekar’s routine",
+  "kaprekar.number": "Four-digit number",
+  "kaprekar.steps": "Steps to 6174",
+  "kaprekar.numbers": "Numbers",
+  "kaprekar.calculation": "Calculation",
+  "kaprekar.descending": "Largest",
+  "kaprekar.ascending": "Smallest",
+  "kaprekar.difference": "Difference",
+  "error_kaprekar_same_digits": "At least two digits must be different.",
+  "kaprekar.keywords": "kaprekar constant 6174 digits"
+}

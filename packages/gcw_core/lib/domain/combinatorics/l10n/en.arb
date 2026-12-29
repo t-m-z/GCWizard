@@ -1,0 +1,8 @@
+{
+  "group.combinatorics": "Combinatorics",
+  "combinatorics.input": "Characters",
+  "combinatorics.duplicates": "Show duplicates",
+  "combinatorics.count": "Count",
+  "combinatorics.result": "Result",
+  "error_combinatorics_length": "Please enter 1 to {max} characters."
+}

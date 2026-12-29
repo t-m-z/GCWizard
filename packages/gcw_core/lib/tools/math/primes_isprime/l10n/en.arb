@@ -1,0 +1,8 @@
+{
+  "tool.primes_isprime": "Prime numbers: check a number",
+  "primes_isprime.number": "Number",
+  "primes_isprime.result": "Result",
+  "primes_isprime.prime": "The number is a prime number.",
+  "primes_isprime.not_prime": "The number is not a prime number.",
+  "primes_isprime.keywords": "prime numbers primality test"
+}

@@ -1,0 +1,9 @@
+{
+  "tool.look_and_say": "Look and say",
+  "look_and_say.input": "Text",
+  "look_and_say.count": "Number of steps",
+  "look_and_say.ignore_spaces": "Ignore spaces",
+  "error_look_and_say": "This text does not describe another one. Pairs of a count and a character are expected, for example 3A2B.",
+  "error_look_and_say_length": "The result gets too long. Please use less text or fewer steps.",
+  "look_and_say.keywords": "conway audioactive run length"
+}
