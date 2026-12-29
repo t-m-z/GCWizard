@@ -1,0 +1,8 @@
+{
+  "tool.coords_orthogonalprojection_bearing": "Orthogonal projection (bearing)",
+  "coords_orthogonalprojection_bearing.point": "Point",
+  "coords_orthogonalprojection_bearing.start": "Start of the line",
+  "coords_orthogonalprojection_bearing.bearing": "Bearing of the line (°)",
+  "coords_orthogonalprojection_bearing.foot": "Nearest point on the line",
+  "coords_orthogonalprojection_bearing.keywords": "perpendicular orthogonal distance"
+}

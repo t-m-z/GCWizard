@@ -1,5 +1,10 @@
 {
   "error_coordinate_line": "No coordinate recognised: “{line}”",
   "error_coordinates_balanced": "The points are spread around the earth in a way that there is no center of gravity.",
-  "coordinates.lines": "Coordinates, one per line"
+  "coordinates.lines": "Coordinates, one per line",
+  "error_no_intersection": "No intersection found.",
+  "error_lines_coincide": "Both lines are the same.",
+  "error_circles_identical": "Two circles are the same, they intersect everywhere.",
+  "error_points_equal": "Both points are the same, this is no line.",
+  "intersections.point": "Intersection"
 }

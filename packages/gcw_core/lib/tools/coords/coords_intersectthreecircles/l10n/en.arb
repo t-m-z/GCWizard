@@ -1,0 +1,12 @@
+{
+  "tool.coords_intersectthreecircles": "Intersections of three circles",
+  "coords_intersectthreecircles.a": "First center",
+  "coords_intersectthreecircles.radius_a": "First radius",
+  "coords_intersectthreecircles.b": "Second center",
+  "coords_intersectthreecircles.radius_b": "Second radius",
+  "coords_intersectthreecircles.c": "Third center",
+  "coords_intersectthreecircles.radius_c": "Third radius",
+  "coords_intersectthreecircles.unit": "Unit of length",
+  "coords_intersectthreecircles.deviation": "Deviation",
+  "coords_intersectthreecircles.keywords": "radius distance trilateration"
+}

@@ -1,0 +1,8 @@
+{
+  "tool.coords_intersectfourpoints": "Intersection of four points",
+  "coords_intersectfourpoints.a1": "Start of the first line",
+  "coords_intersectfourpoints.a2": "End of the first line",
+  "coords_intersectfourpoints.b1": "Start of the second line",
+  "coords_intersectfourpoints.b2": "End of the second line",
+  "coords_intersectfourpoints.keywords": "lines cross"
+}

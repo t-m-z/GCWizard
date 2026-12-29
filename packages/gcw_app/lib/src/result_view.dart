@@ -165,11 +165,12 @@ class _GcwResultViewState extends State<GcwResultView> {
       CoordinateOutput(:final coordinate) => [
         _coordinateSection([coordinate], label ?? tr(locale, 'result')),
       ],
-      CoordinateListOutput(:final coordinates) => [
+      CoordinateListOutput(:final coordinates, :final details) => [
         _coordinateSection(
           coordinates,
           label ?? tr(locale, 'result'),
           numbered: true,
+          details: details,
         ),
       ],
       MapOutput(:final scene) => [
@@ -224,6 +225,7 @@ class _GcwResultViewState extends State<GcwResultView> {
     List<Coordinate> coordinates,
     String label, {
     bool numbered = false,
+    ({String labelKey, List<String> values})? details,
   }) {
     final locale = widget.locale;
     final format =
@@ -240,7 +242,16 @@ class _GcwResultViewState extends State<GcwResultView> {
           : null,
       rows: numbered
           ? [
-              for (final (i, text) in texts.indexed) ['${i + 1}', text],
+              for (final (i, text) in texts.indexed)
+                [
+                  '${i + 1}',
+                  // Eine dritte Spalte bräche auf dem Handy die Koordinate um.
+                  if (details == null)
+                    text
+                  else
+                    '$text\n${tr(locale, details.labelKey)}: '
+                        '${details.values[i]}',
+                ],
             ]
           : null,
       copy: texts.map((text) => text.replaceAll('\n', ' ')).join('\n'),

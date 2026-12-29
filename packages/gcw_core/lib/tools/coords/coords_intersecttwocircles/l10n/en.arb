@@ -1,0 +1,9 @@
+{
+  "tool.coords_intersecttwocircles": "Intersections of two circles",
+  "coords_intersecttwocircles.a": "First center",
+  "coords_intersecttwocircles.radius_a": "First radius",
+  "coords_intersecttwocircles.b": "Second center",
+  "coords_intersecttwocircles.radius_b": "Second radius",
+  "coords_intersecttwocircles.unit": "Unit of length",
+  "coords_intersecttwocircles.keywords": "radius distance"
+}

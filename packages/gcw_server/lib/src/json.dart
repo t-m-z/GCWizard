@@ -44,8 +44,9 @@ Map<String, Object?> outputJson(ToolOutput output) => {
     ),
     SceneOutput(:final scenes) => [for (final s in scenes) _sceneJson(s)],
     CoordinateOutput(:final coordinate) => _coordinateJson(coordinate),
-    CoordinateListOutput(:final coordinates) => [
-      for (final c in coordinates) _coordinateJson(c),
+    CoordinateListOutput(:final coordinates, :final details) => [
+      for (final (i, c) in coordinates.indexed)
+        {..._coordinateJson(c), 'detail': ?details?.values[i]},
     ],
     MapOutput(:final scene) => _mapJson(scene),
   },
@@ -231,7 +232,13 @@ Map<String, Object?> outputValueSchema(ToolOutput output) => switch (output) {
   },
   CoordinateListOutput() => {
     'type': 'array',
-    'items': outputValueSchema(const CoordinateOutput(Coordinate(0, 0))),
+    'items': {
+      'type': 'object',
+      'properties': {
+        ..._coordinateProperties,
+        'detail': {'type': 'string'},
+      },
+    },
   },
   MapOutput() => {
     'type': 'object',
