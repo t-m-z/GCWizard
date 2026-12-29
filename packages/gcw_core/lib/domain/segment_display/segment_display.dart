@@ -170,6 +170,17 @@ String _character(List<String> display, SegmentDisplayType type) {
   return display.contains(_dot) ? '$character.' : character;
 }
 
+/// Die Bauart, die beim Lesen von [input] gilt; `…Auto` wird hier entschieden.
+SegmentDisplayType resolveSegmentType(String input, SegmentDisplayType type) {
+  if (!type.isAuto) return type;
+  final labels = _detectLabels(input, type);
+  return _labels.entries.firstWhere((e) => identical(e.value, labels)).key;
+}
+
+/// Grundbeschriftung → Beschriftung von [type], in fester Reihenfolge.
+Map<String, String> segmentLabels(SegmentDisplayType type) =>
+    _toLabel(type.isAuto ? type.base : type);
+
 /// Übersetzt [segments] aus der Grundbeschriftung in die von [type].
 Segments mapToVariant(Segments segments, SegmentDisplayType type) {
   if (type == type.base || type.isAuto) return segments;

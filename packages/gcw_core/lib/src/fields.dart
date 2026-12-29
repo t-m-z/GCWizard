@@ -82,7 +82,8 @@ final class Choice {
 /// `GcwChoice`, `MultiFieldKind` → Mehrfachauswahl, `CoordinateFieldKind` →
 /// `GcwCoordinateInput`, `UnitFieldKind` → `GcwUnitInput`,
 /// `AlphabetFieldKind` → `GcwAlphabetChoice`, `FileFieldKind` → `GcwFileField`,
-/// `DateTimeFieldKind` → `GcwDateTimeInput`, `SeedFieldKind` → `GcwSeedField`.
+/// `DateTimeFieldKind` → `GcwDateTimeInput`, `SeedFieldKind` → `GcwSeedField`,
+/// `DisplayFieldKind` → `GcwDisplayField`.
 sealed class FieldKind {
   const FieldKind();
 }
@@ -155,6 +156,12 @@ final class AlphabetFieldKind extends FieldKind {
 final class DateTimeFieldKind extends FieldKind {
   final bool time;
   const DateTimeFieldKind({this.time = true});
+}
+
+/// Zeichen aus Segmenten zum Antippen (`String`). Schreibweise und Zeichnung
+/// stehen in `display_input.dart`; das Tool liefert sie über `HasDisplayInput`.
+final class DisplayFieldKind extends FieldKind {
+  const DisplayFieldKind();
 }
 
 /// Größte Startzahl: 32 Bit, auf jeder Plattform genau.
@@ -515,7 +522,7 @@ Result<Object> _check(
   switch (field.kind) {
     case CoordinateFieldKind():
       throw StateError('geprüft in _checkCoordinate');
-    case TextFieldKind():
+    case TextFieldKind() || DisplayFieldKind():
       return value is String ? Ok(value) : _error('error_field_type', id);
     case IntegerFieldKind(:final min, :final max):
       if (value is! num) return _error('error_field_type', id);

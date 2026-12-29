@@ -5,6 +5,7 @@
 // Flutter-Update, das ein zentrales Widget bricht, fällt hier auf.
 // Teil 2 zeigt je Tool einen fachlichen UI-Test (Szenario 12).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gcw_app/src/ui_kit/gcw_painter.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/all_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -159,6 +160,43 @@ void main() {
       expect(tester.widget<TextField>(latDeg).controller!.text, '50');
       await run(tester);
       expect(find.text("N 50° 01.234'\nE 008° 12.345'"), findsOneWidget);
+    });
+
+    testWidgets('Klappentelegraf: Zeichen antippen, weiter, löschen', (
+      tester,
+    ) async {
+      await pumpTool(tester, 'telegraph_murray', values: {'mode': 'decode'});
+      final field = find.byKey(const ValueKey('field:segments'));
+      String text() => tester
+          .widget<EditableText>(
+            find.descendant(of: field, matching: find.byType(EditableText)),
+          )
+          .controller
+          .text;
+      Future<void> tapShutter(double x, double y) async {
+        final box = tester.getRect(find.byType(GcwPainter).first);
+        // Entwurfsmaße der Zeichnung: 80 x 90.
+        await tester.tapAt(
+          box.topLeft + Offset(x / 80 * box.width, y / 90 * box.height),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await tapShutter(20, 15);
+      expect(text(), '1');
+      await tester.tap(find.byKey(const ValueKey('display.next')));
+      await tester.pumpAndSettle();
+      await tapShutter(60, 75);
+      await tapShutter(20, 45);
+      expect(text(), '1 36');
+      await run(tester);
+      expect(find.byKey(const ValueKey('result')), findsWidgets);
+      await tester.tap(find.byKey(const ValueKey('display.remove')));
+      await tester.pumpAndSettle();
+      expect(text(), '1 ');
+      await tester.tap(find.byKey(const ValueKey('display.clear')));
+      await tester.pumpAndSettle();
+      expect(text(), '');
     });
 
     testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
