@@ -76,6 +76,16 @@ final class AppException implements Exception {
 /// beide Fälle behandeln, sonst kompiliert der Code nicht.
 sealed class Result<T> {
   const Result();
+
+  /// Rechnet mit dem Wert weiter; ein Fehler bleibt derselbe Fehler.
+  Result<R> map<R>(R Function(T value) convert) =>
+      flatMap((value) => Ok(convert(value)));
+
+  /// Wie [map], wenn auch der nächste Schritt fehlschlagen kann.
+  Result<R> flatMap<R>(Result<R> Function(T value) next) => switch (this) {
+    Ok(:final value) => next(value),
+    Err(:final error) => Err(error),
+  };
 }
 
 /// Erfolg mit Wert.

@@ -167,6 +167,36 @@ final class SeedFieldKind extends FieldKind {
 /// Das übliche Feld dazu, gleich in allen Tools mit Zufall.
 const seedField = FieldSpec('seed', 'seed.label', SeedFieldKind());
 
+/// Auswahl eines Alphabets zum Verschieben von Buchstaben. Die Buchstaben dazu
+/// stehen in `domain/alphabets/letters.dart`; `custom` steht für
+/// [customLettersField].
+const lettersField = FieldSpec(
+  'alphabet',
+  'letters.alphabet',
+  ChoiceFieldKind([
+    Choice('az', 'letters.alphabet_az'),
+    Choice('de', 'letters.alphabet_de'),
+    Choice('da', 'letters.alphabet_da'),
+    Choice('en', 'letters.alphabet_en'),
+    Choice('fr', 'letters.alphabet_fr'),
+    Choice('pl', 'letters.alphabet_pl'),
+    Choice('es', 'letters.alphabet_es'),
+    Choice('el', 'letters.alphabet_el'),
+    Choice('el_accents', 'letters.alphabet_el_accents'),
+    Choice('ru', 'letters.alphabet_ru'),
+    Choice('custom', 'letters.alphabet_custom'),
+  ]),
+  defaultValue: 'az',
+);
+
+/// Eigenes Alphabet, steht im Formular direkt unter [lettersField].
+const customLettersField = FieldSpec(
+  'custom_alphabet',
+  'letters.custom_alphabet',
+  TextFieldKind(),
+  defaultValue: '',
+);
+
 /// Eine Datei (`FileValue`: Name, Bytes, optional MIME; ADR-0052, TOOL-054).
 ///
 /// Filter wie das HTML-Attribut `accept`: Die Datei ist zulässig, wenn **kein**

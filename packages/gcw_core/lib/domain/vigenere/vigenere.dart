@@ -7,7 +7,10 @@
 /// große Zahlen im Schlüssel sind erlaubt.
 library;
 
+import '../../src/result.dart';
 import '../text/text.dart';
+
+const latinLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 /// Was geschieht, wenn der Schlüssel kürzer als der Text ist?
 enum VigenereVariant {
@@ -16,6 +19,9 @@ enum VigenereVariant {
 
   /// Wie [repeat], aber auch Leer- und Satzzeichen verbrauchen den Schlüssel.
   repeatAll,
+
+  /// Der Schlüssel gilt einmal, der Rest des Textes bleibt, wie er ist.
+  once,
 
   /// Der Klartext setzt den Schlüssel fort.
   autokey,
@@ -45,8 +51,8 @@ List<int> vigenereShifts(String key, String letters, {int firstValue = 0}) {
 String vigenere(
   String input,
   List<int> shifts, {
-  required String letters,
-  required VigenereVariant variant,
+  String letters = latinLetters,
+  VigenereVariant variant = VigenereVariant.repeat,
   int firstValue = 0,
   bool decrypt = false,
 }) {
@@ -63,7 +69,11 @@ String vigenere(
       if (variant == VigenereVariant.repeatAll) used++;
       continue;
     }
-    final shift = stream[autokey ? used : used % stream.length];
+    final shift = switch (variant) {
+      VigenereVariant.autokey => stream[used],
+      VigenereVariant.once => used < stream.length ? stream[used] : 0,
+      _ => stream[used % stream.length],
+    };
     used++;
     final target = (position + (decrypt ? -shift : shift)) % letters.length;
     if (autokey) {
@@ -73,4 +83,34 @@ String vigenere(
     buffer.write(isUpperCase(char) ? letter : letter.toLowerCase());
   }
   return '$buffer';
+}
+
+/// [vigenere] mit einem Schlüssel, wie ihn jemand eintippt. Ein leerer lässt
+/// den Text, wie er ist; ohne Buchstaben und Zahlen ist er ein Fehler im Feld
+/// `key`.
+Result<String> vigenereText(
+  String input,
+  String key, {
+  String letters = latinLetters,
+  VigenereVariant variant = VigenereVariant.repeat,
+  int firstValue = 0,
+  bool decrypt = false,
+}) {
+  if (key.trim().isEmpty) return Ok(input);
+  final shifts = vigenereShifts(key, letters, firstValue: firstValue);
+  if (shifts.isEmpty) {
+    return const Err(
+      AppException('error_vigenere_key', fields: {'field': 'key'}),
+    );
+  }
+  return Ok(
+    vigenere(
+      input,
+      shifts,
+      letters: letters,
+      variant: variant,
+      firstValue: firstValue,
+      decrypt: decrypt,
+    ),
+  );
 }

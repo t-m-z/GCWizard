@@ -8,7 +8,6 @@ typedef VigenereModel = ({
   String key,
   VigenereVariant variant,
   int firstValue,
-
-  /// Großbuchstaben des Alphabets, jeder einmal; leer, wenn das eigene fehlt.
-  String letters,
+  String alphabet,
+  String customAlphabet,
 });

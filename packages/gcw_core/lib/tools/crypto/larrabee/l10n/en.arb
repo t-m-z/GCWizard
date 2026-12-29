@@ -1,0 +1,6 @@
+{
+  "tool.larrabee": "Larrabee Cipher",
+  "larrabee.input": "Text",
+  "larrabee.key": "Key",
+  "larrabee.keywords": "larrabee telegraph vigenere rotation shift digits"
+}

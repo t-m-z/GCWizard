@@ -2,7 +2,7 @@
 import 'package:gcw_core/domain/text/text.dart';
 import 'package:gcw_core/domain/vigenere/vigenere.dart';
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/crypto/vigenere/alphabets.dart';
+import 'package:gcw_core/domain/alphabets/letters.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
@@ -151,7 +151,7 @@ Future<String> _run(Map<String, Object?> values) async =>
 void main() {
   for (final (plain, key, variant, first, alphabet, cipher) in _cases) {
     test('$plain, $key, ${variant.name}, $first, $alphabet', () {
-      final letters = toUpperCaseWithSZ(alphabet ?? vigenereAlphabets['az']!);
+      final letters = toUpperCaseWithSZ(alphabet ?? letterAlphabets['az']!);
       String run(String input, {required bool decrypt}) => _crypt(
         input,
         key,
@@ -181,7 +181,7 @@ void main() {
   });
 
   test('jedes Alphabet: Buchstaben einmalig, hin und zurück gleich', () {
-    for (final MapEntry(key: id, value: letters) in vigenereAlphabets.entries) {
+    for (final MapEntry(key: id, value: letters) in letterAlphabets.entries) {
       expect(letters.split('').toSet(), hasLength(letters.length), reason: id);
       expect(toUpperCaseWithSZ(letters), letters, reason: id);
       final text = '$letters 123 ${letters.toLowerCase()}';

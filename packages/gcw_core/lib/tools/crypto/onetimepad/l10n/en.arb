@@ -1,0 +1,7 @@
+{
+  "tool.onetimepad": "One-Time Pad",
+  "onetimepad.input": "Text",
+  "onetimepad.key": "Key (as long as the text)",
+  "onetimepad.first_value": "Value of the first letter (A)",
+  "onetimepad.keywords": "otp numbers vigenere"
+}

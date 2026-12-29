@@ -1,0 +1,5 @@
+{
+  "tool.rotation_rot123": "ROT-123",
+  "rotation_rot123.input": "Text",
+  "rotation_rot123.keywords": "rot123 rotx rotn rotation rotate shift"
+}
