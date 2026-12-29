@@ -1,0 +1,5 @@
+{
+  "tool.numeralwords_identify_languages": "Numeral words: find the language",
+  "numeralwords_identify_languages.input": "Text",
+  "numeralwords_identify_languages.keywords": "numerals numbers languages foreign"
+}

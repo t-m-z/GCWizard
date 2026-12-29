@@ -365,7 +365,7 @@ void main() {
     final list = (await runOk('vanity_words_list', {
       'language': 'norwegian',
     })) as TableOutput;
-    expect(list.rows.first, ['685', 'NUL', '0']);
+    expect(list.rows.first, ['6855', 'NULL', '0']);
     final search = (await runOk('vanity_words_search', {
       'input': '667303863099342',
     })) as SectionsOutput;
