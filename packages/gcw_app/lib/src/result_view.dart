@@ -15,6 +15,7 @@ import 'services.dart' show FileSaver;
 import 'ui_kit/gcw_coordinate_format_choice.dart';
 import 'ui_kit/gcw_painter.dart';
 import 'ui_kit/gcw_result.dart';
+import 'ui_kit/gcw_table.dart';
 
 /// Kurze Textform einer Tool-Ausgabe für Verlaufszeile und Vorschau
 /// (`display`; bei Abschnitten der erste). Kopiert wird `copy`, nicht dies.
@@ -129,11 +130,11 @@ class _GcwResultViewState extends State<GcwResultView> {
         for (final s in sections)
           ..._sections(s.output, tr(locale, s.labelKey)),
       ],
-      TableOutput(:final columnKeys, :final rows) => [
+      TableOutput(:final columnKeys) => [
         GcwResultSection(
           label: label ?? tr(locale, 'result'),
           columns: [for (final key in columnKeys) tr(locale, key)],
-          rows: rows,
+          rows: _translatedRows(output),
         ),
       ],
       // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf
@@ -190,6 +191,24 @@ class _GcwResultViewState extends State<GcwResultView> {
         ),
       ],
     };
+  }
+
+  /// Zellen mit Textschlüsseln übersetzt und nach der ersten solchen Spalte
+  /// sortiert.
+  List<List<String>> _translatedRows(TableOutput table) {
+    final translated = table.translatedColumns;
+    if (translated.isEmpty) return table.rows;
+    return sortRows(
+      [
+        for (final row in table.rows)
+          [
+            for (final (i, cell) in row.indexed)
+              translated.contains(i) ? tr(widget.locale, cell) : cell,
+          ],
+      ],
+      translated.first,
+      GcwSortDirection.ascending,
+    );
   }
 
   /// Koordinate im gewählten Format, darunter die Formatwahl. Kopiert wird sie

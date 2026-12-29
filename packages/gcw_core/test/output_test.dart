@@ -57,6 +57,19 @@ void main() {
       expect(table.copy, 'col_a\tcol_b\n1\tx\n2\ty');
     });
 
+    test('Textschlüssel in Zellen stehen nicht in display', () {
+      final table = TableOutput(
+        ['col_a', 'col_b', 'col_c'],
+        [
+          ['key_x', '1', 'x'],
+          ['key_y', '2', ''],
+        ],
+        translatedColumns: const {0},
+      );
+      expect(table.copy, 'col_a\tcol_b\tcol_c\nkey_x\t1\tx\nkey_y\t2\t');
+      expect(table.display, '1 x, 2');
+    });
+
     test('display = copy (exakte Zellen, kein Sonderformat)', () {
       expect(table.display, table.copy);
     });

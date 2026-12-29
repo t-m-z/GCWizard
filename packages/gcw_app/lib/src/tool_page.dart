@@ -449,7 +449,11 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         padding: const EdgeInsets.only(
                           bottom: GcwMetrics.space24,
                         ),
-                        child: wide
+                        // Eine Liste zum Nachschlagen hat keine Eingabe und
+                        // bekommt die ganze Breite.
+                        child: body.fields.isEmpty && !_definition.codec
+                            ? result
+                            : wide
                             ? Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
