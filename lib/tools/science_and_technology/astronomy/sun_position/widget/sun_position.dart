@@ -61,7 +61,7 @@ class _SunPositionState extends State<SunPosition> {
     var outputsSun = [
       [i18n(context, 'astronomy_position_azimuth'), format.format(sunPosition.azimuthDeg) + '°'],
       [i18n(context, 'astronomy_position_altitude'), format.format(sunPosition.altitudeDeg) + '°'],
-      [i18n(context, 'astronomy_position_diameter'), format.format(sunPosition.apparentDiameterDeg) + '\''],
+      [i18n(context, 'astronomy_position_diameter'), format.format(sunPosition.apparentDiameterDeg * 60) + '\''],
       [i18n(context, 'astronomy_position_eclipticlongitude'), format.format(sunPosition.eclipticLongitudeDeg) + '°'],
       [i18n(context, 'astronomy_position_rightascension'), formatHoursToHHmmss(sunPosition.rightAscensionDeg)],
       [i18n(context, 'astronomy_position_declination'), format.format(sunPosition.declinationDeg) + '°'],

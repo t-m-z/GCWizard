@@ -65,7 +65,7 @@ class _MoonPositionState extends State<MoonPosition> {
       [i18n(context, 'astronomy_position_eclipticlatitude'), format.format(moonPosition.eclipticLatitudeDeg) + '°'],
       [i18n(context, 'astronomy_position_rightascension'), formatHoursToHHmmss(moonPosition.rightAscensionDeg)],
       [i18n(context, 'astronomy_position_declination'), format.format(moonPosition.declinationDeg) + '°'],
-      [i18n(context, 'astronomy_position_diameter'), format.format(moonPosition.apparentDiameterDeg) + '\''],
+      [i18n(context, 'astronomy_position_diameter'), format.format(moonPosition.apparentDiameterDeg * 60) + '\''],
       [i18n(context, 'astronomy_position_distancetoearthcenter'), format.format(moonPosition.distanceCenterToEarthCenterKm) + ' km'],
       [i18n(context, 'astronomy_position_distancetoobserver'), format.format(moonPosition.distanceCenterToObserverKm) + ' km'],
       [i18n(context, 'astronomy_position_distancesurfacetoobserver'), format.format(moonPosition.distanceSurfaceToObserverKm) + ' km'],

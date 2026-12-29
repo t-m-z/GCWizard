@@ -27,39 +27,22 @@ class TwilightsUTC {
     var observer = _Observer(coord.latitude, coord.longitude, 0.0);
     var time = _Time._fromMillisecondsSince1970(utcDate.millisecondsSinceEpoch);
 
-    _Time? searchSunAltitude(_Direction direction, double altitude, [bool searchBackwards = false]) {
-      return _searchAltitude(_Body.Sun, observer, direction, time,  366 * (searchBackwards ? -1 : 1), altitude);
+    // Twilights belong to the nights before and after the sun's culmination at this day.
+    // They stay null, if the sun doesn't reach the altitude in these nights.
+    var noon = _searchHourAngle(_Body.Sun, observer, 0.0, time).time;
+
+    DateTime? searchSunAltitude(_Direction direction, double altitude) {
+      var start = direction == _Direction.Rise ? noon._addDays(-0.5) : noon;
+      var result = _searchAltitude(_Body.Sun, observer, direction, start, 0.5, altitude);
+      return result == null ? null : _timeToDateTime(result);
     }
 
-    var _astronomicalMorning = searchSunAltitude(_Direction.Rise, -18.0);
-    if (_astronomicalMorning != null) {
-      astronomicalMorning = _timeToDateTime(_astronomicalMorning);
-    }
-
-    var _nauticalMorning = searchSunAltitude(_Direction.Rise, -12.0);
-    if (_nauticalMorning != null) {
-      nauticalMorning = _timeToDateTime(_nauticalMorning);
-    }
-
-    var _civilMorning = searchSunAltitude(_Direction.Rise, -6.0);
-    if (_civilMorning != null) {
-      civilMorning = _timeToDateTime(_civilMorning);
-    }
-
-    var _civilEvening = searchSunAltitude(_Direction.Set, -6.0);
-    if (_civilEvening != null) {
-      civilEvening = _timeToDateTime(_civilEvening);
-    }
-
-    var _nauticalEvening = searchSunAltitude(_Direction.Set, -12.0);
-    if (_nauticalEvening != null) {
-      nauticalEvening = _timeToDateTime(_nauticalEvening);
-    }
-
-    var _astronomicalEvening = searchSunAltitude(_Direction.Set, -18.0);
-    if (_astronomicalEvening != null) {
-      astronomicalEvening = _timeToDateTime(_astronomicalEvening);
-    }
+    astronomicalMorning = searchSunAltitude(_Direction.Rise, -18.0);
+    nauticalMorning = searchSunAltitude(_Direction.Rise, -12.0);
+    civilMorning = searchSunAltitude(_Direction.Rise, -6.0);
+    civilEvening = searchSunAltitude(_Direction.Set, -6.0);
+    nauticalEvening = searchSunAltitude(_Direction.Set, -12.0);
+    astronomicalEvening = searchSunAltitude(_Direction.Set, -18.0);
   }
 }
 
@@ -89,6 +72,10 @@ class SeasonsUTC {
 
     var _perihelion = _searchPlanetApsis(_Body.Earth, _Time.fromCalendar(year, 1, 1, 0, 0, 0));
     var _aphelion = _nextPlanetApsis(_Body.Earth, _perihelion);
+    // In former centuries the perihelion was in December, so the aphelion comes first
+    if (_perihelion.kind == _ApsisKind.Apocenter) {
+      (_perihelion, _aphelion) = (_aphelion, _perihelion);
+    }
 
     perihelion = PlanetApsis(
       _timeToDateTime(_perihelion.time),
@@ -269,20 +256,21 @@ RiseSetUTC _riseSetUTC(LatLng coord, DateTime utcDate, _Body body) {
   var observer = _Observer(coord.latitude, coord.longitude, 0.0);
   var time = _Time._fromMillisecondsSince1970(utcDate.subtract(Duration(days: 2)).millisecondsSinceEpoch);
 
-  var limitDays = time._addDays(5);
-  var limitDaysReached = false;
-  var _rise = time;
-  while (!limitDaysReached) {
-    var rise = _searchRiseSet(body, observer, _Direction.Rise, _rise, 5)!;
-    limitDaysReached = rise.compareTo(limitDays) >= 0;
-    rises.add(rise);
-    _rise = rise._addDays(1 / 60 / 24); // add a minute
+  // Near the poles sun and moon may not rise or set for many days
+  List<_Time> searchAll(_Time? Function(_Time) next) {
+    var result = <_Time>[];
+    var limit = time._addDays(5);
+    var event = next(time);
+    while (event != null && event.compareTo(limit) < 0) {
+      result.add(event);
+      event = next(event._addDays(1 / 60 / 24)); // add a minute
+    }
+    return result;
   }
 
-  for (_Time rise in rises) {
-    sets.add(_searchRiseSet(body, observer, _Direction.Set, rise, 5)!);
-    culminations.add(_searchHourAngle(body, observer, 0.0, rise).time);
-  }
+  rises = searchAll((start) => _searchRiseSet(body, observer, _Direction.Rise, start, 5));
+  sets = searchAll((start) => _searchRiseSet(body, observer, _Direction.Set, start, 5));
+  culminations = searchAll((start) => _searchHourAngle(body, observer, 0.0, start).time);
 
   return RiseSetUTC(
     rises.map((_Time rise) => _timeToDateTime(rise)).toList(),
@@ -332,7 +320,7 @@ class AstroTime {
     julianDateDublin = julianDateUT - 2415020;
     julianDateCNES = julianDateUT - 2433282.5;
     julianDateCCSDS = julianDateUT - 2436204.5;
-    julianDateJD2000 = julianDateUT - 2451545.5;
+    julianDateJD2000 = julianDateUT - 2451545.0;
     julianDateModifiedJD2000 = julianDateUT - 2451544.5;
 
     julianCenturies = time._julianCenturies();
