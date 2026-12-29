@@ -113,9 +113,9 @@ class _EllipsoidTriangleNapoleonPointsState extends State<EllipsoidTriangleNapol
     }
 
     var _specialPoints = calculateEllipsoidTriangleNapoleonPoints(triangle, defaultEllipsoid);
-    var specialPoint = _specialPoints.last;
+    var specialPoint = _specialPoints.first;
     if (_currentNapoleonPoint == GCWSwitchPosition.right) {
-      specialPoint = _specialPoints.first;
+      specialPoint = _specialPoints.last;
     }
 
     _currentOutput = ellipsoidTriangleSpecialPointOutput(context, _currentOutputFormat, triangle, specialPoint);
