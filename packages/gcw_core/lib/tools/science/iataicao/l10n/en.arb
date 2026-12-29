@@ -1,0 +1,14 @@
+{
+  "tool.iataicao": "IATA/ICAO codes (airports)",
+  "iataicao.search": "Code, name or place",
+  "iataicao.by": "Search",
+  "iataicao.codes": "IATA / ICAO",
+  "iataicao.airport": "Airport",
+  "iataicao.keywords": "airport airfield aviation airplane",
+  "error_iataicao_short": "Please enter at least two characters.",
+  "error_iataicao_nothing": "No matching airport found.",
+  "error_iataicao_asset": "The list of airports could not be loaded.",
+  "iataicao.by_all": "everywhere",
+  "iataicao.by_code": "Code starts with",
+  "iataicao.by_name": "Name or place contains"
+}

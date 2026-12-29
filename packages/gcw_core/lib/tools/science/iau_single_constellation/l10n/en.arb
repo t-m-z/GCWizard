@@ -1,0 +1,9 @@
+{
+  "tool.iau_single_constellation": "Constellations: chart and data",
+  "iau_single_constellation.chart": "Chart",
+  "iau_single_constellation.data": "Data",
+  "iau_single_constellation.property": "Property",
+  "iau_single_constellation.text": "Value",
+  "iau_single_constellation.keywords": "astronomy stars sky star chart iau",
+  "error_constellation_asset": "The star charts could not be loaded."
+}

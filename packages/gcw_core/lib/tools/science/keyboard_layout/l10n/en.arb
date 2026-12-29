@@ -1,0 +1,22 @@
+{
+  "tool.keyboard_layout": "Keyboard layouts",
+  "keyboard_layout.input": "Text",
+  "keyboard_layout.from": "Typed on",
+  "keyboard_layout.to": "Meant for",
+  "keyboard_layout.converted": "Converted",
+  "keyboard_layout.missing": "No equivalent, left out",
+  "keyboard_layout.keywords": "keys layout qwertz qwerty azerty dvorak colemak neo bepo",
+  "keyboard_layout.layout_qwerty_us_int": "QWERTY (US, int.)",
+  "keyboard_layout.layout_qwertz_t1": "QWERTZ T1 (German)",
+  "keyboard_layout.layout_fra_azerty": "NF Z71-300 AZERTY (French)",
+  "keyboard_layout.layout_dvorak": "DVORAK",
+  "keyboard_layout.layout_dvorak_i1": "DVORAK type I 1 (German)",
+  "keyboard_layout.layout_dvorak_i2": "DVORAK type I 2 (German)",
+  "keyboard_layout.layout_dvorak_i3": "DVORAK type I 3 (German)",
+  "keyboard_layout.layout_dvorak_ii": "DVORAK type II (German)",
+  "keyboard_layout.layout_ristome": "RISTOME (German)",
+  "keyboard_layout.layout_neo": "NEO (German)",
+  "keyboard_layout.layout_bone": "BONE (German)",
+  "keyboard_layout.layout_colemak": "COLEMAK",
+  "keyboard_layout.layout_fra_bepo": "NF Z71-300 BÉPO (French)"
+}

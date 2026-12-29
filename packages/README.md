@@ -236,10 +236,19 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Name; die alte App zeigte dort RAL-Namen und RAL-Nummern anderer Farben (von Thomas (TMZ) am 29.12.2026 gemergt).
 - **UIC-Wagennummern:** Maßgeblich sind die Tabellen der Europäischen Eisenbahnagentur und der OTIF. Danach sind mehrere
   Angaben der alten App berichtigt (Heizung, Spurwechsel, druckdichte Wagen, Schlafwagen, Kennbuchstaben mm und ii,
-  Länderkürzel). Nicht vergebene Codes heißen „nicht vergeben“ (Vorschlag von Claude, gilt mit dem Merge).
+  Länderkürzel). Nicht vergebene Codes heißen „nicht vergeben“ (von Thomas (TMZ) am 29.12.2026 gemergt).
+- **Tastaturen:** Maßgeblich sind die Tabellen von X.Org (xkeyboard-config). Danach sind mehrere Tasten der alten App
+  berichtigt, vor allem die Ziffernreihe von Dvorak, die um eine Taste verschoben war. Zeichen, die es auf einer der beiden
+  Tastaturen nicht gibt, werden genannt statt still ausgelassen (Vorschlag von Claude, gilt mit dem Merge).
+- **Sternbilder:** Die Breitengrade, von denen aus ein Sternbild ganz zu sehen ist, sind aus den Grenzen der IAU gerechnet.
+  Die Liste der alten App wich bei mehreren stark ab, etwa bei der Giraffe um 33 Grad (Vorschlag von Claude, gilt mit dem
+  Merge).
 
 Noch zu prüfen:
 
+- **Tastaturen Dvorak Typ I und Ristome:** Für beide fehlt eine Quelle mit allen Tasten. Bei Typ I ist die unterste Reihe
+  gegenüber der alten App um eine Taste nach rechts gerückt, weil j bis z nur so wie bei Dvorak und Typ II liegen, und auf
+  der Taste neben der Eingabetaste stehen bei den Varianten 2 und 3 wie bei Variante 1 „-“ und „_“.
 - **UIC-Reisezugwagen:** Bei den Gattungen 17, 28 und 38 nennt die alte App höchstens 7 oder 8 Abteile, die Tabelle der
   Europäischen Eisenbahnagentur mindestens. Einen Lesefehler beim Auslesen der PDF kann ich nicht ausschließen.
 - **Wheatstone-Cooke-Telegraph, zwei Nadeln:** C und D sind vielleicht vertauscht. In der Symboltabelle
