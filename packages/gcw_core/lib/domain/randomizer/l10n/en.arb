@@ -1,0 +1,7 @@
+{
+  "randomizer.count": "Count",
+  "randomizer.repeat": "Repeat Values",
+  "randomizer.result": "Result",
+  "randomizer.result_all": "Result (not enough distinct values for the chosen count)",
+  "randomizer.keywords": "random randomizer generator randomnumbers"
+}

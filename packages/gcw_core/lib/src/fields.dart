@@ -82,7 +82,7 @@ final class Choice {
 /// `GcwChoice`, `MultiFieldKind` → Mehrfachauswahl, `CoordinateFieldKind` →
 /// `GcwCoordinateInput`, `UnitFieldKind` → `GcwUnitInput`,
 /// `AlphabetFieldKind` → `GcwAlphabetChoice`, `FileFieldKind` → `GcwFileField`,
-/// `DateTimeFieldKind` → `GcwDateTimeInput`.
+/// `DateTimeFieldKind` → `GcwDateTimeInput`, `SeedFieldKind` → `GcwSeedField`.
 sealed class FieldKind {
   const FieldKind();
 }
@@ -152,6 +152,20 @@ final class AlphabetFieldKind extends FieldKind {
 final class DateTimeFieldKind extends FieldKind {
   const DateTimeFieldKind();
 }
+
+/// Größte Startzahl: 32 Bit, auf jeder Plattform genau.
+const int maxSeed = 0xFFFFFFFF;
+
+/// Startzahl für Zufallswerte (`int`, 0 bis [maxSeed]). Ein Lauf kennt keinen
+/// Zufall (RUN-006): Gleiche Startzahl, gleiches Ergebnis. Eine neue wählt die
+/// App auf Knopfdruck; darum gibt es keinen Startwert. Für Passwörter ist sie
+/// zu klein.
+final class SeedFieldKind extends FieldKind {
+  const SeedFieldKind();
+}
+
+/// Das übliche Feld dazu, gleich in allen Tools mit Zufall.
+const seedField = FieldSpec('seed', 'seed.label', SeedFieldKind());
 
 /// Eine Datei (`FileValue`: Name, Bytes, optional MIME; ADR-0052, TOOL-054).
 ///
@@ -412,6 +426,12 @@ Result<Object> _check(
         return _error('error_field_range', id);
       }
       return Ok(value);
+    case SeedFieldKind():
+      if (value is! num) return _error('error_field_type', id);
+      if (value is! int) return _error('error_field_integer', id);
+      return value < 0 || value > maxSeed
+          ? _error('error_field_range', id)
+          : Ok(value);
     case DecimalFieldKind():
       return value is num
           ? Ok(value.toDouble())

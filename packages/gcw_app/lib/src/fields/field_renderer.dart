@@ -17,6 +17,7 @@
 /// | `AlphabetFieldKind`   | Dropdown                       | `GcwAlphabetChoice` |
 /// | `FileFieldKind`       | `GcwFileField` (Port)          | Dateiauswahl        |
 /// | `DateTimeFieldKind`   | `GcwDateTimeField`             | `GcwDateTimeInput`  |
+/// | `SeedFieldKind`       | `GcwSeedField`                 | `GcwNumberInput`    |
 ///
 /// Ein Rahmen- oder Theme-Wechsel ändert nur diese Datei und `theme.dart`,
 /// nie einen Tool-Ordner (U1, Szenario 13).
@@ -32,6 +33,7 @@ import 'coordinate_field.dart';
 import 'date_time_field.dart';
 import 'file_field.dart';
 import 'multi_select_field.dart';
+import 'seed_field.dart';
 import '../ui_kit/gcw_choice.dart';
 import '../ui_kit/gcw_text_input.dart';
 
@@ -44,10 +46,14 @@ final class FieldRenderContext {
     required this.clipboard,
     this.error,
     this.filePicker = const UnwiredFilePicker(),
+    this.newSeed = randomSeed,
   });
 
   /// Dateiauswahl für `FileFieldKind` (UI-029).
   final FilePickerPort filePicker;
+
+  /// Neue Startzahl für `SeedFieldKind`.
+  final SeedSource newSeed;
 
   final FieldSpec field;
   final ToolForm form;
@@ -131,6 +137,16 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     form: c.form,
     locale: c.locale,
     errorText: c.errorText,
+  ),
+  SeedFieldKind() => GcwSeedField(
+    input: _textInput(
+      c,
+      type: GcwInputType.decimal,
+      helper: c.text('seed.helper'),
+    ),
+    controller: c.form.textController(c.field.id),
+    locale: c.locale,
+    newSeed: c.newSeed,
   ),
   FileFieldKind() => GcwFileField(
     field: c.field,

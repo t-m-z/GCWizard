@@ -17,6 +17,7 @@ import '../platform/map/flutter_map_surface.dart';
 import '../platform/map/map_surface.dart';
 import '../platform/open_url.dart' as platform;
 import 'favorites.dart';
+import 'fields/seed_field.dart';
 import 'file_picker_port.dart';
 import 'flavor.dart';
 import 'history.dart';
@@ -53,6 +54,9 @@ final class AppServices {
   final Clock now;
   final IdGenerator newId;
 
+  /// Neue Startzahl für Tools mit Zufall (ARCH-013).
+  final SeedSource newSeed;
+
   /// Dateiauswahl der Plattform (UI-029).
   final FilePickerPort filePicker;
 
@@ -83,6 +87,7 @@ final class AppServices {
     FavoritesStore? favorites,
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
+    this.newSeed = randomSeed,
   }) : favorites = favorites ?? FavoritesStore(storage),
        profile = ProfileStore(storage),
        clipboard =

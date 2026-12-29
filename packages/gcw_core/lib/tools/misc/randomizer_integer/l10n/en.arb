@@ -1,0 +1,6 @@
+{
+  "tool.randomizer_integer": "Random integers",
+  "randomizer_integer.from": "From",
+  "randomizer_integer.to": "To",
+  "randomizer_integer.keywords": "integer numbers"
+}

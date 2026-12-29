@@ -53,6 +53,7 @@ final class ToolViewController {
     switch (field.kind) {
       case TextFieldKind() ||
           IntegerFieldKind() ||
+          SeedFieldKind() ||
           DecimalFieldKind() ||
           CoordinateFieldKind():
         form.textController(id).text = value?.toString() ?? '';
