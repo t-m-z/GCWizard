@@ -148,7 +148,7 @@ const Map<String, List<(String, String)>> phoneWords = {
     ('PUNT', '.'),
   ],
   'norwegian': [
-    ('NUL', '0'),
+    ('NULL', '0'),
     ('EN', '1'),
     ('ETT', '1'),
     ('TO', '2'),

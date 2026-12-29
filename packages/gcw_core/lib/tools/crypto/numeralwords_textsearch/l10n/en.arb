@@ -1,0 +1,6 @@
+{
+  "tool.numeralwords_textsearch": "Numeral words: text search",
+  "numeralwords_textsearch.input": "Text",
+  "numeralwords_textsearch.numbers": "Include digits",
+  "numeralwords_textsearch.keywords": "numerals numbers hidden listing"
+}

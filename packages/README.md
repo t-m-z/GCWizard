@@ -187,7 +187,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Wigwag und Buchstabiertafeln:** Einzelne Codes, Buchstaben und Wörter der alten App waren falsch; berichtigt.
   Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Vanity:** Die Tastenziffern der Zahlwörter werden aus den Buchstaben berechnet; 22 waren in der alten App falsch.
-  Einzeltasten lösen Umlaute auf, statt sie wegzulassen (Vorschlag von Claude, gilt mit dem Merge).
+  Einzeltasten lösen Umlaute auf, statt sie wegzulassen. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Zahlwörter:** Rund 60 Wörter der alten App waren falsch geschrieben oder hatten falsche Werte; berichtigt. Der
+  Umrechner schreibt Klingonisch ab 10.000, Maori und Rumänisch jetzt richtig (Vorschlag von Claude, gilt mit dem
+  Merge).
 
 Noch zu prüfen:
 
