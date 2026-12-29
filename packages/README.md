@@ -171,8 +171,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   (TMZ) am 29.12.2026 gemergt.
 - **Robot Karol, RSA, Vigenère-Knacker:** Karol verlor Befehle an Zeilenumbrüchen, löschte bei unbekannten Wörtern die Marke
   unter sich (darum fehlte in jedem H ein Punkt) und vertauschte Hell- und Dunkelorange. RSA nahm p = q an. Der Knacker
-  fand bei Autokey oft einen falschen ersten Schlüsselbuchstaben. In beiden Apps berichtigt (Vorschlag von Claude, gilt
-  mit dem Merge).
+  fand bei Autokey oft einen falschen ersten Schlüsselbuchstaben. In beiden Apps berichtigt, von Thomas
+  (TMZ) am 29.12.2026 gemergt.
+- **Chef:** Schleifen enden wie in der alten App auch bei negativen Mengen; die Sprachbeschreibung sagt „ungleich null“,
+  verbreitete Rezepte verlassen sich aber darauf. Ausgießen und Beilagen kopieren die Werte, wie es die Beschreibung
+  verlangt (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

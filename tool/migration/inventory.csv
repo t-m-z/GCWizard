@@ -884,7 +884,7 @@ burrowswheeler,burrowswheeler,BurrowsWheeler_burrowswheeler,BurrowsWheeler,CRYPT
 caesar,caesar,Caesar_caesar,Caesar,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,no,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/caesar/widget/caesar.dart
 catan,catan,Catan_catan,Catan,GAMES,single,,C,open,codec|choice|flag text,,yes,,,lib/tools/games/catan/widget/catan.dart
 chao,chao,Chao_chao,Chao,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/reverse,,lib/tools/crypto_and_encodings/chao/widget/chao.dart
-chef,chef,Chef_chef,Chef,,single,,C,open,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/chef_language/widget/chef_language.dart
+chef,chef,Chef_chef,Chef,,single,,C,migrated,codec|choice|flag flag text,,yes,,,lib/tools/crypto_and_encodings/esoteric_programming_languages/chef_language/widget/chef_language.dart
 chickenlanguage,chickenlanguage,ChickenLanguage_chickenlanguage,ChickenLanguage,,single,,C,migrated,codec|choice|flag text,,yes,crypto_and_encodings/substitution,,lib/tools/crypto_and_encodings/language_games/chicken_language/widget/chicken_language.dart
 chronogram,chronogram,Chronogram_chronogram,Chronogram,,single,,C,open,flag text,,yes,,,lib/tools/crypto_and_encodings/roman_numbers/chronogram/widget/chronogram.dart
 cipherwheel,cipherwheel,CipherWheel_cipherwheel,CipherWheel,CRYPTOGRAPHY,single,,C,migrated,codec|choice|flag text,,yes,,,lib/tools/crypto_and_encodings/cipher_wheel/widget/cipher_wheel.dart
