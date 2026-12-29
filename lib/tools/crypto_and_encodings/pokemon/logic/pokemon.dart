@@ -1,6 +1,7 @@
 // https://www.geocaching.com/geocache/GC975GK_professor-birk
 // Piluffme luflorsasesa Florlusasa manpison sonsaflortu SesamkatuMansamsonsonpi lupi sakla arsaklatusa Regsammansasonsamtu seregflorsakarda lufftulu saflortusa Assaklamonflortululufftuar zuluffson Arsasamflapiflakasatu mosamkarkardasa Reglufftumanda
 
+import 'package:gc_wizard/utils/collection_utils.dart';
 import 'package:gc_wizard/utils/constants.dart';
 
 const Map<String, String> _POKEMON = {
@@ -34,65 +35,6 @@ const Map<String, String> _POKEMON = {
   ' ': ' ',
 };
 
-const List<Map<String, String>> _DECODE_POKEMON = [
-  {'same': 'ef'},
-  {'saman': 'ek'},
-  {'samon': 'eb'},
-  {'samo': 'ew'},
-  {'sasam': 'eo'},
-  {'klason': 'rm'},
-  {'klase': 'rs'},
-  {'kason': 'hm'},
-  {'kase': 'hs'},
-  {'kasam': 'he'},
-  {'kasa': 'he'},
-  {'flason': 'cm'},
-  {'flase': 'cs'},
-  {'flasa': 'ce'},
-  {'sason': 'em'},
-  {'sase': 'es'},
-  {'sasa': 'ee'},
-  {'dason': 'tm'},
-  {'dase': 'ts'},
-  {'dasa': 'te'},
-  {'pason': 'qm'},
-  {'pase': 'qs'},
-  {'pasa': 'qe'},
-  {'as': 'v'},
-  {'pareg': 'qp'},
-  {'kareg': 'hp'},
-  {'klareg': 'rp'},
-  {'flareg': 'cp'},
-  {'sareg': 'ep'},
-  {'dareg': 'tp'},
-  {'reg': 'p'},
-  {'kar': 'l'},
-  {'kas': 'h'},
-  {'kla': 'r'},
-  {'ka': 'h'},
-  {'fla': 'c'},
-  {'sam': 'o'},
-  {'sa': 'e'},
-  {'da': 't'},
-  {'pa': 'q'},
-  {'ar': 'g'},
-  {'zu': 'z'},
-  {'tu': 'n'},
-  {'tron': 'y'},
-  {'son': 'm'},
-  {'se': 's'},
-  {'pi': 'a'},
-  {'luff': 'u'},
-  {'lu': 'd'},
-  {'flor': 'i'},
-  {'chu': 'j'},
-  {'mon': 'b'},
-  {'mo': 'w'},
-  {'me': 'f'},
-  {'man': 'k'},
-  {'ge': 'x'},
-];
-
 String encodePokemon(String plainText) {
   if (plainText.isEmpty) return '';
   String result = '';
@@ -113,27 +55,20 @@ String decodePokemon(String chiffreText) {
   return result.join(' ').toUpperCase();
 }
 
+final Map<String, String> _POKEMON_LETTERS = switchMapKeyValue(_POKEMON);
+
+// There is at most one way to split a word into syllables, but "sam" can be "o" or
+// the beginning of "e" and a syllable with "m". So check from the end which rest is readable.
 String _decode(String input) {
-  String cypher = input;
-  String result = '';
-  int iteration = cypher.length + 1;
+  if (input.isEmpty) return UNKNOWN_ELEMENT;
 
-  if (cypher.length == 1) return UNKNOWN_ELEMENT;
-
-  while (cypher.isNotEmpty && iteration > 0) {
-    iteration--;
-    int j = 0;
-    while (j < _DECODE_POKEMON.length) {
-      if (cypher.startsWith(_DECODE_POKEMON[j].keys.toList()[0])) {
-        cypher = cypher.replaceFirst(_DECODE_POKEMON[j].keys.toList()[0], '');
-        result += _DECODE_POKEMON[j].values.toList()[0];
-        j = _DECODE_POKEMON.length;
-        iteration = cypher.length;
-      }
-      j++;
+  var rest = List<String?>.filled(input.length + 1, null);
+  rest[input.length] = '';
+  for (int start = input.length - 1; start >= 0; start--) {
+    for (int end = start + 2; end <= input.length && end <= start + 4; end++) {
+      var letter = _POKEMON_LETTERS[input.substring(start, end)];
+      if (letter != null && rest[end] != null) rest[start] = letter + rest[end]!;
     }
   }
-  if (result.isEmpty || cypher.isNotEmpty) result = UNKNOWN_ELEMENT;
-
-  return result;
+  return rest[0] ?? UNKNOWN_ELEMENT;
 }

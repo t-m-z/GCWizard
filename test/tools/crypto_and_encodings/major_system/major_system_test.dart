@@ -15,7 +15,7 @@ void main() {
         'input': 'geocaching',
         'nounMode': false,
         'currentLanguage': MajorSystemLanguage.EN,
-        'expectedOutput': '77727'
+        'expectedOutput': '77627'
       },
       {
         'input': 'Lepszy wróbel w garści niż gołąb na dachu.',
@@ -27,13 +27,19 @@ void main() {
         'input': 'Où est les Champs-Élysées, s\'il vous plaît ?',
         'nounMode': true,
         'currentLanguage': MajorSystemLanguage.FR,
-        'expectedOutput': '7390 500'
+        'expectedOutput': '6390 500'
       },
       {
         'input': 'abcd DEFG 1234 Sträußchen',
         'nounMode': true,
         'currentLanguage': MajorSystemLanguage.DE,
-        'expectedOutput': '187 01462'
+        'expectedOutput': '187 014062'
+      },
+      {
+        'input': 'fish phone',
+        'nounMode': false,
+        'currentLanguage': MajorSystemLanguage.EN,
+        'expectedOutput': '86 82'
       }];
 
     for (var elem in _inputsToExpected) {

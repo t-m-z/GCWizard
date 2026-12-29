@@ -30,6 +30,7 @@ void main() {
       {'expectedOutput' : 'www.müller.de', 'input' : 'www.xn--mller-kva.de'},
       {'expectedOutput' : 'bücher', 'input' : 'xn--bcher-kva'},
       {'expectedOutput' : 'ドメイン名例', 'input' : 'xn--eckwd4c7cu47r2wf'},
+      {'expectedOutput' : 'invalid code point', 'input' : 'xn--cd0c'},
       {'expectedOutput' : 'test', 'input' : 'test'},
     ];
 

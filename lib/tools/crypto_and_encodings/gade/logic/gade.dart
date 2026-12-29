@@ -56,7 +56,7 @@ Map<String, String> _buildLowe(String input) {
   outputList.addAll(evenList);
   outputList.addAll(oddList);
   for (int index = 0; index < outputList.length; index++) {
-    if (index <= 26) {
+    if (index < 26) {
       gadeMap[String.fromCharCode(index + 65)] = outputList[index];
     }
   }
@@ -99,7 +99,7 @@ Map<String, String> _buildEwol(String input) {
   outputList.addAll(oddList);
   outputList.addAll(evenList);
   for (int index = 0; index < outputList.length; index++) {
-    if (index <= 26) {
+    if (index < 26) {
       gadeMap[String.fromCharCode(index + 65)] = outputList[index];
     }
   }
@@ -123,7 +123,7 @@ Map<String, String> _buildEdag(String input) {
   }
 
   for (int index = 0; index < outputList.length; index++) {
-    if (index <= 26) {
+    if (index < 26) {
       gadeMap[String.fromCharCode(index + 65)] = outputList[index];
     }
   }
@@ -145,7 +145,7 @@ Map<String, String> _buildGade(String input) {
   }
 
   for (int index = 0; index < outputList.length; index++) {
-    if (index <= 26) {
+    if (index < 26) {
       gadeMap[String.fromCharCode(index + 65)] = outputList[index];
     }
   }

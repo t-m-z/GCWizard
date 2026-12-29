@@ -26,6 +26,9 @@ void main() {
       {'input' : 'se', 'expectedOutput' : 'S'},
       {'input' : 'sew', 'expectedOutput' : UNKNOWN_ELEMENT},
       {'input' : 'x', 'expectedOutput' : UNKNOWN_ELEMENT},
+      {'input' : 'kasam', 'expectedOutput' : 'HO'},
+      {'input' : 'sasame', 'expectedOutput' : 'EEF'},
+      {'input' : 'samas', 'expectedOutput' : 'OV'},
       {'input' : 'x sa', 'expectedOutput' : UNKNOWN_ELEMENT + ' E'},
       {'input' : 'x sa y', 'expectedOutput' : UNKNOWN_ELEMENT + ' E ' + UNKNOWN_ELEMENT},
 
@@ -37,6 +40,17 @@ void main() {
         var _actual = decodePokemon(elem['input'] as String);
         expect(_actual, elem['expectedOutput']);
       });
+    }
+  });
+
+  test('Pokemon: all groups of three letters', () {
+    var letters = 'abcdefghijklmnopqrstuvwxyz'.split('');
+    for (var a in letters) {
+      for (var b in letters) {
+        for (var c in letters) {
+          expect(decodePokemon(encodePokemon(a + b + c)), (a + b + c).toUpperCase());
+        }
+      }
     }
   });
 }

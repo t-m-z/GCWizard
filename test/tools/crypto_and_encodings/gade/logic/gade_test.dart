@@ -552,4 +552,10 @@ void main() {
       });
     }
   });
+
+  test('Gade: not more than 26 letters', () {
+    for (var type in GADE_TYPES.values) {
+      expect(calculateGade(type, '1' * 40).keys.last, 'Z');
+    }
+  });
 }
