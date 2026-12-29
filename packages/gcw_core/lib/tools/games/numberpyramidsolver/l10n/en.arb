@@ -1,0 +1,7 @@
+{
+  "tool.numberpyramidsolver": "Number Pyramid Solver",
+  "numberpyramidsolver.keywords": "number pyramid wall sum bricks stones puzzle solve addition",
+  "numberpyramidsolver.rows": "Rows",
+  "numberpyramidsolver.board": "Pyramid, row by row",
+  "error_numberpyramidsolver_stone": "“{sign}” does not fit: whole numbers up to 99999 in {rows} rows"
+}

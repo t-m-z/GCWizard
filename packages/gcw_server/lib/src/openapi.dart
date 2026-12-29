@@ -146,6 +146,10 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
           'Lit segments of each character, separated by spaces; '
           '- is a character without segments.',
     },
+    BoardFieldKind() => {
+      'type': 'string',
+      'description': 'Signs of the cells, row by row; . is an empty cell.',
+    },
     IntegerFieldKind(:final min, :final max) => {
       'type': 'integer',
       'minimum': ?min,

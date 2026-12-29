@@ -396,5 +396,17 @@
   "error_byte_cipher_text": "The text contains a character that does not fit into one byte. Latin letters and umlauts are possible.",
   "error_byte_cipher_format": "The input does not match the selected format.",
   "number_signs.number": "Number",
-  "number_signs.digits": "Separate digits"
+  "number_signs.digits": "Separate digits",
+  "board.helper": "Tap a cell, then a sign, or type; . is empty",
+  "board.erase": "Erase",
+  "board.board": "Puzzle, row by row",
+  "board.number": "Show solution number",
+  "board.count": "Number of solutions",
+  "board.solution": "Solution",
+  "board.text": "As text",
+  "error_board_cells": "The board has {cells} cells, but there are {count}",
+  "error_board_conflict": "The red signs contradict each other",
+  "error_board_unsolvable": "There is no solution",
+  "error_board_number": "There are only {count} solutions",
+  "error_board_digit": "“{sign}” is not a digit from 1 to 9"
 }

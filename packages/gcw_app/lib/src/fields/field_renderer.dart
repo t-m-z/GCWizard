@@ -19,6 +19,7 @@
 /// | `DateTimeFieldKind`   | `GcwDateTimeField`             | `GcwDateTimeInput`  |
 /// | `SeedFieldKind`       | `GcwSeedField`                 | `GcwNumberInput`    |
 /// | `DisplayFieldKind`    | `GcwDisplayField`              | `GcwPainter`        |
+/// | `BoardFieldKind`      | `GcwBoardField`                | `GcwPainter`        |
 ///
 /// Ein Rahmen- oder Theme-Wechsel ändert nur diese Datei und `theme.dart`,
 /// nie einen Tool-Ordner (U1, Szenario 13).
@@ -30,6 +31,7 @@ import 'package:gcw_core/gcw_core.dart';
 import '../file_picker_port.dart';
 import '../l10n.dart';
 import '../tool_form.dart';
+import 'board_field.dart';
 import 'coordinate_field.dart';
 import 'date_time_field.dart';
 import 'display_field.dart';
@@ -50,7 +52,11 @@ final class FieldRenderContext {
     this.filePicker = const UnwiredFilePicker(),
     this.newSeed = randomSeed,
     this.displayInput,
+    this.boardInput,
   });
+
+  /// Spielbrett für `BoardFieldKind`, vom Tool.
+  final BoardInput? boardInput;
 
   /// Zeichnung zum Antippen für `DisplayFieldKind`, vom Tool.
   final DisplayInput? displayInput;
@@ -160,6 +166,13 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     locale: c.locale,
     label: c.text(c.field.labelKey),
     display: c.displayInput,
+  ),
+  BoardFieldKind() => GcwBoardField(
+    input: _textInput(c, singleLine: false, helper: c.text('board.helper')),
+    controller: c.form.textController(c.field.id),
+    locale: c.locale,
+    label: c.text(c.field.labelKey),
+    board: c.boardInput,
   ),
   FileFieldKind() => GcwFileField(
     field: c.field,

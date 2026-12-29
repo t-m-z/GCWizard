@@ -10,6 +10,7 @@
 library;
 
 // Verträge
+export 'src/board_input.dart';
 export 'src/display_input.dart';
 export 'src/fields.dart';
 export 'src/files.dart';
