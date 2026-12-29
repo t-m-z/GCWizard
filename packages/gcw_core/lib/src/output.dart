@@ -69,12 +69,19 @@ final class TableOutput extends ToolOutput {
   final List<List<String>> rows;
 
   /// Spalten, deren Zellen Textschlüssel sind, zum Beispiel Ländernamen. Die App
-  /// übersetzt sie und sortiert die Tabelle nach der ersten davon; der Kern
-  /// kennt die Sprache nicht.
+  /// übersetzt sie und sortiert die Tabelle nach der ersten davon, außer
+  /// [sortTranslated] ist `false`; der Kern kennt die Sprache nicht.
   final Set<int> translatedColumns;
 
-  TableOutput(this.columnKeys, this.rows, {this.translatedColumns = const {}})
-    : assert(rows.every((row) => row.length == columnKeys.length));
+  /// `false` behält die Reihenfolge der Zeilen auch bei übersetzten Spalten.
+  final bool sortTranslated;
+
+  TableOutput(
+    this.columnKeys,
+    this.rows, {
+    this.translatedColumns = const {},
+    this.sortTranslated = true,
+  }) : assert(rows.every((row) => row.length == columnKeys.length));
 
   @override
   String get copy => [

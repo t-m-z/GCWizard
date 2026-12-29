@@ -135,7 +135,7 @@ void main() {
       expect(_key('card.rotation_rot13'), findsOneWidget);
       expect(_key('card.alphabet_values'), findsOneWidget); // über den Alias
       expect(_key('category.cryptography'), findsOneWidget);
-      expect(_key('category.games'), findsNothing); // noch kein Spiel da
+      expect(_key('category.games'), findsOneWidget);
       await _tap(tester, find.text('All ›').first);
       expect(locationOf(tester), '/tools/all');
       await _tap(tester, find.byType(BackButton));

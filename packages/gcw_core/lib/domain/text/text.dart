@@ -20,6 +20,9 @@ String normalizeUmlauts(String input) => input.split('').map((letter) {
   return letter == letter.toLowerCase() ? out : out.toUpperCase();
 }).join();
 
+/// Buchstaben mit Akzent ohne Akzent: `é` → `e`, `Ä` → `A`.
+String stripDiacritics(String text) => removeDiacritics(text);
+
 /// Wie [normalizeUmlauts], dazu Buchstaben mit Akzent ohne Akzent: `é` → `e`.
 String removeAccents(String text) => removeDiacritics(normalizeUmlauts(text));
 

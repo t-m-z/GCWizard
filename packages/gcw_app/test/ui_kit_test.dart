@@ -320,6 +320,32 @@ void main() {
     }
   });
 
+  testWidgets('schmale Tabelle: lange erste Spalte lässt den Werten Platz', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 300,
+            child: Material(
+              child: GcwTable(
+                columns: const [GcwTableColumn('n'), GcwTableColumn('Wert')],
+                rows: [
+                  ['Alternierende Quersumme des Produkts', '1234'],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final table = tester.getRect(find.byType(GcwTable));
+    final value = tester.getRect(find.text('1234'));
+    expect(value.left - table.left, lessThanOrEqualTo(170));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('lange Tabelle baut nur sichtbare Zeilen und sortiert', (
     tester,
   ) async {

@@ -153,7 +153,11 @@ class _GcwTableState extends State<GcwTable> {
     }
     return Table(
       key: const ValueKey('gcw_table'),
-      columnWidths: const {0: IntrinsicColumnWidth()},
+      // So breit wie der längste Text, höchstens die halbe Tabelle. Sonst
+      // bleibt auf dem Handy kein Platz für die Werte.
+      columnWidths: const {
+        0: MinColumnWidth(IntrinsicColumnWidth(), FractionColumnWidth(0.5)),
+      },
       defaultVerticalAlignment: TableCellVerticalAlignment.middle,
       border: TableBorder(
         horizontalInside: BorderSide(color: theme.colorScheme.outlineVariant),
