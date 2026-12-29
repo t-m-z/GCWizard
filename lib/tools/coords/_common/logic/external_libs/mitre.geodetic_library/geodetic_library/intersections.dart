@@ -180,7 +180,7 @@ List<_LLPoint> _arcIntx(_LLPoint center1, double r1, _LLPoint center2, double r2
 
     //find the intersections if they exist
     if (n == 1) {
-      intx[0] = _LLPoint.fromLatLng(projectionRadian(center1.toLatLng(), crs12, r1 / _NMI_IN_METERS, ellipsoid));
+      intx[0] = _LLPoint.fromLatLng(projectionRadian(center1.toLatLng(), crs12, r1 * _NMI_IN_METERS, ellipsoid));
     } else if (n == 2) {
       // If both arcs are at a pole
       arc1IsAtPole = _ptIsAtPole(center1, tol, ellipsoid) != 0;
@@ -216,7 +216,7 @@ List<_LLPoint> _arcIntx(_LLPoint center1, double r1, _LLPoint center2, double r2
         }
 
         // Calculate the intersection latitude from the pole arc
-        tempPt = _LLPoint.fromLatLng(projectionRadian(arcP.centerPoint.toLatLng(), 0, arcP.radius / _NMI_IN_METERS, ellipsoid));
+        tempPt = _LLPoint.fromLatLng(projectionRadian(arcP.centerPoint.toLatLng(), 0, arcP.radius * _NMI_IN_METERS, ellipsoid));
         intersectionLatitude = tempPt.latitude;
 
         // Create a point on the latitude that we
@@ -225,7 +225,7 @@ List<_LLPoint> _arcIntx(_LLPoint center1, double r1, _LLPoint center2, double r2
         intx[0].latitude = intersectionLatitude; //initial guess for an intersection
         intx[0].longitude = arcNP.centerPoint.longitude;
         dist1x = distanceBearing(arcNP.centerPoint.toLatLng(), intx[0].toLatLng(), ellipsoid).distance; //distance btwn center and initial guess
-        error = dist1x * _NMI_IN_METERS - arcNP.radius; //error of initial guess
+        error = dist1x / _NMI_IN_METERS - arcNP.radius; //error of initial guess
         longarray[0] = intx[0].longitude; //store the longitude of initial guess
         errarray[0] = error; //store the error of initial guess
 
@@ -237,7 +237,7 @@ List<_LLPoint> _arcIntx(_LLPoint center1, double r1, _LLPoint center2, double r2
         intx[0].latitude = intersectionLatitude; //next guess for intersection point
         intx[0].longitude = arcNP.centerPoint.longitude + (-_sgn(arcNP.centerPoint.longitude)) * 0.1;
         dist1x = distanceBearing(arcNP.centerPoint.toLatLng(), intx[0].toLatLng(), ellipsoid).distance;//distance from center to intersection point
-        error = dist1x * _NMI_IN_METERS - arcNP.radius; //error in this guess
+        error = dist1x / _NMI_IN_METERS - arcNP.radius; //error in this guess
         longarray[1] = intx[0].longitude; //store the longitude
         errarray[1] = error; //store the error
 
@@ -255,7 +255,7 @@ List<_LLPoint> _arcIntx(_LLPoint center1, double r1, _LLPoint center2, double r2
           // Use newLongitude to create the new guess point
           intx[0].longitude = newLongitude;
           dist1x = distanceBearing(arcNP.centerPoint.toLatLng(), intx[0].toLatLng(), ellipsoid).distance; //distance from center to intersection point
-          error = dist1x * _NMI_IN_METERS - arcNP.radius; //error in this guess
+          error = dist1x / _NMI_IN_METERS - arcNP.radius; //error in this guess
 
           // Now shift & store the values into the arrays
           longarray[0] = longarray[1];
@@ -471,7 +471,7 @@ List<_LLPoint> _geoArcIntx(_LLPoint pt1, double crs1, _LLPoint center, double ra
     var distBear = distanceBearing(center.toLatLng(), pt1.toLatLng(), ellipsoid);
     azFromCenter = distBear.bearingAToBInRadian;
     azToCenter = distBear.bearingBToAInRadian;
-    radDist = _modcrs(crs[0] + _M_PI);
+    radDist = distBear.distance;
 
     if (radDist < 100.0) {
       /* line start is less than 100 meters from center point, so azimuth will not
@@ -488,7 +488,7 @@ List<_LLPoint> _geoArcIntx(_LLPoint pt1, double crs1, _LLPoint center, double ra
       var distBear = distanceBearing(center.toLatLng(), pt1.toLatLng(), ellipsoid);
       azFromCenter = distBear.bearingAToBInRadian;
       azToCenter = distBear.bearingBToAInRadian;
-      radDist = _modcrs(crs[0] + _M_PI);
+      radDist = distBear.distance;
     }
 
     intx[0] = _LLPoint.fromLatLng(projectionRadian(center.toLatLng(), azFromCenter, radius * _NMI_IN_METERS, ellipsoid));
@@ -521,7 +521,7 @@ List<_LLPoint> _geoArcIntx(_LLPoint pt1, double crs1, _LLPoint center, double ra
     var distBear = distanceBearing(intx[i].toLatLng(), center.toLatLng(), ellipsoid);
     rcrs = distBear.bearingAToBInRadian;
     brcrs = distBear.bearingBToAInRadian;
-    radDist = _modcrs(crs[0] + _M_PI);
+    radDist = distBear.distance / _NMI_IN_METERS;
     /* error in approximation is difference between approx. distance and
            * arc radius */
     error = radius - radDist;
