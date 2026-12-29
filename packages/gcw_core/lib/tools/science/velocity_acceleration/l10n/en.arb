@@ -1,0 +1,21 @@
+{
+  "tool.velocity_acceleration": "Velocity and acceleration",
+  "velocity_acceleration.calculate": "Calculate",
+  "velocity_acceleration.calculate_distance_velocity": "Distance from v and t",
+  "velocity_acceleration.calculate_distance_acceleration": "Distance from a and t",
+  "velocity_acceleration.calculate_velocity_distance": "Velocity from s and t",
+  "velocity_acceleration.calculate_velocity_acceleration": "Velocity from a and t",
+  "velocity_acceleration.calculate_time_velocity": "Time from s and v",
+  "velocity_acceleration.calculate_time_acceleration": "Time from s and a",
+  "velocity_acceleration.calculate_acceleration_velocity": "Acceleration from v and t",
+  "velocity_acceleration.calculate_acceleration_distance": "Acceleration from s and t",
+  "velocity_acceleration.distance": "Distance s",
+  "velocity_acceleration.distance_unit": "Unit of distance",
+  "velocity_acceleration.time": "Time t",
+  "velocity_acceleration.time_unit": "Unit of time",
+  "velocity_acceleration.velocity": "Velocity v",
+  "velocity_acceleration.velocity_unit": "Unit of velocity",
+  "velocity_acceleration.acceleration": "Acceleration a",
+  "velocity_acceleration.acceleration_unit": "Unit of acceleration",
+  "velocity_acceleration.keywords": "speed distance time free fall"
+}

@@ -1,0 +1,21 @@
+{
+  "tool.compoundinterest": "Compound interest",
+  "compoundinterest.calculate": "Calculate",
+  "compoundinterest.calculate_final": "Final amount",
+  "compoundinterest.calculate_initial": "Initial amount",
+  "compoundinterest.calculate_rate": "Annual interest rate",
+  "compoundinterest.calculate_years": "Number of years",
+  "compoundinterest.initial": "Initial amount",
+  "compoundinterest.final": "Final amount",
+  "compoundinterest.rate": "Annual interest rate (%)",
+  "compoundinterest.years": "Number of years",
+  "compoundinterest.frequency": "Interest is added",
+  "compoundinterest.frequency_yearly": "Yearly",
+  "compoundinterest.frequency_quarterly": "Quarterly",
+  "compoundinterest.frequency_monthly": "Monthly",
+  "compoundinterest.frequency_weekly": "Weekly",
+  "compoundinterest.frequency_daily360": "Daily (360 days)",
+  "compoundinterest.frequency_daily365": "Daily (365 days)",
+  "compoundinterest.frequency_none": "No compound interest",
+  "compoundinterest.keywords": "interest capital savings rate principal"
+}
