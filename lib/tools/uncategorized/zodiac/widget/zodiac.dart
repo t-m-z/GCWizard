@@ -131,7 +131,7 @@ class _ZodiacState extends State<Zodiac> {
               title: i18n(context, 'zodiac_additionalsign'),
               child: GCWColumnedMultilineOutput(data: [
                   [i18n(context, 'common_name'), i18n(context, ophiuchusName)],
-                  [i18n(context, _attributeName(_ZODIACSIGNS_ATTRIBUTES.astronomicaldate)), _createDateOutput(zodiacSign.astronomicaldate)]
+                  [i18n(context, _attributeName(_ZODIACSIGNS_ATTRIBUTES.astronomicaldate)), _createDateOutput(ophiuchusVisibleDate)]
                 ], flexValues: const [1, 2]
               )
           )
