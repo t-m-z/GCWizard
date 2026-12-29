@@ -1,0 +1,11 @@
+{
+  "tool.hashes_hashbreaker": "Hash breaker",
+  "hashes_hashbreaker.hash": "Hash",
+  "hashes_hashbreaker.algorithm": "Algorithm",
+  "hashes_hashbreaker.mask": "Search mask, e.g. N52 [A].[B]",
+  "hashes_hashbreaker.variables": "Variables, e.g. A = 0-9",
+  "hashes_hashbreaker.keywords": "checksum md5 sha crack break coordinates",
+  "error_hashes_hashbreaker_hash": "A hash of this algorithm has {count} characters, only digits and A to F.",
+  "error_hashes_hashbreaker_many": "Too many combinations, at most {max}.",
+  "error_hashes_hashbreaker_nothing": "No solution found among {count} texts."
+}

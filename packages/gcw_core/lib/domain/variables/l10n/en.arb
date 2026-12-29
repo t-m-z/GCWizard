@@ -1,0 +1,5 @@
+{
+  "error_variables_syntax": "Cannot read this line: “{line}”. A valid example is A = 0-9, 12, 20-30#2.",
+  "error_variables_many": "Too many values for one variable: “{line}”.",
+  "error_variables_twice": "This variable already exists: “{line}”."
+}

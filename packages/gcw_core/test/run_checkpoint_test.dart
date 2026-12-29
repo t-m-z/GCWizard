@@ -125,7 +125,8 @@ void main() {
           .where((e) => e.id != 'slow_counter')
           // Ein großer Bereich rechnet lange (RUN-020).
           .where((e) => e.id != 'numbersequence_range')
-          // Beide probieren viele Schlüssel durch.
+          // Alle drei probieren viele Schlüssel oder Texte durch.
+          .where((e) => e.id != 'hashes_hashbreaker')
           .where((e) => e.id != 'vigenerebreaker')
           .where((e) => e.id != 'substitutionbreaker')
           .map((e) => e.definition.runMode),

@@ -1,0 +1,23 @@
+{
+  "tool.protocolbuffer": "Protocol Buffers (protobuf)",
+  "protocolbuffer.texts": "Texts, one field per line",
+  "protocolbuffer.input": "Hexadecimal or Base64",
+  "protocolbuffer.hex": "Hexadecimal",
+  "protocolbuffer.base64": "Base64",
+  "protocolbuffer.content": "Content",
+  "protocolbuffer.details": "Details",
+  "protocolbuffer.field": "Field",
+  "protocolbuffer.type": "Type",
+  "protocolbuffer.value": "Value",
+  "protocolbuffer.keywords": "protobuf google message binary serialized",
+  "error_protocolbuffer_input": "This is neither hexadecimal nor Base64.",
+  "error_protocolbuffer_message": "This is not a complete Protocol Buffers message.",
+  "protocolbuffer.type_varint": "Number",
+  "protocolbuffer.type_fixed64": "64 bits",
+  "protocolbuffer.type_fixed32": "32 bits",
+  "protocolbuffer.type_float": "as floating point",
+  "protocolbuffer.type_bytes": "Bytes",
+  "protocolbuffer.type_text": "Text",
+  "protocolbuffer.type_message": "Message",
+  "protocolbuffer.type_group": "Group"
+}

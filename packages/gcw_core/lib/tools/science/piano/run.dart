@@ -3,7 +3,7 @@ library;
 
 import 'dart:math' as math;
 
-import 'logic/piano_keys.dart';
+import '../../../domain/music/piano_keys.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';

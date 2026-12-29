@@ -1,0 +1,10 @@
+{
+  "tool.hashes_overview": "Hash overview",
+  "hashes_overview.input": "Text",
+  "hashes_overview.key": "Key for HMAC (optional)",
+  "hashes_overview.hashes": "Hashes",
+  "hashes_overview.hmac": "HMAC",
+  "hashes_overview.algorithm": "Algorithm",
+  "hashes_overview.hash": "Hash",
+  "hashes_overview.keywords": "checksum md5 sha hmac all"
+}

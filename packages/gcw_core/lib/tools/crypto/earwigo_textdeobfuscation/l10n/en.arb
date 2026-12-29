@@ -1,0 +1,7 @@
+{
+  "tool.earwigo_textdeobfuscation": "Earwigo texts",
+  "earwigo_textdeobfuscation.input": "Text (also from the Lua code)",
+  "earwigo_textdeobfuscation.gsub": "Method gsub_wig",
+  "earwigo_textdeobfuscation.wwb": "Method WWB_deobf",
+  "earwigo_textdeobfuscation.keywords": "wherigo cartridge lua decrypt obfuscated"
+}

@@ -1,0 +1,8 @@
+{
+  "tool.urwigo_textdeobfuscation": "Urwigo texts",
+  "urwigo_textdeobfuscation.dtable": "dtable from the Lua code",
+  "urwigo_textdeobfuscation.input": "Text (also from the Lua code)",
+  "urwigo_textdeobfuscation.keywords": "wherigo cartridge lua decrypt obfuscated",
+  "error_urwigo_character": "The dtable lacks a character of the text.",
+  "error_urwigo_short": "The dtable is too short for this text. Please paste the whole value between the quotation marks."
+}

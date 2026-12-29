@@ -1,10 +1,10 @@
-/// Die 108 Tasten eines großen Klaviers mit ihren Namen und Frequenzen,
-/// gleichstufig gestimmt mit a′ = 440 Hz.
+/// Tasten mit ihren Namen und Frequenzen, gleichstufig gestimmt mit
+/// a′ = 440 Hz (ARC-027).
 library;
 
 import 'dart:math' as math;
 
-import '../../../../domain/music/notes.dart';
+import 'notes.dart';
 
 /// Eine Taste. [position] zählt wie beim üblichen Klavier mit 88 Tasten von 1
 /// (Subkontra-A) an; tiefere Tasten haben 0 und negative Zahlen.
@@ -15,7 +15,7 @@ final class PianoKey {
   int get _tone => (position + 8) % 12;
 
   /// 0 für die Subkontra- bis 8 für die fünfgestrichene Oktave.
-  int get octave => (position + 8) ~/ 12;
+  int get octave => ((position + 8) / 12).floor();
 
   bool get isWhite => const {0, 2, 4, 5, 7, 9, 11}.contains(_tone);
 
@@ -41,8 +41,7 @@ final class PianoKey {
   String get german => _named(
     germanNotes,
     (note) => switch (octave) {
-      0 => '${note}2',
-      1 => '${note}1',
+      < 2 => '$note${2 - octave}',
       2 => note,
       3 => note.toLowerCase(),
       _ => '${note.toLowerCase()}${octave - 3}',
@@ -71,5 +70,8 @@ final class PianoKey {
       notes[_tone].split('/').map(name).join('/');
 }
 
-/// Alle Tasten von der tiefsten zur höchsten.
+/// Die 108 Tasten eines großen Klaviers von der tiefsten zur höchsten.
 final pianoKeys = [for (var i = -8; i <= 99; i++) PianoKey(i)];
+
+/// Die Töne mit den MIDI-Nummern 0 bis 127 (Zählung mit C4 = 60).
+final midiKeys = [for (var i = 0; i <= 127; i++) PianoKey(i - 20)];
