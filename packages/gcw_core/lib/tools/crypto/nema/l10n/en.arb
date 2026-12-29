@@ -1,0 +1,18 @@
+{
+  "tool.nema": "NEMA",
+  "nema.input": "Text",
+  "nema.model": "Version",
+  "nema.model_exer": "Training",
+  "nema.model_oper": "Wartime",
+  "nema.wheels": "Inner key (wheels)",
+  "nema.start": "Outer key (positions)",
+  "nema.to_digits": "Sign: digits follow",
+  "nema.to_letters": "Sign: letters follow",
+  "nema.space": "Sign for a space",
+  "nema.result": "Result",
+  "nema.after": "Positions afterwards",
+  "nema.read": "Read with spaces and digits",
+  "error_nema_wheels": "The inner key needs four pairs like 16-A, each wheel only once. Possible are {drives} and {contacts}.",
+  "error_nema_start": "The outer key needs exactly 10 letters from A to Z.",
+  "nema.keywords": "swiss switzerland rotors newmachine keystrokemachine zellweger"
+}

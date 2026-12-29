@@ -158,7 +158,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Slash & Pipe, Bacon-Chiffre im Text, RC4 und Rabbit:** Bei Slash & Pipe hatten J und P sowie K und Q (je nach Tafel)
   denselben Code wie ein anderer Buchstabe; richtig sind die Formen der Symboltabellen. Die Bacon-Untersuchung erkannte
   Codes aus 0 und 1 oder mit Leerzeichen nicht. RC4 und Rabbit lasen Binärzahlen ohne Leerzeichen als eine einzige Zahl.
-  In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge).
+  In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Enigma und NEMA:** Bei der Enigma drehte die Kerbe der linken Walze diese selbst weiter, und Beta und Gamma drehten mit.
+  Die Eintrittswalzen von D, G, K, T und der Bahn waren andersherum verdrahtet, und Swiss-K hatte die Walzen der
+  Handels-K. Bei der NEMA war Walze F falsch verdrahtet, und die Zeichen für Ziffern und Buchstaben waren vertauscht.
+  Quelle: cryptomuseum.com. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge). Modell G schaltet nur
+  im Neubau mit Zahnrädern und drehender Umkehrwalze.
 
 Noch zu prüfen:
 
@@ -168,6 +173,8 @@ Noch zu prüfen:
 - **Fernschreiber:** In den Tabellen der alten App teilen sich bei Murray „(“ und „)“ den Code 30, bei ITA-2 (1929) liegt P
   auf 24 statt 31, und beim Teletypesetter fehlen die Ziffern 1 und 3. Quellen dafür fehlen; die Stellen sind in
   `gcw_core/lib/domain/teletypewriter/codes.dart` vermerkt.
+- **Enigma D:** Das Crypto Museum nennt für alle drei Walzen den Übertrag Z, beide Apps benutzen wie bei der K die
+  Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 

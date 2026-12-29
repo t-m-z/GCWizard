@@ -1,0 +1,8 @@
+{
+  "tool.substitution": "Substitution",
+  "substitution.input": "Text",
+  "substitution.rules": "Rules, one per line: A=X",
+  "substitution.case_sensitive": "Case-sensitive",
+  "error_substitution_rule": "The rule “{rule}” has no equals sign, for example A=X.",
+  "substitution.keywords": "replacements exchange"
+}

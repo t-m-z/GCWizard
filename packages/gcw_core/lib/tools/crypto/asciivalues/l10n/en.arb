@@ -1,0 +1,11 @@
+{
+  "tool.asciivalues": "ASCII and Unicode",
+  "asciivalues.input": "Text",
+  "asciivalues.base": "Number base",
+  "asciivalues.base_10": "Decimal",
+  "asciivalues.base_2": "Binary",
+  "asciivalues.base_16": "Hexadecimal",
+  "asciivalues.digits": "Digits per number (0 = any)",
+  "asciivalues.result": "Result",
+  "asciivalues.keywords": "ascii utf8 unicode charactercode"
+}
