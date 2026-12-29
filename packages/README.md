@@ -309,13 +309,21 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Lochstreifen:** Eine Reihe steht immer so da wie die Binärzahl, links das höchste Bit (54321), beim Code von Baudot
   (1926) 54 123. Die alte App zeichnete Baudot 1926, IA-5 und ILLIAC seitenverkehrt; dafür gibt es jetzt den Schalter
   „Von der Rückseite“. Bei Baudot 1926 waren die beiden anderen Leserichtungen falsch umgerechnet. Das Führungsloch liegt
-  ab sieben Löchern zwischen 3 und 4 wie in der Norm ECMA-10 (Vorschlag von Claude, gilt mit dem Merge).
+  ab sieben Löchern zwischen 3 und 4 wie in der Norm ECMA-10 (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **WASD:** Eine Ziffer wird auch erkannt, wenn dieselben Striche in anderer Folge gezeichnet sind, und `.`, `/` und `|`
-  trennen Zeichen wie ein Leerzeichen (Vorschlag von Claude, gilt mit dem Merge).
+  trennen Zeichen wie ein Leerzeichen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Druckeridentifizierungscode:** Bei einem Paritätsfehler stehen die Werte der Spalten trotzdem da, nur Datum und
-  Seriennummer fehlen (Vorschlag von Claude, gilt mit dem Merge).
+  Seriennummer fehlen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Lüneburger Rechentisch:** Die Rechnung steht als Text im Feld (`27+15`), Tippen auf Münzen und Rechenzeichen ändert
-  ihn. Alle Zwischenschritte stehen im Ergebnis statt hinter Pfeiltasten (Vorschlag von Claude, gilt mit dem Merge).
+  ihn. Alle Zwischenschritte stehen im Ergebnis statt hinter Pfeiltasten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Spielbretter (Sudoku, Wordoku, Tridoku, Zahlenpyramide):** Das Rätsel steht als Text im Feld, eine Zeile je Reihe und
+  `.` für leer; Antippen ändert ihn. Darum lassen sich Rätsel einfügen, teilen und speichern. Statt mit Pfeiltasten wählt
+  man die Lösung über ihre Nummer (Vorschlag von Claude, gilt mit dem Merge).
+- **Tridoku:** Widersprechen sich schon die Vorgaben, gibt es eine Meldung. Die alte App nannte dann trotzdem Lösungen
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **Zahlenpyramide:** Vorgegebene Steine der untersten Reihe bleiben, wie sie sind. Die alte App erhöhte sie manchmal um
+  eins und nannte Lösungen doppelt. Höchstens 20 Reihen statt 100, dafür bis zu 1000 Lösungen statt 10 (Vorschlag von
+  Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

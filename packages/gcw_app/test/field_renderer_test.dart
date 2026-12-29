@@ -231,6 +231,26 @@ void main() {
       expect(segments(tester), 'C#4');
     });
 
+    testWidgets('Spielbrett: Kästchen und Ziffer antippen', (tester) async {
+      await pumpTool(tester, 'sudokusolver');
+      await tapAt(tester, 2.5 / 9, 1.5 / 9);
+      await tester.tap(find.byKey(const ValueKey('board.7')));
+      await tester.pumpAndSettle();
+      String text() => tester
+          .widget<EditableText>(
+            find.descendant(
+              of: find.byKey(const ValueKey('field:board')),
+              matching: find.byType(EditableText),
+            ),
+          )
+          .controller
+          .text;
+      expect(text().split('\n')[1], '..7......');
+      await tester.tap(find.byKey(const ValueKey('board.erase')));
+      await tester.pumpAndSettle();
+      expect(text(), '');
+    });
+
     testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
       await pumpTool(tester, 'flag_lookup');
       await enter(tester, 'code', 'DE');

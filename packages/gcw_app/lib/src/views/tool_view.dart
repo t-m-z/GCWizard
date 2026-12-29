@@ -58,6 +58,7 @@ final class ToolViewController {
     switch (field.kind) {
       case TextFieldKind() ||
           DisplayFieldKind() ||
+          BoardFieldKind() ||
           IntegerFieldKind() ||
           SeedFieldKind() ||
           DecimalFieldKind() ||

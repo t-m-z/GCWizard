@@ -83,7 +83,7 @@ final class Choice {
 /// `GcwCoordinateInput`, `UnitFieldKind` → `GcwUnitInput`,
 /// `AlphabetFieldKind` → `GcwAlphabetChoice`, `FileFieldKind` → `GcwFileField`,
 /// `DateTimeFieldKind` → `GcwDateTimeInput`, `SeedFieldKind` → `GcwSeedField`,
-/// `DisplayFieldKind` → `GcwDisplayField`.
+/// `DisplayFieldKind` → `GcwDisplayField`, `BoardFieldKind` → `GcwBoardField`.
 sealed class FieldKind {
   const FieldKind();
 }
@@ -162,6 +162,12 @@ final class DateTimeFieldKind extends FieldKind {
 /// stehen in `display_input.dart`; das Tool liefert sie über `HasDisplayInput`.
 final class DisplayFieldKind extends FieldKind {
   const DisplayFieldKind();
+}
+
+/// Spielbrett zum Ausfüllen (`String`). Schreibweise und Zeichnung stehen in
+/// `board_input.dart`; das Tool liefert sie über `HasBoardInput`.
+final class BoardFieldKind extends FieldKind {
+  const BoardFieldKind();
 }
 
 /// Größte Startzahl: 32 Bit, auf jeder Plattform genau.
@@ -522,7 +528,7 @@ Result<Object> _check(
   switch (field.kind) {
     case CoordinateFieldKind():
       throw StateError('geprüft in _checkCoordinate');
-    case TextFieldKind() || DisplayFieldKind():
+    case TextFieldKind() || DisplayFieldKind() || BoardFieldKind():
       return value is String ? Ok(value) : _error('error_field_type', id);
     case IntegerFieldKind(:final min, :final max):
       if (value is! num) return _error('error_field_type', id);
