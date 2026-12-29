@@ -42,7 +42,8 @@ void main() {
       var actual = TwilightsUTC(berlin, DateTime.utc(2024, 12, 20, 23));
       for (var time in [actual.astronomicalMorning!, actual.astronomicalEvening!]) {
         expect(time.day, 21);
-        expect(SunPosition(berlin, time).altitudeDeg, closeTo(-18, 0.1));
+        // SunPosition adds about 0.52 degrees for the refraction, twilights are defined without it
+        expect(SunPosition(berlin, time).altitudeDeg, closeTo(-18 + 0.52, 0.05));
       }
     });
 
