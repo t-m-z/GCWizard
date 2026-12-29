@@ -224,6 +224,8 @@ const telegraphCodes = <String, Map<String, String>>{
   'wheatstone_cooke_two': {
     'A': r'[\\ |]',
     'B': r'[\\\ |]',
+    // TODO: Zu prüfen: C und D sind vielleicht vertauscht. Die Symboltabelle
+    // `cookewheatstone_2` zeigt beide andersherum.
     'C': r'[\/ |]',
     'D': r'[/\ |]',
     'E': '[/ |]',
