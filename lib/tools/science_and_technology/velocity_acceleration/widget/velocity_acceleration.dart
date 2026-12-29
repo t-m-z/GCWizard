@@ -212,7 +212,7 @@ class _VelocityAccelerationState extends State<VelocityAcceleration> {
       if (_currentAccelerationMode) {
         value = time(distance: _currentDistance, acceleration: _currentAcceleration);
       } else {
-        value = time(distance: _currentDistance, velocity: _currentAcceleration);
+        value = time(distance: _currentDistance, velocity: _currentVelocity);
       }
     }
 
