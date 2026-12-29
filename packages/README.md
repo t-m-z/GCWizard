@@ -129,6 +129,9 @@ Noch zu prüfen:
 - **Wheatstone-Cooke-Telegraph, zwei Nadeln:** C und D sind vielleicht vertauscht. In der Symboltabelle
   `cookewheatstone_2` hat C dieselbe Form wie L und U, und D dieselbe wie M und V; in der Codetabelle
   (`gauss_weber_telegraph/codes.dart`) ist es umgekehrt. Es fehlt eine Quelle, die das entscheidet.
+- **Fernschreiber:** In den Tabellen der alten App teilen sich bei Murray „(“ und „)“ den Code 30, bei ITA-2 (1929) liegt P
+  auf 24 statt 31, und beim Teletypesetter fehlen die Ziffern 1 und 3. Quellen dafür fehlen; die Stellen sind in
+  `gcw_core/lib/domain/teletypewriter/codes.dart` vermerkt.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 

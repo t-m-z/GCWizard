@@ -832,20 +832,20 @@ rotation_rot18,rotation_rot18,Rot18_rotation_rot18,Rot18,,family_member,rotation
 rotation_rot47,rotation_rot47,Rot47_rotation_rot47,Rot47,,family_member,rotation,B,migrated,,,no,,rot47,lib/tools/crypto_and_encodings/rotation/rot47/widget/rot47.dart
 rotation_rot5,rotation_rot5,Rot5_rotation_rot5,Rot5,,family_member,rotation,B,migrated,,,no,,rot5,lib/tools/crypto_and_encodings/rotation/rot5/widget/rot5.dart
 beghilos,beghilos,Beghilos_beghilos,Beghilos,CRYPTOGRAPHY,family_member,segmentdisplay_output,B,migrated,codec|choice|flag text,,yes,science_and_technology/segment_display/7_segment_display,,lib/tools/crypto_and_encodings/beghilos/widget/beghilos.dart
-algol,algol,ALGOL_algol,ALGOL,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/algol/widget/algol.dart
-ccitt,ccitt,CCITTTeletypewriter_ccitt,CCITTTeletypewriter,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt_teletypewriter/widget/ccitt_teletypewriter.dart
-ccitt_1,ccitt_1,CCITT1_ccitt_1,CCITT1,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt1/widget/ccitt1.dart
-ccitt_2,ccitt_2,CCITT2_ccitt_2,CCITT2,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt2/widget/ccitt2.dart
-ccitt_3,ccitt_3,CCITT3_ccitt_3,CCITT3,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt3/widget/ccitt3.dart
-ccitt_4,ccitt_4,CCITT4_ccitt_4,CCITT4,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt4/widget/ccitt4.dart
-ccitt_5,ccitt_5,CCITT5_ccitt_5,CCITT5,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt5/widget/ccitt5.dart
-ccitt_ancient,ccitt_ancient,AncientTeletypewriter_ccitt_ancient,AncientTeletypewriter,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ancient_teletypewriter/widget/ancient_teletypewriter.dart
-ccitt_ccir476,ccitt_ccir476,CCIR476_ccitt_ccir476,CCIR476,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt_ccir476/widget/ccitt_ccir476.dart
-ccitt_other,ccitt_other,OtherTeletypewriter_ccitt_other,OtherTeletypewriter,,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/other_teletypewriter/widget/other_teletypewriter.dart
-illiac,illiac,ILLIAC_illiac,ILLIAC,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/illiac/widget/illiac.dart
-tts,tts,TTS_tts,TTS,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/tts/widget/tts.dart
-z22,z22,Z22_z22,Z22,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/z22/widget/z22.dart
-zc1,zc1,ZC1_zc1,ZC1,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,open,,,no,,,lib/tools/science_and_technology/teletypewriter/zc1/widget/zc1.dart
+algol,algol,ALGOL_algol,ALGOL,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/algol/widget/algol.dart
+ccitt,ccitt,CCITTTeletypewriter_ccitt,CCITTTeletypewriter,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt_teletypewriter/widget/ccitt_teletypewriter.dart
+ccitt_1,ccitt_1,CCITT1_ccitt_1,CCITT1,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt1/widget/ccitt1.dart
+ccitt_2,ccitt_2,CCITT2_ccitt_2,CCITT2,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt2/widget/ccitt2.dart
+ccitt_3,ccitt_3,CCITT3_ccitt_3,CCITT3,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt3/widget/ccitt3.dart
+ccitt_4,ccitt_4,CCITT4_ccitt_4,CCITT4,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt4/widget/ccitt4.dart
+ccitt_5,ccitt_5,CCITT5_ccitt_5,CCITT5,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt5/widget/ccitt5.dart
+ccitt_ancient,ccitt_ancient,AncientTeletypewriter_ccitt_ancient,AncientTeletypewriter,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ancient_teletypewriter/widget/ancient_teletypewriter.dart
+ccitt_ccir476,ccitt_ccir476,CCIR476_ccitt_ccir476,CCIR476,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/ccitt_ccir476/widget/ccitt_ccir476.dart
+ccitt_other,ccitt_other,OtherTeletypewriter_ccitt_other,OtherTeletypewriter,,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/other_teletypewriter/widget/other_teletypewriter.dart
+illiac,illiac,ILLIAC_illiac,ILLIAC,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/illiac/widget/illiac.dart
+tts,tts,TTS_tts,TTS,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/tts/widget/tts.dart
+z22,z22,Z22_z22,Z22,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/z22/widget/z22.dart
+zc1,zc1,ZC1_zc1,ZC1,SCIENCE_AND_TECHNOLOGY,family_member,teletypewriter,B,migrated,,,no,,,lib/tools/science_and_technology/teletypewriter/zc1/widget/zc1.dart
 vigenere,vigenere,Vigenere_vigenere,Vigenere,,family_member,vigenere_variants,B,open,alphabet codec|choice|flag flag integer text,,yes,crypto_and_encodings/rotation,,lib/tools/crypto_and_encodings/vigenere/widget/vigenere.dart
 coords_rhumbline_projection,coords_rhumbline_projection,WaypointProjectionRhumbline_coords_rhumbline_projection,WaypointProjectionRhumbline,COORDINATES,family_member,waypoint_projection,B,migrated,,,no,coords/map_view,,lib/tools/coords/rhumb_line/widget/rhumbline_waypoint_projection.dart
 coords_waypointprojection,coords_waypointprojection,WaypointProjectionGeodetic_coords_waypointprojection,WaypointProjectionGeodetic,COORDINATES,family_member,waypoint_projection,B,migrated,,,yes,coords/map_view,,lib/tools/coords/waypoint_projection/widget/waypoint_projection_geodetic.dart
