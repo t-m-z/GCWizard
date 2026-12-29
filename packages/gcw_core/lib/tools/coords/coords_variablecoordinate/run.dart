@@ -61,11 +61,7 @@ final class CoordsVariablecoordinateTool
     ];
     final unit = unitOf(ctx, 'length', model.unit);
     final projected = model.bearing.isNotEmpty || model.distance.isNotEmpty;
-    // Ohne Untertyp: Zwei beliebige Zahlen wären sonst Gauß-Krüger-Werte.
-    final formats = [
-      for (final format in ctx.catalogs.coordinateFormats)
-        if (format.subtypes.isEmpty) format,
-    ];
+    final formats = ctx.catalogs.coordinateFormats;
     final seen = <String>{};
     final points = <Coordinate>[], details = <String>[];
     for (final values in assignments(variables)) {
@@ -122,6 +118,8 @@ final class CoordsVariablecoordinateTool
     bool padLeft,
   ) {
     for (final format in formats) {
+      // Zwei beliebige Zahlen wären sonst Gauß-Krüger-Werte.
+      if (!format.mayRead(text) || format.isGuess(text)) continue;
       final point = format.parse(text.trim(), format.options(), whole: true);
       if (point == null) continue;
       if (!padLeft || format.key != 'coords_dmm') return point;

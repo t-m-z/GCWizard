@@ -7,6 +7,30 @@ import 'package:test/test.dart';
 
 import 'coordinate_format_cases.dart';
 
+/// Diese Formate gelten nur in einem Teil Europas. Bei Gauß-Krüger gibt es wie
+/// in der alten App die Meridianstreifen 6°, 9°, 12° und 15°.
+const _regional = <String, _Region>{
+  'coords_gausskrueger': (south: 46, north: 56, west: 4.6, east: 16.4),
+  'coords_lambert': (south: 46, north: 56, west: 4.6, east: 16.4),
+  'coords_swissgrid': (south: 45.7, north: 47.9, west: 5.8, east: 10.6),
+  'coords_swissgridplus': (south: 45.7, north: 47.9, west: 5.8, east: 10.6),
+  'coords_dutchgrid': (south: 50.7, north: 53.6, west: 3.3, east: 7.3),
+  'coords_dfcigrid': (south: 43, north: 50, west: -1, east: 7),
+};
+
+typedef _Region = ({double south, double north, double west, double east});
+
+/// Wie genau ein Format ist, in Grad; ohne Eintrag ein Millionstel.
+const _tolerance = {
+  'coords_dfcigrid': 0.03,
+  'coords_gars': 0.0834,
+  'coords_makaney': 1.1e-4,
+  'coords_reversewhereigo_waldmeister': 1e-5,
+  'coords_reversewherigo_10y_waldmeister': 1e-5,
+  'coords_reversewhereigo_day1976': 4e-4,
+  'coords_reversewherigo_hebi63': 1.7e-5,
+};
+
 /// Formate gegen die Beispiele der alten App (COMP-005).
 void main() {
   CoordinateFormatInfo format(String key) => coordinateFormatByKey(key)!;
@@ -72,26 +96,29 @@ void main() {
         test('${f.key} ${subtype ?? ''}', () {
           final random = Random(1);
           final options = f.options(subtype);
-          // Gauß-Krüger gilt nur in und um Deutschland: Wie in der alten App
-          // gibt es die Meridianstreifen 6°, 9°, 12° und 15°.
-          final local = f.subtypes.isNotEmpty;
+          final region =
+              _regional[f.key] ??
+              const (south: -80, north: 80, west: -180, east: 180);
+          final tolerance = subtype == 'coords_lambert_72'
+              ? 1e-5
+              : _tolerance[f.key] ?? 1e-6;
           for (var i = 0; i < 2000; i++) {
-            final point = local
-                ? Coordinate(
-                    46 + random.nextDouble() * 10,
-                    4.6 + random.nextDouble() * 11.8,
-                  )
-                : Coordinate(
-                    random.nextDouble() * 160 - 80,
-                    random.nextDouble() * 360 - 180,
-                  );
+            final point = Coordinate(
+              region.south +
+                  random.nextDouble() * (region.north - region.south),
+              region.west + random.nextDouble() * (region.east - region.west),
+            );
             final text = f.format(point, options);
             final read = parseCoordinate(f, text, options);
             expect(read, isNotNull, reason: text);
-            expect(read!.latitude, closeTo(point.latitude, 1e-6), reason: text);
+            expect(
+              read!.latitude,
+              closeTo(point.latitude, tolerance),
+              reason: text,
+            );
             expect(
               read.longitude,
-              closeTo(point.longitude, 1e-6),
+              closeTo(point.longitude, tolerance),
               reason: text,
             );
             // Teilfelder ergeben zusammen wieder dieselbe Koordinate.
