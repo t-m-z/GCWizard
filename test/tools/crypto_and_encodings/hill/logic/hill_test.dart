@@ -87,4 +87,37 @@ void main() {
       });
     }
   });
+
+  group("Hill.roundTrip:", () {
+    const alphabetWithUmlauts = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ';
+
+    test('alphabet with a prime number of characters', () {
+      var _alphabet = buildAlphabet(alphabetWithUmlauts);
+      var encrypted = encryptText('Grüße vom Final!', 'HILL', 2, _alphabet);
+      expect(encrypted.text, '');
+      expect(decryptText(encrypted.value, 'HILL', 2, _alphabet).value, 'GRÜßE VOM FINAL!');
+    });
+
+    test('characters after the last letter', () {
+      var _alphabet = buildAlphabet('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+      expect(encryptText('ACT 52!', 'GYBNQKURP', 3, _alphabet).value, 'POH 52!');
+      expect(decryptText('POH 52!', 'GYBNQKURP', 3, _alphabet).value, 'ACT 52!');
+    });
+
+    for (int size = 2; size <= 10; size++) {
+      for (var characters in ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', alphabetWithUmlauts, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789']) {
+        test('generated keys, size: $size, alphabet: $characters', () {
+          var _alphabet = buildAlphabet(characters);
+          for (int i = 0; i < 20; i++) {
+            var key = generateValidKey(size, _alphabet);
+            expect(key.length, size * size);
+            var input = 'THEQUICKBROWNFOXJUMPSOVERALAZYDOGSTREET'.padRight(40, 'X');
+            var encrypted = encryptText(input, key, size, _alphabet);
+            expect(encrypted.text, '');
+            expect(decryptText(encrypted.value, key, size, _alphabet).value.substring(0, 40), input);
+          }
+        });
+      }
+    }
+  });
 }

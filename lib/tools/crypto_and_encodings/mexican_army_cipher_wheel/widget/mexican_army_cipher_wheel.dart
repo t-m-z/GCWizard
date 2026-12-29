@@ -145,7 +145,9 @@ class _MexicanArmyCipherWheelState extends State<MexicanArmyCipherWheel> {
   }
 
   void _calculateOutput() {
-    var keys = [_currentKey1, _currentKey2, _currentKey3, _currentKey4 - _currentLetterValue4 + 1];
+    var key4 = _currentKey4 - _currentLetterValue4 + 1;
+    if (key4 < 79) key4 += 26;
+    var keys = [_currentKey1, _currentKey2, _currentKey3, key4];
 
     if (_currentMode == GCWSwitchPosition.right) {
       _output = decryptMexicanArmyCipherWheel(_currentInput, keys);
