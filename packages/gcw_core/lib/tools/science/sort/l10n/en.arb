@@ -1,0 +1,16 @@
+{
+  "tool.sort": "Sorting",
+  "sort.input": "Text",
+  "sort.type": "Sort",
+  "sort.type_characters": "Characters",
+  "sort.type_words": "Words",
+  "sort.type_lines": "Lines",
+  "sort.type_characters_in_words": "Characters in words",
+  "sort.case_sensitive": "Case sensitive",
+  "sort.descending": "Descending",
+  "sort.details": "Numbered list",
+  "sort.result": "Result",
+  "sort.number": "No.",
+  "sort.part": "Part",
+  "sort.keywords": "order alphabetical"
+}

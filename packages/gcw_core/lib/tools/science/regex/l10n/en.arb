@@ -1,0 +1,17 @@
+{
+  "tool.regex": "Regular expressions",
+  "regex.input": "Text",
+  "regex.pattern": "Regular expression",
+  "regex.multi_line": "^ and $ match at each line",
+  "regex.case_sensitive": "Case sensitive",
+  "regex.unicode": "Unicode",
+  "regex.dot_all": "Dot matches line breaks",
+  "regex.result": "Result",
+  "regex.matches": "Matches",
+  "regex.position": "Position",
+  "regex.match": "Match",
+  "regex.groups": "Groups",
+  "error_regex_syntax": "The regular expression is invalid: {reason}",
+  "error_regex_no_match": "The expression does not match any part of the text.",
+  "regex.keywords": "regex regexp pattern search"
+}

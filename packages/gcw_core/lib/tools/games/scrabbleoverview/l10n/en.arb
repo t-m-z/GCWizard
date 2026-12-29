@@ -1,0 +1,6 @@
+{
+  "tool.scrabbleoverview": "Scrabble: overview",
+  "scrabbleoverview.letter": "Letter",
+  "scrabbleoverview.value": "Value",
+  "scrabbleoverview.keywords": "letter values tiles points frequency"
+}

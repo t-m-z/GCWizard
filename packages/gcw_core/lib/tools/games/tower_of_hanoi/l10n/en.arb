@@ -1,0 +1,10 @@
+{
+  "tool.tower_of_hanoi": "Towers of Hanoi",
+  "tower_of_hanoi.discs": "Number of discs",
+  "tower_of_hanoi.count": "Number of moves",
+  "tower_of_hanoi.moves": "Moves (up to 9 discs), towers from bottom to top",
+  "tower_of_hanoi.move": "Move",
+  "tower_of_hanoi.path": "Disc: tower",
+  "tower_of_hanoi.towers": "Towers after",
+  "tower_of_hanoi.keywords": "puzzle patience game discs tower"
+}

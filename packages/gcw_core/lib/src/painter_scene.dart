@@ -2,8 +2,8 @@
 ///
 /// Ein Tool beschreibt hier, **was** zu sehen ist; gezeichnet wird in der App
 /// von `GcwPainter`. Darum lässt sich eine Zeichnung samt Trefferzonen ohne
-/// Flutter testen. Weitere Formen (Raster, Text, Linien) kommen dazu, sobald
-/// ein Tool sie braucht.
+/// Flutter testen. Weitere Formen (Raster, Linien) kommen dazu, sobald ein Tool
+/// sie braucht.
 library;
 
 /// Rolle einer Form. Die Farbe dazu kennt nur die App.
@@ -82,6 +82,43 @@ final class PainterCircle extends PainterShape {
     height - y,
     radius,
     id: id,
+    tone: tone,
+    color: color,
+  );
+}
+
+/// Kurzer Text in Festbreite, zum Beispiel ein Buchstabe in einem Feld. Er steht
+/// mit seiner Mitte auf ([x], [y]) und ist nie antippbar; dafür ist die Fläche
+/// darunter da.
+final class PainterText extends PainterShape {
+  final double x, y;
+
+  /// Schriftgröße im Maß der Szene.
+  final double size;
+  final String text;
+
+  /// Steht auf dem Kopf.
+  final bool turned;
+  const PainterText(
+    this.x,
+    this.y,
+    this.text, {
+    required this.size,
+    this.turned = false,
+    super.tone,
+    super.color,
+  });
+
+  @override
+  bool contains(double x, double y) => false;
+
+  @override
+  PainterText upsideDown(double width, double height) => PainterText(
+    width - x,
+    height - y,
+    text,
+    size: size,
+    turned: !turned,
     tone: tone,
     color: color,
   );

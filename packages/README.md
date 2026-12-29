@@ -209,9 +209,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   mit einem Fehler; berichtigt. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Periodensystem:** Neun Werte der alten App sind berichtigt, geprüft gegen die Daten des Pakets `mendeleev`: Siedepunkt
   von Kupfer (2562 °C), häufigstes Isotop von Gallium, Zinn, Erbium und Lawrencium, Halbwertszeit von Radium,
-  Protactinium, Americium und Berkelium (waren 1000-mal zu klein) (Vorschlag von Claude, gilt mit dem Merge).
+  Protactinium, Americium und Berkelium (waren 1000-mal zu klein). Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Farbringe auf Widerständen:** Die Toleranzen folgen IEC 60062:2016, also Orange 0,05 %, Gelb 0,02 % und Grau 0,01 %.
-  Das frühere Grau mit 0,05 % ist ein eigener Eintrag (Vorschlag von Claude, gilt mit dem Merge).
+  Das frühere Grau mit 0,05 % ist ein eigener Eintrag. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Wörtersuche:** Wörter dürfen sich überlappen, auch in derselben Zeile („ABC“ und „CDE“ in „ABCDE“). Die alte App
+  fand dort nur das erste (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
