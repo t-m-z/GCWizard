@@ -196,10 +196,17 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Humidex und Windchill:** Der Hinweis richtet sich immer nach °C, auch wenn das Ergebnis in °F erscheint. Von Thomas (TMZ)
   am 29.12.2026 gemergt.
 - **Geschwindigkeit und Beschleunigung:** Die alte App gab bei „Geschwindigkeit aus Strecke und Zeit“ die Strecke aus und
-  rechnete bei „Zeit aus Strecke und Geschwindigkeit“ mit der Beschleunigung; berichtigt (Vorschlag von Claude, gilt mit
-  dem Merge).
+  rechnete bei „Zeit aus Strecke und Geschwindigkeit“ mit der Beschleunigung; berichtigt. Von Thomas (TMZ) am
+  29.12.2026 gemergt.
 - **Papierformate:** Tabloid ist hochkant (11 × 17 Zoll), Ledger quer (17 × 11 Zoll); in der alten App waren beide
-  vertauscht (Vorschlag von Claude, gilt mit dem Merge).
+  vertauscht. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Zahlensysteme:** Nachkommastellen rechnet der Neubau mit Brüchen statt mit `double`. Sie sind auf mindestens 15
+  Dezimalstellen gerundet, darum ergibt das Zurückrechnen wieder die Eingabe. Die alte App rechnete bei negativen Basen
+  oft falsch (Vorschlag von Claude, gilt mit dem Merge).
+- **IEEE 754:** 0, unendlich, NaN und die kleinsten Zahlen hatten in der alten App falsche Werte; 128 Bit brachen ab
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **UFI:** Spanische Umsatzsteuer-IDs kamen beim Entschlüsseln in falscher Reihenfolge heraus, IDs mit führenden Nullen
+  mit einem Fehler; berichtigt (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
@@ -212,6 +219,8 @@ Noch zu prüfen:
 - **Blutalkohol nach Eicker:** Das Körperwasser nimmt hier mit dem Alter ab (− 0,07 je Jahr), die alte App rechnete mit
   +. Dafür spricht, dass die Formel nur so bei 33 Jahren mit Watson übereinstimmt; eine Quelle mit der Formel fehlt.
 - **Feuchtkugeltemperatur:** Der Hinweis ab 25 °C klingt strenger als der ab 27 °C. Vielleicht sind beide vertauscht.
+- **UFI, Belgien:** Beide Apps nehmen nur Umsatzsteuer-IDs mit 0 am Anfang an, wie auch andere Umsetzungen des
+  ECHA-Handbuchs. Neuere belgische IDs beginnen mit 1. Das Handbuch selbst war nicht abrufbar.
 - **Enigma D:** Das Crypto Museum nennt für alle drei Walzen den Übertrag Z, beide Apps benutzen wie bei der K die
   Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
 - **Beatnik:** Rücksprünge zählen beide Apps ab dem Befehl. Ein Beispiel auf esolangs.org („Infinite loop“) geht nur auf,

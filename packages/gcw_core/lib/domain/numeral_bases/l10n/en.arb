@@ -1,0 +1,5 @@
+{
+  "error_numeral_base_length": "Please enter at most {max} characters.",
+  "error_numeral_base_number": "\"{number}\" is not a number in base {base}.",
+  "error_numeral_base_negative": "A negative base has no minus sign: \"{number}\"."
+}

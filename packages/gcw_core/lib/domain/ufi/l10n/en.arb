@@ -1,0 +1,6 @@
+{
+  "error_ufi_length": "A UFI has exactly 16 characters, not counting the hyphens.",
+  "error_ufi_characters": "A UFI does not contain the letters B, I, L, O and Z or special characters.",
+  "error_ufi_checksum": "The check character is wrong. Maybe a character is wrong or swapped.",
+  "error_ufi_content": "The UFI is invalid: country, number or version do not fit."
+}

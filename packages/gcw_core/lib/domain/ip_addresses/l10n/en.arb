@@ -1,0 +1,17 @@
+{
+  "group.ip_addresses": "IP addresses",
+  "ip_addresses.properties": "Network",
+  "ip_addresses.binary": "Binary",
+  "ip_addresses.property": "Property",
+  "ip_addresses.value": "Value",
+  "ip_addresses.mask": "Subnet mask",
+  "ip_addresses.network": "Network address",
+  "ip_addresses.broadcast": "Broadcast",
+  "ip_addresses.first": "First IP",
+  "ip_addresses.last": "Last IP",
+  "ip_addresses.class": "Class",
+  "ip_addresses.total": "Total IPs",
+  "ip_addresses.usable": "Usable IPs",
+  "error_ip_address": "Please enter an IPv4 address, for example 192.168.1.10.",
+  "error_subnet_mask": "Please enter 0 to 32 or a subnet mask such as 255.255.255.0."
+}

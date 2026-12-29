@@ -1,0 +1,6 @@
+{
+  "tool.binary": "Binary numbers",
+  "binary.input": "Numbers",
+  "binary.length": "Length",
+  "binary.keywords": "binary dual base 2 bit decimal"
+}
