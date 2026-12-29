@@ -16,11 +16,11 @@ const _SECONDS_IN_WEEK = 7 * _SECONDS_IN_DAY;
 
 ConvertTimesOutput convertTimes(
     double weeks, double days, double hours, double minutes, double seconds) {
-  int weeksInt = weeks.floor() * _SECONDS_IN_WEEK;
-  int daysInt = days.floor() * _SECONDS_IN_DAY;
-  int hoursInt = hours.floor() * _SECONDS_IN_HOUR;
-  int minutesInt = minutes.floor() * _SECONDS_IN_MINUTE;
-  int secondsInt = seconds.floor();
+  int weeksInt = weeks.truncate() * _SECONDS_IN_WEEK;
+  int daysInt = days.truncate() * _SECONDS_IN_DAY;
+  int hoursInt = hours.truncate() * _SECONDS_IN_HOUR;
+  int minutesInt = minutes.truncate() * _SECONDS_IN_MINUTE;
+  int secondsInt = seconds.truncate();
 
   double weeksFrac = (weeks - weeks.truncate()) * _SECONDS_IN_WEEK;
   double daysFrac = (days - days.truncate()) * _SECONDS_IN_DAY;

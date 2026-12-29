@@ -35,6 +35,32 @@ void main() {
     }
   });
 
+  group("DayOfTheYear.alternateWeekOfYear:", () {
+    List<Map<String, Object?>> _inputsToExpected = [
+      // January 1st is a Sunday
+      {'input' : DateTime(2023, 1, 1), 'expectedOutput' : 1},
+      {'input' : DateTime(2023, 1, 7), 'expectedOutput' : 1},
+      {'input' : DateTime(2023, 1, 8), 'expectedOutput' : 2},
+      {'input' : DateTime(2023, 12, 31), 'expectedOutput' : 53},
+      // Mondays after a leap day or a leap year
+      {'input' : DateTime(2024, 3, 4), 'expectedOutput' : 10},
+      {'input' : DateTime(2025, 1, 6), 'expectedOutput' : 2},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('input: ${elem['input']}', () {
+        expect(alternateWeekOfYear(elem['input'] as DateTime), elem['expectedOutput']);
+      });
+    }
+  });
+
+  group("DayOfTheYear.dayNumber:", () {
+    test('independent of the time zone and daylight saving time', () {
+      expect(dayNumber(DateTime(2023, 7, 1)), 182);
+      expect(dayNumber(DateTime.utc(2023, 7, 1)), 182);
+    });
+  });
+
   group("DayOfTheYear.isoWeekOfYear:", () {
     List<Map<String, Object?>> _inputsToExpected = [
       {'input' : DateTime(2020, 1, 1), 'expectedOutput' : 1},

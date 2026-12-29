@@ -14,6 +14,8 @@ void main() {
         'expectedOutput' : ConvertTimesOutput(0.07142857142857142, 0.5, 12.0, 720.0, 43200.0)},
       {'weeks' : 0.0, 'days': 0.0, 'hours': 3.0, 'minutes': 9.0, 'seconds': 22.5472,
         'expectedOutput' : ConvertTimesOutput(0.018787280423280425, 0.13151096296296297, 3.1562631111111115, 189.37578666666667, 11362.5472)},
+      {'weeks' : 0.0, 'days': -3.5, 'hours': 0.0, 'minutes': 0.0, 'seconds': 0.0,
+        'expectedOutput' : ConvertTimesOutput(-0.5, -3.5, -84.0, -5040.0, -302400.0)},
     ];
 
     for (var elem in _inputsToExpected) {
