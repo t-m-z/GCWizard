@@ -27,6 +27,21 @@ const _formats = {
 /// größer.
 const _fastPixels = 2000000;
 
+/// MIME-Typ und Endung, wenn [bytes] ein Bild sind. Ein Text wie „BMW“ beginnt
+/// wie eine BMP-Datei; anders als ein Bild enthält er aber kein Nullbyte.
+({String mime, String extension})? imageTypeOf(Uint8List bytes) {
+  if (!bytes.contains(0)) return null;
+  return switch (findFormatForData(bytes)) {
+    ImageFormat.jpg => (mime: 'image/jpeg', extension: 'jpg'),
+    ImageFormat.png => (mime: 'image/png', extension: 'png'),
+    ImageFormat.gif => (mime: 'image/gif', extension: 'gif'),
+    ImageFormat.bmp => (mime: 'image/bmp', extension: 'bmp'),
+    ImageFormat.tiff => (mime: 'image/tiff', extension: 'tiff'),
+    ImageFormat.webp => (mime: 'image/webp', extension: 'webp'),
+    _ => null,
+  };
+}
+
 /// Liest [file] mit allen Einzelbildern. Die Aufnahmerichtung eines Fotos
 /// (EXIF) ist danach schon angewendet.
 Result<Image> readImage(FileValue file) {

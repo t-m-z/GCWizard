@@ -1,0 +1,17 @@
+{
+  "tool.base": "Base encodings",
+  "base.input": "Text or encoded text",
+  "base.keywords": "base encoding codierung",
+  "member.base_base16": "Base16",
+  "base.base16.keywords": "base16 hex hexadecimal",
+  "member.base_base32": "Base32",
+  "base.base32.keywords": "base32 rfc4648",
+  "member.base_base58": "Base58 (numbers)",
+  "base.base58.keywords": "base58 flickr",
+  "member.base_base85": "Base85 (ASCII85)",
+  "base.base85.keywords": "base85 ascii85 adobe",
+  "member.base_base91": "Base91",
+  "base.base91.keywords": "base91",
+  "member.base_base122": "Base122",
+  "base.base122.keywords": "base122"
+}

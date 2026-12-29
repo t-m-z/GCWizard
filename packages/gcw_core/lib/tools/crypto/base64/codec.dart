@@ -6,20 +6,14 @@ library;
 
 import 'dart:convert';
 
+import '../../../domain/base/base.dart' as base;
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import 'model.dart';
 
 Result<ToolOutput> encodeBase64(Base64Model model) =>
-    Ok(TextOutput(base64Encode(utf8.encode(model.input))));
+    Ok(TextOutput(base.encodeBase64(utf8.encode(model.input))));
 
-Result<ToolOutput> decodeBase64(Base64Model model) {
-  // Leerraum und Zeilenumbrüche sind in Base64 erlaubt; vor dem Dekodieren weg.
-  final cleaned = model.input.replaceAll(RegExp(r'\s+'), '');
-  try {
-    return Ok(TextOutput(utf8.decode(base64Decode(cleaned))));
-  } on FormatException {
-    // Gezielt die erwartete Ausnahme fangen und in einen Fehlercode übersetzen.
-    return const Err(AppException('error_base64_invalid'));
-  }
-}
+/// Ein Bild kommt als Datei zurück, alles andere als Text.
+Result<ToolOutput> decodeBase64(Base64Model model) =>
+    base.decodedOutput(base.decodeBase64(model.input));
