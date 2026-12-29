@@ -408,5 +408,6 @@
   "error_board_conflict": "The red signs contradict each other",
   "error_board_unsolvable": "There is no solution",
   "error_board_number": "There are only {count} solutions",
-  "error_board_digit": "“{sign}” is not a digit from 1 to 9"
+  "error_board_digit": "“{sign}” is not a digit from 1 to 9",
+  "board.toggle_helper": "Tap cells or type: # is on, . is off"
 }

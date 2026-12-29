@@ -168,7 +168,11 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     display: c.displayInput,
   ),
   BoardFieldKind() => GcwBoardField(
-    input: _textInput(c, singleLine: false, helper: c.text('board.helper')),
+    input: _textInput(
+      c,
+      singleLine: false,
+      helper: c.text(c.boardInput?.helperKey ?? 'board.helper'),
+    ),
     controller: c.form.textController(c.field.id),
     locale: c.locale,
     label: c.text(c.field.labelKey),

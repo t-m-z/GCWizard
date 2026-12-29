@@ -249,7 +249,9 @@ void main() {
     fake((fa, c, seen) {
       final entry = toolEntries.firstWhere((e) => e.id == 'slow_counter');
       c.start((ctx) => entry.runValues({'limit': 2500}, ctx));
-      fa.flushMicrotasks();
+      // `checkpoint()` misst echte Zeit: Auf einem beschäftigten Rechner macht
+      // der Lauf Pausen, und die brauchen die Uhr des Tests.
+      fa.elapse(ms(100));
       expect(c.state.phase, RunPhase.done);
       expect((c.state.output as NumberOutput).value, 2500);
     });

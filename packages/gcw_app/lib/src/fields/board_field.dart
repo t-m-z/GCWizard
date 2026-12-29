@@ -59,33 +59,37 @@ class _GcwBoardFieldState extends State<GcwBoardField> {
           child: GcwPainter(
             scene: board.scene(board.read(text), selected: selected),
             semanticLabel: widget.label,
-            onTap: (cell) => setState(() => _selected = cell),
+            onTap: (cell) => switch (board.toggled) {
+              final toggled? => _set(toggled(text, cell)),
+              null => setState(() => _selected = cell),
+            },
           ),
         ),
-        const SizedBox(height: GcwMetrics.space8),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: GcwMetrics.space4,
-          runSpacing: GcwMetrics.space4,
-          children: [
-            for (final key in board.keys)
-              SizedBox(
-                width: GcwMetrics.minTap,
-                child: OutlinedButton(
-                  key: ValueKey('board.$key'),
-                  style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-                  onPressed: change((cell) => board.typed(text, cell, key)),
-                  child: Text(key),
+        if (board.keys.isNotEmpty) const SizedBox(height: GcwMetrics.space8),
+        if (board.keys.isNotEmpty)
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: GcwMetrics.space4,
+            runSpacing: GcwMetrics.space4,
+            children: [
+              for (final key in board.keys)
+                SizedBox(
+                  width: GcwMetrics.minTap,
+                  child: OutlinedButton(
+                    key: ValueKey('board.$key'),
+                    style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+                    onPressed: change((cell) => board.typed(text, cell, key)),
+                    child: Text(key),
+                  ),
                 ),
+              IconButton(
+                key: const ValueKey('board.erase'),
+                tooltip: tr(widget.locale, 'board.erase'),
+                icon: const Icon(Icons.backspace_outlined),
+                onPressed: change((cell) => board.erased(text, cell)),
               ),
-            IconButton(
-              key: const ValueKey('board.erase'),
-              tooltip: tr(widget.locale, 'board.erase'),
-              icon: const Icon(Icons.backspace_outlined),
-              onPressed: change((cell) => board.erased(text, cell)),
-            ),
-          ],
-        ),
+            ],
+          ),
         const SizedBox(height: GcwMetrics.space8),
         widget.input,
       ],

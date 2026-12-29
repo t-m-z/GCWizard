@@ -251,6 +251,23 @@ void main() {
       expect(text(), '');
     });
 
+    testWidgets('Raster: Antippen schaltet ein Kästchen um', (tester) async {
+      await pumpTool(tester, 'gameoflife', values: {'mode': 'decode'});
+      String text() => tester
+          .widget<EditableText>(
+            find.descendant(
+              of: find.byKey(const ValueKey('field:board')),
+              matching: find.byType(EditableText),
+            ),
+          )
+          .controller
+          .text;
+      await tapAt(tester, 2.5 / 12, 1.5 / 12);
+      expect(text().split('\n')[1], '..#.........');
+      await tapAt(tester, 2.5 / 12, 1.5 / 12);
+      expect(text(), '');
+    });
+
     testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
       await pumpTool(tester, 'flag_lookup');
       await enter(tester, 'code', 'DE');

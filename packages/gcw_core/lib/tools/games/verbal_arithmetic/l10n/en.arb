@@ -1,0 +1,18 @@
+{
+  "tool.verbal_arithmetic": "Verbal Arithmetic, Symbol Matrix",
+  "verbal_arithmetic.keywords": "alphametic cryptarithm send more money symbol matrix emoji equation puzzle letters digits",
+  "verbal_arithmetic.kind": "Search for",
+  "verbal_arithmetic.letters": "Digit per letter",
+  "verbal_arithmetic.words": "Number per word",
+  "verbal_arithmetic.equations": "Equations, one per line, or grid",
+  "verbal_arithmetic.leading_zeros": "Allow leading zeros",
+  "verbal_arithmetic.largest": "Largest number per word (0 = auto)",
+  "verbal_arithmetic.formula": "Formula with the values",
+  "verbal_arithmetic.values": "Values",
+  "verbal_arithmetic.symbol": "Symbol",
+  "verbal_arithmetic.value": "Value",
+  "error_verbal_arithmetic_equation": "This is not an equation: {line}",
+  "error_verbal_arithmetic_empty": "There is nothing to search for",
+  "error_verbal_arithmetic_letters": "At most 10 different letters, there are {count}",
+  "error_verbal_arithmetic_words": "No solution with different numbers from 0 to {max}"
+}

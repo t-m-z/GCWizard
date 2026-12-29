@@ -27,13 +27,21 @@ final class BoardInput {
   /// Taste ihr Zeichen an, sonst ersetzt sie es.
   final int maxLength;
 
+  /// Schaltet ein Kästchen beim Antippen gleich um; dann gibt es keine [keys].
+  final String Function(String text, String cell)? toggled;
+
+  /// Hinweis unter dem Text.
+  final String helperKey;
+
   const BoardInput({
     required this.cells,
     required this.read,
     required this.write,
     required this.scene,
-    required this.keys,
+    this.keys = const [],
     this.maxLength = 1,
+    this.toggled,
+    this.helperKey = 'board.helper',
   });
 
   /// Der Text, nachdem [key] in [cell] geschrieben ist.

@@ -1,0 +1,18 @@
+{
+  "tool.nonogramsolver": "Nonogram Solver",
+  "nonogramsolver.keywords": "nonogram picross hanjie griddler japanese crossword paint by numbers solve create",
+  "nonogramsolver.rows": "Hints of the rows",
+  "nonogramsolver.columns": "Hints of the columns",
+  "nonogramsolver.image": "Image (instead of the drawing)",
+  "nonogramsolver.board": "Drawing",
+  "nonogramsolver.width": "Columns",
+  "nonogramsolver.height": "Rows",
+  "nonogramsolver.picture": "Nonogram",
+  "nonogramsolver.json": "JSON",
+  "error_nonogramsolver_json": "This is not a nonogram in JSON",
+  "error_nonogramsolver_rows": "Row {at} is not possible",
+  "error_nonogramsolver_columns": "Column {at} is not possible",
+  "error_nonogramsolver_empty": "Enter the hints, one line each",
+  "error_nonogramsolver_size": "At most 100 rows and columns",
+  "error_nonogramsolver_sum": "The rows have {rows} filled cells, the columns {columns}"
+}
