@@ -1,0 +1,9 @@
+{
+  "tool.deadfish": "Deadfish",
+  "deadfish.variant": "Commands",
+  "deadfish.variant_idso": "IDSO",
+  "deadfish.variant_xkcd": "XKCD",
+  "deadfish.numbers": "As numbers",
+  "deadfish.keywords": "deadfish idso xkcd fish",
+  "error_deadfish_large": "The number in the program becomes too large."
+}

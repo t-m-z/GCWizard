@@ -1,0 +1,10 @@
+{
+  "tool.beatnik": "Beatnik",
+  "beatnik.version": "Scrabble edition",
+  "beatnik.values": "Word values to find",
+  "beatnik.word": "Word",
+  "beatnik.value": "Value",
+  "beatnik.word_number": "Word",
+  "beatnik.stack_before": "Stack before",
+  "beatnik.keywords": "beatnik cliff biffle scrabble wordvalue"
+}
