@@ -146,8 +146,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   ungenau. Die Scheibe konnte im vierten Ring Zahlen des dritten ausgeben. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026
   gemergt.
 - **Codetafeln der DDR:** Die Zebra-Tafel der alten App verschob W bis Z um eins. Juno, Jupiter und HV A lasen Codewörter nach
-  Ziffern falsch und hingen bei manchen Zahlen fest. Verglichen mit https://scz.bplaced.net/m.html. In beiden Apps berichtigt
-  (Vorschlag von Claude, gilt mit dem Merge).
+  Ziffern falsch und hingen bei manchen Zahlen fest. Verglichen mit https://scz.bplaced.net/m.html. In beiden Apps berichtigt,
+  von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Morse, Kenny, Pollux, Morbit:** Ältere Morsefassungen haben Codes mit mehreren Bedeutungen. Der Neubau liest den Buchstaben
+  und nennt die übrigen, die alte App las die Ziffer oder den letzten Buchstaben. J von 1844 war falsch. Kennys Code veränderte
+  unvollständige Gruppen, Pollux verlor Wortlücken. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

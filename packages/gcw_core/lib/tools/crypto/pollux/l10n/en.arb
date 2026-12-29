@@ -1,0 +1,10 @@
+{
+  "tool.pollux": "Pollux",
+  "pollux.input": "Text",
+  "pollux.key": "Key, e.g. .X--..- X.",
+  "error_pollux_dot": "The key needs at least one dot.",
+  "error_pollux_dash": "The key needs at least one dash.",
+  "error_pollux_space": "The key needs at least one separator, for example X.",
+  "error_pollux_digit": "For the digit {digit} the key needs at least {count} characters.",
+  "pollux.keywords": "morse digits numbers"
+}

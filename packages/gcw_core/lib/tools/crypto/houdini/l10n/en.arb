@@ -1,0 +1,10 @@
+{
+  "tool.houdini": "Houdini Code",
+  "houdini.input": "Text",
+  "houdini.target": "Words stand for",
+  "houdini.target_numbers": "1–10",
+  "houdini.target_letters": "A–J",
+  "houdini.zero": "“Be quick” is 0",
+  "houdini.ten": "“Be quick” is 10",
+  "houdini.keywords": "harryhoudini erikweisz seance mentalist say pray bequick quickly speak now tell look answer please"
+}
