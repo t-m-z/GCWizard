@@ -209,7 +209,7 @@ void main(List<String> args) {
       ..writeln('// Texte der Sprache „$locale“.')
       ..writeln('const Map<String, String> texts = {');
     for (final key in texts.keys.toList()..sort()) {
-      buffer.writeln('  ${jsonEncode(key)}: ${jsonEncode(texts[key])},');
+      buffer.writeln('  ${jsonEncode(key)}: ${_literal(texts[key])},');
     }
     buffer.writeln('};');
     outputs['lib/texts_$locale.g.dart'] = buffer.toString();
@@ -362,7 +362,7 @@ String renderSearchIndex(String locale, Map<String, String> texts) {
     ..writeln('// Titel und Suchbegriffe der Sprache „$locale“ in Suchform.')
     ..writeln('const Map<String, String> searchIndex = {');
   for (final key in texts.keys.where(_searchKey.hasMatch).toList()..sort()) {
-    b.writeln('  ${jsonEncode(key)}: ${jsonEncode(indexText(texts[key]!))},');
+    b.writeln('  ${jsonEncode(key)}: ${_literal(indexText(texts[key]!))},');
   }
   b.writeln('};');
   return b.toString();
@@ -472,8 +472,6 @@ List<String> symbolTableProblems(
 
 /// Erzeugt `symbol_tables.g.dart` (Inhalt vor dem Formatieren).
 String renderSymbolTables(List<SymbolTableFolder> tables) {
-  // JSON-Text ist gültiger Dart-Quelltext, nur `$` ist in Dart besonders.
-  String literal(Object? value) => jsonEncode(value).replaceAll(r'$', r'\$');
   final b = StringBuffer()
     ..writeln(_header)
     ..writeln('// Symboltabellen aus tools/symbol_tables/<key>/ (TOOL-037).')
@@ -490,9 +488,9 @@ String renderSymbolTables(List<SymbolTableFolder> tables) {
     ..writeln('final List<ToolDefinition> symbolTableDefinitions = [');
   for (final (i, t) in tables.indexed) {
     b.writeln(
-      '  symbolTableDefinition(${literal(t.key)}, '
-      'archive: ${literal(t.archive)}'
-      '${t.config.isEmpty ? '' : ', config: const ${literal(t.config)}'}'
+      '  symbolTableDefinition(${_literal(t.key)}, '
+      'archive: ${_literal(t.archive)}'
+      '${t.config.isEmpty ? '' : ', config: const ${_literal(t.config)}'}'
       '${t.hasLicenses ? ', licenses: l$i.symbolTableLicenses' : ''}),',
     );
   }
@@ -753,3 +751,6 @@ Never _fail(String message) {
   stderr.writeln(message);
   exit(1);
 }
+
+/// JSON-Text ist gültiger Dart-Quelltext, nur `$` ist in Dart besonders.
+String _literal(Object? value) => jsonEncode(value).replaceAll(r'$', r'\$');

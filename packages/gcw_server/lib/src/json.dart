@@ -71,6 +71,12 @@ Map<String, Object?> _sceneJson(PainterScene scene) => {
             'center': [x, y],
             'radius': radius,
           },
+          PainterText(:final x, :final y, :final text, :final size) => {
+            'center': [x, y],
+            'text': text,
+            'size': size,
+            if (shape.turned) 'turned': true,
+          },
         },
       },
   ],

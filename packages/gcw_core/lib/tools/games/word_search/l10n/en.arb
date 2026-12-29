@@ -1,0 +1,18 @@
+{
+  "tool.word_search": "Word search in a letter grid",
+  "word_search.grid": "Letter grid (line by line)",
+  "word_search.words": "Words",
+  "word_search.horizontal": "Search horizontally (red)",
+  "word_search.vertical": "Search vertically (green)",
+  "word_search.diagonal": "Search diagonally (blue)",
+  "word_search.reverse": "Also search backwards",
+  "word_search.gaps": "Fill gaps",
+  "word_search.gaps_keep": "Off",
+  "word_search.gaps_down": "Downwards",
+  "word_search.gaps_up": "Upwards",
+  "word_search.gaps_left": "To the left",
+  "word_search.gaps_right": "To the right",
+  "word_search.found": "Words found",
+  "word_search.rest": "Remaining letters",
+  "word_search.keywords": "wordsearch puzzle hidden words letters"
+}

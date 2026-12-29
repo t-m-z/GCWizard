@@ -191,8 +191,34 @@ final class _ScenePainter extends CustomPainter {
             radius * scale,
             paint,
           );
+        case PainterText():
+          _drawText(canvas, shape, paint.color, scale);
       }
     }
+  }
+
+  void _drawText(Canvas canvas, PainterText shape, Color color, double scale) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: shape.text,
+        style: TextStyle(
+          color: color,
+          fontFamily: kMonoFont,
+          fontFamilyFallback: kFontFallback,
+          fontSize: shape.size * scale,
+          height: 1,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    canvas
+      ..save()
+      ..translate(shape.x * scale, shape.y * scale);
+    if (shape.turned) canvas.rotate(math.pi);
+    painter
+      ..paint(canvas, Offset(-painter.width / 2, -painter.height / 2))
+      ..dispose();
+    canvas.restore();
   }
 
   /// Je antippbarer Form ein Knoten: Name, an oder aus, auslösbar.
@@ -221,6 +247,10 @@ final class _ScenePainter extends CustomPainter {
     PainterCircle(:final x, :final y, :final radius) => Rect.fromCircle(
       center: Offset(x * scale, y * scale),
       radius: radius * scale,
+    ),
+    PainterText(:final x, :final y) => Rect.fromCircle(
+      center: Offset(x * scale, y * scale),
+      radius: 0,
     ),
     PainterPolygon(:final points) =>
       (Path()..addPolygon([

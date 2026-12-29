@@ -30,6 +30,35 @@ void main() {
     expect(tester.getSize(find.byType(GcwPainter)), const Size(153, 198));
   });
 
+  testWidgets('Text steht mittig auf seinem Punkt, auch auf dem Kopf', (
+    tester,
+  ) async {
+    const scene = PainterScene(100, 100, [
+      PainterText(50, 50, 'M', size: 40, color: 0xFF000000),
+    ]);
+    for (final shown in [scene, scene.upsideDown()]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Align(
+            child: SizedBox(
+              width: 100,
+              child: GcwPainter(scene: shown, semanticLabel: 'M'),
+            ),
+          ),
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byType(GcwPainter),
+          matching: find.byType(CustomPaint),
+        ),
+        paints
+          ..translate(x: 50.0, y: 50.0)
+          ..paragraph(offset: const Offset(-20, -20)),
+      );
+    }
+  });
+
   testWidgets('große Zeichnung nutzt die Breite, wird aber nicht zu hoch', (
     tester,
   ) async {
