@@ -1,6 +1,6 @@
 /// Häufigkeit von vier Buchstaben hintereinander, je Sprache eine Datei.
 ///
-/// Inhalt nach dem Entpacken: ein Wert je Folge aus dem Alphabet, die letzte
+/// Gepackt mit GZip. Inhalt nach dem Entpacken: ein Wert je Folge aus dem Alphabet, die letzte
 /// Stelle läuft am schnellsten; erst alle niederen, dann alle hohen Bytes.
 /// Erzeugt aus den Dateien der alten App.
 library;
@@ -39,7 +39,7 @@ Future<Result<Uint16List>> loadQuadgrams(
   try {
     bytes = const GZipDecoder().decodeBytes(
       await assets.loadBytes(
-        'lib/tools/crypto/substitutionbreaker/assets/$language.gz',
+        'lib/tools/crypto/substitutionbreaker/assets/$language.bin',
       ),
     );
   } on Object {
