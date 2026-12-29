@@ -1,0 +1,9 @@
+{
+  "tool.rsa_rsa": "RSA",
+  "rsa_rsa.input": "Text or numbers",
+  "rsa_rsa.numbers_encrypted": "Whole numbers, encrypted",
+  "rsa_rsa.characters_encrypted": "Value of each character, encrypted",
+  "rsa_rsa.too_large": "Not reversible because not less than N",
+  "rsa_rsa.numbers_decrypted": "Decrypted numbers",
+  "rsa_rsa.characters_decrypted": "As characters"
+}

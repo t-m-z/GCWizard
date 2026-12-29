@@ -1,0 +1,16 @@
+{
+  "rsa.prime_p": "Prime number p",
+  "rsa.prime_q": "Prime number q",
+  "rsa.public_key": "Public key e",
+  "rsa.private_key": "Private key d",
+  "rsa.n": "N",
+  "rsa.phi": "φ(N)",
+  "rsa.name": "Quantity",
+  "rsa.value": "Value",
+  "rsa.parameters": "Calculated values",
+  "rsa.keywords": "rsa rivest shamir adleman asymmetric primes public private key",
+  "error_rsa_number": "Please enter a number made of digits only.",
+  "error_rsa_not_prime": "This is not a prime number.",
+  "error_rsa_same": "p and q must be different.",
+  "error_rsa_not_coprime": "This key does not fit: it has a common divisor with φ(N) = {phi}."
+}

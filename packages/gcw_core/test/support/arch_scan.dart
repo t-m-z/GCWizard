@@ -57,6 +57,13 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
+    'gcw_core/lib/tools/crypto/substitutionbreaker/quadgrams.dart',
+    '2026-12-29',
+    'package:archive entpackt die Häufigkeitstabellen: 0,3 statt 1,2 MB je '
+        'Sprache (DEP-008; Paket vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
     'gcw_core/lib/domain/hashes/hashes.dart',
     '2026-12-29',
     'package:pointycastle berechnet Hashes wie in der alten App (DEP-008: '

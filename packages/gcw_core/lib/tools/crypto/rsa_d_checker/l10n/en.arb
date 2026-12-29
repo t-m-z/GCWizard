@@ -1,0 +1,7 @@
+{
+  "tool.rsa_d_checker": "RSA: check d",
+  "rsa_d_checker.result": "Result",
+  "rsa_d_checker.check": "Check",
+  "rsa_d_checker.valid": "d fits p and q.",
+  "rsa_d_checker.invalid": "d does not fit: d and φ(N) have a common divisor."
+}

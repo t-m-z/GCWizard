@@ -1,0 +1,18 @@
+{
+  "tool.vigenerebreaker": "Vigenère breaker",
+  "vigenerebreaker.input": "Encrypted text",
+  "vigenerebreaker.language": "Language of the plain text",
+  "vigenerebreaker.language_de": "German",
+  "vigenerebreaker.language_en": "English",
+  "vigenerebreaker.language_fr": "French",
+  "vigenerebreaker.language_es": "Spanish",
+  "vigenerebreaker.key_length_min": "Shortest key",
+  "vigenerebreaker.key_length_max": "Longest key",
+  "vigenerebreaker.text": "Plain text",
+  "vigenerebreaker.key": "Key",
+  "vigenerebreaker.others": "Other keys",
+  "vigenerebreaker.beginning": "Beginning of the text",
+  "vigenerebreaker.keywords": "vigenere crack solve codebreaker autokey find key",
+  "error_vigenerebreaker_order": "The longest key must not be shorter than the shortest.",
+  "error_vigenerebreaker_short": "The text has too few letters for this key length."
+}

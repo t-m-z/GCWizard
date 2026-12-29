@@ -167,8 +167,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Esoterische Programmiersprachen:** In fünf Brainf**k-Varianten (German, Ternary, ScreamCode, Fluffle Puff, UwU) waren
   Befehle vertauscht oder falsch geschrieben. Deadfish setzte 256 und −1 nicht auf 0. COW übersah Sprünge über `mOO`.
   Whitespace brach bei Zahleneingaben ab. Befunge ging bei `?` nie nach unten, las Eingaben von hinten, und der Generator
-  schrieb für vier Zeichen (darunter `$`) ein anderes. Quelle: esolangs.org. In beiden Apps berichtigt (Vorschlag von
-  Claude, gilt mit dem Merge).
+  schrieb für vier Zeichen (darunter `$`) ein anderes. Quelle: esolangs.org. In beiden Apps berichtigt, von Thomas
+  (TMZ) am 29.12.2026 gemergt.
+- **Robot Karol, RSA, Vigenère-Knacker:** Karol verlor Befehle an Zeilenumbrüchen, löschte bei unbekannten Wörtern die Marke
+  unter sich (darum fehlte in jedem H ein Punkt) und vertauschte Hell- und Dunkelorange. RSA nahm p = q an. Der Knacker
+  fand bei Autokey oft einen falschen ersten Schlüsselbuchstaben. In beiden Apps berichtigt (Vorschlag von Claude, gilt
+  mit dem Merge).
 
 Noch zu prüfen:
 
