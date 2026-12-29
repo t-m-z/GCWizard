@@ -7,9 +7,10 @@ String passwordGenerator(String characters, int length) {
   }
 
   var random = getRandom();
+  var runes = characters.runes.toList();
   for (int i = 0; i < length; i++) {
-    var index = random.nextInt(characters.length);
-    out += characters[index];
+    var index = random.nextInt(runes.length);
+    out += String.fromCharCode(runes[index]);
   }
 
   return out;
@@ -44,7 +45,7 @@ double bitEntropy(String text) {
       maxASCII = char;
     }
 
-    if (char > 161 && char <= 255 && char > maxExtASCII) {
+    if (char >= 160 && char <= 255 && char > maxExtASCII) {
       maxExtASCII = char;
     }
 
@@ -64,6 +65,10 @@ double bitEntropy(String text) {
   if (maxTotal > 0) {
     var bitLength = (log(maxTotal) / log(2)).ceil();
     symbolCount += pow(2, bitLength).toInt() - 255;
+  }
+
+  if (symbolCount == 0) {
+    return 0.0;
   }
 
   return text.length * log(symbolCount) / log(2);

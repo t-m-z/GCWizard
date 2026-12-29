@@ -67,7 +67,7 @@ class _RandomizerListsElementsState extends State<_RandomizerListsElements> {
         size: IconButtonSize.SMALL,
         onPressed: () {
           insertIntoGCWClipboard(
-              context, list.join(' ')
+              context, output.join(' ')
           );
         },
       ),

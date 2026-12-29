@@ -93,8 +93,9 @@ String shuffleString(String text, bool removeWhitespace) {
     _text = _text.replaceAll(RegExp(r'\s'), '');
   }
 
-  var list = shuffleList(_text.split('').toList());
-  return list.join();
+  // runes instead of split(''), otherwise emojis would be torn apart
+  var list = shuffleList(_text.runes.toList());
+  return String.fromCharCodes(list);
 }
 
 String shuffleLines(String text) {
