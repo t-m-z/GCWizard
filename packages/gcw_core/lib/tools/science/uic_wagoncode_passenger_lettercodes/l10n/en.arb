@@ -1,0 +1,12 @@
+{
+  "tool.uic_wagoncode_passenger_lettercodes": "UIC passenger coach types",
+  "uic_wagoncode_passenger_lettercodes.keywords": "railway train carriage category",
+  "uic_wagoncode_passenger_lettercodes.letters": "Letters (case-sensitive)",
+  "uic_wagoncode_passenger_lettercodes.country_80": "Germany, DB",
+  "uic_wagoncode_passenger_lettercodes.country_50": "GDR, DR",
+  "uic_wagoncode_passenger_lettercodes.country_81": "Austria, ÖBB",
+  "uic_wagoncode_passenger_lettercodes.country_85": "Switzerland, SBB",
+  "uic_wagoncode_passenger_lettercodes.country_74": "Sweden",
+  "uic_wagoncode_passenger_lettercodes.country_76": "Norway",
+  "uic_wagoncode_passenger_lettercodes.country_other": "other country"
+}

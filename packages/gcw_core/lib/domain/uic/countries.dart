@@ -1,0 +1,95 @@
+/// Ländercodes der Eisenbahn (UIC 920-14). Die Kürzel folgen der Liste der OTIF
+/// (ETV Kennzeichnung 2026).
+library;
+
+/// Ein Land: Zahl, Textschlüssel des Namens und Kürzel (leer, wenn unbekannt).
+typedef UicCountry = ({String number, String nameKey, String letters});
+
+const List<UicCountry> uicCountries = [
+  (number: '10', nameKey: 'common_country_Finland', letters: 'FIN'),
+  (number: '20', nameKey: 'common_country_Russia', letters: 'RUS'),
+  (number: '21', nameKey: 'common_country_Belarus', letters: 'BY'),
+  (number: '22', nameKey: 'common_country_Ukraine', letters: 'UA'),
+  (number: '23', nameKey: 'common_country_Moldova', letters: 'MD'),
+  (number: '24', nameKey: 'common_country_Lithuania', letters: 'LT'),
+  (number: '25', nameKey: 'common_country_Latvia', letters: 'LV'),
+  (number: '26', nameKey: 'common_country_Estonia', letters: 'EST'),
+  (number: '27', nameKey: 'common_country_Kazakhstan', letters: 'KZ'),
+  (number: '28', nameKey: 'common_country_Georgia', letters: 'GE'),
+  (number: '29', nameKey: 'common_country_Uzbekistan', letters: 'UZ'),
+  (number: '30', nameKey: 'common_country_NorthKorea', letters: 'PRK'),
+  (number: '31', nameKey: 'common_country_Mongolia', letters: 'MGL'),
+  (number: '32', nameKey: 'common_country_Vietnam', letters: 'VN'),
+  (
+    number: '33',
+    nameKey: 'common_country_PeoplesRepublicofChina',
+    letters: 'RC',
+  ),
+  (number: '40', nameKey: 'common_country_Cuba', letters: 'CU'),
+  (number: '41', nameKey: 'common_country_Albania', letters: 'AL'),
+  (number: '42', nameKey: 'common_country_Japan', letters: 'J'),
+  (
+    number: '44',
+    nameKey: 'common_country_BosniaandHerzegovina',
+    letters: 'BIH',
+  ),
+  (
+    number: '49',
+    nameKey: 'common_country_BosniaandHerzegovina',
+    letters: 'BIH',
+  ),
+  (
+    number: '50',
+    nameKey: 'common_country_BosniaandHerzegovina',
+    letters: 'BIH',
+  ),
+  (number: '51', nameKey: 'common_country_Poland', letters: 'PL'),
+  (number: '52', nameKey: 'common_country_Bulgaria', letters: 'BG'),
+  (number: '53', nameKey: 'common_country_Romania', letters: 'RO'),
+  (number: '54', nameKey: 'common_country_CzechRepublic', letters: 'CZ'),
+  (number: '55', nameKey: 'common_country_Hungary', letters: 'H'),
+  (number: '56', nameKey: 'common_country_Slovakia', letters: 'SK'),
+  (number: '57', nameKey: 'common_country_Azerbaijan', letters: 'AZ'),
+  (number: '58', nameKey: 'common_country_Armenia', letters: 'AM'),
+  (number: '59', nameKey: 'common_country_Kyrgyzstan', letters: 'KS'),
+  (number: '60', nameKey: 'common_country_Ireland', letters: 'IRL'),
+  (number: '61', nameKey: 'common_country_SouthKorea', letters: 'ROK'),
+  (number: '62', nameKey: 'common_country_Montenegro', letters: 'MNE'),
+  (number: '65', nameKey: 'common_country_NorthMacedonia', letters: 'MK'),
+  (number: '66', nameKey: 'common_country_Tajikistan', letters: 'TJ'),
+  (number: '67', nameKey: 'common_country_Turkmenistan', letters: 'TM'),
+  (number: '68', nameKey: 'common_country_Afghanistan', letters: ''),
+  (number: '70', nameKey: 'common_country_UnitedKingdom', letters: 'GB'),
+  (number: '71', nameKey: 'common_country_Spain', letters: 'E'),
+  (number: '72', nameKey: 'common_country_Serbia', letters: 'SRB'),
+  (number: '73', nameKey: 'common_country_Greece', letters: 'GR'),
+  (number: '74', nameKey: 'common_country_Sweden', letters: 'S'),
+  (number: '75', nameKey: 'common_country_Turkey', letters: 'TR'),
+  (number: '76', nameKey: 'common_country_Norway', letters: 'N'),
+  (number: '78', nameKey: 'common_country_Croatia', letters: 'HR'),
+  (number: '79', nameKey: 'common_country_Slovenia', letters: 'SLO'),
+  (number: '80', nameKey: 'common_country_Germany', letters: 'D'),
+  (number: '81', nameKey: 'common_country_Austria', letters: 'A'),
+  (number: '82', nameKey: 'common_country_Luxembourg', letters: 'L'),
+  (number: '83', nameKey: 'common_country_Italy', letters: 'I'),
+  (number: '84', nameKey: 'common_country_Netherlands', letters: 'NL'),
+  (number: '85', nameKey: 'common_country_Switzerland', letters: 'CH'),
+  (number: '86', nameKey: 'common_country_Denmark', letters: 'DK'),
+  (number: '87', nameKey: 'common_country_France', letters: 'F'),
+  (number: '88', nameKey: 'common_country_Belgium', letters: 'B'),
+  (number: '90', nameKey: 'common_country_Egypt', letters: 'ET'),
+  (number: '91', nameKey: 'common_country_Tunisia', letters: 'TN'),
+  (number: '92', nameKey: 'common_country_Algeria', letters: 'DZ'),
+  (number: '93', nameKey: 'common_country_Morocco', letters: 'MA'),
+  (number: '94', nameKey: 'common_country_Portugal', letters: 'P'),
+  (number: '95', nameKey: 'common_country_Israel', letters: 'IL'),
+  (number: '96', nameKey: 'common_country_Iran', letters: 'IR'),
+  (number: '97', nameKey: 'common_country_Syria', letters: 'SYR'),
+  (number: '98', nameKey: 'common_country_Lebanon', letters: 'RL'),
+  (number: '99', nameKey: 'common_country_Iraq', letters: 'IRQ'),
+];
+
+/// Name des Landes mit der Zahl [number].
+String uicCountryName(String number) =>
+    uicCountries.where((c) => c.number == number).firstOrNull?.nameKey ??
+    'uic.countrycode_invalid';
