@@ -250,12 +250,12 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
       double.infinity),
   PeriodicTableElement('periodictable_element_nickel', 'Ni', 28, 58.6934, 1.91, 1455, 2730, false, false, 4, 10, 8.908,
       58, double.infinity),
-  PeriodicTableElement('periodictable_element_copper', 'Cu', 29, 63.546, 1.9, 1084.62, 2927, false, false, 4, 11, 8.92,
+  PeriodicTableElement('periodictable_element_copper', 'Cu', 29, 63.546, 1.9, 1084.62, 2562, false, false, 4, 11, 8.92,
       63, double.infinity),
   PeriodicTableElement(
       'periodictable_element_zinc', 'Zn', 30, 65.38, 1.65, 419.53, 907, false, false, 4, 12, 7.14, 64, double.infinity),
   PeriodicTableElement('periodictable_element_gallium', 'Ga', 31, 69.723, 1.81, 29.76, 2204, false, false, 4, 13, 5.904,
-      68, double.infinity),
+      69, double.infinity),
   PeriodicTableElement('periodictable_element_germanium', 'Ge', 32, 72.630, 2.01, 938.3, 2820, false, false, 4, 14,
       5.323, 74, double.infinity),
   PeriodicTableElement(
@@ -296,7 +296,7 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
   PeriodicTableElement('periodictable_element_indium', 'In', 49, 114.818, 1.78, 156.6, 2072, false, false, 5, 13, 7.31,
       115, double.infinity),
   PeriodicTableElement('periodictable_element_tin', 'Sn', 50, 118.710, 1.96, 231.93, 2602, false, false, 5, 14, 7.265,
-      118, double.infinity,
+      120, double.infinity,
       comments: ['periodictable_comment_sn']),
   PeriodicTableElement('periodictable_element_antimony', 'Sb', 51, 121.760, 2.05, 630.63, 1587, false, false, 5, 15,
       6.697, 121, double.infinity),
@@ -336,7 +336,7 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
   PeriodicTableElement('periodictable_element_holmium', 'Ho', 67, 164.930328, 1.23, 1461, 2720, false, false, 6, 3, 8.78,
       165, double.infinity),
   PeriodicTableElement('periodictable_element_erbium', 'Er', 68, 167.259, 1.24, 1529, 2868, false, false, 6, 3, 9.045,
-      168, double.infinity),
+      166, double.infinity),
   PeriodicTableElement('periodictable_element_thulium', 'Tm', 69, 168.934218, 1.25, 1545, 1950, false, false, 6, 3, 9.318,
       169, double.infinity),
   PeriodicTableElement('periodictable_element_ytterbium', 'Yb', 70, 173.045, 1.1, 824, 1196, false, false, 6, 3, 6.973,
@@ -391,7 +391,7 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
       'periodictable_element_francium', 'Fr', 87, 223.0197, 0.7, 27, 677, true, false, 7, 1, 1.87, 223, (22.0 / 60 / 24),
       comments: ['periodictable_comment_massnotexact', 'periodictable_comment_mostcommonisotop']),
   PeriodicTableElement(
-      'periodictable_element_radium', 'Ra', 88, 226.0254, 0.9, 700, 1737, true, false, 7, 2, 5.5, 226, 584.73,
+      'periodictable_element_radium', 'Ra', 88, 226.0254, 0.9, 700, 1737, true, false, 7, 2, 5.5, 226, 584730,
       comments: ['periodictable_comment_massnotexact', 'periodictable_comment_mostcommonisotop']),
   PeriodicTableElement(
       'periodictable_element_actinium', 'Ac', 89, 227.0278, 1.1, 1050, 3300, true, false, 7, 3, 10.07, 227, 7946.05,
@@ -403,7 +403,7 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
   PeriodicTableElement(
       'periodictable_element_thorium', 'Th', 90, 232.0377, 1.3, 1755, 4788, true, false, 7, 3, 11.724, 232, 5.12825e12),
   PeriodicTableElement('periodictable_element_protactinium', 'Pa', 91, 231.03588, 1.5, 1568, 4027, true, false, 7, 3,
-      15.37, 231, 365 * 32.760,
+      15.37, 231, 365 * 32760,
       comments: ['periodictable_comment_pa', 'periodictable_comment_mostcommonisotop']),
   PeriodicTableElement(
       'periodictable_element_uranium', 'U', 92, 238.02891, 1.38, 1133, 3930, true, false, 7, 3, 19.16, 238, 365 * 4.468e9),
@@ -414,13 +414,13 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
       'periodictable_element_plutonium', 'Pu', 94, 244.0642, 1.28, 639.4, 3230, true, false, 7, 3, 19.816, 244, 365 * 8e7,
       comments: ['periodictable_comment_massnotexact']),
   PeriodicTableElement(
-      'periodictable_element_americium', 'Am', 95, 243.061375, 1.3, 1176, 2607, true, true, 7, 3, 13.67, 243, 2690.05,
+      'periodictable_element_americium', 'Am', 95, 243.061375, 1.3, 1176, 2607, true, true, 7, 3, 13.67, 243, 2690050,
       comments: ['periodictable_comment_massnotexact', 'periodictable_comment_mostcommonisotop']),
   PeriodicTableElement(
       'periodictable_element_curium', 'Cm', 96, 247.0703, 1.3, 1340, 3110, true, true, 7, 3, 13.51, 247, 569.4e7,
       comments: ['periodictable_comment_massnotexact', 'periodictable_comment_mostcommonisotop']),
   PeriodicTableElement('periodictable_element_berkelium', 'Bk', 97, 247, 1.30, 986, -double.infinity, true, true, 7,
-      3, 14.78, 247, 503.7, comments: [
+      3, 14.78, 247, 503700, comments: [
     'periodictable_comment_bk',
     'periodictable_comment_massnotexact',
     'periodictable_comment_mostcommonisotop'
@@ -451,7 +451,7 @@ final List<PeriodicTableElement> allPeriodicTableElements = [
     'periodictable_comment_mostcommonisotop'
   ]),
   PeriodicTableElement('periodictable_element_lawrencium', 'Lr', 103, 266, 1.3, 1627, -double.infinity, true, true, 7,
-      3, 16.1, 264, (10.0 / 24), comments: [
+      3, 16.1, 266, (10.0 / 24), comments: [
     'periodictable_comment_densityvaries',
     'periodictable_comment_massnotexact',
     'periodictable_comment_mostcommonisotop'
