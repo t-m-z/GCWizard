@@ -35,4 +35,24 @@ void main() {
       });
     }
   });
+
+  group("HashBreaker.breakHash, special cases:", () {
+    void check(String text, String mask, Map<String, String> substitutions, bool found) {
+      test('text: $text, mask: $mask, substitutions: $substitutions', () {
+        var actual = breakHash(md5Digest(text), mask, substitutions, md5Digest);
+        expect(actual?.value, found);
+        expect(actual?.text, found ? text : '');
+      });
+    }
+
+    // without variables, the mask itself has to match
+    check('abc', 'abc', {}, true);
+    check('abc', 'abd', {}, false);
+    // invalid values and step 0
+    check('abc', 'abd', {'a': 'x'}, false);
+    check('5', 'A', {'A': '1-9#0'}, false);
+    // lower case stays
+    check('n49 5', 'n49 A', {'A': '1-9'}, true);
+    check('n49 x5', 'n49 [xa]', {'A': '1-9'}, true);
+  });
 }

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:gc_wizard/tools/wherigo/krevo/logic/readestring.dart';
 
 enum EARWIGO_DEOBFUSCATION { WWB_DEOBF, GSUB_WIG, URWIGO }
@@ -32,11 +34,13 @@ String _gsub_wig_obfuscation(String text) {
   String result = '';
   String rot_palette = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@.-~";
   int plen = rot_palette.length;
+  int position = 0; // Lua counts bytes, an umlaut counts two
 
-  for (int i = 0; i < text.length; i++) {
-    String c = text[i];
+  for (var rune in text.runes) {
+    String c = String.fromCharCode(rune);
     int p = find(rot_palette, c);
-    int jump = (i % 8) + 9;
+    int jump = (position % 8) + 9;
+    position += utf8.encode(c).length;
     if (p != -1) {
       if ((p - 1) < jump) {
         p = p + plen;
@@ -75,21 +79,18 @@ String _wwb_deobf_obfuscation(String str) {
   String? x = '';
   int d = 0;
 
-  for (int i = 0; i < str.length; i++) {
-    String c = str[i];
+  for (var rune in str.runes) {
+    String c = String.fromCharCode(rune);
     int p = find(rot_palette, c);
+    int jump = (d % 8) + 9;
+    d += utf8.encode(c).length;
     if (p != -1) {
-      int jump = (d % 8) + 9;
       p = p + jump;
       if (p > plen) p = p - plen;
       if (p - 1 >= 0) c = rot_palette[p - 1];
     } else {
       x = magic[c];
       if (x != null) c = x;
-    }
-    d++;
-    if (c.codeUnitAt(0) > 127) {
-      d++;
     }
     result += c;
   }

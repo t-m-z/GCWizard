@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:gc_wizard/tools/wherigo/krevo/logic/readestring.dart';
@@ -70,11 +71,12 @@ String obfuscateUrwigoText(String text, String dtable) {
   List<int> dtableCodeUnits = luaStringToString(dtable).codeUnits;
 
   int codeUnit = 0;
-  text.split('').forEach((char) {
-    if (char.codeUnitAt(0) < dtableCodeUnits.length) {
-      codeUnit = 1 + dtableCodeUnits.indexOf(char.codeUnitAt(0));
+  for (var byte in utf8.encode(text)) {
+    if (byte <= 127) {
+      codeUnit = 1 + dtableCodeUnits.indexOf(byte);
     } else {
-      codeUnit = 1 + char.codeUnitAt(0);
+      // only ASCII characters are obfuscated
+      codeUnit = byte;
     }
     if (searchReplace[codeUnit] == null) {
       if (32 <= codeUnit && codeUnit < 127) {
@@ -85,7 +87,7 @@ String obfuscateUrwigoText(String text, String dtable) {
     } else {
       result += searchReplace[codeUnit]!;
     }
-  });
+  }
 
   return result;
 }

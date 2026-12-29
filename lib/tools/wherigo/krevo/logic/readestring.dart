@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:gc_wizard/tools/wherigo/krevo/logic/readustring.dart';
 
 int find(String palette, String char) {
@@ -7,87 +9,61 @@ int find(String palette, String char) {
   return -1;
 }
 
-String gsub_wig(String str) {
-  String result = '';
-  String rot_palette = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@.-~";
-  int plen = rot_palette.length;
-  const magic = {
-    '\u0001': 'B',
-    '\u0002': 'R',
-    '\u0003': ''
-  };
-  String? x;
+const _ROT_PALETTE = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@.-~";
 
+// '\001', '\002' and '\003' stand for parts of '<BR>'
+const _MAGIC = {1: 'B', 2: 'R', 3: ''};
+
+/// Shifts the characters of a string from the Lua code. Lua counts bytes: An umlaut counts two, an escape
+/// sequence like '\001' or '\n' counts one.
+String _rotate(String str, int direction, {required bool keepEscapes}) {
+  const palette = _ROT_PALETTE;
+  var result = '';
+  var position = 0;
+
+  for (var match in RegExp(r'\\(\d{1,3}|\D)|.', dotAll: true, unicode: true).allMatches(str)) {
+    var c = match.group(0)!;
+    var bytes = utf8.encode(c).length;
+    var escaped = match.group(1);
+    if (escaped != null) {
+      bytes = 1;
+      var number = int.tryParse(escaped);
+      if (number != null) {
+        c = String.fromCharCode(number);
+      } else if (!keepEscapes) {
+        c = luaStringToString(c);
+      }
+    }
+
+    var index = c.length == 1 ? palette.indexOf(c) : -1;
+    if (index >= 0) {
+      c = palette[(index + direction * (position % 8 + 9)) % palette.length];
+    } else if (c.length == 1) {
+      c = _MAGIC[c.codeUnitAt(0)] ?? c;
+    }
+    result += c;
+    position += bytes;
+  }
+
+  return decodeUtf8Characters(result);
+}
+
+String gsub_wig(String str) {
   str = str
-      .replaceAll('\\001', '\u0001')
-      .replaceAll('\\002', '\u0002')
-      .replaceAll('\\003', '\u0003')
       .replaceAll('nbsp;', ' ')
       .replaceAll('&lt;', '\u0004')
       .replaceAll('&gt;', '\u0005')
       .replaceAll('&amp;', '\u0006');
 
-  for (int i = 0; i < str.length; i++) {
-    String c = str[i];
-    int p = find(rot_palette, c);
-    if (p != -1) {
-      int jump = (i % 8) + 9;
-      p += jump;
-      if (plen < p) p = p - plen;
-      c = rot_palette[p - 1];
-    } else {
-      x = magic[c];
-      if (x != null) c = x;
-    }
-    result += c;
-  }
-  result = result
+  return _rotate(str, 1, keepEscapes: true)
       .replaceAll('\u0004', '&lt;')
       .replaceAll('\u0005', '&gt;')
       .replaceAll('\u0006', '&amp;');
-  return result;
 }
 
 String wwb_deobf(String str) {
   // Qo, fwt! Rtq4 x82 üos6quv e2s67ko2qvqwN eyp o2wnpl457 -n1oq0 sq0p tvs6 n135 5tsq3 zvqw91H<\001\002>\n\003\003\003\003Xrut3 ctq o01n Rqts282äzqs -rooq4 p3 ss3r1 fuk4. 82t 5p3yo78nx evs tj2 SrzäwnpJ
-  // He, Sie! Hier ist überall Sperrbereich. Und angefasst werden darf hier erst recht nichts.\onq\krr\ono\krv\b\mln\qpr\mln\qprKdfdu Rhd Zksd Fdfdmzsämcd 3hdcdq Zu hgqdm WkZsy tmk udqkZrzdm Rhd kZr Fdkämcd@
-  String result = '';
-  String rot_palette = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@.-~";
-  int plen = rot_palette.length;
-  const magic = {
-    '\\001': 'B',
-    '\\002': 'R',
-    '\\003': ''
-  };
-  String? x = '';
-  int d = 0;
-  int jump = 0;
-
-  str = str
-      .replaceAll('<', '\\004')
-      .replaceAll('>', '\\005')
-      .replaceAll('&', '\\006');
-  str = luaStringToString(str);
-
-  for (int i = 0; i < str.length; i++) {
-    String c = str[i];
-    int p = find(rot_palette, c);
-    if (p != -1) {
-      jump = (d % 8) + 9;
-      p -= jump;
-      if (p < 1) p = p + plen;
-      c = rot_palette[p - 1];
-    } else {
-      x = magic[c];
-      if (x != null) c = x;
-    }
-    d++;
-    if (c.codeUnitAt(0) > 127) d++;
-    result += c;
-  }
-  result = result
-      .replaceAll('\\004', '<')
-      .replaceAll('\\005', '>')
-      .replaceAll('\\006', '&');
-  return result;
+  // He, Sie! Hier ist überall Sperrbereich. Und angefasst werden darf hier erst recht nichts.<BR>
+  // Legen Sie alle Gegenstände wieder an ihren Platz und verlassen Sie das Gelände.
+  return _rotate(str, -1, keepEscapes: false);
 }

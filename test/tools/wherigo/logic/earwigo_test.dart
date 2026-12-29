@@ -41,4 +41,35 @@ void main() {
     }
   });
 
+  group("Wherigo.Earwigo deobfuscation:", () {
+    test('WWB_deobf: markers of <BR>', () {
+      // example from the original code
+      expect(
+          deobfuscateEarwigoText(
+              'Qo, fwt! Rtq4 x82 üos6quv e2s67ko2qvqwN eyp o2wnpl457 -n1oq0 sq0p tvs6 n135 5tsq3 zvqw91H'
+              r'<\001\002>\n\003\003\003\003Xrut3 ctq o01n Rqts282äzqs -rooq4 p3 ss3r1 fuk4.',
+              EARWIGO_DEOBFUSCATION.WWB_DEOBF),
+          'He, Sie! Hier ist überall Sperrbereich. Und angefasst werden darf hier erst recht nichts.'
+          '<BR>\nLegen Sie alle Gegenstände wieder an ihren Platz');
+    });
+
+    test('WWB_deobf: & < >', () {
+      expect(deobfuscateEarwigoText('< & >', EARWIGO_DEOBFUSCATION.WWB_DEOBF), '< & >');
+    });
+
+    test('gsub_wig: an umlaut counts two bytes', () {
+      const escaped = r'\195\188'; // ü
+      var obfuscated = obfuscateEarwigoText('Grüße aus Köln', EARWIGO_DEOBFUSCATION.GSUB_WIG);
+      expect(deobfuscateEarwigoText(obfuscated, EARWIGO_DEOBFUSCATION.GSUB_WIG), 'Grüße aus Köln');
+      expect(deobfuscateEarwigoText(obfuscated.replaceAll('ü', escaped), EARWIGO_DEOBFUSCATION.GSUB_WIG),
+          'Grüße aus Köln');
+    });
+
+    test('gsub_wig: escape sequences count one byte', () {
+      var obfuscated = obfuscateEarwigoText('Eins\nZwei', EARWIGO_DEOBFUSCATION.GSUB_WIG);
+      expect(deobfuscateEarwigoText(obfuscated.replaceAll('\n', r'\n'), EARWIGO_DEOBFUSCATION.GSUB_WIG),
+          r'Eins\nZwei');
+      expect(deobfuscateEarwigoText(r'<\001\002>', EARWIGO_DEOBFUSCATION.GSUB_WIG), '<BR>');
+    });
+  });
 }
