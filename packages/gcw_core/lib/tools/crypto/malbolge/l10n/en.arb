@@ -1,0 +1,9 @@
+{
+  "tool.malbolge": "Malbolge",
+  "malbolge.strict": "Stop at invalid commands",
+  "malbolge.commands": "In command letters",
+  "malbolge.keywords": "malbolge olmstead hell dante",
+  "error_malbolge_length": "A program has between 2 and 59049 characters.",
+  "error_malbolge_program": "This is not a Malbolge program: not every character forms a command.",
+  "error_malbolge_text": "No program was found for this text. Maybe it is too long."
+}

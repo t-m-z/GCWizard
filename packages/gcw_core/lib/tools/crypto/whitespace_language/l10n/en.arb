@@ -1,0 +1,5 @@
+{
+  "tool.whitespace_language": "Whitespace",
+  "whitespace_language.letters": "Readable (S space, T tab, L line feed)",
+  "whitespace_language.keywords": "whitespace space tab linefeed"
+}

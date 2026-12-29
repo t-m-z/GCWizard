@@ -1,0 +1,7 @@
+{
+  "tool.befunge": "Befunge",
+  "befunge.stack_before": "Stack before",
+  "befunge.keywords": "befunge befunge93 chris pressey twodimensional",
+  "error_befunge_size": "A program has at most 25 lines of 80 characters each.",
+  "error_befunge_text": "The text may have {max} characters at most."
+}

@@ -162,8 +162,13 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Enigma und NEMA:** Bei der Enigma drehte die Kerbe der linken Walze diese selbst weiter, und Beta und Gamma drehten mit.
   Die Eintrittswalzen von D, G, K, T und der Bahn waren andersherum verdrahtet, und Swiss-K hatte die Walzen der
   Handels-K. Bei der NEMA war Walze F falsch verdrahtet, und die Zeichen für Ziffern und Buchstaben waren vertauscht.
-  Quelle: cryptomuseum.com. In beiden Apps berichtigt (Vorschlag von Claude, gilt mit dem Merge). Modell G schaltet nur
-  im Neubau mit Zahnrädern und drehender Umkehrwalze.
+  Quelle: cryptomuseum.com. In beiden Apps berichtigt, von Thomas (TMZ) am 29.12.2026 gemergt. Modell G schaltet nur im
+  Neubau mit Zahnrädern und drehender Umkehrwalze.
+- **Esoterische Programmiersprachen:** In fünf Brainf**k-Varianten (German, Ternary, ScreamCode, Fluffle Puff, UwU) waren
+  Befehle vertauscht oder falsch geschrieben. Deadfish setzte 256 und −1 nicht auf 0. COW übersah Sprünge über `mOO`.
+  Whitespace brach bei Zahleneingaben ab. Befunge ging bei `?` nie nach unten, las Eingaben von hinten, und der Generator
+  schrieb für vier Zeichen (darunter `$`) ein anderes. Quelle: esolangs.org. In beiden Apps berichtigt (Vorschlag von
+  Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
@@ -175,6 +180,8 @@ Noch zu prüfen:
   `gcw_core/lib/domain/teletypewriter/codes.dart` vermerkt.
 - **Enigma D:** Das Crypto Museum nennt für alle drei Walzen den Übertrag Z, beide Apps benutzen wie bei der K die
   Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
+- **Beatnik:** Rücksprünge zählen beide Apps ab dem Befehl. Ein Beispiel auf esolangs.org („Infinite loop“) geht nur auf,
+  wenn man ab der Zahl dahinter zählt, andere Beispiele gehen mit der jetzigen Zählung auf.
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 
