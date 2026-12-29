@@ -13,6 +13,8 @@ void main() {
 
       {'input' : 'ABC', 'order54321' : true, 'language' : TeletypewriterCodebook.BAUDOT_12345, 'expectedOutput' : Segments(displays: [['5'], ['2', '3'], ['2', '3', '5']])},
       {'input' : 'ABC', 'order54321' : false, 'language' : TeletypewriterCodebook.BAUDOT_12345, 'expectedOutput' : Segments(displays: [['1'], ['3', '4'], ['1', '3', '4']])},
+      // Baudot 1926: holes in the order 5 4 1 2 3
+      {'input' : 'ABC', 'order54321' : true, 'language' : TeletypewriterCodebook.BAUDOT_54123, 'expectedOutput' : Segments(displays: [['3'], ['2', '5'], ['2', '3', '5']])},
 
     ];
 
@@ -34,9 +36,9 @@ void main() {
         'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: 'YṮ✲', text54123: 'YṮ✲', text12345: 'YṮÉ')},
 
       {'input' : '00100 10001 11000', 'language' : TeletypewriterCodebook.BAUDOT_54123, 'numbersOnly' : true,
-        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: '4o', text54123: '1;✲', text12345: '3.✲')},
+        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: '3.✲', text54123: '1;✲', text12345: '3.&')},
       {'input' : '00100 10001 11000', 'language' : TeletypewriterCodebook.BAUDOT_54123, 'numbersOnly' : false,
-        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: ' UI', text54123: 'AS✲', text12345: 'YṮ✲')},
+        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: 'YṮ✲', text54123: 'AS✲', text12345: 'YṮÉ')},
 
       {'input' : '00100 10001 11000', 'language' : TeletypewriterCodebook.MURRAY, 'numbersOnly' : true,
         'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: ' ,9', text54123: ' ,9', text12345: ' ,')},
@@ -65,9 +67,9 @@ void main() {
         'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: 'YṮ✲', text54123: '', text12345: 'YṮÉ')},
 
       {'input' : [['3'], ['1', '5'], ['1', '2']], 'language' : TeletypewriterCodebook.BAUDOT_54123, 'numbersOnly' : true,
-        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: '4o', text54123: '1;✲', text12345: '3.✲')},
+        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: '3.✲', text54123: '1;✲', text12345: '3.&')},
       {'input' : [['3'], ['1', '5'], ['1', '2']], 'language' : TeletypewriterCodebook.BAUDOT_54123, 'numbersOnly' : false,
-        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: ' UI', text54123: 'AS✲', text12345: 'YṮ✲')},
+        'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: 'YṮ✲', text54123: 'AS✲', text12345: 'YṮÉ')},
 
       {'input' : [['3'], ['1', '5'], ['1', '2']], 'language' : TeletypewriterCodebook.MURRAY, 'numbersOnly' : true,
         'expectedOutput' : PunchtapeOutput(displays: [['3'], ['1', '5'], ['1', '2']], text54321: ' ,9', text54123: '', text12345: ' ,')},
