@@ -241,25 +241,19 @@ class _TeletypewriterPunchTapeState extends State<TeletypewriterPunchTape> {
     var segments = encodePunchtape(
         _currentEncodeInput,
         _currentCode,
-        (_currentCode == TeletypewriterCodebook.BAUDOT_54123 || _currentCode == TeletypewriterCodebook.CCITT_IA5)
-            ? false
-            : true);
+        _currentCode != TeletypewriterCodebook.CCITT_IA5);
     List<String> binaryList = [];
     List<String?> decimalList = [];
     for (var segment in segments.displays) {
       binaryList.add(_segments2binary(
           segment,
           _currentCode,
-          (_currentCode == TeletypewriterCodebook.BAUDOT_54123 || _currentCode == TeletypewriterCodebook.CCITT_IA5)
-              ? false
-              : true));
+          _currentCode != TeletypewriterCodebook.CCITT_IA5));
       decimalList.add(convertBase(
           _segments2binary(
               segment,
               _currentCode,
-              (_currentCode == TeletypewriterCodebook.BAUDOT_54123 || _currentCode == TeletypewriterCodebook.CCITT_IA5)
-                  ? false
-                  : true),
+              _currentCode != TeletypewriterCodebook.CCITT_IA5),
           2,
           10));
     }
@@ -268,7 +262,7 @@ class _TeletypewriterPunchTapeState extends State<TeletypewriterPunchTape> {
         _buildDigitalOutput(segments),
         GCWOutput(
           title: i18n(context, 'telegraph_decode_textmodedecimal'),
-          child: REVERSE_CODEBOOK.contains(_currentCode)
+          child: (REVERSE_CODEBOOK.contains(_currentCode) || _currentCode == TeletypewriterCodebook.CCITT_IA5)
               ? _mirrorListOfBinaryToDecimal(binaryList)
               : decimalList.join(' '),
         ),

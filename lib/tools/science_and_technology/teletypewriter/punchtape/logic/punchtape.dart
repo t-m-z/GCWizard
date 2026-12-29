@@ -57,30 +57,13 @@ String? _segments2decenary(List<String> segments, TeletypewriterCodebook languag
   return convertBase(result, 2, 10);
 }
 
-String _build54321FromBaudot(String DecodeInput) {
-  List<String> result = [];
-  for (var element in DecodeInput.split(' ')) {
-    switch (element.length) {
-      case 1:
-        result.add(element[0]);
-        break;
-      case 2:
-        result.add(element[1] + element[0]);
-        break;
-      case 3:
-        result.add(element[2] + element[1] + element[0]);
-        break;
-      case 4:
-        result.add(element[2] + element[3] + element[1] + element[0]);
-        break;
-      case 5:
-        result.add(element[2] + element[3] + element[4] + element[1] + element[0]);
-        break;
-      default:
-        result.add('');
-    }
-  }
-  return result.join(' ');
+// Holes in the order 5 4 3 2 1 => order 5 4 1 2 3, as used by the code table of 1926
+String _baudot54123From54321(String input) {
+  return input.split(' ').map((element) {
+    if (element.isEmpty) return '';
+    var holes = element.padLeft(5, '0');
+    return holes[0] + holes[1] + holes[4] + holes[3] + holes[2];
+  }).join(' ');
 }
 
 String _mirrorListOfBinary(List<String> binaryList) {
@@ -124,11 +107,11 @@ String _decodeTextPunchtapeSingleMode(
   if (language == TeletypewriterCodebook.BAUDOT_54123) {
     switch (interpreterMode) {
       case PUNCHTAPE_INTERPRETER_MODE.MODE_54321:
-        inputs = _build54321FromBaudot(inputs);
+        inputs = _baudot54123From54321(inputs);
         break;
       case PUNCHTAPE_INTERPRETER_MODE.MODE_12345:
-        inputs = _build54321FromBaudot(inputs);
         inputs = _mirrorListOfBinary(inputs.split(' '));
+        inputs = _baudot54123From54321(inputs);
         break;
       case PUNCHTAPE_INTERPRETER_MODE.MODE_54123:
         break;
@@ -200,15 +183,14 @@ String _decodeVisualPunchtapeSingleMode(List<List<String>> displays, Teletypewri
         break;
       case PUNCHTAPE_INTERPRETER_MODE.MODE_54321:
         List<String> binaryList = _buildBinaryListFromDecimalList(intList);
-        String binaryInputToDecode = _build54321FromBaudot(binaryList.join(' '));
+        String binaryInputToDecode = _baudot54123From54321(binaryList.join(' '));
         intList = _buildIntListFromBinaryList(binaryInputToDecode.split(' '));
         text = decodeTeletypewriter(intList, language, numbersOnly: numbersOnly);
         break;
       case PUNCHTAPE_INTERPRETER_MODE.MODE_12345:
         List<String> binaryList = _buildBinaryListFromDecimalList(intList);
-        String binaryInputToDecode = _build54321FromBaudot(binaryList.join(' '));
-        binaryList = _mirrorListOfBinary(binaryInputToDecode.split(' ')).split(' ');
-        intList = _buildIntListFromBinaryList(binaryList);
+        String binaryInputToDecode = _baudot54123From54321(_mirrorListOfBinary(binaryList));
+        intList = _buildIntListFromBinaryList(binaryInputToDecode.split(' '));
         text = decodeTeletypewriter(intList, language, numbersOnly: numbersOnly);
         break;
     }

@@ -416,7 +416,7 @@ const Map<String, BingoCall> BINGO_CALLS_EN = {
   ),
   '80': BingoCall(
     number: 80,
-    title: ['Ghandi’s breakfast'],
+    title: ['Gandhi’s breakfast'],
     description: 'Because he is said to have ate nothing… eight nothing… geddit?!',
   ),
   '81': BingoCall(
