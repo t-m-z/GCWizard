@@ -202,11 +202,16 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   vertauscht. Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **Zahlensysteme:** Nachkommastellen rechnet der Neubau mit Brüchen statt mit `double`. Sie sind auf mindestens 15
   Dezimalstellen gerundet, darum ergibt das Zurückrechnen wieder die Eingabe. Die alte App rechnete bei negativen Basen
-  oft falsch (Vorschlag von Claude, gilt mit dem Merge).
-- **IEEE 754:** 0, unendlich, NaN und die kleinsten Zahlen hatten in der alten App falsche Werte; 128 Bit brachen ab
-  (Vorschlag von Claude, gilt mit dem Merge).
+  oft falsch. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **IEEE 754:** 0, unendlich, NaN und die kleinsten Zahlen hatten in der alten App falsche Werte; 128 Bit brachen ab.
+  Von Thomas (TMZ) am 29.12.2026 gemergt.
 - **UFI:** Spanische Umsatzsteuer-IDs kamen beim Entschlüsseln in falscher Reihenfolge heraus, IDs mit führenden Nullen
-  mit einem Fehler; berichtigt (Vorschlag von Claude, gilt mit dem Merge).
+  mit einem Fehler; berichtigt. Von Thomas (TMZ) am 29.12.2026 gemergt.
+- **Periodensystem:** Neun Werte der alten App sind berichtigt, geprüft gegen die Daten des Pakets `mendeleev`: Siedepunkt
+  von Kupfer (2562 °C), häufigstes Isotop von Gallium, Zinn, Erbium und Lawrencium, Halbwertszeit von Radium,
+  Protactinium, Americium und Berkelium (waren 1000-mal zu klein) (Vorschlag von Claude, gilt mit dem Merge).
+- **Farbringe auf Widerständen:** Die Toleranzen folgen IEC 60062:2016, also Orange 0,05 %, Gelb 0,02 % und Grau 0,01 %.
+  Das frühere Grau mit 0,05 % ist ein eigener Eintrag (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
@@ -221,6 +226,8 @@ Noch zu prüfen:
 - **Feuchtkugeltemperatur:** Der Hinweis ab 25 °C klingt strenger als der ab 27 °C. Vielleicht sind beide vertauscht.
 - **UFI, Belgien:** Beide Apps nehmen nur Umsatzsteuer-IDs mit 0 am Anfang an, wie auch andere Umsetzungen des
   ECHA-Handbuchs. Neuere belgische IDs beginnen mit 1. Das Handbuch selbst war nicht abrufbar.
+- **Siedepunkte von Silicium und Nickel:** Beide Apps nennen 2355 °C und 2730 °C, neuere Tabellen (CRC) 3265 °C und
+  2913 °C. Welche Werte gelten sollen, ist offen.
 - **Enigma D:** Das Crypto Museum nennt für alle drei Walzen den Übertrag Z, beide Apps benutzen wie bei der K die
   Überträge Y, E und N. Für die Modelle D, K, T und G fehlt ein echter Funkspruch zum Vergleich.
 - **Beatnik:** Rücksprünge zählen beide Apps ab dem Befehl. Ein Beispiel auf esolangs.org („Infinite loop“) geht nur auf,

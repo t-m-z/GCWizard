@@ -1,0 +1,15 @@
+{
+  "tool.resistor_eia96": "Resistor: EIA-96 code",
+  "resistor_eia96.code": "Code",
+  "resistor_eia96.multiplier": "Letter",
+  "resistor_eia96.multiplier_z": "Z: × 0.001",
+  "resistor_eia96.multiplier_y": "Y, R: × 0.01",
+  "resistor_eia96.multiplier_x": "X, S: × 0.1",
+  "resistor_eia96.multiplier_a": "A: × 1",
+  "resistor_eia96.multiplier_b": "B, H: × 10",
+  "resistor_eia96.multiplier_c": "C: × 100",
+  "resistor_eia96.multiplier_d": "D: × 1 000",
+  "resistor_eia96.multiplier_e": "E: × 10 000",
+  "resistor_eia96.multiplier_f": "F: × 100 000",
+  "resistor_eia96.keywords": "electronics ohm smd e96 marking"
+}
