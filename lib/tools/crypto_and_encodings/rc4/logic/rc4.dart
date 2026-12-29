@@ -120,6 +120,12 @@ List<int> _convertToIntList(String input, int base) {
     }
   }
 
+  if (base == 2) {
+    input = input.trim();
+    // without spaces: one group of 8 digits per byte
+    if (!input.contains(' ')) input = insertSpaceEveryNthCharacter(input, 8);
+  }
+
   if (input.contains(' ')) {
     input.split(' ').forEach((text) {
       if (out != null) out = _addToIntList(text, base, out!);

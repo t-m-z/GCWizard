@@ -72,4 +72,13 @@ void main() {
       });
     }
   });
+
+  group("SlashAndPipe.everyLetterHasItsOwnCode:", () {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    for (var type in SLASHANDPIPE_TYPES.values) {
+      test('type: $type', () {
+        expect(decryptSlashAndPipe(encryptSlashAndPipe(letters, type, null), type, null), letters);
+      });
+    }
+  });
 }

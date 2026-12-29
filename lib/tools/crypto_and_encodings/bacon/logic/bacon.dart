@@ -119,6 +119,11 @@ String _inverseString(String text) {
   return substitution(text, {'A': 'B', 'B': 'A'});
 }
 
+/// Is [text] already a code of A and B or of 0 and 1? Whitespace is ignored.
+bool isBaconCode(String text) => isBaconBinaryCode(text) || RegExp(r'^[ABab\s]*$').hasMatch(text);
+
+bool isBaconBinaryCode(String text) => RegExp(r'^[01\s]+$').hasMatch(text);
+
 String analyzeBaconCodeWordwiseAlphabet(String code){
   List<String> listAM = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'];
   List<String> listNZ = ['N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
