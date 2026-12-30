@@ -1,6 +1,7 @@
 /// Nutzungszähler für die Sortierung „Häufig“ (STATE-023).
 ///
-/// Ein Schlüssel je Tool: `v1/usage/<toolId>` mit `{"v": 1, "data":
+/// Ein Schlüssel je Tool: `v1/usage/<toolId>`, bei Familien je Mitglied
+/// (`v1/usage/<familie>/<mitglied>`, STATE-031), mit `{"v": 1, "data":
 /// {"count": n, "lastUsed": "<ISO-Zeit>"}}`. Der Zähler ist unabhängig vom
 /// Verlauf (Verlauf löschen lässt ihn stehen).
 library;

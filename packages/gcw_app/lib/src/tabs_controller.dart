@@ -333,11 +333,12 @@ class TabsController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Speichert die Werte **des Tabs mit dieser ID**.
+  /// Speichert die Werte **des Tabs oder der Vorschau mit dieser ID**.
   ///
   /// Warum eine ID und kein Listenindex? Beim Schließen eines Tabs rutschen die
   /// folgenden Tabs nach vorn. Ein Rückruf mit altem Index würde sonst die Werte
-  /// des Nachbarn überschreiben (STATE-033). Eine unbekannte ID wird ignoriert.
+  /// des Nachbarn überschreiben (STATE-033). Ebenso meldet sich eine Vorschau erst
+  /// ab, wenn die nächste schon da ist. Eine unbekannte ID wird ignoriert.
   ///
   /// Mit [frameId] gilt der Schreibvorgang nur, solange dieser Frame noch im
   /// Stapel liegt (ein spätes Entprell-Signal eines entfernten Frames ändert
@@ -348,7 +349,7 @@ class TabsController extends ChangeNotifier {
     String? frameId,
     String? resultPreview,
   }) {
-    final tab = tabs.where((candidate) => candidate.id == id).firstOrNull;
+    final tab = _find(id);
     if (tab == null) return;
     final frame = frameId == null
         ? tab.top
@@ -358,7 +359,7 @@ class TabsController extends ChangeNotifier {
       ..clear()
       ..addAll(values);
     if (resultPreview != null) tab.resultPreview = _clip(resultPreview);
-    _persistTab(tab);
+    _persistStack(tab);
   }
 
   /// Die Vorschau zeigt höchstens 80 Zeichen. Der Tab merkt sich darum nur den
@@ -478,15 +479,6 @@ class TabsController extends ChangeNotifier {
     } else {
       _persistTab(tab);
     }
-  }
-
-  void snapshotPreview(Map<String, Object?> values) {
-    final current = preview;
-    if (current == null) return;
-    current.values
-      ..clear()
-      ..addAll(values);
-    _persistPreview();
   }
 
   /// Liest einen Tab-Record (STATE-043): `v:2` mit `frames`, `v:1` als Stapel

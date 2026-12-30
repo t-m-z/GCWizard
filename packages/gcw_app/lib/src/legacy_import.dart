@@ -150,7 +150,8 @@ Future<LegacySummary> importLegacyData(
   );
 }
 
-/// Heutige ID zu einer alten (`<Klasse>_<id>`). Der Klassenname hat sich in der
+/// Heutige ID zu einer alten (`<Klasse>_<id>`), bei Familien samt Mitglied
+/// (STATE-031, EXT-031). Der Klassenname hat sich in der
 /// alten App manchmal geändert, dann zählt die ID allein. Auswahlseiten gibt es
 /// nicht mehr; ist daraus ein Tool geworden, zählt dieses.
 String? legacyToolId(List<ToolDefinition> tools, String id) {
@@ -162,7 +163,7 @@ String? legacyToolId(List<ToolDefinition> tools, String id) {
       plain.substring(0, plain.length - '_selection'.length),
   ];
   for (final candidate in candidates) {
-    if (resolveTool(tools, candidate) case final hit?) return hit.tool.id;
+    if (resolveTool(tools, candidate) case final hit?) return hit.id;
   }
   return null;
 }

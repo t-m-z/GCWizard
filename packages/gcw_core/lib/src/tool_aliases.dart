@@ -14,16 +14,55 @@ final class ToolTarget {
   final ToolDefinition tool;
   final Map<String, Object?> values;
   const ToolTarget(this.tool, [this.values = const {}]);
+
+  /// Das Mitglied, falls [tool] eine Familie ist und eines feststeht.
+  String? get memberId => values[memberKey] as String?;
+
+  /// Die ID, unter der die App dieses Ziel führt (siehe [stateIdOf]).
+  String get id => stateIdOf(tool.id, values);
 }
 
-/// Löst [id] auf oder liefert `null`. Reihenfolge: heutige ID, eingetragener
-/// Alias, abgeleiteter Alias `<familie>_<mitglied>`. Groß- und Kleinschreibung
+/// ID für Favoriten, Zähler und Verlauf: bei Familien `<familie>/<mitglied>`,
+/// sobald ein Mitglied gewählt ist, sonst die Tool-ID (STATE-031).
+String stateIdOf(String toolId, Map<String, Object?> values) =>
+    switch (values[memberKey]) {
+      final String member => '$toolId/$member',
+      _ => toolId,
+    };
+
+/// Die Ziele zu [ids] (siehe [stateIdOf]) in deren Reihenfolge. Unbekannte
+/// entfallen (STATE-034).
+List<ToolTarget> targetsOf(
+  Iterable<ToolDefinition> tools,
+  Iterable<String> ids,
+) {
+  final byId = {for (final tool in tools) tool.id: tool};
+  return [for (final id in ids) ?_target((toolId) => byId[toolId], id)];
+}
+
+ToolTarget? _target(ToolDefinition? Function(String id) find, String id) {
+  final slash = id.indexOf('/');
+  if (slash < 0)
+    return switch (find(id)) {
+      final tool? => ToolTarget(tool),
+      null => null,
+    };
+  final tool = find(id.substring(0, slash));
+  final member = id.substring(slash + 1);
+  if (tool == null || !_members(tool).any((m) => m.id == member)) return null;
+  return ToolTarget(tool, {memberKey: member});
+}
+
+/// Löst [id] auf oder liefert `null`. Reihenfolge: heutige ID (auch
+/// `<familie>/<mitglied>`), eingetragener Alias, abgeleiteter Alias `<familie>_<mitglied>`. Groß- und Kleinschreibung
 /// zählt wie in den alten Links nicht.
 ToolTarget? resolveTool(Iterable<ToolDefinition> tools, String id) {
   final wanted = id.toLowerCase();
-  for (final tool in tools) {
-    if (tool.id == wanted) return ToolTarget(tool);
-  }
+  final today = _target(
+    (toolId) => tools.where((tool) => tool.id == toolId).firstOrNull,
+    wanted,
+  );
+  if (today != null) return today;
   for (final tool in tools) {
     for (final alias in tool.aliases) {
       if (alias.id.toLowerCase() == wanted) {

@@ -147,9 +147,8 @@ Alte Schlüssel bleiben stehen, bis jemand „Alle Daten löschen“ wählt. Die
   sie sich später noch holen. Wer die alten Daten dann schon übernommen hat, lädt dafür eine Sicherung.
 - **Verworfen (22):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
 
-Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen
-Tool. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im Multi-Decoder entfallen die Formate DEC,
-DMM und DMS. Die Willkommensseite erscheint nach dem Update neu.
+Grenzen: Mehrere alte Karten werden zu einer. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im
+Multi-Decoder entfallen die Formate DEC, DMM und DMS. Die Willkommensseite erscheint nach dem Update neu.
 
 ## Sicherung und „Alle Daten löschen“
 

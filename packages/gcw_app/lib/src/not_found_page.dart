@@ -22,7 +22,7 @@ class NotFoundPage extends StatefulWidget {
   });
 
   final ToolSearch search;
-  final OpenHit onOpen;
+  final OpenTarget onOpen;
   final VoidCallback onStart;
   final ToolTileInfoOf infoOf;
 

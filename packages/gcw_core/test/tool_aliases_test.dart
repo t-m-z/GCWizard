@@ -17,6 +17,29 @@ ToolDefinition _tool(
 );
 
 void main() {
+  group('stateIdOf (STATE-031)', () {
+    test('Mitglied gehört zur ID und lässt sich auflösen', () {
+      expect(stateIdOf('base64', {'input': 'x'}), 'base64');
+      expect(stateIdOf('rotation', const {}), 'rotation');
+      expect(stateIdOf('rotation', {'member': 'rot5'}), 'rotation/rot5');
+
+      final target = resolveTool(toolDefinitions, 'rotation/rot5')!;
+      expect(target.id, 'rotation/rot5');
+      expect(target.memberId, 'rot5');
+      for (final id in ['rotation/nope', 'nope/rot5', 'base64/x', '/', '']) {
+        expect(resolveTool(toolDefinitions, id), isNull, reason: id);
+      }
+    });
+
+    test('targetsOf behält die Reihenfolge und lässt Unbekanntes weg', () {
+      final ids = ['rotation/rot18', 'weg', 'base64', 'rotation', 'rotation/x'];
+      expect(
+        [for (final target in targetsOf(toolDefinitions, ids)) target.id],
+        ['rotation/rot18', 'base64', 'rotation'],
+      );
+    });
+  });
+
   group('resolveTool', () {
     test('heutige ID, Alias, longId und Großschreibung', () {
       for (final id in [

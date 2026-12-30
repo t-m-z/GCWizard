@@ -11,9 +11,6 @@ import 'l10n.dart';
 import 'tokens.dart';
 import 'tool_tile.dart';
 
-/// Öffnet ein Tool, bei einem Familienmitglied gleich mit dieser Auswahl.
-typedef OpenHit = void Function(ToolDefinition tool, {String? member});
-
 class SearchPage extends StatefulWidget {
   const SearchPage({
     super.key,
@@ -35,12 +32,12 @@ class SearchPage extends StatefulWidget {
   final ValueChanged<String> onQuery;
 
   /// Die zuletzt benutzten Tools, neueste zuerst.
-  final List<ToolDefinition> recentTools;
+  final List<ToolTarget> recentTools;
   final List<String> recentSearches;
 
   /// Enter im Feld: Begriff merken.
   final ValueChanged<String> onSubmitted;
-  final OpenHit onOpen;
+  final OpenTarget onOpen;
   final VoidCallback onClose;
   final ToolTileInfoOf infoOf;
 
@@ -163,14 +160,15 @@ class _SearchPageState extends State<SearchPage> {
     return [
       if (tools.isNotEmpty) ...[
         _Heading(tr(locale, 'block.recent')),
-        for (final (i, tool) in tools.indexed)
+        for (final (i, ToolTarget(:tool, :memberId)) in tools.indexed)
           Padding(
             padding: const EdgeInsets.only(bottom: GcwMetrics.space8),
             child: ToolTile(
               tool: tool,
+              memberId: memberId,
               locale: locale,
-              onTap: () => widget.onOpen(tool),
-              info: widget.infoOf(tool),
+              onTap: () => widget.onOpen(tool, member: memberId),
+              info: widget.infoOf(tool, member: memberId),
               focusNode: i == 0 ? _firstHit : null,
             ),
           ),
@@ -210,7 +208,7 @@ List<Widget> searchHitRows(
   String locale, {
   required ToolSearch search,
   required String query,
-  required OpenHit onOpen,
+  required OpenTarget onOpen,
   required ToolTileInfoOf infoOf,
   FocusNode? firstFocus,
 }) {
@@ -240,11 +238,11 @@ List<Widget> searchHitRows(
         padding: const EdgeInsets.only(top: GcwMetrics.space8),
         child: ToolTile(
           tool: hit.tool,
+          memberId: hit.memberId,
           hit: hit,
           locale: locale,
           onTap: () => onOpen(hit.tool, member: hit.memberId),
-          // Stand und Menü gelten dem Tool, nicht einem Mitglied.
-          info: hit.memberId == null ? infoOf(hit.tool) : ToolTileInfo.none,
+          info: infoOf(hit.tool, member: hit.memberId),
           focusNode: i == 0 ? firstFocus : null,
         ),
       ),
