@@ -209,6 +209,7 @@ class _TupperFormulaState extends State<TupperFormula> {
                 setState(() {
                   _currentK = _board.getK(
                     _currentFormulaMode == GCWSwitchPosition.left,
+                    colors: TUPPER_COLOR_NUMBERS[_currentColorIndex]!,
                   );
                 });
               },

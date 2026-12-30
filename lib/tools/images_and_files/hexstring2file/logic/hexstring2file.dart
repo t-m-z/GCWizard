@@ -31,7 +31,7 @@ Uint8List? _hexString2bytes(String input) {
   if (hex.isEmpty) return null;
 
   for (var i = 0; i < hex.length; i += 2) {
-    var valueString = hex.substring(i, min(i + 2, hex.length - 1));
+    var valueString = hex.substring(i, min(i + 2, hex.length));
     if (valueString.isNotEmpty) {
       var converted = convertBase(valueString, 16, 10);
       int? value = int.tryParse(converted);
@@ -56,7 +56,7 @@ Uint8List? _binaryString2bytes(String input) {
   if (binary.isEmpty) return null;
 
   for (var i = 0; i < binary.length; i += 8) {
-    var valueString = binary.substring(i, min(i + 8, binary.length - 1));
+    var valueString = binary.substring(i, min(i + 8, binary.length));
     if (valueString.isNotEmpty) {
       var converted = convertBase(valueString, 2, 10);
       int? value = int.tryParse(converted);
