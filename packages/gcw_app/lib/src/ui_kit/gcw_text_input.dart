@@ -107,6 +107,8 @@ class GcwTextInput extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           helperText: helperText,
+          // Einige Hinweise erklären auch Farben und Schreibweise.
+          helperMaxLines: 5,
           errorText: errorText,
           suffixIcon: readOnly ? null : _actions(),
         ),

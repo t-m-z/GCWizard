@@ -1,0 +1,6 @@
+{
+  "tool.periodictable": "Periodic table: chart",
+  "periodictable.element": "Element, symbol or number",
+  "periodictable.helper": "Tap or type. Blue: solid, green: liquid, red: gaseous, gray: unknown. Light corner: radioactive. Red symbol: synthetic.",
+  "periodictable.keywords": "chemistry elements chart atomic number symbol group period"
+}

@@ -31,8 +31,13 @@ ToolDefinition symbolTableDefinition(
   final id = '$symbolTablePrefix$key';
   return ToolDefinition(
     id: id,
-    // Unter diesem Namen speichert die alte App ihre Favoriten.
-    aliases: [ToolAlias('SymbolTable_$id')],
+    aliases: [
+      // Unter diesem Namen speichert die alte App ihre Favoriten.
+      ToolAlias('SymbolTable_$id'),
+      // Alte Tools, die dieselben Bilder zeigten.
+      for (final alias in config['aliases'] as List<Object?>? ?? const [])
+        ToolAlias('$alias'),
+    ],
     titleKey: '$id.title',
     category: 'symbolTables',
     server: ServerExposure.omitted,

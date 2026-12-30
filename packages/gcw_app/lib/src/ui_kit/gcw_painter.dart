@@ -215,6 +215,7 @@ final class _ScenePainter extends CustomPainter {
       ..save()
       ..translate(shape.x * scale, shape.y * scale);
     if (shape.turned) canvas.rotate(math.pi);
+    if (shape.vertical) canvas.rotate(-math.pi / 2);
     painter
       ..paint(canvas, Offset(-painter.width / 2, -painter.height / 2))
       ..dispose();

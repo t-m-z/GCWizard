@@ -185,5 +185,6 @@
   "periodic_table.color_light_blue": "Light Blue",
   "periodic_table.color_blue": "Blue",
   "periodic_table.color_pink": "Pink",
-  "periodic_table.color_light_red": "Light Red"
+  "periodic_table.color_light_red": "Light Red",
+  "error_element_unknown": "There is no such element. Enter a symbol or an atomic number."
 }
