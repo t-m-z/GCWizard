@@ -384,6 +384,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
       onOpenPage: _router.push,
       onReplaceData: _replaceData,
       onThemeChanged: _setTheme,
+      sounds: _services.sounds,
       child: MaterialApp.router(
         title: 'GC Wizard',
         debugShowCheckedModeBanner: false,

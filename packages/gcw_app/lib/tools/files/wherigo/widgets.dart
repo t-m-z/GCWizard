@@ -5,8 +5,10 @@ import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../src/l10n.dart';
+import '../../../src/sounds.dart';
 import '../../../src/tokens.dart';
 import '../../../src/ui_kit/gcw_result.dart' show copyResultText;
+import '../../../src/ui_kit/gcw_sound_player.dart';
 import 'reading.dart';
 
 /// Beschriftung und Inhalt, dazu ein Knopf zum Kopieren.
@@ -218,9 +220,10 @@ class _MediumLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final file = this.file;
     final sound = (file?.mime ?? '').startsWith('audio/');
     final name = entry.name.isEmpty ? entry.lua : entry.name;
-    return Row(
+    final line = Row(
       children: [
         Icon(
           sound ? Icons.music_note : Icons.insert_drive_file_outlined,
@@ -239,6 +242,11 @@ class _MediumLine extends StatelessWidget {
         ),
         if (file case final file?) _SaveButton(reading, file),
       ],
+    );
+    if (file == null || !isPlayable(file)) return line;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [line, GcwSoundPlayer(file)],
     );
   }
 }

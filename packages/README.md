@@ -86,6 +86,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | `url_launcher` | Links im Browser öffnen | `lib/platform/open_url.dart` |
 | `file_picker` | Dateien wählen und speichern | `lib/platform/files.dart` |
 | `audio_decoder` | MP3, OGG und Ähnliches in WAV wandeln (MIT, von Thomas (TMZ) am 30.12.2026 freigegeben) | `lib/platform/sound.dart` |
+| `audioplayers` | Töne abspielen (MIT, wie in der alten App; von Thomas (TMZ) am 30.12.2026 freigegeben) | `lib/platform/sound_player.dart` |
 | `location` | Eigener Standort | `lib/platform/location.dart` |
 | `flutter_map` (mit `latlong2`) | Karte zu Koordinaten | `lib/platform/map/flutter_map_surface.dart` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
@@ -502,7 +503,7 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   `UNTIL` und `ELSEIF` nehmen auch ganze Zahlen; `FOR` läuft nicht, wenn das Ziel in der falschen Richtung liegt, und
   `STEP 0` ist ein Fehler; `CONTINUE` in `WHILE` beendet die Schleife nicht; geöffnete Dateien behalten ihr letztes Byte;
   Grafiken beginnen mit Schwarz statt mit Weiß auf Weiß; `DATA` lässt Text in Anführungszeichen, wie er ist. Nach einem
-  Fehler bleibt nur die Ausgabe davor stehen, kein Ersatzwert. Es fehlen: Töne abspielen, die Nachfrage beim Verlassen
+  Fehler bleibt nur die Ausgabe davor stehen, kein Ersatzwert. Es fehlen: die Nachfrage beim Verlassen
   (der Tab behält das Skript) und das Weiterlaufen nach `INPUT` ohne Neuanfang.
 - **Wherigo-Cartridge (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt):** Ein eigener Leser versteht den Lua-Code
   (`gcw_core/lib/domain/lua/`), statt wie die alte App Zeile für Zeile nach Mustern zu suchen. Der Code selbst kommt aus
@@ -514,7 +515,7 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   gelesen; `&lt;`, `&gt;` und `&amp;` zählen bei Earwigo in
   `WWB_deobf` als ein Zeichen, nicht in `gsub_wig`. Ist der Lua-Code beschädigt,
   bleiben Kopfdaten und Medien. Bilder und Töne liest die Seite aus der gewählten Datei, sie fehlen also nach einem
-  Neustart. Es fehlt: Töne abspielen.
+  Neustart. Töne spielt die Seite erst auf Tippen ab.
 
 Noch zu prüfen:
 

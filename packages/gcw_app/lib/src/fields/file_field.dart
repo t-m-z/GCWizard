@@ -20,6 +20,7 @@ import '../file_problem.dart';
 import '../l10n.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
+import '../ui_kit/gcw_sound_player.dart';
 
 class GcwFileField extends StatelessWidget {
   const GcwFileField({
@@ -110,6 +111,8 @@ class GcwFileField extends StatelessWidget {
               ),
           ],
         ),
+        if (_kind.sound && ref != null)
+          if (form.files.resolve(ref) case final file?) GcwSoundPlayer(file),
         if (!picker.isWired)
           Padding(
             padding: const EdgeInsets.only(top: GcwMetrics.space4),

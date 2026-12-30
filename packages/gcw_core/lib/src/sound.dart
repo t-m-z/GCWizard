@@ -64,3 +64,6 @@ Future<FileValue> _decode(FileValue file, SoundDecoder decode) async {
 
 /// Tonarten nach `fileTypeOf`, die ein Gerät entpacken kann.
 const soundTypes = {'mp3', 'ogg', 'flac', 'mp4'};
+
+/// Art des Tons in [file], ohne Angabe des Absenders nach dem Inhalt.
+String soundMimeOf(FileValue file) => file.mime ?? fileTypeOf(file.bytes).mime;

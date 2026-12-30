@@ -31,6 +31,9 @@ dependencies:
   # MP3, OGG und Ähnliches in WAV wandeln; Import nur in
   # lib/platform/sound.dart (Q4, ARCH-005). Freigabe: Maintainer 2026-12-30.
   audio_decoder: ^0.8.2
+  # Töne abspielen; Import nur in lib/platform/sound_player.dart (Q4, ARCH-005).
+  # Freigabe: Maintainer 2026-12-30.
+  audioplayers: ^6.8.1
   # Karte; Import nur in lib/platform/map/flutter_map_surface.dart (Q4, ADR-0013).
   # Freigabe: Maintainer 2026-12-28. latlong2 ist ihr Koordinatentyp.
   flutter_map: ^8.4.0

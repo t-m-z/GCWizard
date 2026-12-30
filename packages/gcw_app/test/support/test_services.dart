@@ -4,6 +4,7 @@ import 'package:gcw_app/platform/map/map_surface.dart';
 import 'package:gcw_app/src/file_picker_port.dart';
 import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/src/sounds.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/all_tools.dart';
 
@@ -17,6 +18,7 @@ AppServices inMemoryServices({
   FilePickerPort? filePicker,
   LocationPort location = const UnwiredLocation(),
   SoundDecoder? decodeSound,
+  SoundPort sound = const UnwiredSound(),
   int Function()? newSeed,
   UrlOpener? openUrl,
   FileSaver? saveFile,
@@ -35,6 +37,7 @@ AppServices inMemoryServices({
     filePicker: filePicker ?? const UnwiredFilePicker(),
     location: location,
     decodeSound: decodeSound ?? (_, _) async => null,
+    sound: sound,
     newSeed: newSeed ?? () => 42,
     openUrl: openUrl ?? (_) async => false,
     saveFile: saveFile ?? (_) async => false,

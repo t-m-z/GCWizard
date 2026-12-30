@@ -16,6 +16,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 
 import 'services.dart';
+import 'sounds.dart';
 
 /// Drei Schriftstufen wie in der UI-Spec (THM-33); kein Schieberegler.
 enum FontSizeLevel {
@@ -60,6 +61,7 @@ final class AppScope extends InheritedWidget {
     required this.onFontLevelChanged,
     this.onOpenPage,
     this.onReplaceData,
+    this.sounds,
     required super.child,
   });
 
@@ -85,6 +87,9 @@ final class AppScope extends InheritedWidget {
   /// Ändert die gespeicherten Daten im Ganzen und baut die App danach neu auf.
   final void Function(DataChange change)? onReplaceData;
 
+  /// Spielt Töne ab; `null` = hier gibt es keine.
+  final Sounds? sounds;
+
   /// Wie [of], aber `null` statt Fehler – für das Fehler-Widget, das auch
   /// außerhalb des Scopes gezeichnet werden kann.
   static AppScope? maybeOf(BuildContext context) =>
@@ -103,5 +108,6 @@ final class AppScope extends InheritedWidget {
       locale != oldWidget.locale ||
       localeChoice != oldWidget.localeChoice ||
       themeMode != oldWidget.themeMode ||
-      fontLevel != oldWidget.fontLevel;
+      fontLevel != oldWidget.fontLevel ||
+      sounds != oldWidget.sounds;
 }

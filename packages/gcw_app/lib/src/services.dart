@@ -20,6 +20,7 @@ import '../platform/map/flutter_map_surface.dart';
 import '../platform/map/map_surface.dart';
 import '../platform/open_url.dart' as platform;
 import '../platform/sound.dart' as platform;
+import '../platform/sound_player.dart' as platform;
 import 'favorites.dart';
 import 'fields/seed_field.dart';
 import 'file_picker_port.dart';
@@ -31,6 +32,7 @@ import 'profile.dart';
 import 'retention_settings.dart';
 import 'root_bundle_asset_source.dart';
 import 'sealable_store.dart';
+import 'sounds.dart';
 import 'usage.dart';
 
 /// `typedef` gibt Funktionstypen einen Namen: lesbarer als die volle Signatur.
@@ -78,6 +80,11 @@ final class AppServices {
   /// Entpackt MP3, OGG und Ähnliches für Tools, die Ton lesen.
   final SoundDecoder decodeSound;
 
+  final SoundPort _sound;
+
+  /// Spielt Töne ab.
+  final Sounds sounds;
+
   final UrlOpener openUrl;
   final FileSaver saveFile;
 
@@ -106,6 +113,7 @@ final class AppServices {
     FilePickerPort filePicker = const UnwiredFilePicker(),
     LocationPort location = const UnwiredLocation(),
     SoundDecoder decodeSound = _noSound,
+    SoundPort sound = const UnwiredSound(),
     SeedSource newSeed = randomSeed,
     Future<void> Function(Iterable<String> keys) eraseOldApp = _keepOldApp,
   }) : this._(
@@ -121,6 +129,7 @@ final class AppServices {
          filePicker: filePicker,
          location: location,
          decodeSound: decodeSound,
+         sound: sound,
          newSeed: newSeed,
          eraseOldApp: eraseOldApp,
        );
@@ -139,9 +148,12 @@ final class AppServices {
     required this.filePicker,
     required this.location,
     required this.decodeSound,
+    required SoundPort sound,
     required this.newSeed,
     required this.eraseOldApp,
-  }) : history = HistoryStore(_storage),
+  }) : _sound = sound,
+       sounds = Sounds(sound),
+       history = HistoryStore(_storage),
        usage = UsageStore(_storage),
        favorites = FavoritesStore(_storage),
        profile = ProfileStore(_storage),
@@ -164,6 +176,7 @@ final class AppServices {
       filePicker: filePicker,
       location: location,
       decodeSound: decodeSound,
+      sound: _sound,
       newSeed: newSeed,
       eraseOldApp: eraseOldApp,
     );
@@ -186,6 +199,7 @@ final class AppServices {
       filePicker: const platform.PlatformFilePicker(),
       location: const platform.PlatformLocation(),
       decodeSound: platform.decodeSound,
+      sound: platform.PlatformSound(),
       // Im Web teilen sich alle Kanäle eine Ablage. Nur die Normal-Variante
       // löst die alte App ab und darf deren Daten löschen.
       eraseOldApp: storagePrefix.isEmpty ? removeLegacyPrefs : _keepOldApp,
