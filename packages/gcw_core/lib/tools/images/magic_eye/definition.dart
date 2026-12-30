@@ -20,6 +20,14 @@ const magicEyeDefinition = ToolDefinition(
   titleKey: 'tool.magic_eye',
   category: 'images',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+    'qr_code',
+  ],
   body: FormBody([
     FieldSpec(
       'file',

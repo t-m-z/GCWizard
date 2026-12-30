@@ -13,6 +13,7 @@ import '../../../domain/images/image_file.dart';
 import '../../../src/coords.dart';
 import '../../../src/fields.dart';
 import '../../../src/map_scene.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -148,6 +149,12 @@ final class ExifTool extends CalcTool<ExifModel> {
     }
     return null;
   }
+
+  /// Die gewählte Datei anders ansehen, wie in der bisherigen App.
+  @override
+  List<OpenToolAction> openActions(ExifModel model, ToolOutput output) => [
+    OpenToolAction('hiddendata', {'mode': 'decode', 'file': model.file}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(ExifTool());

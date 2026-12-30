@@ -10,6 +10,7 @@ const dtmfDefinition = ToolDefinition(
   titleKey: 'tool.dtmf',
   category: 'science',
   codec: true,
+  opensTools: ['waveform', 'hex_dump'],
   body: FormBody([
     FieldSpec('input', 'dtmf.input', TextFieldKind(multiline: true)),
   ]),

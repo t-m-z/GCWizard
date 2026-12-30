@@ -25,6 +25,7 @@ library;
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'open_file.dart';
 import 'l10n.dart';
 import 'result_view.dart';
 import 'services.dart' show FileSaver;
@@ -45,6 +46,7 @@ class GcwRunArea extends StatefulWidget {
     this.coordinateFormat,
     this.ellipsoid = Ellipsoid.wgs84,
     this.onOpenMap,
+    this.fileOpener,
     this.outputBuilder,
     this.actions = const [],
   });
@@ -89,6 +91,9 @@ class GcwRunArea extends StatefulWidget {
 
   /// Öffnet eine Karte des Ergebnisses.
   final ValueChanged<MapScene>? onOpenMap;
+
+  /// Öffnet Dateien des Ergebnisses in anderen Tools.
+  final FileOpener? fileOpener;
 
   @override
   State<GcwRunArea> createState() => _GcwRunAreaState();
@@ -167,6 +172,7 @@ class _GcwRunAreaState extends State<GcwRunArea> {
           coordinateFormat: widget.coordinateFormat,
           ellipsoid: widget.ellipsoid,
           onOpenMap: widget.onOpenMap,
+          fileOpener: widget.fileOpener,
         );
     if (showStale && (shownOutput != null || shownError != null)) {
       // Abgedimmt, aber lesbar und kopierbar (Kontrast bleibt über 3:1).

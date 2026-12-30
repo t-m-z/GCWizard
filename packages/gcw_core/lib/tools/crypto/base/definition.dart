@@ -24,6 +24,14 @@ const baseDefinition = ToolDefinition(
   titleKey: 'tool.base',
   category: 'crypto',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+    'qr_code',
+  ],
   body: FamilyBody(
     [
       Choice(

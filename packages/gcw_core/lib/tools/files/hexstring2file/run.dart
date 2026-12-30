@@ -3,7 +3,6 @@ library;
 
 import '../../../domain/files/file_type.dart';
 import '../../../src/fields.dart';
-import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -64,13 +63,6 @@ final class HexToFileTool extends CalcTool<HexToFileModel> {
           ]),
         );
       });
-
-  @override
-  List<OpenToolAction> openActions(HexToFileModel model, ToolOutput output) => [
-    if (output case SectionsOutput(:final sections))
-      if (sections.first.output case final BinaryOutput file)
-        OpenToolAction('hex_dump', {'file': file.toFile()}),
-  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(HexToFileTool());

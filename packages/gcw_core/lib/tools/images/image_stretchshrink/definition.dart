@@ -9,6 +9,14 @@ const imageStretchShrinkDefinition = ToolDefinition(
   aliases: [ToolAlias('ImageStretchShrink_image_stretchshrink')],
   titleKey: 'tool.image_stretchshrink',
   category: 'images',
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+    'qr_code',
+  ],
   body: FormBody([
     FieldSpec(
       'file',

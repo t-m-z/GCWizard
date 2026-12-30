@@ -14,6 +14,13 @@ const multiToolDefinition = ToolDefinition(
   ],
   titleKey: 'tool.multi_tool',
   category: 'crypto',
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: CustomBody(CustomKind.full, [
     FieldSpec('input', 'multi_tool.input', TextFieldKind(multiline: true)),
     FieldSpec('key', 'multi_tool.key', TextFieldKind(), defaultValue: ''),

@@ -12,6 +12,13 @@ const imageFlipRotateDefinition = ToolDefinition(
   aliases: [ToolAlias('ImageFlipRotate_image_fliprotate')],
   titleKey: 'tool.image_fliprotate',
   category: 'images',
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'qr_code',
+  ],
   body: FormBody([
     FieldSpec(
       'file',
