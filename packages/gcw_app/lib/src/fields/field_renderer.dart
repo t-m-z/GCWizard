@@ -30,6 +30,7 @@ import 'package:gcw_core/gcw_core.dart';
 
 import '../file_picker_port.dart';
 import '../l10n.dart';
+import '../location_port.dart';
 import '../tool_form.dart';
 import 'board_field.dart';
 import 'coordinate_field.dart';
@@ -54,7 +55,11 @@ final class FieldRenderContext {
     this.newSeed = randomSeed,
     this.displayInput,
     this.boardInput,
+    this.location,
   });
+
+  /// Eigener Standort für `CoordinateFieldKind`; `null` = kein Knopf dafür.
+  final LocationPort? location;
 
   /// Spielbrett für `BoardFieldKind`, vom Tool.
   final BoardInput? boardInput;
@@ -136,6 +141,7 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     form: c.form,
     locale: c.locale,
     clipboard: c.clipboard,
+    location: c.location,
     errorText: c.errorText,
   ),
   UnitFieldKind() => _dropdown(c, [

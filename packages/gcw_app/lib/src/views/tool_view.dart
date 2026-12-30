@@ -115,6 +115,7 @@ final class ToolViewController {
         form: form,
         locale: locale,
         clipboard: clipboard,
+        location: location,
         filePicker: filePicker,
         error: error?.fields['field'] == id ? error : null,
       ),

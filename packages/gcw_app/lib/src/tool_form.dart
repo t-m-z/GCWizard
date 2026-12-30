@@ -307,6 +307,12 @@ final class ToolForm extends ChangeNotifier {
     Coordinate coordinate,
   ) => _writeCoordinate(id, format, format.options(), coordinate);
 
+  /// Setzt [coordinate] und behält das Format des Feldes.
+  void moveCoordinate(String id, Coordinate coordinate) {
+    final (:format, :options) = _formats[id]!;
+    _writeCoordinate(id, format, options, coordinate);
+  }
+
   void _writeCoordinate(
     String id,
     CoordinateFormatInfo format,

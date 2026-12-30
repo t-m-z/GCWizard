@@ -453,6 +453,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
   Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Eigener Standort an Koordinatenfeldern (Vorschlag von Claude):** Der Knopf übernimmt eine Messung sofort, wenn sie auf
+  20 m genau ist, sonst nach zehn Sekunden die beste. Das Format des Feldes bleibt. Die alte App nahm immer die erste
+  Messung.
 - **Töne bei DTMF und MIDI (Vorschlag von Claude):** Beide Tools berechnen ihre Töne als WAV-Datei, die sich auch
   speichern lässt. DTMF spielt bis zu 200 Tasten mit je 160 ms und 80 ms Pause. „MIDI-Definitionen“ spielt eine einzelne
   Note als angeschlagene Saite. Lautstärke und Instrument lassen sich nicht wählen; die Klangdatei der alten App enthält

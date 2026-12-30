@@ -11,9 +11,11 @@ import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n.dart';
+import '../location_port.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
 import '../ui_kit/gcw_coordinate_format_choice.dart';
+import '../ui_kit/gcw_location_button.dart';
 
 class GcwCoordinateField extends StatelessWidget {
   const GcwCoordinateField({
@@ -22,6 +24,7 @@ class GcwCoordinateField extends StatelessWidget {
     required this.form,
     required this.locale,
     required this.clipboard,
+    this.location,
     this.errorText,
   });
 
@@ -29,6 +32,9 @@ class GcwCoordinateField extends StatelessWidget {
   final ToolForm form;
   final String locale;
   final ClipboardService clipboard;
+
+  /// Eigener Standort; `null` = kein Knopf dafür.
+  final LocationPort? location;
   final String? errorText;
 
   @override
@@ -53,6 +59,13 @@ class GcwCoordinateField extends StatelessWidget {
                   ),
                 ),
               ),
+              if (location case final location?)
+                GcwLocationButton(
+                  key: ValueKey('location:${field.id}'),
+                  location: location,
+                  locale: locale,
+                  onLocated: (point) => form.moveCoordinate(field.id, point),
+                ),
               IconButton(
                 key: ValueKey('paste:${field.id}'),
                 tooltip: tr(locale, 'coord.paste'),
