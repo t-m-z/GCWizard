@@ -15,10 +15,11 @@ library;
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../platform/map/map_surface.dart';
 import '../fields/field_renderer.dart';
 import '../file_picker_port.dart';
 import '../location_port.dart';
-import '../services.dart' show FileSaver;
+import '../services.dart' show FileSaver, UrlOpener;
 import '../tool_data.dart';
 import '../tool_form.dart';
 import 'symbol_table_library.dart';
@@ -33,6 +34,8 @@ final class ToolViewController {
     required this.state,
     required this.symbolTables,
     required this.data,
+    required this.map,
+    this.coordinateFormat,
     this.location = const UnwiredLocation(),
     this.filePicker = const UnwiredFilePicker(),
     this.saveFile,
@@ -45,6 +48,12 @@ final class ToolViewController {
   final ToolForm form;
   final String locale;
   final ClipboardService clipboard;
+
+  /// Karte und Öffner für ihre Quellenangabe, für `GcwMapFrame`.
+  final ({MapSurface surface, UrlOpener openUrl}) map;
+
+  /// Schlüssel des Standardformats aus den Einstellungen.
+  final String? coordinateFormat;
 
   /// Eigener Standort des Geräts.
   final LocationPort location;

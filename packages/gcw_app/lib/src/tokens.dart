@@ -108,6 +108,9 @@ abstract final class GcwMapColors {
   static const Color line = Color(0xFFF44336);
   static const Color outline = Color(0xFFFFFFFF);
   static const Color text = Color(0xFF26282F);
+
+  /// Eigener Standort und seine Genauigkeit.
+  static const Color location = Color(0xFF1565C0);
 }
 
 /// Schriftfamilien (THM-42/43). Fallback deckt Unicode-Zeichen ab.

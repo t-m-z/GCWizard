@@ -414,7 +414,14 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   gemergt).
 - **JAB Code:** Text steht mit einem Byte je Zeichen im Code, wie bisher; das Eurozeichen hat den eigenen Platz des
   Verfahrens, und Text mit anderen Zeichen steht als UTF-8 darin. Fehlen Teile eines Codes aus mehreren Symbolen,
-  erscheint der lesbare Teil als „unvollständig“ (Vorschlag von Claude, gilt mit dem Merge).
+  erscheint der lesbare Teil als „unvollständig“ (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Kartenansicht (Vorschlag von Claude, gilt mit dem Merge):** Das Tool zeigt Punkte und Linien als Listen; die Karte
+  öffnet sich erst auf Knopfdruck und lädt erst dann Kacheln. Eine Karte aus einem Link überschreibt die gespeicherte
+  nicht, man kann sie speichern, hinzufügen oder verwerfen. Das JSON ist das der alten App. GPX und KML kennen keine
+  Kreise; sie stehen als Linie in der Datei und werden beim Öffnen wieder erkannt. Neue Punkte wechseln durch fünf feste
+  Farben statt zufälliger. Es fehlen: Satellitenbild (Mapbox-Token), wählbares Symbol für die eigene Position, „Ergebnis
+  zur Karte“ aus anderen Tools und die Übernahme der gespeicherten Karte aus der alten App (bis dahin: dort als JSON
+  speichern, hier öffnen).
 
 Noch zu prüfen:
 

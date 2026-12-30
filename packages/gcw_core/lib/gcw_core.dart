@@ -47,10 +47,12 @@ export 'src/symbol_table_tool.dart';
 export 'src/symbols.dart';
 export 'src/units.dart';
 
-// Fachlogik, die eine eigene View braucht (Farbwähler in `colors`)
+// Fachlogik, die eine eigene View braucht (Farbwähler in `colors`, Karte in
+// `coords_openmap`)
 export 'domain/colors/color_spaces.dart'
     show RgbRounding, colorSpaceById, readColor, readColorNumbers;
 export 'domain/colors/colors.dart' show RgbColor;
+export 'domain/map_drawing/drawing_import.dart';
 
 // Generierte Listen (ADR-0040: nicht eingecheckt, vom Setup erzeugt) und ihre
 // Verdrahtung. `toolEntries` (alle Tools) steht bewusst in `all_tools.dart`.
