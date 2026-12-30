@@ -691,11 +691,18 @@ class Logical {
 	}
 
 	static Point<int>? _jsonValueFromString(String value, Logical logical) {
-		var yBlock = alphabet_AZ[value[0].toUpperCase()]! - 2;
-		var yLine = int.tryParse(value[1]) ?? 0;
+		// The numbers have two digits, if there are more than 10 items.
+		var match = RegExp(r'^([A-Za-z])(\d+)([A-Za-z])(\d+)$').firstMatch(value);
+		if (match == null) return null;
 
-		var xBlock = logical.mapColumnToRowBlockIndex(alphabet_AZ[value[2].toUpperCase()]! - 1);
-		var xLine = int.tryParse(value[3]) ?? 0;
+		var yBlock = alphabet_AZ[match.group(1)!.toUpperCase()]! - 2;
+		var yLine = int.parse(match.group(2)!);
+
+		var xBlock = logical.mapColumnToRowBlockIndex(alphabet_AZ[match.group(3)!.toUpperCase()]! - 1);
+		var xLine = int.parse(match.group(4)!);
+
+		// An index beyond the block would name a cell of another block.
+		if (yLine >= logical.itemsCount || xLine >= logical.itemsCount) return null;
 
 		return Point<int>(logical.fullLine(xBlock, xLine), logical.fullLine(yBlock, yLine));
 	}

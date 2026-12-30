@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:gc_wizard/application/i18n/logic/app_localizations.dart';
@@ -18,7 +16,6 @@ import 'package:gc_wizard/common_widgets/switches/gcw_twooptions_switch.dart';
 import 'package:gc_wizard/common_widgets/textfields/gcw_textfield.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 import 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle.dart';
-import 'package:gc_wizard/utils/math_utils.dart';
 
 class EuclidicTriangle extends StatefulWidget {
   const EuclidicTriangle({super.key});
@@ -130,8 +127,9 @@ class EuclidicTriangleState extends State<EuclidicTriangle> {
         onPressed: () {
           setState(() {
             if (_allBasicDataAvailable()) {
+              var valid = true;
               if (_currentMode == GCWSwitchPosition.right) {
-                _calculateABC();
+                valid = _calculateABC();
               } else {
                 _A = XYPoint(
                   x: double.parse(_currentAxInput),
@@ -146,7 +144,7 @@ class EuclidicTriangleState extends State<EuclidicTriangle> {
                   y: double.parse(_currentCyInput),
                 );
               }
-              if (_degeneratedTriangle(_A, _B, _C)) {
+              if (!valid || triangleIsDegenerate(_A, _B, _C)) {
                 showSnackBar(i18n(context, 'triangle_error_invalid'), context);
               } else {
                 _currentTriangle = Triangle(_A, _B, _C);
@@ -466,86 +464,14 @@ class EuclidicTriangleState extends State<EuclidicTriangle> {
     return result;
   }
 
-  void _calculateABC() {
-    // https://www.arndt-bruenner.de/mathe/scripts/Dreiecksberechnung.htm
-    double a = 0.0;
-    double b = 0.0;
-    double c = 0.0;
-    double alpha = 0.0;
-    double beta = 0.0;
-    double gamma = 0.0;
+  bool _calculateABC() {
+    final points = triangleFromSidesAngles(_currentSWMode, double.parse(_currentSWInput1),
+        double.parse(_currentSWInput2), double.parse(_currentSWInput3));
+    if (points == null) return false;
 
-    switch (_currentSWMode) {
-      case 0: // sss => calculate www
-        a = double.parse(_currentSWInput1);
-        b = double.parse(_currentSWInput2);
-        c = double.parse(_currentSWInput3);
-
-        alpha = radianToDegrees(acos((b * b + c * c - a * a) / (2 * b * c)));
-        beta = radianToDegrees(acos((a * a + c * c - b * b) / (2 * c * a)));
-        gamma = radianToDegrees(acos((b * b + a * a - c * c) / (2 * a * b)));
-        break;
-      case 1: // ssw => calculate wws
-        b = double.parse(_currentSWInput1);
-        c = double.parse(_currentSWInput2);
-        beta = double.parse(_currentSWInput3);
-
-        gamma = radianToDegrees(asin(c * sin(degreesToRadian(beta)) / b));
-        alpha = 180 - beta - gamma;
-        a = sqrt(b * b + c * c - 2 * b * c * cos(degreesToRadian(alpha)));
-        break;
-      case 2: // sws => calculate wsw
-        a = double.parse(_currentSWInput1);
-        beta = double.parse(_currentSWInput2);
-        c = double.parse(_currentSWInput3);
-
-        b = b = sqrt(a * a + c * c - 2 * a * c * cos(degreesToRadian(beta)));
-        alpha = radianToDegrees(acos((b * b + c * c - a * a) / (2 * b * c)));
-        gamma = radianToDegrees(acos((b * b + a * a - c * c) / (2 * a * b)));
-        break;
-      case 3: // wss => calculate wsw
-        alpha = double.parse(_currentSWInput1);
-        b = double.parse(_currentSWInput2);
-        a = double.parse(_currentSWInput3);
-
-        beta = radianToDegrees(asin(b * sin(degreesToRadian(alpha)) / a));
-        gamma = 180 - alpha - beta;
-        c = sqrt(a * a + b * b - 2 * a * b * cos(degreesToRadian(gamma)));
-        break;
-      case 4: // wws => calculate ssw
-        alpha = double.parse(_currentSWInput1);
-        beta = double.parse(_currentSWInput2);
-        c = double.parse(_currentSWInput3);
-
-        gamma = 180 - alpha - beta;
-        a = c * sin(degreesToRadian(alpha)) / sin(degreesToRadian(gamma));
-        b = c * sin(degreesToRadian(beta)) / sin(degreesToRadian(gamma));
-        break;
-      case 5: // wsw => calculate sws
-        alpha = double.parse(_currentSWInput1);
-        b = double.parse(_currentSWInput2);
-        gamma = double.parse(_currentSWInput3);
-
-        beta = 180 - alpha - gamma;
-        a = b * sin(degreesToRadian(alpha)) / sin(degreesToRadian(beta));
-        c = b * sin(degreesToRadian(gamma)) / sin(degreesToRadian(beta));
-        break;
-      case 6: // sww => calculate sws
-        a = double.parse(_currentSWInput1);
-        beta = double.parse(_currentSWInput2);
-        gamma = double.parse(_currentSWInput3);
-
-        alpha = 180 - beta - gamma;
-        b = a * sin(degreesToRadian(beta)) / sin(degreesToRadian(alpha));
-        c = a * sin(degreesToRadian(gamma)) / sin(degreesToRadian(alpha));
-        break;
-    }
-
-    double hc = a * sin(degreesToRadian(beta));
-
-    _A = XYPoint(x: 0.0, y: 0.0);
-    _B = XYPoint(x: c, y: 0.0);
-    _C = XYPoint(x: sqrt(b * b - hc * hc), y: hc);
+    _A = points[0];
+    _B = points[1];
+    _C = points[2];
 
     _outputPointData = [
       [
@@ -573,6 +499,7 @@ class EuclidicTriangleState extends State<EuclidicTriangle> {
         null,
       ],
     ];
+    return true;
   }
 
   void _calculateAdditionalData() {
@@ -970,11 +897,6 @@ class EuclidicTriangleState extends State<EuclidicTriangle> {
         ],
       ),
     );
-  }
-
-  bool _degeneratedTriangle(XYPoint a, XYPoint b, XYPoint c) {
-
-    return XYPoint.vectorParallel(XYPoint.vector(a, b), XYPoint.vector(a, c));
   }
 
   Map<String, String> _translateLabels(Map<String, String> labels){

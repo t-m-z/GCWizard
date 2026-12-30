@@ -5,5 +5,9 @@ XYPoint triangleClawsonPointXY(XYPoint a, XYPoint b, XYPoint c){
   double sa = t.sides.a * t.sides.a;
   double sb = t.sides.b * t.sides.b;
   double sc = t.sides.c * t.sides.c;
-  return XYPoint.fromBarycentric(t, t.sides.a / (-sa + sb + sc), t.sides.b / (sa - sb + sc), t.sides.c / (sa + sb - sc));
+  // products instead of reciprocals, because one of them is zero for right triangles
+  double u = -sa + sb + sc;
+  double v = sa - sb + sc;
+  double w = sa + sb - sc;
+  return XYPoint.fromBarycentric(t, t.sides.a * v * w, t.sides.b * w * u, t.sides.c * u * v);
 }

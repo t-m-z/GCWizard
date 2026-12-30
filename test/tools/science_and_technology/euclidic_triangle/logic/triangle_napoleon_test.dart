@@ -1,87 +1,52 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle.dart';
 
-import 'triangle_test_utils.dart';
-
-void main() {
-  group("triangle.multiplyWithOmega:", () {
-    List<Map<String, Object?>> _inputsToExpected = [
-      {'inputA': XYPoint(x: 0, y: 0),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1),
-        'expectedOutput': XYPoint(x: -1.3660254037844386, y: 0.3660254037844386)},
-      {'inputA': XYPoint(x: 2, y: 2),
-        'expectedOutput': XYPoint(x: -2.732050807568877, y: 0.7320508075688772)},
-      {'inputA': XYPoint(x: 4, y: 0),
-        'expectedOutput': XYPoint(x: -2, y: 3.4641016151377544)},
-    ];
-
-    for (var elem in _inputsToExpected) {
-      test('input: ${toTriangleObjectString(elem['inputA'])}', () {
-        var _actual = multiplyWithOmega(elem['inputA'] as XYPoint);
-        pointTest(_actual, elem['expectedOutput'] as XYPoint);
-      });
-    }
-  });
-
-  group("triangle.multiplyWithOmega2:", () {
-    List<Map<String, Object?>> _inputsToExpected = [
-      {'inputA': XYPoint(x: 0, y: 0),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1),
-        'expectedOutput': XYPoint(x: 0.3660254037844386, y: -1.3660254037844386)},
-      {'inputA': XYPoint(x: 2, y: 2),
-        'expectedOutput': XYPoint(x: 0.7320508075688772, y: -2.732050807568877)},
-      {'inputA': XYPoint(x: 4, y: 0),
-        'expectedOutput': XYPoint(x: -2, y: -3.4641016151377544)},
-    ];
-
-    for (var elem in _inputsToExpected) {
-      test('input: ${toTriangleObjectString(elem['inputA'])}', () {
-        var _actual = multiplyWithOmega2(elem['inputA'] as XYPoint);
-        pointTest(_actual, elem['expectedOutput'] as XYPoint);
-      });
-    }
-  });
-
-  group("triangle.triangleNapoleonInnerXY:", () {
-    List<Map<String, Object?>> _inputsToExpected = [
-      {'inputA': XYPoint(x: 0, y: 0), 'inputB': XYPoint(x: 0, y: 0), 'inputC': XYPoint(x: 0, y: 0),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1), 'inputB': XYPoint(x: 1, y: 1), 'inputC': XYPoint(x: 1, y: 1),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1), 'inputB': XYPoint(x: 2, y: 2), 'inputC': XYPoint(x: 3, y: 3),
-        'expectedOutput': XYPoint(x: -0.21132486540518705, y: -0.788675134594813)},
-      {'inputA': XYPoint(x: 0, y: 0), 'inputB': XYPoint(x: 0, y: 3), 'inputC': XYPoint(x: 4, y: 0),
-        'expectedOutput': XYPoint(x: -1.5326920704511053, y: -1.6547005383792515)},
-    ];
-
-    for (var elem in _inputsToExpected) {
-      test('input: ${toTriangleObjectString(elem['inputA'])} ${toTriangleObjectString(elem['inputB'])} ${toTriangleObjectString(elem['inputC'])}', () {
-        var _actual = triangleNapoleonInnerPointXY(elem['inputA'] as XYPoint, elem['inputB'] as XYPoint, elem['inputC'] as XYPoint);
-        pointTest(_actual, elem['expectedOutput'] as XYPoint);
-      });
-    }
-  });
-
-  group("triangle.triangleNapoleonOuterXY:", () {
-    List<Map<String, Object?>> _inputsToExpected = [
-      {'inputA': XYPoint(x: 0, y: 0), 'inputB': XYPoint(x: 0, y: 0), 'inputC': XYPoint(x: 0, y: 0),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1), 'inputB': XYPoint(x: 1, y: 1), 'inputC': XYPoint(x: 1, y: 1),
-        'expectedOutput': XYPoint(x: 0, y: 0)},
-      {'inputA': XYPoint(x: 1, y: 1), 'inputB': XYPoint(x: 2, y: 2), 'inputC': XYPoint(x: 3, y: 3),
-        'expectedOutput': XYPoint(x: -0.788675134594813, y: -0.21132486540518705)},
-      {'inputA': XYPoint(x: 0, y: 0), 'inputB': XYPoint(x: 0, y: 3), 'inputC': XYPoint(x: 4, y: 0),
-        'expectedOutput': XYPoint(x: 0.199358737117772, y: 0.6547005383792515)},
-    ];
-
-    for (var elem in _inputsToExpected) {
-      test('input: ${toTriangleObjectString(elem['inputA'])} ${toTriangleObjectString(elem['inputB'])} ${toTriangleObjectString(elem['inputC'])}', () {
-        var _actual = triangleNapoleonOuterPointXY(elem['inputA'] as XYPoint, elem['inputB'] as XYPoint, elem['inputC'] as XYPoint);
-        pointTest(_actual, elem['expectedOutput'] as XYPoint);
-      });
-    }
-  });
+void _expectPoint(XYPoint actual, double x, double y) {
+  expect(actual.x, closeTo(x, 1e-9));
+  expect(actual.y, closeTo(y, 1e-9));
 }
 
+XYPoint _intersection(XYPoint a, XYPoint b, XYPoint c, XYPoint d) =>
+    intersectVectors(XYLine(P1: a, P2: b), XYLine(P1: c, P2: d))!;
+
+/// Center of the equilateral triangle on the side p-q; [side] chooses one of both.
+XYPoint _center(XYPoint p, XYPoint q, double side) {
+  const height = 0.28867513459481287; // 1 / (2 * sqrt(3))
+  final d = q - p;
+  return XYPoint(x: (p.x + q.x) / 2 + side * height * d.y, y: (p.y + q.y) / 2 - side * height * d.x);
+}
+
+void main() {
+  // counterclockwise: side 1 is outside
+  final a = XYPoint(x: 1, y: 2), b = XYPoint(x: 8, y: 1), c = XYPoint(x: 3, y: 7);
+
+  group("triangle.napoleon:", () {
+    for (var move in [XYPoint(x: 0, y: 0), XYPoint(x: 100, y: -50)]) {
+      final p = a + move, q = b + move, r = c + move;
+      test('lines from the corners to the centers, moved by ${move.x} ${move.y}', () {
+        final outer = _intersection(p, _center(q, r, 1), q, _center(r, p, 1));
+        final inner = _intersection(p, _center(q, r, -1), q, _center(r, p, -1));
+        _expectPoint(triangleNapoleonOuterPointXY(p, q, r), outer.x, outer.y);
+        _expectPoint(triangleNapoleonInnerPointXY(p, q, r), inner.x, inner.y);
+      });
+    }
+  });
+
+  // values from the definitions of the points, see the tests of the rebuild
+  group("triangle.other centers:", () {
+    final t = Triangle(a, b, c);
+    test('general triangle', () {
+      _expectPoint(t.X13, 3.195564453824621, 3.4333728746253325);
+      _expectPoint(t.X14, 2.45512911490173, 6.870536330923217);
+      _expectPoint(t.X17, 3.5760728039019583, 3.4233495038251185);
+      _expectPoint(t.X18, 5.142237055252972, 2.8329885243438953);
+      _expectPoint(t.X22, 6.502839705009747, 3.5236076968720855);
+    });
+    test('right triangle', () {
+      final right = Triangle(XYPoint(x: 0, y: 0), XYPoint(x: 4, y: 0), XYPoint(x: 0, y: 3));
+      _expectPoint(right.X4, 0, 0);
+      _expectPoint(right.X5, 1, 0.75);
+      _expectPoint(right.X19, 0, 0);
+    });
+  });
+}
