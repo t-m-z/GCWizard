@@ -1,6 +1,7 @@
 /// Tuppers Formel: das Tool.
 library;
 
+import '../../../domain/barcodes/barcode_reader.dart';
 import '../../../domain/images/image_file.dart';
 import '../../../src/board_input.dart';
 import '../../../src/fields.dart';
@@ -80,7 +81,7 @@ final class TupperFormulaTool extends CodecTool<TupperModel>
   }
 
   @override
-  Result<ToolOutput> decode(TupperModel model, RunContext ctx) {
+  Future<Result<ToolOutput>> decode(TupperModel model, RunContext ctx) async {
     final text = model.k.replaceAll(RegExp(r'[\s.,_]'), '');
     if (!RegExp(r'^[0-9]+$').hasMatch(text)) {
       return const Err(
@@ -89,9 +90,16 @@ final class TupperFormulaTool extends CodecTool<TupperModel>
     }
     final k = BigInt.parse(text);
     final cells = tupperImage(k, model.width, model.height, model.colors);
+    final codes = await readBarcodeCells(
+      [for (final cell in cells) _isDark(tupperColors[cell])],
+      model.width,
+      ctx,
+    );
     return Ok(
       SectionsOutput([
         (labelKey: 'tupper_formula.image', output: _picture(cells, model)),
+        for (final code in codes)
+          (labelKey: 'tupper_formula.code', output: TextOutput(code.text)),
         (
           labelKey: 'tupper_formula.needed',
           output: TextOutput('${tupperWidth(k, model.height, model.colors)}'),
@@ -99,6 +107,9 @@ final class TupperFormulaTool extends CodecTool<TupperModel>
       ]),
     );
   }
+
+  static bool _isDark(int color) =>
+      (color >> 16 & 0xFF) + 2 * (color >> 8 & 0xFF) + (color & 0xFF) < 512;
 
   static ToolOutput _picture(List<int> cells, TupperModel model) {
     final file = cellsPng(

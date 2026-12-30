@@ -1,6 +1,8 @@
 /// Binärcode zu Bild: das Tool.
 library;
 
+import '../../../domain/barcodes/barcode_reader.dart';
+import '../../../domain/images/cells_from_text.dart';
 import '../../../domain/images/image_file.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
@@ -8,7 +10,6 @@ import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
-import '../../../domain/images/cells_from_text.dart';
 import 'model.dart';
 
 final class BinaryToImageTool extends CalcTool<BinaryToImageModel> {
@@ -26,7 +27,10 @@ final class BinaryToImageTool extends CalcTool<BinaryToImageModel> {
   );
 
   @override
-  Result<ToolOutput> run(BinaryToImageModel model, RunContext ctx) {
+  Future<Result<ToolOutput>> run(
+    BinaryToImageModel model,
+    RunContext ctx,
+  ) async {
     final signs = codeSigns(model.input);
     if (signs == null) {
       return const Err(
@@ -42,14 +46,20 @@ final class BinaryToImageTool extends CalcTool<BinaryToImageModel> {
     );
     final width = lines.first.length, height = lines.length;
     if (tooManyPixels(width, height) case final error?) return Err(error);
+    final cells = [for (final line in lines) ...line];
     final file = cellsPng(
       'binary.png',
       width,
       height,
-      [for (final line in lines) ...line],
+      cells,
       const [0xFFFFFF, 0x000000],
       scale: cellScale(width, height),
       border: 10,
+    );
+    final codes = await readBarcodeCells(
+      [for (final cell in cells) cell == 1],
+      width,
+      ctx,
     );
     return Ok(
       SectionsOutput([
@@ -57,6 +67,8 @@ final class BinaryToImageTool extends CalcTool<BinaryToImageModel> {
           labelKey: 'binary2image.image',
           output: BinaryOutput(file.bytes, mime: file.mime!, name: file.name),
         ),
+        for (final code in codes)
+          (labelKey: 'binary2image.code', output: TextOutput(code.text)),
         (labelKey: 'binary2image.size', output: TextOutput('$width × $height')),
       ]),
     );
