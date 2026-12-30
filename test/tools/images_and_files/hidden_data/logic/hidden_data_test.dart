@@ -135,4 +135,27 @@ void main() {
       });
     }
   });
+
+
+  group("hidden_data.mergeFiles:", () {
+    test('files stay complete', () async {
+      var container = _getFileData('hidden13.jpg');
+      var secret = _getFileData('hidden1.zip');
+      var merged = mergeFiles([container, secret])!;
+      expect(merged, [...container, ...secret]);
+
+      var result = await hiddenData(GCWFile(name: 'test.jpg', bytes: merged));
+      expect(result.first.children!.first.children!.first.name, 'hidden.TXT');
+    });
+
+    test('null bytes at start and end', () {
+      expect(mergeFiles([Uint8List.fromList([0, 1, 0]), Uint8List.fromList([0, 2, 0])]), [0, 1, 0, 0, 2, 0]);
+      expect(mergeFiles([Uint8List(0), 'a']), [97]);
+    });
+
+    test('text', () {
+      expect(mergeFiles(['ä']), [0xE4]);
+      expect(mergeFiles(['€']), [0xE2, 0x82, 0xAC]);
+    });
+  });
 }

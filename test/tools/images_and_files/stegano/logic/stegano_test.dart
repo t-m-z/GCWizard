@@ -4,6 +4,7 @@ import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/images_and_files/stegano/logic/stegano.dart';
 import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 import 'package:gc_wizard/utils/list_utils.dart';
+import 'package:image/image.dart' as Image;
 import 'package:path/path.dart' as path;
 
 var testDirPath = 'test/tools/images_and_files/stegano/resources/';
@@ -64,4 +65,41 @@ void main() {
     }
   });
 
+  group("stegano.kinds of images:", () {
+    var rgb = Image.Image(width: 40, height: 30);
+    for (var pixel in rgb) {
+      pixel.setRgb(pixel.x * 6, pixel.y * 8, pixel.x * pixel.y % 256);
+    }
+    var images = {
+      'rgb': rgb,
+      'alpha': rgb.convert(numChannels: 4, alpha: 128),
+      'gray': Image.grayscale(rgb.clone()).convert(numChannels: 1),
+      'palette': Image.quantize(rgb.clone(), numberOfColors: 16),
+    };
+
+    images.forEach((name, image) {
+      for (var message in ['hello', 'Grüße', '1 €']) {
+        for (var key in ['', 'schlüssel']) {
+          test('image: $name message: $message key: $key', () async {
+            var source = Image.encodePng(image);
+            var output = await encodeStegano(GCWFile(bytes: source), message, key, null);
+            expect(await decodeStegano(GCWFile(bytes: output!), key), message);
+
+            // only the last bit of a color may change
+            var before = Image.decodePng(source)!.convert(numChannels: 4).getBytes();
+            var after = Image.decodePng(output)!.convert(numChannels: 4).getBytes();
+            expect(after.length, before.length);
+            for (var i = 0; i < before.length; i++) {
+              expect((before[i] - after[i]).abs() <= 1, true);
+            }
+          });
+        }
+      }
+    });
+
+    test('image without message', () async {
+      var image = Image.encodePng(Image.Image(width: 20, height: 20));
+      expect(await decodeStegano(GCWFile(bytes: image), ''), '');
+    });
+  });
 }

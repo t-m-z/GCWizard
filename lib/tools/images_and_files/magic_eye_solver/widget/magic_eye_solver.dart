@@ -117,7 +117,9 @@ class _MagicEyeSolverState extends State<MagicEyeSolver> {
     _displacement = output?.displacement;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      setState(() {});
+      setState(() {
+        if (output == null) showSnackBar(i18n(context, 'magic_eye_image_too_small'), context);
+      });
     });
   }
 

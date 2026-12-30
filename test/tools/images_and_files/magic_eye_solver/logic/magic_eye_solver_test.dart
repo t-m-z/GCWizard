@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/images_and_files/magic_eye_solver/logic/magic_eye_solver.dart';
+import 'package:image/image.dart' as Image;
 import 'package:path/path.dart' as path;
 
 var testDirPath = 'test/tools/images_and_files/magic_eye_solver/resources/';
@@ -33,4 +34,25 @@ void main() {
     }
   });
 
+  group("magic_eye_solver.small images and offsets:", () {
+    Uint8List _image(int width) {
+      var image = Image.Image(width: width, height: 20);
+      for (var pixel in image) {
+        pixel.setRgb(pixel.x * 37 % 256, pixel.y, 0);
+      }
+      return Image.encodePng(image);
+    }
+
+    test('image too small', () async {
+      for (var width in [5, 29, 32]) {
+        expect(await decodeImage(_image(width), null, null), null);
+      }
+      expect(await decodeImage(_image(33), null, null), isNotNull);
+    });
+
+    test('offset outside of the image', () async {
+      expect((await decodeImage(_image(50), null, -3))!.displacement, 0);
+      expect((await decodeImage(_image(50), null, 80))!.displacement, 49);
+    });
+  });
 }

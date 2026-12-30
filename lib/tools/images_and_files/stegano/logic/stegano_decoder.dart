@@ -23,7 +23,7 @@ int _assembleBit(Uint8List byte) {
 String? _decodeSteganoMessageFromImage(_SteganoDecodeRequest req) {
   Image? origin = decodeImage(req.imageData);
   if (origin == null) return null;
-  Uint8List img = origin.getBytes();
+  Uint8List img = _steganoRawImage(origin).getBytes();
 
   Uint8List extracted = Uint8List(img.length);
   for (int i = 0; i < img.length; i++) {
@@ -51,16 +51,21 @@ String? _decodeSteganoMessageFromImage(_SteganoDecodeRequest req) {
   }
 
   int lastNonZeroIdx = byteMsg.length - 1;
-  while (byteMsg[lastNonZeroIdx] == 0) {
+  while (lastNonZeroIdx >= 0 && byteMsg[lastNonZeroIdx] == 0) {
     --lastNonZeroIdx;
   }
   Uint8List sanitized = Uint8List.fromList(byteMsg.getRange(0, lastNonZeroIdx + 1).toList());
-  String msg = String.fromCharCodes(sanitized);
+  String msg;
+  try {
+    msg = utf8.decode(sanitized);
+  } on FormatException {
+    msg = String.fromCharCodes(sanitized); // one byte per character
+  }
 
   String? token = req.key;
   if (req.canEncrypt()) {
     try {
-      crypto.Key key = crypto.Key.fromUtf8(_steganoPadKey(token!));
+      crypto.Key key = crypto.Key(_steganoPadKey(token!));
       crypto.IV iv = crypto.IV.allZerosOfLength(16);
       crypto.Encrypter encrypter = crypto.Encrypter(crypto.AES(key));
       crypto.Encrypted encryptedMsg = crypto.Encrypted.fromBase64(msg);

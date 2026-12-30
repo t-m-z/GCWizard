@@ -12,25 +12,29 @@ int _encodeOnePixel(int pixel, int msg) {
 Uint8List? _encodeSteganoMessageIntoImage(_SteganoEncodeRequest req) {
   Image? origin = decodeImage(req.imageData);
   if (origin == null) return null;
+  origin = _steganoRawImage(origin);
   Uint8List img = origin.getBytes();
   String msg = req.message;
   String? token = req.key;
   if (req.canEncrypt()) {
-    crypto.Key key = crypto.Key.fromUtf8(_steganoPadKey(token!));
+    crypto.Key key = crypto.Key(_steganoPadKey(token!));
     crypto.IV iv = crypto.IV.allZerosOfLength(16);
     crypto.Encrypter encrypter = crypto.Encrypter(crypto.AES(key));
     crypto.Encrypted encrypted = encrypter.encrypt(msg, iv: iv);
     msg = encrypted.base64;
   }
 
-  if (img.length < msg.length * 8) {
+  // 8 - 1 byte = 8 bit
+  // one byte per character if possible, otherwise UTF-8
+  Uint8List byteData =
+      Uint8List.fromList(msg.codeUnits.every((unit) => unit < 256) ? msg.codeUnits : utf8.encode(msg));
+
+  if (img.length < byteData.length * 8) {
     throw FlutterError('image_capacity_not_enough');
   }
 
-  // 8 - 1 byte = 8 bit
-  Uint8List byteData = Uint8List.fromList(msg.codeUnits);
-  Uint8List expanded = Uint8List(msg.length * 8);
-  for (int i = 0; i < msg.length; ++i) {
+  Uint8List expanded = Uint8List(byteData.length * 8);
+  for (int i = 0; i < byteData.length; ++i) {
     int msgByte = byteData[i];
     for (int j = 0; j < 8; ++j) {
       int lastBit = msgByte & 1;
@@ -48,7 +52,12 @@ Uint8List? _encodeSteganoMessageIntoImage(_SteganoEncodeRequest req) {
       encodedImg[i] = img[i] & lastBitMask;
     }
   }
-  Image editableImage = Image.fromBytes(width: origin.width, height: origin.height, bytes: encodedImg.buffer);
+  Image editableImage = Image.fromBytes(
+      width: origin.width,
+      height: origin.height,
+      bytes: encodedImg.buffer,
+      bytesOffset: encodedImg.offsetInBytes,
+      numChannels: origin.numChannels);
   Uint8List data = Uint8List.fromList(encodeTrimmedPng(editableImage));
   return data;
 }
