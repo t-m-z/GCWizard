@@ -5,6 +5,7 @@ import '../../../domain/colors/colors.dart';
 import '../../../src/painter_scene.dart';
 import '../../../domain/randomizer/seeded_random.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -22,14 +23,26 @@ final class RandomizerColorTool extends CalcTool<RandomizerColorModel> {
   RandomizerColorModel create(FieldValues values) =>
       (seed: values.integer('seed'));
 
-  @override
-  Result<ToolOutput> run(RandomizerColorModel model, RunContext ctx) {
+  static RgbColor _color(RandomizerColorModel model) {
     final random = SeededRandom(model.seed);
-    final color = RgbColor(
+    return RgbColor(
       random.nextInt(256),
       random.nextInt(256),
       random.nextInt(256),
     );
+  }
+
+  @override
+  List<OpenToolAction> openActions(
+    RandomizerColorModel model,
+    ToolOutput output,
+  ) => [
+    OpenToolAction('colors', {'space': 'hex', 'value': _color(model).hex}),
+  ];
+
+  @override
+  Result<ToolOutput> run(RandomizerColorModel model, RunContext ctx) {
+    final color = _color(model);
     return Ok(
       SectionsOutput([
         (

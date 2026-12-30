@@ -10,6 +10,7 @@ const pantonecolorcodesDefinition = ToolDefinition(
   titleKey: 'tool.pantonecolorcodes',
   category: 'science',
   groups: ['group.colors'],
+  opensTools: ['colors'],
   body: FormBody([FieldSpec('search', 'colors.search', TextFieldKind())]),
   keywords: ['pantonecolorcodes.keywords'],
 );

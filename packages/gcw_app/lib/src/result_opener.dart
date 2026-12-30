@@ -1,7 +1,7 @@
-/// Dateien und Bilder eines Ergebnisses in einem anderen Tool öffnen.
+/// Dateien, Bilder und Farben eines Ergebnisses in einem anderen Tool öffnen.
 ///
-/// Ein Tool nennt dafür nur die Ziele in `opensTools` (TOOL-051). Angeboten
-/// wird ein Ziel, wenn sein erstes Dateifeld die Datei annimmt; so steht die
+/// Ein Tool nennt dafür nur die Ziele in `opensTools` (TOOL-051). Für Dateien
+/// wird ein Ziel angeboten, wenn sein erstes Dateifeld die Datei annimmt; so steht die
 /// Datei gleich im richtigen Feld.
 library;
 
@@ -11,8 +11,10 @@ import 'package:gcw_core/gcw_core.dart';
 
 import 'services.dart';
 
-final class FileOpener {
-  const FileOpener(this._from, this._services, this._onOpenTool);
+const _colorTool = 'colors';
+
+final class ResultOpener {
+  const ResultOpener(this._from, this._services, this._onOpenTool);
 
   final ToolDefinition _from;
   final AppServices _services;
@@ -40,6 +42,15 @@ final class FileOpener {
       }),
     );
   }
+
+  /// Das Tool für Farbwerte, wenn das Ergebnis es öffnen darf.
+  ToolDefinition? get colorTarget => _from.opensTools.contains(_colorTool)
+      ? _services.toolById(_colorTool)
+      : null;
+
+  /// Öffnet eine Farbe wie `#FF8000`.
+  Future<void> openColor(String hex) =>
+      _onOpenTool(OpenToolAction(_colorTool, {'space': 'hex', 'value': hex}));
 
   static FieldSpec? _fileField(ToolDefinition tool) => tool.body.fields
       .where((field) => field.kind is FileFieldKind)

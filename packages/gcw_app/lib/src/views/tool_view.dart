@@ -15,7 +15,7 @@ library;
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../open_file.dart';
+import '../result_opener.dart';
 import '../../platform/map/map_surface.dart';
 import '../fields/field_renderer.dart';
 import '../file_picker_port.dart';
@@ -44,7 +44,7 @@ final class ToolViewController {
     this.onStart,
     this.onCancel,
     this.onOpenTool,
-    this.fileOpener,
+    this.opener,
   });
 
   final ToolDefinition definition;
@@ -83,7 +83,7 @@ final class ToolViewController {
   final Future<void> Function(OpenToolAction action)? onOpenTool;
 
   /// Für `GcwResultView`: Dateien des Ergebnisses in anderen Tools öffnen.
-  final FileOpener? fileOpener;
+  final ResultOpener? opener;
 
   /// Aktuelle Rohwerte (wie im Tab-Snapshot).
   Map<String, Object?> get values => form.values();

@@ -8,7 +8,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
-import 'open_file.dart';
+import 'result_opener.dart';
 import 'tokens.dart';
 
 import 'l10n.dart';
@@ -47,7 +47,7 @@ class GcwResultView extends StatefulWidget {
     this.coordinateFormat,
     this.ellipsoid = Ellipsoid.wgs84,
     this.onOpenMap,
-    this.fileOpener,
+    this.opener,
   });
 
   final String locale;
@@ -69,8 +69,9 @@ class GcwResultView extends StatefulWidget {
   /// Ohne ihn bleibt „In Karte öffnen“ deaktiviert.
   final ValueChanged<MapScene>? onOpenMap;
 
-  /// Öffnet Dateien und Bilder in anderen Tools; ohne ihn fehlt der Knopf.
-  final FileOpener? fileOpener;
+  /// Öffnet Dateien, Bilder und Farben in anderen Tools; ohne ihn fehlen die
+  /// Knöpfe.
+  final ResultOpener? opener;
 
   @override
   State<GcwResultView> createState() => _GcwResultViewState();
@@ -134,7 +135,7 @@ class _GcwResultViewState extends State<GcwResultView> {
 
   List<({String id, String title, void Function(FileValue file) open})>
   _openFile(String name, String? mime) => [
-    if (widget.fileOpener case final opener?)
+    if (widget.opener case final opener?)
       for (final target in opener.targets(name, mime))
         (
           id: target.id,
@@ -159,6 +160,18 @@ class _GcwResultViewState extends State<GcwResultView> {
           rows: _translatedRows(output),
           colorColumns: colorColumns,
           images: images,
+          openColor: switch (widget.opener) {
+            ResultOpener(:final colorTarget?, :final openColor)
+                when colorColumns.isNotEmpty =>
+              (
+                tooltip: tr(
+                  locale,
+                  'open_tool_with',
+                ).replaceAll('{tool}', tr(locale, colorTarget.titleKey)),
+                open: openColor,
+              ),
+            _ => null,
+          },
         ),
       ],
       // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf

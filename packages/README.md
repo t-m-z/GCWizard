@@ -141,8 +141,8 @@ Zeigt ein Tool eine Karte im Ergebnis, nennt es `coords_openmap` in `opensTools`
 an: Punkte, Linien und Kreise lassen sich dort weiterbearbeiten und speichern.
 
 Liefert ein Tool eine Datei oder ein Bild, bietet das Ergebnis „In anderem Tool öffnen“ an. Angeboten werden die Tools aus
-`opensTools`, deren erstes Dateifeld die Datei annimmt (`gcw_app/lib/src/open_file.dart`); mehr als die Liste braucht das
-Tool nicht. `Tool.openActions` bleibt für alles andere, zum Beispiel die gewählte Datei von Exif in „Versteckte Daten“.
+`opensTools`, deren erstes Dateifeld die Datei annimmt (`gcw_app/lib/src/result_opener.dart`); mehr als die Liste braucht das
+Tool nicht. Farbfelder in Tabellen lassen sich antippen, wenn `colors` in der Liste steht. `Tool.openActions` bleibt für alles andere, zum Beispiel die gewählte Datei von Exif in „Versteckte Daten“.
 
 ## Daten der bisherigen App übernehmen
 

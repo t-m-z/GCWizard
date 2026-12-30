@@ -10,6 +10,7 @@ const colorsDefinition = ToolDefinition(
   titleKey: 'tool.colors',
   category: 'science',
   groups: ['group.colors'],
+  opensTools: ['ralcolorcodes', 'pantonecolorcodes', 'xkcdcolorcodes'],
   body: CustomBody(CustomKind.input, [
     FieldSpec(
       'space',

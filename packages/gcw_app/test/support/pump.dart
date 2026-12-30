@@ -94,6 +94,7 @@ Future<void> pumpTool(
   ToolEntry? entry,
   Size size = const Size(500, 1400),
   double textScale = 1.0,
+  Future<void> Function(OpenToolAction action)? onOpenTool,
 }) async {
   setSurface(tester, size);
   await preloadViews(tester);
@@ -118,6 +119,7 @@ Future<void> pumpTool(
         ),
         home: Scaffold(
           body: ToolPage(
+            onOpenTool: onOpenTool,
             entry: shown,
             services: used,
             initialValues: values,
