@@ -10,6 +10,7 @@ const protocolbufferDefinition = ToolDefinition(
   titleKey: 'tool.protocolbuffer',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.read,
   body: FormBody([
     FieldSpec(
       'texts',

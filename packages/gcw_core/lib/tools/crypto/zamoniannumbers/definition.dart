@@ -11,6 +11,7 @@ const zamonianNumbersDefinition = ToolDefinition(
   titleKey: 'tool.zamoniannumbers',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.signs,
   body: SymbolTableBody(
     tablePath: 'lib/tools/symbol_tables/zamonian/assets/zamonian.zip',
     fields: [

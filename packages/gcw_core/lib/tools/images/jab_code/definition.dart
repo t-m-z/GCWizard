@@ -10,6 +10,7 @@ const jabCodeDefinition = ToolDefinition(
   titleKey: 'tool.jab_code',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.read,
   opensTools: [
     'hex_dump',
     'hiddendata',

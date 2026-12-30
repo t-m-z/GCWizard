@@ -54,6 +54,7 @@ class GcwChoice<T extends Object> extends StatelessWidget {
     this.style = GcwChoiceStyle.auto,
     this.searchable = false,
     this.errorText,
+    this.showLabel = true,
   });
 
   final String label;
@@ -67,6 +68,9 @@ class GcwChoice<T extends Object> extends StatelessWidget {
   final GcwChoiceStyle style;
   final bool searchable;
   final String? errorText;
+
+  /// `false` lässt [label] über den Segmenten weg, wenn sie für sich sprechen.
+  final bool showLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -93,8 +97,10 @@ class GcwChoice<T extends Object> extends StatelessWidget {
   Widget _segments(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text(label, style: Theme.of(context).textTheme.labelMedium),
-      const SizedBox(height: GcwMetrics.space4),
+      if (showLabel) ...[
+        Text(label, style: Theme.of(context).textTheme.labelMedium),
+        const SizedBox(height: GcwMetrics.space4),
+      ],
       SizedBox(
         width: double.infinity,
         child: SegmentedButton<T>(

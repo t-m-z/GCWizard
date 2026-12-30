@@ -10,6 +10,7 @@ const mayaCalendarDefinition = ToolDefinition(
   titleKey: 'tool.mayacalendar',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.signs,
   body: FormBody([
     FieldSpec(
       'correlation',

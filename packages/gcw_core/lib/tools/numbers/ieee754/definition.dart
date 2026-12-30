@@ -10,6 +10,7 @@ const ieee754Definition = ToolDefinition(
   titleKey: 'tool.ieee754',
   category: 'numbers',
   codec: true,
+  codecLabels: CodecLabels.bits,
   body: FormBody([
     FieldSpec('input', 'ieee754.input', TextFieldKind()),
     FieldSpec(

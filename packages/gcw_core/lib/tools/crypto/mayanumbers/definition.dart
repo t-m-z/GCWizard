@@ -10,6 +10,7 @@ const mayanumbersDefinition = ToolDefinition(
   titleKey: 'tool.mayanumbers',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.signs,
   body: FormBody([
     FieldSpec('number', 'number_signs.number', TextFieldKind(), mode: 'encode'),
     FieldSpec('segments', 'display.signs', DisplayFieldKind(), mode: 'decode'),

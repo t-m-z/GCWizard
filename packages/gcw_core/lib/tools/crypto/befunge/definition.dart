@@ -10,6 +10,7 @@ const befungeDefinition = ToolDefinition(
   titleKey: 'tool.befunge',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.program,
   body: FormBody([
     FieldSpec('input', 'program.input', TextFieldKind(multiline: true)),
     FieldSpec(

@@ -10,6 +10,7 @@ const datesCalendarWeekDefinition = ToolDefinition(
   titleKey: 'tool.dates_calendarweek',
   category: 'science',
   codec: true,
+  codecLabels: CodecLabels.week,
   groups: ['group.dates'],
   body: FormBody([
     FieldSpec(

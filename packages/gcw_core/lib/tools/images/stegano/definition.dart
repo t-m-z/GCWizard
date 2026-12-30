@@ -20,6 +20,7 @@ const steganoDefinition = ToolDefinition(
   titleKey: 'tool.stegano',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.hide,
   opensTools: [
     'hex_dump',
     'hiddendata',

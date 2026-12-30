@@ -79,8 +79,7 @@ void main() {
     expect(_images(tester), 2);
     expect(find.byType(SymbolGrid), findsNothing);
     // Beim Entschlüsseln tippt man die Symbole an.
-    await tester.tap(find.text('Decode'));
-    await tester.pumpAndSettle();
+    await chooseDirection(tester, 'Signs → number');
     await _tap(tester, 'symbols.tile.1.png');
     await _tap(tester, 'symbols.tile.7.png');
     expect(_images(tester), 2);

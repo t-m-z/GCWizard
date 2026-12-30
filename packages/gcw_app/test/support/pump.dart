@@ -175,6 +175,18 @@ Future<void> run(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Wechselt die Richtung eines Codec-Tools mit eigener Beschriftung. In Tests
+/// ist die Schrift breit, darum ist der Umschalter hier oft ein Auswahlfeld.
+Future<void> chooseDirection(WidgetTester tester, String label) async {
+  final picker = find.byKey(const ValueKey('gcw_choice.picker'));
+  if (!tester.any(find.text(label))) {
+    await tester.tap(picker.first);
+    await tester.pumpAndSettle();
+  }
+  await tester.tap(find.text(label).last);
+  await tester.pumpAndSettle();
+}
+
 /// Eine Auswahl in einem Dropdown-Feld treffen (Beschriftung der Option).
 Future<void> choose(WidgetTester tester, String fieldId, String label) async {
   await tester.tap(

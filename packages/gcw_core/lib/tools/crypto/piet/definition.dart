@@ -10,6 +10,7 @@ const pietDefinition = ToolDefinition(
   titleKey: 'tool.piet',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.program,
   opensTools: [
     'hex_dump',
     'hiddendata',

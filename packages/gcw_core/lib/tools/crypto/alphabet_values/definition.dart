@@ -14,6 +14,7 @@ const alphabetValuesDefinition = ToolDefinition(
   titleKey: 'tool.alphabet_values',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.values,
   body: FormBody([
     FieldSpec('input', 'alphabet_values.input', TextFieldKind(multiline: true)),
     FieldSpec(

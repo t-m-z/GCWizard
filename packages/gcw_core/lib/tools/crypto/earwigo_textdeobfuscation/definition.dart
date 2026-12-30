@@ -10,6 +10,7 @@ const earwigoTextdeobfuscationDefinition = ToolDefinition(
   titleKey: 'tool.earwigo_textdeobfuscation',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.obfuscate,
   groups: ['group.wherigo'],
   body: FormBody([
     FieldSpec(

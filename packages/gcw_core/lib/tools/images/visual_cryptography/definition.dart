@@ -20,6 +20,7 @@ const visualCryptographyDefinition = ToolDefinition(
   titleKey: 'tool.visual_cryptography',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.hide,
   opensTools: [
     'hex_dump',
     'hiddendata',

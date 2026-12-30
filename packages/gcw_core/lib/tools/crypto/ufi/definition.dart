@@ -10,6 +10,7 @@ const ufiDefinition = ToolDefinition(
   titleKey: 'tool.ufi',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.read,
   body: FormBody([
     FieldSpec('ufi', 'ufi.ufi', TextFieldKind(), mode: 'decode'),
     FieldSpec(

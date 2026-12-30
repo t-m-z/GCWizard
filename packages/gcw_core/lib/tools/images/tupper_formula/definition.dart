@@ -10,6 +10,7 @@ const tupperFormulaDefinition = ToolDefinition(
   titleKey: 'tool.tupper_formula',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.picture,
   opensTools: [
     'hex_dump',
     'hiddendata',

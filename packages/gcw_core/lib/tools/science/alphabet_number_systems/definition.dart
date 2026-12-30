@@ -16,6 +16,7 @@ const alphabetNumberSystemsDefinition = ToolDefinition(
   titleKey: 'tool.alphabet_number_systems',
   category: 'science',
   codec: true,
+  codecLabels: CodecLabels.letters,
   body: FamilyBody(
     [
       Choice(

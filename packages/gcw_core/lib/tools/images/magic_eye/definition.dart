@@ -20,6 +20,7 @@ const magicEyeDefinition = ToolDefinition(
   titleKey: 'tool.magic_eye',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.read,
   opensTools: [
     'hex_dump',
     'hiddendata',

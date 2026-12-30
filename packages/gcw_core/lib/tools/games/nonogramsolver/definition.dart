@@ -10,6 +10,7 @@ const nonogramDefinition = ToolDefinition(
   titleKey: 'tool.nonogramsolver',
   category: 'games',
   codec: true,
+  codecLabels: CodecLabels.solve,
   body: FormBody([
     FieldSpec(
       'rows',

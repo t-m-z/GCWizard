@@ -156,6 +156,9 @@ final class ToolDefinition {
   /// ist erlaubt. Muss zur Tool-Art passen (TOOL-030; geprüft in `rot13_test`).
   final bool codec;
 
+  /// Wie der Umschalter die Richtungen nennt.
+  final CodecLabels codecLabels;
+
   /// Betriebsart des Rahmens (RUN-020): `auto` = live rechnen, `manual` =
   /// Button + „veraltet“. `manual` ist ein Hinweis auf ein bekanntes langsames
   /// Tool, **keine** Tool-Art; unter `auto` schaltet die Sitzung selbst um.
@@ -192,6 +195,7 @@ final class ToolDefinition {
     required this.category,
     required this.body,
     this.codec = false,
+    this.codecLabels = CodecLabels.cipher,
     this.runMode = RunMode.auto,
     this.server = ServerExposure.exposed,
     this.keywords = const [],
@@ -213,6 +217,86 @@ final class ToolDefinition {
       ...allCoordinateKeys(fields),
     };
   }
+}
+
+/// Beschriftung der beiden Richtungen eines Codec-Tools als Textschlüssel.
+/// Nicht jedes verschlüsselt: Ein QR-Code wird erzeugt und gelesen, ein Programm
+/// ausgeführt. Neue Paare kommen hier dazu, damit gleiche Tools gleich heißen.
+final class CodecLabels {
+  final String encodeKey;
+  final String decodeKey;
+  const CodecLabels._(this.encodeKey, this.decodeKey);
+
+  /// Verschlüsseln und Entschlüsseln.
+  static const cipher = CodecLabels._('codec.encode', 'codec.decode');
+  static const program = CodecLabels._(
+    'codec.program_encode',
+    'codec.program_decode',
+  );
+  static const read = CodecLabels._('codec.read_encode', 'codec.read_decode');
+  static const solve = CodecLabels._(
+    'codec.solve_encode',
+    'codec.solve_decode',
+  );
+  static const split = CodecLabels._(
+    'codec.split_encode',
+    'codec.split_decode',
+  );
+  static const simulate = CodecLabels._(
+    'codec.simulate_encode',
+    'codec.simulate_decode',
+  );
+  static const hide = CodecLabels._('codec.hide_encode', 'codec.hide_decode');
+  static const obfuscate = CodecLabels._(
+    'codec.obfuscate_encode',
+    'codec.obfuscate_decode',
+  );
+  static const hash = CodecLabels._('codec.hash_encode', 'codec.hash_decode');
+  static const steps = CodecLabels._(
+    'codec.steps_encode',
+    'codec.steps_decode',
+  );
+  static const signs = CodecLabels._(
+    'codec.signs_encode',
+    'codec.signs_decode',
+  );
+  static const letters = CodecLabels._(
+    'codec.letters_encode',
+    'codec.letters_decode',
+  );
+  static const values = CodecLabels._(
+    'codec.values_encode',
+    'codec.values_decode',
+  );
+  static const codes = CodecLabels._(
+    'codec.codes_encode',
+    'codec.codes_decode',
+  );
+  static const words = CodecLabels._(
+    'codec.words_encode',
+    'codec.words_decode',
+  );
+  static const roman = CodecLabels._(
+    'codec.roman_encode',
+    'codec.roman_decode',
+  );
+  static const elements = CodecLabels._(
+    'codec.elements_encode',
+    'codec.elements_decode',
+  );
+  static const binary = CodecLabels._(
+    'codec.binary_encode',
+    'codec.binary_decode',
+  );
+  static const hex = CodecLabels._('codec.hex_encode', 'codec.hex_decode');
+  static const bits = CodecLabels._('codec.bits_encode', 'codec.bits_decode');
+  static const date = CodecLabels._('codec.date_encode', 'codec.date_decode');
+  static const day = CodecLabels._('codec.day_encode', 'codec.day_decode');
+  static const week = CodecLabels._('codec.week_encode', 'codec.week_decode');
+  static const picture = CodecLabels._(
+    'codec.picture_encode',
+    'codec.picture_decode',
+  );
 }
 
 /// Basis aller Tools. `M` ist das Modell, das `create` aus geprüften Werten baut.

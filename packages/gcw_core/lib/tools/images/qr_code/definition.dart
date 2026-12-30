@@ -10,6 +10,7 @@ const qrCodeDefinition = ToolDefinition(
   titleKey: 'tool.qr_code',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.read,
   opensTools: [
     'hex_dump',
     'hiddendata',
