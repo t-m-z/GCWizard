@@ -17,6 +17,8 @@ const base64Definition = ToolDefinition(
     'image_colorcorrections',
     'image_fliprotate',
     'qr_code',
+    'waveform',
+    'wherigo',
   ],
   body: FormBody([
     FieldSpec('input', 'base64.input', TextFieldKind(multiline: true)),

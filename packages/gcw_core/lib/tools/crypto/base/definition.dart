@@ -31,6 +31,8 @@ const baseDefinition = ToolDefinition(
     'image_colorcorrections',
     'image_fliprotate',
     'qr_code',
+    'waveform',
+    'wherigo',
   ],
   body: FamilyBody(
     [

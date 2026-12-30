@@ -16,8 +16,8 @@ import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_grouped_list.dart';
 
-/// Sortierung der Toolliste (ui:APP-90). „Häufig“ fehlt noch.
-enum ToolSort { alphabetical, recent }
+/// Sortierung der Toolliste (ui:APP-90).
+enum ToolSort { alphabetical, frequent, recent }
 
 /// Ab so vielen Einträgen erscheinen Suche und Sortierung (ui:APP-92).
 const _controlsMinItems = 13;
@@ -40,6 +40,7 @@ class ToolListPage extends StatefulWidget {
     this.groups = const {},
     this.onGroup,
     this.lastUsed = const {},
+    this.usageCounts = const {},
     this.infoOf = noTileInfo,
     this.sort = ToolSort.alphabetical,
     this.fixedOrder = false,
@@ -58,6 +59,9 @@ class ToolListPage extends StatefulWidget {
 
   /// Letzte Nutzung je Tool-ID (STATE-023) für die Sortierung „Zuletzt“.
   final Map<String, DateTime> lastUsed;
+
+  /// Wie oft je Tool-ID benutzt, für die Sortierung „Häufig“.
+  final Map<String, int> usageCounts;
 
   /// Fortsetzen-Pille und Zeilenmenü je Tool (vom Rahmen).
   final ToolTileInfoOf infoOf;
@@ -86,6 +90,13 @@ class _ToolListPageState extends State<ToolListPage> {
   static bool _pinned(_Entry entry) => (entry.tool?.order ?? 0) < 0;
 
   int _compare(_Entry a, _Entry b) {
+    if (_sort == ToolSort.frequent) {
+      // Meistgenutzte zuerst; Gruppen zählen als nie benutzt (ui:APP-82).
+      final order = (widget.usageCounts[b.tool?.id] ?? 0).compareTo(
+        widget.usageCounts[a.tool?.id] ?? 0,
+      );
+      if (order != 0) return order;
+    }
     if (_sort == ToolSort.recent) {
       // Neueste zuerst; nie genutzte und Gruppen ans Ende, dort A–Z.
       final ta = widget.lastUsed[a.tool?.id], tb = widget.lastUsed[b.tool?.id];
@@ -173,6 +184,7 @@ class _ToolListPageState extends State<ToolListPage> {
                             ToolSort.alphabetical,
                             tr(locale, 'sort_alphabetical'),
                           ),
+                          (ToolSort.frequent, tr(locale, 'sort_frequent')),
                           (ToolSort.recent, tr(locale, 'sort_recent')),
                         ],
                         value: _sort,

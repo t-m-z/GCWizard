@@ -151,6 +151,29 @@ void main() {
     }
   });
 
+  test('andere Dateien erkennt der Anfang', () async {
+    Future<ToolOutput> decode(List<int> bytes) =>
+        runOk('base64', {'mode': 'decode', 'input': base64.encode(bytes)});
+    for (final (start, extension) in [
+      ([0x50, 0x4B, 3, 4, 20, 0, 0, 0], 'zip'),
+      ([...ascii.encode('%PDF-1.4\n'), 0xE2, 0xE3], 'pdf'),
+      ([...ascii.encode('%PDF-1.4\nnur lesbar')], 'pdf'),
+      ([...ascii.encode('RIFF'), 9, 0, 0, 0, ...ascii.encode('WAVE')], 'wav'),
+      ([2, 0x0A, ...ascii.encode('CART'), 0, 1], 'gwc'),
+      ([0x1F, 0x8B, 8, 0], 'gz'),
+    ]) {
+      final file = await decode(start) as BinaryOutput;
+      expect(file.name, 'decoded.$extension');
+      expect(file.bytes, start);
+    }
+    // Weder kurze Kennungen noch unbekannte Bytes machen aus Text eine Datei.
+    for (final text in ['MZ grüßt', 'BZh – Hallo', 'Grüße', 'a\u0001b']) {
+      expect((await decode(utf8.encode(text))).copy, text);
+    }
+    expect((await decode(latin1.encode('MZ grüßt'))).copy, 'MZ grüßt');
+    expect((await decode([0, 0xFF, 7])).copy, '\u0000ÿ\u0007');
+  });
+
   test('Text wird nicht für ein Bild gehalten', () {
     expect(imageTypeOf(utf8.encode('BMW fährt nach Norden')), isNull);
     final random = Random(2);

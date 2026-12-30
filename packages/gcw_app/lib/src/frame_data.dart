@@ -48,6 +48,19 @@ class FrameData extends ChangeNotifier {
   /// Wie oft je Tool-ID benutzt („Häufig benutzt“).
   Map<String, int> usageCounts = const {};
 
+  /// [usageCounts] je Tool; bei Familien die Summe der Mitglieder.
+  Map<String, int> get usageCountsByTool {
+    final result = <String, int>{};
+    for (final MapEntry(key: id, value: count) in usageCounts.entries) {
+      result.update(
+        id.split('/').first,
+        (known) => known + count,
+        ifAbsent: () => count,
+      );
+    }
+    return result;
+  }
+
   /// „Zuletzt gesucht“, neuester Begriff zuerst.
   List<String> searches = const [];
   late final _searches = RecentSearches(_services.storage);

@@ -460,6 +460,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Beschriftung der Richtungen (Vorschlag von Claude):** Wo „Verschlüsseln/Entschlüsseln“ nicht passt, nennt die
   Definition ein anderes Paar (`CodecLabels`), zum Beispiel „Erzeugen/Lesen“ beim QR-Code. In Links und auf dem Server
   heißen die Richtungen weiter `encode` und `decode`.
+- **Base-Kodierungen:** Beim Entschlüsseln erkennt das Tool nicht nur Bilder, sondern auch andere Dateien an ihren ersten
+  Bytes (ZIP, PDF, Klänge, Cartridges …) und gibt sie als Datei zurück. Unbekannte Bytes bleiben Text (Vorschlag von
+  Claude).
 - **Verknüpfungen zwischen Tools (Vorschlag von Claude):** Wie in der alten App führt ein Knopf unter dem Ergebnis von den
   UIC-Prüfziffern zur Wagennummer, vom UPC zu „Binärcode zu Bild“ und vom Ersetzungs-Knacker und der
   Buchstabenhäufigkeit zu „Ersetzen“. Neu ist der Knopf auch beim Berechnen der UIC-Prüfziffer.
