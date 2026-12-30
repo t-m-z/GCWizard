@@ -118,9 +118,9 @@ void main() {
         expect(definition.opensTools, ['rotation_rot13']);
         final entry = toolEntries.firstWhere((e) => e.id == 'alphabet_values');
         final output = await runOk('alphabet_values', {'input': 'HAL'});
-        final tool = entry.tool as CalcTool<Object?>;
+        final tool = entry.tool as CodecTool<Object?>;
         final model = tool.create(
-          validateValues(definition.body.fields, {
+          validateValues(codec: true, definition.body.fields, {
             'input': 'HAL',
             'alphabet': 'az',
           }, catalogs: catalogs).checked,

@@ -102,7 +102,7 @@ void main() {
     await _tap(tester, 'saved.open');
     await _tap(tester, 'saved.item.Mein');
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    expect(find.text('5 1 = 6'), findsOneWidget);
+    expect(find.text('5 1'), findsOneWidget);
   });
 
   testWidgets('Öffnen setzt alle Felder; Unbekanntes entfällt', (tester) async {

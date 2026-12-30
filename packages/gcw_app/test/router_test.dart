@@ -194,6 +194,7 @@ void main() {
     await enter(tester, 'input', 'BUS');
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Open in ROT-13'));
     await _tap(tester, find.text('Open in ROT-13'));
     expect(locationOf(tester), '/tool/rotation_rot13');
     await visit(tester, link);

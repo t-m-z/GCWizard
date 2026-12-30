@@ -141,7 +141,7 @@ void main() {
       await choose(tester, 'alphabet', 'German (A–Z, Ä, Ö, Ü, ß)');
       await enter(tester, 'input', 'ÄB');
       await run(tester);
-      expect(find.text('27 2 = 29'), findsOneWidget);
+      expect(find.text('27 2'), findsOneWidget);
     });
 
     testWidgets('Mehrfachauswahl: Abgewähltes zählt nicht mit', (tester) async {

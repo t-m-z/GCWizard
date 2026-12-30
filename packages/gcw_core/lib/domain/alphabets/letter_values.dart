@@ -42,9 +42,15 @@ Result<LetterValues> parseLetterValues(String text, String field) {
   return Ok(result);
 }
 
-/// Werte aller Zeichen von [text]; die längste passende Zeichenfolge zählt.
-/// `skipped` sind Zeichen ohne Wert, Leerzeichen und Umbrüche ausgenommen.
-({List<int> values, int skipped}) valuesOfText(
+/// Ein Stück eines Textes: ein Buchstabe des Alphabets mit seinen Werten oder
+/// ein Zeichen, das nicht darin steht (`values` ist `null`).
+typedef LetterPart = ({String text, List<int>? values});
+
+const _digits = '0123456789';
+
+/// Zerlegt [text]; die längste passende Zeichenfolge zählt. Ziffern, die nicht
+/// im Alphabet stehen, zählen mit ihrem Zahlenwert.
+List<LetterPart> letterParts(
   String text,
   LetterValues alphabet, {
   bool caseSensitive = false,
@@ -54,8 +60,7 @@ Result<LetterValues> parseLetterValues(String text, String field) {
     (length, key) => key.length > length ? key.length : length,
   );
   final upper = caseSensitive ? text : _upper(text);
-  final values = <int>[];
-  var skipped = 0;
+  final parts = <LetterPart>[];
   var i = 0;
   while (i < upper.length) {
     var length = upper.length - i < longest ? upper.length - i : longest;
@@ -64,16 +69,59 @@ Result<LetterValues> parseLetterValues(String text, String field) {
       length--;
     }
     if (length > 0) {
-      values.addAll(alphabet[upper.substring(i, i + length)]!);
+      final letter = upper.substring(i, i + length);
+      parts.add((text: letter, values: alphabet[letter]));
       i += length;
       continue;
     }
     // Ein Emoji belegt zwei Stellen, ist aber ein Zeichen.
-    final rune = upper.substring(i).runes.first;
-    if (String.fromCharCode(rune).trim().isNotEmpty) skipped++;
-    i += rune > 0xFFFF ? 2 : 1;
+    final char = String.fromCharCode(upper.substring(i).runes.first);
+    final digit = _digits.indexOf(char);
+    parts.add((text: char, values: digit < 0 ? null : [digit]));
+    i += char.length;
   }
-  return (values: values, skipped: skipped);
+  return parts;
+}
+
+/// Zählt [offset] zu jedem Wert dazu; mit [reverse] bekommt der letzte
+/// Buchstabe die Werte des ersten und umgekehrt.
+LetterValues adjustLetterValues(
+  LetterValues alphabet, {
+  int offset = 0,
+  bool reverse = false,
+}) {
+  final letters = alphabet.keys.toList();
+  final values = [
+    for (final list in alphabet.values)
+      [for (final value in list) value + offset],
+  ];
+  return {
+    for (final (i, letter)
+        in (reverse ? letters.reversed.toList() : letters).indexed)
+      letter: values[i],
+  };
+}
+
+/// Alle Zahlen in [text]. Ein Minus ist nur dann ein Vorzeichen, wenn das
+/// Alphabet negative Werte hat und keine Ziffer davorsteht: `8-5-12` sind drei
+/// Zahlen. Zu große Zahlen sind `null`.
+List<int?> numbersIn(String text, LetterValues alphabet) {
+  final signed = alphabet.values.any((list) => list.any((v) => v < 0));
+  return [
+    for (final match in RegExp(
+      signed ? r'(?<![0-9])-?[0-9]+|[0-9]+' : '[0-9]+',
+    ).allMatches(text))
+      if (match[0]! case final digits)
+        digits.length > 15 ? null : int.parse(digits),
+  ];
+}
+
+/// Der erste Buchstabe mit genau dem Wert [value], sonst `null`.
+String? letterOfValue(int? value, LetterValues alphabet) {
+  for (final MapEntry(:key, value: list) in alphabet.entries) {
+    if (list.length == 1 && list.first == value) return key;
+  }
+  return null;
 }
 
 /// Großschreibung, bei der `ß` bleibt: `toUpperCase` macht daraus je nach

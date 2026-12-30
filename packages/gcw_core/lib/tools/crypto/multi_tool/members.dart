@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../../../alphabet_registry.g.dart';
+import '../../../domain/alphabets/letter_values.dart';
 import '../../../domain/bacon/bacon.dart';
 import '../../../domain/base/base.dart';
 import '../../../domain/bcd/bcd.dart';
@@ -205,15 +206,11 @@ String _atbash(String input) => String.fromCharCodes([
 ]);
 
 ToolOutput? _letters(String input, String alphabet) {
-  final letters = {
-    for (final MapEntry(:key, :value)
-        in alphabets.firstWhere((a) => a.key == alphabet).values.entries)
-      value: key,
-  };
+  final values = alphabets.firstWhere((a) => a.key == alphabet).values;
   return _readable(
     [
-      for (final match in RegExp('[0-9]+').allMatches(input))
-        letters[int.tryParse(match[0]!)] ?? '',
+      for (final number in numbersIn(input, values))
+        letterOfValue(number, values) ?? '',
     ].join(),
   );
 }

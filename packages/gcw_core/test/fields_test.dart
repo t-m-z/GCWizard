@@ -159,7 +159,9 @@ void main() {
     test('eigener Katalog: nur dessen Alphabete gelten', () {
       const own = Catalogs(
         alphabets: [
-          AlphabetInfo('test', 'test', {'A': 1}),
+          AlphabetInfo('test', 'test', {
+            'A': [1],
+          }),
         ],
       );
       final field = [const FieldSpec('f', 'f', AlphabetFieldKind())];
@@ -318,19 +320,13 @@ void main() {
       );
     });
 
-    test('HALLO mit A–Z = 48', () async {
-      final output = await runOk('alphabet_values', {'input': 'HALLO'});
-      expect((output as TextOutput).value, '8 1 12 12 15 = 48');
-    });
-
     test('Ä zählt nur im deutschen Alphabet', () async {
-      final az = await runOk('alphabet_values', {'input': 'Ä'});
-      final de = await runOk('alphabet_values', {
-        'input': 'ä',
-        'alphabet': 'de',
-      });
-      expect((az as TextOutput).value, contains('(+1 ?)'));
-      expect((de as TextOutput).value, '27 = 27');
+      Future<String> values(String alphabet) async => (await runOk(
+        'alphabet_values',
+        {'input': 'ä', 'alphabet': alphabet},
+      )).display;
+      expect(await values('az'), '□');
+      expect(await values('de'), startsWith('27'));
     });
   });
 
