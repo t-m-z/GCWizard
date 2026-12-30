@@ -113,6 +113,13 @@ void main(List<String> args) {
     ));
   }
   outputs['lib/symbol_tables.g.dart'] = renderSymbolTables(tables);
+  // Für `opensTools` von Tools, die jede Tabelle öffnen dürfen (TOOL-051).
+  outputs['lib/symbol_table_registry.g.dart'] =
+      '$_header\n'
+      '/// Tool-IDs aller Symboltabellen in tools/symbol_tables/<key>/.\n'
+      'const symbolTableIds = [\n'
+      '${tables.map((t) => "  'symboltables_${t.key}',\n").join()}'
+      '];\n';
 
   final definitions = StringBuffer()
     ..writeln(_header)

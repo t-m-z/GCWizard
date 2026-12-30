@@ -370,11 +370,17 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Sprechtafel der Bundeswehr:** Bleiben beim Erstellen oder Verschlüsseln die Buchstaben am Rand leer, entsteht aus der
   Startzahl eine zufällige Tafel; sie lässt sich speichern und in beiden Tools laden. Beim Prüfen gelten beide Ziffern wie
-  in der alten App auch vertauscht (Vorschlag von Claude, gilt mit dem Merge).
+  in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
-  Reihe 1 unten (Vorschlag von Claude, gilt mit dem Merge).
+  Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **MIDI-Verschlüsselung:** Das mittlere C steht im Notenblatt auf der Hilfslinie zwischen den Systemen; in der alten App
-  standen alle Noten eine Oktave höher (Vorschlag von Claude, gilt mit dem Merge).
+  standen alle Noten eine Oktave höher (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Wellenform:** Morsezeichen erkennt das Tool an der Lautstärke über die Zeit statt am einzelnen Messwert und bestimmt
+  Schwelle und Tempo selbst. In 189 künstlichen Tönen las die alte App 17 richtig, die neue alle. Einstellen lassen sich
+  Schwelle und Punktlänge; Glättung, Mindestlänge und Toleranz entfallen. Gelesen wird nur WAV: MP3 und OGG brauchen ein
+  Paket (Vorschlag von Claude, gilt mit dem Merge).
+- **Suche mit Beispieltext:** Ohne Auswahl zeigt das Tool alle Symboltabellen, immer zwanzig auf einmal. Darum entfällt die
+  Rückfrage bei mehr als 50 Tabellen (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

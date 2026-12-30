@@ -1,0 +1,36 @@
+/// Wellenform einer Tondatei: Metadaten.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const waveformDefinition = ToolDefinition(
+  id: 'waveform',
+  aliases: [ToolAlias('WaveForm_waveform')],
+  titleKey: 'tool.waveform',
+  category: 'files',
+  body: FormBody([
+    FieldSpec(
+      'file',
+      'waveform.file',
+      FileFieldKind(
+        extensions: ['wav'],
+        mimeTypes: ['audio/wav', 'audio/x-wav', 'audio/wave'],
+        maxBytes: 52428800,
+      ),
+    ),
+    FieldSpec(
+      'threshold',
+      'waveform.threshold',
+      IntegerFieldKind(min: 1, max: 99),
+      defaultValue: 50,
+    ),
+    FieldSpec(
+      'dot',
+      'waveform.dot',
+      IntegerFieldKind(min: 0, max: 5000),
+      defaultValue: 0,
+    ),
+  ]),
+  keywords: ['waveform.keywords'],
+);

@@ -49,6 +49,7 @@ import 'services.dart';
 import 'share_dialog.dart';
 import 'tool_form.dart';
 import 'views/custom_views.dart';
+import 'views/symbol_table_library.dart';
 import 'views/symbol_table_view.dart';
 import 'views/tool_view.dart';
 
@@ -225,6 +226,11 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     clipboard: widget.services.clipboard,
     state: _session.controller.state,
     location: widget.services.location,
+    symbolTables: SymbolTableLibrary(
+      tools: widget.services.tools,
+      loadTool: widget.services.loadTool,
+      assets: widget.services.assets,
+    ),
     onStart: _run,
     onCancel: _session.cancel,
     onOpenTool: widget.onOpenTool,
