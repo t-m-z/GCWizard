@@ -8640,5 +8640,22 @@
   "multi_tool.mine": "Meine Auswahl zeigen",
   "multi_tool.storage_failed": "Deine Auswahl konnte nicht gelesen oder gespeichert werden.",
   "multi_tool.beghilos_to_digits": "Buchstaben zu Ziffern",
-  "multi_tool.beghilos_to_letters": "Ziffern zu Buchstaben"
+  "multi_tool.beghilos_to_letters": "Ziffern zu Buchstaben",
+  "tool.qr_code": "QR-Code und Strichcode",
+  "qr_code.input": "Text",
+  "qr_code.level": "Fehlerkorrektur",
+  "qr_code.level_low": "L (7 %)",
+  "qr_code.level_medium": "M (15 %)",
+  "qr_code.level_quartile": "Q (25 %)",
+  "qr_code.level_high": "H (30 %)",
+  "qr_code.version": "Kleinste Version",
+  "qr_code.version_used": "Version",
+  "qr_code.module_size": "Feldgröße in Pixeln",
+  "qr_code.file": "Bild",
+  "qr_code.content": "Inhalt",
+  "qr_code.type": "Art",
+  "error_qr_code_length": "Der Text ist für einen QR-Code mit dieser Fehlerkorrektur zu lang.",
+  "error_qr_code_nothing": "Kein lesbarer Code gefunden. Am besten klappt ein gerades, scharfes Bild nur vom Code.",
+  "qr_code.keywords": "qr code barcode strichcode scannen lesen erzeugen data matrix aztec pdf417 ean upc",
+  "qr_code.result": "QR-Code"
 }
