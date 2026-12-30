@@ -226,6 +226,11 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     locale: AppScope.of(context).locale,
     clipboard: widget.services.clipboard,
     state: _session.controller.state,
+    map: (
+      surface: widget.services.mapSurface,
+      openUrl: widget.services.openUrl,
+    ),
+    coordinateFormat: widget.defaultCoordinateFormat,
     location: widget.services.location,
     filePicker: widget.services.filePicker,
     saveFile: widget.services.saveFile,
