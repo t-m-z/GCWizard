@@ -8657,5 +8657,19 @@
   "error_qr_code_length": "Der Text ist für einen QR-Code mit dieser Fehlerkorrektur zu lang.",
   "error_qr_code_nothing": "Kein lesbarer Code gefunden. Am besten klappt ein gerades, scharfes Bild nur vom Code.",
   "qr_code.keywords": "qr code barcode strichcode scannen lesen erzeugen data matrix aztec pdf417 ean upc",
-  "qr_code.result": "QR-Code"
+  "qr_code.result": "QR-Code",
+  "tool.jab_code": "JAB Code",
+  "jab_code.input": "Text",
+  "jab_code.colors": "Farben",
+  "jab_code.colors_4": "4",
+  "jab_code.colors_8": "8",
+  "jab_code.level": "Fehlerkorrektur",
+  "jab_code.module_size": "Feldgröße in Pixeln",
+  "jab_code.file": "Bild",
+  "jab_code.size": "Größe in Feldern",
+  "jab_code.content": "Inhalt",
+  "jab_code.content_partial": "Inhalt, unvollständig",
+  "error_jab_code_length": "Der Text ist für einen JAB Code mit diesen Einstellungen zu lang.",
+  "error_jab_code_nothing": "Kein lesbarer JAB Code gefunden. Am besten klappt ein gerades, scharfes Bild mit echten Farben.",
+  "jab_code.keywords": "jab code farbig bunt qr code matrix scannen lesen erzeugen"
 }

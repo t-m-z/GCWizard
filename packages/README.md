@@ -410,7 +410,11 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   noch nicht übernommen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **QR-Code:** Der helle Rand ist wie in der Norm vier Felder breit statt zwei. Zu langer Text ist ein Fehler und wird
   nicht mehr gekürzt. Gelesen werden auch Aztec, Data Matrix, PDF417 und Strichcodes, mehrere Codes im Bild, wenn es
-  QR-Codes oder Strichcodes sind. Alles läuft auf dem Gerät (Vorschlag von Claude, gilt mit dem Merge).
+  QR-Codes oder Strichcodes sind. Alles läuft auf dem Gerät (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026
+  gemergt).
+- **JAB Code:** Text steht mit einem Byte je Zeichen im Code, wie bisher; das Eurozeichen hat den eigenen Platz des
+  Verfahrens, und Text mit anderen Zeichen steht als UTF-8 darin. Fehlen Teile eines Codes aus mehreren Symbolen,
+  erscheint der lesbare Teil als „unvollständig“ (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

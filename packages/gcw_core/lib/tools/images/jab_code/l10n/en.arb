@@ -1,0 +1,16 @@
+{
+  "tool.jab_code": "JAB Code",
+  "jab_code.input": "Text",
+  "jab_code.colors": "Colors",
+  "jab_code.colors_4": "4",
+  "jab_code.colors_8": "8",
+  "jab_code.level": "Error correction",
+  "jab_code.module_size": "Module size in pixels",
+  "jab_code.file": "Image",
+  "jab_code.size": "Size in modules",
+  "jab_code.content": "Content",
+  "jab_code.content_partial": "Content, incomplete",
+  "error_jab_code_length": "The text is too long for a JAB Code with these settings.",
+  "error_jab_code_nothing": "No readable JAB Code found. A straight, sharp picture with true colors helps.",
+  "jab_code.keywords": "jab code color qr code matrix scan reader generator"
+}
