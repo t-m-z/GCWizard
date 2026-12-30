@@ -13,6 +13,7 @@ const coordsOrthogonalprojectionTwopointsDefinition = ToolDefinition(
   ],
   titleKey: 'tool.coords_orthogonalprojection_twopoints',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'point',

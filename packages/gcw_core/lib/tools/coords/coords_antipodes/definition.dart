@@ -9,6 +9,7 @@ const coordsAntipodesDefinition = ToolDefinition(
   aliases: [ToolAlias('Antipodes_coords_antipodes')],
   titleKey: 'tool.coords_antipodes',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'coordinate',

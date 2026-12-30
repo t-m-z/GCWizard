@@ -9,6 +9,7 @@ const coordsIntersectbearingsDefinition = ToolDefinition(
   aliases: [ToolAlias('IntersectBearings_coords_intersectbearings')],
   titleKey: 'tool.coords_intersectbearings',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_intersectbearings.a', CoordinateFieldKind()),
     FieldSpec(

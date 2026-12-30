@@ -10,6 +10,7 @@ const coordinateFormatDefinition = ToolDefinition(
   id: 'coordinate_format',
   titleKey: 'tool.coordinate_format',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('input', 'coordinate_format.input', CoordinateFieldKind()),
     FieldSpec(

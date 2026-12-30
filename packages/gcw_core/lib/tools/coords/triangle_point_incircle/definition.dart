@@ -9,6 +9,7 @@ const trianglePointIncircleDefinition = ToolDefinition(
   aliases: [ToolAlias('EllipsoidTriangleIncircle_triangle_point_incircle')],
   titleKey: 'tool.triangle_point_incircle',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

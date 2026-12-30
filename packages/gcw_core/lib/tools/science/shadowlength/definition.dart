@@ -9,6 +9,7 @@ const shadowlengthDefinition = ToolDefinition(
   aliases: [ToolAlias('ShadowLength_shadowlength')],
   titleKey: 'tool.shadowlength',
   category: 'science',
+  opensTools: ['coords_openmap'],
   groups: ['group.astronomy'],
   body: FormBody([
     FieldSpec('location', 'astronomy.location', CoordinateFieldKind()),

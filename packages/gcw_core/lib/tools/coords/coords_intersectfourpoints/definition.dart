@@ -9,6 +9,7 @@ const coordsIntersectfourpointsDefinition = ToolDefinition(
   aliases: [ToolAlias('IntersectFourPoints_coords_intersectfourpoints')],
   titleKey: 'tool.coords_intersectfourpoints',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a1', 'coords_intersectfourpoints.a1', CoordinateFieldKind()),
     FieldSpec('a2', 'coords_intersectfourpoints.a2', CoordinateFieldKind()),

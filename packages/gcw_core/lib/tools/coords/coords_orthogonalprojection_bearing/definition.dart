@@ -13,6 +13,7 @@ const coordsOrthogonalprojectionBearingDefinition = ToolDefinition(
   ],
   titleKey: 'tool.coords_orthogonalprojection_bearing',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'point',

@@ -14,7 +14,8 @@ import '../tokens.dart';
 final _copyright = Uri.parse('https://www.openstreetmap.org/copyright');
 
 /// Öffnet die Karte über die ganze Seite. Erst dann lädt sie Kacheln: Vorher
-/// erfährt kein fremder Server etwas über die Koordinaten.
+/// erfährt kein fremder Server etwas über die Koordinaten. Mit [onKeep] gibt es
+/// einen Knopf, der die Karte schließt und sie zum Bearbeiten übernimmt.
 Future<void> showMapDialog(
   BuildContext context, {
   required MapScene scene,
@@ -23,6 +24,7 @@ Future<void> showMapDialog(
   required UrlOpener openUrl,
   String? format,
   Ellipsoid ellipsoid = Ellipsoid.wgs84,
+  VoidCallback? onKeep,
 }) => showDialog<void>(
   context: context,
   builder: (dialog) => Dialog.fullscreen(
@@ -35,6 +37,18 @@ Future<void> showMapDialog(
           onPressed: () => Navigator.of(dialog).pop(),
         ),
         title: Text(tr(locale, 'result.map')),
+        actions: [
+          if (onKeep != null)
+            TextButton.icon(
+              key: const ValueKey('map.keep'),
+              onPressed: () {
+                Navigator.of(dialog).pop();
+                onKeep();
+              },
+              icon: const Icon(Icons.edit_location_alt_outlined),
+              label: Text(tr(locale, 'map.keep')),
+            ),
+        ],
       ),
       body: GcwMap(
         scene: scene,
@@ -47,6 +61,17 @@ Future<void> showMapDialog(
     ),
   ),
 );
+
+/// Beschriftung von [point] in der Sprache [locale].
+String mapPointName(String locale, MapPoint point) {
+  final name = tr(locale, point.labelKey);
+  return point.number == null ? name : '$name ${point.number}';
+}
+
+Color mapPointColor(MapPoint point) => switch (point.role) {
+  MapPointRole.input => GcwMapColors.input,
+  MapPointRole.result => GcwMapColors.result,
+};
 
 class GcwMap extends StatefulWidget {
   const GcwMap({
@@ -93,16 +118,12 @@ class _GcwMapState extends State<GcwMap> {
   );
 
   MapMarker _marker(MapPoint point) {
-    final name = tr(widget.locale, point.labelKey);
-    final label = point.number == null ? name : '$name ${point.number}';
+    final label = mapPointName(widget.locale, point);
     final coordinate = widget.format.format(
       point.coordinate,
       widget.format.options(null, widget.ellipsoid),
     );
-    final color = switch (point.role) {
-      MapPointRole.input => GcwMapColors.input,
-      MapPointRole.result => GcwMapColors.result,
-    };
+    final color = mapPointColor(point);
     return MapMarker(
       coordinate: point.coordinate,
       size: _markerSize,

@@ -9,6 +9,7 @@ const coordsIntersecttwocirclesDefinition = ToolDefinition(
   aliases: [ToolAlias('IntersectTwoCircles_coords_intersecttwocircles')],
   titleKey: 'tool.coords_intersecttwocircles',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_intersecttwocircles.a', CoordinateFieldKind()),
     FieldSpec(

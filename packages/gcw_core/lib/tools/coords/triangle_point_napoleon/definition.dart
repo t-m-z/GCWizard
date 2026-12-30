@@ -11,6 +11,7 @@ const trianglePointNapoleonDefinition = ToolDefinition(
   ],
   titleKey: 'tool.triangle_point_napoleon',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

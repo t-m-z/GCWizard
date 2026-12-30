@@ -9,6 +9,7 @@ const coordsIntersectthreecirclesDefinition = ToolDefinition(
   aliases: [ToolAlias('IntersectThreeCircles_coords_intersectthreecircles')],
   titleKey: 'tool.coords_intersectthreecircles',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_intersectthreecircles.a', CoordinateFieldKind()),
     FieldSpec(

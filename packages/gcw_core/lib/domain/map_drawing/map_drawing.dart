@@ -157,7 +157,7 @@ final class MapDrawing {
 
   /// Macht aus Linien, die ein Kreis um einen Punkt sind, dessen Umkreis:
   /// Dateiformate kennen keine Kreise.
-  void restoreCircles() {
+  void restoreCircles([Ellipsoid ellipsoid = Ellipsoid.wgs84]) {
     final onLines = {for (final line in lines) ...line.points};
     final centers = [
       for (final point in points)
@@ -168,7 +168,7 @@ final class MapDrawing {
       if (!equalsCoordinate(path.first, path.last)) continue;
       for (final center in centers) {
         if (center.radius != null) continue;
-        final radius = _circleRadius(path, center.coordinate);
+        final radius = _circleRadius(path, center.coordinate, ellipsoid);
         if (radius == null) continue;
         center
           ..radius = radius
@@ -261,10 +261,13 @@ List<Coordinate> circlePath(
 }
 
 /// Ist [path] ein Kreis um [center]? Dann der Halbmesser, sonst `null`.
-double? _circleRadius(List<Coordinate> path, Coordinate center) {
+double? _circleRadius(
+  List<Coordinate> path,
+  Coordinate center,
+  Ellipsoid ellipsoid,
+) {
   if (path.length < 36) return null;
-  double to(Coordinate c) =>
-      distanceBearing(center, c, Ellipsoid.wgs84).distance;
+  double to(Coordinate c) => distanceBearing(center, c, ellipsoid).distance;
 
   var low = double.infinity, high = 0.0, sum = 0.0;
   for (final c in path) {
@@ -281,7 +284,7 @@ double? _circleRadius(List<Coordinate> path, Coordinate center) {
     final across = distanceBearing(
       path[i * quarter],
       path[i * quarter + path.length ~/ 2],
-      Ellipsoid.wgs84,
+      ellipsoid,
     ).distance;
     if ((across - 2 * radius).abs() > 0.05 * radius) return null;
   }

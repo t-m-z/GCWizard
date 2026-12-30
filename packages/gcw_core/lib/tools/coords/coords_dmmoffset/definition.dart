@@ -9,6 +9,7 @@ const coordsDmmoffsetDefinition = ToolDefinition(
   aliases: [ToolAlias('DMMOffset_coords_dmmoffset')],
   titleKey: 'tool.coords_dmmoffset',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('start', 'coords_dmmoffset.start', CoordinateFieldKind()),
     FieldSpec(

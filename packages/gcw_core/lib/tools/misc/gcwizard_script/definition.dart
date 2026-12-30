@@ -9,6 +9,7 @@ const gcwizardScriptDefinition = ToolDefinition(
   aliases: [ToolAlias('GCWizardScript_gcwizard_script')],
   titleKey: 'tool.gcwizard_script',
   category: 'misc',
+  opensTools: ['coords_openmap'],
   runMode: RunMode.manual,
   body: CustomBody(CustomKind.full, [
     FieldSpec(
