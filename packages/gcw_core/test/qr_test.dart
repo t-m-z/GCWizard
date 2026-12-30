@@ -19,7 +19,7 @@ List<String> _corner(List<List<bool>> qr, int top, int left) => [
 
 void main() {
   test('quadratisch, mit den drei Suchmustern', () {
-    final qr = qrModules('https://gcwizard.net/tool/divide');
+    final qr = qrModules('https://gcwizard.net/tool/base64');
     final size = qr.length;
     expect(size, 25); // Version 2: 32 Bytes bei Stufe L
     expect(qr.every((row) => row.length == size), isTrue);

@@ -413,5 +413,4 @@ flutter:
     - lib/tools/symbol_tables/zodiac_signs_latin/assets/
     - lib/tools/symbol_tables/zodiac_z340/assets/
     - lib/tools/symbol_tables/zodiac_z408/assets/
-    - lib/tools/symbols/flag_lookup/assets/
 # END GENERATED ASSETS

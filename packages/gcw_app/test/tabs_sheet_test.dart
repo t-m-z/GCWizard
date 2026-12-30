@@ -185,10 +185,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tabs.new')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('tabs.picker')), findsOneWidget);
-    await openFromList(tester, 'Division');
+    await openFromList(tester, 'Quadratic equation');
     final counter = find.byKey(const ValueKey('nav.tabs.counter'));
     // Tab angelegt und gezeigt (Leiste im Tool ausgeblendet, Zähler zählt 1).
-    expect(find.byKey(const ValueKey('view.divide')), findsOneWidget);
+    expect(find.byKey(const ValueKey('field:a')), findsOneWidget);
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(
@@ -217,7 +217,7 @@ void main() {
     final services = inMemoryServices();
     await _seed(services, [
       ('rotation_rot13', {'input': 'A'}),
-      ('divide', {'numerator': 1, 'denominator': 2}),
+      ('quadratic_equation', {'a': 1, 'b': 2}),
     ]);
     await pumpApp(tester, services: services);
     await _openSheet(tester);

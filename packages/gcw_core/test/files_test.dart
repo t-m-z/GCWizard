@@ -4,9 +4,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/images/checker_image/png.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
@@ -259,96 +257,4 @@ void main() {
       expect(gone.fields['field'], 'file');
     });
   });
-
-  group('checker_image (Bild-Ausgabe, Tool → Tool)', () {
-    test('liefert ein gültiges PNG als BinaryOutput', () async {
-      final out = await runOk('checker_image', {
-        'cells': 2,
-        'scale': 3,
-      }) as BinaryOutput;
-      expect(out.mime, 'image/png');
-      expect(out.name, 'checker-2x2.png');
-      expect(out.copy, isNull);
-      final problems = pngProblems(out.bytes);
-      expect(problems, isEmpty, reason: problems.join('; '));
-      final header = ByteData.sublistView(out.bytes, 16, 24);
-      expect([header.getUint32(0), header.getUint32(4)], [6, 6]);
-    });
-
-    test('Standardwerte 8 × 8 Felder, Grenzen werden geprüft', () async {
-      final out = await runOk('checker_image', {}) as BinaryOutput;
-      expect(ByteData.sublistView(out.bytes, 16, 20).getUint32(0), 64);
-      final e = await runErr('checker_image', {'cells': 0});
-      expect(e.code, 'error_field_range');
-    });
-
-    test('große Bilder: mehrere Deflate-Blöcke bleiben gültig', () async {
-      final out = await runOk('checker_image', {
-        'cells': 32,
-        'scale': 16,
-      }) as BinaryOutput;
-      expect(out.bytes.length, greaterThan(65535));
-      expect(pngProblems(out.bytes), isEmpty);
-    });
-
-    test('Aktion „In Hex-Dump öffnen“ gibt die Datei mit (NAV-029)', () async {
-      final entry = toolEntries.firstWhere((e) => e.id == 'checker_image');
-      final out = await runOk('checker_image', {'cells': 1, 'scale': 1});
-      final actions = entry.openActionsFor({'cells': 1, 'scale': 1}, out);
-      expect(actions.map((a) => a.toolId), ['hex_dump']);
-      final handed = actions.single.values['file']! as FileValue;
-      expect(handed.name, 'checker-1x1.png');
-      // …und das Ziel nimmt sie an.
-      final dump = await runOk('hex_dump', actions.single.values);
-      expect((dump as TextOutput).value, contains('89 50 4e 47'));
-    });
-  });
-}
-
-/// Prüft Signatur, Blocklängen, CRCs und die Adler-Summe eines PNG.
-List<String> pngProblems(Uint8List png) {
-  final problems = <String>[];
-  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  if (!png
-      .take(8)
-      .toList()
-      .asMap()
-      .entries
-      .every((e) => e.value == signature[e.key])) {
-    problems.add('Signatur');
-  }
-  final data = ByteData.sublistView(png);
-  var offset = 8;
-  final types = <String>[];
-  final idat = BytesBuilder();
-  while (offset < png.length) {
-    final length = data.getUint32(offset);
-    final type = String.fromCharCodes(png.sublist(offset + 4, offset + 8));
-    final body = png.sublist(offset + 8, offset + 8 + length);
-    final crc = data.getUint32(offset + 8 + length);
-    if (crc32(Uint8List.fromList([...type.codeUnits, ...body])) != crc) {
-      problems.add('CRC $type');
-    }
-    types.add(type);
-    if (type == 'IDAT') idat.add(body);
-    offset += 12 + length;
-  }
-  if (types.join(',') != 'IHDR,IDAT,IEND') problems.add('Blöcke $types');
-  // zlib: Kopf, Blöcke, Adler-32 der entpackten Daten.
-  final z = idat.takeBytes();
-  final raw = BytesBuilder();
-  var p = 2;
-  var last = false;
-  while (!last && p < z.length - 4) {
-    last = z[p] == 1;
-    final len = z[p + 1] | (z[p + 2] << 8);
-    if ((len ^ 0xffff) != (z[p + 3] | (z[p + 4] << 8))) problems.add('NLEN');
-    raw.add(z.sublist(p + 5, p + 5 + len));
-    p += 5 + len;
-  }
-  final unpacked = raw.takeBytes();
-  if (ByteData.sublistView(z).getUint32(p) != adler32(unpacked)) {
-    problems.add('Adler');
-  }
-  return problems;
 }

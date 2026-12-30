@@ -16,7 +16,7 @@ enum MainCategory {
   imagesAndFiles({'images', 'files'}),
   games({'games'}),
   generalCodebreakers({'codebreakers'}),
-  miscellaneous({'jobs', 'misc'});
+  miscellaneous({'misc'});
 
   const MainCategory(this.folders);
 

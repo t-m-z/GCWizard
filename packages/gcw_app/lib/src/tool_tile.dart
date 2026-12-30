@@ -122,7 +122,6 @@ class ToolTile extends StatelessWidget {
     'symbols' => Icons.flag_outlined,
     'symbolTables' => Icons.apps,
     'science' => Icons.science_outlined,
-    'jobs' => Icons.hourglass_bottom,
     _ => Icons.build_outlined,
   };
 

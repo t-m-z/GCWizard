@@ -39,13 +39,14 @@ export 'src/config.dart' show ServerConfig;
 export 'src/isolate_run.dart' show CatalogLoader, productCatalog;
 
 /// Startet den Server. `port: 0` lässt das Betriebssystem einen freien Port
-/// wählen (praktisch für Tests).
+/// wählen (praktisch für Tests). [catalog] wie bei [GcwApi].
 Future<HttpServer> startServer({
   int port = 8080,
   ServerConfig config = const ServerConfig(),
+  CatalogLoader catalog = productCatalog,
 }) async {
   final server = await HttpServer.bind(config.host, port);
-  final api = GcwApi(config);
+  final api = GcwApi(config, catalog: catalog);
   // `listen` verarbeitet jede Anfrage asynchron; ein langer Job blockiert nicht.
   server.listen(api.handle);
   return server;

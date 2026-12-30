@@ -1,5 +1,5 @@
-// Eigene Views (`CustomBody`, ADR-0047, BODY-004): Eingabe-View (divide),
-// Ausgabe-View (slow_counter), Vorschau, Zuordnung, Snapshot-Roundtrip und
+// Eigene Views (`CustomBody`, ADR-0047, BODY-004): Eingabe-View (colors,
+// coords_averaging), Vorschau, Zuordnung, Snapshot-Roundtrip und
 // Lazy Loading (ADR-0051, NAV-034).
 import 'dart:async';
 
@@ -9,6 +9,7 @@ import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/tabs_controller.dart';
 import 'package:gcw_app/src/tool_page.dart';
 import 'package:gcw_app/src/views/custom_views.dart';
+import 'package:gcw_app/src/views/tool_view.dart';
 import 'package:gcw_app/tools/generated/custom_views.g.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,6 +25,17 @@ final class _FakeLocation implements LocationPort {
       (current = StreamController<LocationReading>()).stream;
 }
 
+/// Keine View der App hat bisher eine eigene Vorschau.
+final class _PreviewView extends ToolViewBuilder {
+  const _PreviewView();
+
+  @override
+  TabPreview? previewOf(Map<String, Object?> values, {required String title}) =>
+      values.isEmpty
+      ? null
+      : TabPreview(title, subtitle: 'Vorschau ${values['value']}');
+}
+
 void main() {
   setUp(resetViewCache);
 
@@ -36,7 +48,7 @@ void main() {
       customViewIds,
       custom,
     ); // generiert aus gcw_app/lib/tools/**/view.dart
-    expect(custom, containsAll(['divide', 'slow_counter']));
+    expect(custom, containsAll(['colors', 'wherigo']));
     // Bild-Tabellen mit eigenem Maler haben dazu einen Schalter (TL-53).
     final special = {
       for (final d in toolDefinitions)
@@ -45,7 +57,7 @@ void main() {
           d.id,
     };
     expect(special, hasLength(5));
-    expect(symbolPainterIds, {'flag_lookup', ...special});
+    expect(symbolPainterIds, special);
     // Je eine eigene Eingabe- und Ausgabe-View (R6-4).
     final kinds = {
       for (final d in toolDefinitions)
@@ -125,49 +137,17 @@ void main() {
     expect(find.text('#0000FF'), findsWidgets);
   });
 
-  testWidgets('Eingabe-View: a ÷ b nebeneinander, Standardfelder, Ergebnis', (
-    tester,
-  ) async {
-    await pumpTool(tester, 'divide');
-    expect(find.byKey(const ValueKey('view.divide')), findsOneWidget);
-    await enter(tester, 'numerator', '6');
-    await enter(tester, 'denominator', '3');
-    await run(tester);
-    expect(find.byKey(const ValueKey('result')), findsOneWidget);
-    expect(find.text('2'), findsWidgets);
-    final a = tester.getTopLeft(find.byKey(const ValueKey('field:numerator')));
-    final b = tester.getTopLeft(
-      find.byKey(const ValueKey('field:denominator')),
-    );
-    expect(a.dy, b.dy); // eine Zeile (Breite 500, Textskala 1)
-    expect(a.dx, lessThan(b.dx));
-  });
-
-  testWidgets('Eingabe-View: bei 360 dp und Textskala 3.0 untereinander', (
+  testWidgets('Eingabe-View: bei 360 dp und Textskala 3.0 kein Überlauf', (
     tester,
   ) async {
     await pumpTool(
       tester,
-      'divide',
+      'colors',
       size: const Size(360, 1400),
       textScale: 3.0,
     );
     expect(tester.takeException(), isNull);
-    final a = tester.getTopLeft(find.byKey(const ValueKey('field:numerator')));
-    final b = tester.getTopLeft(
-      find.byKey(const ValueKey('field:denominator')),
-    );
-    expect(b.dy, greaterThan(a.dy));
-  });
-
-  testWidgets('Fehler bleibt Standard: Division durch 0 markiert das Feld', (
-    tester,
-  ) async {
-    await pumpTool(tester, 'divide');
-    await enter(tester, 'numerator', '1');
-    await enter(tester, 'denominator', '0');
-    await run(tester);
-    expect(find.text('Division by zero is not allowed.'), findsWidgets);
+    expect(find.byKey(const ValueKey('view.colors')), findsOneWidget);
   });
 
   testWidgets('Snapshot-Roundtrip: Werte → Tab → Neustart → Werte', (
@@ -175,23 +155,23 @@ void main() {
   ) async {
     final services = inMemoryServices();
     final seed = TabsController(services)
-      ..duplicate(await services.loadTool('divide'), {
-        'numerator': 6,
-        'denominator': 3,
+      ..duplicate(await services.loadTool('colors'), {
+        'space': 'hex',
+        'value': '#112233',
       });
     final reloaded = TabsController(services);
     await reloaded.load();
     expect(reloaded.tabs.single.id, seed.tabs.single.id);
     await pumpTool(
       tester,
-      'divide',
+      'colors',
       values: reloaded.tabs.single.values,
       services: services,
     );
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('field:numerator')),
-        matching: find.text('6'),
+        of: find.byKey(const ValueKey('field:value')),
+        matching: find.text('#112233'),
       ),
       findsOneWidget,
     );
@@ -200,20 +180,20 @@ void main() {
   test(
     'Views laden lazy: erst nach ensureCustomView, einmal, deferred',
     () async {
-      final divide = toolDefinitions.firstWhere((d) => d.id == 'divide');
+      final colors = toolDefinitions.firstWhere((d) => d.id == 'colors');
       final rot13 = toolDefinitions.firstWhere((d) => d.id == 'rotation_rot13');
       var loads = 0;
       viewModuleLoader = (id) {
         loads++;
         return loadCustomViewModule(id);
       };
-      expect(customViewFor(divide), isNull); // noch nicht geladen
+      expect(customViewFor(colors), isNull); // noch nicht geladen
       expect(await ensureCustomView(rot13), isNull); // keine View: kein Laden
       expect(loads, 0);
-      final view = await ensureCustomView(divide);
+      final view = await ensureCustomView(colors);
       expect(view, isNotNull);
-      expect(customViewFor(divide), same(view));
-      await ensureCustomView(divide);
+      expect(customViewFor(colors), same(view));
+      await ensureCustomView(colors);
       expect(loads, 1);
     },
   );
@@ -224,7 +204,7 @@ void main() {
     // `loadLibrary()` läuft im echten Ereignis-Loop; das Modul daher vorab holen
     // und den Lader nur am Tor warten lassen.
     final module = (await tester.runAsync(
-      () => loadCustomViewModule('divide'),
+      () => loadCustomViewModule('colors'),
     ))!;
     final gate = Completer<void>();
     viewModuleLoader = (id) async {
@@ -232,7 +212,7 @@ void main() {
       return module;
     };
     final services = inMemoryServices();
-    final entry = await services.loadTool('divide');
+    final entry = await services.loadTool('colors');
     setSurface(tester, const Size(500, 1400));
     await tester.pumpWidget(
       MaterialApp(
@@ -251,11 +231,11 @@ void main() {
     );
     await tester.pump();
     expect(find.byKey(const ValueKey('view.loading')), findsOneWidget);
-    expect(find.byKey(const ValueKey('view.divide')), findsNothing);
+    expect(find.byKey(const ValueKey('view.colors')), findsNothing);
     gate.complete();
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('view.loading')), findsNothing);
-    expect(find.byKey(const ValueKey('view.divide')), findsOneWidget);
+    expect(find.byKey(const ValueKey('view.colors')), findsOneWidget);
   });
 
   testWidgets('Ladefehler: Standardformular bleibt, Fehler wird gemeldet', (
@@ -266,57 +246,32 @@ void main() {
     final old = FlutterError.onError;
     FlutterError.onError = (d) => reported.add(d.exception);
     addTearDown(() => FlutterError.onError = old);
-    await pumpTool(tester, 'divide');
-    expect(find.byKey(const ValueKey('view.divide')), findsNothing);
-    expect(find.byKey(const ValueKey('field:numerator')), findsOneWidget);
+    await pumpTool(tester, 'colors');
+    expect(find.byKey(const ValueKey('view.colors')), findsNothing);
+    expect(find.byKey(const ValueKey('field:value')), findsOneWidget);
     expect(reported.single, isA<StateError>());
   });
 
   test('Vorschau der eigenen View hat Vorrang (NAV-031 a)', () async {
+    viewModuleLoader = (_) async => const _PreviewView();
     final services = inMemoryServices();
-    await ensureCustomView(toolDefinitions.firstWhere((d) => d.id == 'divide'));
+    await ensureCustomView(toolDefinitions.firstWhere((d) => d.id == 'colors'));
     final controller = TabsController(services);
-    controller.duplicate(await services.loadTool('divide'), {
-      'numerator': 6,
-      'denominator': 3,
+    controller.duplicate(await services.loadTool('colors'), {
+      'space': 'hex',
+      'value': '#112233',
     });
     final preview = controller.previewOf(
       controller.tabs.single,
-      title: 'Division',
+      title: 'Color converter',
     );
-    expect(preview.subtitle, '6 ÷ 3');
+    expect(preview.subtitle, 'Vorschau #112233');
     // Ohne Werte: Rückfall auf die Standardvorschau, kein Fehler.
     final empty = TabsController(services)
-      ..duplicate(await services.loadTool('divide'), const {});
+      ..duplicate(await services.loadTool('colors'), const {});
     expect(
-      empty.previewOf(empty.tabs.single, title: 'Division').title,
-      'Division',
+      empty.previewOf(empty.tabs.single, title: 'Color converter').title,
+      'Color converter',
     );
   });
-
-  testWidgets(
-    'Ausgabe-View: großer Zähler, display angezeigt, copy kopierbar',
-    (tester) async {
-      final services = inMemoryServices();
-      mockSystemClipboard(tester);
-      await pumpTool(
-        tester,
-        'slow_counter',
-        values: {'limit': 7},
-        services: services,
-      );
-      await run(tester); // Betriebsart manual: Knopf „Run“
-      expect(find.byKey(const ValueKey('view.counter')), findsOneWidget);
-      expect(find.text('Counted up to'), findsOneWidget);
-      expect(
-        tester
-            .widget<SelectableText>(find.byKey(const ValueKey('result')))
-            .data,
-        '7',
-      );
-      await tester.tap(find.byKey(const ValueKey('gcw_copy')));
-      await tester.pumpAndSettle();
-      expect((await services.clipboard.load()).first.text, '7');
-    },
-  );
 }

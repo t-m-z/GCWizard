@@ -37,7 +37,9 @@ void main() {
     expect(filter, contains('android.intent.category.BROWSABLE'));
     String data(String name) =>
         RegExp('android:$name="([^"]*)"').allMatches(filter).last.group(1)!;
-    final shared = Uri.parse(buildToolLink('divide', const {'a': 1}));
+    final shared = Uri.parse(
+      buildToolLink('quadratic_equation', const {'a': 1}),
+    );
     expect(shared.scheme, data('scheme'));
     expect(shared.host, data('host'));
     expect(shared.path, startsWith(data('pathPrefix')));
@@ -63,7 +65,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await visit(tester, '/tool/divide');
+    await visit(tester, '/tool/quadratic_equation');
     await tester.tap(find.byTooltip('Copy to new tab'));
     await tester.pumpAndSettle();
     await visit(tester, _link);

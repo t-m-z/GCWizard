@@ -166,14 +166,17 @@ void main() {
   testWidgets('Favorit setzen erscheint unter Favoriten', (tester) async {
     await pumpApp(tester);
     await visit(tester, '/tools/all');
-    await openFromList(tester, 'Division');
+    await openFromList(tester, 'Quadratic equation');
     await tester.tap(find.byKey(const ValueKey('favorite')));
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Favorites').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('tool.divide')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('tool.quadratic_equation')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Standard-Koordinatenformat gilt beim Öffnen (D2.1)', (

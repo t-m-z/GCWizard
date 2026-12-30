@@ -39,8 +39,8 @@ void main() {
     expect(target.toolId, 'rotation_rot13');
     expect(target.values['input'], 'Hallo Welt');
     expect(
-      buildToolLink('divide', const {}),
-      'https://gcwizard.net/tool/divide',
+      buildToolLink('quadratic_equation', const {}),
+      'https://gcwizard.net/tool/quadratic_equation',
     );
   });
 
@@ -66,7 +66,7 @@ void main() {
     tester.platformDispatcher.textScaleFactorTestValue = 3;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await _pumpDialog(tester, buildToolLink('divide', const {}));
+    await _pumpDialog(tester, buildToolLink('quadratic_equation', const {}));
     await tester.ensureVisible(find.byKey(const ValueKey('share.qr')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('share.qr')));

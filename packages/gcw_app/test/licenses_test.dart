@@ -69,7 +69,7 @@ void main() {
   });
 
   testWidgets('ohne Quellen kein Knopf', (tester) async {
-    await pumpTool(tester, 'divide');
+    await pumpTool(tester, 'quadratic_equation');
     expect(find.byKey(_button), findsNothing);
   });
 

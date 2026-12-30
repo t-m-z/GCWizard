@@ -155,7 +155,7 @@ void main() {
       tester,
     ) async {
       final services = await _used({
-        'divide': 9,
+        'quadratic_equation': 9,
         'base64': 2,
         'beghilos': 5,
         'hex_dump': 1,
@@ -191,7 +191,7 @@ void main() {
       expect(ids('tool.'), ['rotation_rot13', 'hex_dump', 'beghilos']);
       expect(ids('card.'), [
         ...['base64', 'rotation_rot13'],
-        ...['divide', 'rotation_rot13', 'beghilos', 'base64'],
+        ...['quadratic_equation', 'rotation_rot13', 'beghilos', 'base64'],
       ]);
       expect(find.text('9×'), findsOneWidget);
       expect(_key('resume.rotation_rot13'), findsOneWidget);
@@ -233,7 +233,11 @@ void main() {
   ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final services = await _used({'divide': 9, 'base64': 2, 'beghilos': 5});
+    final services = await _used({
+      'quadratic_equation': 9,
+      'base64': 2,
+      'beghilos': 5,
+    });
     await services.favorites.toggle('coordinate_format');
     await pumpApp(tester, services: services, size: const Size(360, 640));
     expect(tester.takeException(), isNull);

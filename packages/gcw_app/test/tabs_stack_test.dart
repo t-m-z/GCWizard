@@ -24,7 +24,7 @@ void main() {
     final services = inMemoryServices();
     final (controller, id) = await _tabWithAlphabet(services);
     expect(
-      await controller.push(id, const OpenToolAction('divide', {})),
+      await controller.push(id, const OpenToolAction('quadratic_equation', {})),
       isFalse,
     );
     expect(

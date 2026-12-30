@@ -38,23 +38,24 @@ void main() {
   });
 
   test('Komma wird Dezimalpunkt, Unsinn bleibt Text für den Kern', () {
-    final form = ToolForm(_definition('divide'));
-    form.textController('numerator').text = '1,5';
-    form.textController('denominator').text = 'abc';
+    final form = ToolForm(_definition('quadratic_equation'));
+    form.textController('a').text = '1,5';
+    form.textController('b').text = 'abc';
     final values = form.values();
-    expect(values['numerator'], 1.5);
-    expect(values['denominator'], 'abc'); // → error_field_type im Kern
+    expect(values['a'], 1.5);
+    expect(values['b'], 'abc'); // → error_field_type im Kern
   });
 
   test('leeres Zahlenfeld fehlt → Startwert oder error_field_missing', () {
-    final form = ToolForm(_definition('divide'));
-    expect(form.values().containsKey('numerator'), isFalse);
+    final form = ToolForm(_definition('quadratic_equation'));
+    form.textController('a').text = '';
+    expect(form.values().containsKey('a'), isFalse);
   });
 
   test('Codec sendet mode, andere Tools nicht (TOOL-041)', () {
     expect(ToolForm(_definition('rotation_rot13')).values()['mode'], 'encode');
     expect(
-      ToolForm(_definition('divide')).values().containsKey('mode'),
+      ToolForm(_definition('quadratic_equation')).values().containsKey('mode'),
       isFalse,
     );
   });
