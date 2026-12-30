@@ -29,6 +29,7 @@ const coordsOrthogonalprojectionBearingDefinition = ToolDefinition(
       'coords_orthogonalprojection_bearing.bearing',
       DecimalFieldKind(),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_orthogonalprojection_bearing.keywords'],
   licenses: [

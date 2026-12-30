@@ -23,6 +23,7 @@ const coordsDmmoffsetDefinition = ToolDefinition(
       IntegerFieldKind(min: -9999999, max: 9999999),
       defaultValue: 0,
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_dmmoffset.keywords'],
 );

@@ -38,7 +38,7 @@ final class CoordsIntersectfourpointsTool
     final read = readCoordinates([model.a1, model.a2, model.b1, model.b2]);
     if (read case Err(:final error)) return Err(error);
     final [a1, a2, b1, b2] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a1.ellipsoid;
     for (final (from, to, field) in [(a1, a2, 'a2'), (b1, b2, 'b2')]) {
       if (equalsCoordinate(from, to)) {
         return Err(

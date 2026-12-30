@@ -20,6 +20,7 @@ const triangleAreaDefinition = ToolDefinition(
       UnitFieldKind(category: 'area'),
       defaultValue: 'square_meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['triangle_area.keywords'],
   licenses: [

@@ -50,7 +50,7 @@ final class WaypointProjectionTool extends CalcTool<WaypointProjectionModel> {
         .firstWhere((c) => c.key == 'length')
         .unitByKey(model.unit);
     final meters = model.distance * unit.factor;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.start.ellipsoid;
     final end = model.reverse
         ? await model.course.projectBack(
             start,

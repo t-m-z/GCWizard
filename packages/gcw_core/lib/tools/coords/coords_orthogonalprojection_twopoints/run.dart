@@ -38,7 +38,7 @@ final class CoordsOrthogonalprojectionTwopointsTool
     final read = readCoordinates([model.point, model.start, model.end]);
     if (read case Err(:final error)) return Err(error);
     final [point, start, end] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.point.ellipsoid;
     if (equalsCoordinate(start, end)) {
       return const Err(
         AppException('error_points_equal', fields: {'field': 'end'}),

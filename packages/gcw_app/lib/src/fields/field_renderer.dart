@@ -39,6 +39,7 @@ import 'file_field.dart';
 import 'multi_select_field.dart';
 import 'seed_field.dart';
 import '../ui_kit/gcw_choice.dart';
+import '../ui_kit/gcw_ellipsoid_choice.dart';
 import '../ui_kit/gcw_text_input.dart';
 
 /// Alles, was ein Renderer braucht – bewusst schmal (Interface Segregation).
@@ -145,6 +146,13 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     for (final alphabet in alphabets) (alphabet.key, c.text(alphabet.labelKey)),
     if (custom) (customAlphabet, c.text('letters.alphabet_custom')),
   ]),
+  EllipsoidFieldKind() => GcwEllipsoidChoice(
+    key: ValueKey('field:${c.field.id}'),
+    locale: c.locale,
+    value: '${c.form.picked(c.field.id)}',
+    errorText: c.errorText,
+    onChanged: (value) => c.form.pick(c.field, value),
+  ),
   DateTimeFieldKind() => GcwDateTimeField(
     field: c.field,
     form: c.form,

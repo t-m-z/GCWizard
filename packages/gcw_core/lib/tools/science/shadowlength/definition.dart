@@ -26,6 +26,7 @@ const shadowlengthDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['shadowlength.keywords'],
   licenses: [

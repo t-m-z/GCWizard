@@ -43,7 +43,8 @@ final class DistanceBearingTool extends CalcTool<DistanceBearingModel> {
       case Err(:final error):
         return Err(error);
     }
-    final result = model.course.distanceBearingOf(a, b, Ellipsoid.wgs84);
+    final ellipsoid = model.a.ellipsoid;
+    final result = model.course.distanceBearingOf(a, b, ellipsoid);
     return Ok(
       SectionsOutput([
         (
@@ -66,7 +67,7 @@ final class DistanceBearingTool extends CalcTool<DistanceBearingModel> {
                 MapPoint(a, 'distance_bearing.a'),
                 MapPoint(b, 'distance_bearing.b'),
               ],
-              lines: [model.course.line(a, b, Ellipsoid.wgs84)],
+              lines: [model.course.line(a, b, ellipsoid)],
             ),
           ),
         ),

@@ -441,5 +441,21 @@
   "saved.delete_ask": "Delete “{name}”?",
   "saved.exists": "This name is already taken.",
   "saved.unreadable": "The saved inputs cannot be read. They remain unchanged.",
-  "saved.failed": "Saving failed."
+  "saved.failed": "Saving failed.",
+  "coord.ellipsoid": "Ellipsoid",
+  "coord.ellipsoid_custom": "Custom…",
+  "coord.ellipsoid_values": "Semi-major axis a in m / inverse flattening 1/f",
+  "coord.ellipsoid_help": "For example 6378137 / 298.257",
+  "error_ellipsoid": "Unknown ellipsoid. Valid are a known name or, for example, 6378137 / 298.257 (inverse flattening at least 10).",
+  "coords_ellipsoid_earthsphere": "Earth as Sphere (FAI)",
+  "coords_ellipsoid_sun": "Sun",
+  "coords_ellipsoid_moon": "Moon",
+  "coords_ellipsoid_mercury": "Mercury",
+  "coords_ellipsoid_venus": "Venus",
+  "coords_ellipsoid_mars": "Mars",
+  "coords_ellipsoid_jupiter": "Jupiter",
+  "coords_ellipsoid_saturn": "Saturn",
+  "coords_ellipsoid_uranus": "Uranus",
+  "coords_ellipsoid_neptune": "Neptune",
+  "coords_ellipsoid_pluto": "Pluto"
 }

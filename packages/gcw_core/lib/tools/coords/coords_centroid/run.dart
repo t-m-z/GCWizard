@@ -19,8 +19,10 @@ final class CoordsCentroidTool extends CalcTool<CoordsCentroidModel> {
   ToolDefinition get definition => coordsCentroidDefinition;
 
   @override
-  CoordsCentroidModel create(FieldValues values) =>
-      (coordinates: values.text('coordinates'));
+  CoordsCentroidModel create(FieldValues values) => (
+    coordinates: values.text('coordinates'),
+    ellipsoid: values.ellipsoid('ellipsoid'),
+  );
 
   @override
   Result<ToolOutput> run(CoordsCentroidModel model, RunContext ctx) =>
@@ -28,6 +30,7 @@ final class CoordsCentroidTool extends CalcTool<CoordsCentroidModel> {
         model.coordinates,
         'coordinates',
         ctx.catalogs.coordinateFormats,
+        model.ellipsoid,
       ).flatMap((points) {
         if (points.isEmpty) return const Ok(TextOutput(''));
         final center = arithmeticMean(points);

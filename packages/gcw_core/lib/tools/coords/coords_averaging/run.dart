@@ -21,15 +21,22 @@ final class CoordsAveragingTool extends CalcTool<CoordsAveragingModel> {
   ToolDefinition get definition => coordsAveragingDefinition;
 
   @override
-  CoordsAveragingModel create(FieldValues values) =>
-      (measurements: values.text('measurements'));
+  CoordsAveragingModel create(FieldValues values) => (
+    measurements: values.text('measurements'),
+    ellipsoid: values.ellipsoid('ellipsoid'),
+  );
 
   @override
   Result<ToolOutput> run(CoordsAveragingModel model, RunContext ctx) {
+    final ellipsoid = model.ellipsoid;
     final measurements = <Measurement>[];
     for (final line in model.measurements.split(RegExp(r'[\r\n]+'))) {
       if (line.trim().isEmpty) continue;
-      final measurement = _read(line, ctx.catalogs.coordinateFormats);
+      final measurement = _read(
+        line,
+        ctx.catalogs.coordinateFormats,
+        ellipsoid,
+      );
       if (measurement == null) {
         return Err(
           AppException(
@@ -40,7 +47,6 @@ final class CoordsAveragingTool extends CalcTool<CoordsAveragingModel> {
       }
       measurements.add(measurement);
     }
-    const ellipsoid = Ellipsoid.wgs84;
     final (:point, :accuracy) = averageMeasurements(measurements, ellipsoid);
     return Ok(
       SectionsOutput([
@@ -79,10 +85,18 @@ final class CoordsAveragingTool extends CalcTool<CoordsAveragingModel> {
   }
 
   /// `Koordinate; Genauigkeit in Metern`
-  static Measurement? _read(String line, List<CoordinateFormatInfo> formats) {
+  static Measurement? _read(
+    String line,
+    List<CoordinateFormatInfo> formats,
+    Ellipsoid ellipsoid,
+  ) {
     final end = line.lastIndexOf(';');
     if (end < 0) return null;
-    final point = readCoordinateText(line.substring(0, end), formats);
+    final point = readCoordinateText(
+      line.substring(0, end),
+      formats,
+      ellipsoid,
+    );
     final accuracy = double.tryParse(
       line.substring(end + 1).trim().replaceAll(',', '.'),
     );

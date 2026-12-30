@@ -22,6 +22,7 @@ const trianglePointCircumcircleDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['triangle_point_circumcircle.keywords'],
   licenses: [

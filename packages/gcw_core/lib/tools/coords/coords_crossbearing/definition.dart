@@ -14,6 +14,7 @@ const coordsCrossbearingDefinition = ToolDefinition(
     FieldSpec('bearing_a', 'coords_crossbearing.bearing_a', DecimalFieldKind()),
     FieldSpec('b', 'coords_crossbearing.b', CoordinateFieldKind()),
     FieldSpec('bearing_b', 'coords_crossbearing.bearing_b', DecimalFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['coords_crossbearing.keywords'],
   licenses: [

@@ -43,6 +43,7 @@ class GcwRunArea extends StatefulWidget {
     required this.clipboard,
     required this.saveFile,
     this.coordinateFormat,
+    this.ellipsoid = Ellipsoid.wgs84,
     this.onOpenMap,
     this.outputBuilder,
     this.actions = const [],
@@ -82,6 +83,9 @@ class GcwRunArea extends StatefulWidget {
 
   /// Standardformat des Nutzers für Koordinaten im Ergebnis.
   final String? coordinateFormat;
+
+  /// Womit gerechnet wurde; Formate wie UTM brauchen es zum Schreiben.
+  final Ellipsoid ellipsoid;
 
   /// Öffnet eine Karte des Ergebnisses.
   final ValueChanged<MapScene>? onOpenMap;
@@ -161,6 +165,7 @@ class _GcwRunAreaState extends State<GcwRunArea> {
           clipboard: widget.clipboard,
           saveFile: widget.saveFile,
           coordinateFormat: widget.coordinateFormat,
+          ellipsoid: widget.ellipsoid,
           onOpenMap: widget.onOpenMap,
         );
     if (showStale && (shownOutput != null || shownError != null)) {

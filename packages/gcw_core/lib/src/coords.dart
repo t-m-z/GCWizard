@@ -24,6 +24,9 @@ final class CoordinateValue {
   final String text;
   const CoordinateValue(this.fieldId, this.format, this.options, this.text);
 
+  /// Das Ellipsoid aus `ellipsoidField`, ohne dieses Feld WGS84.
+  Ellipsoid get ellipsoid => options.ellipsoid;
+
   /// Die Koordinate oder ein Fehler an genau diesem Feld.
   Result<Coordinate> read() {
     final parsed = parseCoordinate(format, text.trim(), options);

@@ -20,6 +20,7 @@ import 'language_choice.dart';
 import 'legacy_import_card.dart';
 import 'profile.dart';
 import 'services.dart';
+import 'ui_kit/gcw_ellipsoid_choice.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.data, required this.services});
@@ -112,6 +113,23 @@ class SettingsPage extends StatelessWidget {
                 onChanged: (value) {
                   if (value != null) data.setCoordinateFormat(value);
                 },
+              ),
+            ),
+          ),
+          const SizedBox(height: GcwMetrics.space8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.public),
+              title: Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: GcwMetrics.space8,
+                ),
+                child: GcwEllipsoidChoice(
+                  key: const ValueKey('settings.ellipsoid'),
+                  locale: locale,
+                  value: data.ellipsoid,
+                  onChanged: data.setEllipsoid,
+                ),
               ),
             ),
           ),

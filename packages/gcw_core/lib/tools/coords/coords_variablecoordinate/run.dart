@@ -33,6 +33,7 @@ final class CoordsVariablecoordinateTool
     distance: values.text('distance').trim(),
     unit: values.unit('unit'),
     reverse: values.flag('reverse'),
+    ellipsoid: values.ellipsoid('ellipsoid'),
   );
 
   @override
@@ -69,7 +70,7 @@ final class CoordsVariablecoordinateTool
       final texts = [for (final mask in masks) mask.fill(values)];
       // Eine Variable, die nirgends steht, ergibt nichts Neues.
       if (!seen.add(texts.join('\n'))) continue;
-      var point = _read(texts[0], formats, model.padLeft);
+      var point = _read(texts[0], formats, model.padLeft, model.ellipsoid);
       if (point == null) continue;
       if (projected) {
         final bearing = _number(texts[1]), distance = _number(texts[2]);
@@ -79,6 +80,7 @@ final class CoordsVariablecoordinateTool
           bearing,
           toBaseUnit(distance.abs(), unit),
           model.reverse,
+          model.ellipsoid,
           ctx,
         );
         if (point == null) continue;
@@ -116,11 +118,13 @@ final class CoordsVariablecoordinateTool
     String text,
     List<CoordinateFormatInfo> formats,
     bool padLeft,
+    Ellipsoid ellipsoid,
   ) {
     for (final format in formats) {
       // Zwei beliebige Zahlen wären sonst Gauß-Krüger-Werte.
       if (!format.mayRead(text) || format.isGuess(text)) continue;
-      final point = format.parse(text.trim(), format.options(), whole: true);
+      final options = format.options(null, ellipsoid);
+      final point = format.parse(text.trim(), options, whole: true);
       if (point == null) continue;
       if (!padLeft || format.key != 'coords_dmm') return point;
       return format.parse(
@@ -128,7 +132,7 @@ final class CoordsVariablecoordinateTool
           RegExp(r'([.,])(\d+)'),
           (match) => '${match[1]}${match[2]!.padLeft(3, '0')}',
         ),
-        format.options(),
+        options,
         whole: true,
       );
     }
@@ -146,16 +150,17 @@ final class CoordsVariablecoordinateTool
     double bearing,
     double meters,
     bool reverse,
+    Ellipsoid ellipsoid,
     RunContext ctx,
   ) async => reverse
       ? reverseProjection(
           point,
           bearing,
           meters,
-          Ellipsoid.wgs84,
+          ellipsoid,
           checkpoint: ctx.checkpoint,
         )
-      : projection(point, bearing, meters, Ellipsoid.wgs84);
+      : projection(point, bearing, meters, ellipsoid);
 }
 
 ToolEntry createEntry() => const ToolEntry(CoordsVariablecoordinateTool());

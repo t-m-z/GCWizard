@@ -15,6 +15,7 @@ const coordsAveragingDefinition = ToolDefinition(
       'coords_averaging.measurements',
       TextFieldKind(multiline: true),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_averaging.keywords'],
   licenses: [

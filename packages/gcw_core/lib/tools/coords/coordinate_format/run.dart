@@ -39,7 +39,13 @@ final class CoordinateFormatTool extends CalcTool<CoordinateModel> {
             const ['coord.format', 'coordinate_format.input'],
             [
               for (final format in ctx.catalogs.coordinateFormats)
-                [format.titleKey, format.format(value, format.options())],
+                [
+                  format.titleKey,
+                  format.format(
+                    value,
+                    format.options(null, model.input.ellipsoid),
+                  ),
+                ],
             ],
             translatedColumns: const {0},
             sortTranslated: false,

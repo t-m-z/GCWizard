@@ -37,7 +37,7 @@ final class CoordsOrthogonalprojectionBearingTool
     final read = readCoordinates([model.point, model.start]);
     if (read case Err(:final error)) return Err(error);
     final [point, start] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.point.ellipsoid;
     final foot = orthogonalProjection(point, (
       start: start,
       bearing: model.bearing,

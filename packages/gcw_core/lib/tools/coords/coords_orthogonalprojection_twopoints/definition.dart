@@ -29,6 +29,7 @@ const coordsOrthogonalprojectionTwopointsDefinition = ToolDefinition(
       'coords_orthogonalprojection_twopoints.end',
       CoordinateFieldKind(),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_orthogonalprojection_twopoints.keywords'],
   licenses: [

@@ -19,6 +19,7 @@ const coordsCenterthreepointsDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_centerthreepoints.keywords'],
   licenses: [

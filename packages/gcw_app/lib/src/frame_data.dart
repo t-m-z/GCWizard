@@ -21,6 +21,7 @@ class FrameData extends ChangeNotifier {
 
   final AppServices _services;
   static const _coordinateKey = 'v1/settings/coord.default';
+  static const _ellipsoidKey = 'v1/settings/coord.ellipsoid';
 
   /// Fertig, sobald Verlauf und Einstellungen gelesen sind.
   late final Future<void> ready;
@@ -35,6 +36,9 @@ class FrameData extends ChangeNotifier {
   List<String> searches = const [];
   late final _searches = RecentSearches(_services.storage);
   String coordinateFormat = catalogs.defaultFormat!.key;
+
+  /// Vorgabe für `ellipsoidField`.
+  String ellipsoid = Ellipsoid.wgs84.name;
   RetentionSettings retention = const RetentionSettings();
   bool _disposed = false;
 
@@ -57,6 +61,11 @@ class FrameData extends ChangeNotifier {
         // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
         if (stored != null && coordinateFormatByKey(stored) != null) {
           _update(() => coordinateFormat = stored);
+        }
+      }),
+      _services.storage.readString(_ellipsoidKey).then((stored) {
+        if (stored != null && Ellipsoid.tryParse(stored) != null) {
+          _update(() => ellipsoid = stored);
         }
       }),
     ]);
@@ -109,6 +118,11 @@ class FrameData extends ChangeNotifier {
   Future<void> setCoordinateFormat(String key) async {
     _update(() => coordinateFormat = key);
     await _services.storage.writeString(_coordinateKey, key);
+  }
+
+  Future<void> setEllipsoid(String name) async {
+    _update(() => ellipsoid = name);
+    await _services.storage.writeString(_ellipsoidKey, name);
   }
 
   Future<void> setRetention(RetentionSettings value) async {

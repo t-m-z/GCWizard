@@ -154,6 +154,12 @@ final class AlphabetFieldKind extends FieldKind {
 /// Auswahl „eigenes Alphabet“ in [AlphabetFieldKind] und [lettersField].
 const customAlphabet = 'custom';
 
+/// Bezugsellipsoid (`String`, siehe `Ellipsoid.tryParse`). Es gilt auch beim
+/// Lesen der Koordinatenfelder desselben Tools.
+final class EllipsoidFieldKind extends FieldKind {
+  const EllipsoidFieldKind();
+}
+
 /// Datum und Uhrzeit im gregorianischen Kalender (`String`, ISO 8601 ohne
 /// Zeitzone: `2023-06-17T20:24:32`, Jahre vor 0 als `-0044`).
 ///
@@ -218,6 +224,15 @@ const lettersField = FieldSpec(
     Choice(customAlphabet, 'letters.alphabet_custom'),
   ]),
   defaultValue: 'az',
+);
+
+/// Ellipsoid der Koordinaten-Tools, letztes Feld. Die App zeigt es nur, wenn
+/// nicht mit WGS84 gerechnet wird; die Vorgabe steht in den Einstellungen.
+const ellipsoidField = FieldSpec(
+  'ellipsoid',
+  'coord.ellipsoid',
+  EllipsoidFieldKind(),
+  defaultValue: 'WGS84',
 );
 
 /// Eigenes Alphabet, steht im Formular direkt unter [lettersField].
@@ -421,6 +436,9 @@ final class FieldValues {
   /// `encode` oder `decode` (nur bei Codec-Tools).
   String get mode => _values[modeKey]! as String;
 
+  /// Bezugsellipsoid. Koordinatenfelder tragen es schon in ihren Optionen.
+  Ellipsoid ellipsoid(String id) => _values[id]! as Ellipsoid;
+
   /// Koordinatenfeld mit seinem Format und Untertyp.
   CoordinateValue coordinate(String id) => _values[id]! as CoordinateValue;
 
@@ -434,6 +452,7 @@ final class FieldValues {
       key: switch (value) {
         CoordinateValue() => value.text,
         DateTime() => formatDateTime(value),
+        Ellipsoid() => value.name,
         _ => value,
       },
   };
@@ -485,8 +504,20 @@ Result<FieldValues> validateValues(
     out[modeKey] = mode;
   }
 
+  // Zuerst das Ellipsoid: Die Koordinatenfelder davor brauchen es zum Lesen.
+  var ellipsoid = Ellipsoid.wgs84;
+  for (final field in fields) {
+    if (field.kind is! EllipsoidFieldKind) continue;
+    final value = raw[field.id] ?? field.defaultValue;
+    if (value is! String) return _error('error_field_type', field.id);
+    final parsed = Ellipsoid.tryParse(value);
+    if (parsed == null) return _error('error_ellipsoid', field.id);
+    out[field.id] = ellipsoid = parsed;
+  }
+
   for (final field in fields) {
     if (!field.activeIn(mode as String?)) continue;
+    if (field.kind is EllipsoidFieldKind) continue;
     final value = raw.containsKey(field.id)
         ? raw[field.id]
         : field.defaultValue;
@@ -506,6 +537,7 @@ Result<FieldValues> validateValues(
         raw,
         catalogs,
         out,
+        ellipsoid,
       );
       if (checked case Err(:final error)) return Err(error);
       continue;
@@ -529,6 +561,7 @@ Result<void> _checkCoordinate(
   Map<String, Object?> raw,
   Catalogs catalogs,
   Map<String, Object?> out,
+  Ellipsoid ellipsoid,
 ) {
   if (value is! String) return _error('error_field_type', field.id);
   final key = raw[keys.format] ?? catalogs.defaultFormat?.key;
@@ -542,7 +575,7 @@ Result<void> _checkCoordinate(
   if (subtype != null && !format.subtypes.any((s) => s.key == subtype)) {
     return _error('error_choice_unknown', keys.subtype, value: subtype);
   }
-  final options = format.options(subtype as String?);
+  final options = format.options(subtype as String?, ellipsoid);
   out[keys.format] = format.key;
   out[keys.subtype] = options.subtype;
   out[field.id] = CoordinateValue(field.id, format, options, value);
@@ -558,7 +591,7 @@ Result<Object> _check(
 ) {
   final id = field.id;
   switch (field.kind) {
-    case CoordinateFieldKind():
+    case CoordinateFieldKind() || EllipsoidFieldKind():
       throw StateError('geprüft in _checkCoordinate');
     case TextFieldKind() || DisplayFieldKind() || BoardFieldKind():
       return value is String ? Ok(value) : _error('error_field_type', id);

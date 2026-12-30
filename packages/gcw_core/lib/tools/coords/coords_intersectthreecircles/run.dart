@@ -48,7 +48,7 @@ final class CoordsIntersectthreecirclesTool
     });
     if (negative != null) return Err(negative);
     final factor = lengthUnit(model.unit, ctx).factor;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final circles = [
       (center: a, radius: model.radiusA * factor),
       (center: b, radius: model.radiusB * factor),

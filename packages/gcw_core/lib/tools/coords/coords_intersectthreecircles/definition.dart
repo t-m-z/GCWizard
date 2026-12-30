@@ -34,6 +34,7 @@ const coordsIntersectthreecirclesDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_intersectthreecircles.keywords'],
   licenses: [

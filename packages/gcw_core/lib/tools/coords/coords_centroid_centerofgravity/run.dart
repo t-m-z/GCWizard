@@ -20,8 +20,10 @@ final class CoordsCentroidCenterofgravityTool
   ToolDefinition get definition => coordsCentroidCenterofgravityDefinition;
 
   @override
-  CoordsCentroidCenterofgravityModel create(FieldValues values) =>
-      (coordinates: values.text('coordinates'));
+  CoordsCentroidCenterofgravityModel create(FieldValues values) => (
+    coordinates: values.text('coordinates'),
+    ellipsoid: values.ellipsoid('ellipsoid'),
+  );
 
   @override
   Result<ToolOutput> run(
@@ -32,6 +34,7 @@ final class CoordsCentroidCenterofgravityTool
         model.coordinates,
         'coordinates',
         ctx.catalogs.coordinateFormats,
+        model.ellipsoid,
       ).flatMap((points) {
         if (points.isEmpty) return const Ok(TextOutput(''));
         final center = centerOfGravity(points);

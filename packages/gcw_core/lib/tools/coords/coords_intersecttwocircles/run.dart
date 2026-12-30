@@ -45,7 +45,7 @@ final class CoordsIntersecttwocirclesTool
     });
     if (negative != null) return Err(negative);
     final factor = lengthUnit(model.unit, ctx).factor;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final circleA = (center: a, radius: model.radiusA * factor);
     final circleB = (center: b, radius: model.radiusB * factor);
     final points = intersectCircles(circleA, circleB, ellipsoid);

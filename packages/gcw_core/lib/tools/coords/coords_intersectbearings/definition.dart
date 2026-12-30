@@ -22,6 +22,7 @@ const coordsIntersectbearingsDefinition = ToolDefinition(
       'coords_intersectbearings.bearing_b',
       DecimalFieldKind(),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_intersectbearings.keywords'],
   licenses: [

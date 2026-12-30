@@ -15,6 +15,7 @@ const coordsAntipodesDefinition = ToolDefinition(
       'coords_antipodes.coordinate',
       CoordinateFieldKind(),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_antipodes.keywords'],
 );

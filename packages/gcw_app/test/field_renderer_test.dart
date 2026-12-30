@@ -23,6 +23,9 @@ void main() {
           // Familien: gleich das erste Mitglied öffnen, damit Felder sichtbar sind.
           values: {
             if (body is FamilyBody) memberKey: body.members.first.id,
+            // Nur zu sehen, wenn nicht mit WGS84 gerechnet wird.
+            if (body.fields.contains(ellipsoidField))
+              ellipsoidField.id: 'Bessel 1841',
             // Zeigt Felder erst, wenn das Skript sie benutzt; dieses braucht alle.
             if (entry.id == 'gcwizard_script')
               'script': 'INPUT A\nOPENFILE\nPRINT GETLAT(), DATE(), RND(1)',

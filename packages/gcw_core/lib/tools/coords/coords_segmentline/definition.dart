@@ -24,6 +24,7 @@ const coordsSegmentlineDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_segmentline.keywords'],
   licenses: [

@@ -43,7 +43,7 @@ final class CoordsIntersectbearingcircleTool
     final negative = negativeValue({'radius': model.radius});
     if (negative != null) return Err(negative);
     final factor = lengthUnit(model.unit, ctx).factor;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.start.ellipsoid;
     final radius = model.radius * factor;
     final points = intersectGeodesicAndCircle(
       (start: start, bearing: model.bearing),

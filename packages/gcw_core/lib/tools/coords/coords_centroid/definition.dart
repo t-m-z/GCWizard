@@ -15,6 +15,7 @@ const coordsCentroidDefinition = ToolDefinition(
       'coordinates.lines',
       TextFieldKind(multiline: true),
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_centroid.keywords'],
   licenses: [

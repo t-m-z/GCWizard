@@ -22,6 +22,7 @@ Future<void> showMapDialog(
   required MapSurface surface,
   required UrlOpener openUrl,
   String? format,
+  Ellipsoid ellipsoid = Ellipsoid.wgs84,
 }) => showDialog<void>(
   context: context,
   builder: (dialog) => Dialog.fullscreen(
@@ -41,6 +42,7 @@ Future<void> showMapDialog(
         surface: surface,
         openUrl: openUrl,
         format: coordinateFormatByKey(format ?? '') ?? catalogs.defaultFormat!,
+        ellipsoid: ellipsoid,
       ),
     ),
   ),
@@ -54,6 +56,7 @@ class GcwMap extends StatefulWidget {
     required this.surface,
     required this.openUrl,
     required this.format,
+    this.ellipsoid = Ellipsoid.wgs84,
   });
 
   final MapScene scene;
@@ -63,6 +66,7 @@ class GcwMap extends StatefulWidget {
 
   /// Format der Koordinaten an den Markern.
   final CoordinateFormatInfo format;
+  final Ellipsoid ellipsoid;
 
   @override
   State<GcwMap> createState() => _GcwMapState();
@@ -93,7 +97,7 @@ class _GcwMapState extends State<GcwMap> {
     final label = point.number == null ? name : '$name ${point.number}';
     final coordinate = widget.format.format(
       point.coordinate,
-      widget.format.options(),
+      widget.format.options(null, widget.ellipsoid),
     );
     final color = switch (point.role) {
       MapPointRole.input => GcwMapColors.input,

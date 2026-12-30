@@ -40,7 +40,7 @@ final class CoordsResectionTool extends CalcTool<CoordsResectionModel> {
     final [a, b, c] = (read as Ok<List<Coordinate>>).value;
     if (equalsCoordinate(a, b)) return _equal('b');
     if (equalsCoordinate(a, c) || equalsCoordinate(b, c)) return _equal('c');
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final found = await resection(
       a,
       model.angleAB,

@@ -62,6 +62,7 @@ class ToolPage extends StatefulWidget {
     required this.services,
     this.initialValues = const {},
     this.defaultCoordinateFormat,
+    this.defaultEllipsoid,
     this.onSaved,
     this.onDuplicate,
     this.onSnapshot,
@@ -101,6 +102,9 @@ class ToolPage extends StatefulWidget {
 
   /// Standard-Koordinatenformat aus den Einstellungen (D2.1).
   final String? defaultCoordinateFormat;
+
+  /// Ellipsoid aus den Einstellungen.
+  final String? defaultEllipsoid;
 
   /// Nach dem Verlassen mit Inhalt: Verlaufseintrag speichern.
   final Future<void> Function(HistoryEntry entry)? onSaved;
@@ -147,6 +151,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
       _definition,
       initial: widget.initialValues,
       defaultCoordinateFormat: widget.defaultCoordinateFormat,
+      defaultEllipsoid: widget.defaultEllipsoid,
       files: widget.files,
     )..addListener(_onFormChanged);
     _ownsSession = widget.session == null;
@@ -437,6 +442,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         clipboard: widget.services.clipboard,
                         saveFile: widget.services.saveFile,
                         coordinateFormat: widget.defaultCoordinateFormat,
+                        ellipsoid: _form.ellipsoid,
                         onOpenMap: (scene) => showMapDialog(
                           context,
                           scene: scene,
@@ -444,6 +450,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                           surface: widget.services.mapSurface,
                           openUrl: widget.services.openUrl,
                           format: widget.defaultCoordinateFormat,
+                          ellipsoid: _form.ellipsoid,
                         ),
                         outputBuilder: _customOutput(context),
                         actions: [
@@ -588,7 +595,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                   ),
                   const SizedBox(height: GcwMetrics.space12),
                 ],
-                for (final field in _form.activeFields)
+                for (final field in _form.visibleFields)
                   Padding(
                     padding: const EdgeInsets.only(bottom: GcwMetrics.space12),
                     child: buildField(
