@@ -14,6 +14,7 @@
 /// | `l10n/app_<locale>.arb` (Crowdin)             | `texts_<locale>.g.dart`              |
 /// | Titel und Suchbegriffe daraus (L10N-013)      | `search_index.g.dart`, `search_index_<locale>.g.dart` |
 /// | `tools/**/contrib/<punkt>.dart`               | `<punkt>_registry.g.dart` je Punkt   |
+/// | `tools/crypto/multi_tool/members_data.dart`   | `multi_tool_registry.g.dart`         |
 /// | `tools/symbol_tables/*/` (TOOL-037)           | `symbol_tables.g.dart`               |
 /// | `../gcw_app/lib/tools/*/*/{view,painter}.dart`| `../gcw_app/lib/tools/generated/custom_views.g.dart` (deferred, ADR-0051) |
 ///
@@ -120,6 +121,12 @@ void main(List<String> args) {
       'const symbolTableIds = [\n'
       '${tables.map((t) => "  'symboltables_${t.key}',\n").join()}'
       '];\n';
+  // Die Decoder als Daten; die App zeigt daraus Auswahl und Titel (EXT-016).
+  // Handgeschriebene Dateien dürfen kein Tool importieren (ARCH-022).
+  outputs['lib/multi_tool_registry.g.dart'] =
+      '$_header\n'
+      "export 'tools/crypto/multi_tool/members_data.dart' "
+      'show multiToolMembers;\n';
 
   final definitions = StringBuffer()
     ..writeln(_header)

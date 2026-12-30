@@ -6,7 +6,6 @@ import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/domain/number_sequences/members.dart';
 import 'package:gcw_core/domain/number_sequences/members_data.dart';
 import 'package:gcw_core/tools/crypto/multi_tool/members.dart';
-import 'package:gcw_core/tools/crypto/multi_tool/members_data.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -14,7 +13,7 @@ void main() {
   final families = [
     (
       name: 'Multitool',
-      data: multiToolMembers,
+      data: [for (final member in multiToolMembers) member.choice],
       functions: multiToolDecoders.keys,
     ),
     (

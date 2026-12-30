@@ -1,16 +1,15 @@
 /// Multitool: alle gewählten Decoder laufen über dieselbe Eingabe (EXT-016).
-///
-/// Unbekannte Decoder-IDs kommen hier nie an: Der Kern prüft sie gegen die
-/// Optionen des `MultiFieldKind` (`error_choice_unknown`).
 library;
 
 import '../../../src/fields.dart';
+import '../../../src/multitool.dart';
 import '../../../src/output.dart';
-import '../../../src/run_contract.dart';
 import '../../../src/result.dart';
+import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
 import 'members.dart';
+import 'members_data.dart';
 import 'model.dart';
 
 final class MultiTool extends CalcTool<MultiToolModel> {
@@ -20,20 +19,97 @@ final class MultiTool extends CalcTool<MultiToolModel> {
   ToolDefinition get definition => multiToolDefinition;
 
   @override
-  MultiToolModel create(FieldValues values) => MultiToolModel(
-    decoders: values.choices('decoders'),
+  MultiToolModel create(FieldValues values) => (
     input: values.text('input'),
+    key: values.text('key'),
+    decoders: values.text('decoders'),
   );
 
   @override
-  Result<ToolOutput> run(MultiToolModel model, RunContext ctx) {
-    final buffer = StringBuffer();
-    for (final id in model.decoders) {
-      // `!` ist sicher: Der Konsistenztest garantiert eine Funktion je Option.
-      buffer.writeln('$id: ${multiToolDecoders[id]!(model.input)}');
+  Future<Result<ToolOutput>> run(MultiToolModel model, RunContext ctx) async {
+    final List<MultiToolInstance> entries;
+    switch (_entries(model.decoders)) {
+      case Ok(:final value):
+        entries = value;
+      case Err(:final error):
+        return Err(error);
     }
-    return Ok(TextOutput(buffer.toString().trimRight()));
+    if (model.input.isEmpty) return const Ok(SectionsOutput([]));
+    final texts = <Map<String, Object?>>[];
+    final images = <({String labelKey, ToolOutput output})>[];
+    for (final (i, entry) in entries.indexed) {
+      await ctx.checkpoint();
+      ctx.progress(i, entries.length);
+      if (!_applies(entry.member.key, model.key)) continue;
+      // `!` ist sicher: Der Konsistenztest garantiert eine Funktion je Decoder.
+      final output = await multiToolDecoders[entry.member.id]!(
+        DecoderCall(model.input, model.key, entry.values, ctx),
+      );
+      switch (output) {
+        case null:
+          break;
+        case SceneOutput() || BinaryOutput():
+          images.add((labelKey: entry.member.choice.labelKey, output: output));
+        // Unveränderter Text sagt nichts: Zahlen ergäben sonst allein 25-mal
+        // dasselbe durch die Rotationen.
+        case ToolOutput(:final display)
+            when display.trim().isNotEmpty &&
+                display.trim() != model.input.trim():
+          texts.add({
+            'decoder': entry.member.id,
+            'options': entry.values,
+            'text': display.trimRight(),
+          });
+        case _:
+          break;
+      }
+    }
+    final lines = [
+      for (final {'decoder': id, 'options': options, 'text': text} in texts)
+        '${[id, ...(options! as Map<String, Object>).values].join(' ')}: $text',
+    ].join('\n');
+    return Ok(
+      SectionsOutput([
+        if (texts.isNotEmpty)
+          (
+            labelKey: 'multi_tool.results',
+            output: CustomOutput(
+              kind: 'decodings',
+              data: {'decodings': texts},
+              copy: lines,
+            ),
+          ),
+        ...images,
+      ]),
+    );
   }
+}
+
+/// Ohne Schlüssel entfallen die Decoder, die einen brauchen; mit Schlüssel
+/// alle, die ihn nicht verwenden.
+bool _applies(DecoderKey member, String key) => switch (member) {
+  DecoderKey.none => key.isEmpty,
+  DecoderKey.optional => true,
+  DecoderKey.required => key.isNotEmpty,
+};
+
+Result<List<MultiToolInstance>> _entries(String text) {
+  if (text.trim().isEmpty) return Ok(standardInstances(multiToolMembers));
+  final entries = <MultiToolInstance>[];
+  for (final line in text.split('\n')) {
+    if (line.trim().isEmpty) continue;
+    final entry = MultiToolInstance.read(line, multiToolMembers);
+    if (entry == null) {
+      return Err(
+        AppException(
+          'error_choice_unknown',
+          fields: {'field': 'decoders', 'value': line.trim()},
+        ),
+      );
+    }
+    entries.add(entry);
+  }
+  return Ok(entries);
 }
 
 ToolEntry createEntry() => const ToolEntry(MultiTool());

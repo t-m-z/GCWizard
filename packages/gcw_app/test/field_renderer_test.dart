@@ -136,16 +136,15 @@ void main() {
       expect(find.text('27 2 = 29'), findsOneWidget);
     });
 
-    testWidgets('Multitool: abgewählter Decoder fehlt im Ergebnis', (
-      tester,
-    ) async {
-      await pumpTool(tester, 'multi_tool');
-      await enter(tester, 'input', 'Hello');
-      await tester.tap(find.byKey(const ValueKey('field:decoders.atbash')));
+    testWidgets('Mehrfachauswahl: Abgewähltes zählt nicht mit', (tester) async {
+      await pumpTool(tester, 'textanalysis');
+      final box = find.byKey(const ValueKey('field:groups.digits'));
+      expect(tester.widget<CheckboxListTile>(box).value, isTrue);
+      await tester.tap(box);
       await tester.pumpAndSettle();
-      await run(tester);
-      expect(find.textContaining('Uryyb'), findsOneWidget);
-      expect(find.textContaining('Svool'), findsNothing);
+      expect(tester.widget<CheckboxListTile>(box).value, isFalse);
+      final other = find.byKey(const ValueKey('field:groups.letters'));
+      expect(tester.widget<CheckboxListTile>(other).value, isTrue);
     });
 
     testWidgets('Koordinaten: gespeicherter Wert füllt die Teilfelder', (

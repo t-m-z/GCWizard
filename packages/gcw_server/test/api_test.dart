@@ -357,7 +357,7 @@ void main() {
   test('unbekannter Decoder im Multitool → 422', () async {
     final response = await _call('POST', '/tools/multi_tool', {
       'input': 'abc',
-      'decoders': ['rot13', 'zzz'],
+      'decoders': 'rot5\nzzz',
     });
     expect(response['httpStatus'], HttpStatus.unprocessableEntity);
     expect(response['code'], 'error_choice_unknown');

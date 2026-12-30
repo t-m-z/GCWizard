@@ -14,21 +14,6 @@ import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
 
-const _hohoho = BrainfkVariant(
-  [
-    'HoHoho',
-    'hoHoHo',
-    'HoHoHo',
-    'hohoho',
-    'hoHoho',
-    'HohoHo',
-    'Hohoho',
-    'hohoHo',
-  ],
-  caseSensitive: true,
-  size: 6,
-);
-
 final class HohohoTool extends CodecTool<HohohoModel> {
   const HohohoTool();
 
@@ -46,7 +31,7 @@ final class HohohoTool extends CodecTool<HohohoModel> {
     if (model.input.isEmpty) return const Ok(TextOutput(''));
     final wrong = characterAbove(model.input, 255);
     if (wrong != null) return characterNotPossible(wrong);
-    final code = _hohoho.fromBrainfk(generateBrainfk(model.input));
+    final code = hohohoVariant.fromBrainfk(generateBrainfk(model.input));
     // Vor jedem großen H beginnt ein neuer Ruf.
     return Ok(TextOutput('${code.replaceAll(RegExp('(?<=.)H'), '! H')}!'));
   }
@@ -61,8 +46,11 @@ final class HohohoTool extends CodecTool<HohohoModel> {
     }
     return runProgram(
       ctx,
-      (run) =>
-          interpretBrainfk(run, _hohoho.toBrainfk(code), model.programInput),
+      (run) => interpretBrainfk(
+        run,
+        hohohoVariant.toBrainfk(code),
+        model.programInput,
+      ),
       stepLimit: 50000000,
     );
   }
