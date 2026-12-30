@@ -247,7 +247,8 @@ class _TabHostState extends State<TabHost> {
     if (tabId == null && query[resumeParameter] == '1') {
       await _data.ready;
       if (!mounted) return;
-      values = _data.lastOf(target.toolId)?.values ?? values;
+      values =
+          _data.lastOf(target.toolId, member: target.member)?.values ?? values;
     }
     await _tabs.openById(target.toolId, initial: values, link: location);
   }
@@ -266,26 +267,30 @@ class _TabHostState extends State<TabHost> {
   /// „Fortsetzen“ nimmt zuerst einen **offenen Tab** dieses Tools (den gerade
   /// gezeigten, sonst den letzten), dann den **letzten Verlaufsstand**. Gibt
   /// es beides nicht, gibt es keine Pille.
-  ToolTileInfo _infoOf(ToolDefinition tool) {
+  ToolTileInfo _infoOf(ToolDefinition tool, {String? member}) {
     final locale = AppScope.of(context).locale;
-    final favorite = _services.favorites.contains(tool.id);
+    final values = {memberKey: ?member};
+    final id = stateIdOf(tool.id, values);
+    final favorite = _services.favorites.contains(id);
     final actions = [
       ToolTileAction(
         id: 'new_tab',
         label: tr(locale, 'open_new_tab'),
         icon: Icons.add_box_outlined,
-        onSelected: () => _openNewTab(tool),
+        onSelected: () => _openNewTab(tool, values),
       ),
       ToolTileAction(
         id: 'favorite',
         label: tr(locale, favorite ? 'favorite_remove' : 'favorite_add'),
         icon: favorite ? Icons.star : Icons.star_outline,
-        onSelected: () => _services.favorites.toggle(tool.id),
+        onSelected: () => _services.favorites.toggle(id),
       ),
     ];
     final openTabs = [
       for (final t in _tabs.tabs)
-        if (t.entry.id == tool.id) t,
+        if (t.entry.id == tool.id &&
+            (member == null || t.values[memberKey] == member))
+          t,
     ];
     if (openTabs.isNotEmpty) {
       final shown = _tabs.index > 0 ? _tabs.tabs[_tabs.index - 1] : null;
@@ -298,7 +303,7 @@ class _TabHostState extends State<TabHost> {
         actions: actions,
       );
     }
-    final last = _data.lastOf(tool.id);
+    final last = _data.lastOf(tool.id, member: member);
     return ToolTileInfo(
       resume: last == null
           ? null
@@ -307,7 +312,7 @@ class _TabHostState extends State<TabHost> {
               onResume: () => _tabs.openById(
                 tool.id,
                 initial: last.values,
-                link: toolLocation(tool.id, resume: true),
+                link: toolLocation(tool.id, values: values, resume: true),
               ),
             ),
       actions: actions,
@@ -315,9 +320,12 @@ class _TabHostState extends State<TabHost> {
   }
 
   /// „In neuem Tab öffnen“: leerer Tab, wird gezeigt (ADR-0049 Nr. 2).
-  Future<void> _openNewTab(ToolDefinition tool) async {
+  Future<void> _openNewTab(
+    ToolDefinition tool, [
+    Map<String, Object?> values = const {},
+  ]) async {
     try {
-      _tabs.duplicate(await _services.loadTool(tool.id), const {});
+      _tabs.duplicate(await _services.loadTool(tool.id), values);
     } on UnknownToolException {
       // Tool entfernt: nichts zu öffnen.
     }
@@ -362,7 +370,7 @@ class _TabHostState extends State<TabHost> {
             title: tr(locale, 'tools_all'),
             search: _search(locale),
             tools: _services.tools,
-            lastUsed: _data.lastUsed,
+            lastUsed: _data.lastUsedByTool,
             onOpen: (tool) => Navigator.of(page).pop(tool),
           ),
         ),
@@ -398,7 +406,10 @@ class _TabHostState extends State<TabHost> {
       MaterialPageRoute(
         builder: (_) => HistoryPage(
           entries: _data.history,
-          titleKeys: {for (final t in _services.tools) t.id: t.titleKey},
+          titleOf: (locale, id) => switch (_services.resolve(id)) {
+            final target? => toolTitle(locale, target.tool, target.memberId),
+            null => id,
+          },
         ),
       ),
     );
@@ -534,7 +545,7 @@ class _TabHostState extends State<TabHost> {
       search: _search(locale),
       onGroup: (key) => _goRoot('/group/${key.split('.').last}'),
       onOpen: _open,
-      lastUsed: _data.lastUsed,
+      lastUsed: _data.lastUsedByTool,
       infoOf: _infoOf,
       sort: category == null && group == null
           ? _allSort
@@ -544,9 +555,9 @@ class _TabHostState extends State<TabHost> {
   }
 
   /// Benutzte Tools, zuletzt benutzte zuerst.
-  List<ToolDefinition> get _recentTools {
+  List<ToolTarget> get _recentTools {
     final used = _data.lastUsed;
-    return _services.tools.where((t) => used.containsKey(t.id)).toList()
+    return targetsOf(_services.tools, used.keys)
       ..sort((a, b) => used[b.id]!.compareTo(used[a.id]!));
   }
 
@@ -626,9 +637,12 @@ class _TabHostState extends State<TabHost> {
           action,
         ); // `false` = abgelehnt, nichts ändert sich
       },
-      onSnapshot: preview
-          ? _tabs.snapshotPreview
-          : (values) => _tabs.snapshotTab(tab.id, values, frameId: frameId),
+      onSnapshot: (values) {
+        final before = _favoriteId;
+        _tabs.snapshotTab(tab.id, values, frameId: frameId);
+        // Anderes Mitglied gewählt: Der Stern oben gilt ab jetzt diesem.
+        if (_favoriteId != before) _rebuild();
+      },
     );
   }
 
@@ -642,11 +656,12 @@ class _TabHostState extends State<TabHost> {
     _tabs.duplicate(tab.entry, values, afterId: preview ? null : tab.id);
   }
 
-  /// Die gerade gezeigte Tool-ID (für Stern und Seitenleiste).
-  String? get _currentToolId {
-    if (_tabs.index > 0) return _tabs.tabs[_tabs.index - 1].entry.id;
-    return _tabs.preview?.entry.id;
-  }
+  /// Wofür der Stern oben steht: das gezeigte Tool oder sein Mitglied
+  /// (STATE-031).
+  String? get _favoriteId => switch (_currentTab) {
+    final tab? => stateIdOf(tab.entry.id, tab.values),
+    null => null,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -657,7 +672,7 @@ class _TabHostState extends State<TabHost> {
     final compact = width < 600;
     final expanded = width >= 1100;
     final inTool = _tabs.showsTool;
-    final toolId = _currentToolId;
+    final favoriteId = _favoriteId;
 
     final pages = IndexedStack(
       index: _tabs.index,
@@ -692,18 +707,18 @@ class _TabHostState extends State<TabHost> {
               : null,
           title: Text(tr(locale, 'app.title')),
           actions: [
-            if (toolId != null) ...[
+            if (favoriteId != null) ...[
               IconButton(
                 key: const ValueKey('favorite'),
                 tooltip: tr(
                   locale,
-                  _services.favorites.contains(toolId)
+                  _services.favorites.contains(favoriteId)
                       ? 'favorite_remove'
                       : 'favorite_add',
                 ),
-                onPressed: () => _services.favorites.toggle(toolId),
+                onPressed: () => _services.favorites.toggle(favoriteId),
                 icon: Icon(
-                  _services.favorites.contains(toolId)
+                  _services.favorites.contains(favoriteId)
                       ? Icons.star
                       : Icons.star_outline,
                 ),

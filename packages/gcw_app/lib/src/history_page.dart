@@ -14,17 +14,13 @@ import 'history.dart';
 import 'l10n.dart';
 
 class HistoryPage extends StatelessWidget {
-  const HistoryPage({
-    super.key,
-    required this.entries,
-    this.titleKeys = const {},
-  });
+  const HistoryPage({super.key, required this.entries, required this.titleOf});
 
   final List<HistoryEntry> entries;
 
-  /// Tool-ID → statischer Titelschlüssel (aus der Summary-Registry, L10N-002).
-  /// So zeigt der Verlauf `ROT-13` statt der technischen ID `rotation_rot13`.
-  final Map<String, String> titleKeys;
+  /// Titel zur ID eines Eintrags. So zeigt der Verlauf `ROT-13` statt der
+  /// technischen ID `rotation_rot13`.
+  final String Function(String locale, String id) titleOf;
 
   @override
   Widget build(BuildContext context) {
@@ -49,11 +45,7 @@ class HistoryPage extends StatelessWidget {
                 return Card(
                   child: ListTile(
                     leading: const Icon(Icons.history),
-                    title: Text(
-                      titleKeys.containsKey(entry.toolId)
-                          ? tr(locale, titleKeys[entry.toolId]!)
-                          : entry.toolId,
-                    ),
+                    title: Text(titleOf(locale, entry.toolId)),
                     subtitle: Text('$stamp · ${entry.summary}'),
                     trailing: const Icon(Icons.replay),
                     onTap: () => Navigator.of(context).pop(entry),

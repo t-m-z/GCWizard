@@ -16,8 +16,6 @@ import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_grouped_list.dart';
 
-ToolTileInfo _noInfo(ToolDefinition _) => ToolTileInfo.none;
-
 /// Sortierung der Toolliste (ui:APP-90). „Häufig“ fehlt noch.
 enum ToolSort { alphabetical, recent }
 
@@ -42,7 +40,7 @@ class ToolListPage extends StatefulWidget {
     this.groups = const {},
     this.onGroup,
     this.lastUsed = const {},
-    this.infoOf = _noInfo,
+    this.infoOf = noTileInfo,
     this.sort = ToolSort.alphabetical,
     this.fixedOrder = false,
   });

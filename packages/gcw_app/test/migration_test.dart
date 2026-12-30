@@ -146,10 +146,13 @@ void main() {
     expect(await _favorites(services), [
       'rotation_rot13',
       'morse',
-      'waypoint_projection',
+      'waypoint_projection/geodetic',
     ]);
-    // Zwei alte Tools, heute eines.
-    expect(await services.usage.load(), {'rotation': 7});
+    // Mitglieder einer Familie zählen einzeln (STATE-031).
+    expect(await services.usage.load(), {
+      'rotation/rot5': 4,
+      'rotation/rot18': 3,
+    });
     expect(await tool('formulasolver'), [
       {
         'id': 1,

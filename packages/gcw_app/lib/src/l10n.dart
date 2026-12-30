@@ -33,6 +33,29 @@ Future<void> ensureLocale(String locale) async {
   _catalogs[locale] = await loadTexts(locale);
 }
 
+/// Name eines Tools, bei Familien mit dem gewählten Mitglied:
+/// „ROT · ROT-5“.
+String toolTitle(String locale, ToolDefinition tool, [String? memberId]) {
+  final title = tr(locale, tool.titleKey);
+  if (tool.body case FamilyBody(:final members)) {
+    for (final member in members) {
+      if (member.id == memberId) {
+        return '$title · ${tr(locale, member.labelKey)}';
+      }
+    }
+  }
+  return title;
+}
+
+/// [targets] alphabetisch nach Titel.
+List<ToolTarget> targetsByTitle(String locale, Iterable<ToolTarget> targets) {
+  final titled = [
+    for (final target in targets)
+      (toolTitle(locale, target.tool, target.memberId), target),
+  ]..sort((a, b) => a.$1.compareTo(b.$1));
+  return [for (final (_, target) in titled) target];
+}
+
 /// Suche über [tools] in der Sprache [locale] und auf Englisch (L10N-012).
 ToolSearch toolSearch(List<ToolDefinition> tools, String locale) {
   SearchCatalog catalog(String locale) => (

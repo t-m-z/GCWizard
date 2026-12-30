@@ -352,6 +352,8 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
   void _selectMember(String? id) {
     _session.clear();
     _form.setMember(id);
+    // Sofort melden: Der Stern im Rahmen gilt dem Mitglied (STATE-031).
+    widget.onSnapshot?.call(_form.snapshot());
   }
 
   /// Speichert beim Verlassen, nicht nach jedem Lauf (STATE-015).
@@ -374,7 +376,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     await onSaved(
       HistoryEntry(
         id: widget.services.newId(),
-        toolId: widget.entry.id,
+        toolId: stateIdOf(widget.entry.id, _form.values()),
         at: widget.services.now(),
         summary: text.length > 80 ? '${text.substring(0, 80)}…' : text,
         values: _form.snapshot(),
@@ -399,7 +401,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _Header(
-            title: _title(locale),
+            title: toolTitle(locale, _definition, _form.member),
             onBack: body is FamilyBody && !showMembers
                 ? () => _selectMember(null)
                 : null,
@@ -529,14 +531,6 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
       Expanded(child: Text(tr(locale, 'view_loading'))),
     ],
   );
-
-  String _title(String locale) {
-    final title = tr(locale, _definition.titleKey);
-    final body = _definition.body;
-    if (body is! FamilyBody || _form.member == null) return title;
-    final member = body.members.firstWhere((m) => m.id == _form.member);
-    return '$title · ${tr(locale, member.labelKey)}';
-  }
 
   /// Trägt gespeicherte Werte ein. Was das Tool heute nicht mehr annimmt,
   /// entfällt.

@@ -50,7 +50,18 @@ final class ToolTileInfo {
 
 /// Liefert die Zusatzangaben je Tool (Tabs, Verlauf und Favoriten kennt nur
 /// der Rahmen; die Listen bleiben reine Darstellung).
-typedef ToolTileInfoOf = ToolTileInfo Function(ToolDefinition tool);
+///
+/// Mit [member] gelten sie nur diesem Mitglied der Familie.
+typedef ToolTileInfoOf = ToolTileInfo Function(
+  ToolDefinition tool, {
+  String? member,
+});
+
+/// Öffnet ein Tool, bei einem Familienmitglied gleich mit dieser Auswahl.
+typedef OpenTarget = void Function(ToolDefinition tool, {String? member});
+
+ToolTileInfo noTileInfo(ToolDefinition _, {String? member}) =>
+    ToolTileInfo.none;
 
 /// Beschriftung der Pille: „Fortsetzen · vor 3 min“. Reine Funktion, damit man
 /// sie ohne Widget testen kann. Die Texte tragen `{n}` als Platzhalter.
@@ -99,12 +110,16 @@ class ToolTile extends StatelessWidget {
     required this.tool,
     required this.locale,
     required this.onTap,
+    this.memberId,
     this.info = ToolTileInfo.none,
     this.hit,
     this.focusNode,
   });
 
   final ToolDefinition tool;
+
+  /// Mitglied der Familie [tool], für das diese Zeile steht.
+  final String? memberId;
 
   /// Als Suchtreffer: Titel mit hervorgehobenen Stellen, „gefunden über …“.
   final ToolSearchHit? hit;
@@ -129,7 +144,9 @@ class ToolTile extends StatelessWidget {
   /// Akzentfarbe (ui:APP-69).
   InlineSpan _title(BuildContext context) {
     final hit = this.hit;
-    if (hit == null) return TextSpan(text: tr(locale, tool.titleKey));
+    if (hit == null) {
+      return TextSpan(text: toolTitle(locale, tool, memberId));
+    }
     final mark = TextStyle(
       fontWeight: FontWeight.w800,
       color: GcwTokens.of(context).accentText,
@@ -184,7 +201,7 @@ class ToolTile extends StatelessWidget {
     return Card(
       margin: EdgeInsets.zero,
       child: ListTile(
-        key: ValueKey(['tool.${tool.id}', ?hit?.memberId].join('.')),
+        key: ValueKey(['tool.${tool.id}', ?memberId].join('.')),
         focusNode: focusNode,
         leading: CircleAvatar(child: Icon(iconFor(tool.category))),
         title: Text.rich(
@@ -206,7 +223,9 @@ class ToolTile extends StatelessWidget {
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: ActionChip(
-                        key: ValueKey('resume.${tool.id}'),
+                        key: ValueKey(
+                          ['resume.${tool.id}', ?memberId].join('.'),
+                        ),
                         avatar: const Icon(Icons.play_arrow, size: 18),
                         label: Text(resume.label),
                         onPressed: resume.onResume,

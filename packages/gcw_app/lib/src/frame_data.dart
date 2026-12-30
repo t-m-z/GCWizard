@@ -27,7 +27,22 @@ class FrameData extends ChangeNotifier {
   late final Future<void> ready;
 
   List<HistoryEntry> history = const [];
+
+  /// Je ID aus `stateIdOf`: Mitglieder einer Familie zählen einzeln.
   Map<String, DateTime> lastUsed = const {};
+
+  /// [lastUsed] je Tool; bei Familien zählt das zuletzt benutzte Mitglied.
+  Map<String, DateTime> get lastUsedByTool {
+    final result = <String, DateTime>{};
+    for (final MapEntry(key: id, value: at) in lastUsed.entries) {
+      result.update(
+        id.split('/').first,
+        (known) => at.isAfter(known) ? at : known,
+        ifAbsent: () => at,
+      );
+    }
+    return result;
+  }
 
   /// Wie oft je Tool-ID benutzt („Häufig benutzt“).
   Map<String, int> usageCounts = const {};
@@ -77,9 +92,15 @@ class FrameData extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Jüngster gespeicherter Stand des Tools (für „Fortsetzen“).
-  HistoryEntry? lastOf(String toolId) =>
-      history.where((e) => e.toolId == toolId).firstOrNull;
+  /// Jüngster gespeicherter Stand (für „Fortsetzen“): des Mitglieds [member]
+  /// oder, ohne [member], des ganzen Tools.
+  HistoryEntry? lastOf(String toolId, {String? member}) => history
+      .where(
+        (e) => member == null
+            ? e.toolId.split('/').first == toolId
+            : e.toolId == '$toolId/$member',
+      )
+      .firstOrNull;
 
   Future<void> addHistory(HistoryEntry entry) async {
     await _services.history.add(entry); // schreibt nur Satz + Index (STATE-047)

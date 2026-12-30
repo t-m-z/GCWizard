@@ -15,8 +15,6 @@ import 'app_scope.dart';
 import 'l10n.dart';
 import 'tool_tile.dart';
 
-ToolTileInfo _noInfo(ToolDefinition _) => ToolTileInfo.none;
-
 /// Tools-Wurzel (ui:APP-77–79): „Alle Tools“ und die Kategorien.
 class ToolsPage extends StatelessWidget {
   const ToolsPage({
@@ -128,19 +126,19 @@ class CategoryTile extends StatelessWidget {
   );
 }
 
-/// Favoriten in der Reihenfolge, in der sie angelegt wurden.
+/// Favoriten nach Titel; ein Mitglied einer Familie steht für sich (STATE-031).
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({
     super.key,
     required this.tools,
     required this.favoriteIds,
     required this.onOpen,
-    this.infoOf = _noInfo,
+    this.infoOf = noTileInfo,
   });
 
   final List<ToolDefinition> tools;
   final List<String> favoriteIds;
-  final void Function(ToolDefinition tool) onOpen;
+  final OpenTarget onOpen;
   final ToolTileInfoOf infoOf;
 
   @override
@@ -149,10 +147,7 @@ class FavoritesPage extends StatelessWidget {
     // Favoriten sind eine Menge ohne eigene Reihenfolge (ui:ST-121, D17):
     // angezeigt wird alphabetisch nach Titel. Unbekannte IDs (Tool entfernt)
     // werden übersprungen, nicht gelöscht.
-    final favorites = tools.where((t) => favoriteIds.contains(t.id)).toList()
-      ..sort(
-        (a, b) => tr(locale, a.titleKey).compareTo(tr(locale, b.titleKey)),
-      );
+    final favorites = targetsByTitle(locale, targetsOf(tools, favoriteIds));
     if (favorites.isEmpty) {
       return _Empty(
         text: tr(locale, 'favorites_empty'),
@@ -163,12 +158,16 @@ class FavoritesPage extends StatelessWidget {
       padding: const EdgeInsets.all(GcwMetrics.space16),
       itemCount: favorites.length,
       separatorBuilder: (_, _) => const SizedBox(height: GcwMetrics.space8),
-      itemBuilder: (_, i) => ToolTile(
-        tool: favorites[i],
-        locale: locale,
-        onTap: () => onOpen(favorites[i]),
-        info: infoOf(favorites[i]),
-      ),
+      itemBuilder: (_, i) {
+        final ToolTarget(:tool, :memberId) = favorites[i];
+        return ToolTile(
+          tool: tool,
+          memberId: memberId,
+          locale: locale,
+          onTap: () => onOpen(tool, member: memberId),
+          info: infoOf(tool, member: memberId),
+        );
+      },
     );
   }
 }

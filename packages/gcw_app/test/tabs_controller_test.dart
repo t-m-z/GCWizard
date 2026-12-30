@@ -147,7 +147,7 @@ void main() {
     final services = inMemoryServices();
     final first = TabsController(services);
     first.open(await services.loadTool('rotation_rot13'));
-    first.snapshotPreview({'input': 'Entwurf'});
+    first.snapshotTab(first.preview!.id, {'input': 'Entwurf'});
 
     final restored = TabsController(services);
     await restored.load();

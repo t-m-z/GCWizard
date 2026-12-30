@@ -77,7 +77,7 @@ class StartPage extends StatelessWidget {
   final HomeLayout home;
 
   /// Die Startseite kennt keine Tabs; sie meldet nur „öffne dieses Tool“.
-  final void Function(ToolDefinition tool) onOpen;
+  final OpenTarget onOpen;
 
   /// „Alle ›“: die ganze Liste, wahlweise zuletzt benutzte zuerst.
   final void Function({required bool recentFirst}) onAllTools;
@@ -93,8 +93,10 @@ class StartPage extends StatelessWidget {
   final Map<String, int> usageCounts;
   final List<String> favoriteIds;
 
-  int _byTitle(String locale, ToolDefinition a, ToolDefinition b) =>
-      tr(locale, a.titleKey).compareTo(tr(locale, b.titleKey));
+  void _open(ToolTarget target) => onOpen(target.tool, member: target.memberId);
+
+  ToolTileInfo _infoOf(ToolTarget target) =>
+      infoOf(target.tool, member: target.memberId);
 
   @override
   Widget build(BuildContext context) {
@@ -146,11 +148,12 @@ class StartPage extends StatelessWidget {
     );
   }
 
-  Widget _row(String locale, ToolDefinition tool) => ToolTile(
-    tool: tool,
+  Widget _row(String locale, ToolTarget target) => ToolTile(
+    tool: target.tool,
+    memberId: target.memberId,
     locale: locale,
-    onTap: () => onOpen(tool),
-    info: infoOf(tool),
+    onTap: () => _open(target),
+    info: _infoOf(target),
   );
 
   List<Widget> _newcomer(BuildContext context, String locale) {
@@ -200,7 +203,7 @@ class StartPage extends StatelessWidget {
 
   List<Widget> _recent(String locale, BlockMode mode) {
     final used = lastUsed;
-    final tools = this.tools.where((t) => used.containsKey(t.id)).toList()
+    final tools = targetsOf(this.tools, used.keys)
       ..sort((a, b) => used[b.id]!.compareTo(used[a.id]!));
     return [
       _BlockTitle(
@@ -218,16 +221,15 @@ class StartPage extends StatelessWidget {
           locale,
           tools,
           icon: Icons.history,
-          hint: (tool) => infoOf(tool).resume?.label,
+          hint: (tool) => _infoOf(tool).resume?.label,
           onTap: (tool) =>
-              (infoOf(tool).resume?.onResume ?? () => onOpen(tool))(),
+              (_infoOf(tool).resume?.onResume ?? () => _open(tool))(),
         ),
     ];
   }
 
   List<Widget> _favorites(String locale, BlockMode mode) {
-    final tools = this.tools.where((t) => favoriteIds.contains(t.id)).toList()
-      ..sort((a, b) => _byTitle(locale, a, b));
+    final tools = targetsByTitle(locale, targetsOf(this.tools, favoriteIds));
     return [
       _BlockTitle(
         tr(locale, 'block.favs'),
@@ -248,11 +250,13 @@ class StartPage extends StatelessWidget {
 
   List<Widget> _frequent(String locale, BlockMode mode) {
     final counts = usageCounts;
-    final tools = this.tools.where((t) => counts.containsKey(t.id)).toList()
-      ..sort((a, b) {
-        final byCount = counts[b.id]!.compareTo(counts[a.id]!);
-        return byCount != 0 ? byCount : _byTitle(locale, a, b);
-      });
+    final tools = targetsByTitle(locale, targetsOf(this.tools, counts.keys));
+    // `sort` ist nicht stabil; bei gleicher Zahl soll der Titel entscheiden.
+    final place = {for (final (i, tool) in tools.indexed) tool.id: i};
+    tools.sort((a, b) {
+      final byCount = counts[b.id]!.compareTo(counts[a.id]!);
+      return byCount != 0 ? byCount : place[a.id]! - place[b.id]!;
+    });
     return [
       _BlockTitle(tr(locale, 'block.freq')),
       if (tools.isEmpty)
@@ -343,31 +347,32 @@ class StartPage extends StatelessWidget {
   );
 
   /// Zeilen ohne „Fortsetzen“-Pille (Favoriten, Häufig).
-  Widget _plainRows(String locale, List<ToolDefinition> tools) => _list([
+  Widget _plainRows(String locale, List<ToolTarget> tools) => _list([
     for (final tool in tools.take(home.length))
       ToolTile(
-        tool: tool,
+        tool: tool.tool,
+        memberId: tool.memberId,
         locale: locale,
-        onTap: () => onOpen(tool),
-        info: ToolTileInfo(actions: infoOf(tool).actions),
+        onTap: () => _open(tool),
+        info: ToolTileInfo(actions: _infoOf(tool).actions),
       ),
   ]);
 
   Widget _tiles(
     String locale,
-    List<ToolDefinition> tools, {
+    List<ToolTarget> tools, {
     IconData? icon,
-    String? Function(ToolDefinition tool)? hint,
-    void Function(ToolDefinition tool)? onTap,
+    String? Function(ToolTarget tool)? hint,
+    void Function(ToolTarget tool)? onTap,
   }) => _TileGrid([
     for (final tool in tools.take(home.length + 1))
       _Tile(
         key: ValueKey('card.${tool.id}'),
-        icon: icon ?? ToolTile.iconFor(tool.category),
-        title: tr(locale, tool.titleKey),
+        icon: icon ?? ToolTile.iconFor(tool.tool.category),
+        title: toolTitle(locale, tool.tool, tool.memberId),
         hint: hint?.call(tool),
-        onTap: () => (onTap ?? onOpen)(tool),
-        actions: infoOf(tool).actions,
+        onTap: () => (onTap ?? _open)(tool),
+        actions: _infoOf(tool).actions,
       ),
   ]);
 }

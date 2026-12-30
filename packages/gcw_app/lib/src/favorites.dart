@@ -1,6 +1,7 @@
 /// Favoriten (APP-1 Ziel „Favoriten“, STATE-008, ADR-0004).
 ///
-/// Eine geordnete Liste von Tool-IDs unter `v1/favorites`. Neue Favoriten
+/// Eine geordnete Liste von IDs unter `v1/favorites`: Tools und Mitglieder von
+/// Familien (`<familie>/<mitglied>`, STATE-031). Neue Favoriten
 /// kommen ans Ende; die Reihenfolge bleibt so, wie die Nutzerin sie anlegt.
 ///
 /// `ChangeNotifier`: Stern im Tool, Favoritenseite und Seitenleiste lesen
