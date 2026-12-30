@@ -35,8 +35,7 @@ final class Code535Tool extends CodecTool<Code535Model> {
         AppException('error_code_535_digits', fields: {'field': 'input'}),
       );
     }
-    final convert = decrypt ? ddrDecrypt : ddrEncrypt;
-    return Ok(TextOutput(convert(model.input, _code, model.key)));
+    return Ok(ddrOutput(model.input, _code, model.key, decrypt: decrypt));
   }
 
   static const _code = DdrCode(

@@ -257,6 +257,27 @@ final class ToolForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Lässt sich [field] mit seinem Partner tauschen? Ein leeres Textfeld kann
+  /// für einen anderen Wert stehen; dann hätte Tauschen keinen Sinn.
+  bool canSwap(FieldSpec field) => [field.id, field.swapWith!].every(
+    (id) => _picked[id] != null || (_text[id]?.text.trim() ?? '').isNotEmpty,
+  );
+
+  /// Tauscht die Werte von [field] und seinem Partner (`FieldSpec.swapWith`).
+  void swap(FieldSpec field) {
+    final a = field.id, b = field.swapWith!;
+    if (_text[a] case final first?) {
+      final text = first.text;
+      first.text = _text[b]!.text;
+      _text[b]!.text = text;
+    } else {
+      final value = _picked[a];
+      _picked[a] = _picked[b];
+      _picked[b] = value;
+    }
+    notifyListeners();
+  }
+
   /// Gewählte Datei eines `FileFieldKind` als Verweis (`null` = keine).
   AssetRef? fileRef(String id) => _picked[id] as AssetRef?;
 

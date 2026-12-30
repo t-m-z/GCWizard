@@ -191,6 +191,8 @@
   "back": "Back",
   "result": "Result",
   "result_empty": "No result yet.",
+  "field.swap": "Swap",
+  "crypto.key_too_short": "The key is shorter than the text. Everything beyond it stays unchanged.",
   "codec.mode": "Direction",
   "codec.encode": "Encode",
   "codec.decode": "Decode",

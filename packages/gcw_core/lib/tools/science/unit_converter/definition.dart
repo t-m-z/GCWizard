@@ -40,6 +40,7 @@ final unitConverterDefinition = ToolDefinition(
       'unit_converter.from',
       UnitFieldKind(categoryField: 'category'),
       defaultValue: 'kilometer',
+      swapWith: 'to',
     ),
     const FieldSpec(
       'to',

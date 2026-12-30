@@ -460,6 +460,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Beschriftung der Richtungen (Vorschlag von Claude):** Wo „Verschlüsseln/Entschlüsseln“ nicht passt, nennt die
   Definition ein anderes Paar (`CodecLabels`), zum Beispiel „Erzeugen/Lesen“ beim QR-Code. In Links und auf dem Server
   heißen die Richtungen weiter `encode` und `decode`.
+- **Tauschknopf und Hinweis bei zu kurzem Schlüssel (Vorschlag von Claude):** Beim Polybios-Quadrat und im
+  Einheiten-Umrechner tauscht ein Knopf zwei Felder wie in der alten App (`FieldSpec.swapWith`). One-Time-Pad und die
+  Codetafeln der DDR sagen, wenn der Schlüssel kürzer als der Text ist (`TextOutput.noticeKey`). Der Hinweis gehört nicht
+  zum kopierten Text; auf dem Server steht er als `notice`.
 - **Unpassende Felder ausblenden (Vorschlag von Claude):** Ein Feld kann in der Definition eine Bedingung haben
   (`FieldSpec.when`), zum Beispiel die Masse in der Ballistik nur mit Luftwiderstand. Die App zeigt es sonst nicht und
   lässt es beim Rechnen und in Links weg; sein Wert bleibt im Formular (FW-6). `show_when_test.dart` prüft für jedes

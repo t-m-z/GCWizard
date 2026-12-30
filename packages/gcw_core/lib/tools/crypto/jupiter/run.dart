@@ -30,8 +30,7 @@ final class JupiterTool extends CodecTool<JupiterModel> {
       _run(model, decrypt: true);
 
   static Result<ToolOutput> _run(JupiterModel model, {required bool decrypt}) {
-    final convert = decrypt ? ddrDecrypt : ddrEncrypt;
-    return Ok(TextOutput(convert(model.input, _code, model.key)));
+    return Ok(ddrOutput(model.input, _code, model.key, decrypt: decrypt));
   }
 
   static const _code = DdrCode(

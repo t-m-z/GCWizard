@@ -36,7 +36,12 @@ sealed class ToolOutput {
 final class TextOutput extends ToolOutput {
   final String value;
   final String? _display;
-  const TextOutput(this.value, {String? display}) : _display = display;
+
+  /// Textschlüssel eines Hinweises zum Ergebnis. Er gehört nicht zum Text und
+  /// wird nicht mitkopiert.
+  final String? noticeKey;
+  const TextOutput(this.value, {String? display, this.noticeKey})
+    : _display = display;
 
   @override
   String get copy => value;

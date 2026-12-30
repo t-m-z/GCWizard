@@ -85,6 +85,19 @@ String vigenere(
   return '$buffer';
 }
 
+/// Hat [key] weniger Zeichen, als [input] Buchstaben hat? Ein leerer Schlüssel
+/// zählt nicht als zu kurz. Nur für [VigenereVariant.once] von Bedeutung.
+bool vigenereKeyTooShort(
+  String input,
+  String key, {
+  String letters = latinLetters,
+}) {
+  final shifts = vigenereShifts(key, letters).length;
+  return shifts > 0 &&
+      toUpperCaseWithSZ(input).split('').where(letters.contains).length >
+          shifts;
+}
+
 /// [vigenere] mit einem Schlüssel, wie ihn jemand eintippt. Ein leerer lässt
 /// den Text, wie er ist; ohne Buchstaben und Zahlen ist er ein Fehler im Feld
 /// `key`.

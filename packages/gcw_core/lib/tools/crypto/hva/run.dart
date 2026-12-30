@@ -32,14 +32,12 @@ final class HvaTool extends CodecTool<HvaModel> {
       _run(model, decrypt: true);
 
   static Result<ToolOutput> _run(HvaModel model, {required bool decrypt}) {
-    final convert = decrypt ? ddrDecrypt : ddrEncrypt;
     return Ok(
-      TextOutput(
-        convert(
-          model.input,
-          model.table == '1950' ? _table1950 : _table1970,
-          model.key,
-        ),
+      ddrOutput(
+        model.input,
+        model.table == '1950' ? _table1950 : _table1970,
+        model.key,
+        decrypt: decrypt,
       ),
     );
   }
