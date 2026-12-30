@@ -106,8 +106,11 @@ Map<String, Object?> inputSchema(ToolDefinition tool) {
         // der Kern prüft sie (422 `error_field_missing`).
         if (field.defaultValue == null &&
             field.mode == null &&
-            !(field.kind is FileFieldKind &&
-                (field.kind as FileFieldKind).optional))
+            !switch (field.kind) {
+              FileFieldKind(:final optional) ||
+              CoordinateFieldKind(:final optional) => optional,
+              _ => false,
+            })
           field.id,
       if (body is FamilyBody) memberKey,
     ],

@@ -129,6 +129,8 @@ void main() {
           .where((e) => e.id != 'hashes_hashbreaker')
           .where((e) => e.id != 'vigenerebreaker')
           .where((e) => e.id != 'substitutionbreaker')
+          // Ein halb getipptes Skript soll nicht laufen.
+          .where((e) => e.id != 'gcwizard_script')
           .map((e) => e.definition.runMode),
       everyElement(RunMode.auto),
     );

@@ -415,13 +415,25 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **JAB Code:** Text steht mit einem Byte je Zeichen im Code, wie bisher; das Eurozeichen hat den eigenen Platz des
   Verfahrens, und Text mit anderen Zeichen steht als UTF-8 darin. Fehlen Teile eines Codes aus mehreren Symbolen,
   erscheint der lesbare Teil als „unvollständig“ (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
-- **Kartenansicht (Vorschlag von Claude, gilt mit dem Merge):** Das Tool zeigt Punkte und Linien als Listen; die Karte
+- **Kartenansicht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt):** Das Tool zeigt Punkte und Linien als Listen; die Karte
   öffnet sich erst auf Knopfdruck und lädt erst dann Kacheln. Eine Karte aus einem Link überschreibt die gespeicherte
   nicht, man kann sie speichern, hinzufügen oder verwerfen. Das JSON ist das der alten App. GPX und KML kennen keine
   Kreise; sie stehen als Linie in der Datei und werden beim Öffnen wieder erkannt. Neue Punkte wechseln durch fünf feste
   Farben statt zufälliger. Es fehlen: Satellitenbild (Mapbox-Token), wählbares Symbol für die eigene Position, „Ergebnis
   zur Karte“ aus anderen Tools und die Übernahme der gespeicherten Karte aus der alten App (bis dahin: dort als JSON
   speichern, hier öffnen).
+- **GCWizard Script (Vorschlag von Claude, gilt mit dem Merge):** Das Skript läuft in einem Zug (RUN-006). Fehlt ein Wert
+  für `INPUT`, nennt das Ergebnis die Frage; die Antwort kommt in das Feld „Werte für INPUT“ und das Skript läuft von vorn.
+  Die Angaben für Eingabe, Datei, Startposition, Zeit und Zufall zeigt die Seite nur, wenn das Skript sie benutzt. Die
+  Startzahl hat hier einen Startwert, weil die meisten Skripte nicht würfeln; sonst trägt die Seite eine neue ein.
+  Grafiken sind Zeichnungen statt Bilder, `BEEP` und `SLEEP` ergeben eine Tondatei. Ein Lauf endet nach 30 Millionen
+  Anweisungen oder 100.000 Zeichen Ausgabe. Gegenüber der alten App berichtigt: Text hinter `THEN` zählt; Vergleiche mit
+  `<` und `>` gehen auch mit Text; `ROT13` und `ROT18` verschieben um 13 statt 5; `ROUND`, `FLOATTOBINARY`, `WHILE`,
+  `UNTIL` und `ELSEIF` nehmen auch ganze Zahlen; `FOR` läuft nicht, wenn das Ziel in der falschen Richtung liegt, und
+  `STEP 0` ist ein Fehler; `CONTINUE` in `WHILE` beendet die Schleife nicht; geöffnete Dateien behalten ihr letztes Byte;
+  Grafiken beginnen mit Schwarz statt mit Weiß auf Weiß; `DATA` lässt Text in Anführungszeichen, wie er ist. Nach einem
+  Fehler bleibt nur die Ausgabe davor stehen, kein Ersatzwert. Es fehlen: Töne abspielen, die Nachfrage beim Verlassen
+  (der Tab behält das Skript) und das Weiterlaufen nach `INPUT` ohne Neuanfang.
 
 Noch zu prüfen:
 
