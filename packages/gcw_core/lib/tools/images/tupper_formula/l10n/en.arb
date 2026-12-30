@@ -1,0 +1,14 @@
+{
+  "tool.tupper_formula": "Tupper's formula",
+  "tupper_formula.keywords": "tupper self-referential formula plot graph big number k images bitmap",
+  "tupper_formula.k": "Number k",
+  "tupper_formula.file": "Image (instead of the drawing)",
+  "tupper_formula.board": "Drawing",
+  "tupper_formula.board_helper": "Tap a cell, then a color; . is white",
+  "tupper_formula.width": "Width",
+  "tupper_formula.height": "Height (17 in the original)",
+  "tupper_formula.colors": "Colors",
+  "tupper_formula.image": "Image",
+  "tupper_formula.needed": "Columns needed for all of k",
+  "error_tupper_formula_k": "k is a whole number without a sign"
+}

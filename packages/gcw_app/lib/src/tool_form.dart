@@ -344,10 +344,36 @@ final class ToolForm extends ChangeNotifier {
     return out;
   }
 
+  /// Alles steht noch auf den Voreinstellungen, und ein Text, der keine hat,
+  /// ist leer. Ein Fehler gleich beim Öffnen hülfe niemandem.
+  bool get _untouched {
+    var missing = false;
+    for (final field in activeFields) {
+      if (field.kind is FileFieldKind && fileRef(field.id) != null)
+        return false;
+      final text = _text[field.id]?.text;
+      if (text == null) continue;
+      if (text != '${field.defaultValue ?? ''}') return false;
+      if (field.kind is TextFieldKind && field.defaultValue == null) {
+        missing = true;
+      }
+    }
+    return missing;
+  }
+
   /// Gibt es etwas, das sich zu speichern bzw. zu rechnen lohnt? Eine Datei
   /// zählt nur, solange sie noch da ist (sonst kein Lauf, kein Fehler). Ohne
-  /// Startzahl ist noch nicht gewürfelt.
+  /// Startzahl ist noch nicht gewürfelt. Fehlt eine nötige Datei, helfen auch
+  /// die Voreinstellungen der anderen Felder nicht.
   bool get hasInput =>
+      !_untouched &&
+      !activeFields.any(
+        (f) => switch (f.kind) {
+          FileFieldKind(optional: false) =>
+            fileRef(f.id) == null || fileGone(f.id),
+          _ => false,
+        },
+      ) &&
       !activeFields.any(
         (f) => f.kind is SeedFieldKind && _text[f.id]!.text.trim().isEmpty,
       ) &&

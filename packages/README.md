@@ -326,12 +326,20 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Spiel des Lebens:** Statt vor und zurück zu blättern, gibt man die Zahl der Schritte ein. Muster gehen als Kästchen, als
   RLE oder als Datei; die Regeln aus einer RLE-Datei gelten, solange „Wie im Muster“ gewählt ist. Antiwelten sind von
-  selbst rund, das lässt sich ändern (Vorschlag von Claude, gilt mit dem Merge).
+  selbst rund, das lässt sich ändern (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Nonogramme:** Alle Hinweise stehen in zwei Textfeldern, eine Zeile je Reihe oder Spalte, oder als JSON. Das Tool nennt
-  die Zahl der Lösungen, auch beim Erstellen (Vorschlag von Claude, gilt mit dem Merge).
+  die Zahl der Lösungen, auch beim Erstellen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Wortarithmetik:** Das Gitter der alten App ist ein Text mit Zeilen aus Rechenzeichen dazwischen. Verschiedene Wörter
   haben verschiedene Zahlen, die größte ist die größte Zahl in den Gleichungen, falls nichts anderes eingestellt ist
+  (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Hex-Ansicht:** Das Beispiel `hex_dump` aus dem Prototyp ersetzt den `hexviewer` der alten App. Statt zu blättern,
+  wählt man das erste Byte und die Zahl der Zeilen (Vorschlag von Claude, gilt mit dem Merge).
+- **Hexadezimalzahlen in Datei:** Buchstaben, die keine Ziffern sind, und halbe Bytes werden gemeldet statt übergangen
   (Vorschlag von Claude, gilt mit dem Merge).
+- **Tuppers Formel:** „Original“ sind einfach die Voreinstellungen 106 × 17 mit zwei Farben. Ist k kein Vielfaches der
+  Höhe, zeigt das Tool genau das, was die Formel an dieser Stelle zeichnet (Vorschlag von Claude, gilt mit dem Merge).
+- **Visuelle Kryptografie:** Das bereinigte Bild steht immer mit im Ergebnis und hat einen Punkt je 2 × 2 Kästchen. Ein zu
+  großes Bild wird für das Schlüsselbild verkleinert statt beschnitten (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

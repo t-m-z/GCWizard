@@ -1,5 +1,12 @@
 {
   "tool.hex_dump": "Hex dump",
   "hex_dump.file": "File",
-  "hex_dump.keywords": "hex dump file bytes binary datei"
+  "hex_dump.view": "View",
+  "hex_dump.view_dump": "Address, hex and text",
+  "hex_dump.view_hex": "Hex only",
+  "hex_dump.view_text": "Text only",
+  "hex_dump.start": "From byte",
+  "hex_dump.lines": "Lines",
+  "hex_dump.width": "Bytes per line",
+  "hex_dump.keywords": "hex dump hexadecimal viewer file bytes binary datei"
 }

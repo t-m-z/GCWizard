@@ -82,13 +82,18 @@ void main() {
     });
 
     test('Datei über der Feldgrenze → 413 error_file_too_large', () async {
+      final server = await startServer(
+        port: 0,
+        config: const ServerConfig(maxBodyBytes: 40000000),
+      );
+      addTearDown(() => server.close(force: true));
       final r = await _call('POST', '/tools/hex_dump', {
-        'file': _file('big', List.filled(1048577, 0)),
-      });
+        'file': _file('big', List.filled(26214401, 0)),
+      }, server);
       expect(r['httpStatus'], 413);
       expect(r['code'], 'error_file_too_large');
       expect(r['kind'], 'limit');
-      expect(r['fields'], {'field': 'file', 'max': 1048576});
+      expect(r['fields'], {'field': 'file', 'max': 26214400});
     });
 
     test(
@@ -146,7 +151,7 @@ void main() {
       final file = (schema['properties'] as Map)['file'] as Map;
       expect(file['type'], 'object');
       expect(((file['properties'] as Map)['data'] as Map)['format'], 'byte');
-      expect(file['description'], contains('1048576'));
+      expect(file['description'], contains('26214400'));
       expect(schema['required'], ['file']);
       expect((post['responses'] as Map).keys, contains('413'));
     });

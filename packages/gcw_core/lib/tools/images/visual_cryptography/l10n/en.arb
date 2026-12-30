@@ -1,0 +1,15 @@
+{
+  "tool.visual_cryptography": "Visual Cryptography",
+  "visual_cryptography.keywords": "visual cryptography images pictures layers foils stack overlay black white share secret",
+  "visual_cryptography.first": "Image 1",
+  "visual_cryptography.second": "Image 2",
+  "visual_cryptography.file": "Image to hide",
+  "visual_cryptography.key": "Key image (optional)",
+  "visual_cryptography.offset_x": "Offset to the right",
+  "visual_cryptography.offset_y": "Offset downwards",
+  "visual_cryptography.scale": "Scale in % (without key)",
+  "visual_cryptography.pixel_size": "Pixel size (without key)",
+  "visual_cryptography.stacked": "Stacked",
+  "visual_cryptography.cleaned": "Cleaned",
+  "error_visual_cryptography_key": "The key image is too small"
+}

@@ -43,6 +43,13 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
+    'gcw_core/lib/domain/files/file_type.dart',
+    '2026-12-30',
+    'package:archive listet den Inhalt von ZIP- und TAR-Dateien auf (DEP-008; '
+        'Paket vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
     'gcw_core/lib/domain/text/text.dart',
     '2026-12-28',
     'package:diacritic entfernt Akzente wie in der alten App (DEP-008: reines '

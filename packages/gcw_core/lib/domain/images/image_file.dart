@@ -70,12 +70,19 @@ Result<Image> readImage(FileValue file) {
   int height,
 ) {
   final wide = image.width * height > image.height * width;
-  final small = copyResize(
-    image.convert(format: Format.uint8, numChannels: 4, noAnimation: true),
-    width: wide ? width : max(1, image.width * height ~/ image.height),
-    height: wide ? max(1, image.height * width ~/ image.width) : height,
-    interpolation: Interpolation.average,
+  final source = image.convert(
+    format: Format.uint8,
+    numChannels: 4,
+    noAnimation: true,
   );
+  final small = width == image.width && height == image.height
+      ? source
+      : copyResize(
+          source,
+          width: wide ? width : max(1, image.width * height ~/ image.height),
+          height: wide ? max(1, image.height * width ~/ image.width) : height,
+          interpolation: Interpolation.average,
+        );
   return (
     width: small.width,
     height: small.height,
@@ -85,6 +92,66 @@ Result<Image> readImage(FileValue file) {
     ],
   );
 }
+
+/// Größere Bilder schreiben die Tools nicht (Punkte).
+const maxImagePixels = 25000000;
+
+/// Ein Fehler, wenn ein Bild mit [width] mal [height] Punkten zu groß wäre.
+AppException? tooManyPixels(int width, int height) =>
+    width * height <= maxImagePixels
+    ? null
+    : AppException(
+        'error_image_size',
+        fields: {'width': width, 'height': height},
+      );
+
+/// Zeichnet Kästchen, Zeile für Zeile, als PNG. [cells] sind Nummern in
+/// [colors] (`0xRRGGBB`), ein Kästchen ist [scale] Punkte groß. Der Rand hat die
+/// erste Farbe.
+FileValue cellsPng(
+  String name,
+  int width,
+  int height,
+  List<int> cells,
+  List<int> colors, {
+  required int scale,
+  int border = 0,
+}) {
+  final palette = PaletteUint8(colors.length, 3);
+  for (final (i, color) in colors.indexed) {
+    palette.setRgb(i, color >> 16 & 0xFF, color >> 8 & 0xFF, color & 0xFF);
+  }
+  final image = Image(
+    width: width * scale + 2 * border,
+    height: height * scale + 2 * border,
+    numChannels: 1,
+    withPalette: true,
+    palette: palette,
+  );
+  final points = image.toUint8List();
+  for (var y = 0; y < height * scale; y++) {
+    final row = (y + border) * image.width + border, from = y ~/ scale * width;
+    for (var x = 0; x < width * scale; x++) {
+      points[row + x] = cells[from + x ~/ scale];
+    }
+  }
+  return _png(
+    name,
+    PngEncoder(
+      level: image.width * image.height > _fastPixels ? 1 : null,
+      filter: PngFilter.none,
+    ).encode(image),
+  );
+}
+
+/// Kästchengröße, mit der auch kleine Bilder gut zu sehen sind.
+int cellScale(int width, int height) =>
+    (600 ~/ max(width, height)).clamp(1, 20);
+
+/// Dehnt oder staucht [image] auf [width] mal [height] Punkte, ohne Farben zu
+/// mischen.
+Image stretchImage(Image image, int width, int height) =>
+    copyResize(image, width: width, height: height, maintainAspect: false);
 
 /// Spiegelt [image], dann dreht es um [rotate] Grad im Uhrzeigersinn (ein
 /// Vielfaches von 90, also ohne Verlust). [image] selbst kann sich ändern.
