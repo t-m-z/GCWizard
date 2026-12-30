@@ -789,4 +789,56 @@ void main() {
       });
     }
   });
+
+  group("FormulaParser.referencesAndValues:", () {
+    List<FormulaValue> _values(Map<String, String> fixed, Map<String, String> interpolated) => [
+          ...fixed.entries.map((e) => FormulaValue(e.key, e.value)),
+          ...interpolated.entries.map((e) => FormulaValue(e.key, e.value, type: FormulaValueType.INTERPOLATED)),
+        ];
+
+    List<Map<String, Object>> _inputsToExpected = [
+      // references to formulas with several results
+      {'formulas': ['A+1', '{1}*2'], 'interpolated': {'A': '1-3'}, 'expected': ['4', '6', '8']},
+      {'formulas': ['[A] x [A+1]', '{1}'], 'interpolated': {'A': '1-2'}, 'expected': ['1 x 2', '2 x 3']},
+      {'formulas': ['A', '{1}+B', '{2}*A'], 'fixed': {'B': '1'}, 'interpolated': {'A': '2,3'}, 'expected': ['6', '12']},
+      {'formulas': ['A+1', '[{1}] [A]'], 'interpolated': {'A': '1-2'}, 'expected': ['2 1', '3 2']},
+
+      // text outside of the brackets
+      {'formulas': ['Straße x [A]'], 'fixed': {'A': '3'}, 'expected': ['Straße x 3']},
+      {'formulas': ['A', 'Straße x [{1}]'], 'fixed': {'A': '3'}, 'expected': ['Straße x 3']},
+
+      // longer names win, no matter which kind of value they have
+      {'formulas': ['AB'], 'fixed': {'A': '7'}, 'interpolated': {'AB': '1-2'}, 'expected': ['1', '2']},
+      {'formulas': ['ab'], 'fixed': {'B': '7'}, 'interpolated': {'A': '5,6', 'AB': '1'}, 'expected': ['1']},
+      {'formulas': ['AB'], 'fixed': {'AB': '7'}, 'interpolated': {'A': '1-2'}, 'expected': ['7']},
+
+      // values and references are calculated before they are inserted
+      {'formulas': ['12/A'], 'fixed': {'A': '6:2'}, 'expected': ['4']},
+      {'formulas': ['12/A'], 'fixed': {'A': '2×3'}, 'expected': ['2']},
+      {'formulas': ['len(A)'], 'fixed': {'A': '"6:2"'}, 'expected': ['3']},
+      {'formulas': ['1-4', '{1}^2'], 'expected': ['9']},
+      {'formulas': ['1-4', '{1}'], 'expected': ['-3']},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('formula: ${elem['formulas']}, fixed: ${elem['fixed']}, interpolated: ${elem['interpolated']}', () {
+        var formulas = (elem['formulas'] as List<String>).map((formula) => Formula(formula)).toList();
+        var values = _values((elem['fixed'] ?? <String, String>{}) as Map<String, String>,
+            (elem['interpolated'] ?? <String, String>{}) as Map<String, String>);
+        var _actual = formatAndParseFormulas(formulas, values).last.output;
+        expect(_actual.results.map((result) => result.result).toList(), elem['expected']);
+        expect(_formulaStateToString(_actual.state), _actual.results.length > 1 ? 'expanded_ok' : 'ok');
+      });
+    }
+
+    for (var formula in ['1/0', '0/0', 'sqrt(0-1)', 'ln(0)']) {
+      test('not a finite number: $formula', () {
+        var _actual = formatAndParseFormulas([Formula(formula)], []).last.output;
+        expect(_formulaSolverOutputToMap(_actual), {
+          'state': 'error',
+          'output': [{'result': formula, 'state': 'error'}]
+        });
+      });
+    }
+  });
 }
