@@ -55,8 +55,8 @@ final class ToolViewController {
   /// Karte und Öffner für ihre Quellenangabe, für `GcwMapFrame`.
   final ({MapSurface surface, UrlOpener openUrl}) map;
 
-  /// Schlüssel des Standardformats aus den Einstellungen.
-  final String? coordinateFormat;
+  /// Standardformat aus den Einstellungen, samt Untertyp.
+  final CoordinateFormatInfo? coordinateFormat;
 
   /// Ellipsoid aus den Einstellungen, für Views ohne `ellipsoidField`.
   final Ellipsoid ellipsoid;

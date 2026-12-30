@@ -63,16 +63,49 @@ void main() {
   test('Standard-Koordinatenformat aus den Einstellungen (D2.1)', () {
     final form = ToolForm(
       _definition('coordinate_format'),
-      defaultCoordinateFormat: 'coords_dms',
+      defaultCoordinateFormat: coordinateFormatByKey('coords_dms'),
     );
     expect(form.values()['format'], 'coords_dms');
+  });
+
+  test('Untertyp aus den Einstellungen, auch nach einem Umweg', () {
+    final gk = coordinateFormatByKey('coords_gausskrueger')!;
+    final form = ToolForm(
+      _definition('coordinate_format'),
+      defaultCoordinateFormat: gk.withDefaultSubtype('coords_gausskrueger_gk4'),
+    );
+    expect(form.values()['subtype'], 'coords_gausskrueger_gk4');
+    form.setFormat('input', coordinateFormatByKey('coords_dms')!);
+    form.setFormat('input', gk);
+    expect(form.values()['subtype'], 'coords_gausskrueger_gk4');
+    form.setSubtype('input', 'coords_gausskrueger_gk2');
+    expect(form.values()['subtype'], 'coords_gausskrueger_gk2');
+    expect(gk.withDefaultSubtype('coords_lambert_72'), same(gk));
+  });
+
+  test('Längeneinheit der Einstellungen nur in leeren Formularen', () {
+    Object? unit(
+      String id,
+      String field, [
+      Map<String, Object?> initial = const {},
+    ]) => ToolForm(
+      _definition(id),
+      initial: initial,
+      defaultLengthUnit: 'foot',
+    ).values()[field];
+    expect(unit('distance_bearing', 'unit', {'member': 'geodetic'}), 'foot');
+    expect(unit('distance_bearing', 'unit', {'a': '1 2'}), 'meter');
+    expect(unit('distance_bearing', 'unit', {'unit': 'mile'}), 'mile');
+    // Zentimeter sind Absicht, andere Größen sind nicht gemeint.
+    expect(unit('bloodalcoholcontent', 'height_unit'), 'centimeter');
+    expect(unit('triangle_area', 'unit'), isNot('foot'));
   });
 
   group('Koordinatenfelder', () {
     ToolForm form(Map<String, Object?> initial) => ToolForm(
       _definition('distance_bearing'),
       initial: initial,
-      defaultCoordinateFormat: 'coords_dms',
+      defaultCoordinateFormat: coordinateFormatByKey('coords_dms'),
     );
 
     test('jedes Feld hat sein eigenes Format (UI-158)', () {

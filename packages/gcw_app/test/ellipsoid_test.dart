@@ -86,6 +86,41 @@ void main() {
     expect(find.text('6370000 / 250.5'), findsOneWidget);
   });
 
+  testWidgets('Untertyp und Längeneinheit aus den Einstellungen im Tool', (
+    tester,
+  ) async {
+    final services = await pumpApp(tester, services: inMemoryServices());
+    await visit(tester, '/settings');
+    Future<void> choose(Finder field, String label) async {
+      await tester.ensureVisible(field);
+      await tester.pumpAndSettle();
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(label).last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+    }
+
+    await choose(_key('settings.coordinate.format.coords_dmm'), 'Gauss-Krüger');
+    await choose(
+      _key('settings.coordinate.subtype.coords_gausskrueger'),
+      'GK 4: Middle Germany',
+    );
+    await choose(_key('settings.length_unit'), 'Foot');
+    expect(
+      await services.storage.readString('v1/settings/coord.default_subtype'),
+      'coords_gausskrueger_gk4',
+    );
+    expect(
+      await services.storage.readString('v1/settings/length_unit'),
+      'foot',
+    );
+    await visit(tester, '/tool/distance_bearing?member=geodetic');
+    expect(find.text('GK 4: Middle Germany'), findsNWidgets(2));
+    expect(find.textContaining('Foot (ft)'), findsOneWidget);
+  });
+
   testWidgets('Die Karte misst mit der Vorgabe', (tester) async {
     final start = DrawnPoint(const Coordinate(0, 0));
     final end = DrawnPoint(const Coordinate(0, 1));

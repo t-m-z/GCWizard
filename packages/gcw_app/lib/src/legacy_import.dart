@@ -11,6 +11,7 @@ import 'dart:convert';
 import 'package:gcw_core/gcw_core.dart';
 
 import 'app_scope.dart' show FontSizeLevel;
+import 'frame_data.dart' show lengthUnits;
 import 'legacy_decoders.dart';
 import 'legacy_formulas.dart';
 import 'legacy_map.dart';
@@ -45,6 +46,8 @@ const legacyKeys = <String, LegacyUse>{
   'clipboard_keep_entries_in_days': LegacyUse.taken,
   'clipboard_max_items': LegacyUse.taken,
   'coord_default_format': LegacyUse.taken,
+  'coord_default_format_subtype': LegacyUse.taken,
+  'default_length_unit': LegacyUse.taken,
   'language_code': LegacyUse.taken,
   'theme_color': LegacyUse.taken,
   'theme_font_size': LegacyUse.taken,
@@ -63,12 +66,10 @@ const legacyKeys = <String, LegacyUse>{
   'alphabetvalues_default_alphabet': LegacyUse.dropped,
   'app_count_opened': LegacyUse.dropped,
   'changelog_displayed': LegacyUse.dropped,
-  'coord_default_format_subtype': LegacyUse.dropped,
   'coord_default_hemisphere_latitude': LegacyUse.dropped,
   'coord_default_hemisphere_longitude': LegacyUse.dropped,
   'coord_map_default_precision_geometries': LegacyUse.dropped,
   'coord_precision_dmm_copy': LegacyUse.dropped,
-  'default_length_unit': LegacyUse.dropped,
   'formulasolver_coloredformulas': LegacyUse.dropped,
   'imagecolorcorrections_maxpreviewheight': LegacyUse.dropped,
   'mapview_marker_icon': LegacyUse.dropped,
@@ -188,6 +189,12 @@ Future<void> _importSettings(
   Map<String, Object?> old,
   bool replace,
 ) async {
+  final format = switch (old['coord_default_format']) {
+    // So hieß DMM in älteren Fassungen (ui:ST-179).
+    'coords_deg' => catalogs.defaultFormat,
+    final String key => coordinateFormatByKey(key),
+    _ => null,
+  };
   final settings = {
     'locale': switch (old['language_code']) {
       final String code when languages.containsKey(code) => code,
@@ -198,15 +205,25 @@ Future<void> _importSettings(
       'ThemeType.LIGHT' => 'light',
       _ => null,
     },
-    // Früher 10 bis 30 in Einerschritten, 16 war der Startwert.
+    // Früher 10 bis 30, 16 war der Startwert (ui:ST-165).
     'font.level': switch (old['theme_font_size']) {
-      final num size when size < 15 => FontSizeLevel.small.name,
-      final num size when size < 18 => FontSizeLevel.medium.name,
+      final num size when size <= 12 => FontSizeLevel.small.name,
+      final num size when size <= 18 => FontSizeLevel.medium.name,
       num() => FontSizeLevel.large.name,
       _ => null,
     },
-    'coord.default': switch (old['coord_default_format']) {
-      final String key when coordinateFormatByKey(key) != null => key,
+    'coord.default': format?.key,
+    'coord.default_subtype': switch (old['coord_default_format_subtype']) {
+      final String key
+          when format?.subtypes.any((s) => s.key == key) ?? false =>
+        key,
+      _ => null,
+    },
+    'length_unit': switch (old['default_length_unit']) {
+      // Heute ist `nm` der Nanometer.
+      'nm' => 'nautical_mile',
+      final String symbol =>
+        lengthUnits.where((unit) => unit.symbol == symbol).firstOrNull?.key,
       _ => null,
     },
     'coord.ellipsoid': _ellipsoid(old),

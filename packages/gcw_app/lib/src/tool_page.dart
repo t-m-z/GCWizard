@@ -65,6 +65,7 @@ class ToolPage extends StatefulWidget {
     required this.services,
     this.initialValues = const {},
     this.defaultCoordinateFormat,
+    this.defaultLengthUnit,
     this.defaultEllipsoid,
     this.onSaved,
     this.onDuplicate,
@@ -104,7 +105,10 @@ class ToolPage extends StatefulWidget {
   final Map<String, Object?> initialValues;
 
   /// Standard-Koordinatenformat aus den Einstellungen (D2.1).
-  final String? defaultCoordinateFormat;
+  final CoordinateFormatInfo? defaultCoordinateFormat;
+
+  /// Einheit leerer Längenfelder (`ToolForm`).
+  final String? defaultLengthUnit;
 
   /// Ellipsoid aus den Einstellungen.
   final String? defaultEllipsoid;
@@ -154,6 +158,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
       _definition,
       initial: widget.initialValues,
       defaultCoordinateFormat: widget.defaultCoordinateFormat,
+      defaultLengthUnit: widget.defaultLengthUnit,
       defaultEllipsoid: widget.defaultEllipsoid,
       files: widget.files,
     )..addListener(_onFormChanged);

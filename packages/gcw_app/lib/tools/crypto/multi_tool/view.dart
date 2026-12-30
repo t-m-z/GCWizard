@@ -79,8 +79,9 @@ class _Decodings extends StatelessWidget {
   /// drei Nachkommastellen aus dem Kern.
   String _textOf(Map<String, Object?> decoding) {
     final text = '${decoding['text']}';
-    final format = coordinateFormatByKey(controller.coordinateFormat ?? '');
-    if (format == null || format == catalogs.defaultFormat) return text;
+    final format = controller.coordinateFormat;
+    if (format == null || format.key == catalogs.defaultFormat!.key)
+      return text;
     if (decoding case {
       'latitude': final double latitude,
       'longitude': final double longitude,

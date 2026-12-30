@@ -87,7 +87,9 @@ Map<String, Object> _old() => {
   'randomizer_lists': '{"Team":["Anna","Ben"],"Leer":[]}',
   'clipboard_keep_entries_in_days': 7,
   'clipboard_max_items': 25,
-  'coord_default_format': 'coords_utm',
+  'coord_default_format': 'coords_gausskrueger',
+  'coord_default_format_subtype': 'coords_gausskrueger_gk4',
+  'default_length_unit': 'nm',
   'coord_default_ellipsoid_type': 'EllipsoidType.USER_DEFINED',
   'coord_default_ellipsoid_name': 'Bessel 1841',
   'coord_default_ellipsoid_a': 6370000.0,
@@ -220,7 +222,9 @@ void main() {
     );
     expect(await setting('clipboard.keep_days'), '7');
     expect(await setting('clipboard.keep_entries'), '25');
-    expect(await setting('coord.default'), 'coords_utm');
+    expect(await setting('coord.default'), 'coords_gausskrueger');
+    expect(await setting('coord.default_subtype'), 'coords_gausskrueger_gk4');
+    expect(await setting('length_unit'), 'nautical_mile');
     expect(await setting('coord.ellipsoid'), '6370000 / 298.257223563');
     expect(await setting('locale'), 'de');
     expect(await setting('theme'), 'light');
@@ -228,6 +232,47 @@ void main() {
     expect(await setting('start.page'), 'last');
     expect(await services.storage.readString('v1/meta/last_page'), 'favorites');
     expect(await setting('toollist.sort'), 'frequent');
+  });
+
+  test('Schrift, Einheit und alter Formatname', () async {
+    Future<String?> imported(String key, Object value, String setting) async {
+      final services = _services();
+      await importLegacyData(services, {key: value}, replace: true);
+      return services.storage.readString('v1/settings/$setting');
+    }
+
+    // ui:ST-165: bis 12 klein, bis 18 mittel.
+    for (final (size, level) in [
+      (12.0, 'small'),
+      (13.0, 'medium'),
+      (18.0, 'medium'),
+      (19.0, 'large'),
+    ]) {
+      expect(await imported('theme_font_size', size, 'font.level'), level);
+    }
+    for (final (symbol, unit) in [
+      ('km', 'kilometer'),
+      ('ft', 'foot'),
+      ('kbl', 'cable_length_imperial'),
+      ('???', null),
+    ]) {
+      expect(
+        await imported('default_length_unit', symbol, 'length_unit'),
+        unit,
+      );
+    }
+    expect(
+      await imported('coord_default_format', 'coords_deg', 'coord.default'),
+      'coords_dmm',
+    );
+    expect(
+      await imported(
+        'coord_default_format_subtype',
+        'coords_gausskrueger_gk4',
+        'coord.default_subtype',
+      ),
+      isNull,
+    );
   });
 
   test('Startseite: feste Liste; ohne Angabe bleibt die Vorgabe', () async {

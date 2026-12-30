@@ -84,7 +84,7 @@ class GcwRunArea extends StatefulWidget {
   final FileSaver saveFile;
 
   /// Standardformat des Nutzers für Koordinaten im Ergebnis.
-  final String? coordinateFormat;
+  final CoordinateFormatInfo? coordinateFormat;
 
   /// Womit gerechnet wurde; Formate wie UTM brauchen es zum Schreiben.
   final Ellipsoid ellipsoid;

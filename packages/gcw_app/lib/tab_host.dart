@@ -652,6 +652,7 @@ class _TabHostState extends State<TabHost> {
       active: preview || _tabs.tabs.indexOf(tab) + 1 == _tabs.index,
       initialValues: tab.values,
       defaultCoordinateFormat: _data.coordinateFormat,
+      defaultLengthUnit: _data.lengthUnit,
       defaultEllipsoid: _data.ellipsoid,
       onSaved: _data.addHistory,
       onDuplicate: (values) => _duplicate(tab, values, preview: preview),

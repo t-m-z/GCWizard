@@ -22,7 +22,7 @@ Future<void> showMapDialog(
   required String locale,
   required MapSurface surface,
   required UrlOpener openUrl,
-  String? format,
+  CoordinateFormatInfo? format,
   Ellipsoid ellipsoid = Ellipsoid.wgs84,
   VoidCallback? onKeep,
 }) => showDialog<void>(
@@ -55,7 +55,7 @@ Future<void> showMapDialog(
         locale: locale,
         surface: surface,
         openUrl: openUrl,
-        format: coordinateFormatByKey(format ?? '') ?? catalogs.defaultFormat!,
+        format: format ?? catalogs.defaultFormat!,
         ellipsoid: ellipsoid,
       ),
     ),

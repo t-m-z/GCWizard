@@ -42,7 +42,7 @@ Future<PointAction?> showPointDetails(
   required MapDrawing drawing,
   required DrawnPoint point,
   required String locale,
-  required String? format,
+  required CoordinateFormatInfo? format,
   required Ellipsoid ellipsoid,
 }) => _show(
   context,

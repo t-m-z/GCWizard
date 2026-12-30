@@ -7,7 +7,6 @@ library;
 
 import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:material_ui/material_ui.dart';
-import 'package:gcw_core/gcw_core.dart';
 
 import 'start_settings.dart';
 import 'tool_sort.dart';
@@ -23,6 +22,7 @@ import 'l10n.dart';
 import 'language_choice.dart';
 import 'profile.dart';
 import 'services.dart';
+import 'ui_kit/gcw_coordinate_format_choice.dart';
 import 'ui_kit/gcw_ellipsoid_choice.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -131,22 +131,40 @@ class SettingsPage extends StatelessWidget {
             Card(
               child: ListTile(
                 leading: const Icon(Icons.my_location),
-                title: Text(tr(locale, 'settings.coordinate_format')),
+                title: Padding(
+                  padding: const EdgeInsets.only(bottom: GcwMetrics.space8),
+                  child: GcwCoordinateFormatChoice(
+                    locale: locale,
+                    label: tr(locale, 'settings.coordinate_format'),
+                    format: data.coordinateFormat,
+                    subtype: data.coordinateFormat.options().subtype,
+                    keyPrefix: 'settings.coordinate',
+                    onChanged: data.setCoordinateFormat,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.straighten),
+                title: Text(tr(locale, 'settings.length_unit')),
                 subtitle: DropdownButton<String>(
+                  key: const ValueKey('settings.length_unit'),
                   isExpanded: true,
-                  value: data.coordinateFormat,
+                  value: data.lengthUnit,
                   items: [
-                    for (final format in coordinateFormats)
+                    for (final unit in lengthUnits)
                       DropdownMenuItem(
-                        value: format.key,
+                        value: unit.key,
                         child: Text(
-                          tr(locale, format.titleKey),
+                          tr(locale, unit.labelKey),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
                   ],
-                  onChanged: (value) {
-                    if (value != null) data.setCoordinateFormat(value);
+                  onChanged: (key) {
+                    if (key != null) data.setLengthUnit(key);
                   },
                 ),
               ),
