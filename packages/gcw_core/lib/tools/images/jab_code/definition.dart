@@ -10,6 +10,13 @@ const jabCodeDefinition = ToolDefinition(
   titleKey: 'tool.jab_code',
   category: 'images',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: FormBody([
     FieldSpec(
       'input',

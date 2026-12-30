@@ -35,6 +35,7 @@ final class GcwResultSection {
     this.image,
     this.copyable = true,
     this.file,
+    this.openFile = const [],
     this.scenes,
     this.largeScenes = false,
     this.footer,
@@ -57,6 +58,10 @@ final class GcwResultSection {
   /// Datei hinter diesem Abschnitt; sie bekommt einen Speichern-Knopf. Erst
   /// der Knopf erzeugt sie.
   final Future<FileValue> Function()? file;
+
+  /// Andere Tools für [file]: Titel und was die Wahl tut.
+  final List<({String id, String title, void Function(FileValue file) open})>
+  openFile;
 
   /// Bedienelement unter dem Inhalt, z. B. „In Karte öffnen“.
   final Widget? footer;
@@ -256,8 +261,42 @@ class GcwResult extends StatelessWidget {
         icon: const Icon(Icons.save_alt),
         onPressed: () => _save(context, file, save),
       ),
+    if ((section.file, section.openFile) case (final file?, [_, ...]))
+      PopupMenuButton<void Function(FileValue file)>(
+        key: const ValueKey('gcw_open_file'),
+        tooltip: tr(locale, 'file_open_in'),
+        icon: const Icon(Icons.open_in_new),
+        onSelected: (open) => _open(context, file, open),
+        itemBuilder: (context) => [
+          for (final target in section.openFile)
+            PopupMenuItem(
+              key: ValueKey('open_file.${target.id}'),
+              value: target.open,
+              child: Text(target.title),
+            ),
+        ],
+      ),
     if (section.copyable) _copyButton(context, section),
   ];
+
+  Future<void> _open(
+    BuildContext context,
+    Future<FileValue> Function() file,
+    void Function(FileValue file) open,
+  ) async {
+    try {
+      open(await file());
+    } on Object catch (error, stack) {
+      if (context.mounted) {
+        reportFileProblem(
+          context,
+          tr(locale, 'file_open_failed'),
+          error,
+          stack,
+        );
+      }
+    }
+  }
 
   Future<void> _save(
     BuildContext context,

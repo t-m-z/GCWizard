@@ -10,6 +10,13 @@ const animatedImageMorseCodeDefinition = ToolDefinition(
   titleKey: 'tool.animated_image_morse_code',
   category: 'images',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: FormBody([
     FieldSpec(
       'file',

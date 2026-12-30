@@ -10,6 +10,13 @@ const tupperFormulaDefinition = ToolDefinition(
   titleKey: 'tool.tupper_formula',
   category: 'images',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: FormBody([
     FieldSpec(
       'k',

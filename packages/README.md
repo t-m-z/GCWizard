@@ -140,6 +140,10 @@ rechnen, und die Koordinaten in den Dateien sind WGS84.
 Zeigt ein Tool eine Karte im Ergebnis, nennt es `coords_openmap` in `opensTools`. Dann bietet die Karte „In eigene Karte“
 an: Punkte, Linien und Kreise lassen sich dort weiterbearbeiten und speichern.
 
+Liefert ein Tool eine Datei oder ein Bild, bietet das Ergebnis „In anderem Tool öffnen“ an. Angeboten werden die Tools aus
+`opensTools`, deren erstes Dateifeld die Datei annimmt (`gcw_app/lib/src/open_file.dart`); mehr als die Liste braucht das
+Tool nicht. `Tool.openActions` bleibt für alles andere, zum Beispiel die gewählte Datei von Exif in „Versteckte Daten“.
+
 ## Daten der bisherigen App übernehmen
 
 Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe

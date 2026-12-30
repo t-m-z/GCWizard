@@ -9,6 +9,13 @@ const binary2imageDefinition = ToolDefinition(
   aliases: [ToolAlias('Binary2Image_binary2image')],
   titleKey: 'tool.binary2image',
   category: 'images',
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: FormBody([
     FieldSpec('input', 'binary2image.input', TextFieldKind(multiline: true)),
     FieldSpec(

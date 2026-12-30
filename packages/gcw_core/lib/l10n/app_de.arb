@@ -745,6 +745,7 @@
   "file_picker_unwired": "Dateien wählen geht hier nicht.",
   "file_open_failed": "Die Datei konnte nicht gelesen werden.",
   "file_save": "Datei speichern",
+  "file_open_in": "In anderem Tool öffnen",
   "file_saved": "Datei gespeichert.",
   "file_save_failed": "Die Datei konnte nicht gespeichert werden.",
   "error_file_gone": "Die Datei ist nicht mehr da. Bitte erneut wählen.",

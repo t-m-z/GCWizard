@@ -10,6 +10,13 @@ const pietDefinition = ToolDefinition(
   titleKey: 'tool.piet',
   category: 'crypto',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'hiddendata',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+  ],
   body: FormBody([
     FieldSpec(
       'text',

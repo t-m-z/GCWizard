@@ -4,6 +4,7 @@ library;
 import '../../../domain/measures/measures.dart';
 import '../../../domain/morse/morse.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -86,6 +87,12 @@ final class WaveformTool extends CalcTool<WaveformModel> {
       ]),
     );
   }
+
+  /// Die gewählte Datei anders ansehen, wie in der bisherigen App.
+  @override
+  List<OpenToolAction> openActions(WaveformModel model, ToolOutput output) => [
+    OpenToolAction('hex_dump', {'file': model.file}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(WaveformTool());

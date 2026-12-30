@@ -10,6 +10,14 @@ const hiddendataDefinition = ToolDefinition(
   titleKey: 'tool.hiddendata',
   category: 'files',
   codec: true,
+  opensTools: [
+    'hex_dump',
+    'exif',
+    'image_colorcorrections',
+    'image_fliprotate',
+    'qr_code',
+    'waveform',
+  ],
   body: FormBody([
     FieldSpec('file', 'hiddendata.file', FileFieldKind(maxBytes: 26214400)),
     FieldSpec(

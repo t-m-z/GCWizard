@@ -365,7 +365,7 @@ void main() {
       },
     );
 
-    testWidgets('Knopf „Open in Hex dump“: das Bild wandert als Datei mit', (
+    testWidgets('„In anderem Tool öffnen“: das Bild wandert als Datei mit', (
       tester,
     ) async {
       final (services, tabs, id) = await seeded();
@@ -376,9 +376,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
-      final open = find.byKey(const ValueKey('open_tool.hex_dump'));
+      await tester.tap(find.byKey(const ValueKey('gcw_open_file')));
+      await tester.pumpAndSettle();
+      // Ein Bild passt nicht in „Waveform“, das nur Ton annimmt.
+      expect(find.byKey(const ValueKey('open_file.waveform')), findsNothing);
+      expect(find.byKey(const ValueKey('open_file.qr_code')), findsOneWidget);
+      final open = find.byKey(const ValueKey('open_file.hex_dump'));
       expect(open, findsOneWidget);
-      expect(find.text('Open in Hex dump'), findsOneWidget);
 
       await tester.tap(open);
       await tester.pumpAndSettle();

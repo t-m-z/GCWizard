@@ -8,6 +8,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
+import 'open_file.dart';
 import 'tokens.dart';
 
 import 'l10n.dart';
@@ -46,6 +47,7 @@ class GcwResultView extends StatefulWidget {
     this.coordinateFormat,
     this.ellipsoid = Ellipsoid.wgs84,
     this.onOpenMap,
+    this.fileOpener,
   });
 
   final String locale;
@@ -66,6 +68,9 @@ class GcwResultView extends StatefulWidget {
 
   /// Ohne ihn bleibt „In Karte öffnen“ deaktiviert.
   final ValueChanged<MapScene>? onOpenMap;
+
+  /// Öffnet Dateien und Bilder in anderen Tools; ohne ihn fehlt der Knopf.
+  final FileOpener? fileOpener;
 
   @override
   State<GcwResultView> createState() => _GcwResultViewState();
@@ -127,6 +132,17 @@ class _GcwResultViewState extends State<GcwResultView> {
     );
   }
 
+  List<({String id, String title, void Function(FileValue file) open})>
+  _openFile(String name, String? mime) => [
+    if (widget.fileOpener case final opener?)
+      for (final target in opener.targets(name, mime))
+        (
+          id: target.id,
+          title: tr(widget.locale, target.titleKey),
+          open: (file) => opener.open(target, file),
+        ),
+  ];
+
   /// Ein Abschnitt je Ausgabe; Tabellen behalten ihre Zeilen, die Spaltenköpfe
   /// werden hier übersetzt (der Kern liefert Textschlüssel).
   Iterable<GcwResultSection> _sections(ToolOutput output, [String? label]) {
@@ -153,6 +169,7 @@ class _GcwResultViewState extends State<GcwResultView> {
           text: output.display,
           image: output.isImage ? bytes : null,
           file: () async => output.toFile(),
+          openFile: _openFile(output.name ?? '', output.mime),
           copyable: false,
           footer: isPlayable(output.toFile())
               ? GcwSoundPlayer(output.toFile())
@@ -166,6 +183,7 @@ class _GcwResultViewState extends State<GcwResultView> {
           scenes: scenes,
           largeScenes: large,
           copyable: false,
+          openFile: _openFile('$name.png', 'image/png'),
           file: () async => FileValue(
             '$name.png',
             await scenesToPng(scenes, large: large),

@@ -278,6 +278,7 @@
   "file_picker_unwired": "Choosing files is not available here.",
   "file_open_failed": "The file could not be read.",
   "file_save": "Save file",
+  "file_open_in": "Open in another tool",
   "file_saved": "File saved.",
   "file_save_failed": "The file could not be saved.",
   "error_file_gone": "The file is no longer available. Please choose it again.",
