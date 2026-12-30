@@ -45,7 +45,7 @@ const archExceptions = <ArchException>[
     'ARCH-017',
     'gcw_core/lib/domain/files/file_type.dart',
     '2026-12-30',
-    'package:archive listet den Inhalt von ZIP- und TAR-Dateien auf (DEP-008; '
+    'package:archive liest ZIP-, TAR-, GZIP- und BZIP2-Dateien (DEP-008; '
         'Paket vom Maintainer freigegeben)',
   ),
   ArchException(
@@ -82,6 +82,13 @@ const archExceptions = <ArchException>[
     '2026-12-29',
     'package:pointycastle berechnet Hashes wie in der alten App (DEP-008: '
         'reines Dart ist im Kern erlaubt; vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
+    'gcw_core/lib/domain/aes/aes.dart',
+    '2026-12-30',
+    'package:pointycastle verschlüsselt mit AES (DEP-008; Paket vom Maintainer '
+        'freigegeben)',
   ),
   ArchException(
     'ARCH-017',

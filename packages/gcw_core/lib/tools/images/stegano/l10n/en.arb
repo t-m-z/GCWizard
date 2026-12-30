@@ -1,0 +1,13 @@
+{
+  "tool.stegano": "LSB steganography",
+  "stegano.keywords": "lsb steganography least significant bit hidden message images pictures aes",
+  "stegano.file": "Image",
+  "stegano.message": "Message",
+  "stegano.key": "AES key (optional)",
+  "stegano.result": "Image with message",
+  "error_stegano_none": "No message found",
+  "error_stegano_key": "The message cannot be decrypted with this key",
+  "error_stegano_key_length": "The key may have at most 32 letters, fewer with umlauts",
+  "error_stegano_message_length": "The message may have at most 5000 characters",
+  "error_stegano_capacity": "The image is too small: The message needs {needed} bytes, there is room for {room}"
+}

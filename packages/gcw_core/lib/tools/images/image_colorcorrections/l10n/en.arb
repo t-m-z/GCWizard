@@ -1,0 +1,21 @@
+{
+  "tool.image_colorcorrections": "Color corrections",
+  "image_colorcorrections.keywords": "color colour corrections images pictures brightness contrast saturation gamma invert hidden",
+  "image_colorcorrections.file": "Image",
+  "image_colorcorrections.size": "Size of the result",
+  "image_colorcorrections.size_preview": "Preview, up to 1000 pixels",
+  "image_colorcorrections.size_original": "Original, slower",
+  "image_colorcorrections.invert": "Invert",
+  "image_colorcorrections.grayscale": "Greyscale",
+  "image_colorcorrections.brightness": "Brightness",
+  "image_colorcorrections.exposure": "Exposure in %",
+  "image_colorcorrections.saturation": "Saturation in %",
+  "image_colorcorrections.contrast": "Contrast",
+  "image_colorcorrections.gamma": "Gamma in %",
+  "image_colorcorrections.hue": "Hue in °",
+  "image_colorcorrections.red": "Red",
+  "image_colorcorrections.green": "Green",
+  "image_colorcorrections.blue": "Blue",
+  "image_colorcorrections.edges": "Edge detection in %",
+  "image_colorcorrections.result": "Image"
+}

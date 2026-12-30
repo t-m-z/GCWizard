@@ -93,6 +93,52 @@ Result<Image> readImage(FileValue file) {
   );
 }
 
+/// Rohe Farbwerte, Punkt für Punkt, [channels] Werte je Punkt: 3 für Rot, Grün,
+/// Blau, 4 mit Deckkraft, 1 oder 2 bei Bildern in Graustufen.
+typedef Samples = ({int width, int height, int channels, Uint8List data});
+
+/// Farbwerte von [image] mit 8 Bit, bei Animationen vom ersten Bild. Ohne
+/// [channels] so viele, wie das Bild hat; Farbtabellen werden aufgelöst.
+Samples imageSamples(Image image, {int? channels}) {
+  final wanted = channels ?? image.numChannels;
+  final plain = image.convert(
+    format: Format.uint8,
+    numChannels: wanted,
+    noAnimation: true,
+  );
+  return (
+    width: plain.width,
+    height: plain.height,
+    channels: plain.numChannels,
+    data: plain.getBytes(),
+  );
+}
+
+/// Schreibt [samples] ohne Verlust als PNG.
+FileValue samplesPng(String name, Samples samples) => _png(
+  name,
+  PngEncoder(level: samples.width * samples.height > _fastPixels ? 1 : null)
+      .encode(
+        Image.fromBytes(
+          width: samples.width,
+          height: samples.height,
+          bytes: samples.data.buffer,
+          bytesOffset: samples.data.offsetInBytes,
+          numChannels: samples.channels,
+        ),
+      ),
+);
+
+/// Hebt Kanten hervor (Sobel-Filter), [amount] von 0 bis 1.
+Image detectEdges(Image image, double amount) => sobel(image, amount: amount);
+
+/// Verkleinert [image], wenn eine Seite länger als [size] Punkte ist.
+Image fitImage(Image image, int size) => max(image.width, image.height) <= size
+    ? image
+    : image.width > image.height
+    ? copyResize(image, width: size, interpolation: Interpolation.average)
+    : copyResize(image, height: size, interpolation: Interpolation.average);
+
 /// Größere Bilder schreiben die Tools nicht (Punkte).
 const maxImagePixels = 25000000;
 
