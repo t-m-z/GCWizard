@@ -51,6 +51,8 @@ part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/tri
 part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle_schiffler.dart';
 part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle_longchamps.dart';
 part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle_kinds.dart';
+part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle_kiepert.dart';
+part 'package:gc_wizard/tools/science_and_technology/euclidic_triangle/logic/triangle_sides_angles.dart';
 
 const Map<int, String> SIDE_ANGLE_TYPES = {
   0: 'triangle_euclidic_sss',

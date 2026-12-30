@@ -40,4 +40,25 @@ void main() {
       });
     }
   });
+
+  group("logical_supporter.json:", () {
+    for (var itemsCount in [5, 12]) {
+      test('itemsCount: $itemsCount', () {
+        var logical = Logical(3, itemsCount);
+        logical.setValue(itemsCount - 1, itemsCount - 2, Logical.plusValue, LogicalFillType.USER_FILLED);
+        logical.setValue(itemsCount + 1, itemsCount - 1, Logical.minusValue, LogicalFillType.USER_FILLED);
+
+        var _actual = Logical.parseJson(logical.toJson()!);
+        expect(_actual.state, LogicalState.Ok);
+        expect(_actual.blocksToString(), logical.blocksToString());
+      });
+    }
+
+    test('invalid relations', () {
+      for (var relation in ['', 'b', 'b0a9', 'x']) {
+        var _actual = Logical.parseJson('{"nc":3,"ni":5,"items":[],"n":[],"p":["$relation"]}');
+        expect(_actual.state, LogicalState.InvalidData);
+      }
+    });
+  });
 }
