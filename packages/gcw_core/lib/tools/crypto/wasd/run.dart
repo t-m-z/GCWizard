@@ -9,7 +9,7 @@ import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
-import 'logic/wasd.dart';
+import '../../../domain/stroke_codes/wasd.dart';
 import 'model.dart';
 
 /// Ab so vielen Strichen ist ein einzelner Weg ein Bild und keine Ziffer.

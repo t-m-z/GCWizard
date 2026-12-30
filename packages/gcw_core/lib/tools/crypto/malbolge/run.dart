@@ -8,7 +8,7 @@ import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
-import 'malbolge.dart';
+import '../../../domain/esoteric/malbolge.dart';
 import 'model.dart';
 
 final class MalbolgeTool extends CodecTool<MalbolgeModel> {

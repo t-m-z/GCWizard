@@ -4,7 +4,7 @@
 /// alten App.
 library;
 
-import '../../../domain/esoteric/program.dart';
+import 'program.dart';
 
 enum _Op {
   push('  ', number: true),

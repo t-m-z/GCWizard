@@ -8,7 +8,7 @@ import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
-import 'reverse.dart';
+import '../../../domain/text/reverse.dart';
 
 final class ReverseTool extends CalcTool<ReverseModel> {
   const ReverseTool();

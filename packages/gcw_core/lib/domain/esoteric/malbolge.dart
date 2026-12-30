@@ -4,7 +4,7 @@
 /// http://www.matthias-ernst.eu/malbolge.html (CC0 1.0).
 library;
 
-import '../../../domain/esoteric/program.dart';
+import 'program.dart';
 
 const _size = 59049;
 

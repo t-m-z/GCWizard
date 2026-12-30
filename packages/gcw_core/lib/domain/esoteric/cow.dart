@@ -4,7 +4,7 @@
 /// Generator nach https://frank-buss.de/cow.html, mit Erlaubnis.
 library;
 
-import '../../../domain/esoteric/program.dart';
+import 'program.dart';
 
 const _commands = [
   'moo',

@@ -2,8 +2,8 @@
 /// https://de.wikipedia.org/wiki/Robot_Karol
 library;
 
-import '../../../src/result.dart';
-import 'letters.dart';
+import '../../src/result.dart';
+import 'karol_letters.dart';
 
 enum _Command { step, left, right, brick, pickBrick, mark, unmark, halt, none }
 

@@ -1,6 +1,7 @@
 /// Polybios-Chiffre: Zeile und Spalte in einem Quadrat: das Tool.
 library;
 
+import '../../../domain/letter_square/polybios.dart';
 import '../../../domain/letter_square/letter_square.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
@@ -54,17 +55,7 @@ final class PolybiosTool extends CodecTool<PolybiosModel> {
     );
     final String text;
     if (decrypt) {
-      final labels = [
-        for (final char in model.input.toUpperCase().split(''))
-          if (rows.contains(char) || columns.contains(char)) char,
-      ];
-      final buffer = StringBuffer();
-      for (var i = 0; i + 1 < labels.length; i += 2) {
-        final row = rows.indexOf(labels[i]);
-        final column = columns.indexOf(labels[i + 1]);
-        if (row >= 0 && column >= 0) buffer.write(square.at(row, column));
-      }
-      text = '$buffer';
+      text = readPolybios(model.input, square, rows, columns);
     } else {
       text = [
         for (final (row, column) in square.positions(model.input))

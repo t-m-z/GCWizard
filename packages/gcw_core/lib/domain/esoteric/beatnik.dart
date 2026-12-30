@@ -2,10 +2,10 @@
 /// https://cliffle.com/esoterica/beatnik/
 library;
 
-import '../../../domain/esoteric/program.dart';
-import '../../../domain/randomizer/seeded_random.dart';
-import '../../../domain/scrabble/scrabble.dart';
-import '../../../domain/scrabble/sets.dart';
+import 'program.dart';
+import '../randomizer/seeded_random.dart';
+import '../scrabble/scrabble.dart';
+import '../scrabble/sets.dart';
 
 /// Ein Wort mit seinem Wert.
 typedef BeatnikWord = ({int value, String word});

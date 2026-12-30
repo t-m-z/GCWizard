@@ -9,7 +9,7 @@ import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'beatnik.dart';
+import '../../../domain/esoteric/beatnik.dart';
 import 'definition.dart';
 import 'model.dart';
 

@@ -1,6 +1,6 @@
 // Beghilos: Wort ↔ Ziffern (Fälle aus der alten App) und die Anzeige dazu.
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/crypto/beghilos/codec.dart';
+import 'package:gcw_core/domain/segment_display/beghilos.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';

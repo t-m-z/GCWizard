@@ -2,8 +2,25 @@
 /// gezeichnet, und beliebige Wege als Bild.
 library;
 
-import '../../../../domain/optical_telegraphs/scene_parts.dart';
-import '../../../../src/painter_scene.dart';
+import '../optical_telegraphs/scene_parts.dart';
+import '../../src/painter_scene.dart';
+
+/// Vier oder acht Tasten: oben, links, unten, rechts, dann schräg nach links
+/// oben, rechts oben, links unten und rechts unten.
+const wasdKeySets = {
+  'cursors': '↑←↓→↖↗↙↘',
+  'nwse': 'NWSE',
+  'nwso': 'NWSO',
+  'arrows': '^<v>',
+  'wasd': 'WASDQEYX',
+  'uldr': 'ULDR',
+  'olur': 'OLUR',
+  'esdf': 'ESDFWRXC',
+  'wqse': 'WQSE',
+  'ijmk': 'IJMK',
+  'vlzr': 'VLZR',
+  'numeric': '84267913',
+};
 
 /// Je Ziffer die üblichen Wege.
 const wasdPaths = <List<String>>[

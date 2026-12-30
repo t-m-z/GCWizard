@@ -1,6 +1,7 @@
 /// Chronogramm: römische Zahlzeichen in einem Text: das Tool.
 library;
 
+import '../../../domain/roman_numbers/roman_numbers.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -8,16 +9,6 @@ import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
-
-const _values = {
-  'M': 1000,
-  'D': 500,
-  'C': 100,
-  'L': 50,
-  'X': 10,
-  'V': 5,
-  'I': 1,
-};
 
 final class ChronogramTool extends CalcTool<ChronogramModel> {
   const ChronogramTool();
@@ -36,7 +27,7 @@ final class ChronogramTool extends CalcTool<ChronogramModel> {
   @override
   Result<ToolOutput> run(ChronogramModel model, RunContext ctx) {
     final values = {
-      ..._values,
+      ...romanValues,
       if (model.juToIv) ...{'J': 1, 'U': 5},
       if (model.yToIi) 'Y': 2,
       if (model.wToVv) 'W': 10,

@@ -9,7 +9,7 @@ import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
-import 'whitespace.dart';
+import '../../../domain/esoteric/whitespace.dart';
 
 final class WhitespaceLanguageTool extends CodecTool<WhitespaceLanguageModel> {
   const WhitespaceLanguageTool();

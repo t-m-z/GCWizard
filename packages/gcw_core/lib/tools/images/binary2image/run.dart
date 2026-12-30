@@ -8,7 +8,7 @@ import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
-import 'logic/cells_from_text.dart';
+import '../../../domain/images/cells_from_text.dart';
 import 'model.dart';
 
 final class BinaryToImageTool extends CalcTool<BinaryToImageModel> {
