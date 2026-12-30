@@ -15,6 +15,7 @@ import 'legacy_decoders.dart';
 import 'legacy_formulas.dart';
 import 'legacy_map.dart';
 import 'legacy_records.dart';
+import 'legacy_saved_inputs.dart';
 import 'prefs_key_value_store.dart';
 import 'retention_settings.dart';
 import 'services.dart';
@@ -45,9 +46,9 @@ const legacyKeys = <String, LegacyUse>{
   'language_code': LegacyUse.taken,
   'theme_color': LegacyUse.taken,
   'theme_font_size': LegacyUse.taken,
-  'alphabetvalues_custom_alphabets': LegacyUse.later,
-  'coord_variablecoordinate_formulas': LegacyUse.later,
-  'randomizer_lists': LegacyUse.later,
+  'alphabetvalues_custom_alphabets': LegacyUse.taken,
+  'coord_variablecoordinate_formulas': LegacyUse.taken,
+  'randomizer_lists': LegacyUse.taken,
   'coord_default_ellipsoid_a': LegacyUse.later,
   'coord_default_ellipsoid_invf': LegacyUse.later,
   'coord_default_ellipsoid_name': LegacyUse.later,
@@ -78,7 +79,7 @@ const legacyKeys = <String, LegacyUse>{
 };
 
 /// Was neu dazugekommen ist.
-typedef LegacySummary = ({int favorites, int groups, int points});
+typedef LegacySummary = ({int favorites, int groups, int points, int saved});
 
 const _doneKey = 'v1/meta/legacy_import';
 
@@ -142,6 +143,7 @@ Future<LegacySummary> importLegacyData(
       old['formulasolver_formulas'],
     ),
     points: await importLegacyMap(services.storage, old['mapview_mapviews']),
+    saved: await importLegacySavedInputs(services.storage, services.tools, old),
   );
 }
 

@@ -4,5 +4,6 @@
   "alphabet_values.alphabet": "Alphabet",
   "alphabet.az": "A–Z (26 letters)",
   "alphabet.de": "German (A–Z, Ä, Ö, Ü, ß)",
-  "alphabet_values.keywords": "buchstabenwert letter value alphabet quersumme"
+  "alphabet_values.keywords": "buchstabenwert letter value alphabet quersumme",
+  "alphabet_values.custom": "Custom alphabet, e.g. Ä = 1, 5"
 }

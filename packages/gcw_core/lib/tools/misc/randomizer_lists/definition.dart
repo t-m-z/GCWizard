@@ -41,5 +41,6 @@ const randomizerListsDefinition = ToolDefinition(
     ),
     seedField,
   ]),
+  savedInputs: SavedInputs(['items']),
   keywords: ['randomizer.keywords', 'randomizer_lists.keywords'],
 );

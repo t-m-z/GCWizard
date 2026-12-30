@@ -141,8 +141,9 @@ Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
     for (final unit in c.form.unitsFor(c.field))
       (unit.key, '${c.text(unit.labelKey)} (${unit.symbol})'),
   ]),
-  AlphabetFieldKind() => _dropdown(c, [
+  AlphabetFieldKind(:final custom) => _dropdown(c, [
     for (final alphabet in alphabets) (alphabet.key, c.text(alphabet.labelKey)),
+    if (custom) (customAlphabet, c.text('letters.alphabet_custom')),
   ]),
   DateTimeFieldKind() => GcwDateTimeField(
     field: c.field,

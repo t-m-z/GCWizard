@@ -43,7 +43,8 @@ class LegacyImportCard extends StatelessWidget {
         tr(language, 'settings.import_done')
             .replaceAll('{favorites}', '${added.favorites}')
             .replaceAll('{groups}', '${added.groups}')
-            .replaceAll('{points}', '${added.points}'),
+            .replaceAll('{points}', '${added.points}')
+            .replaceAll('{saved}', '${added.saved}'),
       );
     } on Object catch (error, stack) {
       if (context.mounted) {

@@ -122,17 +122,21 @@ Sammlungen wie die Formelgruppen speichert eine eigene View über `ToolViewContr
 `v1/tool_data/<toolId>`). Kann der Speicher nicht gelesen werden, darf die View ihn nicht überschreiben. Feldwerte gehören
 nicht hierher, sie stehen im Tab und im Verlauf.
 
+Will ein Tool nur seine Eingaben unter einem Namen speichern, braucht es keine eigene View: `savedInputs` in der Definition
+nennt die Felder, die App zeigt „Speichern“ und „Gespeicherte“ unter dem Formular. Mit `shared` liegen die Sätze unter
+`v1/tool_data/shared/<art>` (STATE-029), damit mehrere Tools sie lesen können; so bei den eigenen Alphabeten.
+
 ## Daten der bisherigen App übernehmen
 
 Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe
 Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung der bisherigen App laden“, Datei `.gcw`).
 Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
-- **Übernommen (12 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
-  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache, Hell/Dunkel, Schriftgröße.
-- **Noch ohne Platz (8):** eigene Alphabete, gespeicherte Formeln der variablen Koordinate, benannte Listen der
-  Zufallsgeneratoren, eigenes Ellipsoid (4 Schlüssel), OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
-  sie sich später noch holen.
+- **Übernommen (15 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
+  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache, Hell/Dunkel, Schriftgröße. Eigene Alphabete, Formeln
+  der variablen Koordinate und Listen der Zufallsgeneratoren werden gespeicherte Eingaben ihrer Tools.
+- **Noch ohne Platz (5):** eigenes Ellipsoid (4 Schlüssel), OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
+  sie sich später noch holen. Wer die alten Daten dann schon übernommen hat, lädt dafür eine Sicherung.
 - **Verworfen (22):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
 
 Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen

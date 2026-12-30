@@ -118,6 +118,24 @@ final class ToolAlias {
   const ToolAlias(this.id, [this.values = const {}]);
 }
 
+/// Eingaben, die sich unter einem Namen speichern lassen (STATE-008): Liegt in
+/// der Definition, die App zeigt dann „Speichern“ und „Gespeicherte“ unter dem
+/// Formular. Die Sätze sind Nutzerdaten und gehören zu keinem Tab.
+final class SavedInputs {
+  /// IDs der Felder, die ein Satz enthält. Ohne Wert im ersten Feld gibt es
+  /// nichts zu speichern.
+  final List<String> fields;
+
+  /// Werte, die beim Öffnen zusätzlich gelten, zum Beispiel die Auswahl
+  /// „Eigenes Alphabet“.
+  final Map<String, Object?> onOpen;
+
+  /// Art der geteilten Nutzerdaten (STATE-029), `null` = nur dieses Tool.
+  final String? shared;
+
+  const SavedInputs(this.fields, {this.onOpen = const {}, this.shared});
+}
+
 /// Metadaten eines Tools. **Nur Daten**, keine Funktionen: Diese Klasse wird
 /// beim App-Start für Liste und Suche geladen, das Tool-Modul erst beim Öffnen
 /// (TOOL-002, TOOL-023, P4).
@@ -164,6 +182,9 @@ final class ToolDefinition {
   /// Quellen und Lizenzen in Anzeigereihenfolge (TOOL-017).
   final List<ToolLicense> licenses;
 
+  /// Eingaben mit Namen speichern; `null` = das Tool bietet es nicht an.
+  final SavedInputs? savedInputs;
+
   const ToolDefinition({
     required this.id,
     this.aliases = const [],
@@ -179,6 +200,7 @@ final class ToolDefinition {
     this.opensTools = const [],
     this.timeLimit,
     this.licenses = const [],
+    this.savedInputs,
   });
 
   /// Alle Schlüssel, die dieses Tool annimmt (TOOL-041) – abgeleitet, nie gepflegt.
