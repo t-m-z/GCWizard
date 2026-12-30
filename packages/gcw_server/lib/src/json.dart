@@ -67,6 +67,11 @@ Map<String, Object?> outputJson(ToolOutput output) => {
   if (_showsDisplay(output)) 'display': output.display,
   // Hinweis als Textschlüssel, der Client übersetzt.
   if (output is TextOutput) 'notice': ?output.noticeKey,
+  // Hervorgehobene Stellen in `value`, `end` zählt nicht mehr dazu.
+  if (output case TextOutput(marks: [_, ...] && final marks))
+    'marks': [
+      for (final (:start, :end) in marks) {'start': start, 'end': end},
+    ],
 };
 
 /// Formen wie im Kern. `tone` sagt nur, ob eine Form leuchtet; `color` (ARGB)
@@ -126,7 +131,7 @@ Map<String, Object?> _mapJson(MapScene scene) => {
 };
 
 bool _showsDisplay(ToolOutput output) =>
-    (output is TextOutput ||
+    ((output is TextOutput && output.marks.isEmpty) ||
         output is SceneOutput ||
         output is NumberOutput ||
         output is CustomOutput) &&

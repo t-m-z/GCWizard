@@ -47,7 +47,7 @@ final class NumeralWordsIdentifyLanguagesTool
                 'numeral_words.language',
               ],
               [
-                for (final (at: _, :value, :word, :language) in hits)
+                for (final (at: _, end: _, :value, :word, :language) in hits)
                   [
                     value,
                     word,

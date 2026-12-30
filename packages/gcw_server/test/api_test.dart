@@ -241,6 +241,16 @@ void main() {
     );
   });
 
+  test('Hervorgehobene Stellen stehen neben dem Text', () {
+    expect(outputJson(TextOutput.marked('acht', const [(start: 0, end: 4)])), {
+      'type': 'text',
+      'value': 'acht',
+      'marks': [
+        {'start': 0, 'end': 4},
+      ],
+    });
+  });
+
   // OUT-008: `value` ist der exakte Kopierwert, `display` nur bei Abweichung.
   test('Zahl: value exakt, display nur wenn gerundet', () async {
     final rounded = await _call('POST', '/tools/unit_converter', {

@@ -230,7 +230,7 @@ void main() {
       final text =
           (there.firstWhere((s) => s.labelKey == 'coord.dec').output
                   as TextOutput)
-              .copy;
+              .value;
       final back = await run(text.replaceAll('\n', ' '), 'dhdn_2001', 'wgs84');
       final point = (back.first.output as CoordinateOutput).coordinate;
       expect(_distance(point, const Coordinate(52.5, 13.4)), lessThan(0.05));

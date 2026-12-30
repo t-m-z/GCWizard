@@ -32,6 +32,40 @@ sealed class ToolOutput {
   String get display;
 }
 
+/// Stelle in einem Text: von [start] bis vor [end].
+typedef TextMark = ({int start, int end});
+
+/// Leere Stellen entfallen, überlappende werden eine. Zeichen aus zwei
+/// Codeeinheiten (Emojis) bleiben ganz.
+List<TextMark> _joinMarks(String text, Iterable<TextMark> marks) {
+  bool splitsPair(int at) =>
+      at > 0 &&
+      at < text.length &&
+      text.codeUnitAt(at - 1) & 0xFC00 == 0xD800 &&
+      text.codeUnitAt(at) & 0xFC00 == 0xDC00;
+  final sorted = [
+    for (final (:start, :end) in marks)
+      if (end > start)
+        (
+          start: splitsPair(start) ? start - 1 : start,
+          end: splitsPair(end) ? end + 1 : end,
+        ),
+  ]..sort((a, b) => a.start.compareTo(b.start));
+  final joined = <TextMark>[];
+  for (final mark in sorted) {
+    if (joined.isNotEmpty && mark.start < joined.last.end) {
+      final last = joined.removeLast();
+      joined.add((
+        start: last.start,
+        end: mark.end > last.end ? mark.end : last.end,
+      ));
+    } else {
+      joined.add(mark);
+    }
+  }
+  return joined;
+}
+
 /// Ein Text. `display` weicht nur ab, wenn das Tool es ausdrücklich setzt.
 final class TextOutput extends ToolOutput {
   final String value;
@@ -40,11 +74,23 @@ final class TextOutput extends ToolOutput {
   /// Textschlüssel eines Hinweises zum Ergebnis. Er gehört nicht zum Text und
   /// wird nicht mitkopiert.
   final String? noticeKey;
+
+  /// Hervorgehobene Stellen in [value], nach Anfang sortiert und ohne
+  /// Überschneidung. Gefüllt nur durch [TextOutput.marked].
+  final List<TextMark> marks;
   const TextOutput(this.value, {String? display, this.noticeKey})
-    : _display = display;
+    : _display = display,
+      marks = const [];
+
+  /// Die Eingabe noch einmal, mit Treffern hervorgehoben. Sie ist kein
+  /// Ergebnis, darum lässt sie sich nicht kopieren (OUT-006).
+  TextOutput.marked(this.value, Iterable<TextMark> marks)
+    : _display = null,
+      noticeKey = null,
+      marks = _joinMarks(value, marks);
 
   @override
-  String get copy => value;
+  String? get copy => marks.isEmpty ? value : null;
 
   @override
   String get display => _display ?? value;
