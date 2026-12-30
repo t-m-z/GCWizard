@@ -7,7 +7,7 @@
 ///
 /// Zustände der Anzeige:
 /// - keine Datei: „Keine Datei gewählt“;
-/// - Datei da: `name · 123 B`;
+/// - Datei da: `name · 123 B`, bei Bildern mit Vorschau (UI-150);
 /// - Verweis ohne Datei (Neustart, anderer Tab): „Datei nicht mehr da“ als
 ///   ruhiger Hinweis im Feld, **kein** Dialog (NAV-037).
 library;
@@ -59,6 +59,26 @@ class GcwFileField extends StatelessWidget {
     }
   }
 
+  static const double _previewHeight = 160;
+
+  /// Verkleinert entpackt, sonst belegt ein Foto schnell 50 MB. Was die App
+  /// nicht zeichnen kann (TIFF), bleibt ohne Vorschau.
+  Widget _preview(BuildContext context, FileValue file) => Padding(
+    padding: const EdgeInsets.only(top: GcwMetrics.space8),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: _previewHeight),
+      child: Image.memory(
+        file.bytes,
+        key: ValueKey('field:${field.id}.preview'),
+        cacheHeight: (_previewHeight * MediaQuery.devicePixelRatioOf(context))
+            .ceil(),
+        gaplessPlayback: true,
+        semanticLabel: file.name,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -69,6 +89,7 @@ class GcwFileField extends StatelessWidget {
         : gone
         ? '${ref.name} · ${tr(locale, 'file_gone')}'
         : '${ref.name} · ${ref.size} B';
+    final file = ref == null ? null : form.files.resolve(ref);
     final problem = errorText;
     return Column(
       key: ValueKey('field:${field.id}'),
@@ -92,6 +113,7 @@ class GcwFileField extends StatelessWidget {
                 )
               : theme.textTheme.bodyMedium,
         ),
+        if (file != null && isPicture(file)) _preview(context, file),
         const SizedBox(height: GcwMetrics.space8),
         Wrap(
           spacing: GcwMetrics.space8,
@@ -111,8 +133,7 @@ class GcwFileField extends StatelessWidget {
               ),
           ],
         ),
-        if (_kind.sound && ref != null)
-          if (form.files.resolve(ref) case final file?) GcwSoundPlayer(file),
+        if (_kind.sound && file != null) GcwSoundPlayer(file),
         if (!picker.isWired)
           Padding(
             padding: const EdgeInsets.only(top: GcwMetrics.space4),
