@@ -494,10 +494,13 @@ class _GCWizardSCriptInterpreter {
 
   void getDATA() {
     state.script.split('\n').forEach((line) {
-      line = line.trim().toUpperCase();
-      if (line.contains('DATA ')) {
-        line.split('DATA ')[1].split(',').forEach((data) {
-          data = data.trim().replaceAll('"', '');
+      line = line.trim();
+      int start = line.toUpperCase().indexOf('DATA ');
+      if (start >= 0) {
+        line.substring(start + 'DATA '.length).split(',').forEach((data) {
+          data = data.trim();
+          // text in quotes keeps its case
+          data = data.contains('"') ? data.replaceAll('"', '') : data.toUpperCase();
           if (int.tryParse(data) != null) {
             state.listDATA.add(int.parse(data));
           } else if (double.tryParse(data) != null) {
@@ -774,11 +777,13 @@ class _GCWizardSCriptInterpreter {
   void executeCommandNEWFILE() {
     state.FILE = [];
     state.FILEINDEX = 0;
+    state.fileWritten = false;
   }
 
   void executeCommandOPENFILE() {
     state.FILE = [];
     state.FILEINDEX = 0;
+    state.fileWritten = false;
     int scriptIndex_save = state.scriptIndex;
 
     state.continueLoop = false;
@@ -1041,13 +1046,23 @@ class _GCWizardSCriptInterpreter {
         _handleError(_THENEXPECTED);
         return;
       }
-      findEOL();
+      // the statements behind THEN belong to the branch
     } else {
       state.ifStack.push(false);
       state.executeElse = true;
       findEOL();
       findCorrespondingELSE();
     }
+  }
+
+  /// Value of the condition behind ELSEIF, UNTIL and WHILE.
+  double _evaluateCondition() {
+    Object? expression = evaluateExpression();
+    if (_isNotANumber(expression)) {
+      _handleError(_INVALIDTYPECAST);
+      return 0.0;
+    }
+    return (expression as num).toDouble();
   }
 
   void executeCommandELSEIF() {
@@ -1057,7 +1072,7 @@ class _GCWizardSCriptInterpreter {
       state.ifStack.push(true);
       findCorrespondingENDIF();
     } else {
-      result = evaluateExpression() as double;
+      result = _evaluateCondition();
       state.executeElse = false;
 
       if (result != 0.0) {
@@ -1136,6 +1151,7 @@ class _GCWizardSCriptInterpreter {
           break;
         } else {
           ifList.removeLast();
+          pc += 4;
         }
       } else if (_keywordAt('IF ', pc)) {
         ifList.add(pc);
@@ -1144,7 +1160,9 @@ class _GCWizardSCriptInterpreter {
           result = pc;
           doElseIf = true;
           break;
-        } else {}
+        } else {
+          pc += 5;
+        }
       } else {
         if (_keywordAt('ELSE', pc)) {
           if (ifList.isEmpty) {
@@ -1201,11 +1219,11 @@ class _GCWizardSCriptInterpreter {
       }
       if (_keywordAt('ENDSWITCH', pc)) {
         if (switchList.isEmpty) {
-          {
-            result = pc + 9;
-          }
+          result = pc + 9;
+          break;
         } else {
           switchList.removeLast();
+          pc += 8;
         }
       }
     }
@@ -1222,6 +1240,7 @@ class _GCWizardSCriptInterpreter {
       if (_keywordAt('NEXT', pc)) {
         if (forList.isEmpty) {
           result = pc + 4;
+          break;
         } else {
           forList.removeLast();
         }
@@ -1240,6 +1259,7 @@ class _GCWizardSCriptInterpreter {
       if (_keywordAt('NEXT', pc)) {
         if (forList.isEmpty) {
           result = pc - 1;
+          break;
         } else {
           forList.removeLast();
         }
@@ -1258,6 +1278,7 @@ class _GCWizardSCriptInterpreter {
       if (_keywordAt('UNTIL', pc)) {
         if (repeatList.isEmpty) {
           result = pc + 5;
+          break;
         } else {
           repeatList.removeLast();
         }
@@ -1276,6 +1297,7 @@ class _GCWizardSCriptInterpreter {
       if (_keywordAt('UNTIL', pc)) {
         if (repeatList.isEmpty) {
           result = pc;
+          break;
         } else {
           repeatList.removeLast();
         }
@@ -1425,6 +1447,7 @@ class _GCWizardSCriptInterpreter {
 
   void executeCommandENDSWITCH() {
     state.switchStack.pop();
+    _leaveLoop(SWITCHSTATEMENT);
   }
 
   void executeCommandFOR() {
@@ -1467,8 +1490,6 @@ class _GCWizardSCriptInterpreter {
       return;
     }
 
-    stckvar.descending = ((valueStart as num) > (valueTarget));
-
     getToken();
     if (state.keywordToken != STEP) {
       putBack();
@@ -1485,24 +1506,22 @@ class _GCWizardSCriptInterpreter {
       }
     }
 
-    if (stckvar.descending) {
-      if (valueTarget <= (state.variables[stckvar.loopVariable] as num)) {
-        stckvar.loopStart = state.scriptIndex;
-        state.forStack.push(stckvar);
-      } else {
-        while (state.keywordToken != NEXT) {
-          getToken();
-        }
-      }
+    if (stckvar.stepValue == 0) {
+      _handleError(_INVALIDTARGETVALUE);
+      return;
+    }
+
+    stckvar.descending = stckvar.stepValue < 0;
+    if (stckvar.descending
+        ? (valueStart as num) >= valueTarget
+        : (valueStart as num) <= valueTarget) {
+      stckvar.loopStart = state.scriptIndex;
+      state.forStack.push(stckvar);
     } else {
-      if (valueTarget >= (state.variables[stckvar.loopVariable] as num)) {
-        stckvar.loopStart = state.scriptIndex;
-        state.forStack.push(stckvar);
-      } else {
-        while (state.keywordToken != NEXT) {
-          getToken();
-        }
-      }
+      // the target lies in the other direction: skip the loop
+      state.controlStack.pop();
+      exitLoopNEXT();
+      findEOL();
     }
   }
 
@@ -1524,6 +1543,13 @@ class _GCWizardSCriptInterpreter {
     state.scriptIndex = result;
   }
 
+  /// Forgets the innermost open loop or SWITCH of this kind.
+  void _leaveLoop(int kind) {
+    if (state.controlStack.isNotEmpty && state.controlStack.top() == kind) {
+      state.controlStack.pop();
+    }
+  }
+
   void executeCommandNEXT() {
     _GCWizardScriptClassForLoopInfo stckvar;
     try {
@@ -1534,12 +1560,14 @@ class _GCWizardSCriptInterpreter {
       if (stckvar.descending) {
         if ((state.variables[stckvar.loopVariable] as num) <
             stckvar.targetValue) {
+          _leaveLoop(FORLOOP);
           findEOL();
           return;
         }
       } else {
         if ((state.variables[stckvar.loopVariable] as num) >
             stckvar.targetValue) {
+          _leaveLoop(FORLOOP);
           findEOL();
           return;
         }
@@ -1585,7 +1613,7 @@ class _GCWizardSCriptInterpreter {
     }
 
     double result;
-    result = evaluateExpression() as double;
+    result = _evaluateCondition();
     if (result != 0.0) {
       findEOL();
       state.controlStack.pop();
@@ -1598,7 +1626,7 @@ class _GCWizardSCriptInterpreter {
   void executeCommandWHILE() {
     state.whileStack.push(state.scriptIndex - 5);
     state.controlStack.push(WHILELOOP);
-    double result = evaluateExpression() as double;
+    double result = _evaluateCondition();
     if (result == 0.0) {
       state.controlStack.pop();
       findCorrespondingWEND();
@@ -1627,6 +1655,8 @@ class _GCWizardSCriptInterpreter {
   void executeCommandWEND() {
     try {
       state.scriptIndex = state.whileStack.pop();
+      // WHILE opens the loop again
+      _leaveLoop(WHILELOOP);
     } catch (IllegalOperationException) {
       _handleError(_WENDWITHOUTWHILE);
       return;
@@ -1763,15 +1793,19 @@ class _GCWizardSCriptInterpreter {
   void executeCommandBREAK() {
     switch (state.controlStack.pop()) {
       case FORLOOP:
+        state.forStack.pop();
         exitLoopNEXT();
         break;
       case WHILELOOP:
+        state.whileStack.pop();
         exitLoopWEND();
         break;
       case REPEATLOOP:
+        state.repeatStack.pop();
         exitLoopUNTIL();
         break;
       case SWITCHSTATEMENT:
+        state.switchStack.pop();
         exitSwitchStatement();
         break;
     }
@@ -1784,7 +1818,13 @@ class _GCWizardSCriptInterpreter {
         findCorrespondingNEXT();
         break;
       case WHILELOOP:
-        findCorrespondingWEND();
+        int result = _memoScan(9, state.scriptIndex);
+        if (result == 0) {
+          _handleError(_WHILEWITHOUTWEND);
+          return;
+        }
+        // back to WEND, it evaluates the condition again
+        state.scriptIndex = result - 'WEND'.length;
         break;
       case REPEATLOOP:
         findCorrespondingUNTIL();
@@ -2194,15 +2234,19 @@ class _GCWizardSCriptInterpreter {
         if (_isAString(l_temp)) {
           switch (op) {
             case '<':
+              result = (l_temp as String).compareTo(r_temp as String) < 0 ? 1.0 : 0.0;
+              break;
             case LE:
+              result = (l_temp as String).compareTo(r_temp as String) <= 0 ? 1.0 : 0.0;
+              break;
             case '>':
+              result = (l_temp as String).compareTo(r_temp as String) > 0 ? 1.0 : 0.0;
+              break;
             case GE:
+              result = (l_temp as String).compareTo(r_temp as String) >= 0 ? 1.0 : 0.0;
+              break;
             case '=':
-              if ((l_temp as String) == (r_temp as String)) {
-                result = 1.0;
-              } else {
-                result = 0.0;
-              }
+              result = (l_temp as String) == (r_temp as String) ? 1.0 : 0.0;
               break;
             case NE:
               if ((l_temp as String) != (r_temp as String)) {

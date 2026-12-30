@@ -198,6 +198,9 @@ class ScriptState {
 
   List<int> FILE = [];
   int FILEINDEX = 0;
+
+  /// WRITETOFILE ends every text with a 0; only then the last byte is no content.
+  bool fileWritten = false;
   bool fileSaved = false;
 
   List<GCWizardScriptBeep> beeps = [];
@@ -260,6 +263,7 @@ class ScriptState {
   }
 
   void addFile(Uint8List inputFile) {
-    FILE = inputFile;
+    FILE = List<int>.from(inputFile);
+    fileWritten = false;
   }
 }

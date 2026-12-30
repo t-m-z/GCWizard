@@ -15,18 +15,20 @@ Object? _readFromFile(Object mode, Object index) {
 
   switch (mode as int) {
     case 0: // x byte String 0-terminated
-      int byte = _state.FILE[start];
+      if (start >= _fileEnd()) {
+        _handleError(_RUNTIMEERROREOFEXCEEDED);
+        return null;
+      }
       String value = '';
-      while (byte != 0 && start < _state.FILE.length - 1) {
-        value = value + String.fromCharCode(byte);
+      while (start < _fileEnd() && _state.FILE[start] != 0) {
+        value = value + String.fromCharCode(_state.FILE[start]);
         start++;
-        byte = _state.FILE[start];
       }
       result = value;
       _state.FILEINDEX = start + 1;
       break;
     case 1: // 1 byte
-      if (start < _state.FILE.length - 1) {
+      if (start < _fileEnd()) {
         result = _state.FILE[start];
         _state.FILEINDEX = start + 1;
       } else {
@@ -62,10 +64,13 @@ void _writeFileString(String value) {
     _state.FILE.add(letter.codeUnitAt(0));
   });
   _state.FILE.add(0);
+  _state.fileWritten = true;
 }
 
+int _fileEnd() => _state.fileWritten ? _state.FILE.length - 1 : _state.FILE.length;
+
 int _eof() {
-  if (_state.FILEINDEX < _state.FILE.length - 1) {
+  if (_state.FILEINDEX < _fileEnd()) {
     return 0;
   }
   return 1;

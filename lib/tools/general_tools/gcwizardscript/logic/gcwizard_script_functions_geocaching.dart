@@ -32,7 +32,7 @@ String _rot13(
   }
   Rotator rot = Rotator();
   rot.alphabet = _defaultAlphabetAlpha;
-  return rot.rotate((text as String), 5);
+  return rot.rotate((text as String), 13);
 }
 
 String _rot18(
