@@ -1,5 +1,6 @@
 // ported from https://github.com/jabcode/jabcode
 
+import 'dart:convert';
 import 'dart:math';
 import 'dart:typed_data';
 
@@ -29,7 +30,7 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
   var result = decodeJABCode(bitmap, _DecodeMode.Normal);
   if (result.DecodedData?.data == null) {
     final compatibleResult = decodeJABCode(bitmap, _DecodeMode.Compatible);
-    if (compatibleResult.DecodedData?.data == null) {
+    if (compatibleResult.DecodedData?.data != null) {
       result = compatibleResult;
     }
   }
@@ -47,7 +48,29 @@ Future<({String? Data, String? DecodeStatus})?> scanBytes(Uint8List bytes) async
       DecodeStatus: "The code is only partly decoded. Some slave symbols have not been decoded and are ignored."
     );
   }
-  return (Data: String.fromCharCodes(decodedBytes), DecodeStatus: '');
+  return (Data: _bytesToText(decodedBytes), DecodeStatus: '');
+}
+
+// 0xA4 is the euro sign of the JAB Code mixed mode (as in ISO 8859-15)
+const _euroByte = 0xA4;
+const _euroSign = 0x20AC;
+
+/// One byte per character where this is unambiguous, otherwise UTF-8.
+Uint8List _textToBytes(String text) {
+  final units = text.runes.map((rune) => rune == _euroSign ? _euroByte : rune).toList();
+  if (units.every((unit) => unit < 256)) {
+    final bytes = Uint8List.fromList(units);
+    if (_bytesToText(bytes) == text) return bytes;
+  }
+  return utf8.encode(text);
+}
+
+String _bytesToText(Uint8List bytes) {
+  try {
+    return utf8.decode(bytes);
+  } on FormatException {
+    return String.fromCharCodes(bytes.map((byte) => byte == _euroByte ? _euroSign : byte));
+  }
 }
 
 Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, int colorCount = _defaultColorNumber,
@@ -55,7 +78,7 @@ Future<Uint8List?> generateJabCode(String code, {int moduleSize = 12, int colorC
   if (code.isEmpty) return null;
 
   final enc = _createEncode(moduleSize, colorCount, _defaultSymbolNumber, eccLevel);
-  final result = generateJABCode(enc, _JabData.fromBytes(Uint8List.fromList(code.codeUnits)));
+  final result = generateJABCode(enc, _JabData.fromBytes(_textToBytes(code)));
   if (result != _EncodeResult.Success) return null;
   border = max(border, 0);
 
@@ -82,9 +105,7 @@ _JabBitmap? _readImage(Uint8List image) {
   var _image = Image.decodeImage(image);
   if (_image == null) return null;
 
-  if (_image.data!.numChannels < 3) {
-    _image = _image.convert(numChannels: 3);
-  }
+  _image = _image.convert(format: Image.Format.uint8, numChannels: 4, alpha: 255);
 
   return _JabBitmap(
     width: _image.width,

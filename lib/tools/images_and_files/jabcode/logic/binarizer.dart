@@ -72,7 +72,7 @@ void _balanceRGB(_JabBitmap bitmap) {
       final range = ranges[channel];
       bitmap.pixel[offset + channel] = value < range.Min
           ? 0
-          : value > range.Max
+          : value >= range.Max
               ? 255
               : ((value - range.Min) / (range.Max - range.Min) * 255.0).toInt() & 0xFF;
     }

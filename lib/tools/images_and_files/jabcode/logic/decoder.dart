@@ -635,10 +635,11 @@ _Status _decodeSymbol(_JabBitmap matrix, _JabDecodedSymbol symbol, Uint8List dat
   }
 
   int metadataOffset = pn - 1;
-  while (decoded[metadataOffset] == 0) {
+  while (metadataOffset >= 0 && decoded[metadataOffset] == 0) {
     metadataOffset--;
   }
   metadataOffset--;
+  if (metadataOffset < 3) return _Status.Failure;
 
   symbol.metadata.dockedPosition = 0;
   for (int i = 0; i < 4; i++) {
@@ -713,7 +714,7 @@ _Status _decodeSlave(_JabBitmap matrix, _JabDecodedSymbol symbol) {
 
   final palThs = List<double>.filled(3 * _colorPaletteNumber, 0);
   for (int i = 0; i < _colorPaletteNumber; i++) {
-    final t = _getPaletteThreshold(symbol.palette!, i * 3, colorNumber);
+    final t = _getPaletteThreshold(symbol.palette!, (colorNumber * 3) * i, colorNumber);
     palThs[i * 3 + 0] = t[0];
     palThs[i * 3 + 1] = t[1];
     palThs[i * 3 + 2] = t[2];
@@ -920,8 +921,8 @@ _JabData? _decodeData(_JabData bits) {
       case _JabEncodeMode.mixed:
         if (value >= 0 && value <= 31) {
           if (value == 19) {
-            decodedBytes[count++] = 10;
             decodedBytes[count++] = 13;
+            decodedBytes[count++] = 10;
           } else if (value == 20) {
             decodedBytes[count++] = 44;
             decodedBytes[count++] = 32;

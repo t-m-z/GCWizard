@@ -2092,20 +2092,20 @@ int _confirmSideVersion(int sideVersion, int firstApPos) {
 bool _confirmSymbolSize(List<_JabBitmap> ch, List<_JabFinderPattern> fps, _JabDecodedSymbol symbol) {
   int firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[0], fps[1]);
   int sideVersionX = _confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
-  if (sideVersionX == 0) {
+  if (sideVersionX <= 0) {
     firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.x, fps[3], fps[2]);
     sideVersionX = _confirmSideVersion(symbol.metadata.sideVersion.x, firstApPos);
-    if (sideVersionX == 0) return false;
+    if (sideVersionX <= 0) return false;
   }
   symbol.metadata.sideVersion.x = sideVersionX;
   symbol.sideSize.x = _version2size(sideVersionX);
 
   firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[0], fps[3]);
   int sideVersionY = _confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
-  if (sideVersionY == 0) {
+  if (sideVersionY <= 0) {
     firstApPos = _detectFirstAP(ch, symbol.metadata.sideVersion.y, fps[1], fps[2]);
     sideVersionY = _confirmSideVersion(symbol.metadata.sideVersion.y, firstApPos);
-    if (sideVersionY == 0) return false;
+    if (sideVersionY <= 0) return false;
   }
   symbol.metadata.sideVersion.y = sideVersionY;
   symbol.sideSize.y = _version2size(sideVersionY);
