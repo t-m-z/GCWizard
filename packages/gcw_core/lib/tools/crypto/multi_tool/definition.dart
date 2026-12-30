@@ -1,26 +1,29 @@
-/// Multitool: Metadaten. Eingabe + Mehrfachauswahl der Decoder.
-///
-/// Die Optionen sind reine Daten aus `members_data.dart`; die Funktionen
-/// liegen in `members.dart` und werden erst mit dem Tool-Modul geladen (T4).
+/// Multitool: Metadaten (TOOL-020). Welche Decoder es gibt, steht in
+/// `members_data.dart`.
 library;
 
 import '../../../src/fields.dart';
 import '../../../src/tool.dart';
-import 'members_data.dart';
 
 const multiToolDefinition = ToolDefinition(
   id: 'multi_tool',
+  aliases: [
+    ToolAlias('multidecoder'),
+    ToolAlias('MultiDecoder_multidecoder'),
+    ToolAlias('multitool'),
+  ],
   titleKey: 'tool.multi_tool',
   category: 'crypto',
-  body: FormBody([
+  body: CustomBody(CustomKind.full, [
     FieldSpec('input', 'multi_tool.input', TextFieldKind(multiline: true)),
-    // Sichtbarer Startwert: alle Decoder gewählt. Eine leere Auswahl ist
-    // erlaubt und liefert ein leeres Ergebnis – nichts wird still ergänzt.
+    FieldSpec('key', 'multi_tool.key', TextFieldKind(), defaultValue: ''),
+    // Je Zeile ein Decoder mit seinen Einstellungen, zum Beispiel
+    // `base base=base32`. Leer heißt: die Standardauswahl.
     FieldSpec(
       'decoders',
       'multi_tool.decoders',
-      MultiFieldKind(multiToolMembers),
-      defaultValue: ['rot13', 'atbash'],
+      TextFieldKind(multiline: true),
+      defaultValue: '',
     ),
   ]),
   keywords: ['multi_tool.keywords'], // Suchbegriffe als ARB-Text (L10N-012)

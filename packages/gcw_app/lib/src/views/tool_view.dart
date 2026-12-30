@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import '../fields/field_renderer.dart';
 import '../file_picker_port.dart';
 import '../location_port.dart';
+import '../services.dart' show FileSaver;
 import '../tool_data.dart';
 import '../tool_form.dart';
 import 'symbol_table_library.dart';
@@ -34,6 +35,7 @@ final class ToolViewController {
     required this.data,
     this.location = const UnwiredLocation(),
     this.filePicker = const UnwiredFilePicker(),
+    this.saveFile,
     this.onStart,
     this.onCancel,
     this.onOpenTool,
@@ -46,6 +48,9 @@ final class ToolViewController {
 
   /// Eigener Standort des Geräts.
   final LocationPort location;
+
+  /// Speichert eine Datei aus dem Ergebnis.
+  final FileSaver? saveFile;
 
   /// Dateiauswahl für Dateifelder in [field].
   final FilePickerPort filePicker;

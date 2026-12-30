@@ -89,6 +89,22 @@ const shortOok = BrainfkVariant([
   '?!',
 ], size: 2);
 
+/// Hohoho! ist ein eigenes Tool und fehlt darum in der Auswahl.
+const hohohoVariant = BrainfkVariant(
+  [
+    'HoHoho',
+    'hoHoHo',
+    'HoHoHo',
+    'hohoho',
+    'hoHoho',
+    'HohoHo',
+    'Hohoho',
+    'hohoHo',
+  ],
+  caseSensitive: true,
+  size: 6,
+);
+
 const brainfkVariants = <String, BrainfkVariant>{
   'aaa': BrainfkVariant(
     ['aAaA', 'AAaa', 'AAAA', 'AaAa', 'aaaa', 'aAaa', 'aaAA', 'aaaA'],

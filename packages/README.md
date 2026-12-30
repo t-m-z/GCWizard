@@ -401,7 +401,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Formelrechner:** Text außerhalb der Klammern behält seine Schreibweise. Klammern in Texten (`bww("A(B")`) stören nicht,
   Werte mit `:` oder `×` rechnen wie in Klammern, und unendliche Ergebnisse gelten als nicht berechenbar. Bei mehreren
   Werten zählen und erscheinen nur die, die in der Formel vorkommen, auch über Verweise wie `{1}`. Gespeicherte Gruppen
-  der alten App kommen über Export und Import herüber (Vorschlag von Claude, gilt mit dem Merge).
+  der alten App kommen über Export und Import herüber (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Multi-Decoder:** Er zeigt nur Ergebnisse, die etwas sagen: Base-Codes nur als gültiges UTF-8 oder als Bild,
+  Koordinaten nur im Gebiet des Formats, nie eine Reihe aus lauter `□`, nie den unveränderten Text. Beghilos liest auch
+  Ziffern als Buchstaben. Beim Polybios-Quadrat ist der Schlüssel wie bisher die Beschriftung der Zeilen und Spalten
+  (`ADFGX`); ohne Schlüssel gilt `12345`. Programme enden nach 200.000 Schritten. Die eigene Auswahl der alten App wird
+  noch nicht übernommen (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
