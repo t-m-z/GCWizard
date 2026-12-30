@@ -58,6 +58,7 @@ const randomizerPasswordDefinition = ToolDefinition(
       'randomizer_password.special_characters',
       TextFieldKind(),
       defaultValue: r'''°!"§$%&/()=?,.;:_-+#'*^{[]}\<>|''',
+      when: ShowWhen('special', {true}),
     ),
     FieldSpec('seed', 'seed.label', SeedFieldKind(long: true)),
   ]),

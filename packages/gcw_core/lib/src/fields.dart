@@ -241,6 +241,7 @@ const customLettersField = FieldSpec(
   'letters.custom_alphabet',
   TextFieldKind(),
   defaultValue: '',
+  when: ShowWhen('alphabet', {customAlphabet}),
 );
 
 /// Ausgabe des Scrabble-Spiels; die Steine dazu stehen in
@@ -344,6 +345,15 @@ final class FileFieldKind extends FieldKind {
   }
 }
 
+/// Bedingung für ein Feld: Das Auswahl- oder Ja/Nein-Feld [field] hat einen der
+/// Werte [values]. Das Feld mit der Bedingung braucht einen Startwert, und das
+/// Tool darf seinen Wert sonst nicht beachten (Test `show_when_test.dart`).
+final class ShowWhen {
+  final String field;
+  final Set<Object> values;
+  const ShowWhen(this.field, this.values);
+}
+
 /// Beschreibung eines Eingabefeldes.
 ///
 /// `id` ist die stabile Feld-ID: Sie steht in Tabs, Verlauf, Links und REST
@@ -363,12 +373,17 @@ final class FieldSpec {
   /// `null` = beide.
   final String? mode;
 
+  /// Nur bei passender Auswahl von Bedeutung; sonst zeigt die App das Feld
+  /// nicht und das Tool rechnet mit [defaultValue]. `null` = immer.
+  final ShowWhen? when;
+
   const FieldSpec(
     this.id,
     this.labelKey,
     this.kind, {
     this.defaultValue,
     this.mode,
+    this.when,
   });
 
   /// Gehört das Feld zur Richtung [current]?

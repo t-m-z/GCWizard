@@ -26,24 +26,28 @@ const compoundInterestDefinition = ToolDefinition(
       'compoundinterest.initial',
       DecimalFieldKind(),
       defaultValue: 1000.0,
+      when: ShowWhen('calculate', {'final', 'rate', 'years'}),
     ),
     FieldSpec(
       'final',
       'compoundinterest.final',
       DecimalFieldKind(),
       defaultValue: 2000.0,
+      when: ShowWhen('calculate', {'initial', 'rate', 'years'}),
     ),
     FieldSpec(
       'rate',
       'compoundinterest.rate',
       DecimalFieldKind(),
       defaultValue: 5.0,
+      when: ShowWhen('calculate', {'final', 'initial', 'years'}),
     ),
     FieldSpec(
       'years',
       'compoundinterest.years',
       DecimalFieldKind(),
       defaultValue: 10.0,
+      when: ShowWhen('calculate', {'final', 'initial', 'rate'}),
     ),
     FieldSpec(
       'frequency',

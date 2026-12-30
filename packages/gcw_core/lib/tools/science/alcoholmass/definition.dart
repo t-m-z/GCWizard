@@ -25,6 +25,7 @@ const alcoholMassDefinition = ToolDefinition(
       'alcohol.volume',
       DecimalFieldKind(),
       defaultValue: 500.0,
+      when: ShowWhen('calculate', {'mass', 'abv'}),
     ),
     FieldSpec(
       'volume_unit',
@@ -32,12 +33,19 @@ const alcoholMassDefinition = ToolDefinition(
       UnitFieldKind(category: 'volume'),
       defaultValue: 'milliliter',
     ),
-    FieldSpec('abv', 'alcohol.abv', DecimalFieldKind(), defaultValue: 5.0),
+    FieldSpec(
+      'abv',
+      'alcohol.abv',
+      DecimalFieldKind(),
+      defaultValue: 5.0,
+      when: ShowWhen('calculate', {'mass', 'volume'}),
+    ),
     FieldSpec(
       'mass',
       'alcoholmass.mass',
       DecimalFieldKind(),
       defaultValue: 20.0,
+      when: ShowWhen('calculate', {'volume', 'abv'}),
     ),
     FieldSpec(
       'mass_unit',

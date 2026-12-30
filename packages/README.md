@@ -453,6 +453,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
   Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Unpassende Felder ausblenden (Vorschlag von Claude):** Ein Feld kann in der Definition eine Bedingung haben
+  (`FieldSpec.when`), zum Beispiel die Masse in der Ballistik nur mit Luftwiderstand. Die App zeigt es sonst nicht und
+  lässt es beim Rechnen und in Links weg; sein Wert bleibt im Formular (FW-6). `show_when_test.dart` prüft für jedes
+  solche Feld, dass es ausgeblendet keinen Einfluss auf das Ergebnis hat.
 - **Tasten unter dem Eingabefeld (Vorschlag von Claude):** Morse, TomTom, Slash & Pipe, Abaddon, Decabit, DTMF und WASD
   zeigen beim Entschlüsseln Tasten für ihre Zeichen (UI-406). Welche es sind, liefert das Tool als Daten (`HasKeyPad`).
   DTMF hat acht Tasten für die Frequenzen statt zweier Auswahllisten.

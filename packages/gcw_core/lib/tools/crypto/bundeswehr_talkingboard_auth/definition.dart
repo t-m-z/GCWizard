@@ -45,12 +45,14 @@ const bundeswehrTalkingboardAuthDefinition = ToolDefinition(
       'bundeswehr_talkingboard_auth.code',
       TextFieldKind(),
       defaultValue: '',
+      when: ShowWhen('task', {'check'}),
     ),
     FieldSpec(
       'sign_letter',
       'bundeswehr_talkingboard_auth.sign_letter',
       TextFieldKind(),
       defaultValue: '',
+      when: ShowWhen('task', {'create'}),
     ),
     FieldSpec(
       'columns',

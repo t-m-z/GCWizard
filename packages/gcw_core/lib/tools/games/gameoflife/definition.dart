@@ -73,6 +73,7 @@ const gameOfLifeDefinition = ToolDefinition(
       TextFieldKind(),
       defaultValue: '23',
       mode: 'decode',
+      when: ShowWhen('rules', {'custom', 'inverse_custom'}),
     ),
     FieldSpec(
       'birth',
@@ -80,6 +81,7 @@ const gameOfLifeDefinition = ToolDefinition(
       TextFieldKind(),
       defaultValue: '3',
       mode: 'decode',
+      when: ShowWhen('rules', {'custom', 'inverse_custom'}),
     ),
     FieldSpec(
       'edge',

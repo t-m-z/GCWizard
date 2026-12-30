@@ -29,12 +29,14 @@ const verbalArithmeticDefinition = ToolDefinition(
       'verbal_arithmetic.leading_zeros',
       FlagFieldKind(),
       defaultValue: false,
+      when: ShowWhen('kind', {'letters'}),
     ),
     FieldSpec(
       'largest',
       'verbal_arithmetic.largest',
       IntegerFieldKind(min: 0, max: 99999),
       defaultValue: 0,
+      when: ShowWhen('kind', {'words'}),
     ),
     FieldSpec(
       'number',

@@ -36,7 +36,8 @@ final class RandomizerCoordsTool extends CalcTool<RandomizerCoordsModel> {
 
   @override
   Result<ToolOutput> run(RandomizerCoordsModel model, RunContext ctx) {
-    if (negativeValue({'distance': model.distance}) case final error?)
+    if (negativeValue({if (model.circle) 'distance': model.distance})
+        case final error?)
       return Err(error);
     final random = SeededRandom(model.seed);
     final read = readCoordinates([
