@@ -1,6 +1,9 @@
+import 'dart:typed_data';
+
 import 'package:exif/exif.dart';
 import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/tools/images_and_files/exif_reader/logic/exif_reader.dart';
+import 'package:gc_wizard/utils/file_utils/gcw_file.dart';
 
 void main() {
   group("exif.getCoordDecFromText:", () {
@@ -34,11 +37,27 @@ void main() {
       },
     ];
 
+    _inputsToExpected.add({
+      // no seconds
+      'values': [Ratio(49, 1), Ratio(10305, 1000), Ratio(0, 0)],
+      'ref': 'N',
+      'isLat': true,
+      'expectedOutput': 49 + 10.305 / 60,
+    });
+
     for (var elem in _inputsToExpected) {
       test('values: ${elem['values']}, ref: ${elem['ref']}, isLat : ${elem['isLat']}', () {
         var _actual = getCoordDecFromText(elem['values'] as List<dynamic>, elem['ref'] as String, elem['isLat'] as bool);
         expect(_actual, elem['expectedOutput']);
       });
     }
+  });
+
+  group("exif.buildXmpTags:", () {
+    test('file without XMP', () {
+      var tables = <String, List<List<dynamic>>>{};
+      expect(buildXmpTags(GCWFile(bytes: Uint8List.fromList(List.filled(100, 65))), tables), null);
+      expect(tables, <String, List<List<dynamic>>>{});
+    });
   });
 }

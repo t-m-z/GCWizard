@@ -236,6 +236,20 @@ List<({bool on, int duration})> _buildTimeList(List<int> durations, List<bool> o
     }
   }
 
+  // Without dashes or without gaps inside a letter, only the comparison with the shortest time tells the meaning
+  var shortest = min(onl.isNotEmpty ? onl[0] : 99999999, offl.isNotEmpty ? offl[0] : 99999999);
+  if (onl.isNotEmpty && onl.last <= onl.first * toler && onl.first >= shortest * 2) {
+    t1 = onl.first - 1;
+  }
+  if (offl.isNotEmpty) {
+    if (offl.first >= shortest * 2) {
+      t3 = calct2 ? offl.first - 1 : t2;
+      t2 = offl.first - 1;
+    }
+    // only two different gaps: a gap below five dots separates letters, not words
+    if (t2 == t3 && offl.last < shortest * 5) t3 = offl.last;
+  }
+
   // item1 ./-; item2 ''; item3 ' '
   return (ditLevel: t1, dahLevel: t2, spaceLevel: t3);
 }

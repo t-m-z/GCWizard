@@ -80,7 +80,8 @@ void main() {
       {'input' : signal2, 'expectedOutput' : const (ditLevel: 700, dahLevel: 700, spaceLevel: 1250 )},
       {'input' : signal3, 'expectedOutput' : const (ditLevel: 685, dahLevel: 685, spaceLevel: 1260 )},
       {'input' : signal4, 'expectedOutput' : const (ditLevel: 400, dahLevel: 400, spaceLevel: 400 )},
-      {'input' : signal5, 'expectedOutput' : const (ditLevel: 400, dahLevel: 500, spaceLevel: 500 )},
+      // a slightly longer gap separates letters, not words
+      {'input' : signal5, 'expectedOutput' : const (ditLevel: 400, dahLevel: 500, spaceLevel: 600 )},
     ];
 
     for (var elem in _inputsToExpected) {
@@ -141,4 +142,19 @@ void main() {
     }
   });
 
+  group("animated_image_morse_code.decodeMorseCode:", () {
+    // positive: signal, negative: gap, in dots
+    for (var elem in <(List<int>, String)>[
+      ([1, -1, 1, -1, 1, -3, 3, -1, 3, -1, 3, -3, 1, -1, 1, -1, 1], 'SOS'),
+      ([3, -1, 3, -1, 3, -3, 3, -1, 3], 'OM'),
+      ([1, -3, 1, -1, 1], 'EI'),
+      ([1, -3, 1, -7, 1], 'EE E'),
+      ([3, -1, 3, -7, 3, -1, 3], 'M M'),
+    ]) {
+      test('text: ${elem.$2}', () {
+        var _actual = decodeMorseCode([for (var d in elem.$1) d.abs() * 200], [for (var d in elem.$1) d > 0]);
+        expect(_actual!.text, elem.$2);
+      });
+    }
+  });
 }

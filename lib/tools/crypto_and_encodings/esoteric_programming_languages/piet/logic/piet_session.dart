@@ -130,17 +130,11 @@ class _PietSession {
     if (_inputNeeded(true)) throw const FormatException(_inputRequired);
 
     if (input == null || input!.isEmpty) return null;
-    var match = RegExp(r'^\d+').firstMatch(input!);
-    String _input;
-    if (match == null) {
-      _input = '';
-      input = input!.substring(1);
-    } else {
-      _input = match.group(0)!;
-      input = input!.substring(_input.length);
-    }
+    var match = RegExp(r'^\s*([+-]?\d+)').firstMatch(input!);
+    if (match == null) return null;
+    input = input!.substring(match.end);
     _input_required = false;
-    return int.tryParse(_input);
+    return int.tryParse(match.group(1)!);
   }
 
   String? readChar() {
