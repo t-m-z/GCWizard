@@ -78,6 +78,18 @@ final class ClipboardService {
     return _write(entries);
   }
 
+  /// Nimmt [added] mit ihrem Zeitpunkt auf, zum Beispiel aus einer Sicherung.
+  /// Bei gleichem Text bleibt der vorhandene Eintrag.
+  Future<List<ClipboardEntry>> addAll(Iterable<ClipboardEntry> added) async {
+    final entries = [...await load()];
+    final texts = {'', for (final e in entries) e.text};
+    for (final entry in added) {
+      if (texts.add(entry.text)) entries.add(entry);
+    }
+    entries.sort((a, b) => b.created.compareTo(a.created));
+    return _write(entries);
+  }
+
   /// Ersetzt den Text eines Eintrags; Platz und Zeitpunkt bleiben. Ein anderer
   /// Eintrag mit demselben Text entfällt. Leerer Text ändert nichts.
   Future<List<ClipboardEntry>> update(String id, String text) async {

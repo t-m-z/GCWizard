@@ -30,4 +30,13 @@ final class FavoritesStore extends ChangeNotifier {
     notifyListeners();
     await _store.writeStringList(_key, _ids);
   }
+
+  /// Hängt [ids] an, die noch fehlen. Liefert, wie viele neu sind.
+  Future<int> addAll(Iterable<String> ids) async {
+    final before = await _store.readStringList(_key) ?? const [];
+    _ids = {...before, ...ids}.toList();
+    notifyListeners();
+    await _store.writeStringList(_key, _ids);
+    return _ids.length - before.length;
+  }
 }

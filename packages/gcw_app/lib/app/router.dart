@@ -71,8 +71,7 @@ final class AppRouter {
           routes: [
             GoRoute(
               path: 'settings',
-              builder: (_, _) =>
-                  SettingsPage(data: data, profile: services.profile),
+              builder: (_, _) => SettingsPage(data: data, services: services),
             ),
             GoRoute(
               path: 'clipboard',

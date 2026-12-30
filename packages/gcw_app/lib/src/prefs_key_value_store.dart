@@ -92,6 +92,15 @@ Future<LegacyMigrationReport> migrateLegacyPrefs({
   );
 }
 
+/// Werte der alten App zu [keys], so wie sie dort stehen (STATE-017).
+Future<Map<String, Object?>> readLegacyPrefs(Iterable<String> keys) async {
+  final legacy = await SharedPreferences.getInstance();
+  return {
+    for (final key in keys)
+      if (legacy.containsKey(key)) key: legacy.get(key),
+  };
+}
+
 bool _sameList(List<String>? a, List<Object?> b) =>
     a != null &&
     a.length == b.length &&

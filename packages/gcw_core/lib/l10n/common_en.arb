@@ -422,5 +422,10 @@
   "error_animation_no_image": "The archive contains no images.",
   "error_animation_frames": "At most {max} frames are possible.",
   "error_animation_size": "The result would be too large: {width} × {height} pixels. Choose a smaller size.",
-  "error_animation_sequence": "“{entry}” is not an image number from 1 to {count}, with a duration if needed (2:400)."
+  "error_animation_sequence": "“{entry}” is not an image number from 1 to {count}, with a duration if needed (2:400).",
+  "settings.import": "Load a backup from the previous app",
+  "settings.import_hint": "Adds favorites, formulas, map and clipboard from a .gcw file. Settings and the selection of the multi decoder are replaced.",
+  "settings.import_done": "New: favorites {favorites}, formula groups {groups}, map points {points}",
+  "settings.import_invalid": "This is not a backup of GC Wizard.",
+  "settings.import_failed": "The backup could not be loaded."
 }

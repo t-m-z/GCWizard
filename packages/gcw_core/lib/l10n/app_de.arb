@@ -8946,5 +8946,10 @@
   "wherigo.file_gone": "Die Cartridge selbst ist nicht mehr geöffnet. Für Bilder und Töne bitte noch einmal auswählen.",
   "wherigo.open_hex": "Bytecode in Hex-Ansicht",
   "wherigo.unnamed": "Ohne Namen",
-  "wherigo.line": "Zeile {n}"
+  "wherigo.line": "Zeile {n}",
+  "settings.import": "Sicherung der bisherigen App laden",
+  "settings.import_hint": "Ergänzt Favoriten, Formeln, Karte und Zwischenablage aus einer .gcw-Datei. Einstellungen und die Auswahl des Multi-Decoders werden ersetzt.",
+  "settings.import_done": "Neu: Favoriten {favorites}, Formelgruppen {groups}, Kartenpunkte {points}",
+  "settings.import_invalid": "Das ist keine Sicherung von GC Wizard.",
+  "settings.import_failed": "Die Sicherung konnte nicht geladen werden."
 }

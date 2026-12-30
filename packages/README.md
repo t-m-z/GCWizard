@@ -122,6 +122,23 @@ Sammlungen wie die Formelgruppen speichert eine eigene View über `ToolViewContr
 `v1/tool_data/<toolId>`). Kann der Speicher nicht gelesen werden, darf die View ihn nicht überschreiben. Feldwerte gehören
 nicht hierher, sie stehen im Tab und im Verlauf.
 
+## Daten der bisherigen App übernehmen
+
+Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe
+Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung der bisherigen App laden“, Datei `.gcw`).
+Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
+
+- **Übernommen (12 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
+  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache (Deutsch, Englisch), Hell/Dunkel, Schriftgröße.
+- **Noch ohne Platz (8):** eigene Alphabete, gespeicherte Formeln der variablen Koordinate, benannte Listen der
+  Zufallsgeneratoren, eigenes Ellipsoid (4 Schlüssel), OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
+  sie sich später noch holen.
+- **Verworfen (22):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
+
+Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen
+Tool. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im Multi-Decoder entfallen die Formate DEC,
+DMM und DMS sowie Alphabete außer A–Z und dem deutschen. Die Willkommensseite erscheint nach dem Update neu.
+
 ## Entscheidungen zu Tools
 
 Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
@@ -434,7 +451,7 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Grafiken beginnen mit Schwarz statt mit Weiß auf Weiß; `DATA` lässt Text in Anführungszeichen, wie er ist. Nach einem
   Fehler bleibt nur die Ausgabe davor stehen, kein Ersatzwert. Es fehlen: Töne abspielen, die Nachfrage beim Verlassen
   (der Tab behält das Skript) und das Weiterlaufen nach `INPUT` ohne Neuanfang.
-- **Wherigo-Cartridge (Vorschlag von Claude, gilt mit dem Merge):** Ein eigener Leser versteht den Lua-Code
+- **Wherigo-Cartridge (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt):** Ein eigener Leser versteht den Lua-Code
   (`gcw_core/lib/domain/lua/`), statt wie die alte App Zeile für Zeile nach Mustern zu suchen. Der Code selbst kommt aus
   der Portierung von unluac. Statt des Expertenmodus gibt es den Schalter „Technische Angaben“. Listen haben eine Suche
   und sind auf der ganzen Seite zu sehen. Karte und Export der Koordinaten übernimmt das Werkzeug „Kartenansicht“, den
