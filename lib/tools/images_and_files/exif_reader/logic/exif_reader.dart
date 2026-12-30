@@ -118,6 +118,7 @@ double getCoordDecFromText(List<dynamic> values, String latlngRef, bool isLatitu
   double _degrees = _getRatioValue(values[0] is Ratio ? values[0] as Ratio : Ratio(0, 0));
   double _minutes = _getRatioValue(values[1] is Ratio ? values[1] as Ratio : Ratio(0, 0));
   double _seconds = _getRatioValue(values[2] is Ratio ? values[2] as Ratio : Ratio(0, 0));
+  if (_seconds.isNaN) _seconds = 0; // some cameras write 0/0 for missing seconds
   int _sign = getCoordinateSignFromString(latlngRef, isLatitude);
   return _sign * (_degrees + _minutes / 60 + _seconds / 3600);
 }
@@ -131,6 +132,8 @@ Map<String, dynamic>? buildXmpTags(GCWFile platformFile, Map<String, List<List<d
   try {
     Uint8List data = platformFile.bytes;
     xmpTags = XMP.extract(data);
+    // no XMP section in this file
+    if (xmpTags.containsKey('Exception')) return null;
     xmpTags.forEach((key, tag) {
       List<String> groupedKey = _parseKey(key);
       String section = groupedKey[0];

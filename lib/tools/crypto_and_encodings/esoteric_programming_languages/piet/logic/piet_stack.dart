@@ -27,7 +27,7 @@ class _PietStack {
   }
 
   int divide() {
-    return _applyTernaryIf((int s1, int s2) => s2 ~/ s1, (_, int s2) => s2 != 0) ? 1 : 0;
+    return _applyTernaryIf((int s1, int s2) => s2 ~/ s1, (int s1, _) => s1 != 0) ? 1 : 0;
   }
 
   int mod() {
@@ -89,7 +89,12 @@ class _PietStack {
     var second = ret.value2;
     if (top == null || second == null) return false; //null
 
-    if (!conditionalFunc(top, second)) return false;
+    if (!conditionalFunc(top, second)) {
+      // the command is ignored, the values stay on the stack
+      push(second);
+      push(top);
+      return false;
+    }
 
     var result = operatorFunc(top, second);
     push(result);
@@ -105,6 +110,7 @@ class _PietStack {
     var depthOfRoll = ret.value2;
 
     if (numberOfRolls == null || depthOfRoll == null) return;
+    if (depthOfRoll <= 0) return;
     int absNumberOfRolls = numberOfRolls.abs();
 
     if (numberOfRolls > 0) {
