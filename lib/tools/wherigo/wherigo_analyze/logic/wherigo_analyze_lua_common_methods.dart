@@ -150,8 +150,9 @@ String _normalizeDate(String dateString) {
           int.parse(date[2]),
           int.parse(date[0]),
           int.parse(date[1]),
-          (dateTime.length == 3 && dateTime[2] == 'PM')
-              ? int.parse(time[0]) + 12
+          (dateTime.length == 3)
+              // 12 AM is midnight, 12 PM is noon
+              ? int.parse(time[0]) % 12 + (dateTime[2] == 'PM' ? 12 : 0)
               : int.parse(time[0]),
           int.parse(time[1]),
           int.parse(time[2]))

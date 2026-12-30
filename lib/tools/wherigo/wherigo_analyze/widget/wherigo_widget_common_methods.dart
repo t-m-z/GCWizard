@@ -133,7 +133,7 @@ void _getErrorMessagesFromGWCAnalyzation(List<dynamic> _errorMsg, BuildContext c
 
 String _getCreationDate(BuildContext context, int duration) {
   // Date of creation   ; Seconds since 2004-02-10 01:00:00
-  return _formatDate(context, DateTime(2004, 2, 1, 1, 0, 0, 0).add(Duration(seconds: duration)).toString());
+  return _formatDate(context, DateTime(2004, 2, 10, 1, 0, 0, 0).add(Duration(seconds: duration)).toString());
 }
 
 String _formatDate(BuildContext context, String datetime) {
