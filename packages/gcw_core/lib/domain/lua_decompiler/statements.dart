@@ -71,10 +71,10 @@ class _Assignment extends _Statement {
   }
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     if (targets.isNotEmpty) {
       if (_declare) {
-        out.print('local ');
+        out.emit('local ');
       }
       var functionSugar = false;
       if (targets.length == 1 &&
@@ -90,21 +90,21 @@ class _Assignment extends _Statement {
         }
       }
       if (!functionSugar) {
-        targets[0].print(d, out);
+        targets[0].emit(d, out);
         for (var i = 1; i < targets.length; i++) {
-          out.print(', ');
-          targets[i].print(d, out);
+          out.emit(', ');
+          targets[i].emit(d, out);
         }
         if (!_declare || !_allnil) {
-          out.print(' = ');
+          out.emit(' = ');
           _Expression.printSequence(d, out, values, false, false);
         }
       } else {
         values[0].printClosure(d, out, targets[0]);
       }
       if (comment != null) {
-        out.print(' -- ');
-        out.print(comment!);
+        out.emit(' -- ');
+        out.emit(comment!);
       }
     }
   }
@@ -116,8 +116,8 @@ class _FunctionCallStatement extends _Statement {
   _FunctionCallStatement(this.call);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    call.print(d, out);
+  void emit(_Decompiler d, _Output out) {
+    call.emit(d, out);
   }
 
   @override
@@ -130,17 +130,17 @@ class _ReturnStatement extends _Statement {
   _ReturnStatement([this.values = const []]);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('do ');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('do ');
     printTail(d, out);
-    out.print(' end');
+    out.emit(' end');
   }
 
   @override
   void printTail(_Decompiler d, _Output out) {
-    out.print('return');
+    out.emit('return');
     if (values.isNotEmpty) {
-      out.print(' ');
+      out.emit(' ');
       _Expression.printSequence(d, out, values, false, true);
     }
   }
@@ -160,12 +160,12 @@ abstract class _Statement {
       final stmt = stmts[i];
       if (stmt.beginsWithParen &&
           (i > 0 || d.getVersion().isAllowedPreceedingSemicolon())) {
-        out.print(';');
+        out.emit(';');
       }
       if (last) {
         stmt.printTail(d, out);
       } else {
-        stmt.print(d, out);
+        stmt.emit(d, out);
       }
       if (stmt is! _IfThenElseBlock) {
         out.println();
@@ -173,10 +173,10 @@ abstract class _Statement {
     }
   }
 
-  void print(_Decompiler d, _Output out);
+  void emit(_Decompiler d, _Output out);
 
   void printTail(_Decompiler d, _Output out) {
-    print(d, out);
+    emit(d, out);
   }
 
   String? comment;

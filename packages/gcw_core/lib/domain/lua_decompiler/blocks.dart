@@ -21,12 +21,12 @@ class _AlwaysLoop extends _Block {
   int getLoopback() => begin;
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     out.println('while true do');
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 
   @override
@@ -124,8 +124,8 @@ class _BooleanIndicator extends _Block {
   int getLoopback() => throw StateError('BooleanIndicator has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('-- unhandled boolean indicator');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('-- unhandled boolean indicator');
   }
 }
 
@@ -155,13 +155,13 @@ class _BreakBlock extends _Block {
   int getLoopback() => throw StateError('BreakBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('do break end');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('do break end');
   }
 
   @override
   void printTail(_Decompiler d, _Output out) {
-    out.print('break');
+    out.emit('break');
   }
 }
 
@@ -195,8 +195,8 @@ class _CompareBlock extends _Block {
   int getLoopback() => throw StateError('CompareBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('-- unhandled compare assign');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('-- unhandled compare assign');
   }
 
   @override
@@ -245,12 +245,12 @@ class _DoEndBlock extends _Block {
   int getLoopback() => throw StateError('DoEndBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     out.println('do');
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 }
 
@@ -287,23 +287,23 @@ class _ElseEndBlock extends _Block {
   int getLoopback() => throw StateError('ElseEndBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     if (statements.length == 1 && statements[0] is _IfThenEndBlock) {
-      out.print('else');
-      statements[0].print(d, out);
+      out.emit('else');
+      statements[0].emit(d, out);
     } else if (statements.length == 2 &&
         statements[0] is _IfThenElseBlock &&
         statements[1] is _ElseEndBlock) {
-      out.print('else');
-      statements[0].print(d, out);
-      statements[1].print(d, out);
+      out.emit('else');
+      statements[0].emit(d, out);
+      statements[1].emit(d, out);
     } else {
-      out.print('else');
+      out.emit('else');
       out.println();
       out.indent();
       _Statement.printSequence(d, out, statements);
       out.dedent();
-      out.print('end');
+      out.emit('end');
     }
   }
 }
@@ -336,32 +336,32 @@ class _ForBlock extends _Block {
   int getLoopback() => throw StateError('ForBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('for ');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('for ');
     if (function.header.version == _Version.lua50) {
-      r.getTarget(register, begin - 1).print(d, out);
+      r.getTarget(register, begin - 1).emit(d, out);
     } else {
-      r.getTarget(register + 3, begin - 1).print(d, out);
+      r.getTarget(register + 3, begin - 1).emit(d, out);
     }
-    out.print(' = ');
+    out.emit(' = ');
     if (function.header.version == _Version.lua50) {
-      r.getValue(register, begin - 2).print(d, out);
+      r.getValue(register, begin - 2).emit(d, out);
     } else {
-      r.getValue(register, begin - 1).print(d, out);
+      r.getValue(register, begin - 1).emit(d, out);
     }
-    out.print(', ');
-    r.getValue(register + 1, begin - 1).print(d, out);
+    out.emit(', ');
+    r.getValue(register + 1, begin - 1).emit(d, out);
     final step = r.getValue(register + 2, begin - 1);
     if (!step.isInteger || step.asInteger() != 1) {
-      out.print(', ');
-      step.print(d, out);
+      out.emit(', ');
+      step.emit(d, out);
     }
-    out.print(' do');
+    out.emit(' do');
     out.println();
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 }
 
@@ -411,10 +411,10 @@ class _IfThenElseBlock extends _Block {
   int getLoopback() => loopback;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('if ');
-    branch.asExpression(r).print(d, out);
-    out.print(' then');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('if ');
+    branch.asExpression(r).emit(d, out);
+    out.emit(' then');
     out.println();
     out.indent();
     // Handle the case where the "then" is empty in if-then-else.
@@ -466,15 +466,15 @@ class _IfThenEndBlock extends _Block {
   int getLoopback() => throw StateError('IfThenEndBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('if ');
-    branch.asExpression(r).print(d, out);
-    out.print(' then');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('if ');
+    branch.asExpression(r).emit(d, out);
+    out.emit(' then');
     out.println();
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 
   @override
@@ -594,7 +594,7 @@ class _OuterBlock extends _Block {
       (end - 1) + function.header.version.getOuterBlockScopeAdjustment();
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     // Drop the extra trailing return statement.
     final last = statements.length - 1;
     if (last < 0 || statements[last] is! _ReturnStatement) {
@@ -633,14 +633,14 @@ class _RepeatBlock extends _Block {
   int getLoopback() => throw StateError('RepeatBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('repeat');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('repeat');
     out.println();
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('until ');
-    branch.asExpression(r).print(d, out);
+    out.emit('until ');
+    branch.asExpression(r).emit(d, out);
   }
 }
 
@@ -679,13 +679,13 @@ class _SetBlock extends _Block {
   int getLoopback() => throw StateError('SetBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     final a = assign;
     if (a != null) {
       final assignOut = _Assignment.single(a.getFirstTarget(), getValue());
-      assignOut.print(d, out);
+      assignOut.emit(d, out);
     } else {
-      out.print('-- unhandled set block');
+      out.emit('-- unhandled set block');
       out.println();
     }
   }
@@ -823,41 +823,41 @@ class _TForBlock extends _Block {
   int getLoopback() => throw StateError('TForBlock has no loopback');
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('for ');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('for ');
     if (function.header.version == _Version.lua50) {
-      r.getTarget(register + 2, begin - 1).print(d, out);
+      r.getTarget(register + 2, begin - 1).emit(d, out);
       for (var r1 = register + 3; r1 <= register + 2 + length; r1++) {
-        out.print(', ');
-        r.getTarget(r1, begin - 1).print(d, out);
+        out.emit(', ');
+        r.getTarget(r1, begin - 1).emit(d, out);
       }
     } else {
-      r.getTarget(register + 3, begin - 1).print(d, out);
+      r.getTarget(register + 3, begin - 1).emit(d, out);
       for (var r1 = register + 4; r1 <= register + 2 + length; r1++) {
-        out.print(', ');
-        r.getTarget(r1, begin - 1).print(d, out);
+        out.emit(', ');
+        r.getTarget(r1, begin - 1).emit(d, out);
       }
     }
-    out.print(' in ');
+    out.emit(' in ');
     _Expression value;
     value = r.getValue(register, begin - 1);
-    value.print(d, out);
+    value.emit(d, out);
     if (!value.isMultiple) {
-      out.print(', ');
+      out.emit(', ');
       value = r.getValue(register + 1, begin - 1);
-      value.print(d, out);
+      value.emit(d, out);
       if (!value.isMultiple) {
-        out.print(', ');
+        out.emit(', ');
         value = r.getValue(register + 2, begin - 1);
-        value.print(d, out);
+        value.emit(d, out);
       }
     }
-    out.print(' do');
+    out.emit(' do');
     out.println();
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 }
 
@@ -891,14 +891,14 @@ class _WhileBlock extends _Block {
   int getLoopback() => loopback;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print('while ');
-    branch.asExpression(r).print(d, out);
-    out.print(' do');
+  void emit(_Decompiler d, _Output out) {
+    out.emit('while ');
+    branch.asExpression(r).emit(d, out);
+    out.emit(' do');
     out.println();
     out.indent();
     _Statement.printSequence(d, out, statements);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 }

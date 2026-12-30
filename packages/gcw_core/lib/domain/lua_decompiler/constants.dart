@@ -40,16 +40,16 @@ class _Constant {
     throw ArgumentError('Illegal constant type: $constant');
   }
 
-  void print(_Decompiler d, _Output out, bool braced) {
+  void emit(_Decompiler d, _Output out, bool braced) {
     switch (type) {
       case 0:
-        out.print('nil');
+        out.emit('nil');
         break;
       case 1:
-        out.print(boolValue ? 'true' : 'false');
+        out.emit(boolValue ? 'true' : 'false');
         break;
       case 2:
-        out.print(number.toString());
+        out.emit(number.toString());
         break;
       case 3:
         _printString(d, out, braced);
@@ -83,53 +83,53 @@ class _Constant {
         pipe++;
         pipeString = ']${'=' * pipe}]';
       }
-      if (braced) out.print('(');
-      out.print('[');
-      out.print('=' * pipe);
-      out.print('[');
+      if (braced) out.emit('(');
+      out.emit('[');
+      out.emit('=' * pipe);
+      out.emit('[');
       final indent = out.indentationLevel;
       out.indentationLevel = 0;
       out.println();
-      out.print(s);
-      out.print(']');
-      out.print('=' * pipe);
-      out.print(']');
-      if (braced) out.print(')');
+      out.emit(s);
+      out.emit(']');
+      out.emit('=' * pipe);
+      out.emit(']');
+      if (braced) out.emit(')');
       out.indentationLevel = indent;
     } else {
-      out.print('"');
+      out.emit('"');
       for (var i = 0; i < s.length; i++) {
         final c = s.codeUnitAt(i);
         if (c <= 31 || c >= 127) {
           if (c == 7) {
-            out.print('\\a');
+            out.emit('\\a');
           } else if (c == 8) {
-            out.print('\\b');
+            out.emit('\\b');
           } else if (c == 12) {
-            out.print('\\f');
+            out.emit('\\f');
           } else if (c == 10) {
-            out.print('\\n');
+            out.emit('\\n');
           } else if (c == 13) {
-            out.print('\\r');
+            out.emit('\\r');
           } else if (c == 9) {
-            out.print('\\t');
+            out.emit('\\t');
           } else if (c == 11) {
-            out.print('\\v');
+            out.emit('\\v');
           } else {
             final dec = c.toString();
-            out.print('\\');
-            out.print('0' * (3 - dec.length));
-            out.print(dec);
+            out.emit('\\');
+            out.emit('0' * (3 - dec.length));
+            out.emit(dec);
           }
         } else if (c == 34) {
-          out.print('\\"');
+          out.emit('\\"');
         } else if (c == 92) {
-          out.print('\\\\');
+          out.emit('\\\\');
         } else {
-          out.print(String.fromCharCode(c));
+          out.emit(String.fromCharCode(c));
         }
       }
-      out.print('"');
+      out.emit('"');
     }
   }
 

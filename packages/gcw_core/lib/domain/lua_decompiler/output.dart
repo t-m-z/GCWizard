@@ -26,7 +26,7 @@ class _Output {
     }
   }
 
-  void print(String s) {
+  void emit(String s) {
     _start();
     _out.printString(s);
     position += s.length;
@@ -40,7 +40,7 @@ class _Output {
 
   void println([String? s]) {
     if (s != null) {
-      print(s);
+      emit(s);
     }
     _start();
     _out.println();

@@ -28,18 +28,18 @@ class _BinaryExpression extends _Expression {
   bool get beginsWithParen => _leftGroup() || left.beginsWithParen;
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     final leftGroup = _leftGroup();
     final rightGroup = _rightGroup();
-    if (leftGroup) out.print('(');
-    left.print(d, out);
-    if (leftGroup) out.print(')');
-    out.print(' ');
-    out.print(op);
-    out.print(' ');
-    if (rightGroup) out.print('(');
-    right.print(d, out);
-    if (rightGroup) out.print(')');
+    if (leftGroup) out.emit('(');
+    left.emit(d, out);
+    if (leftGroup) out.emit(')');
+    out.emit(' ');
+    out.emit(op);
+    out.emit(' ');
+    if (rightGroup) out.emit('(');
+    right.emit(d, out);
+    if (rightGroup) out.emit(')');
   }
 
   bool _leftGroup() =>
@@ -84,51 +84,51 @@ class _ClosureExpression extends _Expression {
   int closureUpvalueLine() => upvalueLine;
 
   @override
-  void print(_Decompiler outer, _Output out) {
+  void emit(_Decompiler outer, _Output out) {
     final d = _Decompiler(function, outer.declList, upvalueLine);
-    out.print('function');
+    out.emit('function');
     _printMain(out, d, true);
   }
 
   @override
   void printClosure(_Decompiler d, _Output out, _Target name) {
     final decompiler = _Decompiler(function, d.declList, upvalueLine);
-    out.print('function ');
+    out.emit('function ');
     if (function.numParams >= 1 &&
         decompiler.declList[0].name == 'self' &&
         name is _TableTarget) {
       name.printMethod(d, out);
       _printMain(out, decompiler, false);
     } else {
-      name.print(d, out);
+      name.emit(d, out);
       _printMain(out, decompiler, true);
     }
   }
 
   void _printMain(_Output out, _Decompiler d, bool includeFirst) {
-    out.print('(');
+    out.emit('(');
     final start = includeFirst ? 0 : 1;
     if (function.numParams > start) {
-      _VariableTarget(d.declList[start]).print(d, out);
+      _VariableTarget(d.declList[start]).emit(d, out);
       for (var i = start + 1; i < function.numParams; i++) {
-        out.print(', ');
-        _VariableTarget(d.declList[i]).print(d, out);
+        out.emit(', ');
+        _VariableTarget(d.declList[i]).emit(d, out);
       }
     }
     if ((function.vararg & 1) == 1) {
       if (function.numParams > start) {
-        out.print(', ...');
+        out.emit(', ...');
       } else {
-        out.print('...');
+        out.emit('...');
       }
     }
-    out.print(')');
+    out.emit(')');
     out.println();
     out.indent();
     d.decompile();
-    d.print(out);
+    d.emit(out);
     out.dedent();
-    out.print('end');
+    out.emit('end');
   }
 }
 
@@ -143,13 +143,13 @@ class _ConstantExpression extends _Expression {
   int get constantIndex => index;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    constant.print(d, out, false);
+  void emit(_Decompiler d, _Output out) {
+    constant.emit(d, out, false);
   }
 
   @override
   void printBraced(_Decompiler d, _Output out) {
-    constant.print(d, out, true);
+    constant.emit(d, out, true);
   }
 
   @override
@@ -281,16 +281,16 @@ abstract class _Expression {
         if (multiple) {
           expr.printMultiple(d, out);
         } else {
-          expr.print(d, out);
+          expr.emit(d, out);
         }
         break;
       } else {
-        expr.print(d, out);
-        out.print(',');
+        expr.emit(d, out);
+        out.emit(',');
         if (linebreak) {
           out.println();
         } else {
-          out.print(' ');
+          out.emit(' ');
         }
       }
       i++;
@@ -301,16 +301,16 @@ abstract class _Expression {
 
   _Expression(this.precedence);
 
-  void print(_Decompiler d, _Output out);
+  void emit(_Decompiler d, _Output out);
 
   /// Prints the expression in a context where it is surrounded by braces.
   void printBraced(_Decompiler d, _Output out) {
-    print(d, out);
+    emit(d, out);
   }
 
   /// Prints the expression in a context that accepts multiple values.
   void printMultiple(_Decompiler d, _Output out) {
-    print(d, out);
+    emit(d, out);
   }
 
   /// The index of the last-declared constant in this expression, or -1.
@@ -411,9 +411,9 @@ class _FunctionCall extends _Expression {
 
   @override
   void printMultiple(_Decompiler d, _Output out) {
-    if (!multiple) out.print('(');
-    print(d, out);
-    if (!multiple) out.print(')');
+    if (!multiple) out.emit('(');
+    emit(d, out);
+    if (!multiple) out.emit(')');
   }
 
   bool get _isMethodCall =>
@@ -432,35 +432,35 @@ class _FunctionCall extends _Expression {
   }
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     final args = <_Expression>[];
     if (_isMethodCall) {
       final obj = function.table;
       if (obj.isUngrouped) {
-        out.print('(');
-        obj.print(d, out);
-        out.print(')');
+        out.emit('(');
+        obj.emit(d, out);
+        out.emit(')');
       } else {
-        obj.print(d, out);
+        obj.emit(d, out);
       }
-      out.print(':');
-      out.print(function.field);
+      out.emit(':');
+      out.emit(function.field);
       for (var i = 1; i < arguments.length; i++) {
         args.add(arguments[i]);
       }
     } else {
       if (function.isUngrouped) {
-        out.print('(');
-        function.print(d, out);
-        out.print(')');
+        out.emit('(');
+        function.emit(d, out);
+        out.emit(')');
       } else {
-        function.print(d, out);
+        function.emit(d, out);
       }
       args.addAll(arguments);
     }
-    out.print('(');
+    out.emit('(');
     _Expression.printSequence(d, out, args, false, true);
-    out.print(')');
+    out.emit(')');
   }
 }
 
@@ -478,8 +478,8 @@ class _GlobalExpression extends _Expression {
   bool get isDotChain => true;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(name);
   }
 
   @override
@@ -498,8 +498,8 @@ class _LocalVariable extends _Expression {
   bool get isDotChain => true;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(decl.name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(decl.name);
   }
 
   @override
@@ -565,11 +565,11 @@ class _TableLiteral extends _Expression {
   }
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     _stableSortEntries();
     _listLength = 1;
     if (_entries.isEmpty) {
-      out.print('{}');
+      out.emit('{}');
     } else {
       var lineBreak =
           (_isList && _entries.length > 5) ||
@@ -583,7 +583,7 @@ class _TableLiteral extends _Expression {
           }
         }
       }
-      out.print('{');
+      out.emit('{');
       if (lineBreak) {
         out.println();
         out.indent();
@@ -591,11 +591,11 @@ class _TableLiteral extends _Expression {
       _printEntry(d, 0, out);
       if (!_entries[0].value.isMultiple) {
         for (var index = 1; index < _entries.length; index++) {
-          out.print(',');
+          out.emit(',');
           if (lineBreak) {
             out.println();
           } else {
-            out.print(' ');
+            out.emit(' ');
           }
           _printEntry(d, index, out);
           if (_entries[index].value.isMultiple) {
@@ -607,7 +607,7 @@ class _TableLiteral extends _Expression {
         out.println();
         out.dedent();
       }
-      out.print('}');
+      out.emit('}');
     }
   }
 
@@ -621,18 +621,18 @@ class _TableLiteral extends _Expression {
       if (multiple) {
         value.printMultiple(d, out);
       } else {
-        value.print(d, out);
+        value.emit(d, out);
       }
       _listLength++;
     } else if (_isObject && key.isIdentifier) {
-      out.print(key.asName());
-      out.print(' = ');
-      value.print(d, out);
+      out.emit(key.asName());
+      out.emit(' = ');
+      value.emit(d, out);
     } else {
-      out.print('[');
+      out.emit('[');
       key.printBraced(d, out);
-      out.print('] = ');
-      value.print(d, out);
+      out.emit('] = ');
+      value.emit(d, out);
     }
   }
 
@@ -671,26 +671,26 @@ class _TableReference extends _Expression {
   }
 
   @override
-  void print(_Decompiler d, _Output out) {
+  void emit(_Decompiler d, _Output out) {
     final isGlobal = table_.isEnvironmentTable(d) && index_.isIdentifier;
     if (!isGlobal) {
       if (table_.isUngrouped) {
-        out.print('(');
-        table_.print(d, out);
-        out.print(')');
+        out.emit('(');
+        table_.emit(d, out);
+        out.emit(')');
       } else {
-        table_.print(d, out);
+        table_.emit(d, out);
       }
     }
     if (index_.isIdentifier) {
       if (!isGlobal) {
-        out.print('.');
+        out.emit('.');
       }
-      out.print(index_.asName());
+      out.emit(index_.asName());
     } else {
-      out.print('[');
+      out.emit('[');
       index_.printBraced(d, out);
-      out.print(']');
+      out.emit(']');
     }
   }
 
@@ -724,12 +724,12 @@ class _UnaryExpression extends _Expression {
   int get constantIndex => expression.constantIndex;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(op);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(op);
     final group = precedence > expression.precedence;
-    if (group) out.print('(');
-    expression.print(d, out);
-    if (group) out.print(')');
+    if (group) out.emit('(');
+    expression.emit(d, out);
+    if (group) out.emit(')');
   }
 }
 
@@ -745,8 +745,8 @@ class _UpvalueExpression extends _Expression {
   bool get isDotChain => true;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(name);
   }
 
   @override
@@ -767,13 +767,13 @@ class _Vararg extends _Expression {
   int get constantIndex => -1;
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(multiple ? '...' : '(...)');
+  void emit(_Decompiler d, _Output out) {
+    out.emit(multiple ? '...' : '(...)');
   }
 
   @override
   void printMultiple(_Decompiler d, _Output out) {
-    out.print(multiple ? '...' : '(...)');
+    out.emit(multiple ? '...' : '(...)');
   }
 
   @override

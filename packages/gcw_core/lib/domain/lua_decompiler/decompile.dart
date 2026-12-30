@@ -47,7 +47,7 @@ String decompileLua(Uint8List bytecode) {
     final header = _BHeader(_ByteReader(bytecode));
     final decompiler = _Decompiler(header.main);
     decompiler.decompile();
-    decompiler.print(_Output(provider));
+    decompiler.emit(_Output(provider));
     return provider.buffer.toString();
   } on Object catch (error) {
     throw FormatException(error is StateError ? error.message : '$error');

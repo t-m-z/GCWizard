@@ -6,8 +6,8 @@ class _GlobalTarget extends _Target {
   _GlobalTarget(this.name);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(name);
   }
 
   @override
@@ -23,15 +23,15 @@ class _TableTarget extends _Target {
   _TableTarget(this.table, this.key);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    _TableReference(table, key).print(d, out);
+  void emit(_Decompiler d, _Output out) {
+    _TableReference(table, key).emit(d, out);
   }
 
   @override
   void printMethod(_Decompiler d, _Output out) {
-    table.print(d, out);
-    out.print(':');
-    out.print(key.asName());
+    table.emit(d, out);
+    out.emit(':');
+    out.emit(key.asName());
   }
 
   @override
@@ -46,7 +46,7 @@ class _TableTarget extends _Target {
 }
 
 abstract class _Target {
-  void print(_Decompiler d, _Output out);
+  void emit(_Decompiler d, _Output out);
 
   void printMethod(_Decompiler d, _Output out);
 
@@ -67,8 +67,8 @@ class _UpvalueTarget extends _Target {
   _UpvalueTarget(this.name);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(name);
   }
 
   @override
@@ -83,8 +83,8 @@ class _VariableTarget extends _Target {
   _VariableTarget(this.decl);
 
   @override
-  void print(_Decompiler d, _Output out) {
-    out.print(decl.name);
+  void emit(_Decompiler d, _Output out) {
+    out.emit(decl.name);
   }
 
   @override

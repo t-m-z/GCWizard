@@ -66,9 +66,9 @@ class _Decompiler {
     _processSequence(1, length);
   }
 
-  void print(_Output out) {
+  void emit(_Output out) {
     _handleInitialDeclares(out);
-    outer.print(this, out);
+    outer.emit(this, out);
   }
 
   void _handleInitialDeclares(_Output out) {
@@ -79,11 +79,11 @@ class _Decompiler {
       }
     }
     if (initdecls.isNotEmpty) {
-      out.print('local ');
-      out.print(initdecls[0].name);
+      out.emit('local ');
+      out.emit(initdecls[0].name);
       for (var i = 1; i < initdecls.length; i++) {
-        out.print(', ');
-        out.print(initdecls[i].name);
+        out.emit(', ');
+        out.emit(initdecls[i].name);
       }
       out.println();
     }
