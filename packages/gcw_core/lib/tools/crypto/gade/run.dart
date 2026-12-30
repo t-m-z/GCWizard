@@ -1,7 +1,12 @@
 /// Gade: Ziffern sortiert auf Buchstaben verteilt: das Tool.
 library;
 
+import 'dart:convert';
+
+import '../../../domain/formulas/formula_group.dart';
+import '../../../domain/formulas/formula_mask.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -20,6 +25,7 @@ final class GadeTool extends CalcTool<GadeModel> {
     input: values.text('input'),
     type: values.choice('type'),
     letterValues: values.flag('letter_values'),
+    formula: values.text('formula'),
   );
 
   @override
@@ -50,15 +56,26 @@ final class GadeTool extends CalcTool<GadeModel> {
       final odd = sorted.where((digit) => !isEven(digit));
       sorted = descending ? [...odd, ...even] : [...even, ...odd];
     }
+    final values = {
+      for (final (i, digit) in sorted.take(26).indexed)
+        String.fromCharCode(65 + i): int.parse(digit),
+    };
     return Ok(
       SectionsOutput([
+        if (model.formula.trim().isNotEmpty)
+          (
+            labelKey: 'gade.formula',
+            output: TextOutput(
+              FormulaMask(model.formula, values.keys).fill(values),
+            ),
+          ),
         (
           labelKey: 'result',
           output: TableOutput(
             const ['gade.letter', 'gade.digit'],
             [
-              for (final (i, digit) in sorted.take(26).indexed)
-                [String.fromCharCode(65 + i), digit],
+              for (final MapEntry(:key, :value) in values.entries)
+                [key, '$value'],
             ],
           ),
         ),
@@ -67,6 +84,29 @@ final class GadeTool extends CalcTool<GadeModel> {
       ]),
     );
   }
+
+  /// Die Buchstaben als Werte einer neuen Gruppe im Formelrechner.
+  @override
+  List<OpenToolAction> openActions(GadeModel model, ToolOutput output) => [
+    if (output case SectionsOutput(:final sections))
+      for (final section in sections)
+        if (section.output case TableOutput(:final rows))
+          OpenToolAction('formulasolver', {
+            'input': jsonEncode(
+              writeFormulaGroup((
+                name: 'Gade',
+                formulas: [
+                  if (model.formula.trim().isNotEmpty)
+                    (name: '', text: model.formula, padMinutes: true),
+                ],
+                values: [
+                  for (final [letter, digit] in rows)
+                    (name: letter, text: digit, range: false),
+                ],
+              )),
+            ),
+          }),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(GadeTool());

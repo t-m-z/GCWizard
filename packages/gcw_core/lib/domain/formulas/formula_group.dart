@@ -44,3 +44,27 @@ FormulaGroup? readFormulaGroup(Object? json) {
     ],
   );
 }
+
+/// Das Gegenstück zu [readFormulaGroup]. Die alte App findet Formeln und Werte
+/// nur über ihre Nummern.
+Map<String, Object?> writeFormulaGroup(FormulaGroup group) => {
+  'name': group.name,
+  'formulas': [
+    for (final (i, formula) in group.formulas.indexed)
+      {
+        'id': i + 1,
+        'formula': formula.text,
+        if (formula.name.isNotEmpty) 'name': formula.name,
+        if (!formula.padMinutes) 'dmmLeadZeros': false,
+      },
+  ],
+  'values': [
+    for (final (i, value) in group.values.indexed)
+      {
+        'id': i + 1,
+        'key': value.name,
+        'value': value.text,
+        if (value.range) 'type': 'interpolate',
+      },
+  ],
+};
