@@ -28,8 +28,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('951782400'), findsOneWidget);
 
-    await tester.tap(find.text('Decode'));
-    await tester.pumpAndSettle();
+    await chooseDirection(tester, 'Number → date');
     expect(field('date'), findsNothing);
     expect(find.text('951782400'), findsNothing);
     await enter(tester, 'timestamp', '1687033472');

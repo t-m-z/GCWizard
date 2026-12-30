@@ -10,6 +10,7 @@ const binaryDefinition = ToolDefinition(
   titleKey: 'tool.binary',
   category: 'numbers',
   codec: true,
+  codecLabels: CodecLabels.binary,
   body: FormBody([
     FieldSpec('input', 'binary.input', TextFieldKind(multiline: true)),
     FieldSpec(

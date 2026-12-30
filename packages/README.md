@@ -457,6 +457,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
   Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Beschriftung der Richtungen (Vorschlag von Claude):** Wo „Verschlüsseln/Entschlüsseln“ nicht passt, nennt die
+  Definition ein anderes Paar (`CodecLabels`), zum Beispiel „Erzeugen/Lesen“ beim QR-Code. In Links und auf dem Server
+  heißen die Richtungen weiter `encode` und `decode`.
 - **Unpassende Felder ausblenden (Vorschlag von Claude):** Ein Feld kann in der Definition eine Bedingung haben
   (`FieldSpec.when`), zum Beispiel die Masse in der Ballistik nur mit Luftwiderstand. Die App zeigt es sonst nicht und
   lässt es beim Rechnen und in Links weg; sein Wert bleibt im Formular (FW-6). `show_when_test.dart` prüft für jedes

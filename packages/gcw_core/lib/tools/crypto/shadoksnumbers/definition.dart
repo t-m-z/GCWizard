@@ -10,6 +10,7 @@ const shadoksnumbersDefinition = ToolDefinition(
   titleKey: 'tool.shadoksnumbers',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.signs,
   body: FormBody([
     FieldSpec('number', 'number_signs.number', TextFieldKind(), mode: 'encode'),
     FieldSpec('segments', 'display.signs', DisplayFieldKind(), mode: 'decode'),

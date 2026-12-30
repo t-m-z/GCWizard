@@ -10,6 +10,7 @@ const cistercianDefinition = ToolDefinition(
   titleKey: 'tool.cistercian',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.signs,
   body: FormBody([
     FieldSpec('input', 'cistercian.numbers', TextFieldKind(), mode: 'encode'),
     FieldSpec('segments', 'display.signs', DisplayFieldKind(), mode: 'decode'),

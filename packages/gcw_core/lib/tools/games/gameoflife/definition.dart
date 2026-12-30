@@ -10,6 +10,7 @@ const gameOfLifeDefinition = ToolDefinition(
   titleKey: 'tool.gameoflife',
   category: 'games',
   codec: true,
+  codecLabels: CodecLabels.simulate,
   body: FormBody([
     FieldSpec('input', 'gameoflife.input', TextFieldKind(), mode: 'encode'),
     FieldSpec(

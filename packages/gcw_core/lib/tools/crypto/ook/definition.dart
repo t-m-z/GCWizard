@@ -10,6 +10,7 @@ const ookDefinition = ToolDefinition(
   titleKey: 'tool.ook',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.program,
   body: FormBody([
     FieldSpec('input', 'program.input', TextFieldKind(multiline: true)),
     FieldSpec(

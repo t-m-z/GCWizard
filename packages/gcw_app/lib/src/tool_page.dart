@@ -39,6 +39,7 @@ import 'app_scope.dart';
 import 'fields/field_renderer.dart';
 import 'history.dart';
 import 'l10n.dart';
+import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_map.dart';
 import 'licenses_sheet.dart';
 import 'member_list.dart';
@@ -584,6 +585,8 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
         : _viewLoading
         ? _viewPlaceholder(locale)
         : customViewFor(_definition)?.build(context, _viewController());
+    final labels = _definition.codecLabels;
+    final cipher = labels == CodecLabels.cipher;
     final card = Card(
       child: Padding(
         padding: const EdgeInsets.all(GcwMetrics.space16),
@@ -594,23 +597,37 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
               children: [
                 // Encode/Decode kommt aus der Definition (T5), nicht aus dem Tool.
                 if (_definition.codec) ...[
-                  SegmentedButton<String>(
-                    key: const ValueKey('codec.mode'),
-                    segments: [
-                      ButtonSegment(
-                        value: 'encode',
-                        icon: const Icon(Icons.lock_outline),
-                        label: Text(tr(locale, 'codec.encode')),
-                      ),
-                      ButtonSegment(
-                        value: 'decode',
-                        icon: const Icon(Icons.lock_open),
-                        label: Text(tr(locale, 'codec.decode')),
-                      ),
-                    ],
-                    selected: {_form.mode},
-                    onSelectionChanged: (values) => _form.setMode(values.first),
-                  ),
+                  if (cipher)
+                    SegmentedButton<String>(
+                      key: const ValueKey('codec.mode'),
+                      segments: [
+                        ButtonSegment(
+                          value: 'encode',
+                          icon: const Icon(Icons.lock_outline),
+                          label: Text(tr(locale, labels.encodeKey)),
+                        ),
+                        ButtonSegment(
+                          value: 'decode',
+                          icon: const Icon(Icons.lock_open),
+                          label: Text(tr(locale, labels.decodeKey)),
+                        ),
+                      ],
+                      selected: {_form.mode},
+                      onSelectionChanged: (values) =>
+                          _form.setMode(values.first),
+                    )
+                  else
+                    GcwChoice<String>(
+                      key: const ValueKey('codec.mode'),
+                      label: tr(locale, 'codec.mode'),
+                      showLabel: false,
+                      options: [
+                        ('encode', tr(locale, labels.encodeKey)),
+                        ('decode', tr(locale, labels.decodeKey)),
+                      ],
+                      value: _form.mode,
+                      onChanged: _form.setMode,
+                    ),
                   const SizedBox(height: GcwMetrics.space12),
                 ],
                 for (final field in _form.visibleFields)

@@ -10,6 +10,7 @@ const atomicnumberstotextDefinition = ToolDefinition(
   titleKey: 'tool.atomicnumberstotext',
   category: 'science',
   codec: true,
+  codecLabels: CodecLabels.elements,
   groups: ['group.periodic_table'],
   body: FormBody([
     FieldSpec(

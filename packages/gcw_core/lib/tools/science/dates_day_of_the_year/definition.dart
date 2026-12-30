@@ -10,6 +10,7 @@ const datesDayOfTheYearDefinition = ToolDefinition(
   titleKey: 'tool.dates_day_of_the_year',
   category: 'science',
   codec: true,
+  codecLabels: CodecLabels.day,
   groups: ['group.dates'],
   body: FormBody([
     FieldSpec(

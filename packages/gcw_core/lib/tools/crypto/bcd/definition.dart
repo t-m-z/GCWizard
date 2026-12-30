@@ -35,6 +35,7 @@ const bcdDefinition = ToolDefinition(
   titleKey: 'tool.bcd',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.bits,
   body: FamilyBody(
     [
       Choice('original', 'member.bcd_original'),

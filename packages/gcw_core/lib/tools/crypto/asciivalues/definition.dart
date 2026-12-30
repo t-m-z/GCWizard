@@ -10,6 +10,7 @@ const asciiValuesDefinition = ToolDefinition(
   titleKey: 'tool.asciivalues',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.codes,
   body: FormBody([
     FieldSpec('input', 'asciivalues.input', TextFieldKind(multiline: true)),
     FieldSpec(

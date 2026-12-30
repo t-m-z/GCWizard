@@ -10,6 +10,7 @@ const hexadecimalDefinition = ToolDefinition(
   titleKey: 'tool.hexadecimal',
   category: 'numbers',
   codec: true,
+  codecLabels: CodecLabels.hex,
   body: FormBody([
     FieldSpec('input', 'hexadecimal.input', TextFieldKind(multiline: true)),
     FieldSpec(

@@ -10,6 +10,7 @@ const urwigoHashbreakerDefinition = ToolDefinition(
   titleKey: 'tool.urwigo_hashbreaker',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.hash,
   groups: ['group.wherigo'],
   body: FormBody([
     FieldSpec(

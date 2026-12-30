@@ -10,6 +10,7 @@ const romanNumbersDefinition = ToolDefinition(
   titleKey: 'tool.romannumbers',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.roman,
   body: FormBody([
     FieldSpec('input', 'romannumbers.input', TextFieldKind(multiline: true)),
   ]),

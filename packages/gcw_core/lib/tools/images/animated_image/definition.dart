@@ -10,6 +10,7 @@ const animatedImageDefinition = ToolDefinition(
   titleKey: 'tool.animated_image',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.split,
   opensTools: [
     'hex_dump',
     'hiddendata',

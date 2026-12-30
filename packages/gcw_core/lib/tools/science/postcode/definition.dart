@@ -10,6 +10,7 @@ const postcodeDefinition = ToolDefinition(
   titleKey: 'tool.postcode',
   category: 'science',
   codec: true,
+  codecLabels: CodecLabels.read,
   body: FormBody([
     FieldSpec('code', 'postcode.code', TextFieldKind(), mode: 'decode'),
     FieldSpec(

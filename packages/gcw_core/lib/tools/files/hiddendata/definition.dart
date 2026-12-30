@@ -10,6 +10,7 @@ const hiddendataDefinition = ToolDefinition(
   titleKey: 'tool.hiddendata',
   category: 'files',
   codec: true,
+  codecLabels: CodecLabels.hide,
   opensTools: [
     'hex_dump',
     'exif',

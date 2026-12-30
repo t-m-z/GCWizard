@@ -10,6 +10,7 @@ const urwigoTextdeobfuscationDefinition = ToolDefinition(
   titleKey: 'tool.urwigo_textdeobfuscation',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.obfuscate,
   groups: ['group.wherigo'],
   body: FormBody([
     FieldSpec(

@@ -17,6 +17,7 @@ const epochTimeDefinition = ToolDefinition(
   category: 'science',
   groups: ['group.dates'],
   codec: true,
+  codecLabels: CodecLabels.date,
   body: FamilyBody(
     [
       Choice(

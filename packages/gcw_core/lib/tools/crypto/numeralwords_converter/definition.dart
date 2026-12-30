@@ -10,6 +10,7 @@ const numeralWordsConverterDefinition = ToolDefinition(
   titleKey: 'tool.numeralwords_converter',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.words,
   body: FormBody([
     FieldSpec(
       'number',

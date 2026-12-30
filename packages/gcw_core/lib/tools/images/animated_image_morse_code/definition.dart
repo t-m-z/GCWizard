@@ -10,6 +10,7 @@ const animatedImageMorseCodeDefinition = ToolDefinition(
   titleKey: 'tool.animated_image_morse_code',
   category: 'images',
   codec: true,
+  codecLabels: CodecLabels.read,
   opensTools: [
     'hex_dump',
     'hiddendata',

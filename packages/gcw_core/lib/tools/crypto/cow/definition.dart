@@ -10,6 +10,7 @@ const cowDefinition = ToolDefinition(
   titleKey: 'tool.cow',
   category: 'crypto',
   codec: true,
+  codecLabels: CodecLabels.program,
   body: FormBody([
     FieldSpec('input', 'program.input', TextFieldKind(multiline: true)),
     FieldSpec(

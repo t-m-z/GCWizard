@@ -10,6 +10,7 @@ const lookAndSayTextDefinition = ToolDefinition(
   titleKey: 'tool.look_and_say',
   category: 'numbers',
   codec: true,
+  codecLabels: CodecLabels.steps,
   groups: ['group.numbers'],
   body: FormBody([
     FieldSpec('input', 'look_and_say.input', TextFieldKind(multiline: true)),
