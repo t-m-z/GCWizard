@@ -148,4 +148,24 @@ void main() {
     await tester.pumpAndSettle();
     expect(port.calls.single, startsWith('play '));
   });
+
+  testWidgets('DTMF und eine MIDI-Note lassen sich anhören', (tester) async {
+    for (final (id, values) in [
+      ('dtmf', {'input': '12', 'mode': 'encode'}),
+      ('midi', {'search': '60'}),
+    ]) {
+      final port = FakeSound();
+      await pumpTool(
+        tester,
+        id,
+        values: values,
+        services: inMemoryServices(sound: port),
+      );
+      await tester.ensureVisible(_key('play'));
+      await tester.tap(_key('play'));
+      await tester.pumpAndSettle();
+      expect(port.calls.single, endsWith('audio/wav'), reason: id);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 }

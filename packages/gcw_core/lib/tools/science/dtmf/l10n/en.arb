@@ -1,5 +1,7 @@
 {
   "tool.dtmf": "DTMF",
   "dtmf.input": "Keys or frequencies",
+  "dtmf.result": "Result",
+  "dtmf.sound": "Tones",
   "dtmf.keywords": "dual tone multi frequency telephone dialing"
 }

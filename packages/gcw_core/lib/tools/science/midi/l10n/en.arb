@@ -4,6 +4,7 @@
   "midi.search": "Search (* for all)",
   "midi.number": "Number",
   "midi.sound": "Sound",
+  "midi.note": "Note",
   "midi.property": "Property",
   "midi.value": "Value",
   "midi.color": "Color of the key",
