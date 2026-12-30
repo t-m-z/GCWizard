@@ -21,6 +21,7 @@ import '../services.dart' show FileSaver;
 import '../tokens.dart';
 import 'gcw_painter.dart';
 import 'gcw_table.dart';
+import 'gcw_zoom.dart';
 
 /// Ein Abschnitt: Label + Text **oder** Tabelle (Kopfzeile + Zeilen).
 final class GcwResultSection {
@@ -168,12 +169,20 @@ class GcwResult extends StatelessWidget {
                   ],
                 ),
               if (section.image case final image?)
-                _image(image, section.text ?? section.label)
+                _image(image, section.text ?? section.label, section.label)
               else if (section.scenes case final scenes?)
-                GcwPainterRow(
-                  scenes: scenes,
-                  large: section.largeScenes,
-                  description: section.text ?? section.label,
+                GcwZoomable(
+                  locale: locale,
+                  title: section.label,
+                  full: (_) => GcwPainterSheet(
+                    scenes: scenes,
+                    description: section.text ?? section.label,
+                  ),
+                  child: GcwPainterRow(
+                    scenes: scenes,
+                    large: section.largeScenes,
+                    description: section.text ?? section.label,
+                  ),
                 )
               else if (section.text case final text?) ...[
                 if (text.isNotEmpty) _text(context, text),
@@ -199,7 +208,7 @@ class GcwResult extends StatelessWidget {
 
   /// Bild mit Beschreibung. Pixelgrafiken bleiben scharf (`none`); kann das
   /// Bild nicht dekodiert werden, steht die Beschreibung da (kein Absturz).
-  Widget _image(Uint8List bytes, String description) => Column(
+  Widget _image(Uint8List bytes, String description, String title) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       ConstrainedBox(
@@ -211,6 +220,18 @@ class GcwResult extends StatelessWidget {
           filterQuality: FilterQuality.none,
           gaplessPlayback: true,
           semanticLabel: description,
+          // Nur ein lesbares Bild lässt sich öffnen (sonst errorBuilder).
+          frameBuilder: (_, child, _, _) => GcwZoomable(
+            locale: locale,
+            title: title,
+            full: (_) => Image.memory(
+              bytes,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.none,
+              semanticLabel: description,
+            ),
+            child: child,
+          ),
           errorBuilder: (_, _, _) => Text(description),
         ),
       ),

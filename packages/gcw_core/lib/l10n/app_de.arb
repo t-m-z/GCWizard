@@ -2531,6 +2531,8 @@
   "sound.failed": "Dieses Gerät kann den Ton nicht abspielen.",
   "keypad.space": "Leerzeichen",
   "keypad.delete": "Zeichen löschen",
+  "zoom.open": "Groß anzeigen",
+  "zoom.reset": "Einpassen",
   "map.open": "In Karte öffnen",
   "map.close": "Karte schließen",
   "map.keep": "In eigene Karte",
