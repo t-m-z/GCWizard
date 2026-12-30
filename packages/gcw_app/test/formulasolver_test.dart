@@ -199,4 +199,17 @@ void main() {
     await _tap(tester, find.byKey(const ValueKey('tools.formulasolver')));
     expect(find.byKey(const ValueKey('view.formulasolver')), findsOneWidget);
   });
+
+  testWidgets('Werte aus Gade übernehmen und speichern', (tester) async {
+    final services = await pumpApp(tester);
+    await visit(tester, '/tool/gade?input=0508630');
+    await run(tester);
+    await _tap(tester, find.byKey(const ValueKey('open_tool.formulasolver')));
+    expect(find.text('Gade'), findsOneWidget);
+    await _tap(tester, _k('save'));
+    expect(_k('unsaved'), findsNothing);
+    final [group] = (await _saved(services.storage))
+        .cast<Map<String, Object?>>();
+    expect((group['values'] as List).length, 12);
+  });
 }

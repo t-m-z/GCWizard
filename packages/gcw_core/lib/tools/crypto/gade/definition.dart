@@ -28,6 +28,8 @@ const gadeDefinition = ToolDefinition(
       FlagFieldKind(),
       defaultValue: true,
     ),
+    FieldSpec('formula', 'gade.formula', TextFieldKind(), defaultValue: ''),
   ]),
+  opensTools: ['formulasolver'],
   keywords: ['gade.keywords'],
 );

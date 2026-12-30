@@ -1,6 +1,10 @@
 // Navajo, Schiffe versenken, Major-System, Punycode, Gade, GC-Code,
 // Eingeschlossene Flächen und Pokémon-Code. Die meisten Werte stammen aus den
 // Tests der alten App.
+import 'dart:convert';
+
+import 'package:gcw_core/all_tools.dart';
+import 'package:gcw_core/domain/formulas/formula_group.dart';
 import 'package:gcw_core/domain/navajo/navajo.dart';
 import 'package:gcw_core/domain/navajo/navajo_dictionary.dart';
 import 'package:gcw_core/gcw_core.dart';
@@ -282,6 +286,30 @@ void main() {
       expect(result.last, '${'1' * 40}023456789');
     },
   );
+
+  test('Gade: Formel und Übergabe an den Formelrechner', () async {
+    const values = {
+      'input': '05086 30',
+      'type': 'gade',
+      'formula': 'N 52° [A+D].[de*F]',
+    };
+    // 0 0 0 3 5 6 8 1 2 4 7 9 für A bis L
+    expect((await _run('gade', values)).first, 'N 52° 3.210');
+    final entry = toolEntries.firstWhere((entry) => entry.id == 'gade');
+    final [action] = entry.openActionsFor(
+      values,
+      await runOk('gade', values),
+      catalogs: catalogs,
+    );
+    expect(action.toolId, 'formulasolver');
+    final group = readFormulaGroup(jsonDecode('${action.values['input']}'))!;
+    expect(group.formulas.single.text, values['formula']);
+    expect(group.values, hasLength(12));
+    expect(group.values.last, (name: 'L', text: '9', range: false));
+    expect(writeFormulaGroup(group), jsonDecode('${action.values['input']}'));
+    final solved = await runOk('formulasolver', action.values);
+    expect(solved.copy, contains('N 52° 3.210'));
+  });
 
   test('Pokémon-Code: alle Gruppen aus drei Buchstaben', () async {
     const letters = 'abcdefghijklmnopqrstuvwxyz';

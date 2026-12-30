@@ -3521,6 +3521,7 @@
   "gade.type_lowe": "Lowe",
   "gade.type_ewol": "Ewol",
   "gade.letter_values": "Buchstaben als Zahlen (A = 1)",
+  "gade.formula": "Formel mit den Werten",
   "gade.letter": "Buchstabe",
   "gade.digit": "Ziffer",
   "gade.parsed": "Ausgewertete Eingabe",
