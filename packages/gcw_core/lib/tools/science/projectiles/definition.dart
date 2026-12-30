@@ -25,6 +25,7 @@ const projectilesDefinition = ToolDefinition(
       'projectiles.mass',
       DecimalFieldKind(),
       defaultValue: 8.0,
+      when: ShowWhen('calculate', {'energy', 'velocity'}),
     ),
     FieldSpec(
       'mass_unit',
@@ -37,6 +38,7 @@ const projectilesDefinition = ToolDefinition(
       'projectiles.velocity',
       DecimalFieldKind(),
       defaultValue: 350.0,
+      when: ShowWhen('calculate', {'energy', 'mass'}),
     ),
     FieldSpec(
       'velocity_unit',
@@ -49,6 +51,7 @@ const projectilesDefinition = ToolDefinition(
       'projectiles.energy',
       DecimalFieldKind(),
       defaultValue: 500.0,
+      when: ShowWhen('calculate', {'mass', 'velocity'}),
     ),
     FieldSpec(
       'energy_unit',

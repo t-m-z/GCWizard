@@ -230,7 +230,9 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
   },
   'default': ?field.defaultValue,
   if (field.mode case final mode? when field.kind is! DateTimeFieldKind)
-    'description': 'Only with mode $mode.',
+    'description': 'Only with mode $mode.'
+  else if (field.when case ShowWhen(field: final id, :final values))
+    'description': 'Only used when $id is ${values.join(' or ')}.',
 };
 
 Map<String, Object?> _enum(List<String> values) => {

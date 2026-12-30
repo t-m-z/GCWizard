@@ -31,6 +31,7 @@ const numeralBasesDefinition = ToolDefinition(
       'numeralbases.to',
       IntegerFieldKind(min: -62, max: 62),
       defaultValue: 10,
+      when: ShowWhen('output', {'single'}),
     ),
   ]),
   keywords: ['numeralbases.keywords'],

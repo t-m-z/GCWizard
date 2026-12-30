@@ -118,8 +118,16 @@ final class ToolForm extends ChangeNotifier {
   /// Die Felder, die zu sehen sind: ohne das Ellipsoid, solange überall WGS84
   /// gilt.
   Iterable<FieldSpec> get visibleFields => activeFields.where(
-    (field) => field.kind is! EllipsoidFieldKind || _showsEllipsoid,
+    (field) =>
+        _applies(field) &&
+        (field.kind is! EllipsoidFieldKind || _showsEllipsoid),
   );
+
+  /// Passt die Auswahl zur Bedingung des Feldes?
+  bool _applies(FieldSpec field) => switch (field.when) {
+    null => true,
+    ShowWhen(field: final id, :final values) => values.contains(_picked[id]),
+  };
 
   /// Womit das Tool rechnet; WGS84, wenn es kein Ellipsoid kennt.
   Ellipsoid get ellipsoid {
@@ -349,14 +357,19 @@ final class ToolForm extends ChangeNotifier {
   /// Rohwerte für `ToolEntry.runValues`. Nur Schlüssel, die das Tool annimmt
   /// (TOOL-041); leere Zahlenfelder fehlen, damit Startwert oder
   /// `error_field_missing` greift – nie eine still erfundene `0`.
-  Map<String, Object?> values() {
+  ///
+  /// Felder, deren Bedingung nicht passt, fehlen: Ein halber Wert in einem
+  /// Feld, das niemand sieht, soll keinen Fehler auslösen.
+  Map<String, Object?> values() => _values(activeFields.where(_applies));
+
+  Map<String, Object?> _values(Iterable<FieldSpec> fields) {
     final accepted = definition.acceptedKeys;
     return {
       if (accepted.contains(memberKey) && member != null) memberKey: member,
       if (accepted.contains(modeKey)) modeKey: mode,
       for (final field in definition.body.fields)
         if (field.kind is CoordinateFieldKind) ..._formatValues(field),
-      for (final field in activeFields)
+      for (final field in fields)
         if (_raw(field) case final value?) field.id: value,
     };
   }
@@ -372,8 +385,10 @@ final class ToolForm extends ChangeNotifier {
   /// Stand für Tabs und Verlauf (STATE-003). Wie [values], nur stehen bei
   /// Dateien die **Verweise** (`AssetRef`) statt der Bytes: Nichts davon
   /// enthält den Dateiinhalt (NAV-029, NAV-035).
+  ///
+  /// Auch ausgeblendete Felder stehen darin; sie behalten ihren Wert (FW-6).
   Map<String, Object?> snapshot() {
-    final out = values();
+    final out = _values(activeFields);
     for (final field in definition.body.fields) {
       if (field.kind is! FileFieldKind) continue;
       final ref = fileRef(field.id);

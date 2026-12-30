@@ -27,6 +27,7 @@ const alphabetValuesDefinition = ToolDefinition(
       'alphabet_values.custom',
       TextFieldKind(multiline: true),
       defaultValue: '',
+      when: ShowWhen('alphabet', {'custom'}),
     ),
     FieldSpec(
       'offset',

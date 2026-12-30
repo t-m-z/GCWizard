@@ -27,6 +27,7 @@ const chaoDefinition = ToolDefinition(
       'chao.cipher_alphabet_custom',
       TextFieldKind(),
       defaultValue: '',
+      when: ShowWhen('cipher_alphabet', {'custom'}),
     ),
     FieldSpec(
       'plain_alphabet',
@@ -43,6 +44,7 @@ const chaoDefinition = ToolDefinition(
       'chao.plain_alphabet_custom',
       TextFieldKind(),
       defaultValue: '',
+      when: ShowWhen('plain_alphabet', {'custom'}),
     ),
   ]),
   keywords: ['chao.keywords'],

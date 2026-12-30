@@ -35,6 +35,7 @@ const scrabbleDefinition = ToolDefinition(
         Choice('groups', 'scrabble.calculation_groups'),
       ]),
       defaultValue: 'text',
+      when: ShowWhen('sums', {true}),
     ),
     FieldSpec(
       'break_at_blank',

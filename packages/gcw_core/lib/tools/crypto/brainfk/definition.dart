@@ -60,6 +60,7 @@ const brainfkDefinition = ToolDefinition(
       'brainfk.custom',
       TextFieldKind(multiline: true),
       defaultValue: '',
+      when: ShowWhen('variant', {'custom'}),
     ),
     FieldSpec(
       'program_input',

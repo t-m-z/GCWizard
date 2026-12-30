@@ -27,6 +27,7 @@ const binary2imageDefinition = ToolDefinition(
       'binary2image.count',
       IntegerFieldKind(min: 1, max: 10000),
       defaultValue: 10,
+      when: ShowWhen('layout', {'rows', 'columns'}),
     ),
     FieldSpec(
       'invert',

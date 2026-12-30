@@ -26,6 +26,7 @@ const randomizerTextDefinition = ToolDefinition(
       'randomizer_text.remove_spaces',
       FlagFieldKind(),
       defaultValue: true,
+      when: ShowWhen('scope', {'characters'}),
     ),
     seedField,
   ]),

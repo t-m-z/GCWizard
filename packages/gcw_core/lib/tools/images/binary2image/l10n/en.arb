@@ -7,7 +7,7 @@
   "binary2image.layout_square": "Square",
   "binary2image.layout_rows": "Number of rows",
   "binary2image.layout_columns": "Number of columns",
-  "binary2image.count": "Rows or columns, if chosen",
+  "binary2image.count": "Rows or columns",
   "binary2image.invert": "Swap black and white",
   "binary2image.image": "Image",
   "binary2image.code": "Code in the image",

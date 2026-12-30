@@ -17,34 +17,61 @@ void main() {
     for (final entry in toolEntries) {
       testWidgets(entry.id, (tester) async {
         final body = entry.definition.body;
-        await pumpTool(
-          tester,
-          entry.id,
-          // Familien: gleich das erste Mitglied öffnen, damit Felder sichtbar sind.
-          values: {
-            if (body is FamilyBody) memberKey: body.members.first.id,
-            // Nur zu sehen, wenn nicht mit WGS84 gerechnet wird.
-            if (body.fields.contains(ellipsoidField))
-              ellipsoidField.id: 'Bessel 1841',
-            // Zeigt Felder erst, wenn das Skript sie benutzt; dieses braucht alle.
-            if (entry.id == 'gcwizard_script')
-              'script': 'INPUT A\nOPENFILE\nPRINT GETLAT(), DATE(), RND(1)',
-          },
-        );
-        expect(tester.takeException(), isNull);
-        // Felder nur der anderen Richtung sind nicht zu sehen.
-        for (final field in body.fields.where((f) => f.activeIn('encode'))) {
-          final key = 'field:${field.id}';
-          expect(
-            find.byWidgetPredicate(
-              (w) =>
-                  w.key is ValueKey<String> &&
-                  (w.key! as ValueKey<String>).value.startsWith(key),
-            ),
-            findsWidgets,
-            reason: '${entry.id}: ${field.id}',
+        final seen = <FieldSpec>{};
+        // Mit den Startwerten und einmal mit jeder Auswahl, die Felder zeigt.
+        for (final choice in [
+          const <String, Object>{},
+          for (final field in body.fields)
+            if (field.when case ShowWhen(field: final id, :final values))
+              {id: values.first},
+        ]) {
+          final fields = body.fields.where((f) => f.activeIn('encode'));
+          if (choice.isNotEmpty && seen.containsAll(fields)) break;
+          await tester.pumpWidget(const SizedBox());
+          await pumpTool(
+            tester,
+            entry.id,
+            // Familien: gleich das erste Mitglied öffnen, damit Felder sichtbar sind.
+            values: {
+              if (body is FamilyBody) memberKey: body.members.first.id,
+              // Nur zu sehen, wenn nicht mit WGS84 gerechnet wird.
+              if (body.fields.contains(ellipsoidField))
+                ellipsoidField.id: 'Bessel 1841',
+              // Zeigt Felder erst, wenn das Skript sie benutzt; dieses braucht alle.
+              if (entry.id == 'gcwizard_script')
+                'script': 'INPUT A\nOPENFILE\nPRINT GETLAT(), DATE(), RND(1)',
+              ...choice,
+            },
           );
+          expect(tester.takeException(), isNull);
+          // Felder nur der anderen Richtung sind nicht zu sehen.
+          for (final field in fields) {
+            final shown = switch (field.when) {
+              null => true,
+              ShowWhen(field: final id, :final values) => values.contains(
+                choice[id] ??
+                    body.fields.firstWhere((f) => f.id == id).defaultValue,
+              ),
+            };
+            if (shown) seen.add(field);
+            final key = 'field:${field.id}';
+            expect(
+              find.byWidgetPredicate(
+                (w) => switch (w.key) {
+                  ValueKey(:final String value) =>
+                    value == key || value.startsWith('$key.'),
+                  _ => false,
+                },
+              ),
+              shown ? findsWidgets : findsNothing,
+              reason: '${entry.id}: ${field.id} bei $choice',
+            );
+          }
         }
+        expect(
+          seen,
+          containsAll(body.fields.where((f) => f.activeIn('encode'))),
+        );
       });
     }
   });
