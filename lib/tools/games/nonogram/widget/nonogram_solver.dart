@@ -467,7 +467,7 @@ class _NonogramSolverState extends State<NonogramSolver> {
               for (var i = 0; i < puzzle.columnCount; i++) {
                 var _encryptList = textToIntList(puzzle.getColumnController(i).text, allowNegativeValues: true);
                 var dataBackup = _encryptList.sublist(0);
-                var data = Puzzle.cleanHints(_encryptList, puzzle.board.width);
+                var data = Puzzle.cleanHints(_encryptList, puzzle.board.height);
                 if (!listEquals(data, dataBackup)) {
                   showSnackBar(i18n(context, 'nonogramsolver_hinterror'), context);
                 } else {

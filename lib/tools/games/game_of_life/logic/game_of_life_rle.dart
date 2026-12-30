@@ -29,6 +29,8 @@ GameOfLifeData? importRLE(GCWFile file) {
             board.currentBoard[currentLine][currentPos + i] = true;
           }
         }
+        currentPos += count;
+        break;
       case 'b':
         currentPos += count;
         break;

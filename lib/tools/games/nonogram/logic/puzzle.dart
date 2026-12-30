@@ -132,7 +132,7 @@ class Puzzle {
   bool get isSolved {
     if (!isFinished) return false;
     var ok = true;
-    rows.forEachIndexed((i, column) => ok = _isOk(column, rowHints[i]));
+    rows.forEachIndexed((i, row) => ok = ok && _isOk(row, rowHints[i]));
     if (!ok) return false;
     columns.forEachIndexed((i, column) => ok = ok && _isOk(column, columnHints[i]));
 

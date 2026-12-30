@@ -61,6 +61,23 @@ void main() {
     }
   });
 
+  group("Nonogram.isSolved:",() {
+    List<Map<String,Object?>> _inputsToExpected = [
+      {'content': [1, 1, -1, -1, -1, 1], 'expectedOutput': true},
+      // the columns fit, but the hints of the first row are violated
+      {'content': [1, -1, 1, -1, 1, -1], 'rows': [[2], [1]], 'columns': [[1], [1], [1]], 'expectedOutput': false},
+    ];
+
+    for (var elem in _inputsToExpected) {
+      test('content: ${elem['content']}',() {
+        var rows = elem['rows'] as List<List<int>>? ?? [[2], [1]];
+        var columns = elem['columns'] as List<List<int>>? ?? [[1], [1], [1]];
+        var puzzle = Puzzle(rows, columns, content: elem['content'] as List<int>);
+        expect(puzzle.isSolved, elem['expectedOutput']);
+      });
+    }
+  });
+
   group("Nonogram.solveJson:",() {
     List<Map<String, Object?>> _inputsToExpected = [
       {'input' : 'ambiguous.json',
