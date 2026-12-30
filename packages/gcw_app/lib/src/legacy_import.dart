@@ -19,6 +19,8 @@ import 'legacy_saved_inputs.dart';
 import 'prefs_key_value_store.dart';
 import 'retention_settings.dart';
 import 'services.dart';
+import 'start_settings.dart';
+import 'tool_sort.dart';
 
 enum LegacyUse {
   /// Wird übernommen.
@@ -53,6 +55,10 @@ const legacyKeys = <String, LegacyUse>{
   'coord_default_ellipsoid_invf': LegacyUse.taken,
   'coord_default_ellipsoid_name': LegacyUse.taken,
   'coord_default_ellipsoid_type': LegacyUse.taken,
+  'tabs_default_tab': LegacyUse.taken,
+  'tabs_last_viewed_tab': LegacyUse.taken,
+  'tabs_use_default_tab': LegacyUse.taken,
+  'tool_count_sort': LegacyUse.taken,
   'tool_ean_open_gtin_api_key': LegacyUse.later,
   'alphabetvalues_default_alphabet': LegacyUse.dropped,
   'app_count_opened': LegacyUse.dropped,
@@ -69,10 +75,6 @@ const legacyKeys = <String, LegacyUse>{
   'mayacalendar_correlation': LegacyUse.dropped,
   'symboltables_countcolumns_portrait': LegacyUse.dropped,
   'symboltables_countcolumns_landscape': LegacyUse.dropped,
-  'tabs_default_tab': LegacyUse.dropped,
-  'tabs_last_viewed_tab': LegacyUse.dropped,
-  'tabs_use_default_tab': LegacyUse.dropped,
-  'tool_count_sort': LegacyUse.dropped,
   'toollist_show_descriptions': LegacyUse.dropped,
   'toollist_show_examples': LegacyUse.dropped,
   'wherigoanalyzer_expertmode': LegacyUse.dropped,
@@ -208,10 +210,22 @@ Future<void> _importSettings(
       _ => null,
     },
     'coord.ellipsoid': _ellipsoid(old),
+    // Fest oder zuletzt gezeigt (ui:ST-170, ui:ST-171).
+    'start.page': switch (old['tabs_use_default_tab']) {
+      true => _page(old['tabs_default_tab'])?.name,
+      false => StartAt.last.name,
+      _ => null,
+    },
+    'toollist.sort': switch (old['tool_count_sort']) {
+      true => ToolSort.frequent.name,
+      _ => null, // A–Z ist die Vorgabe
+    },
   };
   final values = {
     for (final MapEntry(:key, :value) in settings.entries)
       'v1/settings/$key': value,
+    // Damit „zuletzt besucht“ beim ersten Start schon stimmt (ui:ST-172).
+    StartSettings.lastKey: _page(old['tabs_last_viewed_tab'])?.name,
     RetentionSettings.clipboardDaysKey:
         switch (old['clipboard_keep_entries_in_days']) {
           final int days when days > 0 => '$days',
@@ -230,6 +244,13 @@ Future<void> _importSettings(
     await storage.writeString(key, value);
   }
 }
+
+/// Die drei Listen der alten App: Kategorien, alle Tools und Favoriten.
+StartAt? _page(Object? tab) => switch (tab) {
+  0 || 1 => StartAt.tools,
+  2 => StartAt.favorites,
+  _ => null,
+};
 
 /// Eigene Werte in der heutigen Schreibweise. 0 stand für den Wert von WGS84,
 /// und WGS84 war auch die Vorgabe.

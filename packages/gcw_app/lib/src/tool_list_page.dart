@@ -12,12 +12,10 @@ import 'package:material_ui/material_ui.dart';
 import 'app_scope.dart';
 import 'l10n.dart';
 import 'tokens.dart';
+import 'tool_sort.dart';
 import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_grouped_list.dart';
-
-/// Sortierung der Toolliste (ui:APP-90).
-enum ToolSort { alphabetical, frequent, recent }
 
 /// Ab so vielen Einträgen erscheinen Suche und Sortierung (ui:APP-92).
 const _controlsMinItems = 13;
@@ -80,6 +78,13 @@ class ToolListPage extends StatefulWidget {
 class _ToolListPageState extends State<ToolListPage> {
   final TextEditingController _search = TextEditingController();
   late ToolSort _sort = widget.sort;
+
+  /// Die Einstellung kann erst nach der Seite geladen sein.
+  @override
+  void didUpdateWidget(ToolListPage old) {
+    super.didUpdateWidget(old);
+    if (widget.sort != old.sort) _sort = widget.sort;
+  }
 
   @override
   void dispose() {
@@ -180,12 +185,8 @@ class _ToolListPageState extends State<ToolListPage> {
                       GcwChoice<ToolSort>(
                         label: tr(locale, 'sort'),
                         options: [
-                          (
-                            ToolSort.alphabetical,
-                            tr(locale, 'sort_alphabetical'),
-                          ),
-                          (ToolSort.frequent, tr(locale, 'sort_frequent')),
-                          (ToolSort.recent, tr(locale, 'sort_recent')),
+                          for (final sort in ToolSort.values)
+                            (sort, tr(locale, sort.labelKey)),
                         ],
                         value: _sort,
                         onChanged: (sort) => setState(() => _sort = sort),

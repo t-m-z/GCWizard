@@ -10,6 +10,7 @@ import 'package:gcw_app/src/legacy_decoders.dart';
 import 'package:gcw_app/src/legacy_import.dart';
 import 'package:gcw_app/src/prefs_key_value_store.dart';
 import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/src/start_settings.dart';
 import 'package:gcw_app/src/tool_data.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
@@ -94,6 +95,10 @@ Map<String, Object> _old() => {
   'language_code': 'de',
   'theme_color': 'ThemeType.LIGHT',
   'theme_font_size': 20.0,
+  'tabs_use_default_tab': false,
+  'tabs_default_tab': 0,
+  'tabs_last_viewed_tab': 2,
+  'tool_count_sort': true,
 };
 
 String _decoder(String type, [Map<String, Object> options = const {}]) =>
@@ -220,6 +225,30 @@ void main() {
     expect(await setting('locale'), 'de');
     expect(await setting('theme'), 'light');
     expect(await setting('font.level'), 'large');
+    expect(await setting('start.page'), 'last');
+    expect(await services.storage.readString('v1/meta/last_page'), 'favorites');
+    expect(await setting('toollist.sort'), 'frequent');
+  });
+
+  test('Startseite: feste Liste; ohne Angabe bleibt die Vorgabe', () async {
+    Future<StartAt> imported(Map<String, Object> old) async {
+      final services = _services();
+      await importLegacyData(services, old, replace: true);
+      return (await StartSettings.load(services.storage)).page;
+    }
+
+    for (final (tab, page) in [
+      (0, StartAt.tools),
+      (1, StartAt.tools),
+      (2, StartAt.favorites),
+      (7, StartAt.home),
+    ]) {
+      expect(
+        await imported({'tabs_use_default_tab': true, 'tabs_default_tab': tab}),
+        page,
+      );
+    }
+    expect(await imported({'tool_count_sort': false}), StartAt.home);
   });
 
   test('Ellipsoid: bekannter Name, WGS84 und Unbrauchbares', () async {

@@ -13,6 +13,7 @@ import 'tokens.dart';
 
 import 'app_scope.dart';
 import 'l10n.dart';
+import 'tool_sort.dart';
 import 'tool_tile.dart';
 
 /// Tools-Wurzel (ui:APP-77–79): „Alle Tools“ und die Kategorien.
@@ -23,10 +24,14 @@ class ToolsPage extends StatelessWidget {
     required this.onAll,
     required this.onCategory,
     required this.onOpen,
+    this.sort = ToolSort.alphabetical,
   });
 
   final List<ToolDefinition> tools;
   final VoidCallback onAll;
+
+  /// Womit „Alle Tools“ öffnet; „(A–Z)“ steht nur dabei, wenn es stimmt.
+  final ToolSort sort;
   final void Function(MainCategory category) onCategory;
   final void Function(ToolDefinition tool) onOpen;
 
@@ -42,7 +47,10 @@ class ToolsPage extends StatelessWidget {
             key: const ValueKey('tools.all'),
             leading: const CircleAvatar(child: Icon(Icons.list)),
             title: Text(
-              tr(locale, 'tools_all_az'),
+              tr(
+                locale,
+                sort == ToolSort.alphabetical ? 'tools_all_az' : 'tools_all',
+              ),
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             subtitle: Text(toolCount(locale, tools.length)),
@@ -126,7 +134,7 @@ class CategoryTile extends StatelessWidget {
   );
 }
 
-/// Favoriten nach Titel; ein Mitglied einer Familie steht für sich (STATE-031).
+/// Favoriten in der Sortierung der Einstellungen; ein Mitglied einer Familie steht für sich (STATE-031).
 class FavoritesPage extends StatelessWidget {
   const FavoritesPage({
     super.key,
@@ -134,20 +142,34 @@ class FavoritesPage extends StatelessWidget {
     required this.favoriteIds,
     required this.onOpen,
     this.infoOf = noTileInfo,
+    this.sort = ToolSort.alphabetical,
+    this.usageCounts = const {},
+    this.lastUsed = const {},
   });
 
   final List<ToolDefinition> tools;
   final List<String> favoriteIds;
   final OpenTarget onOpen;
   final ToolTileInfoOf infoOf;
+  final ToolSort sort;
+
+  /// Je ID aus `stateIdOf`, für die Sortierung.
+  final Map<String, int> usageCounts;
+  final Map<String, DateTime> lastUsed;
 
   @override
   Widget build(BuildContext context) {
     final locale = AppScope.of(context).locale;
     // Favoriten sind eine Menge ohne eigene Reihenfolge (ui:ST-121, D17):
-    // angezeigt wird alphabetisch nach Titel. Unbekannte IDs (Tool entfernt)
+    // angezeigt wird, wie in den Einstellungen gewählt (ui:ST-87). Unbekannte IDs (Tool entfernt)
     // werden übersprungen, nicht gelöscht.
-    final favorites = targetsByTitle(locale, targetsOf(tools, favoriteIds));
+    final favorites = sortTargets(
+      locale,
+      targetsOf(tools, favoriteIds),
+      sort,
+      usageCounts: usageCounts,
+      lastUsed: lastUsed,
+    );
     if (favorites.isEmpty) {
       return _Empty(
         text: tr(locale, 'favorites_empty'),

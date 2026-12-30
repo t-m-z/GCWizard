@@ -57,6 +57,9 @@ void main() {
       await tester.ensureVisible(field);
       await tester.tap(field);
       await tester.pumpAndSettle();
+      // Das Menü ist länger als der Schirm.
+      await tester.ensureVisible(find.text(label).last);
+      await tester.pumpAndSettle();
       await tester.tap(find.text(label).last);
       await tester.pumpAndSettle();
     }

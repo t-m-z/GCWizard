@@ -150,15 +150,18 @@ Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die
 Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung laden“, Datei `.gcw`).
 Alte Schlüssel bleiben stehen, bis jemand „Alle Daten löschen“ wählt. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
-- **Übernommen (19 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
-  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Ellipsoid (4 Schlüssel), Sprache, Hell/Dunkel, Schriftgröße. Eigene Alphabete, Formeln
+- **Übernommen (23 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
+  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Ellipsoid (4 Schlüssel), Sprache, Hell/Dunkel, Schriftgröße, Startseite (3 Schlüssel) und
+  „Häufig genutzte oben“ als „Sortierung der Tools und Favoriten“ (ui:ST-169 bis ST-172). Eigene Alphabete, Formeln
   der variablen Koordinate und Listen der Zufallsgeneratoren werden gespeicherte Eingaben ihrer Tools.
 - **Noch ohne Platz (1):** der OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
   sie sich später noch holen. Wer die alten Daten dann schon übernommen hat, lädt dafür eine Sicherung.
-- **Verworfen (22):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
+- **Verworfen (18):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
 
 Grenzen: Mehrere alte Karten werden zu einer. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im
 Multi-Decoder entfallen die Formate DEC, DMM und DMS. Die Willkommensseite erscheint nach dem Update neu.
+Die alte App begann von sich aus mit der zuletzt gezeigten Liste. Wer das nie geändert hat, beginnt darum auch jetzt mit
+„Tools“ oder „Favoriten“ und nicht mit der neuen Startseite (ui:ST-170).
 
 ## Sicherung und „Alle Daten löschen“
 

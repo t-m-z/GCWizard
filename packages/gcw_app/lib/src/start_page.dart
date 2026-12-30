@@ -16,6 +16,7 @@ import 'home_layout.dart';
 import 'l10n.dart';
 import 'profile.dart';
 import 'tokens.dart';
+import 'tool_sort.dart';
 import 'tool_tile.dart';
 
 /// „Beliebte Einstiege“ (ui:APP-43). Eine ID ohne Tool wird ausgelassen.
@@ -67,6 +68,7 @@ class StartPage extends StatelessWidget {
     required this.infoOf,
     required this.lastUsed,
     required this.usageCounts,
+    this.sort = ToolSort.alphabetical,
     required this.favoriteIds,
   });
 
@@ -91,6 +93,9 @@ class StartPage extends StatelessWidget {
   final ToolTileInfoOf infoOf;
   final Map<String, DateTime> lastUsed;
   final Map<String, int> usageCounts;
+
+  /// Reihenfolge der Favoriten (ui:ST-87).
+  final ToolSort sort;
   final List<String> favoriteIds;
 
   void _open(ToolTarget target) => onOpen(target.tool, member: target.memberId);
@@ -229,7 +234,13 @@ class StartPage extends StatelessWidget {
   }
 
   List<Widget> _favorites(String locale, BlockMode mode) {
-    final tools = targetsByTitle(locale, targetsOf(this.tools, favoriteIds));
+    final tools = sortTargets(
+      locale,
+      targetsOf(this.tools, favoriteIds),
+      sort,
+      usageCounts: usageCounts,
+      lastUsed: lastUsed,
+    );
     return [
       _BlockTitle(
         tr(locale, 'block.favs'),
@@ -250,13 +261,12 @@ class StartPage extends StatelessWidget {
 
   List<Widget> _frequent(String locale, BlockMode mode) {
     final counts = usageCounts;
-    final tools = targetsByTitle(locale, targetsOf(this.tools, counts.keys));
-    // `sort` ist nicht stabil; bei gleicher Zahl soll der Titel entscheiden.
-    final place = {for (final (i, tool) in tools.indexed) tool.id: i};
-    tools.sort((a, b) {
-      final byCount = counts[b.id]!.compareTo(counts[a.id]!);
-      return byCount != 0 ? byCount : place[a.id]! - place[b.id]!;
-    });
+    final tools = sortTargets(
+      locale,
+      targetsOf(this.tools, counts.keys),
+      ToolSort.frequent,
+      usageCounts: counts,
+    );
     return [
       _BlockTitle(tr(locale, 'block.freq')),
       if (tools.isEmpty)
