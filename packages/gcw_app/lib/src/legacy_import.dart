@@ -1,0 +1,239 @@
+/// Daten der alten App übernehmen (STATE-017, EXT-031): beim ersten Start nach
+/// dem Update oder aus einer Sicherungsdatei. Beide haben dieselbe Form, die
+/// alten Einstellungsschlüssel mit ihren Werten.
+///
+/// Die alten Schlüssel bleiben stehen (STATE-046). So lässt sich später noch
+/// holen, was heute keinen Platz hat ([LegacyUse.later]).
+library;
+
+import 'dart:convert';
+
+import 'package:gcw_core/gcw_core.dart';
+
+import 'app_scope.dart' show FontSizeLevel;
+import 'legacy_decoders.dart';
+import 'legacy_formulas.dart';
+import 'legacy_map.dart';
+import 'legacy_records.dart';
+import 'prefs_key_value_store.dart';
+import 'retention_settings.dart';
+import 'services.dart';
+
+enum LegacyUse {
+  /// Wird übernommen.
+  taken,
+
+  /// Daten des Nutzers, für die es im Neubau noch keinen Platz gibt.
+  later,
+
+  /// Bewusst verworfen: Die Einstellung gibt es nicht mehr, oder sie ist
+  /// schnell neu gewählt.
+  dropped,
+}
+
+/// Jeder Schlüssel der alten App und was mit ihm geschieht (STATE-017).
+const legacyKeys = <String, LegacyUse>{
+  'favorites': LegacyUse.taken,
+  'tool_count': LegacyUse.taken,
+  'formulasolver_formulas': LegacyUse.taken,
+  'mapview_mapviews': LegacyUse.taken,
+  'multidecoder_tools': LegacyUse.taken,
+  'clipboard_items': LegacyUse.taken,
+  'clipboard_keep_entries_in_days': LegacyUse.taken,
+  'clipboard_max_items': LegacyUse.taken,
+  'coord_default_format': LegacyUse.taken,
+  'language_code': LegacyUse.taken,
+  'theme_color': LegacyUse.taken,
+  'theme_font_size': LegacyUse.taken,
+  'alphabetvalues_custom_alphabets': LegacyUse.later,
+  'coord_variablecoordinate_formulas': LegacyUse.later,
+  'randomizer_lists': LegacyUse.later,
+  'coord_default_ellipsoid_a': LegacyUse.later,
+  'coord_default_ellipsoid_invf': LegacyUse.later,
+  'coord_default_ellipsoid_name': LegacyUse.later,
+  'coord_default_ellipsoid_type': LegacyUse.later,
+  'tool_ean_open_gtin_api_key': LegacyUse.later,
+  'alphabetvalues_default_alphabet': LegacyUse.dropped,
+  'app_count_opened': LegacyUse.dropped,
+  'changelog_displayed': LegacyUse.dropped,
+  'coord_default_format_subtype': LegacyUse.dropped,
+  'coord_default_hemisphere_latitude': LegacyUse.dropped,
+  'coord_default_hemisphere_longitude': LegacyUse.dropped,
+  'coord_map_default_precision_geometries': LegacyUse.dropped,
+  'coord_precision_dmm_copy': LegacyUse.dropped,
+  'default_length_unit': LegacyUse.dropped,
+  'formulasolver_coloredformulas': LegacyUse.dropped,
+  'imagecolorcorrections_maxpreviewheight': LegacyUse.dropped,
+  'mapview_marker_icon': LegacyUse.dropped,
+  'mayacalendar_correlation': LegacyUse.dropped,
+  'symboltables_countcolumns_portrait': LegacyUse.dropped,
+  'symboltables_countcolumns_landscape': LegacyUse.dropped,
+  'tabs_default_tab': LegacyUse.dropped,
+  'tabs_last_viewed_tab': LegacyUse.dropped,
+  'tabs_use_default_tab': LegacyUse.dropped,
+  'tool_count_sort': LegacyUse.dropped,
+  'toollist_show_descriptions': LegacyUse.dropped,
+  'toollist_show_examples': LegacyUse.dropped,
+  'wherigoanalyzer_expertmode': LegacyUse.dropped,
+};
+
+/// Was neu dazugekommen ist.
+typedef LegacySummary = ({int favorites, int groups, int points});
+
+const _doneKey = 'v1/meta/legacy_import';
+
+/// Übernimmt einmalig, was die alte App auf diesem Gerät gespeichert hat. Läuft
+/// vor dem ersten Lesen der Stores. Bricht sie ab, holt der nächste Start sie
+/// nach; doppelt entsteht dabei nichts.
+Future<void> importLegacyPrefs(
+  AppServices services, {
+  Future<Map<String, Object?>> Function(Iterable<String> keys) read =
+      readLegacyPrefs,
+}) async {
+  final storage = services.storage;
+  if (await storage.readString(_doneKey) != null) return;
+  final old = await read(legacyKeys.keys);
+  if (old.isEmpty) return;
+  await importLegacyData(services, old, replace: false);
+  await storage.writeString(
+    _doneKey,
+    jsonEncode({
+      'v': 1,
+      'data': {'done': true},
+    }),
+  );
+}
+
+/// Liest eine Sicherung der alten App. `null`, wenn es keine ist.
+Map<String, Object?>? readLegacyBackup(List<int> bytes) {
+  try {
+    if (jsonDecode(utf8.decode(bytes)) case final Map<String, Object?> data
+        when data.keys.any(legacyKeys.containsKey)) {
+      return data;
+    }
+  } on FormatException {
+    // keine Sicherung
+  }
+  return null;
+}
+
+/// Fügt die alten Daten [old] hinzu. Mit [replace] ersetzen sie vorhandene
+/// Einstellungen und die Decoder-Auswahl, sonst bleiben diese stehen.
+Future<LegacySummary> importLegacyData(
+  AppServices services,
+  Map<String, Object?> old, {
+  required bool replace,
+}) async {
+  await _importSettings(services.storage, old, replace);
+  await services.usage.raise(_counts(services.tools, old['tool_count']));
+  await services.clipboard.addAll(_clipboard(old['clipboard_items']));
+  await importLegacyDecoders(
+    services.storage,
+    old['multidecoder_tools'],
+    replace,
+  );
+  return (
+    favorites: await services.favorites.addAll({
+      for (final id in legacyList(old['favorites']))
+        if (id is String) ?legacyToolId(services.tools, id),
+    }),
+    groups: await importLegacyGroups(
+      services.storage,
+      old['formulasolver_formulas'],
+    ),
+    points: await importLegacyMap(services.storage, old['mapview_mapviews']),
+  );
+}
+
+/// Heutige ID zu einer alten (`<Klasse>_<id>`). Der Klassenname hat sich in der
+/// alten App manchmal geändert, dann zählt die ID allein. Auswahlseiten gibt es
+/// nicht mehr; ist daraus ein Tool geworden, zählt dieses.
+String? legacyToolId(List<ToolDefinition> tools, String id) {
+  final plain = id.substring(id.indexOf('_') + 1);
+  final candidates = [
+    id,
+    plain,
+    if (plain.endsWith('_selection'))
+      plain.substring(0, plain.length - '_selection'.length),
+  ];
+  for (final candidate in candidates) {
+    if (resolveTool(tools, candidate) case final hit?) return hit.tool.id;
+  }
+  return null;
+}
+
+/// Mehrere alte Tools können heute eines sein; ihre Zähler gehören zusammen.
+Map<String, int> _counts(List<ToolDefinition> tools, Object? value) {
+  final counts = <String, int>{};
+  if (legacyJson(value) case final Map<String, Object?> old) {
+    for (final MapEntry(key: id, value: count) in old.entries) {
+      if (count is! int || count <= 0) continue;
+      final tool = legacyToolId(tools, id);
+      if (tool != null) counts[tool] = (counts[tool] ?? 0) + count;
+    }
+  }
+  return counts;
+}
+
+Future<void> _importSettings(
+  KeyValueStore storage,
+  Map<String, Object?> old,
+  bool replace,
+) async {
+  final settings = {
+    'locale': switch (old['language_code']) {
+      final String code when code == 'de' || code == 'en' => code,
+      _ => null,
+    },
+    'theme': switch (old['theme_color']) {
+      'ThemeType.DARK' => 'dark',
+      'ThemeType.LIGHT' => 'light',
+      _ => null,
+    },
+    // Früher 10 bis 30 in Einerschritten, 16 war der Startwert.
+    'font.level': switch (old['theme_font_size']) {
+      final num size when size < 15 => FontSizeLevel.small.name,
+      final num size when size < 18 => FontSizeLevel.medium.name,
+      num() => FontSizeLevel.large.name,
+      _ => null,
+    },
+    'coord.default': switch (old['coord_default_format']) {
+      final String key when coordinateFormatByKey(key) != null => key,
+      _ => null,
+    },
+  };
+  final values = {
+    for (final MapEntry(:key, :value) in settings.entries)
+      'v1/settings/$key': value,
+    RetentionSettings.clipboardDaysKey:
+        switch (old['clipboard_keep_entries_in_days']) {
+          final int days when days > 0 => '$days',
+          _ => null,
+        },
+    // 10 war der Startwert der alten App. Heute gibt es ohne eigene Wahl keine
+    // Grenze.
+    RetentionSettings.clipboardEntriesKey: switch (old['clipboard_max_items']) {
+      final int count when count > 0 && count != 10 => '$count',
+      _ => null,
+    },
+  };
+  for (final MapEntry(:key, :value) in values.entries) {
+    if (value == null) continue;
+    if (!replace && await storage.readString(key) != null) continue;
+    await storage.writeString(key, value);
+  }
+}
+
+Iterable<ClipboardEntry> _clipboard(Object? value) sync* {
+  for (final (i, item) in legacyRecords(value).indexed) {
+    if (item case {'text': final String text, 'created': final String at}) {
+      final ms = int.tryParse(at);
+      if (ms == null) continue;
+      yield ClipboardEntry(
+        'old-$ms-$i',
+        text,
+        DateTime.fromMillisecondsSinceEpoch(ms, isUtc: true),
+      );
+    }
+  }
+}

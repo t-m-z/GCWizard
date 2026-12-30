@@ -36,6 +36,19 @@ void main() {
     expect(await service.load(), hasLength(1500));
   });
 
+  test('Einträge von anderswo reihen sich nach ihrer Zeit ein', () async {
+    await service.add('a');
+    final entries = await service.addAll([
+      ClipboardEntry('x', 'alt', now.subtract(const Duration(hours: 2))),
+      ClipboardEntry('y', 'a', now.subtract(const Duration(hours: 1))),
+      ClipboardEntry('z', '', now),
+      ClipboardEntry('w', 'neu', now.add(const Duration(hours: 1))),
+    ]);
+    expect(entries.map((e) => e.text), ['neu', 'a', 'alt']);
+    expect(entries[1].created, now);
+    expect(await service.load(), hasLength(3));
+  });
+
   test('ändern behält Platz und Zeit, doppelter Text entfällt', () async {
     for (final text in ['a', 'b', 'c']) {
       await service.add(text);

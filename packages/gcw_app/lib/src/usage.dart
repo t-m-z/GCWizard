@@ -63,6 +63,23 @@ final class UsageStore {
     return load();
   }
 
+  /// Übernimmt Zähler aus einer anderen Quelle; je Tool gilt der höhere. Wann
+  /// das Tool zuletzt lief, ist nicht bekannt und fehlt deshalb.
+  Future<void> raise(Map<String, int> counts) async {
+    final known = await load();
+    final times = await lastUsed();
+    for (final MapEntry(key: id, value: count) in counts.entries) {
+      if (count <= (known[id] ?? 0)) continue;
+      await _store.writeString(
+        '$_prefix$id',
+        jsonEncode({
+          'v': 1,
+          'data': {'count': count, 'lastUsed': ?times[id]?.toIso8601String()},
+        }),
+      );
+    }
+  }
+
   Future<void> clear() async {
     for (final key in await _store.keys()) {
       if (key.startsWith(_prefix)) await _store.remove(key);

@@ -16,13 +16,16 @@ import 'app_scope.dart';
 import 'customize_sheet.dart';
 import 'frame_data.dart';
 import 'l10n.dart';
+import 'legacy_import_card.dart';
 import 'profile.dart';
+import 'services.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key, required this.data, required this.profile});
+  const SettingsPage({super.key, required this.data, required this.services});
 
   final FrameData data;
-  final ProfileStore profile;
+  final AppServices services;
+  ProfileStore get profile => services.profile;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -220,6 +223,7 @@ class SettingsPage extends StatelessWidget {
               onTap: () => scope.onOpenPage?.call(AppLocations.clipboard),
             ),
           ),
+          LegacyImportCard(services: services, data: data),
           Card(
             child: ListTile(
               leading: const Icon(Icons.delete_outline),

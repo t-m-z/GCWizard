@@ -34,6 +34,7 @@ import 'src/about_page.dart';
 import 'src/app_scope.dart';
 import 'src/frame_data.dart';
 import 'src/l10n.dart';
+import 'src/legacy_import.dart';
 import 'src/services.dart';
 import 'src/shot_scenes.dart';
 import 'src/theme.dart';
@@ -56,10 +57,27 @@ Future<void> main() async {
   configureUrlStrategy();
   installErrorHandlers();
   registerFontLicenses();
-  runApp(
-    GcWizardApp(services: AppServices.standard(), startLocation: startLocation),
-  );
+  final services = AppServices.standard();
+  await _takeOverOldData(services);
+  runApp(GcWizardApp(services: services, startLocation: startLocation));
   scheduleShotScene(); // Doku-Hilfe, nur mit --dart-define=SHOT_SCENES=true
+}
+
+/// Holt vor dem ersten Lesen, was die alte App gespeichert hat. Ein Fehler darf
+/// den Start nicht verhindern; der nächste Start versucht es wieder.
+Future<void> _takeOverOldData(AppServices services) async {
+  try {
+    await importLegacyPrefs(services);
+  } on Object catch (error, stack) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stack,
+        library: 'gcw_app storage',
+        context: ErrorDescription('bei der Übernahme alter Daten'),
+      ),
+    );
+  }
 }
 
 /// Setzt die globalen Fehler-Hooks. Eigene Funktion, damit Tests sie nutzen.
@@ -291,6 +309,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
       onLocaleChanged: _setLocale,
       onFontLevelChanged: _setFontLevel,
       onOpenPage: _router.push,
+      onRestored: _restore,
       onThemeToggled: () => _setTheme(switch (_themeMode) {
         // Hell → Dunkel → System → Hell … (einfacher Kreislauf für den Prototyp).
         ThemeMode.system => ThemeMode.light,

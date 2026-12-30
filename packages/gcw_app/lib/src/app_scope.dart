@@ -36,6 +36,7 @@ final class AppScope extends InheritedWidget {
     required this.onThemeToggled,
     required this.onFontLevelChanged,
     this.onOpenPage,
+    this.onRestored,
     required super.child,
   });
 
@@ -52,6 +53,10 @@ final class AppScope extends InheritedWidget {
   /// Öffnet eine App-Seite (`AppLocations`) über der aktuellen; Zurück führt
   /// wieder her. `null` = ohne Router (einzelne Seiten im Test).
   final void Function(String location)? onOpenPage;
+
+  /// Liest Sprache, Theme und Schriftstufe neu, nachdem eine Sicherung geladen
+  /// wurde.
+  final Future<void> Function()? onRestored;
 
   /// Wie [of], aber `null` statt Fehler – für das Fehler-Widget, das auch
   /// außerhalb des Scopes gezeichnet werden kann.

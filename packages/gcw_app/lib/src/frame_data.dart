@@ -16,7 +16,7 @@ import 'services.dart';
 
 class FrameData extends ChangeNotifier {
   FrameData(this._services) {
-    ready = _load();
+    ready = reload();
   }
 
   final AppServices _services;
@@ -38,7 +38,8 @@ class FrameData extends ChangeNotifier {
   RetentionSettings retention = const RetentionSettings();
   bool _disposed = false;
 
-  Future<void> _load() async {
+  /// Liest alles neu, auch nach dem Laden einer Sicherung.
+  Future<void> reload() async {
     await Future.wait([
       // Aufräumen einmal beim Start, danach erst den Verlauf laden.
       _services.cleanUp().then((_) async {
