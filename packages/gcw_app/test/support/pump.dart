@@ -105,7 +105,7 @@ Future<void> pumpTool(
       themeMode: ThemeMode.light,
       fontLevel: FontSizeLevel.medium,
       onLocaleChanged: (_) {},
-      onThemeToggled: () {},
+      onThemeChanged: (_) {},
       onFontLevelChanged: (_) {},
       child: MaterialApp(
         // Eigene Views dürfen Farben aus `GcwTokens` benutzen.

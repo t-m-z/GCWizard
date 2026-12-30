@@ -147,7 +147,7 @@ void main() {
         themeMode: ThemeMode.light,
         fontLevel: FontSizeLevel.medium,
         onLocaleChanged: (_) {},
-        onThemeToggled: () {},
+        onThemeChanged: (_) {},
         onFontLevelChanged: (_) {},
         child: MaterialApp(
           builder: (context, child) => MediaQuery(

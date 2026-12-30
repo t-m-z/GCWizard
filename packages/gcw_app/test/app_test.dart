@@ -254,7 +254,7 @@ void main() {
     await chooseLanguage(tester, 'Deutsch');
     expect(find.text('Einstellungen'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.contrast));
+    await tester.tap(find.text('Hell'));
     await tester.pumpAndSettle();
     final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(app.themeMode, ThemeMode.light);

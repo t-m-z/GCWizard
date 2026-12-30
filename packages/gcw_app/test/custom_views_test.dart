@@ -221,7 +221,7 @@ void main() {
           themeMode: ThemeMode.light,
           fontLevel: FontSizeLevel.medium,
           onLocaleChanged: (_) {},
-          onThemeToggled: () {},
+          onThemeChanged: (_) {},
           onFontLevelChanged: (_) {},
           child: Scaffold(
             body: ToolPage(entry: entry, services: services),

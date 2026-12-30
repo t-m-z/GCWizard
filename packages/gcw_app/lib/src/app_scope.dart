@@ -56,7 +56,7 @@ final class AppScope extends InheritedWidget {
     required this.fontLevel,
     this.localeChoice,
     required this.onLocaleChanged,
-    required this.onThemeToggled,
+    required this.onThemeChanged,
     required this.onFontLevelChanged,
     this.onOpenPage,
     this.onReplaceData,
@@ -75,7 +75,7 @@ final class AppScope extends InheritedWidget {
 
   /// `null` = wie im System.
   final void Function(String? locale) onLocaleChanged;
-  final VoidCallback onThemeToggled;
+  final ValueChanged<ThemeMode> onThemeChanged;
   final void Function(FontSizeLevel value) onFontLevelChanged;
 
   /// Öffnet eine App-Seite (`AppLocations`) über der aktuellen; Zurück führt

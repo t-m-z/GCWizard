@@ -115,6 +115,7 @@ void main() {
     await tester.ensureVisible(find.text('Clear history and recent searches'));
     await tester.pumpAndSettle();
     await _tap(tester, find.text('Clear history and recent searches'));
+    await _tap(tester, _key('dialog.confirm'));
     expect(await RecentSearches(services.storage).load(), isEmpty);
   });
 

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
 import 'tokens.dart';
+import 'ui_kit/gcw_dialogs.dart';
 
 import '../app/locations.dart';
 import 'app_scope.dart';
@@ -85,10 +86,22 @@ class SettingsPage extends StatelessWidget {
             child: ListTile(
               leading: const Icon(Icons.brightness_6),
               title: Text(tr(locale, 'settings.theme')),
-              subtitle: Text(scope.themeMode.name),
-              trailing: IconButton(
-                onPressed: scope.onThemeToggled,
-                icon: const Icon(Icons.contrast),
+              subtitle: Align(
+                alignment: Alignment.centerLeft,
+                child: SegmentedButton<ThemeMode>(
+                  key: const ValueKey('settings.theme'),
+                  showSelectedIcon: false,
+                  segments: [
+                    for (final mode in ThemeMode.values)
+                      ButtonSegment(
+                        value: mode,
+                        label: Text(tr(locale, 'theme.${mode.name}')),
+                      ),
+                  ],
+                  selected: {scope.themeMode},
+                  onSelectionChanged: (values) =>
+                      scope.onThemeChanged(values.first),
+                ),
               ),
             ),
           ),
@@ -236,38 +249,66 @@ class SettingsPage extends StatelessWidget {
           const SizedBox(height: GcwMetrics.space8),
           DataCards(services: services),
           const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.delete_outline),
-              title: Text(tr(locale, 'settings.clear_history')),
-              onTap: () async {
-                await data.clearHistory();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(tr(locale, 'settings.cleared'))),
-                  );
-                }
-              },
-            ),
+          _ClearCard(
+            title: 'settings.clear_history',
+            question: 'settings.clear_history_question',
+            action: 'settings.clear_history_action',
+            icon: Icons.delete_outline,
+            onClear: data.clearHistory,
           ),
           const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.insights_outlined),
-              title: Text(tr(locale, 'settings.clear_usage')),
-              onTap: () async {
-                await data.clearUsage();
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(tr(locale, 'settings.cleared'))),
-                  );
-                }
-              },
-            ),
+          _ClearCard(
+            title: 'settings.clear_usage',
+            question: 'settings.clear_usage_question',
+            action: 'settings.clear_usage_action',
+            icon: Icons.insights_outlined,
+            onClear: data.clearUsage,
           ),
           const SizedBox(height: GcwMetrics.space8),
           const EraseCard(),
         ],
+      ),
+    );
+  }
+}
+
+/// Zeile, die nach Rückfrage etwas löscht. Die Frage nennt, was (ui:APP-168).
+class _ClearCard extends StatelessWidget {
+  const _ClearCard({
+    required this.title,
+    required this.question,
+    required this.action,
+    required this.icon,
+    required this.onClear,
+  });
+
+  /// Textschlüssel.
+  final String title, question, action;
+  final IconData icon;
+  final Future<void> Function() onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final locale = AppScope.of(context).locale;
+    return Card(
+      child: ListTile(
+        key: ValueKey(title),
+        leading: Icon(icon),
+        title: Text(tr(locale, title)),
+        onTap: () async {
+          final sure = await confirm(
+            context,
+            locale: locale,
+            text: tr(locale, question),
+            action: tr(locale, action),
+          );
+          if (!sure) return;
+          await onClear();
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(tr(locale, 'settings.cleared'))),
+          );
+        },
       ),
     );
   }
