@@ -23,6 +23,7 @@ const appWrappers = {
   'url_launcher': ['gcw_app/lib/platform/open_url.dart'],
   'file_picker': ['gcw_app/lib/platform/files.dart'],
   'audio_decoder': ['gcw_app/lib/platform/sound.dart'],
+  'audioplayers': ['gcw_app/lib/platform/sound_player.dart'],
   'location': ['gcw_app/lib/platform/location.dart'],
   'flutter_map': ['gcw_app/lib/platform/map/flutter_map_surface.dart'],
   'latlong2': ['gcw_app/lib/platform/map/flutter_map_surface.dart'],

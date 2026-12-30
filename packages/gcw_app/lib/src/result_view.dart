@@ -12,9 +12,11 @@ import 'tokens.dart';
 
 import 'l10n.dart';
 import 'services.dart' show FileSaver;
+import 'sounds.dart';
 import 'ui_kit/gcw_coordinate_format_choice.dart';
 import 'ui_kit/gcw_painter.dart';
 import 'ui_kit/gcw_result.dart';
+import 'ui_kit/gcw_sound_player.dart';
 import 'ui_kit/gcw_table.dart';
 
 /// Kurze Textform einer Tool-Ausgabe für Verlaufszeile und Vorschau
@@ -152,6 +154,9 @@ class _GcwResultViewState extends State<GcwResultView> {
           image: output.isImage ? bytes : null,
           file: () async => output.toFile(),
           copyable: false,
+          footer: isPlayable(output.toFile())
+              ? GcwSoundPlayer(output.toFile())
+              : null,
         ),
       ],
       SceneOutput(:final scenes, :final name, :final large) => [

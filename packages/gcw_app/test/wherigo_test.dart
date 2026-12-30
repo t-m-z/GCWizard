@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../gcw_core/test/support/cartridge.dart';
 import 'support/fake_file_picker.dart';
+import 'support/fake_sound.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -28,14 +29,17 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 void main() {
   late List<FileValue> saved;
+  late FakeSound sound;
 
   Future<void> open(WidgetTester tester, {Uint8List? bytes}) async {
     saved = [];
+    sound = FakeSound();
     await pumpTool(
       tester,
       'wherigo',
       services: inMemoryServices(
         filePicker: FakeFilePicker(FileValue('spiel.gwc', bytes ?? _bytes)),
+        sound: sound,
         saveFile: (file) async {
           saved.add(file);
           return true;
@@ -102,6 +106,8 @@ void main() {
     await open(tester);
     await _tap(tester, _key('media'));
     expect(find.textContaining('not included'), findsOneWidget);
+    await _tap(tester, find.byKey(const ValueKey('sound.play')));
+    expect(sound.calls.single, 'play ${wavStart.length} audio/wav');
     await _tap(tester, _key('picture.objBild').last);
     await _tap(tester, _key('save.schild.png').last);
     expect(saved.single.bytes, pngDot);
