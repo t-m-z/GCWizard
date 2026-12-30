@@ -413,7 +413,7 @@ class SymbolReplacerImage {
       if (_emptyRow(_bmp!, 0, _bmp!.width - 1, y, _blackLevel!)) emptyLineIndex.add(y);
     }
 
-    if (emptyLineIndex.isEmpty) emptyLineIndex.add(_bmp!.width - 1);
+    if (emptyLineIndex.isEmpty) _cutLine(0, _bmp!.height - 1);
 
     // split lines
     if (emptyLineIndex.isNotEmpty) {
@@ -425,7 +425,7 @@ class SymbolReplacerImage {
       }
 
       // last line
-      if ((emptyLineIndex.last != _bmp!.height - 1) && (emptyLineIndex.last != 0)) {
+      if (emptyLineIndex.last != _bmp!.height - 1) {
         _cutLine(emptyLineIndex.last + 1, _bmp!.height - 1);
       }
     }
@@ -434,9 +434,9 @@ class SymbolReplacerImage {
   /// Cut line and add to sourceLines
   void _cutLine(int startIndex, int endIndex) {
     if (_bmp == null) return;
-    var rect = Rectangle<double>(0, startIndex.toDouble(), _bmp!.width.toDouble(), (endIndex - startIndex).toDouble());
+    var rect = Rectangle<double>(0, startIndex.toDouble(), _bmp!.width.toDouble(), (endIndex - startIndex + 1).toDouble());
 
-    if (rect.height > 0) {
+    if (rect.height > 1) {
       _sourceLines.add(_SymbolRow(
           rect,
           Image.copyCrop(_bmp!,
@@ -713,7 +713,9 @@ class _SymbolRow {
       if (emptyColumn) emptyColumnIndex.add(x);
     }
 
-    if (emptyColumnIndex.isNotEmpty) {
+    if (emptyColumnIndex.isEmpty) {
+      _cutSymbol(0, bmp.width - 1, blackLevel);
+    } else {
       emptyColumnIndex = _removeGapColumns(emptyColumnIndex, gap);
 
       if (emptyColumnIndex.first != 0) _cutSymbol(0, emptyColumnIndex.first - 1, blackLevel);
@@ -724,7 +726,7 @@ class _SymbolRow {
         }
       }
 
-      if ((emptyColumnIndex.last != bmp.width - 1) && (emptyColumnIndex.last != 0)) {
+      if (emptyColumnIndex.last != bmp.width - 1) {
         _cutSymbol(emptyColumnIndex.last + 1, bmp.width - 1, blackLevel);
       }
     }
@@ -763,9 +765,9 @@ class _SymbolRow {
 
   /// Cut symbol and add to symbols
   Rectangle<double> _cutSymbol(int startIndex, int endIndex, int blackLevel) {
-    var rect = Rectangle<double>(startIndex.toDouble(), 0, (endIndex - startIndex).toDouble(), bmp.height.toDouble());
+    var rect = Rectangle<double>(startIndex.toDouble(), 0, (endIndex - startIndex + 1).toDouble(), bmp.height.toDouble());
 
-    if (rect.width > 0) {
+    if (rect.width > 1) {
       var box = _boundingBox(bmp, rect, blackLevel);
       var refPoint = Offset(box.left, box.top);
       refPoint = refPoint.translate(size.left, size.top);
@@ -781,17 +783,17 @@ class _SymbolRow {
   /// determine the bounding rectangle for the symbol
   Rectangle<double> _boundingBox(Image.Image bmp, Rectangle<double> rect, int blackLevel) {
     var startRow = rect.top.toInt();
-    var endRow = rect.bottom.toInt() - 1;
+    var endRow = rect.bottom.toInt();
 
     for (int y = rect.top.toInt(); y <= rect.bottom - 1; y++) {
-      if (!SymbolReplacerImage._emptyRow(bmp, rect.left.toInt(), rect.right.toInt(), y, blackLevel)) {
+      if (!SymbolReplacerImage._emptyRow(bmp, rect.left.toInt(), rect.right.toInt() - 1, y, blackLevel)) {
         startRow = y;
         break;
       }
     }
 
     for (int y = rect.bottom.toInt() - 1; y >= rect.top; y--) {
-      if (!SymbolReplacerImage._emptyRow(bmp, rect.left.toInt(), rect.right.toInt(), y, blackLevel)) {
+      if (!SymbolReplacerImage._emptyRow(bmp, rect.left.toInt(), rect.right.toInt() - 1, y, blackLevel)) {
         endRow = y + 1;
         break;
       }
@@ -828,8 +830,8 @@ class Symbol {
   /// inflate rectangle
   Rectangle<double> _borderRectangleWithOffset(double sizeOffset) {
     var rect = _borderRectangle();
-    return Rectangle<double>(rect.left - sizeOffset, rect.top - sizeOffset, rect.right + sizeOffset,
-        rect.bottom + sizeOffset); //.inflate(sizeOffset);
+    return Rectangle<double>(rect.left - sizeOffset, rect.top - sizeOffset, rect.width + 2 * sizeOffset,
+        rect.height + 2 * sizeOffset);
   }
 
   /// determine the minimum distance between the rectangles that is greater than 0
@@ -1194,7 +1196,7 @@ class ImageHashing {
   /// Returns The total bit count.
   static int _BitCount(int num) {
     int count = 0;
-    for (; num > 0; num >>= 8) {
+    for (; num != 0; num >>>= 8) {
       count += _bitCounts[(num & 0xff)];
     }
     return count;
@@ -1231,7 +1233,6 @@ class ImageHashing {
       if (grayscale[i] >= averageValue) hash |= (1 << (63 - i));
     }
 
-    if (hash < 0) hash = ~hash; //no uint
     return hash;
   }
 
