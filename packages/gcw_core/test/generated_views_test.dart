@@ -90,7 +90,7 @@ void main() {
   });
 
   group('renderCustomViews (T1: nur der eigene Ordner)', () {
-    final base = parseAppToolFiles(['math/divide/view.dart']);
+    final base = parseAppToolFiles(['science/colors/view.dart']);
 
     test('ein neues Tool fügt genau seine Einträge hinzu, deferred', () {
       final before = renderCustomViews(base);
@@ -101,14 +101,14 @@ void main() {
           'demo/runes/painter.dart',
         ]),
       ]);
-      expect(before, contains("'divide'"));
+      expect(before, contains("'colors'"));
       expect(before, isNot(contains('spiral')));
       expect(after, contains("import '../demo/spiral/view.dart' deferred as"));
       expect(
         after,
         contains("import '../demo/runes/painter.dart' deferred as"),
       );
-      expect(after, contains("customViewIds = {'divide', 'spiral'}"));
+      expect(after, contains("customViewIds = {'colors', 'spiral'}"));
       expect(after, contains("symbolPainterIds = {'runes'}"));
       expect(after, contains("case 'spiral':"));
       // Jeder Import eines Tool-Ordners ist deferred (ARCH-033, NAV-016).

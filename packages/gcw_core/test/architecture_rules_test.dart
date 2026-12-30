@@ -126,7 +126,7 @@ void main() {
     test('Selbsttest: App greift nicht in src/ oder tools/ und kennt den Server nicht', () {
       for (final uri in [
         'package:gcw_core/src/tool.dart',
-        'package:gcw_core/tools/math/divide/run.dart',
+        'package:gcw_core/tools/science/colors/run.dart',
         'package:gcw_core/all_tools.dart',
       ]) {
         expect(
@@ -320,20 +320,20 @@ void main() {
       expect(
         centralDependencyViolations(
           'gcw_core/lib/registry.dart',
-          "import 'tools/math/divide/run.dart';",
+          "import 'tools/science/colors/run.dart';",
         ).single.rule,
         'ARCH-022',
       );
       expect(
         centralDependencyViolations(
           'gcw_core/lib/tool_entries.g.dart',
-          "import 'tools/math/divide/run.dart';",
+          "import 'tools/science/colors/run.dart';",
         ),
         isEmpty,
       );
       expect(
         centralDependencyViolations(
-          'gcw_core/lib/tools/math/divide/run.dart',
+          'gcw_core/lib/tools/science/colors/run.dart',
           "import 'model.dart';",
         ),
         isEmpty,
@@ -719,7 +719,7 @@ void main() {
     test(
       'Selbsttest: handgeschriebener Import, fremder Ordner, nicht deferred',
       () {
-        const view = "import '../tools/math/divide/view.dart';";
+        const view = "import '../tools/science/colors/view.dart';";
         expect(
           viewImportViolations('gcw_app/lib/src/page.dart', view).single.rule,
           'ARCH-033',
@@ -727,21 +727,21 @@ void main() {
         expect(
           viewImportViolations(
             'gcw_app/lib/src/page.dart',
-            "import 'package:gcw_app/tools/symbols/flag_lookup/painter.dart';",
+            "import 'package:gcw_app/tools/symbol_tables/puzzle/painter.dart';",
           ),
           hasLength(1),
         );
         // fremder Tool-Ordner: verboten, eigener Ordner: erlaubt
         expect(
           viewImportViolations(
-            'gcw_app/lib/tools/jobs/slow_counter/view.dart',
-            "import '../../math/divide/view.dart';",
+            'gcw_app/lib/tools/files/wherigo/view.dart',
+            "import '../../science/colors/view.dart';",
           ),
           hasLength(1),
         );
         expect(
           viewImportViolations(
-            'gcw_app/lib/tools/symbols/flag_lookup/painter.dart',
+            'gcw_app/lib/tools/symbol_tables/puzzle/painter.dart',
             "import 'view.dart';",
           ),
           isEmpty,
@@ -751,14 +751,14 @@ void main() {
         expect(
           viewImportViolations(
             gen,
-            "import '../math/divide/view.dart' deferred as v0;",
+            "import '../science/colors/view.dart' deferred as v0;",
           ),
           isEmpty,
         );
         expect(
           viewImportViolations(
             gen,
-            "import '../math/divide/view.dart' as v0;",
+            "import '../science/colors/view.dart' as v0;",
           ).single.rule,
           'ARCH-033',
         );
@@ -780,14 +780,14 @@ void main() {
       () {
         expect(
           ids,
-          containsAll(['divide', 'slow_counter', 'flag_lookup']),
+          containsAll(['colors', 'wherigo', 'symboltables_puzzle']),
           reason: 'Generat gelesen',
         );
         expectNoViolations(scan((f, s) => handListViolations(f, s, ids)));
       },
     );
     test('Selbsttest: Map mit zwei IDs, eine ID, Generat und Tool-Ordner ausgenommen', () {
-      const map = "const m = {'divide': A(), 'slow_counter': B()};";
+      const map = "const m = {'colors': A(), 'wherigo': B()};";
       expect(
         handListViolations('gcw_app/lib/src/m.dart', map, ids).single.rule,
         'ARCH-034',
@@ -795,7 +795,7 @@ void main() {
       expect(
         handListViolations(
           'gcw_app/lib/src/m.dart',
-          "final x = 'divide';",
+          "final x = 'colors';",
           ids,
         ),
         isEmpty,
@@ -803,7 +803,7 @@ void main() {
       expect(
         handListViolations(
           'gcw_app/lib/src/m.dart',
-          "// 'divide' 'slow_counter'",
+          "// 'colors' 'wherigo'",
           ids,
         ),
         isEmpty,
@@ -814,7 +814,7 @@ void main() {
       );
       expect(
         handListViolations(
-          'gcw_core/lib/tools/math/divide/definition.dart',
+          'gcw_core/lib/tools/science/colors/definition.dart',
           map,
           ids,
         ),

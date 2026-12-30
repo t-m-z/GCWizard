@@ -14,11 +14,12 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_server/file_asset_source.dart';
 import 'package:gcw_server/server.dart';
 import 'package:gcw_server/src/json.dart' show outputJson;
 import 'package:test/test.dart';
+
+import 'support/slow_counter.dart';
 
 late HttpServer _server;
 late HttpClient _client;
@@ -76,6 +77,7 @@ void main() {
     _server = await startServer(
       port: 0,
       config: const ServerConfig(runSyncWait: Duration(milliseconds: 100)),
+      catalog: testCatalog,
     );
     _client = HttpClient();
   });
@@ -96,7 +98,7 @@ void main() {
     expect(response['httpStatus'], 200);
     // Erwartung aus der Registry ableiten, nicht fest verdrahten: Ein neues
     // Tool soll sonst die Pipeline rot machen, obwohl alles korrekt ist.
-    final expected = toolEntries
+    final expected = testCatalog()
         .where((e) => e.definition.server == ServerExposure.exposed)
         .length;
     expect(response['tools'] as List, hasLength(expected));
@@ -122,25 +124,32 @@ void main() {
   });
 
   test('falscher Feldtyp → 422', () async {
-    final response = await _call('POST', '/tools/divide', {
-      'numerator': 'eins',
-      'denominator': 2,
+    final response = await _call('POST', '/tools/quadratic_equation', {
+      'a': 'eins',
     });
     expect(response['httpStatus'], 422);
     expect(response['code'], 'error_field_type');
   });
 
   // BODY-011, ADR-0030: Symboltabellen haben keinen Serverweg (omitted).
-  test('Symboltabelle flag_lookup ist omitted: überall 404', () async {
-    final post = await _call('POST', '/tools/flag_lookup', {'code': 'DE'});
+  test('Beispiele für Symboltabellen sind omitted: überall 404', () async {
+    final post = await _call('POST', '/tools/symboltablesexamples', {
+      'input': 'A',
+    });
     expect(post['httpStatus'], 404);
     expect(post['code'], 'unknown_tool');
-    expect((await _call('GET', '/tools/flag_lookup'))['httpStatus'], 404);
+    expect(
+      (await _call('GET', '/tools/symboltablesexamples'))['httpStatus'],
+      404,
+    );
     final list = await _call('GET', '/tools');
     final ids = [for (final t in list['tools'] as List) (t as Map)['id']];
-    expect(ids, isNot(contains('flag_lookup')));
+    expect(ids, isNot(contains('symboltablesexamples')));
     final doc = await _call('GET', '/openapi.json');
-    expect((doc['paths'] as Map).keys, isNot(contains('/tools/flag_lookup')));
+    expect(
+      (doc['paths'] as Map).keys,
+      isNot(contains('/tools/symboltablesexamples')),
+    );
   });
 
   // Der Asset-Port des Servers bleibt belegt, auch ohne Symboltabelle (T6).
@@ -151,9 +160,9 @@ void main() {
       Directory(root).existsSync() ? root : '../$root',
     );
     final text = await source.loadString(
-      'lib/tools/symbols/flag_lookup/assets/flags.json',
+      'lib/domain/symbol_recognition/assets/prints.json',
     );
-    expect(text, contains('Germany'));
+    expect(jsonDecode(text), isNotEmpty);
   });
 
   test('GET /openapi.json enthält exponierte Tools', () async {
@@ -178,19 +187,19 @@ void main() {
     expect((table['rows'] as List)[13], ['13', 'nop']);
   });
 
-  test('Fehlerpfad: Division durch Null → 422 + problem+json', () async {
-    final response = await _call('POST', '/tools/divide', {
-      'numerator': 1,
-      'denominator': 0,
+  test('Fehlerpfad: Gleichung ohne Lösung → 422 + problem+json', () async {
+    final response = await _call('POST', '/tools/quadratic_equation', {
+      'a': 0,
+      'b': 0,
     });
     expect(response['httpStatus'], 422);
-    expect(response['code'], 'error_divide_by_zero');
+    expect(response['code'], 'error_quadratic_equation_no_solution');
     expect(response['kind'], 'input');
   });
 
   // RUN-028: derselbe Endpunkt für jedes Tool; die Laufzeit entscheidet.
   test('schneller Lauf eines „langsamen“ Tools → 200 direkt', () async {
-    final response = await _call('POST', '/tools/slow_counter', {
+    final response = await _call('POST', '/tools/test_slow_counter', {
       'limit': 1000,
     });
     expect(response['httpStatus'], 200);
@@ -199,7 +208,7 @@ void main() {
   });
 
   test('langer Lauf → 202, Fortschritt, Abbruch, 409 beim 2. DELETE', () async {
-    final created = await _call('POST', '/tools/slow_counter', {
+    final created = await _call('POST', '/tools/test_slow_counter', {
       'limit': 2000000000,
     });
     expect(created['httpStatus'], 202);
@@ -219,7 +228,7 @@ void main() {
   });
 
   test('Endpunkt /tools/<id>/jobs existiert nicht mehr (RUN-029)', () async {
-    final response = await _call('POST', '/tools/slow_counter/jobs', {
+    final response = await _call('POST', '/tools/test_slow_counter/jobs', {
       'limit': 1,
     });
     expect(response['httpStatus'], 404);
@@ -235,7 +244,7 @@ void main() {
     });
     expect(rounded['value'], closeTo(212, 1e-9));
     expect(rounded['display'], '212');
-    final exact = await _call('POST', '/tools/slow_counter', {'limit': 5});
+    final exact = await _call('POST', '/tools/test_slow_counter', {'limit': 5});
     expect(exact.containsKey('display'), isFalse);
   });
 
@@ -380,8 +389,8 @@ void main() {
       (post['responses']! as Map).keys,
       containsAll(['200', '400', '422']),
     );
-    expect(paths.containsKey('/tools/slow_counter'), isTrue);
-    expect(paths.containsKey('/tools/slow_counter/jobs'), isFalse);
+    expect(paths.containsKey('/tools/test_slow_counter'), isTrue);
+    expect(paths.containsKey('/tools/test_slow_counter/jobs'), isFalse);
     expect(paths.containsKey('/jobs/{id}'), isTrue);
   });
 }

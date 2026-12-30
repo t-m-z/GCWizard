@@ -4,9 +4,10 @@
 import 'dart:async';
 
 import 'package:fake_async/fake_async.dart';
-import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:test/test.dart';
+
+import 'support/slow_counter.dart';
 
 Duration ms(int n) => Duration(milliseconds: n);
 
@@ -247,8 +248,7 @@ void main() {
 
   test('Lauf eines ToolEntry: Fortschritt über ctx, Ende über den Strom', () {
     fake((fa, c, seen) {
-      final entry = toolEntries.firstWhere((e) => e.id == 'slow_counter');
-      c.start((ctx) => entry.runValues({'limit': 2500}, ctx));
+      c.start((ctx) => slowCounterEntry.runValues({'limit': 2500}, ctx));
       // `checkpoint()` misst echte Zeit: Auf einem beschäftigten Rechner macht
       // der Lauf Pausen, und die brauchen die Uhr des Tests.
       fa.elapse(ms(100));

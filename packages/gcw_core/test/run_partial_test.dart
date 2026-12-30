@@ -1,14 +1,15 @@
 // Teilergebnisse über den Lauf-Vertrag (RUN-031…033, ADR-0052, A-29):
-// `ctx.partial(output)` am Beispiel `slow_counter`.
+// `ctx.partial(output)` mit einem Zähler nur für Tests.
 import 'package:fake_async/fake_async.dart';
-import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:test/test.dart';
+
+import 'support/slow_counter.dart';
 
 Duration ms(int n) => Duration(milliseconds: n);
 
 void main() {
-  final slow = toolEntries.firstWhere((e) => e.id == 'slow_counter');
+  final slow = slowCounterEntry;
 
   /// Lauf, der zwei Teilergebnisse meldet und danach noch [tail] weiterläuft.
   RunFunction partialRun(Duration tail) => (ctx) async {
@@ -36,7 +37,7 @@ void main() {
     c.dispose();
   });
 
-  test('slow_counter meldet Teilergebnisse, der Strom nur das Ende', () async {
+  test('Tool meldet Teilergebnisse, der Strom nur das Ende', () async {
     final seen = <RunEvent>[];
     final ctx = RunContext(onEvent: seen.add);
     final events = await slow.runValues({'limit': 2500}, ctx).toList();

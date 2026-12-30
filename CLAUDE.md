@@ -31,7 +31,7 @@ nur die betroffenen Kapitel laden. Pflicht-ADRs: 0002, 0042, 0044, 0045, 0047, 0
 1. Zeile in `tool/migration/inventory.csv` lesen: neue ID, alte Klasse, Familie, geteilte Logik, vorhandene Tests.
 2. Logik anderer Tools, die gebraucht wird, zuerst in einem eigenen Pull Request in den Kern holen.
 3. Logik und Tests übernehmen, dann `definition.dart`, `model.dart`, `run.dart` und `l10n/en.arb` anlegen. Vorlage für
-   Codecs: `crypto/rotation_rot13`, für Berechnungen: `math/divide`, für Familien: `numbers/numbersequence_nth`.
+   Codecs: `crypto/rotation_rot13`, für Berechnungen: `math/quadratic_equation`, für Familien: `numbers/numbersequence_nth`.
 4. Alte und neue Logik mit denselben Eingaben vergleichen. Abweichungen nennen, nicht stillschweigend angleichen.
 5. Alte IDs in `aliases` der Definition eintragen (TOOL-003): `legacy_link_id`, falls sie abweicht, `legacy_storage_key` und
    die Kurznamen aus der Spalte `aliases` des Inventars. War das Tool ein Mitglied einer Familie, gehören seine

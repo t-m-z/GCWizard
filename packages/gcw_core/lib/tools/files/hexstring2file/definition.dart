@@ -9,6 +9,7 @@ const hexstring2fileDefinition = ToolDefinition(
   aliases: [ToolAlias('HexString2File_hexstring2file')],
   titleKey: 'tool.hexstring2file',
   category: 'files',
+  opensTools: ['hex_dump'],
   body: FormBody([
     FieldSpec('input', 'hexstring2file.input', TextFieldKind(multiline: true)),
     FieldSpec(

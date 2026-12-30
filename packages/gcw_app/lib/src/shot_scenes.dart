@@ -3,7 +3,7 @@
 /// Nur aktiv mit `--dart-define=SHOT_SCENES=true` (Standard `false`: der
 /// Compiler entfernt den Code aus normalen Builds, Release unverändert).
 /// Die Szene kommt aus der Adresse (`?shot=<name>`), z. B.
-/// `/tool/slow_counter?limit=5000&shot=run_stale`. Sie bedient die App wie
+/// `/tool/numbersequence_range/primes?shot=run_stale`. Sie bedient die App wie
 /// ein Mensch (Tippen, Langdruck, Text) und meldet am Ende `SHOT_READY` in
 /// der Browser-Konsole; `handbuch/tool/shots.py` nimmt dann das Bild auf.
 library;
@@ -55,7 +55,7 @@ final Map<String, Future<void> Function()> _scenes = {
   'run_stale': () async {
     await _tap(await _waitKey('run'));
     await _waitKey('result');
-    _enter(await _waitKey('field:limit'), '6000');
+    _enter(await _waitKey('field:to'), '60');
     await _waitKey('run.stale');
   },
   'image_action': () async => _show(await _waitKey('open_tool.hex_dump')),
@@ -73,7 +73,7 @@ final Map<String, Future<void> Function()> _scenes = {
   'tabs_sheet': () async {
     await _newTabCompact('rotation_rot13', {'input': 'Hello World'});
     await _tap(await _waitType<BackButton>());
-    await _newTabCompact('divide', {'numerator': '22', 'denominator': '7'});
+    await _newTabCompact('quadratic_equation', {'a': '1', 'b': '2', 'c': '-8'});
     await _tap(await _waitType<BackButton>());
     await _openTabsCompact();
   },
@@ -100,7 +100,7 @@ final Map<String, Future<void> Function()> _scenes = {
   'start_wide_two_tabs': () async {
     await _newTabWide('rotation_rot13', {'input': 'Hello World'});
     await _tap(await _waitKey('nav.start'));
-    await _newTabWide('divide', {'numerator': '22', 'denominator': '7'});
+    await _newTabWide('quadratic_equation', {'a': '1', 'b': '2', 'c': '-8'});
     await _tap(await _waitKey('nav.start'));
     await _waitKey('search');
   },

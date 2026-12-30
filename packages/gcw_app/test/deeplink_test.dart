@@ -27,9 +27,9 @@ void main() {
 
   test('lokale Parameter sind keine Felder (NAV-007)', () {
     final target = parseToolLink(
-      Uri.parse('/tool/divide?_tab=t1&_resume=1&numerator=6'),
+      Uri.parse('/tool/quadratic_equation?_tab=t1&_resume=1&a=6'),
     );
-    expect(target!.values, {'numerator': '6'});
+    expect(target!.values, {'a': '6'});
   });
 
   test('toolLocation und parseToolLink passen zusammen', () {
@@ -46,7 +46,7 @@ void main() {
       'position': '10',
       'x': 'a&b c',
     });
-    expect('${toolLocation('divide')}', '/tool/divide');
+    expect('${toolLocation('quadratic_equation')}', '/tool/quadratic_equation');
   });
 
   test('kein Tool-Pfad', () {

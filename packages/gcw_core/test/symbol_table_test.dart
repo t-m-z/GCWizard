@@ -1,12 +1,20 @@
 // Symboltabellen-Logik (ADR-0047 Nr. 6) und Aktionen zu Ergebnissen (NAV-023).
 import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/symbols/flag_lookup/hooks.dart';
 import 'package:test/test.dart';
 
 const _de = SymbolEntry('DE', 'Germany');
 const _fr = SymbolEntry('FR', 'France');
 const _at = SymbolEntry('AT', 'Austria');
+
+/// Nach Namen sortiert; je zwei Buchstaben sind ein Code.
+final _hooks = SymbolTableHooks(
+  sortHook: (entries) => [...entries]..sort((a, b) => a.name.compareTo(b.name)),
+  encodeHook: (text, table) => [
+    for (final pair in RegExp('[a-z]{2}').allMatches(text))
+      ...table.where((e) => e.code == pair[0]!.toUpperCase()),
+  ],
+);
 
 void main() {
   test('parseSymbolTable: kaputte Einträge fehlen, kaputtes JSON wirft', () {
@@ -70,7 +78,7 @@ void main() {
   test('Haken ersetzen die Standardlogik', () {
     const entries = [_fr, _de, _at];
     expect(
-      sortSymbols(entries, const {}, hooks: flagHooks).map((e) => e.code),
+      sortSymbols(entries, const {}, hooks: _hooks).map((e) => e.code),
       ['AT', 'FR', 'DE'], // Austria, France, Germany
     );
     expect(
@@ -78,33 +86,23 @@ void main() {
         'de fr?x',
         entries,
         const {},
-        hooks: flagHooks,
+        hooks: _hooks,
       ).map((e) => e.code),
       ['DE', 'FR'],
     );
-    expect(encodeSymbols('D', entries, const {}, hooks: flagHooks), isEmpty);
+    expect(encodeSymbols('D', entries, const {}, hooks: _hooks), isEmpty);
   });
-
-  test(
-    'flag_lookup: SymbolTableBody, Felder bleiben Standard (Server/Tab)',
-    () {
-      final entry = toolEntries.firstWhere((e) => e.id == 'flag_lookup');
-      expect(entry.definition.body, isA<SymbolTableBody>());
-      expect(entry.definition.acceptedKeys, {'code'});
-      expect(entry.tool, isA<HasSymbolHooks>());
-    },
-  );
 
   test(
     'CustomBody: Art und Felder in der Definition, Felder bleiben Standard',
     () {
-      final divide = toolEntries.firstWhere((e) => e.id == 'divide').definition;
-      final counter = toolEntries
-          .firstWhere((e) => e.id == 'slow_counter')
+      final colors = toolEntries.firstWhere((e) => e.id == 'colors').definition;
+      final wherigo = toolEntries
+          .firstWhere((e) => e.id == 'wherigo')
           .definition;
-      expect((divide.body as CustomBody).kind, CustomKind.input);
-      expect((counter.body as CustomBody).kind, CustomKind.output);
-      expect(divide.acceptedKeys, {'numerator', 'denominator'});
+      expect((colors.body as CustomBody).kind, CustomKind.input);
+      expect((wherigo.body as CustomBody).kind, CustomKind.output);
+      expect(colors.acceptedKeys, {'space', 'value'});
     },
   );
 

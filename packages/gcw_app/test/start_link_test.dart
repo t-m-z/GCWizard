@@ -106,7 +106,7 @@ void main() {
   ) async {
     await _start(tester, '/group/letter_codes');
     expect(find.text('Letter codes'), findsOneWidget);
-    expect(find.byKey(const ValueKey('tool.divide')), findsNothing);
+    expect(find.byKey(const ValueKey('tool.quadratic_equation')), findsNothing);
     for (final parent in ['/category/cryptography', '/tools']) {
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();

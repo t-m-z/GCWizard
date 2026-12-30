@@ -70,13 +70,15 @@ void main() {
       expect(find.text('YWJj'), findsOneWidget);
     });
 
-    testWidgets('Division: Fehler markiert das Feld (ERR-006)', (tester) async {
-      await pumpTool(tester, 'divide');
-      await enter(tester, 'numerator', '1');
-      await enter(tester, 'denominator', '0');
+    testWidgets('Fehler markiert das Feld (ERR-006)', (tester) async {
+      await pumpTool(tester, 'kaprekar');
+      await enter(tester, 'number', '1111');
       await run(tester);
-      // Einmal im Ergebnisbereich, einmal als Fehlertext am Feld „Nenner“.
-      expect(find.text('Division by zero is not allowed.'), findsNWidgets(2));
+      // Einmal im Ergebnisbereich, einmal als Fehlertext am Feld.
+      expect(
+        find.text('At least two digits must be different.'),
+        findsNWidgets(2),
+      );
     });
 
     testWidgets('Zahlenfolge: Zahl finden (T4)', (tester) async {
@@ -286,23 +288,16 @@ void main() {
       expect(text(), '');
     });
 
-    testWidgets('Flaggen: Asset fehlt → IO-Fehler sichtbar', (tester) async {
-      await pumpTool(tester, 'flag_lookup');
-      await enter(tester, 'code', 'DE');
-      await run(tester);
-      expect(
-        find.text('The symbol table could not be loaded.'),
-        findsOneWidget,
-      );
-    });
-
     testWidgets('Langsames Tool (manual): Knopf, schneller Lauf ohne Balken', (
       tester,
     ) async {
-      await pumpTool(tester, 'slow_counter');
+      await pumpTool(
+        tester,
+        'numbersequence_range',
+        values: {'member': 'primes'},
+      );
       // `manual` von Anfang an: Knopf da, nichts gerechnet (RUN-022).
       expect(find.byKey(const ValueKey('run')), findsOneWidget);
-      await enter(tester, 'limit', '1000');
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('No result yet.'), findsOneWidget);
       await run(tester);

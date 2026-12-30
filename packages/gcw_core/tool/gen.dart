@@ -586,7 +586,7 @@ const _appToolsRoot = '../gcw_app/lib/tools';
 typedef AppToolFile = ({String category, String id, bool isView});
 
 /// Findet `view.dart`/`painter.dart` in Pfaden relativ zu `gcw_app/lib/tools/`
-/// (z. B. `math/divide/view.dart`). `generated/` und andere Dateien werden
+/// (z. B. `science/colors/view.dart`). `generated/` und andere Dateien werden
 /// übergangen; falsch eingeordnete (`x/y/z/view.dart`) meldet
 /// [appToolProblems]. Sortiert nach Pfad, damit die Ausgabe stabil ist.
 List<AppToolFile> parseAppToolFiles(Iterable<String> relativePaths) {

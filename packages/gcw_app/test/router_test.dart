@@ -33,7 +33,7 @@ void main() {
       '/404',
       '/group/letter_codes',
       '/category/symbol_tables',
-      '/tool/divide?numerator=6',
+      '/tool/quadratic_equation?a=6',
       '/tool/numbersequence_nth/fibonacci?position=10',
     ]) {
       expect(redirect(location), isNull, reason: location);
@@ -45,10 +45,13 @@ void main() {
     expect(redirect('/rot13?input=abc'), '/tool/rotation_rot13?input=abc');
     expect(redirect('/rotation_rot13'), '/tool/rotation_rot13');
     expect(
-      redirect('https://gcwizard.net/tool/divide?numerator=6%2B1'),
-      '/tool/divide?numerator=6%2B1',
+      redirect('https://gcwizard.net/tool/quadratic_equation?a=6%2B1'),
+      '/tool/quadratic_equation?a=6%2B1',
     );
-    expect(redirect('/tool/DIVIDE?_tab=t1'), '/tool/divide?_tab=t1');
+    expect(
+      redirect('/tool/QUADRATIC_EQUATION?_tab=t1'),
+      '/tool/quadratic_equation?_tab=t1',
+    );
     expect(
       redirect('/numbersequence_nth_primes?position=4'),
       '/tool/numbersequence_nth/primes?position=4',
@@ -60,7 +63,7 @@ void main() {
       '/x',
       '/tool',
       '/tool/x',
-      '/tool/divide/x',
+      '/tool/quadratic_equation/x',
       '/group/x',
       '/category/x',
       '/tools/x',
@@ -140,11 +143,11 @@ void main() {
     await pumpApp(tester);
     expect(sheet, findsOneWidget);
     expect(locationOf(tester), '/');
-    await visit(tester, '/tool/divide?numerator=6');
+    await visit(tester, '/tool/quadratic_equation?a=6');
     expect(sheet, findsNothing);
     await visit(tester, '/tabs');
     expect(sheet, findsOneWidget);
-    expect(locationOf(tester), startsWith('/tool/divide'));
+    expect(locationOf(tester), startsWith('/tool/quadratic_equation'));
     await _tap(tester, find.byKey(const ValueKey('tabs.new')));
     expect(sheet, findsNothing);
   });
@@ -165,9 +168,9 @@ void main() {
     await pumpApp(tester);
     await _tap(tester, find.byTooltip('History'));
     expect(find.text('No saved states yet.'), findsOneWidget);
-    await visit(tester, '/tool/divide');
+    await visit(tester, '/tool/quadratic_equation');
     expect(find.text('No saved states yet.'), findsNothing);
-    expect(locationOf(tester), '/tool/divide');
+    expect(locationOf(tester), '/tool/quadratic_equation');
   });
 
   testWidgets('Einstellungen aus einem Tool: Eingabe bleibt', (tester) async {

@@ -52,7 +52,7 @@ void main() {
 
   test('sehr langes Ergebnis: der Tab merkt sich nur den Anfang', () async {
     final controller = TabsController(inMemoryServices());
-    await controller.openById('divide');
+    await controller.openById('quadratic_equation');
     final tab = controller.preview!;
     controller.setResultPreview(tab.id, '7' * 100000);
     expect(tab.resultPreview, '7' * 500);

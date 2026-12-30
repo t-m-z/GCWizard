@@ -245,7 +245,7 @@ void main() {
 
   test('Vorhandenes bleibt; nur die Sicherung ersetzt Einstellungen', () async {
     final services = _services();
-    await services.favorites.toggle('divide');
+    await services.favorites.toggle('quadratic_equation');
     await services.storage.writeString('v1/settings/theme', 'dark');
     await ToolDataStore(services.storage, 'formulasolver').write([
       {'id': 1, 'name': 'Eigene', 'formulas': <Object>[], 'values': <Object>[]},

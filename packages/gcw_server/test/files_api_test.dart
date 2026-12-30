@@ -8,6 +8,8 @@ import 'dart:io';
 import 'package:gcw_server/server.dart';
 import 'package:test/test.dart';
 
+import 'support/slow_counter.dart';
+
 late HttpServer _server;
 late HttpClient _client;
 
@@ -45,6 +47,7 @@ void main() {
     _server = await startServer(
       port: 0,
       config: const ServerConfig(runSyncWait: Duration(milliseconds: 100)),
+      catalog: testCatalog,
     );
     _client = HttpClient();
   });
@@ -114,24 +117,34 @@ void main() {
   });
 
   group('Binär-Ausgabe (OUT-012)', () {
-    test('checker_image → type binary mit Base64-PNG, ohne display', () async {
-      final r = await _call('POST', '/tools/checker_image', {
-        'cells': 2,
-        'scale': 2,
-      });
-      expect(r['httpStatus'], 200);
-      expect(r['type'], 'binary');
-      expect(r.containsKey('display'), isFalse);
-      final value = r['value']! as Map;
-      expect(value['mime'], 'image/png');
-      expect(value['name'], 'checker-2x2.png');
-      final bytes = base64Decode(value['data']! as String);
-      expect(value['size'], bytes.length);
-      expect(bytes.take(4), [0x89, 0x50, 0x4e, 0x47]);
-    });
+    // Ein Bild von einem Punkt.
+    const flip = {
+      'file': {
+        'name': 'a.png',
+        'data':
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4'
+            'nGNoAAAAggCBd81ytgAAAABJRU5ErkJggg==',
+      },
+    };
+
+    test(
+      'image_fliprotate → type binary mit Base64-PNG, ohne display',
+      () async {
+        final r = await _call('POST', '/tools/image_fliprotate', flip);
+        expect(r['httpStatus'], 200);
+        expect(r['type'], 'binary');
+        expect(r.containsKey('display'), isFalse);
+        final value = r['value']! as Map;
+        expect(value['mime'], 'image/png');
+        expect(value['name'], endsWith('.png'));
+        final bytes = base64Decode(value['data']! as String);
+        expect(value['size'], bytes.length);
+        expect(bytes.take(4), [0x89, 0x50, 0x4e, 0x47]);
+      },
+    );
 
     test('Kreislauf: Bild vom Server wieder als Datei einspeisen', () async {
-      final image = await _call('POST', '/tools/checker_image', {'cells': 1});
+      final image = await _call('POST', '/tools/image_fliprotate', flip);
       final value = image['value']! as Map;
       final dump = await _call('POST', '/tools/hex_dump', {
         'file': {'name': value['name'], 'data': value['data']},
@@ -161,7 +174,7 @@ void main() {
     test(
       '202 und GET liefern `partial`, nie ein vorgezogenes `output`',
       () async {
-        final created = await _call('POST', '/tools/slow_counter', {
+        final created = await _call('POST', '/tools/test_slow_counter', {
           'limit': 2000000000,
         });
         expect(created['httpStatus'], 202);
@@ -180,7 +193,7 @@ void main() {
     );
 
     test('nach Abbruch bleibt das Teilergebnis abrufbar', () async {
-      final created = await _call('POST', '/tools/slow_counter', {
+      final created = await _call('POST', '/tools/test_slow_counter', {
         'limit': 2000000000,
       });
       final id = created['id'] as String;
@@ -193,7 +206,9 @@ void main() {
     });
 
     test('schneller Lauf: 200 mit Endergebnis, ohne partial', () async {
-      final r = await _call('POST', '/tools/slow_counter', {'limit': 1000});
+      final r = await _call('POST', '/tools/test_slow_counter', {
+        'limit': 1000,
+      });
       expect(r['httpStatus'], 200);
       expect(r['value'], 1000);
       expect(r.containsKey('partial'), isFalse);

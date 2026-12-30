@@ -130,8 +130,7 @@ class _SymbolTableViewState extends State<SymbolTableView> {
       );
       if (mounted && locale == widget.locale) setState(() => _table = table);
     } on Object {
-      // Fehlende oder kaputte Tabelle: das Formular bleibt benutzbar; der Lauf
-      // meldet `error_symbol_asset` (Q1).
+      // Fehlende oder kaputte Tabelle: das Formular bleibt benutzbar.
       if (mounted) setState(() => _failed = true);
     }
   }

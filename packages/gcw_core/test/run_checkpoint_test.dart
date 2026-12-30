@@ -7,6 +7,8 @@ import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:test/test.dart';
 
+import 'support/slow_counter.dart';
+
 /// Ein Tool, das absichtlich fehlschlägt (RUN-018).
 final class _Boom extends CalcTool<int> {
   const _Boom();
@@ -26,8 +28,6 @@ final class _Boom extends CalcTool<int> {
   Result<ToolOutput> run(int model, RunContext ctx) =>
       throw StateError('kaputt');
 }
-
-ToolEntry get _slow => toolEntries.firstWhere((e) => e.id == 'slow_counter');
 
 void main() {
   group('checkpoint', () {
@@ -64,7 +64,9 @@ void main() {
       () async {
         final reported = <RunEvent>[];
         final ctx = RunContext(onEvent: reported.add);
-        final events = await _slow.runValues({'limit': 2500}, ctx).toList();
+        final events = await slowCounterEntry.runValues({
+          'limit': 2500,
+        }, ctx).toList();
         expect(events, hasLength(1));
         expect(events.single, isA<RunDone>());
         final progress = reported.whereType<RunProgress>().toList();
@@ -83,13 +85,17 @@ void main() {
       'Abbruch am Haltepunkt: Strom endet ohne Ereignis (RUN-015)',
       () async {
         final ctx = RunContext()..cancel();
-        final events = await _slow.runValues({'limit': 1000000}, ctx).toList();
+        final events = await slowCounterEntry.runValues({
+          'limit': 1000000,
+        }, ctx).toList();
         expect(events, isEmpty); // weder RunDone noch RunError
       },
     );
 
     test('Eingabefehler → ein RunError, kein Wurf', () async {
-      final events = await _slow.runValues({'limit': 0}, RunContext()).toList();
+      final events = await slowCounterEntry.runValues({
+        'limit': 0,
+      }, RunContext()).toList();
       expect(events.single, isA<RunError>());
       expect((events.single as RunError).error.kind, ErrorKind.input);
     });
@@ -117,12 +123,9 @@ void main() {
     });
   });
 
-  test('slow_counter ist ein normales CalcTool mit runMode manual', () {
-    expect(_slow.tool, isA<CalcTool<Object?>>());
-    expect(_slow.definition.runMode, RunMode.manual);
+  test('Betriebsart manual nur bei diesen Tools', () {
     expect(
       toolEntries
-          .where((e) => e.id != 'slow_counter')
           // Ein großer Bereich rechnet lange (RUN-020).
           .where((e) => e.id != 'numbersequence_range')
           // Alle drei probieren viele Schlüssel oder Texte durch.

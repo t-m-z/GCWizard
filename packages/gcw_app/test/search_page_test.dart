@@ -119,7 +119,7 @@ void main() {
   testWidgets('leeres Feld: die drei zuletzt benutzten Tools', (tester) async {
     final services = inMemoryServices();
     for (final (i, id) in [
-      'divide',
+      'quadratic_equation',
       'base64',
       'beghilos',
       'hex_dump',
@@ -135,7 +135,7 @@ void main() {
     for (final id in ['hex_dump', 'beghilos', 'base64']) {
       expect(_key('tool.$id'), findsOneWidget);
     }
-    expect(_key('tool.divide'), findsNothing);
+    expect(_key('tool.quadratic_equation'), findsNothing);
   });
 
   testWidgets('360 dp und Textskala 3.0: kein Überlauf', (tester) async {

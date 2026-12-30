@@ -1,6 +1,0 @@
-{
-  "tool.slow_counter": "Slow counter (job)",
-  "slow_counter.limit": "Count up to",
-  "slow_counter.counted": "Counted up to",
-  "slow_counter.keywords": "job fortschritt progress counter"
-}

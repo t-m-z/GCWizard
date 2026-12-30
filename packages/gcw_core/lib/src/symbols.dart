@@ -1,6 +1,6 @@
 /// Datensatz einer Symboltabelle (ADR-0025: Daten, keine Logik).
 ///
-/// Im Prototyp liest `flag_lookup` die Einträge aus einer JSON-Datei über den
+/// Eine Tabelle ohne Bilder liest die Einträge aus einer JSON-Datei über den
 /// Port `AssetSource`; im Zielbild kommen Bild-ZIP und `config.file` dazu.
 library;
 

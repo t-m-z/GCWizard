@@ -82,13 +82,16 @@ Future<void> pumpTool(
   AppServices? services,
   String locale = 'en',
   ToolSession? session,
+
+  /// Ein Tool nur für den Test statt des Tools mit der Kennung [id].
+  ToolEntry? entry,
   Size size = const Size(500, 1400),
   double textScale = 1.0,
 }) async {
   setSurface(tester, size);
   await preloadViews(tester);
   final used = services ?? inMemoryServices();
-  final entry = await used.loadTool(id);
+  final shown = entry ?? await used.loadTool(id);
   await tester.pumpWidget(
     AppScope(
       locale: locale,
@@ -107,7 +110,7 @@ Future<void> pumpTool(
         ),
         home: Scaffold(
           body: ToolPage(
-            entry: entry,
+            entry: shown,
             services: used,
             initialValues: values,
             session: session,

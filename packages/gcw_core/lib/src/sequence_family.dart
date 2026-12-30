@@ -250,7 +250,7 @@ Future<List<String>?> _lines(AssetSource? assets, String path) async {
   try {
     return (await assets.loadString(path)).trim().split(RegExp(r'\s+'));
   } on Object {
-    // Bewusst breit wie bei `flag_lookup`: Die App meldet eine fehlende Datei
+    // Bewusst breit: Die App meldet eine fehlende Datei
     // als `FlutterError`, das Dateisystem als `FileSystemException`.
     return null;
   }

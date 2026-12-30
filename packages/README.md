@@ -47,7 +47,7 @@ sh tool/check.sh
 
 ## Adressen und Web-Server
 
-Jede Seite hat eine Adresse ohne `#`, zum Beispiel `/tool/divide?numerator=6`. Die Regeln stehen in
+Jede Seite hat eine Adresse ohne `#`, zum Beispiel `/tool/quadratic_equation?a=6`. Die Regeln stehen in
 `gcw_app/lib/app/locations.dart`. Der Web-Server muss für jede Adresse, zu der es keine Datei gibt, `index.html` liefern;
 sonst scheitern Links und Neuladen (nginx: `try_files $uri $uri/ /index.html;`).
 
@@ -549,5 +549,6 @@ zu übernehmen:
 
 Teilen über das System, iOS (samt Universal Links).
 
-Die Tools aus dem Prototyp sind mit der alten App abgeglichen. `divide`, `slow_counter`, `checker_image` und `flag_lookup`
-haben dort kein Gegenstück: Sie zeigen eigene Eingabe, eigene Ausgabe, Dateien und Symboltabellen und dienen den Tests.
+Die Tools aus dem Prototyp sind mit der alten App abgeglichen. Vier davon hatten dort kein Gegenstück und sind entfernt:
+`divide`, `slow_counter`, `checker_image` und `flag_lookup` (Thomas (TMZ), 30.12.2026). Wo kein echtes Tool eine Fähigkeit
+des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests ein eigenes kleines Tool mit.

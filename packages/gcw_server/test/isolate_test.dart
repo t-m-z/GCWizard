@@ -10,12 +10,13 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:gcw_core/all_tools.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_server/server.dart';
 import 'package:gcw_server/src/isolate_run.dart';
 import 'package:gcw_server/src/jobs.dart';
 import 'package:test/test.dart';
+
+import 'support/slow_counter.dart';
 
 const _hangDefinition = ToolDefinition(
   id: 'test_hang',
@@ -44,7 +45,10 @@ final class _HangTool extends CalcTool<Object?> {
   }
 }
 
-List<ToolEntry> hangCatalog() => [...toolEntries, const ToolEntry(_HangTool())];
+List<ToolEntry> hangCatalog() => [
+  ...testCatalog(),
+  const ToolEntry(_HangTool()),
+];
 
 Future<({HttpServer server, HttpClient client})> _serve(
   ServerConfig config,
@@ -151,8 +155,7 @@ void main() {
     'Isolate-Lauf liefert Fortschritt, Teilergebnis und Endergebnis',
     () async {
       final registry = JobRegistry(const ServerConfig(), catalog: hangCatalog);
-      final entry = toolEntries.firstWhere((e) => e.id == 'slow_counter');
-      final job = registry.start(entry, {'limit': 20000});
+      final job = registry.start(slowCounterEntry, {'limit': 20000});
       await job.finished.future;
       expect(job.state, JobState.done);
       expect((job.output! as NumberOutput).value, 20000);
@@ -164,9 +167,11 @@ void main() {
   test(
     'ohne Isolate (GCW_ISOLATE=0) läuft derselbe Lauf im Server-Isolate',
     () async {
-      final registry = JobRegistry(const ServerConfig(useIsolate: false));
-      final entry = toolEntries.firstWhere((e) => e.id == 'slow_counter');
-      final job = registry.start(entry, {'limit': 2000});
+      final registry = JobRegistry(
+        const ServerConfig(useIsolate: false),
+        catalog: testCatalog,
+      );
+      final job = registry.start(slowCounterEntry, {'limit': 2000});
       await job.finished.future;
       expect(job.state, JobState.done);
       expect(job.exited.isCompleted, isFalse);
@@ -189,7 +194,7 @@ void main() {
 
   test('Startkosten (Messung): Mittel je Lauf < 100 ms', () async {
     final registry = JobRegistry(const ServerConfig());
-    final entry = toolEntries.firstWhere((e) => e.id == 'rotation_rot13');
+    final entry = testCatalog().firstWhere((e) => e.id == 'rotation_rot13');
     final values = {'mode': 'encode', 'input': 'abc'};
     await (registry.start(entry, values)).finished.future; // warm
     const n = 50;

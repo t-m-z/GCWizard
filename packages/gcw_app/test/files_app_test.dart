@@ -36,6 +36,15 @@ final class _BrokenPicker implements FilePickerPort {
   }) => throw StateError('kaputt');
 }
 
+/// Ein Bild von einem Punkt als Hexadezimalzahlen: das Tool macht eine Datei.
+const _png = {
+  'input':
+      '89504e470d0a1a0a0000000d4948445200000001000000010806000000'
+      '1f15c4890000000a49444154789c63000100000500010d0a2db4'
+      '0000000049454e44ae426082',
+  'digits': 'hex',
+};
+
 void main() {
   group('Dateifeld mit FilePickerPort (UI-029)', () {
     testWidgets('nicht verdrahtet: Hinweis, Knopf gesperrt, kein Lauf', (
@@ -149,26 +158,27 @@ void main() {
   });
 
   group('Bildausgabe (OUT-011, OUT-006)', () {
-    testWidgets('checker_image zeigt ein Bild, aber keinen Kopierknopf', (
-      tester,
-    ) async {
-      await pumpTool(tester, 'checker_image');
+    testWidgets('ein Bild, aber keinen Kopierknopf', (tester) async {
+      await pumpTool(tester, 'hexstring2file', values: _png);
+      await run(tester);
       expect(find.byKey(const ValueKey('result.image')), findsOneWidget);
       final image = tester.widget<Image>(
         find.byKey(const ValueKey('result.image')),
       );
       expect(image.image, isA<MemoryImage>());
-      expect(find.textContaining('checker-8x8.png · '), findsWidgets);
+      expect(find.textContaining('hex.png · '), findsWidgets);
       expect(find.byKey(const ValueKey('gcw_copy')), findsNothing);
     });
 
     testWidgets('Textskala 3.0 bei 360 dp läuft nicht über', (tester) async {
       await pumpTool(
         tester,
-        'checker_image',
+        'hexstring2file',
+        values: _png,
         size: const Size(360, 800),
         textScale: 3.0,
       );
+      await run(tester);
       expect(tester.takeException(), isNull);
     });
   });
@@ -179,9 +189,12 @@ void main() {
     Future<void> tapSave(WidgetTester tester, FileSaver saver) async {
       await pumpTool(
         tester,
-        'checker_image',
+        'hexstring2file',
+        values: _png,
         services: inMemoryServices(saveFile: saver),
       );
+      await run(tester);
+      await tester.ensureVisible(save);
       await tester.tap(save);
       await tester.pumpAndSettle();
     }
@@ -194,7 +207,7 @@ void main() {
         saved = file;
         return true;
       });
-      expect(saved!.name, 'checker-8x8.png');
+      expect(saved!.name, 'hex.png');
       expect(saved!.mime, 'image/png');
       expect(saved!.bytes.sublist(1, 4), 'PNG'.codeUnits);
       expect(find.text('File saved.'), findsOneWidget);
@@ -267,10 +280,7 @@ void main() {
     Future<(AppServices, TabsController, String)> seeded() async {
       final services = inMemoryServices();
       final tabs = TabsController(services)
-        ..duplicate(await services.loadTool('checker_image'), {
-          'cells': 2,
-          'scale': 2,
-        });
+        ..duplicate(await services.loadTool('hexstring2file'), _png);
       return (services, tabs, tabs.tabs.single.id);
     }
 
@@ -345,7 +355,7 @@ void main() {
         final (_, tabs, id) = await seeded();
         final ok = await tabs.push(
           id,
-          OpenToolAction('divide', {
+          OpenToolAction('quadratic_equation', {
             'file': _file('x', [1]),
           }),
         );
@@ -375,10 +385,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
       // Ziel zeigt Dateiname und Größe und hat schon gerechnet.
-      expect(
-        tester.widget<Text>(_summary).data,
-        startsWith('checker-2x2.png · '),
-      );
+      expect(tester.widget<Text>(_summary).data, startsWith('hex.png · '));
       expect(find.textContaining('89 50 4e 47'), findsWidgets);
       expect(find.textContaining('no longer available'), findsNothing);
 
@@ -388,7 +395,7 @@ void main() {
       final raw = (await services.storage.readString('v1/tabs/$id'))!;
       final frames =
           ((jsonDecode(raw) as Map)['data'] as Map)['frames'] as List;
-      expect((frames[0] as Map)['values'], {'cells': 2, 'scale': 2});
+      expect((frames[0] as Map)['values'], _png);
       final file = ((frames[1] as Map)['values'] as Map)['file'] as Map;
       expect(file.keys.toSet(), {'asset', 'name', 'size', 'mime'});
     });

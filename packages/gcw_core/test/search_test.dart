@@ -124,9 +124,9 @@ void main() {
 
   test('Deutsch und Englisch zugleich, Umlaute auch ausgeschrieben', () async {
     final search = await _german();
-    final index = _ids(search.find('schachbrett'));
-    expect(index, contains('checker_image'));
-    expect(_ids(search.find('checkerboard')), contains('checker_image'));
+    final index = _ids(search.find('quadratische'));
+    expect(index, contains('quadratic_equation'));
+    expect(_ids(search.find('quadratic')), contains('quadratic_equation'));
     expect(
       _ids(search.find('Verschlüsselung')),
       _ids(search.find('verschluesselung')),
