@@ -126,6 +126,14 @@ void main() {
         'tableAuthentificationCode' : BundeswehrTalkingBoardAuthentificationTable(xAxis: AUTH_CODE_X_AXIS, yAxis: AUTH_CODE_Y_AXIS, Content: AUTH_CODE_CONTENT, Encoding: {}),
         'expectedOutput' : BundeswehrTalkingBoardAuthentificationOutput(ResponseCode: [BUNDESWEHR_TALKINGBOARD_AUTH_RESPONSE_OK], Tupel1: [], Tupel2: [], Tupel3: [], Number: '', Details: '')},
 
+      // VO = B, but there is no row B in the table
+      {'currentCallSign' : 'BERTA',
+        'currentAuth' : 'VO ZG OI',
+        'currentLetterAuth' : 'Y',
+        'tableNumeralCode' : BundeswehrTalkingBoardAuthentificationTable(xAxis: NUMERAL_CODE_X_AXIS, yAxis: NUMERAL_CODE_Y_AXIS, Content: NUMERAL_CODE_CONTENT, Encoding: {}),
+        'tableAuthentificationCode' : BundeswehrTalkingBoardAuthentificationTable(xAxis: AUTH_CODE_X_AXIS, yAxis: AUTH_CODE_Y_AXIS, Content: AUTH_CODE_CONTENT, Encoding: {}),
+        'expectedOutput' : BundeswehrTalkingBoardAuthentificationOutput(ResponseCode: [BUNDESWEHR_TALKINGBOARD_AUTH_RESPONSE_NOT_OK], Tupel1: [], Tupel2: [], Tupel3: [], Number: '', Details: '')},
+
     ];
 
     for (var elem in _inputsToExpected) {
@@ -246,6 +254,11 @@ void main() {
         'expectedOutput' : BundeswehrTalkingBoardCodingOutput(
             ResponseCode: BUNDESWEHR_TALKINGBOARD_CODE_RESPONSE_OK,
             Details: GC7DF7R_plainText)},
+
+      // the first cell, pairs from the same axis have no meaning
+      { 'cypherText' : 'IO OI IX',
+        'tableNumeralCode' : BundeswehrTalkingBoardAuthentificationTable(xAxis: NUMERAL_CODE_X_AXIS, yAxis: NUMERAL_CODE_Y_AXIS, Content: NUMERAL_CODE_CONTENT, Encoding: {}),
+        'expectedOutput' : BundeswehrTalkingBoardCodingOutput(ResponseCode: BUNDESWEHR_TALKINGBOARD_CODE_RESPONSE_OK, Details: '00')},
     ];
 
     for (var elem in _inputsToExpected) {

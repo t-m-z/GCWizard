@@ -88,7 +88,7 @@ final _GRID_CONFIGURATIONS = {
     10,
     enumeration: '1-100',
   ),
-  'grid_chessboard': _GridConfiguration(_GridType.BOXES, 8, 8, columnEnumeration: 'ABCDEFGH', rowEnumeration: '1-8'),
+  'grid_chessboard': _GridConfiguration(_GridType.BOXES, 8, 8, columnEnumeration: 'ABCDEFGH', rowEnumeration: '87654321'),
   'grid_germanlotto': _GridConfiguration(
     _GridType.BOXES,
     7,

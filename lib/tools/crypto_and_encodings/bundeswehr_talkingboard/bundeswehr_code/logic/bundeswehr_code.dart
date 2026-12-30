@@ -73,7 +73,7 @@ String _decodeNumeralCode(String tupel, BundeswehrTalkingBoardAuthentificationTa
     index = tableNumeralCode.xAxis.indexOf(tupel[0]) + 13 * tableNumeralCode.yAxis.indexOf(tupel[1]);
   }
 
-  if (0 < index && index < 169) {
+  if (0 <= index && index < 169) {
     return tableNumeralCode.Content[index];
   } else {
     return '';

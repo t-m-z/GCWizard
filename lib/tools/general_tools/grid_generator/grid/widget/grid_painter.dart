@@ -576,7 +576,7 @@ class _CustomGridPainter extends CustomPainter {
         var x = j * boxWidth;
         var y = i * boxHeight;
 
-        var point = gridState.firstWhereOrNull((_GridPoint point) => point.point.x == j && point.point.y == i);
+        var point = gridState.lastWhereOrNull((_GridPoint point) => point.point.x == j && point.point.y == i);
         paint.color = point != null ? _GRID_COLORS[point.color]!['color']! : themeColors().gridBackground();
         paint.style = PaintingStyle.fill;
 

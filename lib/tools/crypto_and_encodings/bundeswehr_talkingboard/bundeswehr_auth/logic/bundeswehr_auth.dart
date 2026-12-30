@@ -517,6 +517,10 @@ BundeswehrTalkingBoardAuthentificationOutput checkAuthBundeswehr(
     String digit = '';
     index_x = tableAuthentificationCode.xAxis.indexOf(currentLetterAuth);
     index_y = tableAuthentificationCode.yAxis.indexOf(char);
+    if (index_y < 0) {
+      // The table has no row for this letter.
+      return BundeswehrTalkingBoardAuthentificationOutput(ResponseCode: [BUNDESWEHR_TALKINGBOARD_AUTH_RESPONSE_NOT_OK]);
+    }
     digit = tableAuthentificationCode.Content[index_x + index_y * 5];
     details = details + '\nAuthent. Code\n';
     details = details + char + currentLetterAuth + ' ⇒ ' + digit + '\n';

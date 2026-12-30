@@ -188,6 +188,7 @@ class _BundeswehrTalkingBoardAuthentificationState
       onChanged: (text) {
         setState(() {
           _currentAuthTableCustom = _authTableMaskFormatter.getMaskedText();
+          _buildAuthTable(custom: true, authTable: _currentAuthTableCustom);
           _calculateOutput();
         });
       },
@@ -204,6 +205,10 @@ class _BundeswehrTalkingBoardAuthentificationState
         setState(() {
           _currentNumeralCodeXaxisCustom =
               _numeralCodeXAxisCodeMaskFormatter.getMaskedText();
+          _buildNumeralCode(
+              custom: true,
+              xAxis: _currentNumeralCodeXaxisCustom,
+              yAxis: _currentNumeralCodeYaxisCustom);
           _calculateOutput();
         });
       },
@@ -220,6 +225,10 @@ class _BundeswehrTalkingBoardAuthentificationState
         setState(() {
           _currentNumeralCodeYaxisCustom =
               _numeralCodeYAxisCodeMaskFormatter.getMaskedText();
+          _buildNumeralCode(
+              custom: true,
+              xAxis: _currentNumeralCodeXaxisCustom,
+              yAxis: _currentNumeralCodeYaxisCustom);
           _calculateOutput();
         });
       },
@@ -261,7 +270,7 @@ class _BundeswehrTalkingBoardAuthentificationState
               text: BundeswehrTalkingBoard(
                   xAxisNumeralCode: _tableNumeralCode.xAxis,
                   yAxisNumeralCode: _tableNumeralCode.yAxis,
-                  AuthentificationCode: []).toString(),
+                  AuthentificationCode: _tableAuthentificationCode.Content).toString(),
               saveFileTypeText: FileType.JSON,
               saveFilenamePrefix: 'BWTalkingBoard',
             ),
@@ -304,30 +313,21 @@ class _BundeswehrTalkingBoardAuthentificationState
                 as Map<String, dynamic>);
 
         setState(() {
-          _tableNumeralCode = BundeswehrTalkingBoardAuthentificationTable(
-            xAxis: bwTalkingBoard.xAxisNumeralCode,
-            yAxis: bwTalkingBoard.yAxisNumeralCode,
-            Content: BUNDESWEHR_TALKINGBOARD_NUMERALCODE,
-          );
-          _tableAuthentificationCode =
-              BundeswehrTalkingBoardAuthentificationTable(
-            xAxis: BUNDESWEHR_TALKINGBOARD_AUTH_TABLE_X_AXIS,
-            yAxis: BUNDESWEHR_TALKINGBOARD_AUTH_TABLE_Y_AXIS,
-            Content: bwTalkingBoard.AuthentificationCode,
-          );
-          _authTableString = BundeswehrTalkingBoardCreateAuthTableString(
-              bwTalkingBoard.AuthentificationCode);
-          _numeralCodeString =
-              BundeswehrTalkingBoardCreateNumeralCodeTableString(
-                  bwTalkingBoard.xAxisNumeralCode,
-                  bwTalkingBoard.yAxisNumeralCode);
-
           _currentNumeralCodeXaxisCustom =
               bwTalkingBoard.xAxisNumeralCode.join('');
           _currentNumeralCodeYaxisCustom =
               bwTalkingBoard.yAxisNumeralCode.join('');
-          _currentAuthTableCustom =
-              bwTalkingBoard.AuthentificationCode.join(' ');
+          // Older files do not contain the authentification table.
+          _currentAuthTableCustom = bwTalkingBoard.AuthentificationCode
+              .where((code) => code.isNotEmpty)
+              .take(65)
+              .join(' ');
+
+          _buildNumeralCode(
+              custom: true,
+              xAxis: _currentNumeralCodeXaxisCustom,
+              yAxis: _currentNumeralCodeYaxisCustom);
+          _buildAuthTable(custom: true, authTable: _currentAuthTableCustom);
 
           _numeralCodeCustomXaxis.text = _currentNumeralCodeXaxisCustom;
           _numeralCodeCustomYaxis.text = _currentNumeralCodeYaxisCustom;
@@ -414,6 +414,7 @@ class _BundeswehrTalkingBoardAuthentificationState
       onChanged: (value) {
         setState(() {
           _currentMode = value;
+          _calculateOutput();
         });
       },
     );
@@ -576,6 +577,9 @@ class _BundeswehrTalkingBoardAuthentificationState
 
     if (custom) {
       if (authTable.isEmpty) {
+        _tableAuthentificationCode =
+            BundeswehrTalkingBoardAuthentificationTable(
+                yAxis: [], xAxis: [], Content: []);
         _authTableString =
             BUNDESWEHR_TALKINGBOARD_AUTH_RESPONSE_EMPTY_CUSTOM_AUTH_TABLE;
         return;
@@ -603,6 +607,7 @@ class _BundeswehrTalkingBoardAuthentificationState
           authCode.add(element);
         }
       });
+      if (authCode.length != 65) return; // invalid, see above
     } else {
       var random = getRandom();
       int rnd = 0;
@@ -664,7 +669,11 @@ class _BundeswehrTalkingBoardAuthentificationState
     List<String> _numeralCode = [];
 
     if (custom) {
+      xAxis = xAxis.toUpperCase();
+      yAxis = yAxis.toUpperCase();
       if (xAxis.isEmpty || yAxis.isEmpty) {
+        _tableNumeralCode = BundeswehrTalkingBoardAuthentificationTable(
+            yAxis: [], xAxis: [], Content: []);
         _numeralCodeString =
             BUNDESWEHR_TALKINGBOARD_AUTH_RESPONSE_EMPTY_CUSTOM_NUMERAL_TABLE;
         return;
