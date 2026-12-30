@@ -18,10 +18,21 @@ const alphabetValuesDefinition = ToolDefinition(
     FieldSpec(
       'alphabet',
       'alphabet_values.alphabet',
-      AlphabetFieldKind(),
+      AlphabetFieldKind(custom: true),
       defaultValue: 'az',
     ),
+    FieldSpec(
+      'custom_alphabet',
+      'alphabet_values.custom',
+      TextFieldKind(multiline: true),
+      defaultValue: '',
+    ),
   ]),
+  savedInputs: SavedInputs(
+    ['custom_alphabet'],
+    onOpen: {'alphabet': customAlphabet},
+    shared: 'alphabets',
+  ),
   keywords: [
     'alphabet_values.keywords',
   ], // Suchbegriffe als ARB-Text (L10N-012)

@@ -45,6 +45,7 @@ import 'run_area.dart';
 import 'result_view.dart';
 import 'run_session.dart';
 import 'deeplink.dart';
+import 'saved_inputs.dart';
 import 'services.dart';
 import 'share_dialog.dart';
 import 'tool_data.dart';
@@ -530,6 +531,22 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     return '$title · ${tr(locale, member.labelKey)}';
   }
 
+  /// Trägt gespeicherte Werte ein. Was das Tool heute nicht mehr annimmt,
+  /// entfällt.
+  void _openSaved(Map<String, Object?> values) {
+    final controller = _viewController();
+    for (final field in _definition.body.fields) {
+      final value = values[field.id];
+      if (value == null) continue;
+      final checked = validateValues(
+        [field],
+        {field.id: value},
+        catalogs: catalogs,
+      );
+      if (checked is Ok) controller.setValue(field.id, value);
+    }
+  }
+
   Widget _buildForm(String locale) {
     // Welches Feld hat der Kern beanstandet? Nur dieses wird markiert.
     final runError = _session.controller.state.error;
@@ -597,6 +614,18 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         },
                       ),
                     ),
+                  ),
+                if (_definition.savedInputs case final saved?)
+                  SavedInputsBar(
+                    saved: saved,
+                    data: savedInputStore(
+                      widget.services.storage,
+                      _definition.id,
+                      saved,
+                    ),
+                    values: _form.values(),
+                    locale: locale,
+                    onOpen: _openSaved,
                   ),
                 // Knopf, Fortschritt und Abbrechen liegen in der `GcwRunArea`
                 // (Ergebnisbereich, RUN-025); unter `auto` gibt es keinen Knopf.

@@ -56,6 +56,15 @@ const coordsVariablecoordinateDefinition = ToolDefinition(
       defaultValue: false,
     ),
   ]),
+  savedInputs: SavedInputs([
+    'coordinate',
+    'variables',
+    'padding',
+    'bearing',
+    'distance',
+    'unit',
+    'reverse',
+  ]),
   keywords: ['coords_variablecoordinate.keywords'],
   licenses: [
     ToolLicensePortedCode(

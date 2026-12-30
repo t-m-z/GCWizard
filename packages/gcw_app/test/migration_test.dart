@@ -71,6 +71,19 @@ Map<String, Object> _old() => {
     }),
     '{"text":"ohne Zeit"}',
   ],
+  'alphabetvalues_custom_alphabets': [
+    '{"key":"u","name":"Mein","alphabet":{"A":"1","Ä":"1,5","SCH":"7"}}',
+    '{"key":"v","name":"Mein","alphabet":{"A":"2"}}',
+    '{"key":"w","name":"leer","alphabet":{}}',
+  ],
+  'coord_variablecoordinate_formulas': [
+    '{"id":1,"name":"Final","formula":"N 52° [A].000 E 13° 0.000",'
+        '"projection":{"distance":"[A]*2",'
+        '"distanceUnit":"common_unit_length_nm_name","bearing":"90",'
+        '"reverse":true},"values":[{"id":1,"key":"A","value":"1-3"}]}',
+    '{"id":2,"name":"","formula":"N 1 E 2","projection":{},"values":[]}',
+  ],
+  'randomizer_lists': '{"Team":["Anna","Ben"],"Leer":[]}',
   'clipboard_keep_entries_in_days': 7,
   'clipboard_max_items': 25,
   'coord_default_format': 'coords_utm',
@@ -119,7 +132,7 @@ void main() {
   test('Übernimmt jeden Bereich, Kaputtes und Unbekanntes entfällt', () async {
     final services = _services();
     final added = await importLegacyData(services, _old(), replace: false);
-    expect(added, (favorites: 3, groups: 1, points: 2));
+    expect(added, (favorites: 3, groups: 1, points: 2, saved: 5));
 
     Future<Object?> tool(String id) =>
         ToolDataStore(services.storage, id).read();
@@ -149,6 +162,46 @@ void main() {
     final map = readDrawing((await tool('coords_openmap'))!)!;
     expect([for (final point in map.points) point.name], ['Start', 'Zwei']);
     expect(await tool('multi_tool'), hasLength(2));
+    expect(await tool('shared/alphabets'), [
+      {
+        'name': 'Mein',
+        'values': {'custom_alphabet': 'A = 1\nÄ = 1, 5\nSCH = 7'},
+      },
+      {
+        'name': 'Mein (2)',
+        'values': {'custom_alphabet': 'A = 2'},
+      },
+    ]);
+    expect(await tool('randomizer_lists'), [
+      {
+        'name': 'Team',
+        'values': {'items': 'Anna\nBen'},
+      },
+    ]);
+    expect(await tool('coords_variablecoordinate'), [
+      {
+        'name': 'Final',
+        'values': {
+          'coordinate': 'N 52° [A].000 E 13° 0.000',
+          'variables': 'A = 1-3',
+          'bearing': '90',
+          'distance': '[A]*2',
+          'unit': 'nautical_mile',
+          'reverse': true,
+        },
+      },
+      {
+        'name': 'N 1 E 2',
+        'values': {
+          'coordinate': 'N 1 E 2',
+          'variables': '',
+          'bearing': '',
+          'distance': '',
+          'unit': 'meter',
+          'reverse': false,
+        },
+      },
+    ]);
     expect(
       [for (final entry in await services.clipboard.load()) entry.text],
       ['neu', 'älter ✓'],
@@ -166,7 +219,7 @@ void main() {
     await importLegacyData(services, _old(), replace: true);
     final first = await _dump(services);
     final added = await importLegacyData(services, _old(), replace: true);
-    expect(added, (favorites: 0, groups: 0, points: 0));
+    expect(added, (favorites: 0, groups: 0, points: 0, saved: 0));
     expect(await _dump(services), first);
   });
 
@@ -208,7 +261,12 @@ void main() {
       final added = await importLegacyData(services, {
         for (final key in legacyKeys.keys) key: junk,
       }, replace: true);
-      expect(added, (favorites: 0, groups: 0, points: 0), reason: '$junk');
+      expect(added, (
+        favorites: 0,
+        groups: 0,
+        points: 0,
+        saved: 0,
+      ), reason: '$junk');
     }
   });
 

@@ -187,7 +187,10 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
         if (category == null || c.key == category)
           for (final unit in c.units) unit.key,
     ]),
-    AlphabetFieldKind() => _enum([for (final a in alphabets) a.key]),
+    AlphabetFieldKind(:final custom) => _enum([
+      for (final a in alphabets) a.key,
+      if (custom) customAlphabet,
+    ]),
     DateTimeFieldKind(:final time) => {
       'type': 'string',
       'pattern': time

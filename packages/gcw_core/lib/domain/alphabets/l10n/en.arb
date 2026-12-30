@@ -1,0 +1,4 @@
+{
+  "error_letter_syntax": "Cannot read this line: “{line}”. Valid examples are A = 1, SCH = 5 or Ä = 1, 5.",
+  "error_letter_twice": "This letter is listed twice: “{line}”."
+}

@@ -143,9 +143,16 @@ final class UnitFieldKind extends FieldKind {
 }
 
 /// Ein Alphabet aus dem Erweiterungspunkt „Alphabete“ (`String`, Alphabet-ID).
+///
+/// Mit [custom] gibt es zusätzlich [customAlphabet]; das Alphabet steht dann in
+/// einem eigenen Textfeld des Tools.
 final class AlphabetFieldKind extends FieldKind {
-  const AlphabetFieldKind();
+  final bool custom;
+  const AlphabetFieldKind({this.custom = false});
 }
+
+/// Auswahl „eigenes Alphabet“ in [AlphabetFieldKind] und [lettersField].
+const customAlphabet = 'custom';
 
 /// Datum und Uhrzeit im gregorianischen Kalender (`String`, ISO 8601 ohne
 /// Zeitzone: `2023-06-17T20:24:32`, Jahre vor 0 als `-0044`).
@@ -208,7 +215,7 @@ const lettersField = FieldSpec(
     Choice('el', 'letters.alphabet_el'),
     Choice('el_accents', 'letters.alphabet_el_accents'),
     Choice('ru', 'letters.alphabet_ru'),
-    Choice('custom', 'letters.alphabet_custom'),
+    Choice(customAlphabet, 'letters.alphabet_custom'),
   ]),
   defaultValue: 'az',
 );
@@ -603,8 +610,9 @@ Result<Object> _check(
       return units.any((u) => u.key == value)
           ? Ok(value)
           : _error('error_choice_unknown', id, value: value);
-    case AlphabetFieldKind():
+    case AlphabetFieldKind(:final custom):
       if (value is! String) return _error('error_field_type', id);
+      if (custom && value == customAlphabet) return Ok(value);
       return catalogs.alphabets.any((a) => a.key == value)
           ? Ok(value)
           : _error('error_choice_unknown', id, value: value);

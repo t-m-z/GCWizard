@@ -36,7 +36,7 @@ Future<void> _tap(WidgetTester tester, Finder finder) async {
 
 Future<void> _type(WidgetTester tester, String key, String text) async {
   final field = find.descendant(
-    of: _k(key),
+    of: key == 'text' ? find.byKey(const ValueKey('dialog.text')) : _k(key),
     matching: find.byType(EditableText),
   );
   await tester.enterText(field, text);
@@ -51,13 +51,13 @@ void main() {
 
     await _tap(tester, _k('create'));
     await _type(tester, 'text', 'GC123');
-    await _tap(tester, _k('done'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.done')));
     expect(find.text('GC123'), findsOneWidget);
     expect(_k('unsaved'), findsNothing);
 
     await _tap(tester, _k('formula_add'));
     await _type(tester, 'formula', 'A+AB');
-    await _tap(tester, _k('done'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.done')));
     await tester.pump(const Duration(seconds: 1));
     expect(find.textContaining('Cannot be calculated'), findsOneWidget);
 
@@ -91,7 +91,7 @@ void main() {
 
     await _tap(tester, _k('menu.group'));
     await _tap(tester, find.text('Delete'));
-    await _tap(tester, _k('confirm'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.confirm')));
     expect(await _saved(services.storage), isEmpty);
     expect(_k('create'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -160,7 +160,7 @@ void main() {
     await _tap(tester, find.text('( ) → [ ]'));
     expect(find.text('[A] x [2 x (A)]'), findsOneWidget);
     await _tap(tester, find.text('x → *'));
-    await _tap(tester, _k('done'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.done')));
     await tester.pump(const Duration(seconds: 1));
     await _tap(tester, find.text('2 results'));
     expect(find.text('= 1 * 2'), findsOneWidget);
@@ -174,10 +174,10 @@ void main() {
     await pumpTool(tester, 'formulasolver', services: services);
     await _tap(tester, _k('import'));
     await _type(tester, 'text', 'kein JSON');
-    await _tap(tester, _k('done'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.done')));
     expect(find.text('This is not a formula group.'), findsOneWidget);
     await _type(tester, 'text', jsonEncode(_group).replaceAll('"', '“'));
-    await _tap(tester, _k('done'));
+    await _tap(tester, find.byKey(const ValueKey('dialog.done')));
     expect(find.text('GC123'), findsOneWidget);
     expect(await _saved(services.storage), [_group]);
   });
