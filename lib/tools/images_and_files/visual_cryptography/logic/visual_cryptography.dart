@@ -84,46 +84,51 @@ int _detectPixelSize(Image.Image image1, Image.Image image2) {
   return __detectPixelSize(image1);
 }
 
+/// Largest raster on which (nearly) all changes between black and white are placed
 int __detectPixelSize(Image.Image image) {
-  var refOffset = _detectReferenceCorner(image);
-  var refPixel = _blackPixel(image.getPixel(refOffset.x, refOffset.y));
+  var width = image.width;
+  var height = image.height;
+  var columns = List<int>.filled(width + 1, 0);
+  var rows = List<int>.filled(height + 1, 0);
+  var changes = 0;
 
-  for (var offset = 1; offset < min(image.width - refOffset.x, image.height - refOffset.y); offset++) {
-    if ((_blackPixel(image.getPixel(refOffset.x + offset, refOffset.y)) != refPixel) ||
-        (_blackPixel(image.getPixel(refOffset.x, refOffset.y + offset)) != refPixel)) {
-      return offset;
+  var previousRow = List<bool>.filled(width, false);
+  for (var y = 0; y < height; y++) {
+    for (var x = 0; x < width; x++) {
+      var black = _blackPixel(image.getPixel(x, y));
+      if (y > 0 && black != previousRow[x]) {
+        rows[y]++;
+        changes++;
+      }
+      previousRow[x] = black;
+      if (x > 0 && black != previousRow[x - 1]) {
+        columns[x]++;
+        changes++;
+      }
     }
+  }
+  if (changes == 0) return 1;
+
+  // the borders, otherwise the raster would be arbitrary if there are only few changes
+  columns[0]++;
+  columns[width]++;
+  rows[0]++;
+  rows[height]++;
+
+  for (var size = min(width, height); size > 1; size--) {
+    if (_fitsRaster(columns, size) && _fitsRaster(rows, size)) return size;
   }
   return 1;
 }
 
-Point<int> _detectReferenceCorner(Image.Image image) {
-  var offsetX = 0;
-  var offsetY = 0;
-  var found = false;
-
-  for (var x = 0; x < image.width; x++) {
-    for (var y = 0; y < image.height; y++) {
-      if (_blackPixel(image.getPixel(x, y))) {
-        offsetX = x;
-        found = true;
-        break;
-      }
-    }
-    if (found) break;
+bool _fitsRaster(List<int> changes, int size) {
+  var counts = List<int>.filled(size, 0);
+  var sum = 0;
+  for (var i = 0; i < changes.length; i++) {
+    counts[i % size] += changes[i];
+    sum += changes[i];
   }
-  found = false;
-  for (var y = 0; y < image.height; y++) {
-    for (var x = 0; x < image.width; x++) {
-      if (_blackPixel(image.getPixel(x, y))) {
-        offsetY = y;
-        found = true;
-        break;
-      }
-    }
-    if (found) break;
-  }
-  return Point<int>(offsetX, offsetY);
+  return counts.reduce(max) >= sum * 0.98;
 }
 
 Future<({int offsetX, int offsetY})?> _offsetAutoCalc(Uint8List image1, Uint8List image2, int? offsetX, int? offsetY,
@@ -427,11 +432,12 @@ bool _blackArea(Image.Image image1, Image.Image image2, int x, int y, int offset
       _blackResultPixel(image1.getPixel(x + pixelSize, y + pixelSize), image2.getPixel(x + pixelSize - offsetX, y + pixelSize - offsetY));
 }
 
+/// Overlapping area in cells; the offsets are in pixels
 ({int minX, int maxX, int minY, int maxY}) _coreImageSize(Image.Image image1, Image.Image image2, int offsetX, int offsetY,
     int pixelSize) {
-  var minX = max(offsetX * pixelSize, 0);
+  var minX = max(offsetX, 0) ~/ pixelSize;
   var maxX = (min(image1.width, image2.width + offsetX)/ pixelSize).ceil();
-  var minY = max(offsetY * pixelSize, 0);
+  var minY = max(offsetY, 0) ~/ pixelSize;
   var maxY = (min(image1.height, image2.height + offsetY)/ pixelSize).ceil();
 
   return (minX: minX, maxX: maxX, minY: minY, maxY: maxY);

@@ -10,16 +10,19 @@ String _kToImageOriginal(String kString){
   String pixel = '';
   String line = '';
 
-  BigInt k = BigInt.parse(kString);
+  BigInt? k = BigInt.tryParse(kString);
+  if (k == null) return '';
 
   BigInt n17 = BigInt.from(17);
 
-  if (k % n17 == BigInt.zero) {
-    k = k ~/ n17;
-    binary = convertBase(k.toString(), 10, 2).padLeft(1802, '0');
-    for (int i = 0; i < 106; i++) {
-      imageBinary.add(binary.substring(i * 17, i * 17 + 17));
-    }
+  if (k % n17 != BigInt.zero) return '';
+
+  k = k ~/ n17;
+  binary = convertBase(k.toString(), 10, 2).padLeft(1802, '0');
+  // Only the lowest 1802 bits belong to the image
+  binary = binary.substring(binary.length - 1802);
+  for (int i = 0; i < 106; i++) {
+    imageBinary.add(binary.substring(i * 17, i * 17 + 17));
   }
 
   binary = imageBinary.join('');
@@ -40,7 +43,9 @@ String _kToImageCustom(String kString, int width, int height, int colors){
 
   String binary = '';
 
-  BigInt k = BigInt.parse(kString);
+  BigInt? k = BigInt.tryParse(kString);
+  if (k == null) return '';
+
   BigInt h = BigInt.from(height);
   BigInt c = BigInt.from(colors);
 
@@ -102,29 +107,18 @@ class TupperData {
     }
   }
 
-  int _getColors(List<List<int>> board){
-    List<int> palette = [];
-    for (List<int> row in board) {
-      for (int column in row) {
-        if (!palette.contains(column)) {
-          palette.add(column);
-        }
-      }
-    }
-    return palette.length;
-  }
-
-  BigInt _getKCustom() {
+  BigInt _getKCustom(int colors) {
     int height = currentBoard.length;
     int width = currentBoard[0].length;
-    int colors = _getColors(currentBoard);
 
     BigInt k = BigInt.zero;
     BigInt c = BigInt.from(colors);
 
     for (int j = 0; j < width; j++) {
       for (int i = 0; i < height; i++) {
-        k += BigInt.from(currentBoard[height - i - 1][j]) * c.pow(j * height + i);
+        var color = currentBoard[height - i - 1][j];
+        if (color >= colors) color = 1; // the board shows it in black
+        k += BigInt.from(color) * c.pow(j * height + i);
       }
     }
 
@@ -170,11 +164,12 @@ class TupperData {
     return k;
   }
 
-  BigInt getK(bool original) {
+  /// [colors]: number of colors that can be chosen, not only those used on the board
+  BigInt getK(bool original, {int colors = 2}) {
     if (original)  {
       return _getKOriginal();
     } else {
-      return _getKCustom();
+      return _getKCustom(colors);
     }
   }
 }

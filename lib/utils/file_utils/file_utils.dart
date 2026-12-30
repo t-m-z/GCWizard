@@ -161,8 +161,7 @@ const Map<FileType, FileTypeInfo> _FILE_TYPES = {
     '7z',
     '7zip'
   ], magic_bytes: <List<int>>[
-    [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C],
-    [0x30, 0x26, 0xB2, 0x75]
+    [0x37, 0x7A, 0xBC, 0xAF, 0x27, 0x1C]
   ], mime_types: [
     'application/x-7z-compressed',
     'application/octet-stream'
@@ -180,7 +179,6 @@ const Map<FileType, FileTypeInfo> _FILE_TYPES = {
   FileType.RAR: FileTypeInfo(extensions: [
     'rar'
   ], magic_bytes: <List<int>>[
-    [0x1F, 0x8B, 0x08, 0x00],
     [0x52, 0x61, 0x72, 0x21, 0x1A, 0x07, 0x00],
     [0x52, 0x61, 0x72, 0x21, 0x1A, 0x07, 0x01, 0x00]
   ], mime_types: [
@@ -211,11 +209,6 @@ const Map<FileType, FileTypeInfo> _FILE_TYPES = {
     'audio/wmv'
   ], magic_bytes: <List<int>>[
     [0x30, 0x26, 0xB2, 0x75],
-  ], magic_bytes_detail: <int>[
-    0x57,
-    0x41,
-    0x56,
-    0x45
   ], file_class: FileClass.SOUND),
 
   FileType.WAV: FileTypeInfo(extensions: [
@@ -474,6 +467,7 @@ FileType getFileType(Uint8List blobBytes, {FileType defaultType = FileType.TXT})
           const ListEquality<int>().equals(blobBytes.sublist(offset, offset + bytes.length), bytes)) {
         // test if RIFF then test for details
         if (const ListEquality<int>().equals(bytes, RIFF)) {
+          if (blobBytes.length < 12) continue;
           for (var fileTypeContainer in _FILE_TYPES.keys) {
             var _magicBytesDetails = magicBytesDetail(fileTypeContainer);
             if (const ListEquality<int>().equals(blobBytes.sublist(8, 12), _magicBytesDetails)) {

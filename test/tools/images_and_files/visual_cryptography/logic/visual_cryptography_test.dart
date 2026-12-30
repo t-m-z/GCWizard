@@ -5,6 +5,7 @@ import "package:flutter_test/flutter_test.dart";
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:gc_wizard/tools/images_and_files/visual_cryptography/logic/visual_cryptography.dart';
 import 'package:gc_wizard/utils/list_utils.dart';
+import 'package:image/image.dart' as Image;
 import 'package:path/path.dart' as path;
 
 var testDirPath = 'test/tools/images_and_files/visual_cryptography/resources/';
@@ -73,6 +74,36 @@ void main() {
         var _actual = await encodeImagesAsync(GCWAsyncExecuterParameters(para));
         expect(uint8ListEquals(_actual!.image1, _getFileData(elem['expectedOutput1'] as String)), true);
       });
+    }
+  });
+
+  group("visual_cryptography.encode, cleanImage:", () {
+    // picture with an irregular pattern
+    var source = Image.Image(width: 14, height: 11);
+    for (var pixel in source) {
+      var value = (pixel.x * pixel.x + 3 * pixel.y * pixel.y + pixel.x * pixel.y) % 7 < 3 ? 0 : 255;
+      pixel.setRgb(value, value, value);
+    }
+
+    for (var pixelSize in [1, 2, 5]) {
+      for (var offset in const [(0, 0), (3, 0), (4, 3), (-3, 2), (-2, -5)]) {
+        test('pixelSize: $pixelSize offset: $offset', () async {
+          var encoded = (await encodeImagesAsync(GCWAsyncExecuterParameters((
+            image: Image.encodePng(source),
+            keyImage: null as Uint8List?,
+            offsetX: offset.$1,
+            offsetY: offset.$2,
+            scale: 100,
+            pixelSize: pixelSize
+          ))))!;
+          var actual = Image.decodePng(cleanImage(encoded.image1, encoded.image2!, offset.$1, offset.$2)!)!;
+
+          expect((actual.width, actual.height), (28, 22));
+          for (var pixel in source) {
+            expect(actual.getPixel(2 * pixel.x, 2 * pixel.y).r, pixel.r, reason: '${pixel.x}, ${pixel.y}');
+          }
+        });
+      }
     }
   });
 }
