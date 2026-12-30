@@ -13,6 +13,7 @@ const trianglePointCenterofgravityDefinition = ToolDefinition(
   ],
   titleKey: 'tool.triangle_point_centerofgravity',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

@@ -3,10 +3,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/platform/map/map_surface.dart';
+import 'package:gcw_app/src/deeplink.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_map_surface.dart';
+import 'support/location.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -181,6 +183,57 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('map.close')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('map.attribution')), findsNothing);
+    });
+
+    testWidgets('Karte in die eigene übernehmen', (tester) async {
+      await pumpApp(
+        tester,
+        services: inMemoryServices(mapSurface: const FakeMapSurface()),
+      );
+      await visit(
+        tester,
+        '/tool/${buildToolLink('waypoint_projection', values).split('/tool/').last}',
+      );
+      await tester.pumpAndSettle();
+      await run(tester);
+      Future<void> tap(String key) async {
+        final target = find.byKey(ValueKey(key)).last;
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      await tap('result.map');
+      await tap('map.keep');
+      expect(find.byKey(const ValueKey('map.attribution')), findsNothing);
+      expect(find.byKey(const ValueKey('view.coords_openmap')), findsOneWidget);
+      expect(find.text('Destination'), findsOneWidget);
+      // Erst der Nutzer entscheidet, ob sie in die gespeicherte kommt.
+      expect(
+        find.byKey(const ValueKey('coords_openmap.foreign')),
+        findsOneWidget,
+      );
+      await tap('coords_openmap.keep');
+      expect(
+        find.byKey(const ValueKey('coords_openmap.foreign')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('ohne Tabs kein Knopf zum Übernehmen', (tester) async {
+      await pumpTool(
+        tester,
+        'waypoint_projection',
+        values: values,
+        services: inMemoryServices(mapSurface: const FakeMapSurface()),
+      );
+      await run(tester);
+      final open = find.byKey(const ValueKey('result.map'));
+      await tester.ensureVisible(open);
+      await tester.tap(open);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('map.close')), findsOneWidget);
+      expect(find.byKey(const ValueKey('map.keep')), findsNothing);
     });
   });
 }

@@ -9,6 +9,7 @@ const coordsEllipsoidtransformDefinition = ToolDefinition(
   aliases: [ToolAlias('EllipsoidTransform_coords_ellipsoidtransform')],
   titleKey: 'tool.coords_ellipsoidtransform',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'coordinate',

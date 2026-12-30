@@ -54,6 +54,7 @@ export 'domain/colors/color_spaces.dart'
 export 'domain/colors/colors.dart' show RgbColor;
 export 'domain/gcwizard_script/words.dart';
 export 'domain/map_drawing/drawing_import.dart';
+export 'domain/map_drawing/scene_drawing.dart';
 export 'domain/wherigo/cartridge.dart';
 export 'domain/wherigo/cartridge_map.dart';
 export 'domain/wherigo/cartridge_media.dart';

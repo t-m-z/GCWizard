@@ -2526,6 +2526,7 @@
   "result.coordinate": "Koordinate",
   "map.open": "In Karte öffnen",
   "map.close": "Karte schließen",
+  "map.keep": "In eigene Karte",
   "map.attribution": "© OpenStreetMap-Mitwirkende",
   "map.zoom_in": "Vergrößern",
   "map.zoom_out": "Verkleinern",

@@ -9,6 +9,7 @@ const coordsAveragingDefinition = ToolDefinition(
   aliases: [ToolAlias('CoordinateAveraging_coords_averaging')],
   titleKey: 'tool.coords_averaging',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: CustomBody(CustomKind.input, [
     FieldSpec(
       'measurements',

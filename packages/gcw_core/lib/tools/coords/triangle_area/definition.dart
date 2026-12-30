@@ -9,6 +9,7 @@ const triangleAreaDefinition = ToolDefinition(
   aliases: [ToolAlias('EllipsoidTriangleArea_triangle_area')],
   titleKey: 'tool.triangle_area',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

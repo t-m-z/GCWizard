@@ -9,6 +9,7 @@ const coordsResectionDefinition = ToolDefinition(
   aliases: [ToolAlias('Resection_coords_resection')],
   titleKey: 'tool.coords_resection',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_resection.a', CoordinateFieldKind()),
     FieldSpec('angle_ab', 'coords_resection.angle_ab', DecimalFieldKind()),

@@ -14,6 +14,6 @@ const formulasolverDefinition = ToolDefinition(
   body: CustomBody(CustomKind.full, [
     FieldSpec('input', 'formulasolver.input', TextFieldKind(multiline: true)),
   ]),
-  opensTools: ['coords_variablecoordinate'],
+  opensTools: ['coords_openmap', 'coords_variablecoordinate'],
   keywords: ['formulasolver.keywords'],
 );

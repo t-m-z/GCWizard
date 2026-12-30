@@ -9,6 +9,7 @@ const coordsIntersectionDefinition = ToolDefinition(
   aliases: [ToolAlias('Intersection_coords_intersection')],
   titleKey: 'tool.coords_intersection',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_intersection.a', CoordinateFieldKind()),
     FieldSpec('angle_a', 'coords_intersection.angle_a', DecimalFieldKind()),

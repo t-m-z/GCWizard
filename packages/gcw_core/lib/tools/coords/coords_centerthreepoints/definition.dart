@@ -9,6 +9,7 @@ const coordsCenterthreepointsDefinition = ToolDefinition(
   aliases: [ToolAlias('CenterThreePoints_coords_centerthreepoints')],
   titleKey: 'tool.coords_centerthreepoints',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_centerthreepoints.a', CoordinateFieldKind()),
     FieldSpec('b', 'coords_centerthreepoints.b', CoordinateFieldKind()),

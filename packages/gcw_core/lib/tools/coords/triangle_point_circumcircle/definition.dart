@@ -11,6 +11,7 @@ const trianglePointCircumcircleDefinition = ToolDefinition(
   ],
   titleKey: 'tool.triangle_point_circumcircle',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

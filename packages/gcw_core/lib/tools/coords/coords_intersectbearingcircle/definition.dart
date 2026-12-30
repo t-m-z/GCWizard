@@ -11,6 +11,7 @@ const coordsIntersectbearingcircleDefinition = ToolDefinition(
   ],
   titleKey: 'tool.coords_intersectbearingcircle',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'start',

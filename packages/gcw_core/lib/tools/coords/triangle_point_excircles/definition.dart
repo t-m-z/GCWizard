@@ -9,6 +9,7 @@ const trianglePointExcirclesDefinition = ToolDefinition(
   aliases: [ToolAlias('EllipsoidTriangleExcircles_triangle_point_excircles')],
   titleKey: 'tool.triangle_point_excircles',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   groups: ['group.triangles'],
   body: FormBody([
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),

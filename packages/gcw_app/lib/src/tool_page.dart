@@ -41,6 +41,7 @@ import 'l10n.dart';
 import 'ui_kit/gcw_map.dart';
 import 'licenses_sheet.dart';
 import 'member_list.dart';
+import 'result_map.dart';
 import 'run_area.dart';
 import 'result_view.dart';
 import 'run_session.dart';
@@ -253,6 +254,27 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     onOpenTool: widget.onOpenTool,
   );
 
+  Future<void> _openMap(MapScene scene) {
+    final locale = AppScope.of(context).locale;
+    final open = widget.onOpenTool;
+    final keep = keepMapAction(
+      _definition,
+      scene,
+      locale: locale,
+      ellipsoid: _form.ellipsoid,
+    );
+    return showMapDialog(
+      context,
+      scene: scene,
+      locale: locale,
+      surface: widget.services.mapSurface,
+      openUrl: widget.services.openUrl,
+      format: widget.defaultCoordinateFormat,
+      ellipsoid: _form.ellipsoid,
+      onKeep: open == null || keep == null ? null : () => open(keep),
+    );
+  }
+
   Future<void> _share() => showShareDialog(
     context,
     link: buildToolLink(widget.entry.id, _form.values()),
@@ -447,15 +469,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         saveFile: widget.services.saveFile,
                         coordinateFormat: widget.defaultCoordinateFormat,
                         ellipsoid: _form.ellipsoid,
-                        onOpenMap: (scene) => showMapDialog(
-                          context,
-                          scene: scene,
-                          locale: locale,
-                          surface: widget.services.mapSurface,
-                          openUrl: widget.services.openUrl,
-                          format: widget.defaultCoordinateFormat,
-                          ellipsoid: _form.ellipsoid,
-                        ),
+                        onOpenMap: _openMap,
                         outputBuilder: _customOutput(context),
                         actions: [
                           for (final action in _openActions)

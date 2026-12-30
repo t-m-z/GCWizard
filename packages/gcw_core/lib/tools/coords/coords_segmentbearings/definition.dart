@@ -9,6 +9,7 @@ const coordsSegmentbearingsDefinition = ToolDefinition(
   aliases: [ToolAlias('SegmentBearings_coords_segmentbearings')],
   titleKey: 'tool.coords_segmentbearings',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('start', 'coords_segmentbearings.start', CoordinateFieldKind()),
     FieldSpec('bearing_1', 'coords_segmentbearings.bearing_1', TextFieldKind()),

@@ -9,6 +9,7 @@ const randomizerCoordsDefinition = ToolDefinition(
   aliases: [ToolAlias('RandomizerCoordinates_randomizer_coords')],
   titleKey: 'tool.randomizer_coords',
   category: 'misc',
+  opensTools: ['coords_openmap'],
   groups: ['group.randomizer'],
   body: FormBody([
     FieldSpec(

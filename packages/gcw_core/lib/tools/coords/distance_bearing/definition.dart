@@ -18,6 +18,7 @@ const distanceBearingDefinition = ToolDefinition(
   ],
   titleKey: 'tool.distance_bearing',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FamilyBody(
     [
       Choice(

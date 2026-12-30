@@ -9,6 +9,7 @@ const exifDefinition = ToolDefinition(
   aliases: [ToolAlias('ExifReader_exif')],
   titleKey: 'tool.exif',
   category: 'images',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec(
       'file',

@@ -136,6 +136,9 @@ ein Link überall gleich. Die Karte (`coords_openmap`) hat das Feld nicht und mi
 Vorgabe; ihre Dateien rechnen mit WGS84. GCWizard Script, Wherigo und Exif bleiben bei WGS84: Skripte sollen überall gleich
 rechnen, und die Koordinaten in den Dateien sind WGS84.
 
+Zeigt ein Tool eine Karte im Ergebnis, nennt es `coords_openmap` in `opensTools`. Dann bietet die Karte „In eigene Karte“
+an: Punkte, Linien und Kreise lassen sich dort weiterbearbeiten und speichern.
+
 ## Daten der bisherigen App übernehmen
 
 Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe

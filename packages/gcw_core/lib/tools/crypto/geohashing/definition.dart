@@ -9,6 +9,7 @@ const geohashingDefinition = ToolDefinition(
   aliases: [ToolAlias('Geohashing_geohashing')],
   titleKey: 'tool.geohashing',
   category: 'crypto',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('field', 'geohashing.field', CoordinateFieldKind()),
     FieldSpec(

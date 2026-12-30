@@ -9,6 +9,7 @@ const coordsSegmentlineDefinition = ToolDefinition(
   aliases: [ToolAlias('SegmentLine_coords_segmentline')],
   titleKey: 'tool.coords_segmentline',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('start', 'coords_segmentline.start', CoordinateFieldKind()),
     FieldSpec('end', 'coords_segmentline.end', CoordinateFieldKind()),

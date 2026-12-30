@@ -9,6 +9,7 @@ const coordsCrossbearingDefinition = ToolDefinition(
   aliases: [ToolAlias('CrossBearing_coords_crossbearing')],
   titleKey: 'tool.coords_crossbearing',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_crossbearing.a', CoordinateFieldKind()),
     FieldSpec('bearing_a', 'coords_crossbearing.bearing_a', DecimalFieldKind()),

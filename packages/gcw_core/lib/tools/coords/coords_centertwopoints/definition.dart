@@ -9,6 +9,7 @@ const coordsCentertwopointsDefinition = ToolDefinition(
   aliases: [ToolAlias('CenterTwoPoints_coords_centertwopoints')],
   titleKey: 'tool.coords_centertwopoints',
   category: 'coords',
+  opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_centertwopoints.a', CoordinateFieldKind()),
     FieldSpec('b', 'coords_centertwopoints.b', CoordinateFieldKind()),
