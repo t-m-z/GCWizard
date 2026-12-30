@@ -96,14 +96,17 @@ Future<void> importLegacyPrefs(
   final old = await read(legacyKeys.keys);
   if (old.isEmpty) return;
   await importLegacyData(services, old, replace: false);
-  await storage.writeString(
-    _doneKey,
-    jsonEncode({
-      'v': 1,
-      'data': {'done': true},
-    }),
-  );
+  await skipLegacyImport(storage);
 }
+
+/// Merkt sich, dass die alten Daten nicht (noch einmal) zu holen sind.
+Future<void> skipLegacyImport(KeyValueStore storage) => storage.writeString(
+  _doneKey,
+  jsonEncode({
+    'v': 1,
+    'data': {'done': true},
+  }),
+);
 
 /// Liest eine Sicherung der alten App. `null`, wenn es keine ist.
 Map<String, Object?>? readLegacyBackup(List<int> bytes) {

@@ -112,6 +112,8 @@ void main() {
 
     // „Verlauf löschen“ löscht auch die Begriffe.
     await visit(tester, '/settings');
+    await tester.ensureVisible(find.text('Clear history and recent searches'));
+    await tester.pumpAndSettle();
     await _tap(tester, find.text('Clear history and recent searches'));
     expect(await RecentSearches(services.storage).load(), isEmpty);
   });

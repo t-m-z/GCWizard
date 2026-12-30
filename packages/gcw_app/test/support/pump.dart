@@ -60,6 +60,13 @@ Future<void> preloadViews(WidgetTester tester) async {
   });
 }
 
+/// Wartet, bis die App sich nach einer `DataChange` neu aufgebaut hat.
+Future<void> settleDataChange(WidgetTester tester) async {
+  await tester.pumpAndSettle();
+  await tester.pump(const Duration(seconds: 1));
+  await tester.pumpAndSettle();
+}
+
 /// Startet die ganze App.
 Future<AppServices> pumpApp(
   WidgetTester tester, {

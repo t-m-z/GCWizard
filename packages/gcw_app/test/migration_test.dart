@@ -371,6 +371,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(card);
       await tester.pumpAndSettle();
+      final sure = find.byKey(const ValueKey('dialog.confirm'));
+      if (sure.evaluate().isNotEmpty) {
+        await tester.tap(sure);
+        await settleDataChange(tester);
+      }
       return services;
     }
 
