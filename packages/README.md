@@ -411,6 +411,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Tuppers Formel:** „Original“ sind einfach die Voreinstellungen 106 × 17 mit zwei Farben. Ist k kein Vielfaches der
   Höhe, zeigt das Tool genau das, was die Formel an dieser Stelle zeichnet (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Codes in „Binärcode zu Bild“ und Tuppers Formel:** Beide lesen QR-Codes und Strichcodes im Bild wie in der alten App,
+  auch hell auf dunkel. Strichcodes suchen sie nur, wenn die meisten Zeilen oder Spalten gleich sind: In Zufallsmustern
+  fände die Suche sonst Codes, die keine sind (Vorschlag von Claude).
 - **Visuelle Kryptografie:** Das bereinigte Bild steht immer mit im Ergebnis und hat einen Punkt je 2 × 2 Kästchen. Ein zu
   großes Bild wird für das Schlüsselbild verkleinert statt beschnitten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Versteckte Daten:** Alle Funde stehen in einer Liste, auch was in Archiven und Vorschaubildern steckt, höchstens 100.

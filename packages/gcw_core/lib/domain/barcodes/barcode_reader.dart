@@ -76,6 +76,65 @@ Future<List<Barcode>> readBarcodes(Picture image, RunContext ctx) async {
   return const [];
 }
 
+/// Alle Codes in einer Zeichnung aus [width] Feldern je Zeile. Anders als bei
+/// einem Foto sind die Felder scharf, darum genügt ein Versuch je Farbe.
+Future<List<Barcode>> readBarcodeCells(
+  List<bool> dark,
+  int width,
+  RunContext ctx,
+) async {
+  final height = dark.length ~/ width;
+  // Der kleinste QR-Code hat 21 Felder, der kleinste Data Matrix 10, ein
+  // Strichcode eine Zeile.
+  if (width < 10 && height < 10) return const [];
+  final striped = _striped(dark, width, height);
+  for (final inverted in [false, true]) {
+    final gray = _cells(dark, width, height, inverted: inverted);
+    for (final read in [_squares, if (striped) _lines]) {
+      await ctx.checkpoint();
+      final found = read(gray, true);
+      if (found.isNotEmpty) return found;
+    }
+  }
+  return const [];
+}
+
+/// Sind die meisten Zeilen oder die meisten Spalten gleich? Einfarbige zählen
+/// nicht. In anderen Bildern fände die Suche nach Strichcodes fast immer etwas,
+/// weil mehrere Arten keine oder kaum Prüfziffern haben.
+bool _striped(List<bool> dark, int width, int height) {
+  bool mostlySame(int lines, int length, bool Function(int line, int i) at) {
+    final counts = <String, int>{};
+    for (var line = 0; line < lines; line++) {
+      final text = [for (var i = 0; i < length; i++) at(line, i) ? '1' : '0']
+          .join();
+      if (!text.contains('1') || !text.contains('0')) continue;
+      counts[text] = (counts[text] ?? 0) + 1;
+    }
+    final total = counts.values.fold(0, (sum, count) => sum + count);
+    return counts.values.any((count) => count * 2 > total);
+  }
+
+  return mostlySame(height, width, (y, x) => dark[y * width + x]) ||
+      mostlySame(width, height, (x, y) => dark[y * width + x]);
+}
+
+/// Felder als Bild mit hellem Rand, den die Leser um jeden Code erwarten.
+_Gray _cells(List<bool> dark, int width, int height, {required bool inverted}) {
+  final scale = (_sizes.first ~/ max(width, height)).clamp(1, 4);
+  final border = 10 * scale;
+  final columns = width * scale + 2 * border;
+  final rows = height * scale + 2 * border;
+  final data = Uint8List(columns * rows)..fillRange(0, columns * rows, 255);
+  for (var y = 0; y < height * scale; y++) {
+    final row = (y + border) * columns + border, from = y ~/ scale * width;
+    for (var x = 0; x < width * scale; x++) {
+      if (dark[from + x ~/ scale] != inverted) data[row + x] = 0;
+    }
+  }
+  return (width: columns, height: rows, data: data);
+}
+
 typedef _Gray = ({int width, int height, Uint8List data});
 
 /// Helligkeit je Punkt; Durchsichtiges zählt als weiß.

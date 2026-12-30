@@ -9,6 +9,7 @@
   "tupper_formula.height": "Height (17 in the original)",
   "tupper_formula.colors": "Colors",
   "tupper_formula.image": "Image",
+  "tupper_formula.code": "Code in the image",
   "tupper_formula.needed": "Columns needed for all of k",
   "error_tupper_formula_k": "k is a whole number without a sign"
 }
