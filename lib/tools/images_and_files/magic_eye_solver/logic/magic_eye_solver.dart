@@ -18,6 +18,7 @@ enum MagicEyeErrorCode { OK, IMAGE_TOO_SMALL }
 
 const int _MIN_DISPLACEMENT_ALLOWED = 10;
 const _MAX_TESTED_LINES_COUNT = 50;
+const _MIN_DECODE_WIDTH = 3 * (_MIN_DISPLACEMENT_ALLOWED + 1); // at least two displacements to compare
 const int _channelCount = 4;
 late double _fieldDepth;
 late int _separation;
@@ -44,8 +45,8 @@ Future<({Image.Image imageData, Uint8List outputImage, int displacement})?>
 Future<({Image.Image imageData, Uint8List outputImage, int displacement})?>
     decodeImage(Uint8List image, Image.Image? imageData, int? displacement, {SendPort? sendAsyncPort}) async {
   imageData ??= Image.decodeImage(image);
-  if (imageData == null) return null;
-  displacement ??= _magicEyeSolver(imageData);
+  if (imageData == null || imageData.width < _MIN_DECODE_WIDTH) return null;
+  displacement = displacement?.clamp(0, imageData.width - 1) ?? _magicEyeSolver(imageData);
 
   var outputImage = _createResultImage(imageData, displacement);
   var result = (imageData: imageData, outputImage: outputImage, displacement: displacement);

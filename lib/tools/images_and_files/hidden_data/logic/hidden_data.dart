@@ -191,15 +191,16 @@ Future<bool> _checkFileValid(GCWFile data) async {
 
 Uint8List? mergeFiles(List<Object>? data) {
   if (data == null) return null;
+  // Files must stay complete: a ZIP file ends with null bytes, an MP4 file starts with them
   var result = <int>[];
 
   for (var element in data) {
     if (element is Uint8List) {
-      result.addAll(trimNullBytes(element));
+      result.addAll(element);
     } else if (element is String) {
-      result.addAll(Uint8List.fromList(element.toString().codeUnits));
+      result.addAll(element.codeUnits.every((unit) => unit < 256) ? element.codeUnits : utf8.encode(element));
     }
   }
 
-  return trimNullBytes(Uint8List.fromList(result));
+  return Uint8List.fromList(result);
 }
