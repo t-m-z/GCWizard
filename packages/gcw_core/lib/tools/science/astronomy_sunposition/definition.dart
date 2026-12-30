@@ -19,6 +19,7 @@ const astronomySunpositionDefinition = ToolDefinition(
       defaultValue: '2026-01-01T12:00:00',
     ),
     timeZoneField,
+    ellipsoidField,
   ]),
   keywords: ['astronomy_sunposition.keywords'],
   licenses: [

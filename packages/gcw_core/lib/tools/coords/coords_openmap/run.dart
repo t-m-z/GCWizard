@@ -79,7 +79,7 @@ final class CoordsOpenmapTool extends CalcTool<CoordsOpenmapModel> {
                   [
                     '${i + 1}',
                     [for (final point in line.points) numbers[point]].join('-'),
-                    meters(line.length),
+                    meters(line.length()),
                   ],
               ],
             ),

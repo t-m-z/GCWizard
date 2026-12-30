@@ -19,6 +19,7 @@ const astronomyMoonrisesetDefinition = ToolDefinition(
       defaultValue: '2026-01-01',
     ),
     timeZoneField,
+    ellipsoidField,
   ]),
   keywords: ['astronomy_moonriseset.keywords'],
   licenses: [

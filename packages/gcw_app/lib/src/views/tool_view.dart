@@ -36,6 +36,7 @@ final class ToolViewController {
     required this.data,
     required this.map,
     this.coordinateFormat,
+    this.ellipsoid = Ellipsoid.wgs84,
     this.location = const UnwiredLocation(),
     this.filePicker = const UnwiredFilePicker(),
     this.saveFile,
@@ -54,6 +55,9 @@ final class ToolViewController {
 
   /// Schlüssel des Standardformats aus den Einstellungen.
   final String? coordinateFormat;
+
+  /// Ellipsoid aus den Einstellungen, für Views ohne `ellipsoidField`.
+  final Ellipsoid ellipsoid;
 
   /// Eigener Standort des Geräts.
   final LocationPort location;

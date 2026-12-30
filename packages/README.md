@@ -132,7 +132,9 @@ Jedes Tool, das mit Koordinaten auf dem Ellipsoid rechnet, hat als letztes Feld 
 `allEllipsoids` oder eigene Werte wie `6378137 / 298.257`. Koordinatenfelder desselben Tools lesen damit auch Formate wie UTM
 (`CoordinateValue.ellipsoid`). Die Vorgabe steht in den Einstellungen (`v1/settings/coord.ellipsoid`) und gilt nur für leere
 Formulare. Das Feld ist nur zu sehen, wenn Vorgabe oder Wert nicht WGS84 sind. Ohne Angabe gilt immer WGS84, darum rechnet
-ein Link überall gleich. Karte, GCWizard Script und Wherigo rechnen immer mit WGS84.
+ein Link überall gleich. Die Karte (`coords_openmap`) hat das Feld nicht und misst mit der
+Vorgabe; ihre Dateien rechnen mit WGS84. GCWizard Script, Wherigo und Exif bleiben bei WGS84: Skripte sollen überall gleich
+rechnen, und die Koordinaten in den Dateien sind WGS84.
 
 ## Daten der bisherigen App übernehmen
 

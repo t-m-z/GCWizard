@@ -24,9 +24,13 @@ CoordinateFormatInfo formatOf(DrawnPoint point, String? standard) =>
     coordinateFormatByKey(standard ?? '') ??
     catalogs.defaultFormat!;
 
-String coordinateText(DrawnPoint point, [String? standard]) {
+String coordinateText(
+  DrawnPoint point, [
+  String? standard,
+  Ellipsoid ellipsoid = Ellipsoid.wgs84,
+]) {
   final format = formatOf(point, standard);
-  return format.format(point.coordinate, format.options());
+  return format.format(point.coordinate, format.options(null, ellipsoid));
 }
 
 /// Farben zum Antippen, mit ihren Namen.
@@ -259,11 +263,13 @@ Future<bool> editPoint(
   required ClipboardService clipboard,
   required DrawnPoint point,
   required String? format,
+  required Ellipsoid ellipsoid,
   bool isNew = false,
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (_) => _PointDialog(locale, clipboard, point, format, isNew),
+      builder: (_) =>
+          _PointDialog(locale, clipboard, point, format, ellipsoid, isNew),
     ) ??
     false;
 
@@ -273,6 +279,7 @@ class _PointDialog extends StatefulWidget {
     this.clipboard,
     this.point,
     this.format,
+    this.ellipsoid,
     this.isNew,
   );
 
@@ -280,6 +287,7 @@ class _PointDialog extends StatefulWidget {
   final ClipboardService clipboard;
   final DrawnPoint point;
   final String? format;
+  final Ellipsoid ellipsoid;
   final bool isNew;
 
   @override
@@ -302,7 +310,10 @@ class _PointDialogState extends State<_PointDialog> {
       _pointFields,
       initial: {
         'name': point.name,
-        'point': format.format(point.coordinate, format.options()),
+        'point': format.format(
+          point.coordinate,
+          format.options(null, widget.ellipsoid),
+        ),
         'format': format.key,
         'has_circle': point.radius != null,
         'radius': ?point.radius,
@@ -331,7 +342,7 @@ class _PointDialogState extends State<_PointDialog> {
     final read = parseCoordinate(
       format,
       '${_form.values()['point'] ?? ''}'.trim(),
-      format.options(_form.coordinateSubtype('point')),
+      format.options(_form.coordinateSubtype('point'), widget.ellipsoid),
     );
     if (read == null) {
       return setState(

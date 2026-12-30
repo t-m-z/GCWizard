@@ -448,7 +448,7 @@ class _PageState extends State<_Page> {
 
   Widget _pointTile(MapDrawing drawing, int index) {
     final point = drawing.points[index];
-    final coordinate = coordinateText(point, _c.coordinateFormat);
+    final coordinate = coordinateText(point, _c.coordinateFormat, _c.ellipsoid);
     return ListTile(
       key: ValueKey('coords_openmap.point.$index'),
       contentPadding: EdgeInsets.zero,
@@ -493,7 +493,7 @@ class _PageState extends State<_Page> {
       leading: _Dot(color: colorOf(line.color), icon: Icons.timeline),
       title: Text('${_t('line')} ${index + 1}'),
       subtitle: Text(
-        '${lengthText(line.length)}\n'
+        '${lengthText(line.length(_c.ellipsoid))}\n'
         '${_t('sections').replaceAll('{n}', '${line.points.length - 1}')}',
       ),
       onTap: () => _editLine(index),
@@ -524,6 +524,7 @@ class _PageState extends State<_Page> {
       locale: _locale,
       clipboard: _c.clipboard,
       format: _c.coordinateFormat,
+      ellipsoid: _c.ellipsoid,
       point: drawing.points[index],
     );
     if (done && mounted) _store(drawing);
