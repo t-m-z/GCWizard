@@ -1,6 +1,7 @@
 import 'dart:isolate';
 import 'dart:math';
 
+import 'package:collection/collection.dart';
 import 'package:gc_wizard/common_widgets/async_executer/gcw_async_executer_parameters.dart';
 import 'package:gc_wizard/utils/complex_return_types.dart';
 
@@ -86,6 +87,7 @@ class VariableStringExpander {
   final List<int> _variableValueIndexes = [];
   final List<int> _countVariableValues = [];
   int _currentVariableIndex = -1;
+  List<int> _replaceOrder = [];
 
   int _countCombinations = -1;
 
@@ -171,7 +173,6 @@ class VariableStringExpander {
   }
 
   int _variableGroupIndex = -1;
-  int _variableValueIndex = -1;
   String? _result = '';
 
   Map<String, String> _getCurrentVariables() {
@@ -219,10 +220,10 @@ class VariableStringExpander {
     for (_variableGroupIndex = 0; _variableGroupIndex < _countVariableGroups; _variableGroupIndex++) {
       _variableGroup = _variableGroups[_variableGroupIndex];
 
-      for (_variableValueIndex = 0; _variableValueIndex < _variableValueIndexes.length; _variableValueIndex++) {
+      for (var valueIndex in _replaceOrder) {
         _variableGroup = (keepCase ? _variableGroup : _variableGroup.toUpperCase()).replaceAll(
-          keepCase ? _substitutionPatterns[_variableValueIndex] : _substitutionKeys[_variableValueIndex],
-          _expandedVariableGroups[_variableValueIndex][_variableValueIndexes[_variableValueIndex]],
+          keepCase ? _substitutionPatterns[valueIndex] : _substitutionKeys[valueIndex],
+          _expandedVariableGroups[valueIndex][_variableValueIndexes[valueIndex]],
         );
       }
 
@@ -255,6 +256,11 @@ class VariableStringExpander {
         _currentVariableIndex++;
       }
     }
+
+    // longer names first: 'AB' must not be read as 'A' and 'B'
+    _replaceOrder = List.generate(_variableValueIndexes.length, (index) => index);
+    mergeSort(_replaceOrder,
+        compare: (int a, int b) => _substitutionKeys[b].length.compareTo(_substitutionKeys[a].length));
 
     // check number of combinations
     _countCombinations = _countVariableValues.fold(1, (previousValue, element) => previousValue * element);

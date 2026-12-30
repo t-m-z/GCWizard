@@ -335,11 +335,21 @@ class FormulaParser {
 
     var safedTexts = _safeTexts(formula);
 
+    // negative results need brackets: {1}^2 with {1} = -3 is (-3)^2
+    safedTexts = safedTexts.replaceAllMapped(
+        RegExp(RECURSIVE_FORMULA_REPLACEMENT_START + r'(-[\d.]+)' + RECURSIVE_FORMULA_REPLACEMENT_END),
+        (match) => RECURSIVE_FORMULA_REPLACEMENT_START + '(${match[1]})' + RECURSIVE_FORMULA_REPLACEMENT_END);
+
     //replace formula replacements
     var safedFormulaReplacements = _safeFormulaReplacements(safedTexts);
 
     //replace constants and formula names
     var safedFormulaNames = _safeFunctionsAndConstants(safedFormulaReplacements);
+
+    // Names of interpolated values stay as they are. Otherwise a fixed value 'A' would tear the interpolated 'AB' apart
+    for (var name in interpolatedValues.keys) {
+      if (!fixedValues.keys.any((key) => key.toUpperCase() == name.toUpperCase())) fixedValues[name] = name;
+    }
 
     //replace fixed values recursively
     int i = pow(values.length, 2).toInt();
@@ -517,6 +527,8 @@ class FormulaParser {
     var evaluator = RealEvaluator(_context);
     var result = evaluator.evaluate(expression);
 
+    if (!result.isFinite) throw const FormatException('not a finite number');
+
     return _formatOutput(result);
   }
 
@@ -538,6 +550,7 @@ class FormulaParser {
 
       if (element.type == null || element.type == FormulaValueType.FIXED) {
         value = value.trim();
+        if (!_isString(value)) value = normalizeMathematicalSymbols(value);
         if (value.contains(_SUPPORTED_OPERATION_CHARACTERS) && !_isString(value)) {
           value = '($value)';
         }
@@ -783,7 +796,8 @@ FormulaSolverOutput _formatAndParseFormula(int index, Formula formula, List<Form
 
   String _removeOuterSquareBrackets(String formula) {
     formula = formula.trim();
-    if (formula.startsWith('[') && formula.endsWith(']')) {
+    // not for '[A] x [B]'
+    if (formula.startsWith('[') && formula.indexOf(']') == formula.length - 1) {
       formula = formula.substring(1, formula.length - 1);
     }
 
@@ -791,10 +805,11 @@ FormulaSolverOutput _formatAndParseFormula(int index, Formula formula, List<Form
   }
 
   var formulaToParse =
-  substitution(_sanitizeFormulaReferences(formula.formula), formulaReferences, caseSensitive: false);
+  substitution(_sanitizeFormulaReferences(formula.formula), formulaReferences);
   FormulaSolverOutput calculated = formulaParser.parse(formulaToParse, values);
 
 
+  var isCalculated = true;
   String firstFormulaResult;
   switch (calculated.state) {
     case FormulaState.STATE_SINGLE_OK:
@@ -804,17 +819,22 @@ FormulaSolverOutput _formatAndParseFormula(int index, Formula formula, List<Form
       firstFormulaResult = '(${_removeOuterSquareBrackets(calculated.results.first.result)})';
       break;
     default:
-      firstFormulaResult = '(${_removeOuterSquareBrackets(formula.formula)})';
+      // There is more than one result. So, the formula itself is inserted and calculated anew for each variable set.
+      isCalculated = false;
+      firstFormulaResult = _removeOuterSquareBrackets(formulaToParse);
+      if (!firstFormulaResult.contains('[')) firstFormulaResult = '($firstFormulaResult)';
       break;
   }
 
   firstFormulaResult = firstFormulaResult.replaceAll(RegExp(r'\n'), ' ');
+  if (isCalculated) {
+    firstFormulaResult = RECURSIVE_FORMULA_REPLACEMENT_START + firstFormulaResult + RECURSIVE_FORMULA_REPLACEMENT_END;
+  }
 
-  formulaReferences.putIfAbsent('{${index + 1}}',
-          () => RECURSIVE_FORMULA_REPLACEMENT_START + firstFormulaResult + RECURSIVE_FORMULA_REPLACEMENT_END);
+  formulaReferences.putIfAbsent('{${index + 1}}', () => firstFormulaResult);
   if (formula.name.isNotEmpty) {
-    formulaReferences.putIfAbsent('{${formula.name.toLowerCase().replaceAll(RegExp(r'\s'), '')}}',
-            () => RECURSIVE_FORMULA_REPLACEMENT_START + firstFormulaResult + RECURSIVE_FORMULA_REPLACEMENT_END);
+    formulaReferences.putIfAbsent(
+        '{${formula.name.toLowerCase().replaceAll(RegExp(r'\s'), '')}}', () => firstFormulaResult);
   }
 
   return calculated;
