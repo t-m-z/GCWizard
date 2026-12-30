@@ -32,7 +32,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
-import 'open_file.dart';
+import 'result_opener.dart';
 import 'tokens.dart';
 
 import 'app_scope.dart';
@@ -228,8 +228,8 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     _rebuild();
   }
 
-  FileOpener? get _fileOpener => switch (widget.onOpenTool) {
-    final open? => FileOpener(_definition, widget.services, open),
+  ResultOpener? get _opener => switch (widget.onOpenTool) {
+    final open? => ResultOpener(_definition, widget.services, open),
     null => null,
   };
 
@@ -258,7 +258,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     onStart: _run,
     onCancel: _session.cancel,
     onOpenTool: widget.onOpenTool,
-    fileOpener: _fileOpener,
+    opener: _opener,
   );
 
   Future<void> _openMap(MapScene scene) {
@@ -477,7 +477,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         coordinateFormat: widget.defaultCoordinateFormat,
                         ellipsoid: _form.ellipsoid,
                         onOpenMap: _openMap,
-                        fileOpener: _fileOpener,
+                        opener: _opener,
                         outputBuilder: _customOutput(context),
                         actions: [
                           for (final action in _openActions)

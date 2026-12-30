@@ -10,6 +10,7 @@ const randomizerColorDefinition = ToolDefinition(
   titleKey: 'tool.randomizer_color',
   category: 'misc',
   groups: ['group.randomizer'],
+  opensTools: ['colors'],
   body: FormBody([seedField]),
   keywords: ['randomizer.keywords', 'randomizer_color.keywords'],
 );

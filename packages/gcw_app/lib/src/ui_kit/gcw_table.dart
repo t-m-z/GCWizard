@@ -69,6 +69,7 @@ class GcwTable extends StatefulWidget {
     required this.columns,
     required this.rows,
     this.images = const {},
+    this.openColor,
   });
 
   /// Ab so vielen Zeilen rollt die Tabelle in einem eigenen Fenster und baut
@@ -83,6 +84,9 @@ class GcwTable extends StatefulWidget {
 
   /// Bilder zur ersten Spalte: Text der Zelle → PNG, dunkel auf hell.
   final Map<String, Uint8List> images;
+
+  /// Macht die Farbfelder antippbar: Tooltip und was mit dem Farbwert geschieht.
+  final ({String tooltip, ValueChanged<String> open})? openColor;
 
   /// Kantenlänge dieser Bilder.
   static const double imageSize = 56;
@@ -316,19 +320,28 @@ class _GcwTableState extends State<GcwTable> {
         ? int.tryParse(cell.replaceFirst('#', ''), radix: 16)
         : null;
     if (color == null) return _pad(text);
+    final swatch = Container(
+      width: 24,
+      height: 24,
+      decoration: BoxDecoration(
+        color: Color(0xFF000000 | color),
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
+      ),
+    );
     return _pad(
       Wrap(
         spacing: GcwMetrics.space8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              color: Color(0xFF000000 | color),
-              border: Border.all(color: Theme.of(context).colorScheme.outline),
-            ),
-          ),
+          if (widget.openColor case final target?)
+            IconButton(
+              key: ValueKey('gcw_table.color.$cell'),
+              tooltip: target.tooltip,
+              onPressed: () => target.open(cell),
+              icon: swatch,
+            )
+          else
+            swatch,
           text,
         ],
       ),

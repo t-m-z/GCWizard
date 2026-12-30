@@ -10,6 +10,7 @@ const xkcdcolorcodesDefinition = ToolDefinition(
   titleKey: 'tool.xkcdcolorcodes',
   category: 'science',
   groups: ['group.colors'],
+  opensTools: ['colors'],
   body: FormBody([FieldSpec('search', 'colors.search', TextFieldKind())]),
   keywords: ['xkcdcolorcodes.keywords'],
   licenses: [

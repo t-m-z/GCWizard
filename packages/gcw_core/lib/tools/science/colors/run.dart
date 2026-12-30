@@ -5,6 +5,7 @@ import '../../../domain/colors/color_spaces.dart';
 import '../../../domain/measures/measures.dart';
 import '../../../src/painter_scene.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -66,6 +67,17 @@ final class ColorsTool extends CalcTool<ColorsModel> {
           ),
         ]);
       });
+
+  /// Ähnliche Farben in den Listen suchen.
+  @override
+  List<OpenToolAction> openActions(ColorsModel model, ToolOutput output) =>
+      switch (readColor(model.space, model.value)) {
+        Ok(:final value) => [
+          for (final id in definition.opensTools)
+            OpenToolAction(id, {'search': value.rounded.hex}),
+        ],
+        Err() => const [],
+      };
 }
 
 ToolEntry createEntry() => const ToolEntry(ColorsTool());

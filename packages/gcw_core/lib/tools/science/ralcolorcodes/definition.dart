@@ -10,6 +10,7 @@ const ralcolorcodesDefinition = ToolDefinition(
   titleKey: 'tool.ralcolorcodes',
   category: 'science',
   groups: ['group.colors'],
+  opensTools: ['colors'],
   body: FormBody([FieldSpec('search', 'colors.search', TextFieldKind())]),
   keywords: ['ralcolorcodes.keywords'],
 );

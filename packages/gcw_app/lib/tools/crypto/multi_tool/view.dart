@@ -57,7 +57,7 @@ final class MultiToolView extends ToolViewBuilder {
             locale: c.locale,
             clipboard: c.clipboard,
             saveFile: c.saveFile!,
-            fileOpener: c.fileOpener,
+            opener: c.opener,
           ),
       ],
     );

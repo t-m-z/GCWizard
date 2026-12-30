@@ -1,10 +1,11 @@
-// „In anderem Tool öffnen“ für Dateien im Ergebnis.
+// „In anderem Tool öffnen“ für Dateien und Farben im Ergebnis.
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:gcw_app/src/open_file.dart';
+import 'package:gcw_app/src/result_opener.dart';
 import 'package:gcw_core/gcw_core.dart';
 
+import 'support/pump.dart';
 import 'support/test_services.dart';
 
 void main() {
@@ -12,7 +13,7 @@ void main() {
 
   Future<OpenToolAction> open(String from, String to, FileValue file) async {
     OpenToolAction? action;
-    final opener = FileOpener(
+    final opener = ResultOpener(
       services.toolById(from)!,
       services,
       (a) async => action = a,
@@ -45,7 +46,7 @@ void main() {
 
   test('Nur Ziele, die den Dateityp annehmen', () {
     List<String> ids(FileValue file) => [
-      for (final tool in FileOpener(
+      for (final tool in ResultOpener(
         services.toolById('hexstring2file')!,
         services,
         (_) async {},
@@ -61,5 +62,20 @@ void main() {
     for (final tool in services.tools) {
       expect(tool.opensTools, isNot(contains(tool.id)), reason: tool.id);
     }
+  });
+
+  testWidgets('Farbfeld einer Liste öffnet die Farbräume', (tester) async {
+    OpenToolAction? action;
+    await pumpTool(
+      tester,
+      'ralcolorcodes',
+      values: {'search': '3000'},
+      onOpenTool: (a) async => action = a,
+    );
+    await run(tester);
+    await tester.tap(find.byTooltip('Open in Color converter'));
+    expect(action!.toolId, 'colors');
+    expect(action!.values['space'], 'hex');
+    expect(action!.values['value'], startsWith('#'));
   });
 }
