@@ -453,6 +453,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
   Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Tasten unter dem Eingabefeld (Vorschlag von Claude):** Morse, TomTom, Slash & Pipe, Abaddon, Decabit, DTMF und WASD
+  zeigen beim Entschlüsseln Tasten für ihre Zeichen (UI-406). Welche es sind, liefert das Tool als Daten (`HasKeyPad`).
+  DTMF hat acht Tasten für die Frequenzen statt zweier Auswahllisten.
 - **Eigener Standort an Koordinatenfeldern (Vorschlag von Claude):** Der Knopf übernimmt eine Messung sofort, wenn sie auf
   20 m genau ist, sonst nach zehn Sekunden die beste. Das Format des Feldes bleibt. Die alte App nahm immer die erste
   Messung.

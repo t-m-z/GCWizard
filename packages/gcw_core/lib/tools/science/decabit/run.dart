@@ -4,6 +4,7 @@ library;
 import '../../../domain/substitution/substitution.dart';
 import '../../../domain/text/text.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -142,8 +143,19 @@ const _codes = [
   '++++++++++',
 ];
 
-final class DecabitTool extends CodecTool<DecabitModel> {
+final class DecabitTool extends CodecTool<DecabitModel> implements HasKeyPad {
   const DecabitTool();
+
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) =>
+      field == 'input' && values['mode'] == 'decode'
+      ? KeyPad([
+          [
+            ...padKeys([values['plus'], values['minus']]),
+            PadKey.space,
+          ],
+        ])
+      : null;
 
   @override
   ToolDefinition get definition => decabitDefinition;

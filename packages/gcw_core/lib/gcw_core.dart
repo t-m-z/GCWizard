@@ -14,6 +14,7 @@ export 'src/board_input.dart';
 export 'src/display_input.dart';
 export 'src/fields.dart';
 export 'src/files.dart';
+export 'src/key_pad.dart';
 export 'src/map_scene.dart';
 export 'src/navigation.dart';
 export 'src/output.dart';

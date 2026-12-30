@@ -31,6 +31,7 @@ import 'package:gcw_core/gcw_core.dart';
 import '../file_picker_port.dart';
 import '../l10n.dart';
 import '../location_port.dart';
+import '../tokens.dart';
 import '../tool_form.dart';
 import 'board_field.dart';
 import 'coordinate_field.dart';
@@ -41,6 +42,7 @@ import 'multi_select_field.dart';
 import 'seed_field.dart';
 import '../ui_kit/gcw_choice.dart';
 import '../ui_kit/gcw_ellipsoid_choice.dart';
+import '../ui_kit/gcw_key_pad.dart';
 import '../ui_kit/gcw_text_input.dart';
 
 /// Alles, was ein Renderer braucht – bewusst schmal (Interface Segregation).
@@ -56,7 +58,11 @@ final class FieldRenderContext {
     this.displayInput,
     this.boardInput,
     this.location,
+    this.keyPad,
   });
+
+  /// Tasten unter dem Feld für `TextFieldKind`, vom Tool.
+  final KeyPad? keyPad;
 
   /// Eigener Standort für `CoordinateFieldKind`; `null` = kein Knopf dafür.
   final LocationPort? location;
@@ -93,7 +99,10 @@ final class FieldRenderContext {
 /// Compiler kennt alle Varianten und **bricht den Build**, wenn eine neue
 /// Feldart hier fehlt. Eine Map würde erst zur Laufzeit scheitern.
 Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
-  TextFieldKind(:final multiline) => _textInput(c, singleLine: !multiline),
+  TextFieldKind(:final multiline) => _withKeyPad(
+    c,
+    _textInput(c, singleLine: !multiline),
+  ),
   // Zahlen: Der Filter lässt Ziffern, Komma, Punkt und Minus zu. `1,5` in
   // einem Ganzzahlfeld erreicht so den Kern, der es sichtbar ablehnt (TOOL-041).
   IntegerFieldKind(:final min, :final max) => _textInput(
@@ -220,6 +229,23 @@ Widget _textInput(
   helperText: helper,
   errorText: c.errorText,
 );
+
+Widget _withKeyPad(FieldRenderContext c, Widget input) => switch (c.keyPad) {
+  null => input,
+  final pad => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      input,
+      const SizedBox(height: GcwMetrics.space8),
+      GcwKeyPad(
+        key: ValueKey('keypad:${c.field.id}'),
+        pad: pad,
+        controller: c.form.textController(c.field.id),
+        locale: c.locale,
+      ),
+    ],
+  ),
+};
 
 /// Eine Auswahlliste aus (Wert, Beschriftung)-Records.
 Widget _dropdown(FieldRenderContext c, List<(String, String)> items) {

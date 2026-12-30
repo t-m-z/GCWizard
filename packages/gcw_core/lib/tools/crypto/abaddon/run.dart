@@ -3,6 +3,7 @@ library;
 
 import '../../../domain/ciphers/abaddon.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -10,8 +11,16 @@ import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
 
-final class AbaddonTool extends CodecTool<AbaddonModel> {
+final class AbaddonTool extends CodecTool<AbaddonModel> implements HasKeyPad {
   const AbaddonTool();
+
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) =>
+      field == 'input' && values['mode'] == 'decode'
+      ? KeyPad([
+          padKeys([values['yen'], values['my'], values['thorn']]),
+        ])
+      : null;
 
   @override
   ToolDefinition get definition => abaddonDefinition;
