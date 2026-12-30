@@ -472,8 +472,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Multi-Decoder:** Er zeigt nur Ergebnisse, die etwas sagen: Base-Codes nur als gültiges UTF-8 oder als Bild,
   Koordinaten nur im Gebiet des Formats, nie eine Reihe aus lauter `□`, nie den unveränderten Text. Beghilos liest auch
   Ziffern als Buchstaben. Beim Polybios-Quadrat ist der Schlüssel wie bisher die Beschriftung der Zeilen und Spalten
-  (`ADFGX`); ohne Schlüssel gilt `12345`. Programme enden nach 200.000 Schritten. Die eigene Auswahl der alten App wird
-  noch nicht übernommen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+  (`ADFGX`); ohne Schlüssel gilt `12345`. Koordinaten stehen im Format und mit dem Ellipsoid der Einstellungen. Programme
+  enden nach 200.000 Schritten. Die eigene Auswahl der alten App wird beim Update übernommen (Vorschlag von Claude, von
+  Thomas (TMZ) am 30.12.2026 gemergt).
 - **QR-Code:** Der helle Rand ist wie in der Norm vier Felder breit statt zwei. Zu langer Text ist ein Fehler und wird
   nicht mehr gekürzt. Gelesen werden auch Aztec, Data Matrix, PDF417 und Strichcodes, mehrere Codes im Bild, wenn es
   QR-Codes oder Strichcodes sind. Alles läuft auf dem Gerät (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026

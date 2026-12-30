@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 
+import 'ellipsoid.dart';
 import 'fields.dart';
 import 'output.dart';
 import 'run_contract.dart';
@@ -127,12 +128,19 @@ final class MultiToolInstance {
 
 /// Was ein Decoder bekommt.
 final class DecoderCall {
-  const DecoderCall(this.input, this.key, this._values, this.ctx);
+  const DecoderCall(
+    this.input,
+    this.key,
+    this._values,
+    this.ctx, {
+    this.ellipsoid = Ellipsoid.wgs84,
+  });
 
   final String input;
   final String key;
   final Map<String, Object> _values;
   final RunContext ctx;
+  final Ellipsoid ellipsoid;
 
   String choice(String option) => _values[option]! as String;
   int integer(String option) => _values[option]! as int;
