@@ -47,6 +47,7 @@ import 'run_session.dart';
 import 'deeplink.dart';
 import 'services.dart';
 import 'share_dialog.dart';
+import 'tool_data.dart';
 import 'tool_form.dart';
 import 'views/custom_views.dart';
 import 'views/symbol_table_library.dart';
@@ -227,6 +228,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     state: _session.controller.state,
     location: widget.services.location,
     filePicker: widget.services.filePicker,
+    data: ToolDataStore(widget.services.storage, _definition.id),
     symbolTables: SymbolTableLibrary(
       tools: widget.services.tools,
       loadTool: widget.services.loadTool,

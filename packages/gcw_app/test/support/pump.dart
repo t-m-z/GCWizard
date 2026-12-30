@@ -14,6 +14,7 @@ import 'package:gcw_app/main.dart';
 import 'package:gcw_app/src/app_scope.dart';
 import 'package:gcw_app/src/l10n.dart';
 import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/src/theme.dart';
 import 'package:gcw_app/src/tool_page.dart';
 import 'package:gcw_app/src/ui_kit/gcw_grouped_list.dart';
 import 'package:gcw_app/src/views/custom_views.dart';
@@ -96,6 +97,8 @@ Future<void> pumpTool(
       onThemeToggled: () {},
       onFontLevelChanged: (_) {},
       child: MaterialApp(
+        // Eigene Views dürfen Farben aus `GcwTokens` benutzen.
+        theme: buildTheme(Brightness.light),
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(textScale)),

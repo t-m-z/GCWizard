@@ -583,6 +583,7 @@ class _TabHostState extends State<TabHost> {
       tools: _services.tools,
       onAll: () => _goAll(ToolSort.alphabetical),
       onCategory: _goCategory,
+      onOpen: _open,
     ),
     AppLocations.favorites => FavoritesPage(
       tools: _services.tools,

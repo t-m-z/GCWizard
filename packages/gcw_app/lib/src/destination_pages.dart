@@ -24,11 +24,13 @@ class ToolsPage extends StatelessWidget {
     required this.tools,
     required this.onAll,
     required this.onCategory,
+    required this.onOpen,
   });
 
   final List<ToolDefinition> tools;
   final VoidCallback onAll;
   final void Function(MainCategory category) onCategory;
+  final void Function(ToolDefinition tool) onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +65,20 @@ class ToolsPage extends StatelessWidget {
           ),
           const SizedBox(height: GcwMetrics.space8),
         ],
+        // Der Formelrechner steht für sich (ui:05-app-rahmen §5.1). Gezählt
+        // wird er unter „Verschiedenes“.
+        for (final tool in tools)
+          if (tool.id == 'formulasolver')
+            Card(
+              margin: EdgeInsets.zero,
+              child: ListTile(
+                key: const ValueKey('tools.formulasolver'),
+                leading: const CircleAvatar(child: Icon(Icons.functions)),
+                title: Text(tr(locale, tool.titleKey)),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => onOpen(tool),
+              ),
+            ),
       ],
     );
   }

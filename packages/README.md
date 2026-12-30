@@ -115,6 +115,12 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 7. Nach jeder Änderung an Bildern oder `config.file`: `dart run tool/symbol_prints.dart` in `gcw_core`. Damit findet „Symbole im
    Bild ersetzen“ die Tabelle; `symbol_prints_test.dart` wird rot, wenn der Schritt fehlt.
 
+## Eigene Daten eines Tools
+
+Sammlungen wie die Formelgruppen speichert eine eigene View über `ToolViewController.data` (`ToolDataStore`, Schlüssel
+`v1/tool_data/<toolId>`). Kann der Speicher nicht gelesen werden, darf die View ihn nicht überschreiben. Feldwerte gehören
+nicht hierher, sie stehen im Tab und im Verlauf.
+
 ## Entscheidungen zu Tools
 
 Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
@@ -392,6 +398,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Der Kontrast gilt nur noch für das Bild. Die Symbolgröße mit Plus und Minus heißt jetzt „Lücke“ in Prozent der
   Zeichenbreite. Zeilen des Bildes bleiben Zeilen, ein unbekanntes Zeichen ist ein `?` (Vorschlag von Claude, gilt mit dem
   Merge).
+- **Formelrechner:** Text außerhalb der Klammern behält seine Schreibweise. Klammern in Texten (`bww("A(B")`) stören nicht,
+  Werte mit `:` oder `×` rechnen wie in Klammern, und unendliche Ergebnisse gelten als nicht berechenbar. Bei mehreren
+  Werten zählen und erscheinen nur die, die in der Formel vorkommen, auch über Verweise wie `{1}`. Gespeicherte Gruppen
+  der alten App kommen über Export und Import herüber (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

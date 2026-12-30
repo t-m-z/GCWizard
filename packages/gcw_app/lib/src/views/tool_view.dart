@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import '../fields/field_renderer.dart';
 import '../file_picker_port.dart';
 import '../location_port.dart';
+import '../tool_data.dart';
 import '../tool_form.dart';
 import 'symbol_table_library.dart';
 
@@ -30,6 +31,7 @@ final class ToolViewController {
     required this.clipboard,
     required this.state,
     required this.symbolTables,
+    required this.data,
     this.location = const UnwiredLocation(),
     this.filePicker = const UnwiredFilePicker(),
     this.onStart,
@@ -50,6 +52,9 @@ final class ToolViewController {
 
   /// Alle Symboltabellen, für Views, die mehrere davon zeigen.
   final SymbolTableLibrary symbolTables;
+
+  /// Eigene Sammlung des Tools, unabhängig von Tab und Verlauf.
+  final ToolDataStore data;
 
   /// Lauf-Zustand, nur lesen.
   final RunState state;

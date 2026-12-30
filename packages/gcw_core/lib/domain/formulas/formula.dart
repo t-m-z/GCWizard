@@ -177,7 +177,9 @@ String normalizeFormulaCharacters(String text) => text
 
 const _superscripts = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 
-String _normalizeOperators(String text) => text
+/// Andere Mal- und Geteiltzeichen und hochgestellte Zahlen in der üblichen
+/// Schreibweise.
+String normalizeFormulaOperators(String text) => text
     .replaceAll(RegExp('[:÷⁄]'), '/')
     .replaceAll(RegExp('[×•·᛫⦁●∘◦]'), '*')
     .replaceAllMapped(
@@ -198,8 +200,9 @@ String? evaluateFormula(String formula) {
 /// Der Syntaxbaum zu [formula] oder `null` bei einem Schreibfehler.
 FormulaNode? parseFormula(String formula) {
   try {
-    return _Parser(_normalizeOperators(normalizeFormulaCharacters(formula)))
-        .parse();
+    return _Parser(
+      normalizeFormulaOperators(normalizeFormulaCharacters(formula)),
+    ).parse();
   } on FormatException {
     return null;
   }
