@@ -318,12 +318,20 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   ihn. Alle Zwischenschritte stehen im Ergebnis statt hinter Pfeiltasten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Spielbretter (Sudoku, Wordoku, Tridoku, Zahlenpyramide):** Das Rätsel steht als Text im Feld, eine Zeile je Reihe und
   `.` für leer; Antippen ändert ihn. Darum lassen sich Rätsel einfügen, teilen und speichern. Statt mit Pfeiltasten wählt
-  man die Lösung über ihre Nummer (Vorschlag von Claude, gilt mit dem Merge).
+  man die Lösung über ihre Nummer (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Tridoku:** Widersprechen sich schon die Vorgaben, gibt es eine Meldung. Die alte App nannte dann trotzdem Lösungen
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Zahlenpyramide:** Vorgegebene Steine der untersten Reihe bleiben, wie sie sind. Die alte App erhöhte sie manchmal um
   eins und nannte Lösungen doppelt. Höchstens 20 Reihen statt 100, dafür bis zu 1000 Lösungen statt 10 (Vorschlag von
-  Claude, gilt mit dem Merge).
+  Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Spiel des Lebens:** Statt vor und zurück zu blättern, gibt man die Zahl der Schritte ein. Muster gehen als Kästchen, als
+  RLE oder als Datei; die Regeln aus einer RLE-Datei gelten, solange „Wie im Muster“ gewählt ist. Antiwelten sind von
+  selbst rund, das lässt sich ändern (Vorschlag von Claude, gilt mit dem Merge).
+- **Nonogramme:** Alle Hinweise stehen in zwei Textfeldern, eine Zeile je Reihe oder Spalte, oder als JSON. Das Tool nennt
+  die Zahl der Lösungen, auch beim Erstellen (Vorschlag von Claude, gilt mit dem Merge).
+- **Wortarithmetik:** Das Gitter der alten App ist ein Text mit Zeilen aus Rechenzeichen dazwischen. Verschiedene Wörter
+  haben verschiedene Zahlen, die größte ist die größte Zahl in den Gleichungen, falls nichts anderes eingestellt ist
+  (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

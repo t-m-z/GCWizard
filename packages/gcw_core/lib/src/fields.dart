@@ -290,10 +290,14 @@ final class FileFieldKind extends FieldKind {
   final List<String> extensions;
   final List<String> mimeTypes;
   final int? maxBytes;
+
+  /// Ohne Datei läuft das Tool auch, mit den Werten der anderen Felder.
+  final bool optional;
   const FileFieldKind({
     this.extensions = const [],
     this.mimeTypes = const [],
     this.maxBytes,
+    this.optional = false,
   });
 
   /// Passt die Datei zum Filter? (Ohne Filter immer.)
@@ -394,6 +398,9 @@ final class FieldValues {
   DateTime dateTime(String id) => _values[id]! as DateTime;
   FileValue file(String id) => _values[id]! as FileValue;
 
+  /// Datei eines Feldes, das leer bleiben darf.
+  FileValue? optionalFile(String id) => _values[id] as FileValue?;
+
   /// Gewähltes Familienmitglied (nur bei `FamilyBody`).
   String get member => _values[memberKey]! as String;
 
@@ -465,7 +472,10 @@ Result<FieldValues> validateValues(
     final value = raw.containsKey(field.id)
         ? raw[field.id]
         : field.defaultValue;
-    if (value == null) return _error('error_field_missing', field.id);
+    if (value == null) {
+      if (field.kind case FileFieldKind(optional: true)) continue;
+      return _error('error_field_missing', field.id);
+    }
     if (field.kind is CoordinateFieldKind) {
       final checked = _checkCoordinate(
         field,

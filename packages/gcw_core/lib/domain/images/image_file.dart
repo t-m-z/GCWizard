@@ -61,6 +61,31 @@ Result<Image> readImage(FileValue file) {
       : Ok(image);
 }
 
+/// Verkleinert [image] unter Beibehaltung der Seiten auf höchstens [width] mal
+/// [height] Punkte und sagt je Punkt, Zeile für Zeile, ob er dunkel ist.
+/// Durchsichtiges zählt als weiß.
+({int width, int height, List<bool> dark}) darkPixels(
+  Image image,
+  int width,
+  int height,
+) {
+  final wide = image.width * height > image.height * width;
+  final small = copyResize(
+    image.convert(format: Format.uint8, numChannels: 4, noAnimation: true),
+    width: wide ? width : max(1, image.width * height ~/ image.height),
+    height: wide ? max(1, image.height * width ~/ image.width) : height,
+    interpolation: Interpolation.average,
+  );
+  return (
+    width: small.width,
+    height: small.height,
+    dark: [
+      for (final pixel in small)
+        255 - (255 - pixel.luminance) * pixel.a / 255 < 128,
+    ],
+  );
+}
+
 /// Spiegelt [image], dann dreht es um [rotate] Grad im Uhrzeigersinn (ein
 /// Vielfaches von 90, also ohne Verlust). [image] selbst kann sich ändern.
 Image flipRotate(

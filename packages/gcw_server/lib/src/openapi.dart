@@ -104,7 +104,11 @@ Map<String, Object?> inputSchema(ToolDefinition tool) {
       for (final field in body.fields)
         // Felder nur einer Richtung kann das Schema nicht als Pflicht zeigen;
         // der Kern prüft sie (422 `error_field_missing`).
-        if (field.defaultValue == null && field.mode == null) field.id,
+        if (field.defaultValue == null &&
+            field.mode == null &&
+            !(field.kind is FileFieldKind &&
+                (field.kind as FileFieldKind).optional))
+          field.id,
       if (body is FamilyBody) memberKey,
     ],
     'properties': {
