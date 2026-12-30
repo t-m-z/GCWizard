@@ -9,6 +9,9 @@
 ///   `BinaryOutput`: Sie hat eine Textform.
 library;
 
+import 'dart:math';
+
+import '../../../domain/files/file_type.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -17,9 +20,6 @@ import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
 
-/// So viele Bytes zeigt der Dump höchstens (64 Zeilen zu 16 Bytes).
-const hexDumpShownBytes = 1024;
-
 final class HexDumpTool extends CalcTool<HexDumpModel> {
   const HexDumpTool();
 
@@ -27,37 +27,68 @@ final class HexDumpTool extends CalcTool<HexDumpModel> {
   ToolDefinition get definition => hexDumpDefinition;
 
   @override
-  HexDumpModel create(FieldValues values) => HexDumpModel(values.file('file'));
+  HexDumpModel create(FieldValues values) => HexDumpModel(
+    values.file('file'),
+    view: values.choice('view'),
+    start: values.integer('start'),
+    lines: values.integer('lines'),
+    width: values.integer('width'),
+  );
 
   @override
-  Result<ToolOutput> run(HexDumpModel model, RunContext ctx) =>
-      Ok(TextOutput(hexDump(model)));
+  Result<ToolOutput> run(HexDumpModel model, RunContext ctx) {
+    final bytes = model.file.bytes;
+    if (model.start > 0 && model.start >= bytes.length) {
+      return const Err(
+        AppException('error_field_range', fields: {'field': 'start'}),
+      );
+    }
+    return Ok(TextOutput(hexDump(model)));
+  }
 }
 
-/// Kopfzeile (`name · n B`), dann je 16 Bytes: Offset, Hex, ASCII.
+String _hex(int byte) => byte.toRadixString(16).padLeft(2, '0');
+
+/// Bytes als Latin-1; Steuerzeichen sind ein Punkt.
+String _char(int byte) => byte < 0x20 || byte >= 0x7F && byte < 0xA0
+    ? '.'
+    : String.fromCharCode(byte);
+
+/// Bei `dump` eine Kopfzeile (`name · n B`), dann je Zeile Adresse, Hex, Text.
 String hexDump(HexDumpModel model) {
+  final HexDumpModel(:start, :width, :view) = model;
   final bytes = model.file.bytes;
-  final shown = bytes.length < hexDumpShownBytes
-      ? bytes.length
-      : hexDumpShownBytes;
-  final lines = <String>['${model.file.name} · ${bytes.length} B'];
-  for (var offset = 0; offset < shown; offset += 16) {
-    final end = offset + 16 < shown ? offset + 16 : shown;
-    final hex = StringBuffer();
-    final ascii = StringBuffer();
-    for (var i = offset; i < offset + 16; i++) {
-      if (i < end) {
-        hex.write('${bytes[i].toRadixString(16).padLeft(2, '0')} ');
-        ascii.writeCharCode(
-          bytes[i] >= 0x20 && bytes[i] < 0x7f ? bytes[i] : 0x2e,
-        );
-      } else {
-        hex.write('   ');
-      }
-    }
-    lines.add('${offset.toRadixString(16).padLeft(8, '0')}  $hex |$ascii|');
+  final end = min(start + model.lines * width, bytes.length);
+  if (view == 'text') {
+    if (readableText(bytes.sublist(start, end)) case final text?) return text;
+    // Zeilenumbrüche der Datei bleiben, sonst ginge der Aufbau verloren.
+    return [
+      for (final byte in bytes.skip(start).take(end - start))
+        byte == 0x0A
+            ? '\n'
+            : byte == 0x0D
+            ? ''
+            : _char(byte),
+    ].join();
   }
-  if (bytes.length > shown) lines.add('… +${bytes.length - shown} B');
+  final lines = <String>[
+    if (view == 'dump') '${model.file.name} · ${bytes.length} B',
+  ];
+  for (var offset = start; offset < end; offset += width) {
+    final row = bytes.sublist(offset, min(offset + width, end));
+    if (view == 'hex') {
+      lines.add(row.map(_hex).join(' ').toUpperCase());
+      continue;
+    }
+    final hex = [for (final byte in row) '${_hex(byte)} '].join();
+    lines.add(
+      '${offset.toRadixString(16).padLeft(8, '0')}  '
+      '${hex.padRight(width * 3)} |${row.map(_char).join()}|',
+    );
+  }
+  if (view == 'dump' && bytes.length > end) {
+    lines.add('… +${bytes.length - end} B');
+  }
   return lines.join('\n');
 }
 

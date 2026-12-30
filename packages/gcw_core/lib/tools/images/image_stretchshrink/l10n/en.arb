@@ -1,0 +1,9 @@
+{
+  "tool.image_stretchshrink": "Stretch and Shrink",
+  "image_stretchshrink.keywords": "images pictures stretch shrink scale squeeze distort anamorphosis width height",
+  "image_stretchshrink.file": "Image",
+  "image_stretchshrink.width": "Width in percent",
+  "image_stretchshrink.height": "Height in percent",
+  "image_stretchshrink.result": "Image",
+  "image_stretchshrink.size": "Size in pixels"
+}

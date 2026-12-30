@@ -1,0 +1,15 @@
+{
+  "tool.binary2image": "Binary code to image",
+  "binary2image.keywords": "binary bits images pictures barcodes qr code matrix pixels black white",
+  "binary2image.input": "Text made of two signs",
+  "binary2image.layout": "Lines of the image",
+  "binary2image.layout_lines": "As in the text",
+  "binary2image.layout_square": "Square",
+  "binary2image.layout_rows": "Number of rows",
+  "binary2image.layout_columns": "Number of columns",
+  "binary2image.count": "Rows or columns, if chosen",
+  "binary2image.invert": "Swap black and white",
+  "binary2image.image": "Image",
+  "binary2image.size": "Columns × rows",
+  "error_binary2image_signs": "The text needs two different signs"
+}

@@ -251,6 +251,17 @@ void main() {
       expect(text(), '');
     });
 
+    testWidgets(
+      'Öffnen ohne Eingabe: kein Fehler trotz voreingestellter Zahlen',
+      (tester) async {
+        await pumpTool(tester, 'tupper_formula', values: {'mode': 'decode'});
+        expect(find.textContaining('whole number'), findsNothing);
+        await enter(tester, 'k', 'x');
+        await run(tester);
+        expect(find.textContaining('whole number'), findsWidgets);
+      },
+    );
+
     testWidgets('Raster: Antippen schaltet ein Kästchen um', (tester) async {
       await pumpTool(tester, 'gameoflife', values: {'mode': 'decode'});
       String text() => tester

@@ -1,0 +1,18 @@
+{
+  "tool.hexstring2file": "Hexadecimal numbers to file",
+  "hexstring2file.keywords": "hexadecimal hex binary bits bytes string to file save convert picture sound zip",
+  "hexstring2file.input": "Hexadecimal or binary numbers",
+  "hexstring2file.digits": "Digits",
+  "hexstring2file.digits_auto": "Detect",
+  "hexstring2file.digits_hex": "Hexadecimal",
+  "hexstring2file.digits_binary": "Binary",
+  "hexstring2file.file": "File",
+  "hexstring2file.text": "Text",
+  "hexstring2file.content": "Content",
+  "hexstring2file.name": "Name",
+  "hexstring2file.size": "Bytes",
+  "error_hexstring2file_sign": "“{sign}” is not a digit here",
+  "error_hexstring2file_bits": "{count} bits are not a multiple of 8",
+  "error_hexstring2file_odd": "{count} hexadecimal digits: one is missing or too many",
+  "error_hexstring2file_empty": "There are no digits"
+}

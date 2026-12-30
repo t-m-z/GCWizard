@@ -237,9 +237,9 @@ void main() {
       expect(lines.last, '… +976 B');
     });
 
-    test('über 1 MiB: error_file_too_large, Tool läuft nicht', () async {
+    test('über 25 MiB: error_file_too_large, Tool läuft nicht', () async {
       final e = await runErr('hex_dump', {
-        'file': file('big', List.filled(1048577, 0)),
+        'file': file('big', Uint8List(26214401)),
       });
       expect(e.code, 'error_file_too_large');
     });
