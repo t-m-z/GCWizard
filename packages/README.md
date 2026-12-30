@@ -441,7 +441,8 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Bytecode zeigt „Hex-Ansicht“. Gegenüber der alten App berichtigt: Antworten stehen auch dann bei der richtigen Frage,
   wenn sie im Code anders sortiert sind; alle Meldungen einer Folge und Texte mit Sonderzeichen erscheinen; Uhrzeiten mit
   12 AM und PM, das Erstellungsdatum (es zählt ab dem 10.02.2004) und die Spieler-ID stimmen; der Startpunkt wird
-  gelesen; Entitäten wie `&lt;` löst bei Earwigo `WWB_deobf` auf, `gsub_wig` nur `&nbsp;`. Ist der Lua-Code beschädigt,
+  gelesen; `&lt;`, `&gt;` und `&amp;` zählen bei Earwigo in
+  `WWB_deobf` als ein Zeichen, nicht in `gsub_wig`. Ist der Lua-Code beschädigt,
   bleiben Kopfdaten und Medien. Bilder und Töne liest die Seite aus der gewählten Datei, sie fehlen also nach einem
   Neustart. Es fehlt: Töne abspielen.
 
