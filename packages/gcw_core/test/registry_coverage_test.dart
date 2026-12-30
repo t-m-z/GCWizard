@@ -156,4 +156,26 @@ void main() {
       }
     }
   });
+
+  test('Übersetzungen haben dieselben Platzhalter wie das Original', () async {
+    List<String> placeholders(String text) => [
+      for (final match in RegExp(r'\{\w+\}').allMatches(text.toLowerCase()))
+        match[0]!,
+    ]..sort();
+    expect(languages.keys, unorderedEquals(supportedLocales));
+    for (final locale in supportedLocales) {
+      for (final MapEntry(:key, :value) in (await loadTexts(locale)).entries) {
+        expect(
+          value.trim().isEmpty,
+          englishTexts[key]!.trim().isEmpty,
+          reason: '$locale $key',
+        );
+        expect(
+          placeholders(value),
+          placeholders(englishTexts[key]!),
+          reason: '$locale $key',
+        );
+      }
+    }
+  });
 }

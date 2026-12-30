@@ -32,6 +32,7 @@ final class AppScope extends InheritedWidget {
     required this.locale,
     required this.themeMode,
     required this.fontLevel,
+    this.localeChoice,
     required this.onLocaleChanged,
     required this.onThemeToggled,
     required this.onFontLevelChanged,
@@ -40,13 +41,18 @@ final class AppScope extends InheritedWidget {
     required super.child,
   });
 
+  /// Angezeigte Sprache.
   final String locale;
+
+  /// Gewählte Sprache; `null` = wie im System.
+  final String? localeChoice;
   final ThemeMode themeMode;
 
   /// Schriftstufe; multipliziert mit der Systemskala (UIX-THM-012).
   final FontSizeLevel fontLevel;
 
-  final void Function(String locale) onLocaleChanged;
+  /// `null` = wie im System.
+  final void Function(String? locale) onLocaleChanged;
   final VoidCallback onThemeToggled;
   final void Function(FontSizeLevel value) onFontLevelChanged;
 
@@ -74,6 +80,7 @@ final class AppScope extends InheritedWidget {
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
       locale != oldWidget.locale ||
+      localeChoice != oldWidget.localeChoice ||
       themeMode != oldWidget.themeMode ||
       fontLevel != oldWidget.fontLevel;
 }

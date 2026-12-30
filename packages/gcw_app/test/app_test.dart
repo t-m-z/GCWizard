@@ -248,8 +248,7 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('DE'));
-    await tester.pumpAndSettle();
+    await chooseLanguage(tester, 'Deutsch');
     expect(find.text('Einstellungen'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.contrast));

@@ -182,7 +182,7 @@ Future<void> _importSettings(
 ) async {
   final settings = {
     'locale': switch (old['language_code']) {
-      final String code when code == 'de' || code == 'en' => code,
+      final String code when languages.containsKey(code) => code,
       _ => null,
     },
     'theme': switch (old['theme_color']) {

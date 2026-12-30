@@ -205,7 +205,9 @@ void main(List<String> args) {
   final catalogs = <String, Map<String, String>>{'en': english};
   for (final file in _files(
     'lib/l10n',
-    (p) => RegExp(r'/app_[A-Za-z-]+\.arb$').hasMatch(p),
+    (p) =>
+        RegExp(r'/app_[A-Za-z-]+\.arb$').hasMatch(p) &&
+        !p.endsWith('/$_crowdinSource'),
   )) {
     final locale = RegExp(r'app_([A-Za-z-]+)\.arb$')
         .firstMatch(file)!
@@ -228,6 +230,9 @@ void main(List<String> args) {
     buffer.writeln('};');
     outputs['lib/texts_$locale.g.dart'] = buffer.toString();
   }
+  // Quelle für Crowdin (ADR-0019): alle englischen Texte in einer Datei.
+  outputs['lib/l10n/$_crowdinSource'] =
+      '${const JsonEncoder.withIndent('  ').convert({'@@locale': 'en', for (final key in english.keys.toList()..sort()) key: english[key]})}\n';
   final others = catalogs.keys.where((l) => l != 'en').toList()..sort();
   outputs['lib/texts.g.dart'] = _renderCatalogLoader(
     others,
@@ -237,6 +242,7 @@ void main(List<String> args) {
     loader: 'loadTexts',
     what: 'Texte',
   );
+  outputs['lib/languages.g.dart'] = _renderLanguages(catalogs);
 
   // 2b. Suchindex (L10N-013): dieselben Schlüssel, Text schon in Suchform -----
   for (final MapEntry(key: locale, value: texts) in catalogs.entries) {
@@ -377,6 +383,30 @@ String renderSearchIndex(String locale, Map<String, String> texts) {
     ..writeln('const Map<String, String> searchIndex = {');
   for (final key in texts.keys.where(_searchKey.hasMatch).toList()..sort()) {
     b.writeln('  ${jsonEncode(key)}: ${_literal(indexText(texts[key]!))},');
+  }
+  b.writeln('};');
+  return b.toString();
+}
+
+const _crowdinSource = 'app_en.arb';
+const _languageName = 'language.name';
+
+/// Sprachen mit Eigenbezeichnung und Anteil der übersetzten Texte. Liegt beim
+/// Programm, damit die Sprachwahl keine Sprache laden muss.
+String _renderLanguages(Map<String, Map<String, String>> catalogs) {
+  final total = catalogs['en']!.length;
+  final b = StringBuffer()
+    ..writeln(_header)
+    ..writeln(
+      '/// Sprache: Eigenbezeichnung und Anteil übersetzter Texte in %.',
+    )
+    ..writeln('const languages = <String, ({String name, int percent})>{');
+  for (final locale in catalogs.keys.toList()..sort()) {
+    final texts = catalogs[locale]!;
+    final name = texts[_languageName];
+    if (name == null) _fail('app_$locale.arb: $_languageName fehlt');
+    final percent = (texts.length * 100 / total).round().clamp(1, 100);
+    b.writeln("  '$locale': (name: ${_literal(name)}, percent: $percent),");
   }
   b.writeln('};');
   return b.toString();

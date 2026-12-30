@@ -64,6 +64,7 @@ export 'alphabet_registry.g.dart';
 export 'catalogs.dart';
 export 'constant_registry.g.dart';
 export 'multi_tool_registry.g.dart';
+export 'languages.g.dart';
 export 'search_index.g.dart';
 export 'texts.g.dart';
 export 'symbol_tables.g.dart';

@@ -1,5 +1,6 @@
 {
   "@@locale": "de",
+  "language.name": "Deutsch",
   "app.title": "GC Wizard",
   "start": "Start",
   "tools": "Werkzeuge",
@@ -149,6 +150,7 @@
   "sort_recent": "Zuletzt",
   "settings": "Einstellungen",
   "settings.language": "Sprache",
+  "settings.language_system": "Wie im System",
   "settings.theme": "Design",
   "settings.text_scale": "Schriftgröße",
   "settings.coordinate_format": "Standard-Koordinatenformat",
@@ -164,7 +166,6 @@
   "font.small": "Klein",
   "font.medium": "Standard",
   "font.large": "Groß",
-  "language": "English",
   "theme": "Design",
   "copy_tab": "In neuen Tab kopieren",
   "run": "Berechnen",
