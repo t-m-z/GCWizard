@@ -12,7 +12,7 @@ Future<bool> exportCoordinates(BuildContext context, List<GCWMapPoint> points, L
     FileType fileType) async {
   String data = '';
 
-  var defaultName = points.first.markerText;
+  var defaultName = points.isEmpty ? null : points.first.markerText;
   if (defaultName == null || defaultName.isEmpty) {
     defaultName = buildFileNameWithDate('GC Wizard Export ', null);
   }
@@ -58,7 +58,7 @@ class _GpxWriter {
       builder.attribute('version', '1.0');
       builder.attribute('creator', 'GC Wizard');
       builder.attribute('xsi:schemaLocation',
-          '"http://www.topografix.com/GPX/1/0 http://www.topografix.com/GPX/1/0/gpx.xsd http://www.groundspeak.com/cache/1/0/1 http://www.groundspeak.com/cache/1/0/1/cache.xsd http://www.gsak.net/xmlv1/6 http://www.gsak.net/xmlv1/6/gsak.xsd');
+          'http://www.topografix.com/GPX/1/0 http://www.topografix.com/GPX/1/0/gpx.xsd http://www.groundspeak.com/cache/1/0/1 http://www.groundspeak.com/cache/1/0/1/cache.xsd http://www.gsak.net/xmlv1/6 http://www.gsak.net/xmlv1/6/gsak.xsd');
       builder.attribute('xmlns', 'http://www.topografix.com/GPX/1/0');
       builder.attribute('xmlns:xsi', 'http://www.w3.org/2001/XMLSchema-instance');
       builder.attribute('xmlns:groundspeak', 'http://www.groundspeak.com/cache/1/0/1');
