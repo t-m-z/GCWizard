@@ -396,8 +396,8 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   hell und dunkel, und in einer Symboltabelle jedes Zeichen für sich. In 62 Testbildern las die alte App 308 von 744
   Zeichen richtig, die neue 515, in keinem Bild weniger. Die Symboltabelle sucht es von selbst und nennt die fünf besten.
   Der Kontrast gilt nur noch für das Bild. Die Symbolgröße mit Plus und Minus heißt jetzt „Lücke“ in Prozent der
-  Zeichenbreite. Zeilen des Bildes bleiben Zeilen, ein unbekanntes Zeichen ist ein `?` (Vorschlag von Claude, gilt mit dem
-  Merge).
+  Zeichenbreite. Zeilen des Bildes bleiben Zeilen, ein unbekanntes Zeichen ist ein `?` (Vorschlag von Claude, von
+  Thomas (TMZ) am 30.12.2026 gemergt).
 - **Formelrechner:** Text außerhalb der Klammern behält seine Schreibweise. Klammern in Texten (`bww("A(B")`) stören nicht,
   Werte mit `:` oder `×` rechnen wie in Klammern, und unendliche Ergebnisse gelten als nicht berechenbar. Bei mehreren
   Werten zählen und erscheinen nur die, die in der Formel vorkommen, auch über Verweise wie `{1}`. Gespeicherte Gruppen
