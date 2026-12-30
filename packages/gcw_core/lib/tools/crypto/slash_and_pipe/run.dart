@@ -3,6 +3,7 @@ library;
 
 import '../../../domain/stroke_codes/stroke_codes.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -97,8 +98,20 @@ const _codes = {
   },
 };
 
-final class SlashAndPipeTool extends CodecTool<SlashAndPipeModel> {
+final class SlashAndPipeTool extends CodecTool<SlashAndPipeModel>
+    implements HasKeyPad {
   const SlashAndPipeTool();
+
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) =>
+      field == 'input' && values['mode'] == 'decode'
+      ? KeyPad([
+          [
+            ...padKeys([values['slash'], values['pipe'], values['backslash']]),
+            PadKey.space,
+          ],
+        ])
+      : null;
 
   @override
   ToolDefinition get definition => slashAndPipeDefinition;

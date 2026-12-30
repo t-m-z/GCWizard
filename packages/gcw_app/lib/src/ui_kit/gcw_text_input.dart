@@ -152,6 +152,26 @@ void insertAtCursor(TextEditingController controller, String text) {
   controller.value = controller.value.replaced(selection, text);
 }
 
+/// Löscht die Auswahl oder das Zeichen vor dem Cursor.
+void deleteAtCursor(TextEditingController controller) {
+  final text = controller.text;
+  final selection = controller.selection.isValid
+      ? controller.selection
+      : TextSelection.collapsed(offset: text.length);
+  if (!selection.isCollapsed) {
+    controller.value = controller.value.replaced(selection, '');
+    return;
+  }
+  final before = text.substring(0, selection.start).characters;
+  if (before.isEmpty) return;
+  controller.value = TextEditingValue(
+    text: '${before.skipLast(1)}${text.substring(selection.start)}',
+    selection: TextSelection.collapsed(
+      offset: before.skipLast(1).string.length,
+    ),
+  );
+}
+
 /// Das eigene Kontextmenü (UI-027).
 ///
 /// `state.contextMenuButtonItems` liefert die Einträge der Plattform fertig,

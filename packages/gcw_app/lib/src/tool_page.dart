@@ -618,6 +618,13 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                         error: errorField == field.id ? runError : null,
                         filePicker: widget.services.filePicker,
                         newSeed: widget.services.newSeed,
+                        keyPad: switch (widget.entry.tool) {
+                          final HasKeyPad tool => tool.keyPad(
+                            field.id,
+                            _form.values(),
+                          ),
+                          _ => null,
+                        },
                         boardInput: switch (widget.entry.tool) {
                           final HasBoardInput tool => tool.boardInput(
                             _form.values(),

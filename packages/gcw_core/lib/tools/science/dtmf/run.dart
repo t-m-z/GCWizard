@@ -3,6 +3,7 @@ library;
 
 import '../../../domain/sounds/tones.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -14,8 +15,17 @@ const _low = [697, 770, 852, 941];
 const _high = [1209, 1336, 1477, 1633];
 const _keys = '123A456B789C*0#D';
 
-final class DtmfTool extends CodecTool<DtmfModel> {
+final class DtmfTool extends CodecTool<DtmfModel> implements HasKeyPad {
   const DtmfTool();
+
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) =>
+      field == 'input' && values['mode'] == 'decode'
+      ? KeyPad([
+          for (final tones in [_low, _high])
+            [for (final tone in tones) PadKey('$tone ', label: '$tone')],
+        ])
+      : null;
 
   /// Mehr Tasten bekommen keinen Ton; er dauerte länger als 48 Sekunden.
   static const maxPlayed = 200;

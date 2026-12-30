@@ -4,6 +4,7 @@ library;
 import '../../../domain/optical_telegraphs/display_code.dart';
 import '../../../domain/randomizer/seeded_random.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -15,8 +16,30 @@ import 'model.dart';
 /// Ab so vielen Strichen ist ein einzelner Weg ein Bild und keine Ziffer.
 const _drawing = 16;
 
-final class WasdTool extends CodecTool<WasdModel> {
+final class WasdTool extends CodecTool<WasdModel> implements HasKeyPad {
   const WasdTool();
+
+  /// Die Tasten liegen, wie sie zeichnen: oben, links, unten, rechts und in den
+  /// Ecken die schrägen.
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) {
+    if (field != 'input' || values['mode'] != 'decode') return null;
+    final keys = wasdKeysOf((
+      input: '',
+      keySet: values['keys'] as String? ?? 'cursors',
+      ownKeys: values['own_keys'] as String? ?? '',
+      seed: null,
+    ));
+    if (keys case Ok(:final value)) {
+      PadKey? key(int i) => i < value.length ? PadKey(value[i]) : null;
+      return KeyPad([
+        [key(4), key(0), key(5)],
+        [key(1), PadKey.space, key(3)],
+        [key(6), key(2), key(7)],
+      ]);
+    }
+    return null;
+  }
 
   @override
   ToolDefinition get definition => wasdDefinition;
