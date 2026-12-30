@@ -1,0 +1,15 @@
+{
+  "tool.midi_coding": "MIDI Coding",
+  "midi_coding.input": "Text or notes",
+  "midi_coding.naming": "Notation",
+  "midi_coding.frequency": "Frequency (Hz)",
+  "midi_coding.helmholtz": "Helmholtz",
+  "midi_coding.scientific": "Scientific",
+  "midi_coding.german": "German",
+  "midi_coding.italian": "Italian",
+  "midi_coding.result": "Result",
+  "midi_coding.sheet": "Music sheet",
+  "error_midi_coding_sign": "There is no note for “{sign}”, only for the 128 ASCII characters.",
+  "error_midi_coding_note": "“{note}” is not a note in the chosen notation.",
+  "midi_coding.keywords": "midi music notes ascii piano keys frequency"
+}

@@ -6,8 +6,8 @@ import 'dart:math';
 import '../../../../domain/optical_telegraphs/scene_parts.dart';
 import '../../../../src/display_input.dart';
 import '../../../../src/painter_scene.dart';
+import '../../_common/note_outlines.dart';
 import 'notes.dart';
-import 'outlines.dart';
 
 const _sharp = 'k';
 const _flat = 'b';

@@ -1,0 +1,8 @@
+{
+  "tool.bundeswehr_talkingboard_code": "Bundeswehr Obfuscation",
+  "bundeswehr_talkingboard_code.input": "Text",
+  "error_bundeswehr_talkingboard_code_sign": "The talking board has no field for “{sign}”, only letters A to Z and digits.",
+  "error_bundeswehr_talkingboard_code_pairs": "The text must consist of pairs of letters, for example “TC IJ SN”.",
+  "error_bundeswehr_talkingboard_code_board": "To decode, the 13 letters above and beside the numeral code are needed, or a saved file.",
+  "bundeswehr_talkingboard_code.keywords": "bundeswehr germanarmedforces talkingboard obfuscation numeralcode"
+}
