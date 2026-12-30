@@ -4,6 +4,7 @@ library;
 import '../../../domain/check_digits/check_digit_member.dart';
 import '../../../domain/check_digits/members.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -33,6 +34,15 @@ final class CheckDigitsCalculateDigitTool
       Err(:final error) => Err(error),
     };
   }
+
+  @override
+  List<OpenToolAction> openActions(
+    CheckDigitsCalculateDigitModel model,
+    ToolOutput output,
+  ) => [
+    if (model.member == 'uic')
+      OpenToolAction('uic_wagoncode', {'number': output.copy}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(CheckDigitsCalculateDigitTool());

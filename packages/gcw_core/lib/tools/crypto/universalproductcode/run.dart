@@ -2,6 +2,7 @@
 library;
 
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -106,6 +107,16 @@ final class UniversalProductCodeTool
     }
     return '$text';
   }
+
+  /// Die Balken als Bild.
+  @override
+  List<OpenToolAction> openActions(
+    UniversalProductCodeModel model,
+    ToolOutput output,
+  ) => [
+    if (output.section('universalproductcode.bars') case final bars?)
+      OpenToolAction('binary2image', {'input': bars}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(UniversalProductCodeTool());

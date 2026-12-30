@@ -5,6 +5,7 @@ import '../../../domain/check_digits/check_digit_member.dart';
 import '../../../domain/check_digits/details.dart';
 import '../../../domain/check_digits/members.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -58,6 +59,17 @@ final class CheckDigitsCheckNumberTool
 
   static Detail _line(String key, CheckDigitMember kind, String number) =>
       (labelKey: key, output: TextOutput(number, display: kind.format(number)));
+
+  /// Eine Wagennummer lässt sich dort entschlüsseln, auch mit falscher
+  /// Prüfziffer.
+  @override
+  List<OpenToolAction> openActions(
+    CheckDigitsCheckNumberModel model,
+    ToolOutput output,
+  ) => [
+    if (model.member == 'uic')
+      OpenToolAction('uic_wagoncode', {'number': model.number}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(CheckDigitsCheckNumberTool());

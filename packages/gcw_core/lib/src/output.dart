@@ -139,6 +139,20 @@ final class SectionsOutput extends ToolOutput {
       [for (final s in sections) s.output.display].join('\n\n');
 }
 
+/// Für `Tool.openActions`: liest einen Abschnitt des Ergebnisses.
+extension SectionCopy on ToolOutput {
+  /// `copy` des Abschnitts mit der Überschrift [labelKey]; `null`, wenn es ihn
+  /// nicht gibt.
+  String? section(String labelKey) {
+    if (this case SectionsOutput(:final sections)) {
+      for (final section in sections) {
+        if (section.labelKey == labelKey) return section.output.copy;
+      }
+    }
+    return null;
+  }
+}
+
 /// Binärdaten, meist ein Bild (ADR-0052, OUT-010…012).
 ///
 /// - `copy` ist **immer** `null` (A-33, OUT-006): Bytes haben keine Textform,

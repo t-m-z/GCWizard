@@ -460,6 +460,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
 - **Beschriftung der Richtungen (Vorschlag von Claude):** Wo „Verschlüsseln/Entschlüsseln“ nicht passt, nennt die
   Definition ein anderes Paar (`CodecLabels`), zum Beispiel „Erzeugen/Lesen“ beim QR-Code. In Links und auf dem Server
   heißen die Richtungen weiter `encode` und `decode`.
+- **Verknüpfungen zwischen Tools (Vorschlag von Claude):** Wie in der alten App führt ein Knopf unter dem Ergebnis von den
+  UIC-Prüfziffern zur Wagennummer, vom UPC zu „Binärcode zu Bild“ und vom Ersetzungs-Knacker und der
+  Buchstabenhäufigkeit zu „Ersetzen“. Neu ist der Knopf auch beim Berechnen der UIC-Prüfziffer.
 - **Tauschknopf und Hinweis bei zu kurzem Schlüssel (Vorschlag von Claude):** Beim Polybios-Quadrat und im
   Einheiten-Umrechner tauscht ein Knopf zwei Felder wie in der alten App (`FieldSpec.swapWith`). One-Time-Pad und die
   Codetafeln der DDR sagen, wenn der Schlüssel kürzer als der Text ist (`TextOutput.noticeKey`). Der Hinweis gehört nicht

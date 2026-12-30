@@ -7,6 +7,7 @@ import '../../../domain/text/character_counts.dart';
 import '../../../domain/text/letter_frequencies.dart';
 import '../../../domain/text/text.dart';
 import '../../../src/fields.dart';
+import '../../../src/navigation.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -115,6 +116,17 @@ final class TextAnalysisLetterFrequenciesTool
       ]),
     );
   }
+
+  /// Dort lassen sich die Regeln von Hand verbessern.
+  @override
+  List<OpenToolAction> openActions(
+    TextAnalysisLetterFrequenciesModel model,
+    ToolOutput output,
+  ) => [
+    if (output.section('textanalysis_letterfrequencies.rules')
+        case final rules?)
+      OpenToolAction('substitution', {'input': model.input, 'rules': rules}),
+  ];
 }
 
 ToolEntry createEntry() => const ToolEntry(TextAnalysisLetterFrequenciesTool());
