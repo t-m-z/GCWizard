@@ -1,5 +1,5 @@
-/// Hash-Verfahren und HMAC (ARC-027). Einzige Datei, die das Paket
-/// `pointycastle` kennt (Wrapper-Pflicht, Q4).
+/// Hash-Verfahren und HMAC (ARC-027). Außer `aes.dart` die einzige Datei, die
+/// das Paket `pointycastle` kennt (Wrapper-Pflicht, Q4).
 library;
 
 import 'dart:convert';

@@ -1,7 +1,8 @@
-/// Dateitypen an den ersten Bytes erkennen, Inhalt von Archiven auflisten.
+/// Dateitypen an den ersten Bytes erkennen, Archive auflisten und auspacken.
 library;
 
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
@@ -99,6 +100,80 @@ List<({String name, int size})>? archiveContent(
           ];
   } on Object {
     // Beschädigte Archive lösen verschiedene Fehler aus.
+    return null;
+  }
+}
+
+/// Bricht ab, bevor eine kleine Datei sich zu Gigabytes aufbläht.
+final class _LimitedOutput extends OutputMemoryStream {
+  _LimitedOutput(this._max);
+  final int _max;
+
+  @override
+  set length(int value) {
+    if (value > _max) throw ArchiveException('too large');
+    super.length = value;
+  }
+}
+
+/// Beim Verstecken schnitt die alte App leere Bytes am Ende ab, und ein ZIP endet
+/// fast immer damit. Hier kommen sie wieder dran.
+Uint8List _completeZip(Uint8List bytes) {
+  for (var at = bytes.length - 4; at >= max(0, bytes.length - 21); at--) {
+    if (_starts(Uint8List.sublistView(bytes, at), '504B0506')) {
+      return Uint8List(at + 22)..setAll(0, bytes);
+    }
+  }
+  return bytes;
+}
+
+/// Packt ein Archiv oder eine gepackte Datei aus, zusammen höchstens [maxBytes].
+/// Was sich nicht lesen lässt (Passwort, beschädigt, zu groß), hat keine
+/// `bytes`. `null`, wenn der Kern [type] nicht auspacken kann.
+List<({String name, int size, Uint8List? bytes})>? unpack(
+  Uint8List bytes,
+  FileType type, {
+  required int maxBytes,
+}) {
+  var left = maxBytes;
+  Uint8List? read(void Function(OutputStream) write) {
+    final output = _LimitedOutput(left);
+    try {
+      write(output);
+    } on Object {
+      return null; // beschädigte Archive lösen verschiedene Fehler aus
+    }
+    left -= output.length;
+    return Uint8List.fromList(output.getBytes());
+  }
+
+  try {
+    switch (type.extension) {
+      case 'zip' || 'tar':
+        final archive = type.extension == 'zip'
+            ? ZipDecoder().decodeBytes(_completeZip(bytes))
+            : TarDecoder().decodeBytes(bytes);
+        return [
+          for (final file in archive)
+            if (file.isFile)
+              (name: file.name, size: file.size, bytes: read(file.decompress)),
+        ];
+      case 'bz2' || 'gz':
+        final input = InputMemoryStream(bytes);
+        final content = read(
+          (output) => type.extension == 'bz2'
+              ? BZip2Decoder().decodeStream(input, output, throwOnError: true)
+              : const GZipDecoder().decodeStream(
+                  input,
+                  output,
+                  throwOnError: true,
+                ),
+        );
+        return [(name: '', size: content?.length ?? 0, bytes: content)];
+      default:
+        return null;
+    }
+  } on Object {
     return null;
   }
 }

@@ -1,0 +1,30 @@
+/// Versteckte Daten: Metadaten.
+library;
+
+import '../../../src/fields.dart';
+import '../../../src/tool.dart';
+
+const hiddendataDefinition = ToolDefinition(
+  id: 'hiddendata',
+  aliases: [ToolAlias('HiddenData_hiddendata')],
+  titleKey: 'tool.hiddendata',
+  category: 'files',
+  codec: true,
+  body: FormBody([
+    FieldSpec('file', 'hiddendata.file', FileFieldKind(maxBytes: 26214400)),
+    FieldSpec(
+      'secret',
+      'hiddendata.secret',
+      FileFieldKind(maxBytes: 26214400, optional: true),
+      mode: 'encode',
+    ),
+    FieldSpec(
+      'text',
+      'hiddendata.text',
+      TextFieldKind(multiline: true),
+      defaultValue: '',
+      mode: 'encode',
+    ),
+  ]),
+  keywords: ['hiddendata.keywords'],
+);

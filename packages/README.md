@@ -333,13 +333,22 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   haben verschiedene Zahlen, die größte ist die größte Zahl in den Gleichungen, falls nichts anderes eingestellt ist
   (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Hex-Ansicht:** Das Beispiel `hex_dump` aus dem Prototyp ersetzt den `hexviewer` der alten App. Statt zu blättern,
-  wählt man das erste Byte und die Zahl der Zeilen (Vorschlag von Claude, gilt mit dem Merge).
+  wählt man das erste Byte und die Zahl der Zeilen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Hexadezimalzahlen in Datei:** Buchstaben, die keine Ziffern sind, und halbe Bytes werden gemeldet statt übergangen
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Tuppers Formel:** „Original“ sind einfach die Voreinstellungen 106 × 17 mit zwei Farben. Ist k kein Vielfaches der
-  Höhe, zeigt das Tool genau das, was die Formel an dieser Stelle zeichnet (Vorschlag von Claude, gilt mit dem Merge).
+  Höhe, zeigt das Tool genau das, was die Formel an dieser Stelle zeichnet (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Visuelle Kryptografie:** Das bereinigte Bild steht immer mit im Ergebnis und hat einen Punkt je 2 × 2 Kästchen. Ein zu
-  großes Bild wird für das Schlüsselbild verkleinert statt beschnitten (Vorschlag von Claude, gilt mit dem Merge).
+  großes Bild wird für das Schlüsselbild verkleinert statt beschnitten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Versteckte Daten:** Alle Funde stehen in einer Liste, auch was in Archiven und Vorschaubildern steckt, höchstens 100.
+  Beim Verstecken gehen Datei und Text zusammen. RAR und 7z erkennt das Tool, packt sie aber nicht aus. Die alte App
+  schnitt versteckten ZIP-Dateien das Ende ab; das Tool liest sie trotzdem (Vorschlag von Claude, gilt mit dem Merge).
+- **LSB-Steganografie:** Umlaute bleiben ein Byte wie in der alten App. Erst bei Zeichen wie € wird der Text zu UTF-8, das
+  die alte App nicht lesen kann (Vorschlag von Claude, gilt mit dem Merge).
+- **Farbkorrektur:** Zahlen in den Einheiten der Beschriftung statt Schieberegler. Das Ergebnis ist zuerst eine Vorschau
+  bis 1000 Punkte, für die volle Größe gibt es eine Auswahl (Vorschlag von Claude, gilt mit dem Merge).
+- **Magisches Auge:** Voreingestellt sind farbige Punkte statt eines eigenen Bilds. Mit derselben Startzahl entsteht
+  dasselbe Bild (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

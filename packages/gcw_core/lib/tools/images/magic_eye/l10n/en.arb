@@ -1,0 +1,16 @@
+{
+  "tool.magic_eye": "Magic Eye",
+  "magic_eye.keywords": "magic eye autostereograms stereograms 3d images pictures hidden depth solver",
+  "magic_eye.file": "Image",
+  "magic_eye.offset": "Offset (0 = automatic)",
+  "magic_eye.texture": "Pattern",
+  "magic_eye.texture_color": "Coloured dots",
+  "magic_eye.texture_gray": "Grey dots",
+  "magic_eye.texture_image": "Own image",
+  "magic_eye.pattern": "Own image for the pattern",
+  "magic_eye.result": "Image",
+  "magic_eye.used_offset": "Offset",
+  "error_magic_eye_offset": "The offset must be smaller than the image width of {width} pixels",
+  "error_magic_eye_width": "The image must be at least {width} pixels wide",
+  "error_magic_eye_pattern": "Choose an image for the pattern"
+}

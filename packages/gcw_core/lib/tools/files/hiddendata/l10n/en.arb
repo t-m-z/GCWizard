@@ -1,0 +1,17 @@
+{
+  "tool.hiddendata": "Hidden data",
+  "hiddendata.keywords": "hidden data files archives zip rar attached appended unhide jpg images pictures steganography",
+  "hiddendata.file": "File",
+  "hiddendata.secret": "File to hide (optional)",
+  "hiddendata.text": "Text to hide (optional)",
+  "hiddendata.result": "File with hidden data",
+  "hiddendata.found": "Found",
+  "hiddendata.found_file": "Hidden file",
+  "hiddendata.found_text": "Its text",
+  "hiddendata.name": "Name",
+  "hiddendata.type": "Type",
+  "hiddendata.size": "Bytes",
+  "hiddendata.unreadable": "unreadable",
+  "error_hiddendata_none": "No hidden data found",
+  "error_hiddendata_nothing_to_hide": "Choose a file to hide or enter a text"
+}
