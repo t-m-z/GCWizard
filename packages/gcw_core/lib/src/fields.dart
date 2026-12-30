@@ -126,7 +126,9 @@ final class MultiFieldKind extends FieldKind {
 /// Koordinate als Text. Das Format kommt aus dem Erweiterungspunkt
 /// „Koordinatenformate“; zusätzlich gelten die Schlüssel `format`/`subtype`.
 final class CoordinateFieldKind extends FieldKind {
-  const CoordinateFieldKind();
+  /// Das Tool läuft auch ohne Koordinate.
+  final bool optional;
+  const CoordinateFieldKind({this.optional = false});
 }
 
 /// Eine Einheit aus dem Erweiterungspunkt „Einheiten“ (`String`, Einheiten-ID).
@@ -415,6 +417,10 @@ final class FieldValues {
   /// Koordinatenfeld mit seinem Format und Untertyp.
   CoordinateValue coordinate(String id) => _values[id]! as CoordinateValue;
 
+  /// Koordinate eines Feldes, das leer bleiben darf.
+  CoordinateValue? optionalCoordinate(String id) =>
+      _values[id] as CoordinateValue?;
+
   /// Kopie der Werte, z. B. für Verlauf und Tabs.
   Map<String, Object?> toMap() => {
     for (final MapEntry(:key, :value) in _values.entries)
@@ -478,7 +484,11 @@ Result<FieldValues> validateValues(
         ? raw[field.id]
         : field.defaultValue;
     if (value == null) {
-      if (field.kind case FileFieldKind(optional: true)) continue;
+      if (field.kind
+          case FileFieldKind(optional: true) ||
+              CoordinateFieldKind(optional: true)) {
+        continue;
+      }
       return _error('error_field_missing', field.id);
     }
     if (field.kind is CoordinateFieldKind) {

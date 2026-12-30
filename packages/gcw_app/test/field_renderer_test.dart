@@ -21,7 +21,12 @@ void main() {
           tester,
           entry.id,
           // Familien: gleich das erste Mitglied öffnen, damit Felder sichtbar sind.
-          values: {if (body is FamilyBody) memberKey: body.members.first.id},
+          values: {
+            if (body is FamilyBody) memberKey: body.members.first.id,
+            // Zeigt Felder erst, wenn das Skript sie benutzt; dieses braucht alle.
+            if (entry.id == 'gcwizard_script')
+              'script': 'INPUT A\nOPENFILE\nPRINT GETLAT(), DATE(), RND(1)',
+          },
         );
         expect(tester.takeException(), isNull);
         // Felder nur der anderen Richtung sind nicht zu sehen.

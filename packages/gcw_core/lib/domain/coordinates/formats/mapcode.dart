@@ -73,6 +73,9 @@ int? _parentOf(int territory) {
   return null;
 }
 
+/// Nummer eines Gebiets, wie das Original sie zählt; `AAA` ist die ganze Welt.
+int mapcodeTerritoryNumber(String code) => _territories.indexOf(code);
+
 int? _indexOf(String code) {
   final index = _territories.indexOf(code);
   return index < 0 ? null : index;
