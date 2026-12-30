@@ -4,9 +4,10 @@ library;
 import 'dart:math';
 import 'dart:typed_data';
 
+import '../sounds/tones.dart';
+
 final class ScriptSound {
-  static const _rate = 22050;
-  static const _frequency = 880;
+  static const _frequency = 880.0;
   static const _maxSeconds = 60;
 
   /// So oft piept ein einzelnes `BEEP` höchstens.
@@ -40,49 +41,8 @@ final class ScriptSound {
 
   /// Mono mit 16 Bit. Eine Pause vor dem ersten Ton bleibt erhalten, die nach
   /// dem letzten nicht.
-  Uint8List wav() {
-    final parts = _parts.sublist(0, _parts.lastIndexWhere((p) => p > 0) + 1);
-    final lengths = [for (final part in parts) _rate * part.abs() ~/ 1000];
-    final bytes = 2 * lengths.fold<int>(0, (sum, length) => sum + length);
-    final data = ByteData(44 + bytes);
-    void tag(int offset, String text) {
-      for (var i = 0; i < 4; i++) {
-        data.setUint8(offset + i, text.codeUnitAt(i));
-      }
-    }
-
-    tag(0, 'RIFF');
-    data.setUint32(4, 36 + bytes, Endian.little);
-    tag(8, 'WAVE');
-    tag(12, 'fmt ');
-    data
-      ..setUint32(16, 16, Endian.little)
-      ..setUint16(20, 1, Endian.little)
-      ..setUint16(22, 1, Endian.little)
-      ..setUint32(24, _rate, Endian.little)
-      ..setUint32(28, _rate * 2, Endian.little)
-      ..setUint16(32, 2, Endian.little)
-      ..setUint16(34, 16, Endian.little);
-    tag(36, 'data');
-    data.setUint32(40, bytes, Endian.little);
-
-    var offset = 44;
-    for (final (i, part) in parts.indexed) {
-      final samples = lengths[i];
-      if (part > 0) {
-        // Weich ein- und ausblenden, sonst knackt es.
-        const fade = _rate ~/ 100;
-        for (var k = 0; k < samples; k++) {
-          final volume = min(1.0, min(k, samples - k) / fade) * 0.5 * 32767;
-          data.setInt16(
-            offset + 2 * k,
-            (sin(2 * pi * _frequency * k / _rate) * volume).round(),
-            Endian.little,
-          );
-        }
-      }
-      offset += 2 * samples;
-    }
-    return data.buffer.asUint8List();
-  }
+  Uint8List wav() => tonesWav([
+    for (final part in _parts.take(_parts.lastIndexWhere((p) => p > 0) + 1))
+      (frequencies: [if (part > 0) _frequency], milliseconds: part.abs()),
+  ]);
 }

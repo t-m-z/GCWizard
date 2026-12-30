@@ -453,6 +453,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   in der alten App auch vertauscht (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
   Reihe 1 unten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Töne bei DTMF und MIDI (Vorschlag von Claude):** Beide Tools berechnen ihre Töne als WAV-Datei, die sich auch
+  speichern lässt. DTMF spielt bis zu 200 Tasten mit je 160 ms und 80 ms Pause. „MIDI-Definitionen“ spielt eine einzelne
+  Note als angeschlagene Saite. Lautstärke und Instrument lassen sich nicht wählen; die Klangdatei der alten App enthält
+  ohnehin nur einen Flügel.
 - **MIDI-Verschlüsselung:** Das mittlere C steht im Notenblatt auf der Hilfslinie zwischen den Systemen; in der alten App
   standen alle Noten eine Oktave höher (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Wellenform:** Morsezeichen erkennt das Tool an der Lautstärke über die Zeit statt am einzelnen Messwert und bestimmt

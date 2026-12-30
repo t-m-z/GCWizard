@@ -104,11 +104,13 @@ void main() {
   });
 
   group('MIDI', () {
-    Future<List<List<String>>> find(String show, [String search = '*']) async =>
-        (await runOk('midi', {
-          'show': show,
-          'search': search,
-        }) as TableOutput).rows;
+    Future<List<List<String>>> find(String show, [String search = '*']) async {
+      final output = await runOk('midi', {'show': show, 'search': search});
+      final shown = output is SectionsOutput
+          ? output.sections.first.output
+          : output;
+      return (shown as TableOutput).rows;
+    }
 
     test('Noten', () async {
       expect(await find('notes'), hasLength(128));
@@ -140,6 +142,15 @@ void main() {
         await find('notes', '103'),
         contains(equals(['midi.piano', '83'])),
       );
+    });
+
+    test('Eine einzelne Note ist zu hören', () async {
+      for (final note in ['0', '60', '127']) {
+        final output = await runOk('midi', {'show': 'notes', 'search': note});
+        final sound = (output as SectionsOutput).sections.last.output;
+        expect((sound as BinaryOutput).name, 'note$note.wav');
+        expect(sound.bytes, hasLength(44 + 2 * 44100 * 3 ~/ 2));
+      }
     });
 
     test('Klänge', () async {

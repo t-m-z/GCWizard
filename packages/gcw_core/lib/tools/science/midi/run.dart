@@ -3,6 +3,7 @@ library;
 
 import '../../../domain/music/piano_keys.dart';
 import 'logic/general_midi.dart';
+import '../../../domain/sounds/tones.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -82,7 +83,7 @@ final class MidiTool extends CalcTool<MidiModel> {
       );
     }
     final key = keys.single;
-    return TableOutput(
+    final details = TableOutput(
       const ['midi.property', 'midi.value'],
       [
         ['midi.number', '${key.midi(4)}'],
@@ -101,6 +102,17 @@ final class MidiTool extends CalcTool<MidiModel> {
       translatedColumns: const {0, 1},
       sortTranslated: false,
     );
+    return SectionsOutput([
+      (labelKey: 'midi.note', output: details),
+      (
+        labelKey: 'midi.sound',
+        output: BinaryOutput(
+          pluckedWav(key.frequency),
+          mime: 'audio/wav',
+          name: 'note${key.midi(4)}.wav',
+        ),
+      ),
+    ]);
   }
 
   /// Ein Keyboard mit 61 Tasten beginnt beim großen C.

@@ -1,6 +1,7 @@
 /// Mehrfrequenzwahl: Tasten und ihre zwei Töne: das Tool.
 library;
 
+import '../../../domain/sounds/tones.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -16,6 +17,9 @@ const _keys = '123A456B789C*0#D';
 final class DtmfTool extends CodecTool<DtmfModel> {
   const DtmfTool();
 
+  /// Mehr Tasten bekommen keinen Ton; er dauerte länger als 48 Sekunden.
+  static const maxPlayed = 200;
+
   @override
   ToolDefinition get definition => dtmfDefinition;
 
@@ -23,15 +27,19 @@ final class DtmfTool extends CodecTool<DtmfModel> {
   DtmfModel create(FieldValues values) => (input: values.text('input'));
 
   @override
-  Result<ToolOutput> encode(DtmfModel model, RunContext ctx) => Ok(
-    TextOutput(
-      [
-        for (final key in model.input.toUpperCase().split(''))
-          if (_keys.indexOf(key) case final index when index >= 0)
-            '[${_low[index ~/ 4]}, ${_high[index % 4]}]',
-      ].join('\u2003'),
-    ),
-  );
+  Result<ToolOutput> encode(DtmfModel model, RunContext ctx) {
+    final keys = [
+      for (final key in model.input.toUpperCase().split(''))
+        if (_keys.contains(key)) _keys.indexOf(key),
+    ];
+    return Ok(
+      _output(
+        keys,
+        [for (final key in keys) '[${_low[key ~/ 4]}, ${_high[key % 4]}]']
+            .join('\u2003'),
+      ),
+    );
+  }
 
   /// Andere Zahlen als die acht Frequenzen fallen weg, die übrigen gehören
   /// paarweise zusammen, in beliebiger Reihenfolge.
@@ -43,15 +51,42 @@ final class DtmfTool extends CodecTool<DtmfModel> {
             when _low.contains(tone) || _high.contains(tone))
           tone,
     ];
-    final keys = StringBuffer();
+    final keys = <int>[];
     for (var i = 0; i + 1 < tones.length; i += 2) {
       final pair = [tones[i], tones[i + 1]]..sort();
       final row = _low.indexOf(pair[0]);
       final column = _high.indexOf(pair[1]);
-      if (row >= 0 && column >= 0) keys.write(_keys[row * 4 + column]);
+      if (row >= 0 && column >= 0) keys.add(row * 4 + column);
     }
-    return Ok(TextOutput('$keys'));
+    return Ok(_output(keys, keys.map((key) => _keys[key]).join()));
   }
+
+  /// Das Ergebnis und die Töne der [keys], wie ein Telefon sie wählt.
+  ToolOutput _output(List<int> keys, String text) =>
+      keys.isEmpty || keys.length > maxPlayed
+      ? TextOutput(text)
+      : SectionsOutput([
+          (labelKey: 'dtmf.result', output: TextOutput(text)),
+          (
+            labelKey: 'dtmf.sound',
+            output: BinaryOutput(
+              tonesWav([
+                for (final key in keys) ...[
+                  (
+                    frequencies: [
+                      _low[key ~/ 4].toDouble(),
+                      _high[key % 4].toDouble(),
+                    ],
+                    milliseconds: 160,
+                  ),
+                  (frequencies: const [], milliseconds: 80),
+                ],
+              ], rate: 8000),
+              mime: 'audio/wav',
+              name: 'dtmf.wav',
+            ),
+          ),
+        ]);
 }
 
 ToolEntry createEntry() => const ToolEntry(DtmfTool());
