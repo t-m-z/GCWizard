@@ -296,6 +296,12 @@ class _SourceIndex {
       definitions.addAll(_dartFiles(_coreToolsPath)
           .where((path) => path.endsWith('/definition.dart'))
           .map((path) => File(path).readAsStringSync()));
+      // The data of a symbol table names its aliases in config.file.
+      definitions.addAll(Directory('$_coreToolsPath/symbol_tables')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((file) => file.path.endsWith('config.file'))
+          .map((file) => file.readAsStringSync().replaceAll('"', "'")));
     }
   }
 

@@ -33,6 +33,9 @@ final class BoardInput {
   /// Hinweis unter dem Text.
   final String helperKey;
 
+  /// Ein Brett mit so vielen Kästchen, dass es die ganze Breite braucht.
+  final bool wide;
+
   const BoardInput({
     required this.cells,
     required this.read,
@@ -42,6 +45,7 @@ final class BoardInput {
     this.maxLength = 1,
     this.toggled,
     this.helperKey = 'board.helper',
+    this.wide = false,
   });
 
   /// Der Text, nachdem [key] in [cell] geschrieben ist.

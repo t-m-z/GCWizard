@@ -99,12 +99,16 @@ final class PainterText extends PainterShape {
 
   /// Steht auf dem Kopf.
   final bool turned;
+
+  /// Läuft von unten nach oben, zum Beispiel über einer schmalen Spalte.
+  final bool vertical;
   const PainterText(
     this.x,
     this.y,
     this.text, {
     required this.size,
     this.turned = false,
+    this.vertical = false,
     super.tone,
     super.color,
   });
@@ -119,6 +123,7 @@ final class PainterText extends PainterShape {
     text,
     size: size,
     turned: !turned,
+    vertical: vertical,
     tone: tone,
     color: color,
   );

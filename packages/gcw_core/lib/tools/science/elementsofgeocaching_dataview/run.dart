@@ -7,6 +7,7 @@ import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
+import '../_common/element_details.dart';
 import 'definition.dart';
 import 'model.dart';
 
@@ -32,7 +33,7 @@ final class ElementsofgeocachingDataviewTool
     final element = geocachingElements
         .where((element) => element.symbol.toLowerCase() == model.element)
         .firstOrNull;
-    if (element != null) return Ok(_details(element));
+    if (element != null) return Ok(geocachingDetails(element));
     final found = [
       for (final (i, element) in geocachingElements.indexed)
         if (model.filter == 'all' ||
@@ -53,32 +54,6 @@ final class ElementsofgeocachingDataviewTool
       ),
     );
   }
-
-  static ToolOutput _details(GeocachingElement element) => SectionsOutput([
-    (
-      labelKey: element.nameKey,
-      output: TableOutput(
-        const [
-          'elementsofgeocaching_dataview.property',
-          'elementsofgeocaching_dataview.value',
-        ],
-        [
-          ['elementsofgeocaching_dataview.group', '${element.group}'],
-          ['elementsofgeocaching_dataview.period', '${element.period}'],
-          [
-            'elementsofgeocaching_dataview.type',
-            'elementsofgeocaching_dataview.filter_${element.type}',
-          ],
-          [
-            'elementsofgeocaching_dataview.color',
-            'periodic_table.color_${geocachingTypeColors[element.type]}',
-          ],
-        ],
-        translatedColumns: const {0, 1},
-        sortTranslated: false,
-      ),
-    ),
-  ]);
 }
 
 ToolEntry createEntry() => const ToolEntry(ElementsofgeocachingDataviewTool());

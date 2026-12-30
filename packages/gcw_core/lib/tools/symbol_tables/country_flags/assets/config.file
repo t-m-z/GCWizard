@@ -1,4 +1,5 @@
 {
+	"aliases": ["countries_flags", "CountriesFlags_countries_flags"],
 	"translation_prefix": "common_country_",
 	"translate" : [
 		"Afghanistan",

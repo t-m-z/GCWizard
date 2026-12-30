@@ -107,7 +107,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 3. Nur bei besonderer Reihenfolge oder Verschlüsselung: `hooks.dart` mit `symbolTableHooks`.
    Setzt sich die Symbolfolge zu einem eigenen Bild zusammen: `"special_encryption": true` in `config.file` und ein Maler
    `gcw_app/lib/tools/symbol_tables/<key>/painter.dart`, Vorlage `stippelcode`. Eigene Bilder dafür liegen in
-   `<key>_encryption.zip`.
+   `<key>_encryption.zip`. Alte IDs weiterer Tools mit denselben Bildern stehen unter `"aliases"`.
 4. `licenses.dart` mit `symbolTableLicenses`: die Quellen der Bilder. Nur weglassen, wenn es keine fremde Quelle gibt.
 5. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool.
 6. In `gcw_core/test/symbol_tables_expected.json` Anzahl, erstes und letztes Symbol eintragen; der Test vergleicht sie.
@@ -351,13 +351,22 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   dasselbe Bild (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Piet:** Zahlen sind beliebig groß. Teilen durch null und zu tiefes Rollen zählen wie jeder unmögliche Befehl nicht,
   wie die Beschreibung der Sprache es empfiehlt. Die Codelgröße errät das Tool auch aus senkrechten Strecken; sie lässt
-  sich auch eingeben (Vorschlag von Claude, gilt mit dem Merge).
+  sich auch eingeben (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Exif- und Metadatenansicht:** Exif, XMP und Kommentare liest der Kern selbst, ohne das Paket `exif`. Neu sind Texte in
-  PNG- und Kommentare in GIF-Dateien. Herstellerangaben (MakerNote) schlüsselt das Tool nicht mehr auf (Vorschlag von Claude, gilt mit dem Merge).
+  PNG- und Kommentare in GIF-Dateien. Herstellerangaben (MakerNote) schlüsselt das Tool nicht mehr auf (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Animierte Bilder:** Ein Dateifeld nimmt genau eine Datei. Zum Zusammensetzen gibt es darum vier Felder oder ein ZIP mit
-  beliebig vielen Bildern, die Reihenfolge steht als Text (`1:400 2`) (Vorschlag von Claude, gilt mit dem Merge).
+  beliebig vielen Bildern, die Reihenfolge steht als Text (`1:400 2`) (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Morsecode in Bildern:** Welche Bilder leuchten, errät das Tool auch bei mehr als zwei Bildern; seltene zählen nicht.
-  Eigene Bilder sind freiwillig, und nach dem Text folgt eine Pause (Vorschlag von Claude, gilt mit dem Merge).
+  Eigene Bilder sind freiwillig, und nach dem Text folgt eine Pause (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Dreiecksgeometrie:** Drei beliebige Angaben aus Seiten und Winkeln genügen, statt sechs fester Arten. Ergeben sie
+  zwei Dreiecke, zeigt das Tool beide. X14, X17, X18 und X22 sind berichtigt und wie alle Punkte über ihre geometrische
+  Bedeutung geprüft (Vorschlag von Claude, gilt mit dem Merge).
+- **Tafeln der Elemente:** Ein Tipp auf ein Element zeigt seine Daten auf derselben Seite statt in einem zweiten Tool
+  (Vorschlag von Claude, gilt mit dem Merge).
+- **Länderflaggen:** Das Tool zeigte dieselben Bilder wie die Symboltabelle „Flaggen (Länder)“. Seine alten IDs führen
+  jetzt dorthin (Vorschlag von Claude, gilt mit dem Merge).
+- **Logikrätsel-Helfer:** Höchstens 10 Kategorien und 15 Elemente statt 26 und 99, damit das Raster lesbar bleibt.
+  Dateien der alten App lassen sich laden, und neue passen auch dort (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

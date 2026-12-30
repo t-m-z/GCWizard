@@ -9,8 +9,8 @@ import '../l10n.dart';
 import '../tokens.dart';
 import '../ui_kit/gcw_painter.dart';
 
-/// Größte Breite des Bretts.
-const _maxSide = 400.0;
+/// Größte Breite des Bretts, auch eines breiten (`BoardInput.wide`).
+const _maxSide = 400.0, _maxWideSide = 800.0;
 
 class GcwBoardField extends StatefulWidget {
   const GcwBoardField({
@@ -55,7 +55,9 @@ class _GcwBoardFieldState extends State<GcwBoardField> {
     return Column(
       children: [
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: _maxSide),
+          constraints: BoxConstraints(
+            maxWidth: board.wide ? _maxWideSide : _maxSide,
+          ),
           child: GcwPainter(
             scene: board.scene(board.read(text), selected: selected),
             semanticLabel: widget.label,
