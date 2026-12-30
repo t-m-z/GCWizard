@@ -342,13 +342,22 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   großes Bild wird für das Schlüsselbild verkleinert statt beschnitten (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Versteckte Daten:** Alle Funde stehen in einer Liste, auch was in Archiven und Vorschaubildern steckt, höchstens 100.
   Beim Verstecken gehen Datei und Text zusammen. RAR und 7z erkennt das Tool, packt sie aber nicht aus. Die alte App
-  schnitt versteckten ZIP-Dateien das Ende ab; das Tool liest sie trotzdem (Vorschlag von Claude, gilt mit dem Merge).
+  schnitt versteckten ZIP-Dateien das Ende ab; das Tool liest sie trotzdem (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **LSB-Steganografie:** Umlaute bleiben ein Byte wie in der alten App. Erst bei Zeichen wie € wird der Text zu UTF-8, das
-  die alte App nicht lesen kann (Vorschlag von Claude, gilt mit dem Merge).
+  die alte App nicht lesen kann (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Farbkorrektur:** Zahlen in den Einheiten der Beschriftung statt Schieberegler. Das Ergebnis ist zuerst eine Vorschau
-  bis 1000 Punkte, für die volle Größe gibt es eine Auswahl (Vorschlag von Claude, gilt mit dem Merge).
+  bis 1000 Punkte, für die volle Größe gibt es eine Auswahl (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Magisches Auge:** Voreingestellt sind farbige Punkte statt eines eigenen Bilds. Mit derselben Startzahl entsteht
-  dasselbe Bild (Vorschlag von Claude, gilt mit dem Merge).
+  dasselbe Bild (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Piet:** Zahlen sind beliebig groß. Teilen durch null und zu tiefes Rollen zählen wie jeder unmögliche Befehl nicht,
+  wie die Beschreibung der Sprache es empfiehlt. Die Codelgröße errät das Tool auch aus senkrechten Strecken; sie lässt
+  sich auch eingeben (Vorschlag von Claude, gilt mit dem Merge).
+- **Exif- und Metadatenansicht:** Exif, XMP und Kommentare liest der Kern selbst, ohne das Paket `exif`. Neu sind Texte in
+  PNG- und Kommentare in GIF-Dateien. Herstellerangaben (MakerNote) schlüsselt das Tool nicht mehr auf (Vorschlag von Claude, gilt mit dem Merge).
+- **Animierte Bilder:** Ein Dateifeld nimmt genau eine Datei. Zum Zusammensetzen gibt es darum vier Felder oder ein ZIP mit
+  beliebig vielen Bildern, die Reihenfolge steht als Text (`1:400 2`) (Vorschlag von Claude, gilt mit dem Merge).
+- **Morsecode in Bildern:** Welche Bilder leuchten, errät das Tool auch bei mehr als zwei Bildern; seltene zählen nicht.
+  Eigene Bilder sind freiwillig, und nach dem Text folgt eine Pause (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

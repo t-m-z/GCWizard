@@ -116,6 +116,17 @@ final class _LimitedOutput extends OutputMemoryStream {
   }
 }
 
+/// Entpackt zlib-Daten auf höchstens [maxBytes]; `null`, wenn das nicht geht.
+Uint8List? inflate(Uint8List bytes, {required int maxBytes}) {
+  final output = _LimitedOutput(maxBytes);
+  try {
+    const ZLibDecoder().decodeStream(InputMemoryStream(bytes), output);
+  } on Object {
+    return null;
+  }
+  return Uint8List.fromList(output.getBytes());
+}
+
 /// Beim Verstecken schnitt die alte App leere Bytes am Ende ab, und ein ZIP endet
 /// fast immer damit. Hier kommen sie wieder dran.
 Uint8List _completeZip(Uint8List bytes) {
@@ -176,4 +187,13 @@ List<({String name, int size, Uint8List? bytes})>? unpack(
   } on Object {
     return null;
   }
+}
+
+/// Ein ZIP-Archiv aus [files], ungepackt, weil Bilder schon gepackt sind.
+Uint8List zipFiles(List<({String name, Uint8List bytes})> files) {
+  final archive = Archive();
+  for (final (:name, :bytes) in files) {
+    archive.addFile(ArchiveFile.noCompress(name, bytes.length, bytes));
+  }
+  return ZipEncoder().encodeBytes(archive);
 }
