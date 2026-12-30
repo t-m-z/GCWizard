@@ -16,7 +16,6 @@ import 'package:gc_wizard/common_widgets/image_viewers/gcw_imageview.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_columned_multiline_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_output.dart';
 import 'package:gc_wizard/common_widgets/outputs/gcw_output_text.dart';
-import 'package:gc_wizard/common_widgets/spinners/gcw_double_spinner.dart';
 import 'package:gc_wizard/common_widgets/spinners/gcw_integer_spinner.dart';
 import 'package:gc_wizard/common_widgets/switches/gcw_onoff_switch.dart';
 import 'package:gc_wizard/tools/images_and_files/hex_viewer/widget/hex_viewer.dart';
@@ -55,10 +54,8 @@ class WaveFormState extends State<WaveForm> {
   bool _fileLoaded = false;
   bool _currentExpertMode = false;
 
-  int _currentSmoothingWindow = 5;
-  double _currentThresholdFactor = 4.0;
-  int _currentMinRunLength = 3;
-  double _currentUnitTolerance = 0.40;
+  int _currentThreshold = 50;
+  int _currentDotLength = 0;
 
   @override
   void initState() {
@@ -84,10 +81,8 @@ class WaveFormState extends State<WaveForm> {
     _fileLoaded = false;
     _currentExpertMode = false;
 
-    _currentSmoothingWindow = 5;
-    _currentThresholdFactor = 4.0;
-    _currentMinRunLength = 3;
-    _currentUnitTolerance = 0.40;
+    _currentThreshold = 50;
+    _currentDotLength = 0;
   }
 
   @override
@@ -179,60 +174,26 @@ class WaveFormState extends State<WaveForm> {
   }
 
   Widget _buildOutputDecodingParameter() {
-    // Morse‑Decoder – Einstellungen
-    // Signalverarbeitung
-    // smoothingWindow  Slider (1–25)     Standard: 5
-    //
-    // thresholdFactor  Slider (1.0–10.0) Standard: 4.0
-    // (höher = weniger empfindlich)
-    //
-    // minRunLength     Stepper (1–20)    Standard: 3
-    // (entfernt kurze Störimpulse)
-    //
-    // Morse‑Interpretation
-    // unitTolerance    Slider (0–0.8)    Standard: 0.40
-    // (höher = toleranter gegenüber unregelmäßigem Morse)
-    //
     return Column(
       children: [
         GCWIntegerSpinner(
-            title: i18n(context, 'waveform_settings_smoothing'),
+            title: i18n(context, 'waveform_settings_threshold') + ' (%)',
             min: 1,
-            max: 25,
-            value: _currentSmoothingWindow,
+            max: 99,
+            value: _currentThreshold,
             onChanged: (value) {
               setState(() {
-                _currentSmoothingWindow = value;
-              });
-            }),
-        GCWDoubleSpinner(
-            title: i18n(context, 'waveform_settings_threshold'),
-            min: 1.0,
-            max: 10.0,
-            value: _currentThresholdFactor,
-            onChanged: (value) {
-              setState(() {
-                _currentThresholdFactor = value;
+                _currentThreshold = value;
               });
             }),
         GCWIntegerSpinner(
-            title: i18n(context, 'waveform_settings_minrunlength'),
-            min: 1,
-            max: 20,
-            value: _currentMinRunLength,
-            onChanged: (value) {
-              setState(() {
-                _currentMinRunLength = value;
-              });
-            }),
-        GCWDoubleSpinner(
-            title: i18n(context, 'waveform_settings_tolerance'),
+            title: i18n(context, 'waveform_settings_dotlength'),
             min: 0,
-            max: 0.8,
-            value: _currentUnitTolerance,
+            max: 5000,
+            value: _currentDotLength,
             onChanged: (value) {
               setState(() {
-                _currentUnitTolerance = value;
+                _currentDotLength = value;
               });
             }),
       ],
@@ -347,10 +308,8 @@ class WaveFormState extends State<WaveForm> {
     return GCWAsyncExecuterParameters(WaveformJobData(
       jobDataBytes: _audioInfo.bytes,
       jobMorseParams: MorseParams(
-          smoothingWindow: _currentSmoothingWindow,
-          thresholdFactor: _currentThresholdFactor,
-          minRunLength: _currentMinRunLength,
-          unitTolerance: _currentUnitTolerance)
+          threshold: _currentThreshold,
+          dotLength: _currentDotLength)
     ));
   }
 

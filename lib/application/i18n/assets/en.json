@@ -7643,6 +7643,7 @@
   "waveform_settings_tolerance": "Tolerance",
   "waveform_settings_threshold": "Threshold",
   "waveform_settings_minrunlength": "Minimum length",
+  "waveform_settings_dotlength": "Length of a dot in ms (0: automatic)",
   "waveform_settings_smoothing": "Amplitude smoothing",
   "waveform_output_amplitudes_graph": "Amplitudes Waveform",
   "waveform_output_hexview": "Hex View of soundfile",
