@@ -133,6 +133,7 @@ Future<WherigoCartridge> getCartridge(Uint8List byteListGWC, {SendPort? sendAsyn
   );
   }
 
+  _GWCStatus = WHERIGO_ANALYSE_RESULT_STATUS.OK;
   _GWCResultsGWC = [];
   _GWCMediaFilesHeaders = [];
   _GWCMediaFilesContents = [];
@@ -178,6 +179,14 @@ Future<WherigoCartridge> getCartridge(Uint8List byteListGWC, {SendPort? sendAsyn
   );
 
   var cartridgeLUA = WHERIGO_EMPTYCARTRIDGE_LUA;
+
+  if (cartridgeGWC.MediaFilesContents.isEmpty) {
+    return WherigoCartridge(
+        cartridgeGWC: _WHERIGO_EMPTYCARTRIDGE_GWC,
+        cartridgeLUA: cartridgeLUA,
+        resultStatus: WHERIGO_ANALYSE_RESULT_STATUS.ERROR_GWC,
+        results: _GWCResultsGWC);
+  }
 
   cartridgeLUA = _getCartridgeLUA(
       cartridgeGWC.MediaFilesContents[0].MediaFileBytes,
@@ -256,11 +265,9 @@ void _getHeaderDetailsFromGWC(Uint8List byteListGWC) {
   _GWCPlayer = _GWCASCIIZ.ASCIIZ;
   _GWCoffset = _GWCASCIIZ.offset;
 
+  // 8 bytes, the upper 4 are always 0
   _GWCPlayerID = _readLong(byteListGWC, _GWCoffset);
-  _GWCoffset += _LENGTH_LONG;
-
-  _GWCPlayerID = _readLong(byteListGWC, _GWCoffset);
-  _GWCoffset += _LENGTH_LONG;
+  _GWCoffset += 2 * _LENGTH_LONG;
 
   _GWCASCIIZ = readString(byteListGWC, _GWCoffset);
   _GWCCartridgeLUAName = _GWCASCIIZ.ASCIIZ;

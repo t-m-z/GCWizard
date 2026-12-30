@@ -49,21 +49,21 @@ String _rotate(String str, int direction, {required bool keepEscapes}) {
 }
 
 String gsub_wig(String str) {
-  str = str
-      .replaceAll('nbsp;', ' ')
-      .replaceAll('&lt;', '\u0004')
-      .replaceAll('&gt;', '\u0005')
-      .replaceAll('&amp;', '\u0006');
-
-  return _rotate(str, 1, keepEscapes: true)
-      .replaceAll('\u0004', '&lt;')
-      .replaceAll('\u0005', '&gt;')
-      .replaceAll('\u0006', '&amp;');
+  return _rotate(str.replaceAll('&nbsp;', ' '), 1, keepEscapes: true);
 }
 
 String wwb_deobf(String str) {
   // Qo, fwt! Rtq4 x82 üos6quv e2s67ko2qvqwN eyp o2wnpl457 -n1oq0 sq0p tvs6 n135 5tsq3 zvqw91H<\001\002>\n\003\003\003\003Xrut3 ctq o01n Rqts282äzqs -rooq4 p3 ss3r1 fuk4. 82t 5p3yo78nx evs tj2 SrzäwnpJ
   // He, Sie! Hier ist überall Sperrbereich. Und angefasst werden darf hier erst recht nichts.<BR>
   // Legen Sie alle Gegenstände wieder an ihren Platz und verlassen Sie das Gelände.
-  return _rotate(str, -1, keepEscapes: false);
+  str = str
+      .replaceAll('&nbsp;', ' ')
+      .replaceAll('&lt;', '\u0004')
+      .replaceAll('&gt;', '\u0005')
+      .replaceAll('&amp;', '\u0006');
+
+  return _rotate(str, -1, keepEscapes: false)
+      .replaceAll('\u0004', '&lt;')
+      .replaceAll('\u0005', '&gt;')
+      .replaceAll('\u0006', '&amp;');
 }

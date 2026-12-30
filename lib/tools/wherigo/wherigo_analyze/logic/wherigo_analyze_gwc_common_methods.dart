@@ -67,7 +67,7 @@ int readByte(Uint8List byteList, int offset) {
 }
 
 bool isInvalidCartridge(Uint8List byteList) {
-  if (byteList.isEmpty) return true;
+  if (byteList.length < 7) return true;
 
   // @0000:                      ; Signature
   //        BYTE     0x02        ; Version Major 2

@@ -41,6 +41,9 @@ List<List<String>> _buildHeaderUserMode(BuildContext context) {
   ];
 }
 
+// 65535 stands for "no picture"
+String _mediaNumber(int number) => number == 65535 ? '' : number.toString();
+
 List<List<String>> _buildHeaderExpertMode(BuildContext context) {
   List<List<String>> header = [
     [i18n(context, 'wherigo_header_signature'), WherigoCartridgeGWCData.Signature],
@@ -52,8 +55,8 @@ List<List<String>> _buildHeaderExpertMode(BuildContext context) {
     ],
     [i18n(context, 'wherigo_header_altitude'), WherigoCartridgeGWCData.Altitude.toString()],
     [i18n(context, 'wherigo_header_typeofcartridge'), WherigoCartridgeGWCData.TypeOfCartridge],
-    [i18n(context, 'wherigo_header_splashicon'), WherigoCartridgeGWCData.SplashscreenIcon.toString()],
-    [i18n(context, 'wherigo_header_splashscreen'), WherigoCartridgeGWCData.Splashscreen.toString()],
+    [i18n(context, 'wherigo_header_splashicon'), _mediaNumber(WherigoCartridgeGWCData.SplashscreenIcon)],
+    [i18n(context, 'wherigo_header_splashscreen'), _mediaNumber(WherigoCartridgeGWCData.Splashscreen)],
     [i18n(context, 'wherigo_header_player'), WherigoCartridgeGWCData.Player],
     [i18n(context, 'wherigo_header_playerid'), WherigoCartridgeGWCData.PlayerID.toString()],
     [

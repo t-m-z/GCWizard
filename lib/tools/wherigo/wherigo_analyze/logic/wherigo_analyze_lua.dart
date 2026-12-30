@@ -44,8 +44,42 @@ List<WherigoInputData> _resultInputs = [];
 
 List<WherigoAnswer> _Answers = [];
 
+/// The results of the last cartridge must not show up in the next one.
+void _resetLUAResults() {
+  _CartridgeLUAName = '';
+  _obfuscatorTable = [];
+  _obfuscatorFunction = [];
+  _obfuscatorFound = false;
+  _LUACartridgeName = '';
+  _LUACartridgeGUID = '';
+  _BuilderVersion = '';
+  _TargetDevice = '';
+  _TargetDeviceVersion = '';
+  _StartLocation = const WherigoZonePoint();
+  _CountryID = '';
+  _StateID = '';
+  _UseLogging = '';
+  _CreateDate = WHERIGO_NULLDATE;
+  _PublishDate = WHERIGO_NULLDATE;
+  _UpdateDate = WHERIGO_NULLDATE;
+  _LastPlayedDate = WHERIGO_NULLDATE;
+  _builder = WHERIGO_BUILDER.UNKNOWN;
+  _answerVariable = '';
+  _cartridgeInputs = [];
+  _cartridgeMessages = [];
+  _cartridgeVariables = [];
+  _cartridgeBuilderVariables = [];
+  _cartridgeNameToObject = {};
+  _LUAAnalyzeResults = [];
+  _LUAAnalyzeStatus = WHERIGO_ANALYSE_RESULT_STATUS.OK;
+  _singleMessageDialog = [];
+  _resultInputs = [];
+  _Answers = [];
+}
+
 WherigoCartridgeLUA _getCartridgeLUA(Uint8List byteListLUA, {SendPort? sendAsyncPort})  {
 
+  _resetLUAResults();
   _LUAFile = decompileLua(byteListLUA);
 
   if (_LUAFile.startsWith('EXCEPTION')) {
@@ -82,8 +116,6 @@ WherigoCartridgeLUA _getCartridgeLUA(Uint8List byteListLUA, {SendPort? sendAsync
         LastPlayedDate: ''
     );
   } else {
-    _cartridgeInputs = [];
-
     _LUAFile = _normalizeLUAmultiLineText(_LUAFile);
     _checkAndGetWherigoBuilder();
     _checkAndGetObfuscatorWWBorGSUB();
@@ -456,7 +488,9 @@ WherigoCartridgeLUA _getCartridgeLUA(Uint8List byteListLUA, {SendPort? sendAsync
     // ------------------------------------------------------------------------------------------------------------------
     // Save Answers to Input Objects
     //
-    //for (var inputObject in _cartridgeInputs) {
+    // The functions with the answers can be in a different order than the inputs. If there are several for one input,
+    // LUA uses the last one.
+    final answersOfInput = {for (var answer in _Answers) answer.InputFunction: answer.InputAnswers};
     for (int i = 0; i < _cartridgeInputs.length; i++) {
       _resultInputs.add(WherigoInputData(
           InputLUAName: _cartridgeInputs[i].InputLUAName,
@@ -470,7 +504,7 @@ WherigoCartridgeLUA _getCartridgeLUA(Uint8List byteListLUA, {SendPort? sendAsync
           InputType: _cartridgeInputs[i].InputType,
           InputText: _cartridgeInputs[i].InputText,
           InputChoices: _cartridgeInputs[i].InputChoices,
-          InputAnswers: _Answers.isEmpty ? [] : _Answers[i].InputAnswers));
+          InputAnswers: answersOfInput[_cartridgeInputs[i].InputLUAName] ?? []));
     }
     _cartridgeInputs = _resultInputs;
 
@@ -546,8 +580,8 @@ void _checkAndGetCartridgeMetaData(String currentLine) {
   if (currentLine.startsWith('.StartingLocation =')) {
     currentLine = currentLine.replaceAll('.StartingLocation = ZonePoint(', '').replaceAll(')', '').replaceAll(' ', '');
     if (double.tryParse(currentLine.split(',')[0]) != null &&
-        double.tryParse(currentLine.split(',')[1]) == null &&
-        double.tryParse(currentLine.split(',')[2]) == null) {
+        double.tryParse(currentLine.split(',')[1]) != null &&
+        double.tryParse(currentLine.split(',')[2]) != null) {
       _StartLocation = WherigoZonePoint(
           Latitude: double.parse(currentLine.split(',')[0]),
           Longitude: double.parse(currentLine.split(',')[1]),
