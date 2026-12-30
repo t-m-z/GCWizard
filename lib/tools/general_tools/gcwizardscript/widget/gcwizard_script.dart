@@ -717,6 +717,8 @@ class GCWizardScriptState extends State<GCWizardScript> {
       ..strokeWidth = pointsize.toDouble();
 
     canvas.drawRect(Rect.fromLTWH(0, 0, imageWidth, imageHeight), paint);
+    // black until COLOR sets another one; white would be invisible here
+    paint.color = Colors.black;
     for (String command in graphic.graphics) {
       graphicCommand = command.split(' ');
       switch (graphicCommand[0]) {

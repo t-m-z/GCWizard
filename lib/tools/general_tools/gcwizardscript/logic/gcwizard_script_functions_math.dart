@@ -336,7 +336,7 @@ double _round(Object? x, Object? y) {
     _handleError(_INVALIDTYPECAST);
     return 0;
   }
-  return double.parse((x as double).toStringAsFixed(y as int));
+  return double.parse((x as num).toDouble().toStringAsFixed(y as int));
 }
 
 int _isSqr(Object? x) {
@@ -422,9 +422,9 @@ String _float2binary(Object number, Object? bitLength) {
     _handleError(_INVALIDTYPECAST);
   } else {
     if (bitLength as int == 32) {
-      result = encodeIEEE754(number as double, true);
+      result = encodeIEEE754((number as num).toDouble(), true);
     } else if (bitLength == 64) {
-      result = encodeIEEE754(number as double, false);
+      result = encodeIEEE754((number as num).toDouble(), false);
     } else {
       result = '';
     }
