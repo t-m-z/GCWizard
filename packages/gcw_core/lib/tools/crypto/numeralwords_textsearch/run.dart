@@ -38,17 +38,24 @@ final class NumeralWordsTextsearchTool
           labelKey: 'numeral_words.result',
           output: TextOutput(joinNumeralHits(hits)),
         ),
-        if (hits.isNotEmpty)
+        if (hits.isNotEmpty) ...[
+          (
+            labelKey: 'numeral_words.marked',
+            output: TextOutput.marked(model.input, [
+              for (final hit in hits) (start: hit.at, end: hit.end),
+            ]),
+          ),
           (
             labelKey: 'numeral_words.hits',
             output: TableOutput(
               const ['numeral_words.number', 'numeral_words.word'],
               [
-                for (final (at: _, :value, :word, language: _) in hits)
+                for (final (at: _, end: _, :value, :word, language: _) in hits)
                   [value, word],
               ],
             ),
           ),
+        ],
       ]),
     );
   }

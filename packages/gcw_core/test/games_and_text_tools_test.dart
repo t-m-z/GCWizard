@@ -266,7 +266,7 @@ void main() {
     };
 
     test('Treffer und Gruppen', () async {
-      final [result, matches] = await sections(
+      final [result, marked, matches] = await sections(
         'regex',
         values(
           'susi wacht einsam wenn ulla schläft',
@@ -277,6 +277,23 @@ void main() {
       expect((matches as TableOutput).rows, [
         ['7', 'acht', 'acht'],
         ['12', 'eins', 'eins'],
+      ]);
+      expect((marked as TextOutput).marks, [
+        (start: 6, end: 10),
+        (start: 11, end: 15),
+      ]);
+    });
+
+    test('Stellen im Text', () async {
+      // Ein Treffer ohne Zeichen hat keine Stelle.
+      final empty = await sections('regex', values('ab', r'^'));
+      expect(empty, hasLength(2));
+      // Der Punkt trifft jede Hälfte des Emojis einzeln.
+      final emoji = await sections('regex', values('a😀b', '.'));
+      expect((emoji[1] as TextOutput).marks, [
+        (start: 0, end: 1),
+        (start: 1, end: 3),
+        (start: 3, end: 4),
       ]);
     });
 

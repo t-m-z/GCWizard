@@ -246,6 +246,8 @@ class _GcwResultViewState extends State<GcwResultView> {
           label: label ?? tr(locale, 'result'),
           text: output.display,
           copy: output.copy,
+          copyable: output.copy != null,
+          marks: output is TextOutput ? output.marks : const [],
           footer: switch (output) {
             TextOutput(:final noticeKey?) => _Notice(tr(locale, noticeKey)),
             _ => null,

@@ -473,6 +473,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Einheiten-Umrechner tauscht ein Knopf zwei Felder wie in der alten App (`FieldSpec.swapWith`). One-Time-Pad und die
   Codetafeln der DDR sagen, wenn der Schlüssel kürzer als der Text ist (`TextOutput.noticeKey`). Der Hinweis gehört nicht
   zum kopierten Text; auf dem Server steht er als `notice`.
+- **Treffer im Text (Vorschlag von Claude):** Der reguläre Ausdruck und die Suche nach Zahlwörtern zeigen den Text noch
+  einmal mit hervorgehobenen Treffern (`TextOutput.marked`). Treffer sind fett auf farbigem Grund, zwei Töne im Wechsel.
+  Die alte App färbte Zahlwörter nach ihrem Wert; hier steht der Wert nur in der Tabelle darunter. Der Text lässt sich
+  dort nicht kopieren, weil er die Eingabe ist; auf dem Server stehen die Stellen als `marks`.
 - **Unpassende Felder ausblenden (Vorschlag von Claude):** Ein Feld kann in der Definition eine Bedingung haben
   (`FieldSpec.when`), zum Beispiel die Masse in der Ballistik nur mit Luftwiderstand. Die App zeigt es sonst nicht und
   lässt es beim Rechnen und in Links weg; sein Wert bleibt im Formular (FW-6). `show_when_test.dart` prüft für jedes

@@ -3,6 +3,7 @@
   "numeral_words.number": "Number",
   "numeral_words.word": "Numeral word",
   "numeral_words.result": "Result",
+  "numeral_words.marked": "Findings in the text",
   "numeral_words.hits": "Findings",
   "numeral_words.search": "Search for",
   "numeral_words.whole": "Whole words",

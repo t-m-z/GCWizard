@@ -6,6 +6,7 @@ void main() {
   group('Standard: display == copy (OUT-001)', () {
     test('Text', () {
       const o = TextOutput('abc');
+      expect(TextOutput.marked('abc', const [(start: 0, end: 1)]).copy, isNull);
       expect(o.copy, 'abc');
       expect(o.display, 'abc');
     });

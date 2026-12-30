@@ -542,6 +542,26 @@ void main() {
       'search': 'parts',
     })) as SectionsOutput;
     expect(search.sections.first.output.copy, '8 1');
+    // Stellen in der Eingabe, „eins“ in „einsam“ nach der Lücke.
+    final marked = search.sections[1].output as TextOutput;
+    expect(marked.value, 'Wacht einsam');
+    expect(marked.marks, [(start: 1, end: 5), (start: 6, end: 10)]);
+    // Über die Wortgrenze, mit Akzent; „acht“ und „achtzehn“ werden eins.
+    final spread = (await runOk('numeralwords_textsearch', {
+      'input': 'é: AC-HT zehn',
+      'search': 'parts',
+    })) as SectionsOutput;
+    expect((spread.sections[1].output as TextOutput).marks, [
+      (start: 3, end: 13),
+    ]);
+    final whole = (await runOk('numeralwords_textsearch', {
+      'input': 'Es sind Zwölf, acht',
+      'search': 'whole',
+    })) as SectionsOutput;
+    expect((whole.sections[1].output as TextOutput).marks, [
+      (start: 8, end: 13),
+      (start: 15, end: 19),
+    ]);
     final all = (await runOk('numeralwords_identify_languages', {
       'input': 'eins two',
     })) as SectionsOutput;

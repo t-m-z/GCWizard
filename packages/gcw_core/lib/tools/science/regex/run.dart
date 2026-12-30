@@ -62,6 +62,14 @@ final class RegexTool extends CalcTool<RegexModel> {
                 .join(),
           ),
         ),
+        // Treffer ohne Zeichen, etwa bei `^`, gibt es nichts hervorzuheben.
+        if (matches.any((match) => match.end > match.start))
+          (
+            labelKey: 'regex.marked',
+            output: TextOutput.marked(model.input, [
+              for (final match in matches) (start: match.start, end: match.end),
+            ]),
+          ),
         (
           labelKey: 'regex.matches',
           output: TableOutput(

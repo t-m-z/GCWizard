@@ -28,6 +28,7 @@ final class GcwResultSection {
   const GcwResultSection({
     required this.label,
     this.text,
+    this.marks = const [],
     this.columns,
     this.rows,
     this.colorColumns = const {},
@@ -71,6 +72,9 @@ final class GcwResultSection {
 
   final String label;
   final String? text;
+
+  /// Hervorgehobene Stellen in [text] (`TextOutput.marks`).
+  final List<TextMark> marks;
   final List<String>? columns;
   final List<List<String>>? rows;
 
@@ -193,7 +197,7 @@ class GcwResult extends StatelessWidget {
                   ),
                 )
               else if (section.text case final text?) ...[
-                if (text.isNotEmpty) _text(context, text),
+                if (text.isNotEmpty) _text(context, text, section.marks),
               ] else
                 GcwTable(
                   columns: [
@@ -250,7 +254,7 @@ class GcwResult extends StatelessWidget {
     ],
   );
 
-  Widget _text(BuildContext context, String text) {
+  Widget _text(BuildContext context, String text, List<TextMark> marks) {
     final style = monospace
         ? Theme.of(context).textTheme.headlineSmall
         : Theme.of(context).textTheme.bodyLarge;
@@ -259,12 +263,14 @@ class GcwResult extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SelectableText(
+        _selectable(
+          context,
           collapsed
               ? text.split('\n').take(maxCollapsedLines).join('\n')
               : text,
+          marks,
+          style,
           key: const ValueKey('result'),
-          style: style,
         ),
         if (collapsed)
           TextButton(
@@ -274,12 +280,64 @@ class GcwResult extends StatelessWidget {
               builder: (_) => SafeArea(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(GcwMetrics.space16),
-                  child: SelectableText(text, style: style),
+                  child: _selectable(context, text, marks, style),
                 ),
               ),
             ),
             child: Text(tr(locale, 'show_all')),
           ),
+      ],
+    );
+  }
+
+  Widget _selectable(
+    BuildContext context,
+    String text,
+    List<TextMark> marks,
+    TextStyle? style, {
+    Key? key,
+  }) => marks.isEmpty
+      ? SelectableText(text, key: key, style: style)
+      : SelectableText.rich(
+          _marked(context, text, marks),
+          key: key,
+          style: style,
+        );
+
+  /// Treffer fett auf farbigem Grund, abwechselnd in zwei Tönen. So bleiben
+  /// zwei Treffer direkt nebeneinander unterscheidbar.
+  TextSpan _marked(BuildContext context, String text, List<TextMark> marks) {
+    final colors = Theme.of(context).colorScheme;
+    final styles = [
+      for (final (background, color) in [
+        (colors.primaryContainer, colors.onPrimaryContainer),
+        (colors.secondaryContainer, colors.onSecondaryContainer),
+      ])
+        TextStyle(
+          backgroundColor: background,
+          color: color,
+          fontWeight: FontWeight.bold,
+        ),
+    ];
+    final spans = <TextSpan>[];
+    var at = 0;
+    for (final (i, mark) in marks.indexed) {
+      if (mark.start >= text.length) break; // eingeklappt
+      final end = mark.end < text.length ? mark.end : text.length;
+      spans
+        ..add(TextSpan(text: text.substring(at, mark.start)))
+        ..add(
+          TextSpan(
+            text: text.substring(mark.start, end),
+            style: styles[i.isEven ? 0 : 1],
+          ),
+        );
+      at = end;
+    }
+    return TextSpan(
+      children: [
+        ...spans,
+        TextSpan(text: text.substring(at)),
       ],
     );
   }
