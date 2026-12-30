@@ -63,6 +63,17 @@ final class NumberOutput extends ToolOutput {
   String get display => displayNumber(value);
 }
 
+/// Macht die Zellen der Spalte [column] zu Verweisen auf ein anderes Tool. Es
+/// muss in `opensTools` stehen. [values] nennt zu jeder Zelle den Wert für
+/// dessen Feld [field].
+final class TableLinks {
+  final int column;
+  final String toolId;
+  final String field;
+  final Map<String, String> values;
+  const TableLinks(this.toolId, this.field, this.values, {this.column = 0});
+}
+
 /// Tabelle als **Daten** (ADR-0020): Spaltenköpfe als Textschlüssel, Zellen als
 /// Text. Kein Widget im Kern – die App zeichnet sie, der Server liefert sie als
 /// JSON. Jede Zeile hat so viele Zellen wie es Spalten gibt.
@@ -85,6 +96,9 @@ final class TableOutput extends ToolOutput {
   /// über dem Text.
   final Map<String, Uint8List> images;
 
+  /// Verweise auf ein anderes Tool; nur für die App.
+  final TableLinks? links;
+
   /// `false` behält die Reihenfolge der Zeilen auch bei übersetzten Spalten.
   final bool sortTranslated;
 
@@ -94,6 +108,7 @@ final class TableOutput extends ToolOutput {
     this.translatedColumns = const {},
     this.colorColumns = const {},
     this.images = const {},
+    this.links,
     this.sortTranslated = true,
   }) : assert(rows.every((row) => row.length == columnKeys.length));
 

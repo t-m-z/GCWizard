@@ -49,6 +49,10 @@ final class ElementsofgeocachingDataviewTool
           'elementsofgeocaching_dataview.element',
         ],
         model.descending ? found.reversed.toList() : found,
+        links: TableLinks('elementsofgeocaching', 'element', {
+          for (final element in geocachingElements)
+            element.nameKey: element.symbol,
+        }, column: 1),
         translatedColumns: const {1},
         sortTranslated: false,
       ),

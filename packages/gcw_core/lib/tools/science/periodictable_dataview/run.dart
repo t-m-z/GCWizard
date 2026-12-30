@@ -64,6 +64,9 @@ final class PeriodictableDataviewTool
                 : displayNumber(value),
           ],
       ],
+      links: TableLinks('periodictable', 'element', {
+        for (final (element, _) in found) element.nameKey: element.symbol,
+      }, column: 1),
       translatedColumns: const {1},
       sortTranslated: false,
     );

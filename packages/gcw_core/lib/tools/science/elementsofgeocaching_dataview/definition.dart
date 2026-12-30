@@ -11,6 +11,7 @@ const elementsofgeocachingDataviewDefinition = ToolDefinition(
   ],
   titleKey: 'tool.elementsofgeocaching_dataview',
   category: 'science',
+  opensTools: ['elementsofgeocaching'],
   groups: ['group.periodic_table'],
   body: FormBody([
     FieldSpec(

@@ -153,27 +153,34 @@ class _GcwResultViewState extends State<GcwResultView> {
         for (final s in sections)
           ..._sections(s.output, tr(locale, s.labelKey)),
       ],
-      TableOutput(:final columnKeys, :final colorColumns, :final images) => [
-        GcwResultSection(
-          label: label ?? tr(locale, 'result'),
-          columns: [for (final key in columnKeys) tr(locale, key)],
-          rows: _translatedRows(output),
-          colorColumns: colorColumns,
-          images: images,
-          openColor: switch (widget.opener) {
-            ResultOpener(:final colorTarget?, :final openColor)
-                when colorColumns.isNotEmpty =>
-              (
-                tooltip: tr(
-                  locale,
-                  'open_tool_with',
-                ).replaceAll('{tool}', tr(locale, colorTarget.titleKey)),
-                open: openColor,
-              ),
-            _ => null,
-          },
-        ),
-      ],
+      TableOutput(
+        :final columnKeys,
+        :final colorColumns,
+        :final images,
+        :final links,
+      ) =>
+        [
+          GcwResultSection(
+            label: label ?? tr(locale, 'result'),
+            columns: [for (final key in columnKeys) tr(locale, key)],
+            rows: _translatedRows(output),
+            colorColumns: colorColumns,
+            images: images,
+            link: links == null ? null : _link(output, links),
+            openColor: switch (widget.opener) {
+              ResultOpener(:final colorTarget?, :final openColor)
+                  when colorColumns.isNotEmpty =>
+                (
+                  tooltip: tr(
+                    locale,
+                    'open_tool_with',
+                  ).replaceAll('{tool}', tr(locale, colorTarget.titleKey)),
+                  open: openColor,
+                ),
+              _ => null,
+            },
+          ),
+        ],
       // Bytes: Bild (`image/*`) oder nur Beschreibung; nie ein Kopierknopf
       // (`copy == null`, OUT-006, A-33).
       BinaryOutput(:final bytes) => [
@@ -246,6 +253,28 @@ class _GcwResultViewState extends State<GcwResultView> {
         ),
       ],
     };
+  }
+
+  GcwTableLink? _link(TableOutput table, TableLinks links) {
+    final opener = widget.opener;
+    final target = opener?.linkTarget(links);
+    if (opener == null || target == null) return null;
+    // Die Tabelle zeigt übersetzte Namen, darum zurück zum Wert.
+    final translated = table.translatedColumns.contains(links.column);
+    final values = {
+      for (final MapEntry(:key, :value) in links.values.entries)
+        translated ? tr(widget.locale, key) : key: value,
+    };
+    return (
+      column: links.column,
+      tooltip: tr(
+        widget.locale,
+        'open_tool_with',
+      ).replaceAll('{tool}', tr(widget.locale, target.titleKey)),
+      open: (cell) {
+        if (values[cell] case final value?) opener.openLink(links, value);
+      },
+    );
   }
 
   /// Zellen mit Textschlüsseln übersetzt; wenn die Ausgabe es will, nach der

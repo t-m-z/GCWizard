@@ -63,6 +63,13 @@ List<List<String>> sortRows(
   return [for (final (_, row) in indexed) row];
 }
 
+/// Macht die Zellen einer Spalte antippbar; `open` bekommt den Text der Zelle.
+typedef GcwTableLink = ({
+  int column,
+  String tooltip,
+  ValueChanged<String> open,
+});
+
 class GcwTable extends StatefulWidget {
   const GcwTable({
     super.key,
@@ -70,7 +77,10 @@ class GcwTable extends StatefulWidget {
     required this.rows,
     this.images = const {},
     this.openColor,
+    this.link,
   });
+
+  final GcwTableLink? link;
 
   /// Ab so vielen Zeilen rollt die Tabelle in einem eigenen Fenster und baut
   /// nur die sichtbaren Zeilen (ADR-0014). Es fehlt keine Zeile.
@@ -289,6 +299,9 @@ class _GcwTableState extends State<GcwTable> {
   }
 
   Widget _cell(int column, String cell, TextStyle? style) {
+    if (widget.link case final link? when link.column == column) {
+      return _linkCell(link, cell, style);
+    }
     final text = SelectableText(cell, style: style);
     if (column == 0) {
       if (widget.images[cell] case final image?) {
@@ -344,6 +357,39 @@ class _GcwTableState extends State<GcwTable> {
             swatch,
           text,
         ],
+      ),
+    );
+  }
+
+  Widget _linkCell(GcwTableLink link, String cell, TextStyle? style) {
+    return Tooltip(
+      message: link.tooltip,
+      // Der Name allein sagt beim Vorlesen genug.
+      excludeFromSemantics: true,
+      child: Semantics(
+        link: true,
+        child: InkWell(
+          key: ValueKey('gcw_table.link.$cell'),
+          onTap: () => link.open(cell),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: GcwMetrics.minTap),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: _pad(
+                Text(
+                  cell,
+                  // Schrift wie sonst: Die Akzentfarbe wäre auf Hell kaum
+                  // zu lesen.
+                  style: (style ?? const TextStyle()).copyWith(
+                    decoration: TextDecoration.underline,
+                    decorationColor: Theme.of(context).colorScheme.primary,
+                    decorationThickness: 2,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

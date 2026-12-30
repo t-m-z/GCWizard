@@ -1,4 +1,4 @@
-/// Dateien, Bilder und Farben eines Ergebnisses in einem anderen Tool öffnen.
+/// Dateien, Bilder, Farben und Zeilen eines Ergebnisses in einem anderen Tool öffnen.
 ///
 /// Ein Tool nennt dafür nur die Ziele in `opensTools` (TOOL-051). Für Dateien
 /// wird ein Ziel angeboten, wenn sein erstes Dateifeld die Datei annimmt; so steht die
@@ -51,6 +51,15 @@ final class ResultOpener {
   /// Öffnet eine Farbe wie `#FF8000`.
   Future<void> openColor(String hex) =>
       _onOpenTool(OpenToolAction(_colorTool, {'space': 'hex', 'value': hex}));
+
+  /// Das Ziel der Verweise in einer Tabelle, wenn das Ergebnis es öffnen darf.
+  ToolDefinition? linkTarget(TableLinks links) =>
+      _from.opensTools.contains(links.toolId)
+      ? _services.toolById(links.toolId)
+      : null;
+
+  Future<void> openLink(TableLinks links, String value) =>
+      _onOpenTool(OpenToolAction(links.toolId, {links.field: value}));
 
   static FieldSpec? _fileField(ToolDefinition tool) => tool.body.fields
       .where((field) => field.kind is FileFieldKind)

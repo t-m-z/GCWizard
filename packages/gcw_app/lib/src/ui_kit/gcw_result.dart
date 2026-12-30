@@ -33,6 +33,7 @@ final class GcwResultSection {
     this.colorColumns = const {},
     this.images = const {},
     this.openColor,
+    this.link,
     this.copy,
     this.image,
     this.copyable = true,
@@ -75,6 +76,9 @@ final class GcwResultSection {
 
   /// Spalten der Tabelle mit Farbwerten wie `#FF8000`.
   final Set<int> colorColumns;
+
+  /// Antippbare Spalte der Tabelle (`GcwTable.link`).
+  final GcwTableLink? link;
 
   /// Farbfelder der Tabelle antippen (`GcwTable.openColor`).
   final ({String tooltip, ValueChanged<String> open})? openColor;
@@ -202,6 +206,7 @@ class GcwResult extends StatelessWidget {
                   rows: section.rows!,
                   images: section.images,
                   openColor: section.openColor,
+                  link: section.link,
                 ),
               ?section.footer,
             ],

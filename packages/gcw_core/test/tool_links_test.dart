@@ -87,4 +87,34 @@ void main() {
       solved.section('substitutionbreaker.text'),
     );
   });
+
+  for (final (id, values) in [
+    ('iau_constellation', <String, Object?>{}),
+    ('periodictable_dataview', <String, Object?>{}),
+    ('periodictable_dataview', <String, Object?>{'filter': 'gas'}),
+    ('elementsofgeocaching_dataview', <String, Object?>{}),
+  ]) {
+    test('$id $values: jede Zeile öffnet ihren Eintrag', () async {
+      final table = await runOk(id, values, assets: libAssets) as TableOutput;
+      final links = table.links!;
+      expect(
+        (await loadTool(id)).definition.opensTools,
+        contains(links.toolId),
+      );
+      final cells = [for (final row in table.rows) row[links.column]];
+      expect(cells.toSet(), hasLength(cells.length));
+      for (final cell in cells) {
+        final output = await runOk(links.toolId, {
+          links.field: links.values[cell],
+        }, assets: libAssets);
+        // Das geöffnete Tool zeigt genau diesen Eintrag.
+        if (id != 'iau_constellation') {
+          final entry = await runOk(id, {
+            'element': links.values[cell]!.toLowerCase(),
+          });
+          expect(output.copy, entry.copy);
+        }
+      }
+    });
+  }
 }
