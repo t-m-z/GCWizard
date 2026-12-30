@@ -40,6 +40,9 @@ final class IauConstellationTool extends CalcTool<IauConstellationModel> {
             },
           ],
       ],
+      links: TableLinks('iau_single_constellation', 'constellation', {
+        for (final c in constellations) 'constellation.name_${c.id}': c.id,
+      }),
       translatedColumns: {0, if (model.show == 'position') 1},
     ),
   );

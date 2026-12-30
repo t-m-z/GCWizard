@@ -40,6 +40,7 @@ ToolDefinition symbolTableDefinition(
     ],
     titleKey: '$id.title',
     category: 'symbolTables',
+    opensTools: const ['symbol_replacer'],
     server: ServerExposure.omitted,
     body: SymbolTableBody(
       tablePath: 'lib/tools/symbol_tables/$key/assets/$archive',

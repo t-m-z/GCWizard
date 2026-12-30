@@ -696,6 +696,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
           assets: widget.services.assets,
           form: _form,
           locale: locale,
+          onOpenTool: widget.onOpenTool,
         ),
       ],
     );

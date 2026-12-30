@@ -23,6 +23,9 @@ import 'custom_views.dart';
 import 'symbol_images.dart';
 import 'symbol_painter.dart';
 
+/// Liest Symbole aus einem Bild; dort lässt sich die Tabelle vorgeben.
+const _replacer = 'symbol_replacer';
+
 class SymbolTableView extends StatefulWidget {
   const SymbolTableView({
     super.key,
@@ -31,7 +34,11 @@ class SymbolTableView extends StatefulWidget {
     required this.assets,
     required this.form,
     required this.locale,
+    this.onOpenTool,
   });
+
+  /// Öffnet ein anderes Tool; ohne ihn fehlt der Knopf dafür.
+  final Future<void> Function(OpenToolAction action)? onOpenTool;
 
   final ToolEntry entry;
   final SymbolTableBody body;
@@ -142,6 +149,41 @@ class _SymbolTableViewState extends State<SymbolTableView> {
     controller.text = '${controller.text}${symbol.code}';
   }
 
+  /// „Symboltabelle“, daneben der Weg zu „Symbole im Bild ersetzen“.
+  Widget _title(BuildContext context) {
+    final locale = widget.locale;
+    final definition = widget.entry.definition;
+    final open = widget.onOpenTool;
+    final target = open != null && definition.opensTools.contains(_replacer)
+        ? toolDefinitions.where((tool) => tool.id == _replacer).firstOrNull
+        : null;
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            tr(locale, 'symbols_table'),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        if (target != null)
+          IconButton(
+            key: const ValueKey('symbols.open_replacer'),
+            tooltip: tr(
+              locale,
+              'open_tool_with',
+            ).replaceAll('{tool}', tr(locale, target.titleKey)),
+            icon: const Icon(Icons.image_search),
+            onPressed: () => open!(
+              OpenToolAction(_replacer, {
+                'source': 'table',
+                'table': definition.id.substring(symbolTablePrefix.length),
+              }),
+            ),
+          ),
+      ],
+    );
+  }
+
   /// Das Blatt des Malers; `null`, wenn es keinen gibt, er abgeschaltet ist
   /// oder kein Zeichen ein Symbol hat. Unbekannte Zeichen fehlen im Blatt.
   Widget? _sheet(BuildContext context, SymbolTable table, String text) {
@@ -212,10 +254,7 @@ class _SymbolTableViewState extends State<SymbolTableView> {
             ],
             if (other == null) ...[
               const SizedBox(height: GcwMetrics.space12),
-              Text(
-                tr(widget.locale, 'symbols_table'),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              _title(context),
               const SizedBox(height: GcwMetrics.space8),
               SymbolGrid(table: table, onTap: _append),
             ],
@@ -254,10 +293,7 @@ class _SymbolTableViewState extends State<SymbolTableView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  tr(widget.locale, 'symbols_table'),
-                  style: theme.textTheme.titleMedium,
-                ),
+                _title(context),
                 const SizedBox(height: GcwMetrics.space8),
                 Wrap(
                   spacing: GcwMetrics.space8,

@@ -9,6 +9,7 @@ const iauConstellationDefinition = ToolDefinition(
   aliases: [ToolAlias('IAUAllConstellations_iau_constellation')],
   titleKey: 'tool.iau_constellation',
   category: 'science',
+  opensTools: ['iau_single_constellation'],
   groups: ['group.astronomy'],
   body: FormBody([
     FieldSpec(
