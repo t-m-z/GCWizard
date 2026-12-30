@@ -383,12 +383,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
       onFontLevelChanged: _setFontLevel,
       onOpenPage: _router.push,
       onReplaceData: _replaceData,
-      onThemeToggled: () => _setTheme(switch (_themeMode) {
-        // Hell → Dunkel → System → Hell … (einfacher Kreislauf für den Prototyp).
-        ThemeMode.system => ThemeMode.light,
-        ThemeMode.light => ThemeMode.dark,
-        ThemeMode.dark => ThemeMode.system,
-      }),
+      onThemeChanged: _setTheme,
       child: MaterialApp.router(
         title: 'GC Wizard',
         debugShowCheckedModeBanner: false,

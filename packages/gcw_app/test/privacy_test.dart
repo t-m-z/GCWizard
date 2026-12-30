@@ -12,6 +12,26 @@ import 'support/pump.dart';
 import 'support/test_services.dart';
 
 void main() {
+  testWidgets('Zähler löschen fragt nach; Abbrechen ändert nichts (APP-168)', (
+    tester,
+  ) async {
+    final services = inMemoryServices();
+    await services.usage.increment('base64');
+    await pumpApp(tester, services: services, size: const Size(500, 3000));
+    await visit(tester, '/settings');
+    for (final (button, left) in [
+      (find.text('Cancel'), {'base64': 1}),
+      (find.byKey(const ValueKey('dialog.confirm')), <String, int>{}),
+    ]) {
+      await tester.tap(find.byKey(const ValueKey('settings.clear_usage')));
+      await tester.pumpAndSettle();
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(await services.usage.load(), left);
+    }
+    expect(find.text('Cleared.'), findsOneWidget);
+  });
+
   testWidgets('nach Rückfrage ist alles weg, auch der Stand offener Seiten', (
     tester,
   ) async {

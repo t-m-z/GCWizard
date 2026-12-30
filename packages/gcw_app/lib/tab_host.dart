@@ -483,9 +483,16 @@ class _TabHostState extends State<TabHost> {
               ListTile(
                 leading: const Icon(Icons.brightness_6),
                 title: Text(tr(locale, 'theme')),
+                subtitle: Text(tr(locale, 'theme.${scope.themeMode.name}')),
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  scope.onThemeToggled();
+                  // Ein Tipp wechselt weiter; gezielt wählen lässt es sich in
+                  // den Einstellungen.
+                  scope.onThemeChanged(switch (scope.themeMode) {
+                    ThemeMode.system => ThemeMode.light,
+                    ThemeMode.light => ThemeMode.dark,
+                    ThemeMode.dark => ThemeMode.system,
+                  });
                 },
               ),
               ListTile(
