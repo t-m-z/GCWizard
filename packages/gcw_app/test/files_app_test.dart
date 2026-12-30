@@ -89,6 +89,35 @@ void main() {
       expect(find.textContaining('48 65'), findsNothing);
     });
 
+    testWidgets('Vorschau nur bei Bildern, egal wie die Datei heißt (UI-150)', (
+      tester,
+    ) async {
+      final hex = _png['input']!;
+      final bytes = [
+        for (var i = 0; i < hex.length; i += 2)
+          int.parse(hex.substring(i, i + 2), radix: 16),
+      ];
+      final preview = find.byKey(const ValueKey('field:file.preview'));
+      await pumpTool(
+        tester,
+        'hex_dump',
+        values: {'file': _file('bild.dat', bytes)},
+      );
+      expect(preview, findsOneWidget);
+      expect(find.bySemanticsLabel('bild.dat'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('field:file.clear')));
+      await tester.pumpAndSettle();
+      expect(preview, findsNothing);
+
+      await tester.pumpWidget(const SizedBox());
+      await pumpTool(
+        tester,
+        'hex_dump',
+        values: {'file': _file('text.png', 'Hallo'.codeUnits)},
+      );
+      expect(preview, findsNothing);
+    });
+
     testWidgets('Abbruch im Dialog ändert nichts', (tester) async {
       final picker = FakeFilePicker(null);
       await pumpTool(

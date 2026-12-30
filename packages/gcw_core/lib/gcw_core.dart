@@ -35,6 +35,7 @@ export 'src/key_value_store.dart';
 export 'src/clipboard.dart';
 export 'src/retention.dart';
 export 'src/report.dart';
+export 'src/picture.dart' show isPicture;
 export 'src/sound.dart';
 
 // Typen der Erweiterungspunkte
