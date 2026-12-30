@@ -9,8 +9,8 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 
-import '../../../src/result.dart';
-import '../../../src/run_contract.dart';
+import '../../src/result.dart';
+import '../../src/run_contract.dart';
 
 const quadgramLetters = {
   'de': _latin,
@@ -38,9 +38,7 @@ Future<Result<Uint16List>> loadQuadgrams(
   final Uint8List bytes;
   try {
     bytes = const GZipDecoder().decodeBytes(
-      await assets.loadBytes(
-        'lib/tools/crypto/substitutionbreaker/assets/$language.bin',
-      ),
+      await assets.loadBytes('lib/domain/substitution/assets/$language.bin'),
     );
   } on Object {
     // Bewusst breit wie bei den Zahlenfolgen: App und Dateisystem melden eine

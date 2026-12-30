@@ -5,8 +5,8 @@ library;
 
 import 'dart:typed_data';
 
-import '../../../domain/randomizer/seeded_random.dart';
-import '../../../src/run_contract.dart';
+import '../randomizer/seeded_random.dart';
+import '../../src/run_contract.dart';
 
 /// So oft muss dieselbe beste Lösung gefunden werden.
 const _confirmations = 3;
