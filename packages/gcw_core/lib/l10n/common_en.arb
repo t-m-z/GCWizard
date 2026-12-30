@@ -294,6 +294,8 @@
   "sound.failed": "This device cannot play the sound.",
   "keypad.space": "Space",
   "keypad.delete": "Delete character",
+  "zoom.open": "Enlarge",
+  "zoom.reset": "Fit to screen",
   "map.open": "Open in map",
   "map.close": "Close map",
   "map.keep": "Copy to my map",

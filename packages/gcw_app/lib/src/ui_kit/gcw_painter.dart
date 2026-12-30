@@ -2,7 +2,7 @@
 ///
 /// Das Widget kennt nur Formen und Rollen, kein Tool. Es behält das
 /// Seitenverhältnis der Szene, füllt die verfügbare Breite und meldet Treffer
-/// mit dem Namen der Form. Zoom (UI-403) fehlt noch.
+/// mit dem Namen der Form. Zoom (UI-403): `gcw_zoom.dart`.
 /// [scenesToPng] macht aus denselben Szenen ein Bild zum Speichern.
 library;
 
@@ -116,6 +116,61 @@ class GcwPainterRow extends StatelessWidget {
           ),
       ],
     ),
+  );
+}
+
+/// Alle Zeichnungen so groß, wie sie zusammen auf die Fläche passen.
+class GcwPainterSheet extends StatelessWidget {
+  const GcwPainterSheet({
+    super.key,
+    required this.scenes,
+    required this.description,
+  });
+
+  final List<PainterScene> scenes;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final scene = scenes.first;
+      // So viele Spalten, dass das Raster etwa die Form der Fläche hat.
+      final shape =
+          constraints.maxWidth /
+          constraints.maxHeight *
+          scene.height /
+          scene.width;
+      final columns = math
+          .sqrt(scenes.length * shape)
+          .ceil()
+          .clamp(1, scenes.length);
+      const side = 200.0, gap = side / 7;
+      return Semantics(
+        container: true,
+        image: true,
+        label: description,
+        excludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.all(GcwMetrics.space16),
+          child: FittedBox(
+            child: SizedBox(
+              width: columns * (side + gap) - gap,
+              child: Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final scene in scenes)
+                    SizedBox(
+                      width: side,
+                      child: GcwPainter(scene: scene, semanticLabel: ''),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    },
   );
 }
 

@@ -21,6 +21,7 @@ import '../l10n.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
 import '../ui_kit/gcw_sound_player.dart';
+import '../ui_kit/gcw_zoom.dart';
 
 class GcwFileField extends StatelessWidget {
   const GcwFileField({
@@ -74,6 +75,17 @@ class GcwFileField extends StatelessWidget {
             .ceil(),
         gaplessPlayback: true,
         semanticLabel: file.name,
+        frameBuilder: (_, child, _, _) => GcwZoomable(
+          locale: locale,
+          title: file.name,
+          full: (_) => Image.memory(
+            file.bytes,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.none,
+            semanticLabel: file.name,
+          ),
+          child: child,
+        ),
         errorBuilder: (_, _, _) => const SizedBox.shrink(),
       ),
     ),
