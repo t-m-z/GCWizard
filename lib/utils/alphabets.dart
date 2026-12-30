@@ -331,10 +331,10 @@ const Alphabet alphabetGreek2 = Alphabet(key: 'alphabet_name_greek2', type: Alph
   'Υ': '25',
   'Ύ': '26',
   'Φ': '27',
-  'Χ': '29',
-  'Ψ': '30',
-  'Ω': '31',
-  'Ώ': '32'
+  'Χ': '28',
+  'Ψ': '29',
+  'Ω': '30',
+  'Ώ': '31'
 });
 
 const Alphabet alphabetRussian1 = Alphabet(key: 'common_language_russian', type: AlphabetType.STANDARD, alphabet: {
