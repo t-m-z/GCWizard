@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/main.dart';
 import 'package:gcw_app/src/app_scope.dart';
 import 'package:gcw_app/src/l10n.dart';
+import 'package:gcw_app/src/language_choice.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/theme.dart';
 import 'package:gcw_app/src/tool_page.dart';
@@ -201,4 +202,20 @@ String? Function() mockSystemClipboard(WidgetTester tester) {
     ),
   );
   return () => system;
+}
+
+/// Wählt in der offenen Sprachwahl die Sprache mit dem Eintrag [label].
+Future<void> chooseLanguage(WidgetTester tester, String label) async {
+  final choice = find.byType(LanguageChoice);
+  await tester.ensureVisible(choice);
+  await tester.pumpAndSettle();
+  await tester.tap(
+    find.descendant(of: choice, matching: find.byType(TextField)),
+  );
+  await tester.pumpAndSettle();
+  final entry = find.widgetWithText(MenuItemButton, label).last;
+  await tester.ensureVisible(entry);
+  await tester.pumpAndSettle();
+  await tester.tap(entry);
+  await tester.pumpAndSettle();
 }

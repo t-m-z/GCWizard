@@ -16,6 +16,7 @@ import 'app_scope.dart';
 import 'customize_sheet.dart';
 import 'frame_data.dart';
 import 'l10n.dart';
+import 'language_choice.dart';
 import 'legacy_import_card.dart';
 import 'profile.dart';
 import 'services.dart';
@@ -72,18 +73,9 @@ class SettingsPage extends StatelessWidget {
           Card(
             child: ListTile(
               leading: const Icon(Icons.language),
-              title: Text(tr(locale, 'settings.language')),
-              subtitle: Align(
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<String>(
-                  segments: const [
-                    ButtonSegment(value: 'en', label: Text('EN')),
-                    ButtonSegment(value: 'de', label: Text('DE')),
-                  ],
-                  selected: {locale},
-                  onSelectionChanged: (values) =>
-                      scope.onLocaleChanged(values.first),
-                ),
+              title: const Padding(
+                padding: EdgeInsets.symmetric(vertical: GcwMetrics.space8),
+                child: LanguageChoice(key: ValueKey('settings.language')),
               ),
             ),
           ),

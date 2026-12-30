@@ -99,7 +99,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(locationOf(tester), '/welcome');
-      await _tap(tester, find.text('Deutsch'));
+      await chooseLanguage(tester, 'Deutsch');
       expect(find.text('Willkommen bei GC Wizard'), findsOneWidget);
     });
 

@@ -3,6 +3,7 @@
 
 # Generiert (ADR-0040), entsteht mit tool/setup.sh bzw. tool/setup.ps1.
 gcw_core/lib/*.g.dart
+gcw_core/lib/l10n/app_en.arb
 
 # Build-Ausgaben, z. B. das Server-Programm.
 build/

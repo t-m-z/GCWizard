@@ -129,7 +129,7 @@ Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherun
 Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
 - **Übernommen (12 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
-  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache (Deutsch, Englisch), Hell/Dunkel, Schriftgröße.
+  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache, Hell/Dunkel, Schriftgröße.
 - **Noch ohne Platz (8):** eigene Alphabete, gespeicherte Formeln der variablen Koordinate, benannte Listen der
   Zufallsgeneratoren, eigenes Ellipsoid (4 Schlüssel), OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
   sie sich später noch holen.
@@ -138,6 +138,20 @@ Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Cl
 Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen
 Tool. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im Multi-Decoder entfallen die Formate DEC,
 DMM und DMS sowie Alphabete außer A–Z und dem deutschen. Die Willkommensseite erscheint nach dem Update neu.
+
+## Sprachen und Übersetzungen
+
+Jede Datei `gcw_core/lib/l10n/app_<sprache>.arb` ist eine Sprache; die Sprachwahl entsteht daraus (`language.name` ist die
+Eigenbezeichnung, die Prozentzahl der übersetzte Anteil). Fehlt ein Text, steht der englische da. Ohne eigene Wahl gilt
+die erste bekannte Sprache des Systems.
+
+Die Dateien außer Deutsch stammen aus der alten App. `tool/migration/translations.dart` hat sie einmal erzeugt: Ein alter
+Text zählt, wenn seine englische und seine deutsche Fassung zum neuen Schlüssel passen. Alles, was im Neubau neu oder
+anders formuliert ist, fehlt und muss noch übersetzt werden.
+
+Für Crowdin schreibt der Generator alle englischen Texte nach `gcw_core/lib/l10n/app_en.arb` (nicht eingecheckt). Quelle
+ist diese Datei, Ziel `app_%two_letters_code%.arb` daneben. Das Crowdin-Projekt selbst ist noch nicht umgestellt; vorher
+die Dateien hier als vorhandene Übersetzungen hochladen, sonst gehen sie beim ersten Herunterladen verloren.
 
 ## Entscheidungen zu Tools
 

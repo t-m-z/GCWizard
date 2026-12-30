@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_scope.dart';
 import 'l10n.dart';
+import 'language_choice.dart';
 import 'profile.dart';
 import 'tokens.dart';
 
@@ -95,18 +96,7 @@ class _WelcomePageState extends State<WelcomePage> {
                       textAlign: TextAlign.center,
                       style: text.bodyLarge?.copyWith(color: secondary),
                     ),
-                    Center(
-                      child: SegmentedButton<String>(
-                        key: const ValueKey('welcome.language'),
-                        segments: const [
-                          ButtonSegment(value: 'en', label: Text('English')),
-                          ButtonSegment(value: 'de', label: Text('Deutsch')),
-                        ],
-                        selected: {locale},
-                        onSelectionChanged: (v) =>
-                            scope.onLocaleChanged(v.first),
-                      ),
-                    ),
+                    const LanguageChoice(key: ValueKey('welcome.language')),
                     card(Profile.newcomer),
                     card(Profile.expert),
                     SwitchListTile(

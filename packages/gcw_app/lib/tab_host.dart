@@ -37,6 +37,7 @@ import 'src/frame_data.dart';
 import 'src/history.dart';
 import 'src/history_page.dart';
 import 'src/l10n.dart';
+import 'src/language_choice.dart';
 import 'src/not_found_page.dart';
 import 'src/profile.dart';
 import 'src/search_page.dart';
@@ -462,10 +463,10 @@ class _TabHostState extends State<TabHost> {
               ),
               ListTile(
                 leading: const Icon(Icons.language),
-                title: Text(tr(locale, 'language')),
+                title: Text(tr(locale, 'settings.language')),
                 onTap: () {
                   Navigator.of(sheet).pop();
-                  scope.onLocaleChanged(locale == 'de' ? 'en' : 'de');
+                  showLanguageDialog(context);
                 },
               ),
               ListTile(

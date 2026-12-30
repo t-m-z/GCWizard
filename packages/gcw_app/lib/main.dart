@@ -22,7 +22,7 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart' show BrowserContextMenu;
 import 'package:gcw_core/gcw_core.dart'
-    show ErrorReport, NoopReportSink, ReportSink;
+    show ErrorReport, NoopReportSink, ReportSink, languages;
 import 'package:material_ui/material_ui.dart';
 
 import 'src/tokens.dart';
@@ -239,6 +239,9 @@ class _GcWizardAppState extends State<GcWizardApp> {
   /// Startsprache Englisch (UI-Tests laufen auf Englisch, TEST-020).
   String _locale = 'en';
 
+  /// Gespeicherte Wahl; `null` = wie im System.
+  String? _localeChoice;
+
   /// Systemvorgabe beim Start; der Nutzer kann umschalten (THM-6).
   ThemeMode _themeMode = ThemeMode.system;
 
@@ -273,21 +276,36 @@ class _GcWizardAppState extends State<GcWizardApp> {
     final locale = await storage.readString('v1/settings/locale');
     final theme = await storage.readString('v1/settings/theme');
     final font = await storage.readString('v1/settings/font.level');
-    if (locale != null) await ensureLocale(locale);
+    final choice = languages.containsKey(locale) ? locale : null;
+    final shown = choice ?? _systemLocale();
+    await ensureLocale(shown);
     if (!mounted) return;
     setState(() {
-      if (locale == 'en' || locale == 'de') _locale = locale!;
+      _localeChoice = choice;
+      _locale = shown;
       _themeMode = ThemeMode.values.asNameMap()[theme] ?? _themeMode;
       _fontLevel = FontSizeLevel.values.asNameMap()[font] ?? _fontLevel;
     });
   }
 
-  Future<void> _setLocale(String value) async {
+  /// Erste Sprache des Systems, die es hier gibt, sonst Englisch.
+  String _systemLocale() => WidgetsBinding.instance.platformDispatcher.locales
+      .map((locale) => locale.languageCode)
+      .firstWhere(languages.containsKey, orElse: () => 'en');
+
+  Future<void> _setLocale(String? choice) async {
+    final shown = choice ?? _systemLocale();
     // Erst laden (Web: eigener Chunk), dann umschalten – kein Flackern.
-    await ensureLocale(value);
+    await ensureLocale(shown);
     if (!mounted) return;
-    setState(() => _locale = value);
-    await _services.storage.writeString('v1/settings/locale', value);
+    setState(() {
+      _localeChoice = choice;
+      _locale = shown;
+    });
+    const key = 'v1/settings/locale';
+    await (choice == null
+        ? _services.storage.remove(key)
+        : _services.storage.writeString(key, choice));
   }
 
   void _setTheme(ThemeMode value) {
@@ -304,6 +322,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
   Widget build(BuildContext context) {
     return AppScope(
       locale: _locale,
+      localeChoice: _localeChoice,
       themeMode: _themeMode,
       fontLevel: _fontLevel,
       onLocaleChanged: _setLocale,
