@@ -58,7 +58,6 @@ import '../../../domain/text/enclosed_areas.dart';
 import '../../../domain/text/reverse.dart';
 import '../../../domain/text/text.dart';
 import '../../../domain/vigenere/vigenere.dart';
-import '../../../src/coords.dart';
 import '../../../src/multitool.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -298,26 +297,15 @@ ToolOutput? _polybios(String input, String labels, String merge) {
   );
 }
 
-/// In Grad und Minuten mit drei Nachkommastellen, wie beim Geocaching üblich.
 ToolOutput? _coordinate(DecoderCall call) {
-  final formats = call.ctx.catalogs.coordinateFormats;
-  final format = formats
+  final format = call.ctx.catalogs.coordinateFormats
       .where((format) => format.key == call.choice('format'))
       .firstOrNull;
   if (format == null) return null;
   final text = call.input.trim().replaceAll(RegExp(r'\s+'), ' ');
-  final point = format.parse(text, format.options(), whole: true);
-  if (point == null) return null;
-  final written = formats.firstWhere((format) => format.key == 'coords_dmm');
-  double rounded(double degrees) => (degrees * 60000).round() / 60000;
-  return TextOutput(
-    written
-        .format(
-          Coordinate(rounded(point.latitude), rounded(point.longitude)),
-          written.options(),
-        )
-        .replaceAll('\n', ' '),
-  );
+  final options = format.options(null, call.ellipsoid);
+  final point = format.parse(text, options, whole: true);
+  return point == null ? null : CoordinateOutput(point);
 }
 
 ToolOutput? _vigenere(DecoderCall call, VigenereVariant variant) => _text(

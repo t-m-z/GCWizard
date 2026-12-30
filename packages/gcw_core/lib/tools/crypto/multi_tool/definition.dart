@@ -25,6 +25,7 @@ const multiToolDefinition = ToolDefinition(
       TextFieldKind(multiline: true),
       defaultValue: '',
     ),
+    ellipsoidField,
   ]),
   keywords: ['multi_tool.keywords'], // Suchbegriffe als ARB-Text (L10N-012)
   groups: ['group.letter_codes'],

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'support/location.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -187,5 +188,44 @@ void main() {
     await enter(tester, 'input', 'x');
     await run(tester);
     expect(find.textContaining('No decoder fits'), findsOneWidget);
+  });
+
+  testWidgets('Koordinate im Format und Ellipsoid der Einstellungen', (
+    tester,
+  ) async {
+    Future<void> show(String format, String ellipsoid) async {
+      final services = inMemoryServices();
+      await services.storage.writeString('v1/settings/coord.default', format);
+      await services.storage.writeString(
+        'v1/settings/coord.ellipsoid',
+        ellipsoid,
+      );
+      await tester.pumpWidget(const SizedBox());
+      await pumpApp(tester, services: services);
+      await visit(
+        tester,
+        '/tool/multi_tool?input=33%20U%20391404.0164%205817700'
+        '&decoders=coordinate',
+      );
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+    }
+
+    Finder result(String text) => find.descendant(
+      of: _k('result.0'),
+      matching: find.textContaining(text),
+    );
+    final ellipsoid = find.byKey(const ValueKey('field:ellipsoid'));
+    await show('coords_dmm', 'WGS84');
+    expect(
+      find.textContaining(RegExp(r"^N 52° \d\d\.\d{3}' E")),
+      findsOneWidget,
+    );
+    expect(ellipsoid, findsNothing);
+    await show('coords_utm', 'WGS84');
+    expect(result('33 U 391404.016'), findsOneWidget);
+    // Hin und zurück mit demselben Ellipsoid ergibt wieder die Eingabe.
+    await show('coords_utm', 'Bessel 1841');
+    expect(result('33 U 391404.016'), findsOneWidget);
+    expect(ellipsoid, findsOneWidget);
   });
 }

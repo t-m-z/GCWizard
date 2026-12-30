@@ -74,6 +74,26 @@ class _Decodings extends StatelessWidget {
   final List<Map<String, Object?>> decodings;
   final ToolViewController controller;
 
+  /// Koordinaten stehen im Format der Einstellungen. Im üblichen genügen die
+  /// drei Nachkommastellen aus dem Kern.
+  String _textOf(Map<String, Object?> decoding) {
+    final text = '${decoding['text']}';
+    final format = coordinateFormatByKey(controller.coordinateFormat ?? '');
+    if (format == null || format == catalogs.defaultFormat) return text;
+    if (decoding case {
+      'latitude': final double latitude,
+      'longitude': final double longitude,
+    }) {
+      return format
+          .format(
+            Coordinate(latitude, longitude),
+            format.options(null, controller.form.ellipsoid),
+          )
+          .replaceAll('\n', ' ');
+    }
+    return text;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -106,7 +126,7 @@ class _Decodings extends StatelessWidget {
                           ),
                         ),
                         SelectableText(
-                          '${decoding['text']}',
+                          _textOf(decoding),
                           style: theme.textTheme.bodyLarge,
                         ),
                       ],
@@ -119,7 +139,7 @@ class _Decodings extends StatelessWidget {
                       context,
                       locale,
                       clipboard,
-                      '${decoding['text']}',
+                      _textOf(decoding),
                     ),
                   ),
                 ],
@@ -285,6 +305,8 @@ class _PageState extends State<_Page> {
         _c.field('input'),
         _c.field('key'),
         Text(_t('key_help'), style: theme.textTheme.bodySmall),
+        if (_c.form.visibleFields.contains(ellipsoidField))
+          _c.field('ellipsoid'),
         if (_failed)
           Text(
             _t('storage_failed'),

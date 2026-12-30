@@ -171,6 +171,34 @@ void main() {
     }
   });
 
+  test('Koordinate mit Ort und dem Ellipsoid des Feldes', () async {
+    const utm = '33 U 391404.0164 5817700.0000';
+    final latitudes = <double>[];
+    for (final ellipsoid in ['WGS84', 'Bessel 1841']) {
+      final output = await runOk('multi_tool', {
+        'input': utm,
+        'decoders': 'coordinate',
+        'ellipsoid': ellipsoid,
+      }, assets: libAssets) as SectionsOutput;
+      final single = await runOk('coordinate_format', {
+        'input': utm,
+        'format': 'coords_utm',
+        'ellipsoid': ellipsoid,
+      });
+      final point = switch (single) {
+        SectionsOutput(:final sections) =>
+          sections.map((s) => s.output).whereType<CoordinateOutput>().first,
+        _ => single as CoordinateOutput,
+      }.coordinate;
+      final found = _texts(output).single;
+      expect(found['latitude'], point.latitude);
+      expect(found['longitude'], point.longitude);
+      expect(found['text'], matches(RegExp(r"^N 52° \d\d\.\d{3}' E 013°")));
+      latitudes.add(point.latitude);
+    }
+    expect((latitudes.first - latitudes.last).abs(), greaterThan(1e-4));
+  });
+
   test('alle Einstellungen haben Startwert und Text', () {
     for (final member in multiToolMembers) {
       for (final option in member.options) {

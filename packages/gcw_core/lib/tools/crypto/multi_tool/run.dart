@@ -1,6 +1,7 @@
 /// Multitool: alle gewählten Decoder laufen über dieselbe Eingabe (EXT-016).
 library;
 
+import '../../../src/coords.dart';
 import '../../../src/fields.dart';
 import '../../../src/multitool.dart';
 import '../../../src/output.dart';
@@ -23,6 +24,7 @@ final class MultiTool extends CalcTool<MultiToolModel> {
     input: values.text('input'),
     key: values.text('key'),
     decoders: values.text('decoders'),
+    ellipsoid: values.ellipsoid('ellipsoid'),
   );
 
   @override
@@ -43,13 +45,29 @@ final class MultiTool extends CalcTool<MultiToolModel> {
       if (!_applies(entry.member.key, model.key)) continue;
       // `!` ist sicher: Der Konsistenztest garantiert eine Funktion je Decoder.
       final output = await multiToolDecoders[entry.member.id]!(
-        DecoderCall(model.input, model.key, entry.values, ctx),
+        DecoderCall(
+          model.input,
+          model.key,
+          entry.values,
+          ctx,
+          ellipsoid: model.ellipsoid,
+        ),
       );
       switch (output) {
         case null:
           break;
         case SceneOutput() || BinaryOutput():
           images.add((labelKey: entry.member.choice.labelKey, output: output));
+        // Der Text ist für Kopie und Server; die App zeigt die Koordinate im
+        // Format der Einstellungen.
+        case CoordinateOutput(:final coordinate):
+          texts.add({
+            'decoder': entry.member.id,
+            'options': entry.values,
+            'text': _coordinateText(coordinate, ctx),
+            'latitude': coordinate.latitude,
+            'longitude': coordinate.longitude,
+          });
         // Unveränderter Text sagt nichts: Zahlen ergäben sonst allein 25-mal
         // dasselbe durch die Rotationen.
         case ToolOutput(:final display)
@@ -83,6 +101,20 @@ final class MultiTool extends CalcTool<MultiToolModel> {
       ]),
     );
   }
+}
+
+/// In Grad und Minuten mit drei Nachkommastellen, wie beim Geocaching üblich.
+String _coordinateText(Coordinate point, RunContext ctx) {
+  final format = ctx.catalogs.coordinateFormats.firstWhere(
+    (format) => format.key == 'coords_dmm',
+  );
+  double rounded(double degrees) => (degrees * 60000).round() / 60000;
+  return format
+      .format(
+        Coordinate(rounded(point.latitude), rounded(point.longitude)),
+        format.options(),
+      )
+      .replaceAll('\n', ' ');
 }
 
 /// Ohne Schlüssel entfallen die Decoder, die einen brauchen; mit Schlüssel
