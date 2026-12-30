@@ -1,12 +1,12 @@
 /// Ave-Maria-Code: das Tool.
 library;
 
+import '../../../domain/ciphers/ave_maria.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'codec.dart';
 import 'definition.dart';
 import 'model.dart';
 

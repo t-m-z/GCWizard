@@ -2,6 +2,7 @@
 library;
 
 import '../../../domain/crosstotals/output.dart';
+import '../../../domain/primes/divisors.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -22,7 +23,7 @@ final class DivisorTool extends CalcTool<DivisorModel> {
 
   @override
   Future<Result<ToolOutput>> run(DivisorModel model, RunContext ctx) async {
-    final divisors = await _divisors(model.number, ctx);
+    final divisors = await divisorsOf(model.number, ctx);
     final text = TextOutput(divisors.join(' '));
     if (!model.sums) return Ok(text);
     return Ok(
@@ -33,20 +34,6 @@ final class DivisorTool extends CalcTool<DivisorModel> {
         ], CrosstotalKind.numbers),
       ]),
     );
-  }
-
-  /// Teiler aufsteigend: Zu jedem Teiler bis zur Wurzel gehört ein zweiter
-  /// darüber.
-  Future<List<int>> _divisors(int number, RunContext ctx) async {
-    final small = <int>[];
-    final large = <int>[];
-    for (var i = 1; i * i <= number; i++) {
-      if (i % 0x10000 == 0) await ctx.checkpoint();
-      if (number % i != 0) continue;
-      small.add(i);
-      if (i * i != number) large.add(number ~/ i);
-    }
-    return [...small, ...large.reversed];
   }
 }
 

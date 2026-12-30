@@ -1,6 +1,7 @@
 /// Bifid-Chiffre: Quadrat mit Transposition: das Tool.
 library;
 
+import '../../../domain/letter_square/bifid.dart';
 import '../../../domain/letter_square/letter_square.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
@@ -40,23 +41,7 @@ final class BifidTool extends CodecTool<BifidModel> {
       order: model.order,
       merge: model.merge,
     );
-    final positions = square.positions(model.input);
-    final n = positions.length;
-    // Verschlüsseln: erst alle Zeilen, dann alle Spalten, daraus neue Paare.
-    final digits = decrypt
-        ? [
-            for (final (row, column) in positions) ...[row, column],
-          ]
-        : [
-            for (final (row, _) in positions) row,
-            for (final (_, column) in positions) column,
-          ];
-    final text = [
-      for (var i = 0; i < n; i++)
-        decrypt
-            ? square.at(digits[i], digits[n + i])
-            : square.at(digits[2 * i], digits[2 * i + 1]),
-    ].join();
+    final text = bifid(model.input, square, decrypt: decrypt);
     final labels = '123456'.substring(0, model.size);
     return Ok(squareResult(text, square.grid(labels, labels)));
   }

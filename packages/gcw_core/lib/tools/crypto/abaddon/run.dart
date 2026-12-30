@@ -1,12 +1,12 @@
 /// Abaddon-Code: das Tool.
 library;
 
+import '../../../domain/ciphers/abaddon.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'codec.dart';
 import 'definition.dart';
 import 'model.dart';
 
@@ -34,7 +34,8 @@ final class AbaddonTool extends CodecTool<AbaddonModel> {
 
   static Result<ToolOutput> _run(
     AbaddonModel model,
-    String Function(AbaddonModel) translate,
+    String Function(String input, {String yen, String my, String thorn})
+    translate,
   ) {
     for (final (field, char) in [
       ('yen', model.yen),
@@ -47,7 +48,16 @@ final class AbaddonTool extends CodecTool<AbaddonModel> {
         );
       }
     }
-    return Ok(TextOutput(translate(model)));
+    return Ok(
+      TextOutput(
+        translate(
+          model.input,
+          yen: model.yen,
+          my: model.my,
+          thorn: model.thorn,
+        ),
+      ),
+    );
   }
 }
 

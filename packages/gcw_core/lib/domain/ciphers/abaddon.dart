@@ -2,9 +2,8 @@
 /// gleiche Eingaben liefern gleiche Ergebnisse.
 library;
 
-import '../../../domain/substitution/substitution.dart';
-import '../../../domain/text/text.dart';
-import 'model.dart';
+import '../substitution/substitution.dart';
+import '../text/text.dart';
 
 const _yen = '\u00A5'; // ¥
 const _my = '\u00B5'; // µ
@@ -41,27 +40,34 @@ const _codes = {
 };
 final _letters = {for (final e in _codes.entries) e.value: e.key};
 
-/// Text → Dreiergruppen. Zeichen ohne Code entfallen.
-String encodeAbaddon(AbaddonModel model) {
-  final code = normalizeUmlauts(model.input)
+/// Text → Dreiergruppen. Zeichen ohne Code entfallen. [yen], [my] und [thorn]
+/// stehen in der Ausgabe für ¥, µ und þ.
+String encodeAbaddon(
+  String input, {
+  String yen = _yen,
+  String my = _my,
+  String thorn = _thorn,
+}) {
+  final code = normalizeUmlauts(input)
       .toUpperCase()
       .split('')
       .map((char) => _codes[char] ?? '')
       .join();
-  return substitution(code, {
-    _yen: model.yen,
-    _my: model.my,
-    _thorn: model.thorn,
-  });
+  return substitution(code, {_yen: yen, _my: my, _thorn: thorn});
 }
 
 /// Dreiergruppen → Text. Andere Zeichen, unbekannte Gruppen und ein
 /// unvollständiger Rest entfallen.
-String decodeAbaddon(AbaddonModel model) {
-  final code = substitution(model.input, {
-    model.yen: _yen,
-    model.my: _my,
-    model.thorn: _thorn,
+String decodeAbaddon(
+  String input, {
+  String yen = _yen,
+  String my = _my,
+  String thorn = _thorn,
+}) {
+  final code = substitution(input, {
+    yen: _yen,
+    my: _my,
+    thorn: _thorn,
   }).replaceAll(RegExp('[^$_yen$_my$_thorn]'), '');
   return [
     for (var i = 0; i + 3 <= code.length; i += 3)

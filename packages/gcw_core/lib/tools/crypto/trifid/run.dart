@@ -1,12 +1,12 @@
 /// Trifid-Chiffre: drei Quadrate mit je 3x3 Feldern: das Tool.
 library;
 
+import '../../../domain/letter_square/trifid.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'cipher.dart';
 import 'definition.dart';
 import 'model.dart';
 

@@ -2,8 +2,7 @@
 /// Eingaben liefern gleiche Ergebnisse.
 library;
 
-import '../../../domain/text/text.dart';
-import 'model.dart';
+import '../text/text.dart';
 
 /// Umschrift des hebräischen Atbasch. Mehrdeutiges steht als `(A|N)`.
 const _historicHebrew = {
@@ -34,9 +33,10 @@ const _codeA = 0x41;
 const _codeZ = 0x5A;
 
 /// Umlaute und Akzente werden vorher aufgelöst; unbekannte Zeichen bleiben.
-String atbash(AtbashModel model) =>
-    removeAccents(model.input).toUpperCase().split('').map((char) {
-      if (model.historic) return _historicHebrew[char] ?? char;
+/// [historic]: hebräisches Alphabet in lateinischer Umschrift statt A bis Z.
+String atbash(String input, {required bool historic}) =>
+    removeAccents(input).toUpperCase().split('').map((char) {
+      if (historic) return _historicHebrew[char] ?? char;
       final code = char.codeUnitAt(0);
       if (code < _codeA || code > _codeZ) return char;
       return String.fromCharCode(_codeA + _codeZ - code);
