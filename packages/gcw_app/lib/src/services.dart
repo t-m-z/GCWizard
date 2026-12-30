@@ -9,6 +9,8 @@
 /// JavaScript-Teil (deferred import, P4).
 library;
 
+import 'dart:typed_data';
+
 import 'package:gcw_core/gcw_core.dart' as core;
 import 'package:gcw_core/gcw_core.dart';
 
@@ -17,6 +19,7 @@ import '../platform/location.dart' as platform;
 import '../platform/map/flutter_map_surface.dart';
 import '../platform/map/map_surface.dart';
 import '../platform/open_url.dart' as platform;
+import '../platform/sound.dart' as platform;
 import 'favorites.dart';
 import 'fields/seed_field.dart';
 import 'file_picker_port.dart';
@@ -41,6 +44,9 @@ typedef UrlOpener = Future<bool> Function(Uri url);
 /// abgebrochen. Ein Fehler beim Schreiben wird geworfen.
 typedef FileSaver = Future<bool> Function(FileValue file);
 
+/// Ohne Plattform lässt sich kein Ton entpacken.
+Future<Uint8List?> _noSound(Uint8List bytes, String extension) async => null;
+
 final class AppServices {
   final HistoryStore history;
   final UsageStore usage;
@@ -64,6 +70,9 @@ final class AppServices {
 
   /// Eigener Standort (ARCH-005).
   final LocationPort location;
+
+  /// Entpackt MP3, OGG und Ähnliches für Tools, die Ton lesen.
+  final SoundDecoder decodeSound;
 
   final UrlOpener openUrl;
   final FileSaver saveFile;
@@ -93,6 +102,7 @@ final class AppServices {
     ClipboardService? clipboard,
     this.filePicker = const UnwiredFilePicker(),
     this.location = const UnwiredLocation(),
+    this.decodeSound = _noSound,
     this.newSeed = randomSeed,
   }) : favorites = favorites ?? FavoritesStore(storage),
        profile = ProfileStore(storage),
@@ -117,6 +127,7 @@ final class AppServices {
       mapSurface: const FlutterMapSurface(),
       filePicker: const platform.PlatformFilePicker(),
       location: const platform.PlatformLocation(),
+      decodeSound: platform.decodeSound,
     );
   }
 

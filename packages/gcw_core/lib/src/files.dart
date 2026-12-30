@@ -33,7 +33,10 @@ final class FileValue {
   /// Vom Absender behauptet, nicht geprüft (TOOL-057). `null` = unbekannt.
   final String? mime;
 
-  FileValue(this.name, this.bytes, {this.mime});
+  /// Derselbe Ton als WAV, wenn der Host ihn entpackt hat (`src/sound.dart`).
+  final Uint8List? wav;
+
+  FileValue(this.name, this.bytes, {this.mime, this.wav});
 
   int get size => bytes.length;
 

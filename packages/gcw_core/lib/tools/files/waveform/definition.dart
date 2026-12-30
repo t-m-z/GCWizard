@@ -14,8 +14,9 @@ const waveformDefinition = ToolDefinition(
       'file',
       'waveform.file',
       FileFieldKind(
-        extensions: ['wav'],
-        mimeTypes: ['audio/wav', 'audio/x-wav', 'audio/wave'],
+        extensions: ['wav', 'mp3', 'ogg', 'oga', 'opus', 'flac', 'm4a', 'aac'],
+        mimeTypes: ['audio/*'],
+        sound: true,
         maxBytes: 52428800,
       ),
     ),

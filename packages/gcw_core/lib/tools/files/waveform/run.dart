@@ -30,12 +30,14 @@ final class WaveformTool extends CalcTool<WaveformModel> {
   @override
   Future<Result<ToolOutput>> run(WaveformModel model, RunContext ctx) async {
     final Wav wav;
-    switch (readWav(model.file.bytes)) {
+    switch (readWav(model.file.wav ?? model.file.bytes)) {
       case Ok(:final value):
         wav = value;
       case Err(:final error):
         return Err(error);
     }
+    // Entpackter Ton: Rate und Kodierung sind die des Geräts, nicht der Datei.
+    final decoded = model.file.wav != null;
     final morse = findMorse(
       await loudness(wav, ctx),
       threshold: model.threshold,
@@ -66,13 +68,15 @@ final class WaveformTool extends CalcTool<WaveformModel> {
             [
               ['waveform.duration', '${decimalText(wav.seconds, 3)} s'],
               if (morse != null) ['waveform.found_dot', '${morse.dot} ms'],
-              ['waveform.sample_rate', '${wav.sampleRate} Hz'],
               ['waveform.channels', '${wav.channels}'],
-              ['waveform.bits', '${wav.bits}'],
-              ['waveform.coding', wav.float ? 'IEEE 754' : 'PCM'],
-              [
-                'waveform.bit_rate',
-                '${decimalText(wav.sampleRate * wav.channels * wav.bits / 1000, 3)} kbit/s',
+              if (!decoded) ...[
+                ['waveform.sample_rate', '${wav.sampleRate} Hz'],
+                ['waveform.bits', '${wav.bits}'],
+                ['waveform.coding', wav.float ? 'IEEE 754' : 'PCM'],
+                [
+                  'waveform.bit_rate',
+                  '${decimalText(wav.sampleRate * wav.channels * wav.bits / 1000, 3)} kbit/s',
+                ],
               ],
             ],
             translatedColumns: const {0},

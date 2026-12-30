@@ -216,4 +216,66 @@ void main() {
     expect(await error([...good]..[34] = 12), 'error_waveform_coding');
     expect(await error([...good]..[22] = 0), 'error_waveform_damaged');
   });
+
+  group('gepackter Ton', () {
+    final definition = toolDefinitions.firstWhere((d) => d.id == 'waveform');
+    final mp3 = Uint8List.fromList('ID3\x00gepackt'.codeUnits);
+
+    test('der Host entpackt ihn einmal, die Datei bleibt', () async {
+      final asked = <String>[];
+      Future<Uint8List?> decode(Uint8List bytes, String extension) async {
+        asked.add(extension);
+        return wav(morse('SOS'));
+      }
+
+      final file = FileValue('ton.mp3', mp3, mime: 'audio/mpeg');
+      Future<Map<String, Object?>> values() =>
+          decodeSounds(definition, {'file': file, 'dot': 0}, decode);
+      final decoded = (await values())['file']! as FileValue;
+      expect(decoded.bytes, same(mp3));
+      expect(decoded.name, 'ton.mp3');
+      expect((await values())['file'], same(decoded));
+      expect(asked, ['mp3']);
+
+      final output = await runOk('waveform', await values()) as SectionsOutput;
+      final sections = {for (final s in output.sections) s.labelKey: s.output};
+      expect(sections['waveform.text']!.copy, 'SOS');
+      final rows = (sections['waveform.details']! as TableOutput).rows;
+      expect(
+        [for (final row in rows) row.first],
+        ['waveform.duration', 'waveform.found_dot', 'waveform.channels'],
+      );
+    });
+
+    test('ohne Decoder und bei WAV bleibt alles gleich', () async {
+      Future<Uint8List?> decode(Uint8List bytes, String extension) async =>
+          null;
+      final values = await decodeSounds(definition, {
+        'file': FileValue('ton.mp3', mp3),
+      }, decode);
+      expect(
+        (await runErr('waveform', values)).code,
+        'error_waveform_compressed',
+      );
+      final plain = FileValue('a.wav', wav(morse('E')));
+      final unchanged = await decodeSounds(definition, {
+        'file': plain,
+      }, (_, _) => fail('WAV braucht keinen Decoder'));
+      expect(unchanged['file'], same(plain));
+    });
+
+    test('zu große Dateien und andere Felder fasst er nicht an', () async {
+      Future<Uint8List?> decode(Uint8List bytes, String extension) =>
+          fail('nicht entpacken');
+      final big = {'file': FileValue('a.mp3', Uint8List(52428801))};
+      expect(await decodeSounds(definition, big, decode), big);
+      final hex = toolDefinitions.firstWhere((d) => d.id == 'hex_dump');
+      final other = {
+        for (final field in hex.body.fields)
+          if (field.kind is FileFieldKind) field.id: FileValue('a.mp3', mp3),
+      };
+      expect(other, isNotEmpty);
+      expect(await decodeSounds(hex, other, decode), other);
+    });
+  });
 }
