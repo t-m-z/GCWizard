@@ -15,6 +15,8 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'services.dart';
+
 /// Drei Schriftstufen wie in der UI-Spec (THM-33); kein Schieberegler.
 enum FontSizeLevel {
   small(0.875),
@@ -23,6 +25,26 @@ enum FontSizeLevel {
 
   const FontSizeLevel(this.factor);
   final double factor;
+}
+
+/// Eine Änderung an allen Daten, zum Beispiel das Laden einer Sicherung.
+final class DataChange {
+  const DataChange({
+    required this.run,
+    required this.failed,
+    this.location = '/settings',
+  });
+
+  /// Bekommt frische Dienste und liefert die Meldung in der Sprache, die
+  /// danach gilt.
+  final Future<String Function(String locale)> Function(AppServices services)
+  run;
+
+  /// Textschlüssel der Meldung, falls [run] scheitert.
+  final String failed;
+
+  /// Seite, mit der die App danach beginnt.
+  final String location;
 }
 
 /// Sprache, Theme und Schriftstufe für die ganze App.
@@ -37,7 +59,7 @@ final class AppScope extends InheritedWidget {
     required this.onThemeToggled,
     required this.onFontLevelChanged,
     this.onOpenPage,
-    this.onRestored,
+    this.onReplaceData,
     required super.child,
   });
 
@@ -60,9 +82,8 @@ final class AppScope extends InheritedWidget {
   /// wieder her. `null` = ohne Router (einzelne Seiten im Test).
   final void Function(String location)? onOpenPage;
 
-  /// Liest Sprache, Theme und Schriftstufe neu, nachdem eine Sicherung geladen
-  /// wurde.
-  final Future<void> Function()? onRestored;
+  /// Ändert die gespeicherten Daten im Ganzen und baut die App danach neu auf.
+  final void Function(DataChange change)? onReplaceData;
 
   /// Wie [of], aber `null` statt Fehler – für das Fehler-Widget, das auch
   /// außerhalb des Scopes gezeichnet werden kann.

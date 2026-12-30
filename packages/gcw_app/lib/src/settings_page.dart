@@ -14,10 +14,10 @@ import 'tokens.dart';
 import '../app/locations.dart';
 import 'app_scope.dart';
 import 'customize_sheet.dart';
+import 'data_cards.dart';
 import 'frame_data.dart';
 import 'l10n.dart';
 import 'language_choice.dart';
-import 'legacy_import_card.dart';
 import 'profile.dart';
 import 'services.dart';
 import 'ui_kit/gcw_ellipsoid_choice.dart';
@@ -233,7 +233,9 @@ class SettingsPage extends StatelessWidget {
               onTap: () => scope.onOpenPage?.call(AppLocations.clipboard),
             ),
           ),
-          LegacyImportCard(services: services, data: data),
+          const SizedBox(height: GcwMetrics.space8),
+          DataCards(services: services),
+          const SizedBox(height: GcwMetrics.space8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.delete_outline),
@@ -248,6 +250,7 @@ class SettingsPage extends StatelessWidget {
               },
             ),
           ),
+          const SizedBox(height: GcwMetrics.space8),
           Card(
             child: ListTile(
               leading: const Icon(Icons.insights_outlined),
@@ -262,6 +265,8 @@ class SettingsPage extends StatelessWidget {
               },
             ),
           ),
+          const SizedBox(height: GcwMetrics.space8),
+          const EraseCard(),
         ],
       ),
     );
@@ -329,13 +334,17 @@ class _RetentionFieldState extends State<_RetentionField> {
   }
 
   @override
-  Widget build(BuildContext context) => TextField(
-    key: widget.fieldKey,
-    controller: _controller,
-    focusNode: _focus,
-    keyboardType: TextInputType.number,
-    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-    decoration: InputDecoration(labelText: widget.label),
-    onSubmitted: (_) => _commit(),
+  Widget build(BuildContext context) => Padding(
+    // Platz für die Beschriftung auf dem Rahmen.
+    padding: const EdgeInsets.only(top: GcwMetrics.space16),
+    child: TextField(
+      key: widget.fieldKey,
+      controller: _controller,
+      focusNode: _focus,
+      keyboardType: TextInputType.number,
+      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+      decoration: InputDecoration(labelText: widget.label),
+      onSubmitted: (_) => _commit(),
+    ),
   );
 }

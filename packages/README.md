@@ -137,8 +137,8 @@ ein Link überall gleich. Karte, GCWizard Script und Wherigo rechnen immer mit W
 ## Daten der bisherigen App übernehmen
 
 Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe
-Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung der bisherigen App laden“, Datei `.gcw`).
-Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
+Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung laden“, Datei `.gcw`).
+Alte Schlüssel bleiben stehen, bis jemand „Alle Daten löschen“ wählt. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
 - **Übernommen (19 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
   Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Ellipsoid (4 Schlüssel), Sprache, Hell/Dunkel, Schriftgröße. Eigene Alphabete, Formeln
@@ -150,6 +150,22 @@ Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Cl
 Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen
 Tool. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im Multi-Decoder entfallen die Formate DEC,
 DMM und DMS. Die Willkommensseite erscheint nach dem Update neu.
+
+## Sicherung und „Alle Daten löschen“
+
+`gcw_app/lib/src/backup.dart` schreibt und liest das heutige Format (STATE-020, UI-Spezifikation ST-207 bis ST-232): eine
+unverschlüsselte JSON-Datei `gcwizard_<Datum>.gcw` mit den Bereichen Einstellungen, Favoriten, Nutzung, Verlauf und
+Tool-Daten. Tabs und `v1/meta/` sind nie dabei. Neue Daten unter `v1/<bereich>/<id>` mit `{v, data}` sind von selbst
+sicherbar. Beim Laden lässt sich ersetzen oder ergänzen; scheitert das Schreiben, stehen wieder die alten Daten da.
+
+„Ergänzen“ weicht an zwei Stellen von ST-232 ab. Formelgruppen und gespeicherte Eingaben gelten bei gleichem **Namen** als
+gleich, denn ihre Nummern zählen je Gerät ab 1. Die Auswahl des Multi-Decoders hat keine Namen und wird als Ganzes ersetzt.
+
+Nach dem Laden und nach „Alle Daten löschen“ (STATE-021) baut die App sich mit frischen Diensten neu auf
+(`AppScope.onReplaceData`). Offene Tabs bleiben beim Laden erhalten, darin gewählte Dateien nicht. Danach gelten die
+Regeln zum Aufräumen: Mit den Startwerten fallen Verlauf über 30 Tage und Zwischenablage über 7 Tage gleich wieder weg.
+„Alle Daten löschen“ entfernt auch die Daten der alten App. Nur in den Varianten `gold` und `nightly` bleiben sie
+stehen, weil sich im Web alle Varianten eine Ablage teilen.
 
 ## Sprachen und Übersetzungen
 

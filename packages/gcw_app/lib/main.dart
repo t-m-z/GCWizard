@@ -232,9 +232,12 @@ class GcWizardApp extends StatefulWidget {
 }
 
 class _GcWizardAppState extends State<GcWizardApp> {
-  AppServices get _services => widget.services;
-  late final FrameData _data;
-  late final AppRouter _router;
+  late AppServices _services = widget.services;
+  late FrameData _data;
+  late AppRouter _router;
+
+  /// Während eine [DataChange] läuft, zeigt die App nichts.
+  bool _replacing = false;
 
   /// Startsprache Englisch (UI-Tests laufen auf Englisch, TEST-020).
   String _locale = 'en';
@@ -251,15 +254,64 @@ class _GcWizardAppState extends State<GcWizardApp> {
   @override
   void initState() {
     super.initState();
+    _build(widget.startLocation);
+    _restore();
+  }
+
+  void _build(String? startLocation) {
     _data = FrameData(_services);
     _router = AppRouter(
       services: _services,
       data: _data,
       navigatorKey: navigatorKey,
       menuInBar: widget.menuInBar,
-      startLocation: widget.startLocation,
+      startLocation: startLocation,
     );
-    _restore();
+  }
+
+  /// Erst verschwinden alle Seiten und speichern ihren Stand, dann ändern sich
+  /// die Daten, dann entsteht die App neu (ui:ST-224).
+  Future<void> _replaceData(DataChange change) async {
+    if (_replacing) return;
+    final welcomed = !_services.profile.needsWelcome;
+    setState(() => _replacing = true);
+    await WidgetsBinding.instance.endOfFrame;
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (!mounted) return;
+    _router.dispose();
+    _data.dispose();
+    _services = _services.renew();
+    String Function(String locale) message;
+    try {
+      message = await change.run(_services);
+      if (change.location != AppLocations.start && welcomed) {
+        await _services.profile.dismissWelcome(forever: false);
+      }
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stack,
+          library: 'gcw_app storage',
+          context: ErrorDescription('beim Ändern aller Daten'),
+        ),
+      );
+      message = (locale) => tr(locale, change.failed);
+    }
+    if (!mounted) return;
+    _build(change.location);
+    await _restore();
+    if (!mounted) return;
+    setState(() => _replacing = false);
+    // Der Router braucht einige Frames bis zur ersten Seite; vorher hat die
+    // Meldung keinen Platz.
+    for (var i = 0; i < 60 && navigatorKey.currentContext == null; i++) {
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    if (navigatorKey.currentContext == null) return;
+    messengerKey.currentState?.showSnackBar(
+      SnackBar(content: Text(message(_locale))),
+    );
   }
 
   @override
@@ -283,8 +335,9 @@ class _GcWizardAppState extends State<GcWizardApp> {
     setState(() {
       _localeChoice = choice;
       _locale = shown;
-      _themeMode = ThemeMode.values.asNameMap()[theme] ?? _themeMode;
-      _fontLevel = FontSizeLevel.values.asNameMap()[font] ?? _fontLevel;
+      _themeMode = ThemeMode.values.asNameMap()[theme] ?? ThemeMode.system;
+      _fontLevel =
+          FontSizeLevel.values.asNameMap()[font] ?? FontSizeLevel.medium;
     });
   }
 
@@ -320,6 +373,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
 
   @override
   Widget build(BuildContext context) {
+    if (_replacing) return const SizedBox.expand();
     return AppScope(
       locale: _locale,
       localeChoice: _localeChoice,
@@ -328,7 +382,7 @@ class _GcWizardAppState extends State<GcWizardApp> {
       onLocaleChanged: _setLocale,
       onFontLevelChanged: _setFontLevel,
       onOpenPage: _router.push,
-      onRestored: _restore,
+      onReplaceData: _replaceData,
       onThemeToggled: () => _setTheme(switch (_themeMode) {
         // Hell → Dunkel → System → Hell … (einfacher Kreislauf für den Prototyp).
         ThemeMode.system => ThemeMode.light,

@@ -30,6 +30,7 @@ import 'prefs_key_value_store.dart';
 import 'profile.dart';
 import 'retention_settings.dart';
 import 'root_bundle_asset_source.dart';
+import 'sealable_store.dart';
 import 'usage.dart';
 
 /// `typedef` gibt Funktionstypen einen Namen: lesbarer als die volle Signatur.
@@ -47,6 +48,8 @@ typedef FileSaver = Future<bool> Function(FileValue file);
 /// Ohne Plattform lässt sich kein Ton entpacken.
 Future<Uint8List?> _noSound(Uint8List bytes, String extension) async => null;
 
+Future<void> _keepOldApp(Iterable<String> keys) async {}
+
 final class AppServices {
   final HistoryStore history;
   final UsageStore usage;
@@ -57,7 +60,8 @@ final class AppServices {
 
   /// App-Zwischenablage (Kern-Dienst, STATE-039).
   final ClipboardService clipboard;
-  final KeyValueStore storage;
+  final SealableStore _storage;
+  KeyValueStore get storage => _storage;
   final AssetSource assets;
   final Clock now;
   final IdGenerator newId;
@@ -86,10 +90,44 @@ final class AppServices {
   /// Lädt ein Tool-Modul bei Bedarf (Web: eigener Chunk).
   final ToolLoader loadTool;
 
+  /// Entfernt die Schlüssel der alten App auf diesem Gerät.
+  final Future<void> Function(Iterable<String> keys) eraseOldApp;
+
   AppServices({
-    required this.history,
-    required this.usage,
-    required this.storage,
+    required KeyValueStore storage,
+    required Clock now,
+    required IdGenerator newId,
+    required AssetSource assets,
+    required List<ToolDefinition> tools,
+    required ToolLoader loadTool,
+    required UrlOpener openUrl,
+    required FileSaver saveFile,
+    required MapSurface mapSurface,
+    FilePickerPort filePicker = const UnwiredFilePicker(),
+    LocationPort location = const UnwiredLocation(),
+    SoundDecoder decodeSound = _noSound,
+    SeedSource newSeed = randomSeed,
+    Future<void> Function(Iterable<String> keys) eraseOldApp = _keepOldApp,
+  }) : this._(
+         SealableStore(storage),
+         now: now,
+         newId: newId,
+         assets: assets,
+         tools: tools,
+         loadTool: loadTool,
+         openUrl: openUrl,
+         saveFile: saveFile,
+         mapSurface: mapSurface,
+         filePicker: filePicker,
+         location: location,
+         decodeSound: decodeSound,
+         newSeed: newSeed,
+         eraseOldApp: eraseOldApp,
+       );
+
+  /// Alle Stores entstehen hier aus einem Speicher.
+  AppServices._(
+    this._storage, {
     required this.assets,
     required this.now,
     required this.newId,
@@ -98,24 +136,44 @@ final class AppServices {
     required this.openUrl,
     required this.saveFile,
     required this.mapSurface,
-    FavoritesStore? favorites,
-    ClipboardService? clipboard,
-    this.filePicker = const UnwiredFilePicker(),
-    this.location = const UnwiredLocation(),
-    this.decodeSound = _noSound,
-    this.newSeed = randomSeed,
-  }) : favorites = favorites ?? FavoritesStore(storage),
-       profile = ProfileStore(storage),
-       clipboard =
-           clipboard ?? ClipboardService(storage, now: now, newId: newId);
+    required this.filePicker,
+    required this.location,
+    required this.decodeSound,
+    required this.newSeed,
+    required this.eraseOldApp,
+  }) : history = HistoryStore(_storage),
+       usage = UsageStore(_storage),
+       favorites = FavoritesStore(_storage),
+       profile = ProfileStore(_storage),
+       clipboard = ClipboardService(_storage, now: now, newId: newId);
+
+  /// Dieselben Dienste mit frisch gelesenen Daten (ui:ST-224). Was die alten
+  /// danach noch schreiben, geht ins Leere.
+  AppServices renew() {
+    _storage.seal();
+    return AppServices(
+      storage: _storage.inner,
+      now: now,
+      newId: newId,
+      assets: assets,
+      tools: tools,
+      loadTool: loadTool,
+      openUrl: openUrl,
+      saveFile: saveFile,
+      mapSurface: mapSurface,
+      filePicker: filePicker,
+      location: location,
+      decodeSound: decodeSound,
+      newSeed: newSeed,
+      eraseOldApp: eraseOldApp,
+    );
+  }
 
   /// Produktionsaufbau. `factory`: ein Konstruktor, der erst Teile baut und
   /// dann das fertige Objekt zurückgibt (hier: ein Store für alle Dienste).
   factory AppServices.standard() {
     final storage = PrefsKeyValueStore(prefix: storagePrefix);
     return AppServices(
-      history: HistoryStore(storage),
-      usage: UsageStore(storage),
       storage: storage,
       assets: const RootBundleAssetSource(),
       now: DateTime.now,
@@ -128,6 +186,9 @@ final class AppServices {
       filePicker: const platform.PlatformFilePicker(),
       location: const platform.PlatformLocation(),
       decodeSound: platform.decodeSound,
+      // Im Web teilen sich alle Kanäle eine Ablage. Nur die Normal-Variante
+      // löst die alte App ab und darf deren Daten löschen.
+      eraseOldApp: storagePrefix.isEmpty ? removeLegacyPrefs : _keepOldApp,
     );
   }
 

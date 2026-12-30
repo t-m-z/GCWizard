@@ -2,10 +2,8 @@
 // Produktions-App die sofort geladene Registry nicht referenziert (P4).
 import 'package:gcw_app/platform/map/map_surface.dart';
 import 'package:gcw_app/src/file_picker_port.dart';
-import 'package:gcw_app/src/history.dart';
 import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/services.dart';
-import 'package:gcw_app/src/usage.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/all_tools.dart';
 
@@ -30,8 +28,6 @@ AppServices inMemoryServices({
   final store = storage ?? InMemoryKeyValueStore();
   var counter = 0;
   final services = AppServices(
-    history: HistoryStore(store),
-    usage: UsageStore(store),
     storage: store,
     assets: assets ?? const InMemoryAssetSource(),
     now: now ?? () => DateTime(2026, 1, 1),

@@ -101,6 +101,16 @@ Future<Map<String, Object?>> readLegacyPrefs(Iterable<String> keys) async {
   };
 }
 
+/// Löscht [keys] der alten App und ihre Kopie aus der Paket-Migration.
+Future<void> removeLegacyPrefs(Iterable<String> keys) async {
+  final legacy = await SharedPreferences.getInstance();
+  final copies = SharedPreferencesAsync(options: _options);
+  for (final key in keys) {
+    await legacy.remove(key);
+    await copies.remove(key);
+  }
+}
+
 bool _sameList(List<String>? a, List<Object?> b) =>
     a != null &&
     a.length == b.length &&
