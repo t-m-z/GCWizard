@@ -43,6 +43,7 @@ import 'src/profile.dart';
 import 'src/search_page.dart';
 import 'src/services.dart';
 import 'src/start_page.dart';
+import 'src/start_settings.dart';
 import 'src/tabs_controller.dart';
 import 'src/tabs_sheet.dart';
 import 'src/tool_list_page.dart';
@@ -96,7 +97,16 @@ class _TabHostState extends State<TabHost> {
   late final TabsController _tabs;
 
   /// Adresse der Seite unter dem Tool: ein Ziel, eine Gruppe oder `/404`.
-  String _root = AppLocations.start;
+  String get _root => _rootLocation;
+  String _rootLocation = AppLocations.start;
+  set _root(String location) {
+    final before = _destination;
+    _rootLocation = location;
+    if (_destination case final destination? when destination != before) {
+      // Für „Beim Start: zuletzt besucht“.
+      StartSettings.visited(_services.storage, destination.name).ignore();
+    }
+  }
 
   /// Sortierung, mit der „Alle Tools“ öffnet (ui:APP-86).
   ToolSort _allSort = ToolSort.alphabetical;

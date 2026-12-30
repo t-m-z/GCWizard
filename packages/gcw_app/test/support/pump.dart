@@ -217,7 +217,9 @@ String? Function() mockSystemClipboard(WidgetTester tester) {
 /// Wählt in der offenen Sprachwahl die Sprache mit dem Eintrag [label].
 Future<void> chooseLanguage(WidgetTester tester, String label) async {
   final choice = find.byType(LanguageChoice);
-  await tester.ensureVisible(choice);
+  // In die Mitte: Am Rand rollt die Seite beim Antippen noch ein Stück, und
+  // Rollen schließt das Menü.
+  await Scrollable.ensureVisible(tester.element(choice), alignment: 0.5);
   await tester.pumpAndSettle();
   await tester.tap(
     find.descendant(of: choice, matching: find.byType(TextField)),
