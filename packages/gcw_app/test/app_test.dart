@@ -14,6 +14,7 @@ library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/main.dart';
 import 'package:gcw_app/src/history.dart';
+import 'package:gcw_app/src/tool_tile.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -241,6 +242,30 @@ void main() {
     expect(
       find.descendant(of: first, matching: find.text('ROT-13')),
       findsOneWidget,
+    );
+  });
+
+  testWidgets('„Häufig“: meistgenutzte zuerst, Familien als Summe', (
+    tester,
+  ) async {
+    final services = inMemoryServices();
+    await services.usage.raise({
+      'rotation_rot13': 3,
+      'rotation/rot5': 2,
+      'rotation/rot18': 2,
+      'base64': 1,
+    });
+    await pumpApp(tester, services: services);
+    await visit(tester, '/tools/all');
+    await tester.tap(find.text('Often'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('gcw_grouped_list')), findsNothing);
+    expect(
+      [
+        for (final tile in tester.widgetList<ToolTile>(find.byType(ToolTile)))
+          tile.tool.id,
+      ].take(3),
+      ['rotation', 'rotation_rot13', 'base64'],
     );
   });
 

@@ -9,7 +9,7 @@ import 'dart:typed_data';
 
 import '../../src/output.dart';
 import '../../src/result.dart';
-import '../images/image_file.dart';
+import '../files/file_type.dart';
 
 const _upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const _lower = 'abcdefghijklmnopqrstuvwxyz';
@@ -46,16 +46,25 @@ const _badLength = AppException(
   fields: {'field': 'input'},
 );
 
-/// Dekodierte Bytes als Ergebnis: ein Bild als Datei, sonst Text. Viele Rätsel
-/// verwenden noch Latin-1; was kein UTF-8 ist, wird deshalb so gelesen.
+/// Dekodierte Bytes als Ergebnis: eine Datei, wenn sich ihr Typ erkennen lässt,
+/// sonst Text. Viele Rätsel verwenden noch Latin-1; was kein UTF-8 ist, wird
+/// deshalb so gelesen.
 Result<ToolOutput> decodedOutput(Result<Uint8List> decoded) =>
     switch (decoded) {
       Err(:final error) => Err(error),
-      Ok(:final value) => Ok(_imageOrText(value)),
+      Ok(:final value) => Ok(_fileOrText(value)),
     };
 
-ToolOutput _imageOrText(Uint8List bytes) {
-  if (imageTypeOf(bytes) case final type?) {
+ToolOutput _fileOrText(Uint8List bytes) {
+  final type = fileTypeOf(bytes);
+  // Einige Kennungen sind nur zwei Zeichen lang, zum Beispiel „MZ“. Ohne
+  // Steuerzeichen ist es dann ein Text in Latin-1.
+  final known = switch (type.extension) {
+    'txt' || 'bin' => false,
+    'pdf' => true,
+    _ => bytes.any(_isControl),
+  };
+  if (known) {
     return BinaryOutput(
       bytes,
       mime: type.mime,
@@ -68,6 +77,9 @@ ToolOutput _imageOrText(Uint8List bytes) {
     return TextOutput(latin1.decode(bytes));
   }
 }
+
+bool _isControl(int byte) =>
+    byte < 9 || byte > 13 && byte < 32 || byte >= 127 && byte < 160;
 
 String encodeBase16(List<int> bytes) => _toDigits(bytes, _base16, 4);
 String encodeBase32(List<int> bytes) => _pad(_toDigits(bytes, _base32, 5), 8);

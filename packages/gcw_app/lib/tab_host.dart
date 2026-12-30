@@ -381,6 +381,7 @@ class _TabHostState extends State<TabHost> {
             search: _search(locale),
             tools: _services.tools,
             lastUsed: _data.lastUsedByTool,
+            usageCounts: _data.usageCountsByTool,
             onOpen: (tool) => Navigator.of(page).pop(tool),
           ),
         ),
@@ -563,6 +564,7 @@ class _TabHostState extends State<TabHost> {
       onGroup: (key) => _goRoot('/group/${key.split('.').last}'),
       onOpen: _open,
       lastUsed: _data.lastUsedByTool,
+      usageCounts: _data.usageCountsByTool,
       infoOf: _infoOf,
       sort: category == null && group == null
           ? _allSort
