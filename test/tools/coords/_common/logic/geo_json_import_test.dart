@@ -202,6 +202,11 @@ void main() async {
              ]
          }]
         }''', 'expectedPointOutput' : 3, 'expectedLinesOutput' : 1},
+      // with altitude
+      {'input' : '{"type": "Point", "coordinates": [100.0, 0.0, 250.5]}',
+        'expectedPointOutput' : 1, 'expectedLinesOutput' : 0},
+      {'input' : '{"type": "LineString", "coordinates": [[100.0, 0.0, 1], [101.0, 1.0, 2]]}',
+        'expectedPointOutput' : 2, 'expectedLinesOutput' : 1},
     ];
 
     for (var elem in _inputsToExpected) {

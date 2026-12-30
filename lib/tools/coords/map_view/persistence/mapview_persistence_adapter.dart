@@ -224,12 +224,9 @@ class MapViewPersistenceAdapter {
     deleteMapPolylineDAO(polyline.uuid!, _mapViewDAO);
 
     if (removePoints) {
-      for (var point in polyline.points) {
-        for (GCWMapPolyline anotherPolyline in _mapWidget.polylines) {
-          if (anotherPolyline.uuid == polyline.uuid) continue;
-
-          if (anotherPolyline.points.contains(point)) continue;
-        }
+      for (var point in polyline.points.toSet()) {
+        // keep points which are used by other lines
+        if (_mapWidget.polylines.any((anotherPolyline) => anotherPolyline.points.contains(point))) continue;
 
         removeMapPoint(point);
       }
@@ -277,7 +274,7 @@ class MapViewPersistenceAdapter {
 
     var polylineDAO = _mapPolylineDAOByUUID(polyline.uuid!);
 
-    for (int i = deleteableIndexes.length - 1; i > 0; i--) {
+    for (int i = deleteableIndexes.length - 1; i >= 0; i--) {
       var index = deleteableIndexes[i];
       polyline.points.removeAt(index);
       polylineDAO.pointUUIDs.removeAt(index);
@@ -293,7 +290,8 @@ class MapViewPersistenceAdapter {
   }
 
   void cleanPolylines() {
-    for (var polyline in _mapWidget.polylines) {
+    // cleanPolyLine may remove the line
+    for (var polyline in List<GCWMapPolyline>.from(_mapWidget.polylines)) {
       cleanPolyLine(polyline);
     }
   }
@@ -339,6 +337,9 @@ class MapViewPersistenceAdapter {
     newPoint.isEditable = isEditable;
     newPoint.isVisible = isVisible;
     newPoint.color = COLOR_MAP_POINT;
+    newPoint.markerText =
+        samePoints.firstWhereOrNull((point) => point.markerText != null && point.markerText!.isNotEmpty)?.markerText;
+    updateMapPoint(newPoint, MapPrecision.HIGH);
 
     for (var point in samePoints) {
       var includingPolylines = polylinesWithPoint(point);

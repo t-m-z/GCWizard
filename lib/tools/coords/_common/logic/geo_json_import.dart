@@ -191,7 +191,8 @@ class GeoJsonReader {
   List<List<GCWMapPoint>> _parseCoordinates(Object? input) {
 
     bool _isSinglePoint(List<Object?> array) {
-      if (array.length == 2) {
+      // longitude, latitude and optional altitude
+      if (array.length >= 2) {
         if (getJsonType(array[0]) == JsonType.SIMPLE_TYPE && getJsonType(array[1]) == JsonType.SIMPLE_TYPE) {
           return true;
         }

@@ -82,13 +82,13 @@ MapViewDAO? parseCoordinatesFile(String data, FileType fileType) {
             for (var i = 0; i < polyline.pointUUIDs.length; i++) {
               if (polyline.pointUUIDs[i] == result.points[y].uuid) {
                 polyline.pointUUIDs[i] = result.points[x].uuid;
-              } else if (polyline.pointUUIDs[i] == result.points[x].uuid) {
-                result.points[x].color = '#000000';
               }
             }
           }
 
-          result.points[x].name = result.points[x].name;
+          if ((result.points[x].name ?? '').isEmpty) {
+            result.points[x].name = result.points[y].name;
+          }
           result.points[x].color = (result.points[x].color == '#000000')
               ? result.points[y].color
               : result.points[x].color;
