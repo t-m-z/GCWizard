@@ -25,6 +25,7 @@ final class ToolForm extends ChangeNotifier {
     this.definition, {
     Map<String, Object?> initial = const {},
     String? defaultCoordinateFormat,
+    String? defaultEllipsoid,
     AssetStore? files,
   }) : files = files ?? AssetStore() {
     for (final field in definition.body.fields) {
@@ -66,6 +67,20 @@ final class ToolForm extends ChangeNotifier {
           _picked[field.id] = start;
         case AlphabetFieldKind():
           _picked[field.id] = start ?? alphabets.first.key;
+        case EllipsoidFieldKind():
+          // Die Vorgabe gilt nur für leere Formulare. Ein Link oder ein
+          // gespeicherter Stand ohne Ellipsoid ist mit WGS84 gerechnet.
+          final value =
+              initial[field.id] ??
+              (initial.keys.every((key) => key == memberKey)
+                  ? defaultEllipsoid
+                  : null) ??
+              Ellipsoid.wgs84.name;
+          _picked[field.id] = '$value';
+          _showsEllipsoid = {
+            '$value',
+            ?defaultEllipsoid,
+          }.any((name) => name != Ellipsoid.wgs84.name);
       }
     }
     // Einheitenfelder erst danach: Sie brauchen die gewählte Kategorie.
@@ -96,6 +111,23 @@ final class ToolForm extends ChangeNotifier {
       );
       _spreadParts(field.id, _text[field.id]!.text);
     }
+  }
+
+  bool _showsEllipsoid = false;
+
+  /// Die Felder, die zu sehen sind: ohne das Ellipsoid, solange überall WGS84
+  /// gilt.
+  Iterable<FieldSpec> get visibleFields => activeFields.where(
+    (field) => field.kind is! EllipsoidFieldKind || _showsEllipsoid,
+  );
+
+  /// Womit das Tool rechnet; WGS84, wenn es kein Ellipsoid kennt.
+  Ellipsoid get ellipsoid {
+    for (final field in activeFields) {
+      if (field.kind is! EllipsoidFieldKind) continue;
+      return Ellipsoid.tryParse('${_picked[field.id]}') ?? Ellipsoid.wgs84;
+    }
+    return Ellipsoid.wgs84;
   }
 
   /// Teilfelder von Datum und Uhrzeit (`id.year` …), in dieser Reihenfolge.
@@ -422,6 +454,9 @@ final class ToolForm extends ChangeNotifier {
           UnitFieldKind() ||
           AlphabetFieldKind():
         return _picked[field.id];
+      case EllipsoidFieldKind():
+        final value = _picked[field.id];
+        return value == Ellipsoid.wgs84.name ? null : value;
     }
   }
 

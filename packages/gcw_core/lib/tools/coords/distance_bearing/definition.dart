@@ -40,6 +40,7 @@ const distanceBearingDefinition = ToolDefinition(
         UnitFieldKind(category: 'length'),
         defaultValue: 'meter',
       ),
+      ellipsoidField,
     ],
   ),
   keywords: ['distance_bearing.keywords'],

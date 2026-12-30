@@ -16,8 +16,6 @@ import '../../../src/tool.dart';
 import 'definition.dart';
 import 'model.dart';
 
-const _ellipsoid = Ellipsoid.wgs84;
-
 typedef _Side = ({double bearing, Coordinate end});
 
 final class CoordsSegmentbearingsTool
@@ -49,6 +47,7 @@ final class CoordsSegmentbearingsTool
             .firstWhere((c) => c.key == 'length')
             .unitByKey(model.unit);
         final meters = model.distance * unit.factor;
+        final ellipsoid = model.start.ellipsoid;
         final formats = ctx.catalogs.coordinateFormats;
         return _side(
           model.bearing1,
@@ -56,10 +55,25 @@ final class CoordsSegmentbearingsTool
           start,
           meters,
           formats,
+          ellipsoid,
         ).flatMap(
           (side1) =>
-              _side(model.bearing2, 'bearing_2', start, meters, formats).map(
-                (side2) => _output(start, side1, side2, model.segments, meters),
+              _side(
+                model.bearing2,
+                'bearing_2',
+                start,
+                meters,
+                formats,
+                ellipsoid,
+              ).map(
+                (side2) => _output(
+                  start,
+                  side1,
+                  side2,
+                  model.segments,
+                  meters,
+                  ellipsoid,
+                ),
               ),
         );
       });
@@ -72,6 +86,7 @@ final class CoordsSegmentbearingsTool
     Coordinate start,
     double distance,
     List<CoordinateFormatInfo> formats,
+    Ellipsoid ellipsoid,
   ) {
     final input = text.trim();
     if (RegExp(r'^[+-]?\d+([.,]\d+)?\s*°?$').hasMatch(input)) {
@@ -82,17 +97,17 @@ final class CoordsSegmentbearingsTool
       );
       return Ok((
         bearing: bearing,
-        end: projection(start, bearing, distance, _ellipsoid),
+        end: projection(start, bearing, distance, ellipsoid),
       ));
     }
-    final end = readCoordinateText(input, formats);
+    final end = readCoordinateText(input, formats, ellipsoid);
     if (end == null) {
       return Err(
         AppException('error_segmentbearings_side', fields: {'field': field}),
       );
     }
     return Ok((
-      bearing: distanceBearing(start, end, _ellipsoid).bearingAToB,
+      bearing: distanceBearing(start, end, ellipsoid).bearingAToB,
       end: end,
     ));
   }
@@ -103,6 +118,7 @@ final class CoordsSegmentbearingsTool
     _Side side2,
     int segments,
     double distance,
+    Ellipsoid ellipsoid,
   ) {
     final (:bearings, :angle) = segmentAngle(
       side1.bearing,
@@ -111,7 +127,7 @@ final class CoordsSegmentbearingsTool
     );
     final points = [
       for (final bearing in bearings)
-        projection(start, bearing, distance, _ellipsoid),
+        projection(start, bearing, distance, ellipsoid),
     ];
     return SectionsOutput([
       (
@@ -141,7 +157,7 @@ final class CoordsSegmentbearingsTool
             ],
             lines: [
               for (final end in [side1.end, ...points, side2.end])
-                Course.geodetic.line(start, end, _ellipsoid),
+                Course.geodetic.line(start, end, ellipsoid),
             ],
           ),
         ),

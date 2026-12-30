@@ -46,6 +46,7 @@ const randomizerCoordsDefinition = ToolDefinition(
       defaultValue: 'meter',
     ),
     seedField,
+    ellipsoidField,
   ]),
   keywords: ['randomizer.keywords', 'randomizer_coords.keywords'],
 );

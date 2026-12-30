@@ -42,6 +42,7 @@ class GcwResultView extends StatefulWidget {
     required this.clipboard,
     required this.saveFile,
     this.coordinateFormat,
+    this.ellipsoid = Ellipsoid.wgs84,
     this.onOpenMap,
   });
 
@@ -57,6 +58,9 @@ class GcwResultView extends StatefulWidget {
 
   /// Format für Koordinaten, bis der Nutzer hier ein anderes wählt (UI-219).
   final String? coordinateFormat;
+
+  /// Womit gerechnet wurde; Formate wie UTM brauchen es zum Schreiben.
+  final Ellipsoid ellipsoid;
 
   /// Ohne ihn bleibt „In Karte öffnen“ deaktiviert.
   final ValueChanged<MapScene>? onOpenMap;
@@ -234,7 +238,10 @@ class _GcwResultViewState extends State<GcwResultView> {
         _format ??
         coordinateFormatByKey(widget.coordinateFormat ?? '') ??
         catalogs.defaultFormat!;
-    final options = format.options(_format == null ? null : _subtype);
+    final options = format.options(
+      _format == null ? null : _subtype,
+      widget.ellipsoid,
+    );
     final texts = [for (final c in coordinates) format.format(c, options)];
     return GcwResultSection(
       label: label,

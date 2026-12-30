@@ -12,6 +12,7 @@ const coordsEquilateraltriangleDefinition = ToolDefinition(
   body: FormBody([
     FieldSpec('a', 'coords_equilateraltriangle.a', CoordinateFieldKind()),
     FieldSpec('b', 'coords_equilateraltriangle.b', CoordinateFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['coords_equilateraltriangle.keywords'],
   licenses: [

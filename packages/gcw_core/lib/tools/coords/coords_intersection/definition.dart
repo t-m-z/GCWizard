@@ -14,6 +14,7 @@ const coordsIntersectionDefinition = ToolDefinition(
     FieldSpec('angle_a', 'coords_intersection.angle_a', DecimalFieldKind()),
     FieldSpec('b', 'coords_intersection.b', CoordinateFieldKind()),
     FieldSpec('angle_b', 'coords_intersection.angle_b', DecimalFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['coords_intersection.keywords'],
   licenses: [

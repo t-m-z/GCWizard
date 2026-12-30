@@ -38,7 +38,7 @@ final class CoordsIntersectbearingsTool
     final read = readCoordinates([model.a, model.b]);
     if (read case Err(:final error)) return Err(error);
     final [a, b] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final point = intersectGeodesics(
       (start: a, bearing: model.bearingA),
       (start: b, bearing: model.bearingB),

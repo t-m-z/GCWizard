@@ -15,6 +15,29 @@ final class Ellipsoid {
 
   static const wgs84 = Ellipsoid('WGS84', 6378137.0, 298.257223563);
 
+  /// Liest [name]: ein Ellipsoid aus [allEllipsoids] oder ein eigenes als
+  /// `<große Halbachse in m> / <Kehrwert der Abplattung>`, zum Beispiel
+  /// `6378137 / 298.257`. Der Kehrwert muss mindestens 10 sein; flacher ist
+  /// auch Saturn nicht. `null` = nicht lesbar.
+  static Ellipsoid? tryParse(String text) {
+    if (ellipsoidByName(text.trim()) case final known?) return known;
+    final parts = text.replaceAll(',', '.').split('/');
+    if (parts.length != 2) return null;
+    final a = double.tryParse(parts[0].trim());
+    final invf = double.tryParse(parts[1].trim());
+    if (a == null || invf == null || !a.isFinite || !invf.isFinite) return null;
+    return a < 1 || invf < 10
+        ? null
+        : Ellipsoid('${_plain(a)} / ${_plain(invf)}', a, invf);
+  }
+
+  /// Im Browser fehlt das `.0` von selbst; so ist der Text überall gleich.
+  static String _plain(double value) =>
+      '$value'.replaceFirst(RegExp(r'\.0$'), '');
+
+  /// Gehört [name] zu [allEllipsoids]?
+  bool get isKnown => ellipsoidByName(name) != null;
+
   double get f => 1.0 / invf;
   double get b => a * (1 - 1 / invf);
   double get sphereRadius => sqrt(a * b);

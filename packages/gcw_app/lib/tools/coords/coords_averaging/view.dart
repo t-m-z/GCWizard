@@ -25,6 +25,7 @@ final class CoordsAveragingView extends ToolViewBuilder {
       _MeasureButton(c),
       const SizedBox(height: GcwMetrics.space8),
       c.field('measurements'),
+      for (final field in c.form.visibleFields.skip(1)) c.field(field.id),
     ],
   );
 }

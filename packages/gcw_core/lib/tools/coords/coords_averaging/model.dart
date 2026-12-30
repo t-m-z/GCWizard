@@ -1,4 +1,6 @@
 /// Mittelwert mehrerer Standortmessungen: geprüfte Eingabe.
 library;
 
-typedef CoordsAveragingModel = ({String measurements});
+import '../../../src/coords.dart';
+
+typedef CoordsAveragingModel = ({String measurements, Ellipsoid ellipsoid});

@@ -15,6 +15,7 @@ const coordsResectionDefinition = ToolDefinition(
     FieldSpec('b', 'coords_resection.b', CoordinateFieldKind()),
     FieldSpec('angle_bc', 'coords_resection.angle_bc', DecimalFieldKind()),
     FieldSpec('c', 'coords_resection.c', CoordinateFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['coords_resection.keywords'],
   licenses: [

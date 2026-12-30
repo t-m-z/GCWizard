@@ -34,7 +34,7 @@ final class CoordsEquilateraltriangleTool
     final read = readCoordinates([model.a, model.b]);
     if (read case Err(:final error)) return Err(error);
     final [a, b] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     if (equalsCoordinate(a, b)) {
       return const Err(
         AppException('error_points_equal', fields: {'field': 'b'}),

@@ -2,7 +2,6 @@
 library;
 
 import '../../../domain/coordinates/course.dart';
-import '../../../domain/coordinates/geodesy.dart';
 import '../../../domain/coordinates/input.dart';
 import '../../../domain/coordinates/output.dart';
 import '../../../domain/coordinates/segments.dart';
@@ -33,7 +32,7 @@ final class CoordsSegmentlineTool extends CalcTool<CoordsSegmentlineModel> {
   Result<ToolOutput> run(CoordsSegmentlineModel model, RunContext ctx) =>
       readCoordinates([model.start, model.end]).map((read) {
         final [start, end] = read;
-        const ellipsoid = Ellipsoid.wgs84;
+        final ellipsoid = model.start.ellipsoid;
         final (:points, :length) = segmentLine(
           start,
           end,

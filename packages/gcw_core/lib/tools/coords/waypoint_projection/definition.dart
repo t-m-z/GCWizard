@@ -51,6 +51,7 @@ const waypointProjectionDefinition = ToolDefinition(
         FlagFieldKind(),
         defaultValue: false,
       ),
+      ellipsoidField,
     ],
   ),
   keywords: ['waypoint_projection.keywords'],

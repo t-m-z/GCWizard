@@ -49,10 +49,10 @@ const legacyKeys = <String, LegacyUse>{
   'alphabetvalues_custom_alphabets': LegacyUse.taken,
   'coord_variablecoordinate_formulas': LegacyUse.taken,
   'randomizer_lists': LegacyUse.taken,
-  'coord_default_ellipsoid_a': LegacyUse.later,
-  'coord_default_ellipsoid_invf': LegacyUse.later,
-  'coord_default_ellipsoid_name': LegacyUse.later,
-  'coord_default_ellipsoid_type': LegacyUse.later,
+  'coord_default_ellipsoid_a': LegacyUse.taken,
+  'coord_default_ellipsoid_invf': LegacyUse.taken,
+  'coord_default_ellipsoid_name': LegacyUse.taken,
+  'coord_default_ellipsoid_type': LegacyUse.taken,
   'tool_ean_open_gtin_api_key': LegacyUse.later,
   'alphabetvalues_default_alphabet': LegacyUse.dropped,
   'app_count_opened': LegacyUse.dropped,
@@ -203,6 +203,7 @@ Future<void> _importSettings(
       final String key when coordinateFormatByKey(key) != null => key,
       _ => null,
     },
+    'coord.ellipsoid': _ellipsoid(old),
   };
   final values = {
     for (final MapEntry(:key, :value) in settings.entries)
@@ -224,6 +225,24 @@ Future<void> _importSettings(
     if (!replace && await storage.readString(key) != null) continue;
     await storage.writeString(key, value);
   }
+}
+
+/// Eigene Werte in der heutigen Schreibweise. 0 stand für den Wert von WGS84,
+/// und WGS84 war auch die Vorgabe.
+String? _ellipsoid(Map<String, Object?> old) {
+  double number(String key, double standard) => switch (old[key]) {
+    final num value when value != 0 => value.toDouble(),
+    _ => standard,
+  };
+  const wgs84 = Ellipsoid.wgs84;
+  final text = switch (old['coord_default_ellipsoid_type']) {
+    'EllipsoidType.USER_DEFINED' =>
+      '${number('coord_default_ellipsoid_a', wgs84.a)} / '
+          '${number('coord_default_ellipsoid_invf', wgs84.invf)}',
+    _ => '${old['coord_default_ellipsoid_name']}',
+  };
+  final name = Ellipsoid.tryParse(text)?.name;
+  return name == wgs84.name ? null : name;
 }
 
 Iterable<ClipboardEntry> _clipboard(Object? value) sync* {

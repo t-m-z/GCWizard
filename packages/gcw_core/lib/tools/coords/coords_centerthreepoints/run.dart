@@ -38,7 +38,7 @@ final class CoordsCenterthreepointsTool
     final read = readCoordinates([model.a, model.b, model.c]);
     if (read case Err(:final error)) return Err(error);
     final [a, b, c] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final (:center, :distance) = await centerOfThree(
       a,
       b,

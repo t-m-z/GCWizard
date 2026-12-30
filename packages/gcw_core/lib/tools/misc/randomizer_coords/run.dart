@@ -44,12 +44,12 @@ final class RandomizerCoordsTool extends CalcTool<RandomizerCoordsModel> {
       if (!model.circle) model.second,
     ]);
     return read.map((given) {
-      const ellipsoid = Ellipsoid.wgs84;
+      final ellipsoid = model.first.ellipsoid;
       final radius = model.distance * lengthUnit(model.unit, ctx).factor;
       final Coordinate Function() next;
       final List<MapLine> lines;
       if (model.circle) {
-        next = () => _inCircle(random, given.single, radius);
+        next = () => _inCircle(random, given.single, radius, ellipsoid);
         lines = [circleLine(given.single, radius, ellipsoid)];
       } else {
         final [northWest, southEast] = given;
@@ -95,17 +95,13 @@ final class RandomizerCoordsTool extends CalcTool<RandomizerCoordsModel> {
     SeededRandom random,
     Coordinate center,
     double radius,
+    Ellipsoid ellipsoid,
   ) {
     const earthRadius = 6371008.8;
     final half = min(radius / earthRadius, pi) / 2;
     final distance =
         2 * earthRadius * asin(sqrt(random.nextDouble()) * sin(half));
-    return projection(
-      center,
-      random.nextDouble() * 360,
-      distance,
-      Ellipsoid.wgs84,
-    );
+    return projection(center, random.nextDouble() * 360, distance, ellipsoid);
   }
 }
 

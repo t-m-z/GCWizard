@@ -14,6 +14,7 @@ const coordsIntersectfourpointsDefinition = ToolDefinition(
     FieldSpec('a2', 'coords_intersectfourpoints.a2', CoordinateFieldKind()),
     FieldSpec('b1', 'coords_intersectfourpoints.b1', CoordinateFieldKind()),
     FieldSpec('b2', 'coords_intersectfourpoints.b2', CoordinateFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['coords_intersectfourpoints.keywords'],
   licenses: [

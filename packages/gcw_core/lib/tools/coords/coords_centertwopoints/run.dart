@@ -37,7 +37,7 @@ final class CoordsCentertwopointsTool
     final read = readCoordinates([model.a, model.b]);
     if (read case Err(:final error)) return Err(error);
     final [a, b] = (read as Ok<List<Coordinate>>).value;
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.a.ellipsoid;
     final (:center, :distance) = centerOfTwo(a, b, ellipsoid);
     return Ok(
       SectionsOutput([

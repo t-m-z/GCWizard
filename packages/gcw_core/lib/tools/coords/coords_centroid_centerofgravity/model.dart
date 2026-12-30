@@ -1,4 +1,9 @@
 /// Schwerpunkt mehrerer Koordinaten: geprüfte Eingabe.
 library;
 
-typedef CoordsCentroidCenterofgravityModel = ({String coordinates});
+import '../../../src/coords.dart';
+
+typedef CoordsCentroidCenterofgravityModel = ({
+  String coordinates,
+  Ellipsoid ellipsoid,
+});

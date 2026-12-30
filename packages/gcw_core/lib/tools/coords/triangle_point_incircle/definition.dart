@@ -20,6 +20,7 @@ const trianglePointIncircleDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['triangle_point_incircle.keywords'],
   licenses: [

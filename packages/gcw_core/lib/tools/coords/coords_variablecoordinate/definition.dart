@@ -55,6 +55,7 @@ const coordsVariablecoordinateDefinition = ToolDefinition(
       FlagFieldKind(),
       defaultValue: false,
     ),
+    ellipsoidField,
   ]),
   savedInputs: SavedInputs([
     'coordinate',

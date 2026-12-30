@@ -87,6 +87,10 @@ Map<String, Object> _old() => {
   'clipboard_keep_entries_in_days': 7,
   'clipboard_max_items': 25,
   'coord_default_format': 'coords_utm',
+  'coord_default_ellipsoid_type': 'EllipsoidType.USER_DEFINED',
+  'coord_default_ellipsoid_name': 'Bessel 1841',
+  'coord_default_ellipsoid_a': 6370000.0,
+  'coord_default_ellipsoid_invf': 0.0,
   'language_code': 'de',
   'theme_color': 'ThemeType.LIGHT',
   'theme_font_size': 20.0,
@@ -209,9 +213,25 @@ void main() {
     expect(await setting('clipboard.keep_days'), '7');
     expect(await setting('clipboard.keep_entries'), '25');
     expect(await setting('coord.default'), 'coords_utm');
+    expect(await setting('coord.ellipsoid'), '6370000 / 298.257223563');
     expect(await setting('locale'), 'de');
     expect(await setting('theme'), 'light');
     expect(await setting('font.level'), 'large');
+  });
+
+  test('Ellipsoid: bekannter Name, WGS84 und Unbrauchbares', () async {
+    Future<String?> imported(String name) async {
+      final services = _services();
+      await importLegacyData(services, {
+        'coord_default_ellipsoid_type': 'EllipsoidType.STANDARD',
+        'coord_default_ellipsoid_name': name,
+      }, replace: true);
+      return services.storage.readString('v1/settings/coord.ellipsoid');
+    }
+
+    expect(await imported('coords_ellipsoid_mars'), 'coords_ellipsoid_mars');
+    expect(await imported('WGS84'), isNull);
+    expect(await imported('gibt es nicht'), isNull);
   });
 
   test('Ein zweites Mal ändert nichts', () async {

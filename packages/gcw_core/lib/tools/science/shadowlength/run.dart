@@ -46,7 +46,7 @@ final class ShadowlengthTool extends CalcTool<ShadowlengthModel> {
     final height = model.height * lengthUnit(model.unit, ctx).factor;
     final length = height / tan(degToRadian(sun.altitude));
     final bearing = normalizeBearing(sun.azimuth + 180);
-    const ellipsoid = Ellipsoid.wgs84;
+    final ellipsoid = model.location.ellipsoid;
     final tip = projection(place, bearing, length, ellipsoid);
     return Ok(
       SectionsOutput([

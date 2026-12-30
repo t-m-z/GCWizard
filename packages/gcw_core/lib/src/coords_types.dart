@@ -103,8 +103,12 @@ final class CoordinateFormatInfo {
   });
 
   /// Optionen mit dem üblichen Untertyp, wenn [subtype] fehlt.
-  CoordinateOptions options([String? subtype]) => CoordinateOptions(
+  CoordinateOptions options([
+    String? subtype,
+    Ellipsoid ellipsoid = Ellipsoid.wgs84,
+  ]) => CoordinateOptions(
     subtype: subtype ?? defaultSubtype ?? subtypes.firstOrNull?.key,
+    ellipsoid: ellipsoid,
   );
 
   /// Die Werte der Teilfelder für [coordinate], in der Reihenfolge von

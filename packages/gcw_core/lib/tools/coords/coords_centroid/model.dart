@@ -1,4 +1,6 @@
 /// Arithmetisches Mittel mehrerer Koordinaten: geprüfte Eingabe.
 library;
 
-typedef CoordsCentroidModel = ({String coordinates});
+import '../../../src/coords.dart';
+
+typedef CoordsCentroidModel = ({String coordinates, Ellipsoid ellipsoid});

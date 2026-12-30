@@ -126,16 +126,24 @@ Will ein Tool nur seine Eingaben unter einem Namen speichern, braucht es keine e
 nennt die Felder, die App zeigt „Speichern“ und „Gespeicherte“ unter dem Formular. Mit `shared` liegen die Sätze unter
 `v1/tool_data/shared/<art>` (STATE-029), damit mehrere Tools sie lesen können; so bei den eigenen Alphabeten.
 
+## Ellipsoid
+
+Jedes Tool, das mit Koordinaten auf dem Ellipsoid rechnet, hat als letztes Feld `ellipsoidField`: ein Name aus
+`allEllipsoids` oder eigene Werte wie `6378137 / 298.257`. Koordinatenfelder desselben Tools lesen damit auch Formate wie UTM
+(`CoordinateValue.ellipsoid`). Die Vorgabe steht in den Einstellungen (`v1/settings/coord.ellipsoid`) und gilt nur für leere
+Formulare. Das Feld ist nur zu sehen, wenn Vorgabe oder Wert nicht WGS84 sind. Ohne Angabe gilt immer WGS84, darum rechnet
+ein Link überall gleich. Karte, GCWizard Script und Wherigo rechnen immer mit WGS84.
+
 ## Daten der bisherigen App übernehmen
 
 Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die alten Einstellungsschlüssel. Dieselbe
 Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung der bisherigen App laden“, Datei `.gcw`).
 Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
-- **Übernommen (15 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
-  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Sprache, Hell/Dunkel, Schriftgröße. Eigene Alphabete, Formeln
+- **Übernommen (19 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
+  Zwischenablage und ihre zwei Grenzen, Koordinatenformat, Ellipsoid (4 Schlüssel), Sprache, Hell/Dunkel, Schriftgröße. Eigene Alphabete, Formeln
   der variablen Koordinate und Listen der Zufallsgeneratoren werden gespeicherte Eingaben ihrer Tools.
-- **Noch ohne Platz (5):** eigenes Ellipsoid (4 Schlüssel), OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
+- **Noch ohne Platz (1):** der OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
   sie sich später noch holen. Wer die alten Daten dann schon übernommen hat, lädt dafür eine Sicherung.
 - **Verworfen (22):** Einstellungen, die es nicht mehr gibt oder die schnell neu gewählt sind.
 

@@ -191,6 +191,12 @@ Map<String, Object?> fieldSchema(FieldSpec field) => {
       for (final a in alphabets) a.key,
       if (custom) customAlphabet,
     ]),
+    EllipsoidFieldKind() => {
+      'type': 'string',
+      'description':
+          'Name of a reference ellipsoid (WGS84, Bessel 1841, …) or '
+          '"<semi-major axis in m> / <inverse flattening>".',
+    },
     DateTimeFieldKind(:final time) => {
       'type': 'string',
       'pattern': time

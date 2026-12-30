@@ -18,6 +18,7 @@ const trianglePointCenterofgravityDefinition = ToolDefinition(
     FieldSpec('a', 'triangle.a', CoordinateFieldKind()),
     FieldSpec('b', 'triangle.b', CoordinateFieldKind()),
     FieldSpec('c', 'triangle.c', CoordinateFieldKind()),
+    ellipsoidField,
   ]),
   keywords: ['triangle_point_centerofgravity.keywords'],
   licenses: [

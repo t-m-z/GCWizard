@@ -18,6 +18,7 @@ const coordinateFormatDefinition = ToolDefinition(
       FlagFieldKind(),
       defaultValue: false,
     ),
+    ellipsoidField,
   ]),
   keywords: [
     'coordinate_format.keywords',

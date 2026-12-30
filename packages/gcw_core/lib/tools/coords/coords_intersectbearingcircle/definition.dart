@@ -38,6 +38,7 @@ const coordsIntersectbearingcircleDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_intersectbearingcircle.keywords'],
   licenses: [

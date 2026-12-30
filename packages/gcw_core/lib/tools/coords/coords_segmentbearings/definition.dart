@@ -30,6 +30,7 @@ const coordsSegmentbearingsDefinition = ToolDefinition(
       UnitFieldKind(category: 'length'),
       defaultValue: 'meter',
     ),
+    ellipsoidField,
   ]),
   keywords: ['coords_segmentbearings.keywords'],
   licenses: [

@@ -27,7 +27,7 @@ Result<EllipsoidTriangle> readTriangle(
     points[0],
     points[1],
     points[2],
-    Ellipsoid.wgs84,
+    a.ellipsoid,
   );
   return triangle.isValid
       ? Ok(triangle)
