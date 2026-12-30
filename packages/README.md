@@ -85,6 +85,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | `go_router` | Adressen und Seiten (ADR-0005) | `lib/app/` |
 | `url_launcher` | Links im Browser öffnen | `lib/platform/open_url.dart` |
 | `file_picker` | Dateien wählen und speichern | `lib/platform/files.dart` |
+| `audio_decoder` | MP3, OGG und Ähnliches in WAV wandeln (MIT, von Thomas (TMZ) am 30.12.2026 freigegeben) | `lib/platform/sound.dart` |
 | `location` | Eigener Standort | `lib/platform/location.dart` |
 | `flutter_map` (mit `latlong2`) | Karte zu Koordinaten | `lib/platform/map/flutter_map_surface.dart` |
 | `flutter_web_plugins` | Teil des SDK: Web-Adressen ohne `#` | `lib/platform/url_strategy.dart` |
@@ -377,10 +378,12 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   standen alle Noten eine Oktave höher (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Wellenform:** Morsezeichen erkennt das Tool an der Lautstärke über die Zeit statt am einzelnen Messwert und bestimmt
   Schwelle und Tempo selbst. In 189 künstlichen Tönen las die alte App 17 richtig, die neue alle. Einstellen lassen sich
-  Schwelle und Punktlänge; Glättung, Mindestlänge und Toleranz entfallen. Gelesen wird nur WAV: MP3 und OGG brauchen ein
-  Paket (Vorschlag von Claude, gilt mit dem Merge).
+  Schwelle und Punktlänge; Glättung, Mindestlänge und Toleranz entfallen (Vorschlag von Claude, von
+  Thomas (TMZ) am 30.12.2026 gemergt). MP3, OGG, FLAC und M4A entpackt das Gerät vor dem Lauf, bis zehn Minuten Länge; der
+  Server liest nur WAV. Abtastrate und Bitrate stehen dann nicht im Ergebnis, weil sie vom Gerät kämen (Vorschlag von
+  Claude, gilt mit dem Merge).
 - **Suche mit Beispieltext:** Ohne Auswahl zeigt das Tool alle Symboltabellen, immer zwanzig auf einmal. Darum entfällt die
-  Rückfrage bei mehr als 50 Tabellen (Vorschlag von Claude, gilt mit dem Merge).
+  Rückfrage bei mehr als 50 Tabellen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 
 Noch zu prüfen:
 

@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import '../../../../domain/files/file_type.dart';
 import '../../../../src/result.dart';
+import '../../../../src/sound.dart';
 
 /// Ein Ton in Rohform; [sample] rechnet die Werte erst bei Bedarf um.
 final class Wav {
@@ -60,7 +61,7 @@ Result<Wav> readWav(Uint8List bytes) {
   if (type != 'wav') {
     return Err(
       AppException(
-        const {'mp3', 'ogg', 'flac', 'mp4', 'wmv', 'snd'}.contains(type)
+        const {...soundTypes, 'wmv', 'snd'}.contains(type)
             ? 'error_waveform_compressed'
             : 'error_waveform_type',
         fields: {'field': 'file', 'type': type},

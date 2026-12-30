@@ -28,6 +28,9 @@ dependencies:
   # Eigener Standort; Import nur in lib/platform/location.dart (Q4, ARCH-005).
   # Freigabe: Maintainer 2026-12-29.
   location: ^10.2.0
+  # MP3, OGG und Ähnliches in WAV wandeln; Import nur in
+  # lib/platform/sound.dart (Q4, ARCH-005). Freigabe: Maintainer 2026-12-30.
+  audio_decoder: ^0.8.2
   # Karte; Import nur in lib/platform/map/flutter_map_surface.dart (Q4, ADR-0013).
   # Freigabe: Maintainer 2026-12-28. latlong2 ist ihr Koordinatentyp.
   flutter_map: ^8.4.0

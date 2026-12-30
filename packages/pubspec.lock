@@ -49,6 +49,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.13.1"
+  audio_decoder:
+    dependency: transitive
+    description:
+      name: audio_decoder
+      sha256: "067ee129fdf423ac8e2bde4e382e1c021ac48e1b3f1c470208f2cd922be82d48"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.8.2"
   boolean_selector:
     dependency: transitive
     description:

@@ -293,11 +293,16 @@ final class FileFieldKind extends FieldKind {
 
   /// Ohne Datei läuft das Tool auch, mit den Werten der anderen Felder.
   final bool optional;
+
+  /// Gepackten Ton darf der Host vorher entpacken (`src/sound.dart`); das Tool
+  /// liest ihn aus `FileValue.wav`.
+  final bool sound;
   const FileFieldKind({
     this.extensions = const [],
     this.mimeTypes = const [],
     this.maxBytes,
     this.optional = false,
+    this.sound = false,
   });
 
   /// Passt die Datei zum Filter? (Ohne Filter immer.)

@@ -13,7 +13,12 @@ import 'services.dart';
 /// Definition, Assets aus den Diensten; mehr braucht der Kern nicht.
 ToolSession createToolSession(AppServices services, ToolEntry entry) =>
     ToolSession(
-      (values, ctx) => entry.runValues(values, ctx),
+      (values, ctx) async* {
+        yield* entry.runValues(
+          await decodeSounds(entry.definition, values, services.decodeSound),
+          ctx,
+        );
+      },
       runMode: entry.definition.runMode,
       controller: RunController(
         assets: services.assets,
