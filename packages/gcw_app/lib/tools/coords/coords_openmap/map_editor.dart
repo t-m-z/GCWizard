@@ -95,6 +95,7 @@ class _MapEditorState extends State<_MapEditor> {
       locale: _locale,
       clipboard: _c.clipboard,
       format: _c.coordinateFormat,
+      ellipsoid: _c.ellipsoid,
       point: point,
       isNew: true,
     );
@@ -133,6 +134,7 @@ class _MapEditorState extends State<_MapEditor> {
       point: point,
       locale: _locale,
       format: _c.coordinateFormat,
+      ellipsoid: _c.ellipsoid,
     );
     if (!mounted) return;
     switch (action) {
@@ -142,6 +144,7 @@ class _MapEditorState extends State<_MapEditor> {
           locale: _locale,
           clipboard: _c.clipboard,
           format: _c.coordinateFormat,
+          ellipsoid: _c.ellipsoid,
           point: point,
         );
         if (done && mounted) _changed();
@@ -152,7 +155,7 @@ class _MapEditorState extends State<_MapEditor> {
           context,
           _locale,
           _c.clipboard,
-          coordinateText(point, _c.coordinateFormat),
+          coordinateText(point, _c.coordinateFormat, _c.ellipsoid),
         );
       case PointAction.delete:
         _drawing.removePoint(point);
@@ -169,6 +172,7 @@ class _MapEditorState extends State<_MapEditor> {
       drawing: _drawing,
       line: line,
       locale: _locale,
+      ellipsoid: _c.ellipsoid,
     );
     if (!mounted) return;
     switch (action) {
@@ -339,7 +343,7 @@ class _MapEditorState extends State<_MapEditor> {
           child: Text(
             _line!.points.length < 2
                 ? _t('line_hint')
-                : '${_t('line_hint')} ${lengthText(_line!.length)}',
+                : '${_t('line_hint')} ${lengthText(_line!.length(_c.ellipsoid))}',
           ),
         ),
       ),
@@ -421,12 +425,12 @@ class _MapEditorState extends State<_MapEditor> {
     for (final point in _drawing.points)
       if (point.radius case final radius?)
         MapPath(
-          _paths[point] ??= circlePath(point.coordinate, radius),
+          _paths[point] ??= circlePath(point.coordinate, radius, _c.ellipsoid),
           color: colorOf(point.shownCircleColor),
         ),
     for (final line in _drawing.lines)
       MapPath(
-        _paths[line] ??= line.path(),
+        _paths[line] ??= line.path(_c.ellipsoid),
         color: colorOf(line.color),
         onTap: () => _tapLine(line),
       ),

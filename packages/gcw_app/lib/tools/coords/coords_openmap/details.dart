@@ -43,12 +43,13 @@ Future<PointAction?> showPointDetails(
   required DrawnPoint point,
   required String locale,
   required String? format,
+  required Ellipsoid ellipsoid,
 }) => _show(
   context,
   locale: locale,
   title: pointTitle(drawing, point, locale),
   lines: [
-    coordinateText(point, format),
+    coordinateText(point, format, ellipsoid),
     if (point.radius case final radius?)
       '${openmapText(locale, 'radius')}: ${lengthText(radius)}',
   ],
@@ -64,8 +65,9 @@ Future<LineAction?> showLineDetails(
   required MapDrawing drawing,
   required DrawnLine line,
   required String locale,
+  required Ellipsoid ellipsoid,
 }) {
-  final sections = line.sections();
+  final sections = line.sections(ellipsoid);
   final total = sections.fold(0.0, (sum, section) => sum + section.distance);
   return _show(
     context,

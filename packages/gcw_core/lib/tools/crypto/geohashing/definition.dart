@@ -23,6 +23,7 @@ const geohashingDefinition = ToolDefinition(
       DecimalFieldKind(),
       defaultValue: 0.0,
     ),
+    ellipsoidField,
   ]),
   keywords: ['geohashing.keywords'],
   licenses: [

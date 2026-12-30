@@ -237,6 +237,8 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
       openUrl: widget.services.openUrl,
     ),
     coordinateFormat: widget.defaultCoordinateFormat,
+    ellipsoid:
+        Ellipsoid.tryParse(widget.defaultEllipsoid ?? '') ?? Ellipsoid.wgs84,
     location: widget.services.location,
     filePicker: widget.services.filePicker,
     saveFile: widget.services.saveFile,

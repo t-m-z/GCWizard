@@ -83,6 +83,34 @@ void main() {
     expect(find.text('6370000 / 250.5'), findsOneWidget);
   });
 
+  testWidgets('Die Karte misst mit der Vorgabe', (tester) async {
+    final start = DrawnPoint(const Coordinate(0, 0));
+    final end = DrawnPoint(const Coordinate(0, 1));
+    final map = writeDrawing(
+      MapDrawing(
+        [start, end],
+        [
+          DrawnLine([start, end]),
+        ],
+      ),
+    );
+    for (final (ellipsoid, length) in [
+      ('WGS84', '111.319 km'),
+      ('Bessel 1841', '111.307 km'),
+    ]) {
+      final storage = InMemoryKeyValueStore();
+      await storage.writeString('v1/settings/coord.ellipsoid', ellipsoid);
+      await storage.writeString(
+        'v1/tool_data/coords_openmap',
+        '{"v":1,"data":$map}',
+      );
+      await tester.pumpWidget(const SizedBox());
+      await pumpApp(tester, services: inMemoryServices(storage: storage));
+      await visit(tester, '/tool/coords_openmap');
+      expect(find.textContaining(length), findsOneWidget, reason: ellipsoid);
+    }
+  });
+
   testWidgets('Ergebnis im Format UTM nutzt dasselbe Ellipsoid', (
     tester,
   ) async {

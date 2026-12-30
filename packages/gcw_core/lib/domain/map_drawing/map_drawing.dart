@@ -1,5 +1,7 @@
 /// Eine selbst gezeichnete Karte: Punkte mit Umkreis und Linien zwischen ihnen
 /// (COMP-006, COMP-008). Reine Daten; gezeichnet wird in der App.
+///
+/// Dateien rechnen mit WGS84, die Anzeige mit dem Ellipsoid der Einstellungen.
 library;
 
 import 'dart:math';
@@ -60,24 +62,24 @@ final class DrawnLine {
   Course course;
 
   /// Länge und Richtungen der Abschnitte.
-  List<DistanceBearing> sections() => [
+  List<DistanceBearing> sections([Ellipsoid ellipsoid = Ellipsoid.wgs84]) => [
     for (var i = 1; i < points.length; i++)
       course.distanceBearingOf(
         points[i - 1].coordinate,
         points[i].coordinate,
-        Ellipsoid.wgs84,
+        ellipsoid,
       ),
   ];
 
-  double get length =>
-      sections().fold(0, (sum, section) => sum + section.distance);
+  double length([Ellipsoid ellipsoid = Ellipsoid.wgs84]) =>
+      sections(ellipsoid).fold(0, (sum, section) => sum + section.distance);
 
   /// Die Linie für die Karte, mit den nötigen Zwischenpunkten.
-  List<Coordinate> path() => [
+  List<Coordinate> path([Ellipsoid ellipsoid = Ellipsoid.wgs84]) => [
     if (points.isNotEmpty) points.first.coordinate,
     for (var i = 1; i < points.length; i++)
       ...course
-          .line(points[i - 1].coordinate, points[i].coordinate, Ellipsoid.wgs84)
+          .line(points[i - 1].coordinate, points[i].coordinate, ellipsoid)
           .path
           .skip(1),
   ];
@@ -246,10 +248,14 @@ Coordinate _middle(List<Coordinate> list) {
 }
 
 /// Umkreis als geschlossene Linie, ein Punkt je Grad.
-List<Coordinate> circlePath(Coordinate center, double radius) {
+List<Coordinate> circlePath(
+  Coordinate center,
+  double radius, [
+  Ellipsoid ellipsoid = Ellipsoid.wgs84,
+]) {
   final path = [
     for (var bearing = 0; bearing < 360; bearing++)
-      projectionVincenty(center, bearing.toDouble(), radius, Ellipsoid.wgs84),
+      projectionVincenty(center, bearing.toDouble(), radius, ellipsoid),
   ];
   return [...path, path.first];
 }

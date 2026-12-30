@@ -90,7 +90,7 @@ void main() {
         DrawnPoint(const Coordinate(50, 90)),
       ], course: course);
       final short = line(Course.geodetic), long = line(Course.rhumbline);
-      expect(short.length, lessThan(long.length));
+      expect(short.length(), lessThan(long.length()));
       expect(long.sections().single.bearingAToB, closeTo(90, 1e-9));
       final path = short.path();
       expect(path.first, const Coordinate(50, 0));
