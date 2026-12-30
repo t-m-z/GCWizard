@@ -377,6 +377,10 @@ final class FieldSpec {
   /// nicht und das Tool rechnet mit [defaultValue]. `null` = immer.
   final ShowWhen? when;
 
+  /// ID eines späteren Feldes derselben Art, mit dem ein Knopf den Wert
+  /// tauscht. `null` = kein Knopf.
+  final String? swapWith;
+
   const FieldSpec(
     this.id,
     this.labelKey,
@@ -384,6 +388,7 @@ final class FieldSpec {
     this.defaultValue,
     this.mode,
     this.when,
+    this.swapWith,
   });
 
   /// Gehört das Feld zur Richtung [current]?

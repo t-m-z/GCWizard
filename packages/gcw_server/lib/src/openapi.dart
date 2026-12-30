@@ -279,5 +279,10 @@ Map<String, Object?> _output(String type, Map<String, Object?> value) => {
       'enum': [type],
     },
     'value': value,
+    if (type == 'text')
+      'notice': {
+        'type': 'string',
+        'description': 'Hinweis zum Ergebnis als Textschlüssel',
+      },
   },
 };

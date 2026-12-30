@@ -35,13 +35,21 @@ final class OneTimePadTool extends CodecTool<OneTimePadModel> {
   static Result<ToolOutput> _run(
     OneTimePadModel model, {
     required bool decrypt,
-  }) => vigenereText(
-    toUpperCaseWithSZ(model.input),
-    model.key,
-    variant: VigenereVariant.once,
-    firstValue: model.firstValue,
-    decrypt: decrypt,
-  ).map(TextOutput.new);
+  }) =>
+      vigenereText(
+        toUpperCaseWithSZ(model.input),
+        model.key,
+        variant: VigenereVariant.once,
+        firstValue: model.firstValue,
+        decrypt: decrypt,
+      ).map(
+        (text) => TextOutput(
+          text,
+          noticeKey: vigenereKeyTooShort(model.input, model.key)
+              ? 'crypto.key_too_short'
+              : null,
+        ),
+      );
 }
 
 ToolEntry createEntry() => const ToolEntry(OneTimePadTool());

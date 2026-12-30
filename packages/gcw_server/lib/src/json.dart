@@ -65,6 +65,8 @@ Map<String, Object?> outputJson(ToolOutput output) => {
   },
   if (output is CustomOutput) ...{'kind': output.kind, 'data': output.data},
   if (_showsDisplay(output)) 'display': output.display,
+  // Hinweis als Textschlüssel, der Client übersetzt.
+  if (output is TextOutput) 'notice': ?output.noticeKey,
 };
 
 /// Formen wie im Kern. `tone` sagt nur, ob eine Form leuchtet; `color` (ARGB)

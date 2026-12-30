@@ -98,7 +98,23 @@ final class FieldRenderContext {
 /// Warum ein `switch` und keine `Map<Type, …>`? `FieldKind` ist `sealed`. Der
 /// Compiler kennt alle Varianten und **bricht den Build**, wenn eine neue
 /// Feldart hier fehlt. Eine Map würde erst zur Laufzeit scheitern.
-Widget buildField(FieldRenderContext c) => switch (c.field.kind) {
+Widget buildField(FieldRenderContext c) => c.field.swapWith == null
+    ? _buildField(c)
+    : Row(
+        children: [
+          Expanded(child: _buildField(c)),
+          IconButton(
+            key: ValueKey('swap:${c.field.id}'),
+            tooltip: c.text('field.swap'),
+            icon: const Icon(Icons.swap_vert),
+            onPressed: c.form.canSwap(c.field)
+                ? () => c.form.swap(c.field)
+                : null,
+          ),
+        ],
+      );
+
+Widget _buildField(FieldRenderContext c) => switch (c.field.kind) {
   TextFieldKind(:final multiline) => _withKeyPad(
     c,
     _textInput(c, singleLine: !multiline),

@@ -234,6 +234,13 @@ void main() {
     expect(response['httpStatus'], 404);
   });
 
+  test('Hinweis steht neben dem Text', () {
+    expect(
+      outputJson(const TextOutput('A', noticeKey: 'crypto.key_too_short')),
+      {'type': 'text', 'value': 'A', 'notice': 'crypto.key_too_short'},
+    );
+  });
+
   // OUT-008: `value` ist der exakte Kopierwert, `display` nur bei Abweichung.
   test('Zahl: value exakt, display nur wenn gerundet', () async {
     final rounded = await _call('POST', '/tools/unit_converter', {

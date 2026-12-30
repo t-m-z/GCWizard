@@ -30,8 +30,7 @@ final class TapirTool extends CodecTool<TapirModel> {
       _run(model, decrypt: true);
 
   static Result<ToolOutput> _run(TapirModel model, {required bool decrypt}) {
-    final convert = decrypt ? ddrDecrypt : ddrEncrypt;
-    return Ok(TextOutput(convert(model.input, tapirCode, model.key)));
+    return Ok(ddrOutput(model.input, tapirCode, model.key, decrypt: decrypt));
   }
 }
 

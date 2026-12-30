@@ -6,6 +6,7 @@ library;
 
 import 'dart:math';
 
+import '../../src/output.dart';
 import '../text/text.dart';
 
 /// Eine Codetafel.
@@ -195,6 +196,26 @@ String ddrEncrypt(String input, DdrCode code, String key) =>
 /// Kehrt [ddrEncrypt] um.
 String ddrDecrypt(String input, DdrCode code, String key) =>
     ddrDecode(_addKey(input.replaceAll(RegExp('[^0-9]'), ''), key, -1), code);
+
+/// Ergebnis von [ddrEncrypt] oder [ddrDecrypt], mit Hinweis, wenn der Schlüssel
+/// nicht für den ganzen Text reicht. Ein leerer zählt nicht als zu kurz.
+TextOutput ddrOutput(
+  String input,
+  DdrCode code,
+  String key, {
+  required bool decrypt,
+}) {
+  final text = (decrypt ? ddrDecrypt : ddrEncrypt)(input, code, key);
+  final pad = _digitCount(key);
+  return TextOutput(
+    text,
+    noticeKey: pad > 0 && _digitCount(decrypt ? input : text) > pad
+        ? 'crypto.key_too_short'
+        : null,
+  );
+}
+
+int _digitCount(String text) => RegExp('[0-9]').allMatches(text).length;
 
 String _addKey(String digits, String key, int sign) {
   final pad = key.replaceAll(RegExp('[^0-9]'), '');

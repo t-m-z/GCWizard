@@ -239,6 +239,10 @@ class _GcwResultViewState extends State<GcwResultView> {
           label: label ?? tr(locale, 'result'),
           text: output.display,
           copy: output.copy,
+          footer: switch (output) {
+            TextOutput(:final noticeKey?) => _Notice(tr(locale, noticeKey)),
+            _ => null,
+          },
         ),
       ],
     };
@@ -313,4 +317,21 @@ class _GcwResultViewState extends State<GcwResultView> {
       ),
     );
   }
+}
+
+/// Hinweis zum Ergebnis, zum Beispiel ein zu kurzer Schlüssel.
+class _Notice extends StatelessWidget {
+  const _Notice(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Icon(Icons.info_outline),
+      const SizedBox(width: GcwMetrics.space8),
+      Expanded(child: Text(text)),
+    ],
+  );
 }
