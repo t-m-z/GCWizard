@@ -1,0 +1,13 @@
+{
+  "talking_board.columns": "Letters above (13)",
+  "talking_board.rows": "Letters on the left (13)",
+  "talking_board.table": "Authentication table (65)",
+  "talking_board.file": "Saved talking board",
+  "talking_board.numeral": "Numeral code",
+  "talking_board.auth": "Authentication table",
+  "talking_board.saved": "Save the talking board",
+  "error_talking_board_edge": "Exactly 13 letters from A to Z are needed, there are {count} characters.",
+  "error_talking_board_twice": "The letter {letter} occurs twice. Above and on the left, each letter of the alphabet stands once.",
+  "error_talking_board_table": "The authentication table needs 65 numbers from 0 to 99, there are {count}.",
+  "error_talking_board_file": "This file does not contain a talking board."
+}

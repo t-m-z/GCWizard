@@ -360,13 +360,21 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Eigene Bilder sind freiwillig, und nach dem Text folgt eine Pause (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Dreiecksgeometrie:** Drei beliebige Angaben aus Seiten und Winkeln genügen, statt sechs fester Arten. Ergeben sie
   zwei Dreiecke, zeigt das Tool beide. X14, X17, X18 und X22 sind berichtigt und wie alle Punkte über ihre geometrische
-  Bedeutung geprüft (Vorschlag von Claude, gilt mit dem Merge).
+  Bedeutung geprüft (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Tafeln der Elemente:** Ein Tipp auf ein Element zeigt seine Daten auf derselben Seite statt in einem zweiten Tool
-  (Vorschlag von Claude, gilt mit dem Merge).
+  (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Länderflaggen:** Das Tool zeigte dieselben Bilder wie die Symboltabelle „Flaggen (Länder)“. Seine alten IDs führen
-  jetzt dorthin (Vorschlag von Claude, gilt mit dem Merge).
+  jetzt dorthin (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Logikrätsel-Helfer:** Höchstens 10 Kategorien und 15 Elemente statt 26 und 99, damit das Raster lesbar bleibt.
-  Dateien der alten App lassen sich laden, und neue passen auch dort (Vorschlag von Claude, gilt mit dem Merge).
+  Dateien der alten App lassen sich laden, und neue passen auch dort (Vorschlag von Claude,
+  von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Sprechtafel der Bundeswehr:** Bleiben beim Erstellen oder Verschlüsseln die Buchstaben am Rand leer, entsteht aus der
+  Startzahl eine zufällige Tafel; sie lässt sich speichern und in beiden Tools laden. Beim Prüfen gelten beide Ziffern wie
+  in der alten App auch vertauscht (Vorschlag von Claude, gilt mit dem Merge).
+- **Gitter:** Höchstens 60 mal 60 statt 100 mal 100 Kästchen, damit man sie antippen kann. Beim Schachbrett steht die
+  Reihe 1 unten (Vorschlag von Claude, gilt mit dem Merge).
+- **MIDI-Verschlüsselung:** Das mittlere C steht im Notenblatt auf der Hilfslinie zwischen den Systemen; in der alten App
+  standen alle Noten eine Oktave höher (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 
