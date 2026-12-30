@@ -16,15 +16,17 @@ import '../l10n.dart';
 import '../tokens.dart';
 import 'gcw_text_input.dart';
 
-/// Was der Editor hervorhebt. Alle Wörter stehen in Kleinbuchstaben.
+/// Was der Editor hervorhebt. Alle Wörter stehen in Kleinbuchstaben. Mit
+/// `escapes` gehört in Texten das Zeichen nach `\` dazu, auch ein `"`.
 final class GcwCodeLanguage {
   GcwCodeLanguage({
     required this.keywords,
     required this.names,
     required String comment,
+    bool escapes = false,
   }) : _pattern = RegExp(
          '(?<comment>$comment)'
-         r'|(?<text>"[^"\n]*"?)'
+         '${escapes ? r'|(?<text>"(?:[^"\\\n]|\\.)*"?)' : r'|(?<text>"[^"\n]*"?)'}'
          r'|(?<word>[A-Za-z_][A-Za-z_0-9]*)'
          r'|(?<number>\d+(?:\.\d+)?)',
          caseSensitive: false,
@@ -386,5 +388,68 @@ class _LineNumbers extends CustomPainter {
       if (a[i] != b[i]) return false;
     }
     return true;
+  }
+}
+
+/// Quelltext nur zum Lesen, auch mit vielen tausend Zeilen: Es entstehen nur
+/// die sichtbaren. Füllt seinen Platz und rollt selbst.
+class GcwCodeView extends StatelessWidget {
+  const GcwCodeView({
+    super.key,
+    required this.lines,
+    required this.lineCount,
+    required this.language,
+  });
+
+  /// Zeilen mit ihrer Nummer, die bei 1 beginnt.
+  final List<(int, String)> lines;
+
+  /// Zeilen des ganzen Texts, für die Breite der Nummern.
+  final int lineCount;
+  final GcwCodeLanguage language;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final style = monoStyle(context);
+    final numberStyle = style.copyWith(color: colors.onSurfaceVariant);
+    final numberWidth = (TextPainter(
+      text: TextSpan(text: '0' * '$lineCount'.length, style: numberStyle),
+      textDirection: TextDirection.ltr,
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout()).width.ceilToDouble();
+    return SelectionArea(
+      child: ListView.builder(
+        padding: const EdgeInsets.all(GcwMetrics.space8),
+        itemCount: lines.length,
+        itemBuilder: (context, i) {
+          final (number, text) = lines[i];
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SelectionContainer.disabled(
+                child: ExcludeSemantics(
+                  child: SizedBox(
+                    width: numberWidth,
+                    child: Text(
+                      '$number',
+                      textAlign: TextAlign.end,
+                      style: numberStyle,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: GcwMetrics.space12),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(children: language._spans(text, colors)),
+                  style: style,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
   }
 }

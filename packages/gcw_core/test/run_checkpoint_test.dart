@@ -131,6 +131,8 @@ void main() {
           .where((e) => e.id != 'substitutionbreaker')
           // Ein halb getipptes Skript soll nicht laufen.
           .where((e) => e.id != 'gcwizard_script')
+          // Eine große Cartridge braucht Sekunden.
+          .where((e) => e.id != 'wherigo')
           .map((e) => e.definition.runMode),
       everyElement(RunMode.auto),
     );

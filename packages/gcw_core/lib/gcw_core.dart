@@ -48,12 +48,15 @@ export 'src/symbols.dart';
 export 'src/units.dart';
 
 // Fachlogik, die eine eigene View braucht (Farbwähler in `colors`, Skript in
-// `gcwizard_script`, Karte in `coords_openmap`)
+// `gcwizard_script`, Karte in `coords_openmap`, Cartridge in `wherigo`)
 export 'domain/colors/color_spaces.dart'
     show RgbRounding, colorSpaceById, readColor, readColorNumbers;
 export 'domain/colors/colors.dart' show RgbColor;
 export 'domain/gcwizard_script/words.dart';
 export 'domain/map_drawing/drawing_import.dart';
+export 'domain/wherigo/cartridge.dart';
+export 'domain/wherigo/cartridge_map.dart';
+export 'domain/wherigo/cartridge_media.dart';
 
 // Generierte Listen (ADR-0040: nicht eingecheckt, vom Setup erzeugt) und ihre
 // Verdrahtung. `toolEntries` (alle Tools) steht bewusst in `all_tools.dart`.
