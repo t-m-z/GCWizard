@@ -226,6 +226,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     clipboard: widget.services.clipboard,
     state: _session.controller.state,
     location: widget.services.location,
+    filePicker: widget.services.filePicker,
     symbolTables: SymbolTableLibrary(
       tools: widget.services.tools,
       loadTool: widget.services.loadTool,

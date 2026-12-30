@@ -9,13 +9,14 @@ import '../coords/coords_averaging/view.dart' deferred as v0;
 import '../jobs/slow_counter/view.dart' deferred as v1;
 import '../math/divide/view.dart' deferred as v2;
 import '../science/colors/view.dart' deferred as v3;
-import '../symbols/symboltablesexamples/view.dart' deferred as v4;
-import '../symbol_tables/color_honey/painter.dart' deferred as p5;
-import '../symbol_tables/color_tokki/painter.dart' deferred as p6;
-import '../symbol_tables/puzzle/painter.dart' deferred as p7;
-import '../symbol_tables/stippelcode/painter.dart' deferred as p8;
-import '../symbol_tables/tenctonese_cursive/painter.dart' deferred as p9;
-import '../symbols/flag_lookup/painter.dart' deferred as p10;
+import '../symbols/symbol_replacer/view.dart' deferred as v4;
+import '../symbols/symboltablesexamples/view.dart' deferred as v5;
+import '../symbol_tables/color_honey/painter.dart' deferred as p6;
+import '../symbol_tables/color_tokki/painter.dart' deferred as p7;
+import '../symbol_tables/puzzle/painter.dart' deferred as p8;
+import '../symbol_tables/stippelcode/painter.dart' deferred as p9;
+import '../symbol_tables/tenctonese_cursive/painter.dart' deferred as p10;
+import '../symbols/flag_lookup/painter.dart' deferred as p11;
 
 /// Tool-IDs mit eigener View.
 const Set<String> customViewIds = {
@@ -23,6 +24,7 @@ const Set<String> customViewIds = {
   'slow_counter',
   'divide',
   'colors',
+  'symbol_replacer',
   'symboltablesexamples',
 };
 
@@ -41,9 +43,12 @@ Future<ToolViewBuilder> loadCustomViewModule(String id) async {
     case 'colors':
       await v3.loadLibrary();
       return v3.createView();
-    case 'symboltablesexamples':
+    case 'symbol_replacer':
       await v4.loadLibrary();
       return v4.createView();
+    case 'symboltablesexamples':
+      await v5.loadLibrary();
+      return v5.createView();
   }
   throw ArgumentError.value(id, 'id', 'keine View');
 }
@@ -62,23 +67,23 @@ const Set<String> symbolPainterIds = {
 Future<SymbolPainterBuilder> loadSymbolPainterModule(String id) async {
   switch (id) {
     case 'symboltables_color_honey':
-      await p5.loadLibrary();
-      return p5.createPainter();
-    case 'symboltables_color_tokki':
       await p6.loadLibrary();
       return p6.createPainter();
-    case 'symboltables_puzzle':
+    case 'symboltables_color_tokki':
       await p7.loadLibrary();
       return p7.createPainter();
-    case 'symboltables_stippelcode':
+    case 'symboltables_puzzle':
       await p8.loadLibrary();
       return p8.createPainter();
-    case 'symboltables_tenctonese_cursive':
+    case 'symboltables_stippelcode':
       await p9.loadLibrary();
       return p9.createPainter();
-    case 'flag_lookup':
+    case 'symboltables_tenctonese_cursive':
       await p10.loadLibrary();
       return p10.createPainter();
+    case 'flag_lookup':
+      await p11.loadLibrary();
+      return p11.createPainter();
   }
   throw ArgumentError.value(id, 'id', 'kein Maler');
 }

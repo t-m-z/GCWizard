@@ -112,6 +112,8 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 4. `licenses.dart` mit `symbolTableLicenses`: die Quellen der Bilder. Nur weglassen, wenn es keine fremde Quelle gibt.
 5. `dart run tool/gen.dart` in `gcw_core`. Die Tabelle ist jetzt ein Tool.
 6. In `gcw_core/test/symbol_tables_expected.json` Anzahl, erstes und letztes Symbol eintragen; der Test vergleicht sie.
+7. Nach jeder Änderung an Bildern oder `config.file`: `dart run tool/symbol_prints.dart` in `gcw_core`. Damit findet „Symbole im
+   Bild ersetzen“ die Tabelle; `symbol_prints_test.dart` wird rot, wenn der Schritt fehlt.
 
 ## Entscheidungen zu Tools
 
@@ -381,9 +383,15 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Schwelle und Punktlänge; Glättung, Mindestlänge und Toleranz entfallen (Vorschlag von Claude, von
   Thomas (TMZ) am 30.12.2026 gemergt). MP3, OGG, FLAC und M4A entpackt das Gerät vor dem Lauf, bis zehn Minuten Länge; der
   Server liest nur WAV. Abtastrate und Bitrate stehen dann nicht im Ergebnis, weil sie vom Gerät kämen (Vorschlag von
-  Claude, gilt mit dem Merge).
+  Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Suche mit Beispieltext:** Ohne Auswahl zeigt das Tool alle Symboltabellen, immer zwanzig auf einmal. Darum entfällt die
   Rückfrage bei mehr als 50 Tabellen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Symbole im Bild ersetzen:** Das Tool vergleicht 16 Helligkeitsstufen je Kästchen und das Seitenverhältnis statt nur
+  hell und dunkel, und in einer Symboltabelle jedes Zeichen für sich. In 62 Testbildern las die alte App 308 von 744
+  Zeichen richtig, die neue 515, in keinem Bild weniger. Die Symboltabelle sucht es von selbst und nennt die fünf besten.
+  Der Kontrast gilt nur noch für das Bild. Die Symbolgröße mit Plus und Minus heißt jetzt „Lücke“ in Prozent der
+  Zeichenbreite. Zeilen des Bildes bleiben Zeilen, ein unbekanntes Zeichen ist ein `?` (Vorschlag von Claude, gilt mit dem
+  Merge).
 
 Noch zu prüfen:
 

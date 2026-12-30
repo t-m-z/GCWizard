@@ -34,7 +34,8 @@ flutter:
     - lib/domain/check_digits/assets/
     - lib/domain/irrational_numbers/assets/
     - lib/domain/number_sequences/assets/
-    - lib/tools/crypto/substitutionbreaker/assets/
+    - lib/domain/substitution/assets/
+    - lib/domain/symbol_recognition/assets/
     - lib/tools/science/iataicao/assets/
     - lib/tools/science/iau_single_constellation/assets/
     - lib/tools/science/uic_wagoncode_vkm/assets/

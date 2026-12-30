@@ -64,7 +64,7 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
-    'gcw_core/lib/tools/crypto/substitutionbreaker/quadgrams.dart',
+    'gcw_core/lib/domain/substitution/quadgrams.dart',
     '2026-12-29',
     'package:archive entpackt die Häufigkeitstabellen: 0,3 statt 1,2 MB je '
         'Sprache (DEP-008; Paket vom Maintainer freigegeben)',

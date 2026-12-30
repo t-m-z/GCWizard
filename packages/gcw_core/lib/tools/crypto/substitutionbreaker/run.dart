@@ -8,10 +8,10 @@ import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'breaker.dart';
+import '../../../domain/substitution/breaker.dart';
 import 'definition.dart';
 import 'model.dart';
-import 'quadgrams.dart';
+import '../../../domain/substitution/quadgrams.dart';
 
 final class SubstitutionBreakerTool extends CalcTool<SubstitutionBreakerModel> {
   const SubstitutionBreakerTool();
