@@ -14,6 +14,7 @@ import 'recent_searches.dart';
 import 'retention_settings.dart';
 import 'services.dart';
 import 'start_settings.dart';
+import 'tool_sort.dart';
 
 class FrameData extends ChangeNotifier {
   FrameData(this._services) {
@@ -70,6 +71,9 @@ class FrameData extends ChangeNotifier {
   String ellipsoid = Ellipsoid.wgs84.name;
   RetentionSettings retention = const RetentionSettings();
   StartSettings start = const StartSettings();
+
+  /// Voreinstellung für Werkzeuglisten und Favoriten (ui:ST-87).
+  ToolSort toolSort = ToolSort.alphabetical;
   bool _disposed = false;
 
   /// Liest alles neu, auch nach dem Laden einer Sicherung.
@@ -88,6 +92,7 @@ class FrameData extends ChangeNotifier {
       _services.usage.load().then((v) => _update(() => usageCounts = v)),
       StartSettings.load(_services.storage)
           .then((v) => _update(() => start = v)),
+      ToolSort.load(_services.storage).then((v) => _update(() => toolSort = v)),
       _searches.load().then((v) => _update(() => searches = v)),
       _services.storage.readString(_coordinateKey).then((stored) {
         // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
@@ -167,6 +172,11 @@ class FrameData extends ChangeNotifier {
 
   Future<void> setStart(StartSettings value) async {
     _update(() => start = value);
+    await value.save(_services.storage);
+  }
+
+  Future<void> setToolSort(ToolSort value) async {
+    _update(() => toolSort = value);
     await value.save(_services.storage);
   }
 

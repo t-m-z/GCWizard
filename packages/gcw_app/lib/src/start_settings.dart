@@ -27,7 +27,7 @@ final class StartSettings {
   static const _historyKey = 'v1/settings/history.enabled';
 
   /// Unter `v1/meta/`: Das letzte Ziel gehört nicht in eine Sicherung.
-  static const _lastKey = 'v1/meta/last_page';
+  static const lastKey = 'v1/meta/last_page';
 
   StartSettings copyWith({
     StartAt? page,
@@ -57,7 +57,7 @@ final class StartSettings {
   /// Adresse, mit der die App beginnt; `null` = Startseite.
   Future<String?> location(KeyValueStore store) async {
     final name = page == StartAt.last
-        ? await store.readString(_lastKey)
+        ? await store.readString(lastKey)
         : page.name;
     return _lastPages.contains(name) ? '/$name' : null;
   }
@@ -65,6 +65,6 @@ final class StartSettings {
   /// Merkt sich das besuchte Ziel [name].
   static Future<void> visited(KeyValueStore store, String name) =>
       _lastPages.contains(name)
-      ? store.writeString(_lastKey, name)
-      : store.remove(_lastKey);
+      ? store.writeString(lastKey, name)
+      : store.remove(lastKey);
 }

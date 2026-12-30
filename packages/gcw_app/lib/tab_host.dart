@@ -48,6 +48,7 @@ import 'src/tabs_controller.dart';
 import 'src/tabs_sheet.dart';
 import 'src/tool_list_page.dart';
 import 'src/tool_page.dart';
+import 'src/tool_sort.dart';
 import 'src/tool_tile.dart';
 
 /// Die Ziele des Rahmens, in dieser Reihenfolge (APP-1). `tabs` und `menu`
@@ -108,8 +109,9 @@ class _TabHostState extends State<TabHost> {
     }
   }
 
-  /// Sortierung, mit der „Alle Tools“ öffnet (ui:APP-86).
-  ToolSort _allSort = ToolSort.alphabetical;
+  /// Sortierung, mit der „Alle Tools“ öffnet (ui:APP-86); `null` =
+  /// Einstellung.
+  ToolSort? _allSort;
 
   /// Suchtext der Suchansicht. Er bleibt, solange man aus ihr ein Tool öffnet,
   /// und wird beim Wechsel zu einem Ziel verworfen (ui:APP-10).
@@ -538,7 +540,7 @@ class _TabHostState extends State<TabHost> {
       ? MainCategory.byId(Uri.parse(_root).pathSegments.last)
       : null;
 
-  void _goAll(ToolSort sort) {
+  void _goAll([ToolSort? sort]) {
     _allSort = sort;
     _goRoot(AppLocations.allTools);
   }
@@ -566,9 +568,9 @@ class _TabHostState extends State<TabHost> {
       lastUsed: _data.lastUsedByTool,
       usageCounts: _data.usageCountsByTool,
       infoOf: _infoOf,
-      sort: category == null && group == null
-          ? _allSort
-          : ToolSort.alphabetical,
+      sort:
+          (category == null && group == null ? _allSort : null) ??
+          _data.toolSort,
       fixedOrder: group != null,
     );
   }
@@ -588,7 +590,7 @@ class _TabHostState extends State<TabHost> {
       onOpen: _open,
       home: _services.profile.home,
       onAllTools: ({required recentFirst}) =>
-          _goAll(recentFirst ? ToolSort.recent : ToolSort.alphabetical),
+          _goAll(recentFirst ? ToolSort.recent : null),
       onSearch: () => _goRoot(AppLocations.search),
       onTools: () => _go(AppDestination.tools),
       onCategory: _goCategory,
@@ -597,6 +599,7 @@ class _TabHostState extends State<TabHost> {
       infoOf: _infoOf,
       lastUsed: _data.lastUsed,
       usageCounts: _data.usageCounts,
+      sort: _data.toolSort,
       favoriteIds: _services.favorites.ids,
     ),
     AppLocations.search => SearchPage(
@@ -612,13 +615,17 @@ class _TabHostState extends State<TabHost> {
     ),
     AppLocations.tools => ToolsPage(
       tools: _services.tools,
-      onAll: () => _goAll(ToolSort.alphabetical),
+      onAll: _goAll,
+      sort: _data.toolSort,
       onCategory: _goCategory,
       onOpen: _open,
     ),
     AppLocations.favorites => FavoritesPage(
       tools: _services.tools,
       favoriteIds: _services.favorites.ids,
+      sort: _data.toolSort,
+      usageCounts: _data.usageCounts,
+      lastUsed: _data.lastUsed,
       onOpen: _open,
       infoOf: _infoOf,
     ),

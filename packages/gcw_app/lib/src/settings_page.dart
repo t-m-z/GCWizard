@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
 import 'start_settings.dart';
+import 'tool_sort.dart';
 import 'tokens.dart';
 import 'ui_kit/gcw_dialogs.dart';
 
@@ -228,6 +229,30 @@ class SettingsPage extends StatelessWidget {
                   ],
                   onChanged: (page) =>
                       data.setStart(data.start.copyWith(page: page)),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.sort),
+                title: Text(tr(locale, 'settings.tool_sort')),
+                subtitle: Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<ToolSort>(
+                    key: const ValueKey('settings.tool_sort'),
+                    showSelectedIcon: false,
+                    segments: [
+                      for (final sort in ToolSort.values)
+                        ButtonSegment(
+                          value: sort,
+                          label: Text(tr(locale, sort.labelKey)),
+                        ),
+                    ],
+                    selected: {data.toolSort},
+                    onSelectionChanged: (values) =>
+                        data.setToolSort(values.first),
+                  ),
                 ),
               ),
             ),
