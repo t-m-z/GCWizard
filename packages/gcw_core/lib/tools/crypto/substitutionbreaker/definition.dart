@@ -16,6 +16,7 @@ const substitutionBreakerDefinition = ToolDefinition(
   ],
   titleKey: 'tool.substitutionbreaker',
   category: 'crypto',
+  opensTools: ['substitution'],
   runMode: RunMode.manual,
   body: FormBody([
     FieldSpec(

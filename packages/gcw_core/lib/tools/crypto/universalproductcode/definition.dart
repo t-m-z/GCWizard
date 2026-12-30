@@ -9,6 +9,7 @@ const universalProductCodeDefinition = ToolDefinition(
   aliases: [ToolAlias('UniversalProductCode_universalproductcode')],
   titleKey: 'tool.universalproductcode',
   category: 'crypto',
+  opensTools: ['binary2image'],
   codec: true,
   body: FormBody([
     FieldSpec(
