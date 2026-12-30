@@ -1,7 +1,7 @@
 /// Römische Zahlen mit und ohne Subtraktionsregel: das Tool.
 library;
 
-import '../../../domain/substitution/substitution.dart';
+import '../../../domain/roman_numbers/roman_numbers.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
@@ -39,7 +39,8 @@ final class RomanNumbersTool extends CodecTool<RomanNumbersModel> {
         final numeral = word.toUpperCase().replaceAll(RegExp('[^MDCLXVI]'), '');
         if (numeral.isEmpty) continue;
         result.forEach(
-          (subtract, list) => list.add('${_read(numeral, subtract)}'),
+          (subtract, list) =>
+              list.add('${readRoman(numeral, subtract: subtract)}'),
         );
       } else {
         final number = RegExp(r'^[0-9]+$').hasMatch(word)
@@ -53,7 +54,9 @@ final class RomanNumbersTool extends CodecTool<RomanNumbersModel> {
             ),
           );
         }
-        result.forEach((subtract, list) => list.add(_write(number, subtract)));
+        result.forEach(
+          (subtract, list) => list.add(writeRoman(number, subtract: subtract)),
+        );
       }
     }
     return Ok(
@@ -71,38 +74,6 @@ final class RomanNumbersTool extends CodecTool<RomanNumbersModel> {
   }
 
   static const _max = 100000;
-
-  static const _values = {
-    'M': 1000, 'D': 500, 'C': 100, 'L': 50, 'X': 10, 'V': 5, 'I': 1, //
-  };
-
-  /// Kurze Schreibweise → Schreibweise nur mit Addition.
-  static const _short = {
-    'CM': 'DCCCC',
-    'CD': 'CCCC',
-    'XC': 'LXXXX',
-    'XL': 'XXXX',
-    'IX': 'VIIII',
-    'IV': 'IIII',
-  };
-
-  static String _write(int number, bool subtract) {
-    final text = StringBuffer();
-    for (final MapEntry(:key, :value) in _values.entries) {
-      text.write(key * (number ~/ value));
-      number %= value;
-    }
-    return subtract
-        ? substitution('$text', {
-            for (final MapEntry(:key, :value) in _short.entries) value: key,
-          })
-        : '$text';
-  }
-
-  static int _read(String numeral, bool subtract) =>
-      (subtract ? substitution(numeral, _short) : numeral)
-          .split('')
-          .fold(0, (sum, digit) => sum + _values[digit]!);
 }
 
 ToolEntry createEntry() => const ToolEntry(RomanNumbersTool());

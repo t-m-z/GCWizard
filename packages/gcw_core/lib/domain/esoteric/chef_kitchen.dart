@@ -1,9 +1,9 @@
 /// Chef-Rezepte ausführen.
 library;
 
-import '../../../domain/esoteric/program.dart';
-import '../../../domain/randomizer/seeded_random.dart';
-import 'recipe.dart';
+import 'program.dart';
+import '../randomizer/seeded_random.dart';
+import 'chef_recipe.dart';
 
 /// Ein Wert in einer Schüssel oder Form. Flüssiges wird als Zeichen
 /// ausgegeben, Festes als Zahl.

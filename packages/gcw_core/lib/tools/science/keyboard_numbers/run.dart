@@ -1,7 +1,7 @@
 /// Ziffern und Sonderzeichen auf denselben Tasten: das Tool.
 library;
 
-import 'logic/number_rows.dart';
+import '../../../domain/keyboards/number_rows.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';

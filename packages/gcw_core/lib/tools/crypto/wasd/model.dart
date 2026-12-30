@@ -1,24 +1,8 @@
 /// Ziffern mit Steuertasten zeichnen: geprüfte Eingabe.
 library;
 
+import '../../../domain/stroke_codes/wasd.dart';
 import '../../../src/result.dart';
-
-/// Vier oder acht Tasten: oben, links, unten, rechts, dann schräg nach links
-/// oben, rechts oben, links unten und rechts unten.
-const wasdKeySets = {
-  'cursors': '↑←↓→↖↗↙↘',
-  'nwse': 'NWSE',
-  'nwso': 'NWSO',
-  'arrows': '^<v>',
-  'wasd': 'WASDQEYX',
-  'uldr': 'ULDR',
-  'olur': 'OLUR',
-  'esdf': 'ESDFWRXC',
-  'wqse': 'WQSE',
-  'ijmk': 'IJMK',
-  'vlzr': 'VLZR',
-  'numeric': '84267913',
-};
 
 typedef WasdModel = ({String input, String keySet, String ownKeys, int? seed});
 

@@ -1,9 +1,7 @@
 /// ASCII und Unicode: Zeichen als Zahlen: das Tool.
 library;
 
-import 'dart:convert';
-import 'dart:math';
-
+import '../../../domain/text/character_codes.dart';
 import '../../../domain/crosstotals/output.dart';
 import '../../../src/fields.dart';
 import '../../../src/output.dart';
@@ -42,8 +40,12 @@ final class AsciiValuesTool extends CodecTool<AsciiValuesModel> {
     final List<int> values;
     final ToolOutput output;
     if (decrypt) {
-      values = _parse(model);
-      text = _decode(values);
+      values = characterCodes(
+        model.input,
+        base: model.base,
+        digits: model.digits,
+      );
+      text = textOfCharacterCodes(values);
       output = TextOutput(text);
     } else {
       text = model.input;
@@ -67,45 +69,6 @@ final class AsciiValuesTool extends CodecTool<AsciiValuesModel> {
         ], CrosstotalKind.letters),
       ]),
     );
-  }
-
-  /// Zahlen aus der Eingabe, bei fester Länge ohne Rücksicht auf Trennzeichen.
-  /// Zu große Zahlen fallen weg.
-  static List<int> _parse(AsciiValuesModel model) {
-    final digit = switch (model.base) {
-      2 => '[01]',
-      16 => '[0-9A-Fa-f]',
-      _ => '[0-9]',
-    };
-    final groups = [
-      for (final match in RegExp('$digit+').allMatches(model.input)) match[0]!,
-    ];
-    final size = model.digits;
-    final all = groups.join();
-    return [
-      for (final group
-          in size == 0
-              ? groups
-              : [
-                  for (var i = 0; i < all.length; i += size)
-                    all.substring(i, min(i + size, all.length)),
-                ])
-        if (int.tryParse(group, radix: model.base) case final value?
-            when value <= 0x10FFFF)
-          value,
-    ];
-  }
-
-  /// Bytes, die UTF-8 ergeben, sonst Zeichennummern.
-  static String _decode(List<int> values) {
-    if (values.every((value) => value <= 0xFF)) {
-      try {
-        return utf8.decode(values);
-      } on FormatException {
-        // Dann sind es Zeichennummern wie 228 für ä.
-      }
-    }
-    return String.fromCharCodes(values);
   }
 }
 

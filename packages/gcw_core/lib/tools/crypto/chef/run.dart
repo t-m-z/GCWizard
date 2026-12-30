@@ -10,9 +10,9 @@ import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
 import 'generator.dart';
-import 'kitchen.dart';
+import '../../../domain/esoteric/chef_kitchen.dart';
 import 'model.dart';
-import 'recipe.dart';
+import '../../../domain/esoteric/chef_recipe.dart';
 
 final class ChefTool extends CodecTool<ChefModel> {
   const ChefTool();

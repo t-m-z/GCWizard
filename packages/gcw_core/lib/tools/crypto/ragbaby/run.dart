@@ -6,7 +6,7 @@ import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
-import 'cipher.dart';
+import '../../../domain/rotation/ragbaby.dart';
 import 'definition.dart';
 import 'model.dart';
 

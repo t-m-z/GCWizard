@@ -2,7 +2,7 @@
 /// 2. Jedes weitere Wort beginnt um eins höher.
 library;
 
-import '../../../domain/rotation/rotation.dart';
+import 'rotation.dart';
 
 const _alphabets = {
   '24': 'ABCDEFGHIKLMNOPQRSTUVWYZ',

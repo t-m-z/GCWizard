@@ -2,7 +2,7 @@
 // Tabellen von X.Org (xkeyboard-config).
 import 'package:gcw_core/domain/keyboards/layouts.dart';
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/science/keyboard_numbers/logic/number_rows.dart';
+import 'package:gcw_core/domain/keyboards/number_rows.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';

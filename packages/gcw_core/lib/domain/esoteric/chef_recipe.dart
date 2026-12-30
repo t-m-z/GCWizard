@@ -5,7 +5,7 @@
 /// kryptografie.de. Leerzeilen zwischen den Abschnitten dürfen fehlen.
 library;
 
-import '../../../domain/text/text.dart';
+import '../text/text.dart';
 
 enum ChefAction {
   take,

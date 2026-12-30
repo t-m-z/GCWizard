@@ -1,5 +1,5 @@
 import 'package:gcw_core/gcw_core.dart';
-import 'package:gcw_core/tools/crypto/wasd/logic/wasd.dart';
+import 'package:gcw_core/domain/stroke_codes/wasd.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
