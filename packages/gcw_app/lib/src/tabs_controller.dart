@@ -12,6 +12,7 @@ import 'package:gcw_core/gcw_core.dart';
 
 import 'run_session.dart';
 import 'services.dart';
+import 'start_settings.dart';
 import 'views/custom_views.dart';
 
 /// Eine Ebene im Stapel eines Tabs (NAV-024).
@@ -84,6 +85,11 @@ class TabsController extends ChangeNotifier {
 
   Future<void> load() async {
     final storage = services.storage;
+    if (!(await StartSettings.load(storage)).restoreTabs) {
+      for (final key in await storage.keys()) {
+        if (key.startsWith('v1/tabs/')) await storage.remove(key);
+      }
+    }
     final ids = await storage.readStringList('v1/tabs/index') ?? const [];
     final loaded = <TabSnapshot>[];
     for (final id in ids) {

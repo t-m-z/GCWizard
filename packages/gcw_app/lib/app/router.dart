@@ -17,6 +17,7 @@ import '../src/clipboard_page.dart';
 import '../src/frame_data.dart';
 import '../src/services.dart';
 import '../src/settings_page.dart';
+import '../src/start_settings.dart';
 import '../src/welcome_page.dart';
 import '../tab_host.dart';
 import 'locations.dart';
@@ -49,11 +50,14 @@ final class AppRouter {
       ),
     );
 
+    var starting = true;
     _router = GoRouter(
       navigatorKey: navigatorKey,
       initialLocation: startLocation,
       overridePlatformDefaultLocation: startLocation != null,
       redirect: (_, state) async {
+        final first = starting;
+        starting = false;
         final target = redirectOf(services.tools, state.uri);
         if (target != null || '${state.uri}' != AppLocations.start) {
           return target;
@@ -61,7 +65,11 @@ final class AppRouter {
         // Erststart (ui:APP-23): nur `/` ohne Parameter. Links auf Tools gehen
         // direkt zum Tool (ui:APP-24).
         await services.profile.ready;
-        return services.profile.needsWelcome ? AppLocations.welcome : null;
+        if (services.profile.needsWelcome) return AppLocations.welcome;
+        // „Beim Start“ (STATE-036): nur einmal, später führt `/` zur Startseite.
+        if (!first) return null;
+        final start = await StartSettings.load(services.storage);
+        return start.location(services.storage);
       },
       onException: (_, _, router) => router.go(AppLocations.notFound),
       routes: [

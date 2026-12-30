@@ -13,6 +13,7 @@ import 'history.dart';
 import 'recent_searches.dart';
 import 'retention_settings.dart';
 import 'services.dart';
+import 'start_settings.dart';
 
 class FrameData extends ChangeNotifier {
   FrameData(this._services) {
@@ -55,6 +56,7 @@ class FrameData extends ChangeNotifier {
   /// Vorgabe für `ellipsoidField`.
   String ellipsoid = Ellipsoid.wgs84.name;
   RetentionSettings retention = const RetentionSettings();
+  StartSettings start = const StartSettings();
   bool _disposed = false;
 
   /// Liest alles neu, auch nach dem Laden einer Sicherung.
@@ -71,6 +73,8 @@ class FrameData extends ChangeNotifier {
       }),
       _services.usage.lastUsed().then((v) => _update(() => lastUsed = v)),
       _services.usage.load().then((v) => _update(() => usageCounts = v)),
+      StartSettings.load(_services.storage)
+          .then((v) => _update(() => start = v)),
       _searches.load().then((v) => _update(() => searches = v)),
       _services.storage.readString(_coordinateKey).then((stored) {
         // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
@@ -103,11 +107,13 @@ class FrameData extends ChangeNotifier {
       .firstOrNull;
 
   Future<void> addHistory(HistoryEntry entry) async {
-    await _services.history.add(entry); // schreibt nur Satz + Index (STATE-047)
+    final save = start.saveHistory;
+    // Schreibt nur Satz + Index (STATE-047). Die Zähler laufen auch ohne Verlauf.
+    if (save) await _services.history.add(entry);
     final counts = await _services.usage.increment(entry.toolId);
     final times = await _services.usage.lastUsed();
     _update(() {
-      history = [entry, ...history.where((e) => e.id != entry.id)];
+      if (save) history = [entry, ...history.where((e) => e.id != entry.id)];
       lastUsed = times;
       usageCounts = counts;
     });
@@ -144,6 +150,11 @@ class FrameData extends ChangeNotifier {
   Future<void> setEllipsoid(String name) async {
     _update(() => ellipsoid = name);
     await _services.storage.writeString(_ellipsoidKey, name);
+  }
+
+  Future<void> setStart(StartSettings value) async {
+    _update(() => start = value);
+    await value.save(_services.storage);
   }
 
   Future<void> setRetention(RetentionSettings value) async {

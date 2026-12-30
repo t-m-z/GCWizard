@@ -9,6 +9,7 @@ import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
+import 'start_settings.dart';
 import 'tokens.dart';
 import 'ui_kit/gcw_dialogs.dart';
 
@@ -30,6 +31,22 @@ class SettingsPage extends StatelessWidget {
   final AppServices services;
   ProfileStore get profile => services.profile;
 
+  /// Beim Ausschalten bleibt der Verlauf stehen, außer man will ihn gleich
+  /// löschen (ui:06-zustand §8).
+  Future<void> _saveHistory(BuildContext context, bool value) async {
+    final locale = AppScope.of(context).locale;
+    await data.setStart(data.start.copyWith(saveHistory: value));
+    if (value || data.history.isEmpty || !context.mounted) return;
+    final delete = await confirm(
+      context,
+      locale: locale,
+      text: tr(locale, 'settings.save_history_question'),
+      action: tr(locale, 'settings.clear_history_action'),
+      cancel: tr(locale, 'settings.save_history_keep'),
+    );
+    if (delete) await data.clearHistory();
+  }
+
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([data, profile]),
@@ -42,231 +59,290 @@ class SettingsPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(tr(locale, 'settings'))),
-      body: ListView(
+      // Feste, kurze Liste: Alles auf einmal bauen, dann findet auch die
+      // Vorlesehilfe jede Karte.
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(GcwMetrics.space16),
-        children: [
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.person_outline),
-              title: Text(tr(locale, 'settings.profile')),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SegmentedButton<Profile>(
-                    key: const ValueKey('settings.profile'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.person_outline),
+                title: Text(tr(locale, 'settings.profile')),
+                subtitle: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SegmentedButton<Profile>(
+                      key: const ValueKey('settings.profile'),
+                      showSelectedIcon: false,
+                      segments: [
+                        for (final value in Profile.values)
+                          ButtonSegment(
+                            value: value,
+                            label: Text(tr(locale, 'profile.${value.name}')),
+                          ),
+                      ],
+                      selected: {profile.profile},
+                      onSelectionChanged: (v) =>
+                          changeProfile(context, profile, v.first),
+                    ),
+                    Text(tr(locale, 'settings.profile_hint')),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.language),
+                title: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: GcwMetrics.space8),
+                  child: LanguageChoice(key: ValueKey('settings.language')),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.brightness_6),
+                title: Text(tr(locale, 'settings.theme')),
+                subtitle: Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<ThemeMode>(
+                    key: const ValueKey('settings.theme'),
                     showSelectedIcon: false,
                     segments: [
-                      for (final value in Profile.values)
+                      for (final mode in ThemeMode.values)
                         ButtonSegment(
-                          value: value,
-                          label: Text(tr(locale, 'profile.${value.name}')),
+                          value: mode,
+                          label: Text(tr(locale, 'theme.${mode.name}')),
                         ),
                     ],
-                    selected: {profile.profile},
-                    onSelectionChanged: (v) =>
-                        changeProfile(context, profile, v.first),
+                    selected: {scope.themeMode},
+                    onSelectionChanged: (values) =>
+                        scope.onThemeChanged(values.first),
                   ),
-                  Text(tr(locale, 'settings.profile_hint')),
-                ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.language),
-              title: const Padding(
-                padding: EdgeInsets.symmetric(vertical: GcwMetrics.space8),
-                child: LanguageChoice(key: ValueKey('settings.language')),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.my_location),
+                title: Text(tr(locale, 'settings.coordinate_format')),
+                subtitle: DropdownButton<String>(
+                  isExpanded: true,
+                  value: data.coordinateFormat,
+                  items: [
+                    for (final format in coordinateFormats)
+                      DropdownMenuItem(
+                        value: format.key,
+                        child: Text(
+                          tr(locale, format.titleKey),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value != null) data.setCoordinateFormat(value);
+                  },
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.brightness_6),
-              title: Text(tr(locale, 'settings.theme')),
-              subtitle: Align(
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<ThemeMode>(
-                  key: const ValueKey('settings.theme'),
-                  showSelectedIcon: false,
-                  segments: [
-                    for (final mode in ThemeMode.values)
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.public),
+                title: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: GcwMetrics.space8,
+                  ),
+                  child: GcwEllipsoidChoice(
+                    key: const ValueKey('settings.ellipsoid'),
+                    locale: locale,
+                    value: data.ellipsoid,
+                    onChanged: data.setEllipsoid,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            // Drei Schriftstufen wie in der UI-Spec (THM-33). Die Systemskala
+            // multipliziert der Rahmen in `main.dart`; hier wird nur die Stufe
+            // gewählt, damit die Änderung sofort sichtbar ist.
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.format_size),
+                title: Text(tr(locale, 'settings.text_scale')),
+                subtitle: Align(
+                  alignment: Alignment.centerLeft,
+                  child: SegmentedButton<FontSizeLevel>(
+                    key: const ValueKey('settings.font_level'),
+                    // Ohne Haken bleibt Platz für drei Wörter in 360 dp (kein Umbruch).
+                    showSelectedIcon: false,
+                    segments: [
                       ButtonSegment(
-                        value: mode,
-                        label: Text(tr(locale, 'theme.${mode.name}')),
+                        value: FontSizeLevel.small,
+                        label: Text(tr(locale, 'font.small')),
+                      ),
+                      ButtonSegment(
+                        value: FontSizeLevel.medium,
+                        label: Text(tr(locale, 'font.medium')),
+                      ),
+                      ButtonSegment(
+                        value: FontSizeLevel.large,
+                        label: Text(tr(locale, 'font.large')),
+                      ),
+                    ],
+                    selected: {scope.fontLevel},
+                    onSelectionChanged: (values) =>
+                        scope.onFontLevelChanged(values.first),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.play_circle_outline),
+                title: Text(tr(locale, 'settings.start_page')),
+                subtitle: DropdownButton<StartAt>(
+                  key: const ValueKey('settings.start_page'),
+                  isExpanded: true,
+                  value: data.start.page,
+                  items: [
+                    for (final (page, label) in const [
+                      (StartAt.home, 'settings.start_home'),
+                      (StartAt.last, 'settings.start_last'),
+                      (StartAt.tools, 'tools'),
+                      (StartAt.favorites, 'favorites'),
+                    ])
+                      DropdownMenuItem(
+                        value: page,
+                        child: Text(
+                          tr(locale, label),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                   ],
-                  selected: {scope.themeMode},
-                  onSelectionChanged: (values) =>
-                      scope.onThemeChanged(values.first),
+                  onChanged: (page) =>
+                      data.setStart(data.start.copyWith(page: page)),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.my_location),
-              title: Text(tr(locale, 'settings.coordinate_format')),
-              subtitle: DropdownButton<String>(
-                isExpanded: true,
-                value: data.coordinateFormat,
-                items: [
-                  for (final format in coordinateFormats)
-                    DropdownMenuItem(
-                      value: format.key,
-                      child: Text(
-                        tr(locale, format.titleKey),
-                        overflow: TextOverflow.ellipsis,
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                key: const ValueKey('settings.restore_tabs'),
+                secondary: const Icon(Icons.tab),
+                title: Text(tr(locale, 'settings.restore_tabs')),
+                subtitle: Text(tr(locale, 'settings.restore_tabs_hint')),
+                value: data.start.restoreTabs,
+                onChanged: (value) =>
+                    data.setStart(data.start.copyWith(restoreTabs: value)),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                key: const ValueKey('settings.save_history'),
+                secondary: const Icon(Icons.history),
+                title: Text(tr(locale, 'settings.save_history')),
+                subtitle: Text(tr(locale, 'settings.save_history_hint')),
+                value: data.start.saveHistory,
+                onChanged: (value) => _saveHistory(context, value),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            // Aufräumen: je Bereich Tage und Anzahl, 0 = aus. Gespeichert und
+            // angewendet wird erst beim Verlassen des Feldes oder mit „Fertig“,
+            // damit „3“ auf dem Weg zu „30“ nicht kurz Daten löscht.
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(GcwMetrics.space16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr(locale, 'settings.cleanup'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    Text(
+                      tr(locale, 'settings.cleanup_hint'),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    _RetentionField(
+                      fieldKey: const ValueKey('settings.history_days'),
+                      label: tr(locale, 'settings.history_days'),
+                      value: data.retention.historyDays,
+                      onCommit: (v) => data.setRetention(
+                        data.retention.copyWith(historyDays: v),
                       ),
                     ),
-                ],
-                onChanged: (value) {
-                  if (value != null) data.setCoordinateFormat(value);
-                },
-              ),
-            ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.public),
-              title: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: GcwMetrics.space8,
-                ),
-                child: GcwEllipsoidChoice(
-                  key: const ValueKey('settings.ellipsoid'),
-                  locale: locale,
-                  value: data.ellipsoid,
-                  onChanged: data.setEllipsoid,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          // Drei Schriftstufen wie in der UI-Spec (THM-33). Die Systemskala
-          // multipliziert der Rahmen in `main.dart`; hier wird nur die Stufe
-          // gewählt, damit die Änderung sofort sichtbar ist.
-          Card(
-            child: ListTile(
-              leading: const Icon(Icons.format_size),
-              title: Text(tr(locale, 'settings.text_scale')),
-              subtitle: Align(
-                alignment: Alignment.centerLeft,
-                child: SegmentedButton<FontSizeLevel>(
-                  key: const ValueKey('settings.font_level'),
-                  // Ohne Haken bleibt Platz für drei Wörter in 360 dp (kein Umbruch).
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: FontSizeLevel.small,
-                      label: Text(tr(locale, 'font.small')),
+                    _RetentionField(
+                      fieldKey: const ValueKey('settings.history_entries'),
+                      label: tr(locale, 'settings.history_entries'),
+                      value: data.retention.historyEntries,
+                      onCommit: (v) => data.setRetention(
+                        data.retention.copyWith(historyEntries: v),
+                      ),
                     ),
-                    ButtonSegment(
-                      value: FontSizeLevel.medium,
-                      label: Text(tr(locale, 'font.medium')),
+                    _RetentionField(
+                      fieldKey: const ValueKey('settings.clipboard_days'),
+                      label: tr(locale, 'settings.clipboard_days'),
+                      value: data.retention.clipboardDays,
+                      onCommit: (v) => data.setRetention(
+                        data.retention.copyWith(clipboardDays: v),
+                      ),
                     ),
-                    ButtonSegment(
-                      value: FontSizeLevel.large,
-                      label: Text(tr(locale, 'font.large')),
+                    _RetentionField(
+                      fieldKey: const ValueKey('settings.clipboard_entries'),
+                      label: tr(locale, 'settings.clipboard_entries'),
+                      value: data.retention.clipboardEntries,
+                      onCommit: (v) => data.setRetention(
+                        data.retention.copyWith(clipboardEntries: v),
+                      ),
                     ),
                   ],
-                  selected: {scope.fontLevel},
-                  onSelectionChanged: (values) =>
-                      scope.onFontLevelChanged(values.first),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          // Aufräumen: je Bereich Tage und Anzahl, 0 = aus. Gespeichert und
-          // angewendet wird erst beim Verlassen des Feldes oder mit „Fertig“,
-          // damit „3“ auf dem Weg zu „30“ nicht kurz Daten löscht.
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(GcwMetrics.space16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    tr(locale, 'settings.cleanup'),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  Text(
-                    tr(locale, 'settings.cleanup_hint'),
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  _RetentionField(
-                    fieldKey: const ValueKey('settings.history_days'),
-                    label: tr(locale, 'settings.history_days'),
-                    value: data.retention.historyDays,
-                    onCommit: (v) => data.setRetention(
-                      data.retention.copyWith(historyDays: v),
-                    ),
-                  ),
-                  _RetentionField(
-                    fieldKey: const ValueKey('settings.history_entries'),
-                    label: tr(locale, 'settings.history_entries'),
-                    value: data.retention.historyEntries,
-                    onCommit: (v) => data.setRetention(
-                      data.retention.copyWith(historyEntries: v),
-                    ),
-                  ),
-                  _RetentionField(
-                    fieldKey: const ValueKey('settings.clipboard_days'),
-                    label: tr(locale, 'settings.clipboard_days'),
-                    value: data.retention.clipboardDays,
-                    onCommit: (v) => data.setRetention(
-                      data.retention.copyWith(clipboardDays: v),
-                    ),
-                  ),
-                  _RetentionField(
-                    fieldKey: const ValueKey('settings.clipboard_entries'),
-                    label: tr(locale, 'settings.clipboard_entries'),
-                    value: data.retention.clipboardEntries,
-                    onCommit: (v) => data.setRetention(
-                      data.retention.copyWith(clipboardEntries: v),
-                    ),
-                  ),
-                ],
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              child: ListTile(
+                key: const ValueKey('settings.clipboard'),
+                leading: const Icon(Icons.content_paste),
+                title: Text(tr(locale, 'clipboard.title')),
+                subtitle: Text(tr(locale, 'clipboard.settings_hint')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => scope.onOpenPage?.call(AppLocations.clipboard),
               ),
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          Card(
-            child: ListTile(
-              key: const ValueKey('settings.clipboard'),
-              leading: const Icon(Icons.content_paste),
-              title: Text(tr(locale, 'clipboard.title')),
-              subtitle: Text(tr(locale, 'clipboard.settings_hint')),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => scope.onOpenPage?.call(AppLocations.clipboard),
+            const SizedBox(height: GcwMetrics.space8),
+            DataCards(services: services),
+            const SizedBox(height: GcwMetrics.space8),
+            _ClearCard(
+              title: 'settings.clear_history',
+              question: 'settings.clear_history_question',
+              action: 'settings.clear_history_action',
+              icon: Icons.delete_outline,
+              onClear: data.clearHistory,
             ),
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          DataCards(services: services),
-          const SizedBox(height: GcwMetrics.space8),
-          _ClearCard(
-            title: 'settings.clear_history',
-            question: 'settings.clear_history_question',
-            action: 'settings.clear_history_action',
-            icon: Icons.delete_outline,
-            onClear: data.clearHistory,
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          _ClearCard(
-            title: 'settings.clear_usage',
-            question: 'settings.clear_usage_question',
-            action: 'settings.clear_usage_action',
-            icon: Icons.insights_outlined,
-            onClear: data.clearUsage,
-          ),
-          const SizedBox(height: GcwMetrics.space8),
-          const EraseCard(),
-        ],
+            const SizedBox(height: GcwMetrics.space8),
+            _ClearCard(
+              title: 'settings.clear_usage',
+              question: 'settings.clear_usage_question',
+              action: 'settings.clear_usage_action',
+              icon: Icons.insights_outlined,
+              onClear: data.clearUsage,
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            const EraseCard(),
+          ],
+        ),
       ),
     );
   }

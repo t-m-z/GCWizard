@@ -11,6 +11,7 @@ Future<bool> confirm(
   required String locale,
   required String text,
   required String action,
+  String? cancel,
 }) async =>
     await showDialog<bool>(
       context: context,
@@ -19,7 +20,7 @@ Future<bool> confirm(
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(tr(locale, 'cancel')),
+            child: Text(cancel ?? tr(locale, 'cancel')),
           ),
           FilledButton(
             key: const ValueKey('dialog.confirm'),
