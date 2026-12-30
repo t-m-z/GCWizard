@@ -3,6 +3,12 @@ import 'package:gc_wizard/tools/crypto_and_encodings/alphabet_values/logic/alpha
 import 'package:gc_wizard/utils/alphabets.dart';
 
 void main() {
+  test('Alphabets without gaps', () {
+    for (var alphabet in [alphabetAZ, alphabetPolish1, alphabetSpanish1, alphabetSpanish2, alphabetGreek1, alphabetGreek2, alphabetRussian1]) {
+      expect(alphabet.alphabet.values, [for (var i = 1; i <= alphabet.alphabet.length; i++) '$i'], reason: alphabet.key);
+    }
+  });
+
   /********** AlphabetValues ****************/
 
   group("AlphabetValues.textToValues:", () {
