@@ -171,7 +171,7 @@ void main() {
           yaml('gcw_core'),
           // Bild-ZIPs der Symboltabellen (ADR-0011), Akzente, Bilddateien
           // (ADR-0011), QR-Codes (NAV-032)
-          {'archive', 'diacritic', 'image', 'pointycastle', 'qr'},
+          {'archive', 'diacritic', 'image', 'pointycastle', 'qr', 'zxing_lib'},
           {},
         ),
         ...dependencyViolations('gcw_server/pubspec.yaml', yaml('gcw_server'), {

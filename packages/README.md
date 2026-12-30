@@ -99,6 +99,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://gcwizard.net/tool/r
 | `image` | Bilddateien lesen, bearbeiten, als PNG schreiben (ADR-0011, MIT, reines Dart; von Thomas (TMZ) am 28.12.2026 freigegeben) | `lib/domain/images/image_file.dart` |
 | `pointycastle` | Hashes und HMAC berechnen (MIT, reines Dart; von Thomas (TMZ) am 29.12.2026 freigegeben) | `lib/domain/hashes/hashes.dart` |
 | `qr` | QR-Codes berechnen (BSD-3, reines Dart; von Thomas (TMZ) am 28.12.2026 freigegeben) | `lib/src/qr.dart` |
+| `zxing_lib` | QR-Codes und Strichcodes lesen (Apache-2.0, reines Dart, mit `charset` und `intl`; von Thomas (TMZ) am 30.12.2026 freigegeben) | `lib/domain/barcodes/barcode_reader.dart` |
 
 ## Eine Symboltabelle hinzufügen
 
@@ -406,7 +407,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Koordinaten nur im Gebiet des Formats, nie eine Reihe aus lauter `□`, nie den unveränderten Text. Beghilos liest auch
   Ziffern als Buchstaben. Beim Polybios-Quadrat ist der Schlüssel wie bisher die Beschriftung der Zeilen und Spalten
   (`ADFGX`); ohne Schlüssel gilt `12345`. Programme enden nach 200.000 Schritten. Die eigene Auswahl der alten App wird
-  noch nicht übernommen (Vorschlag von Claude, gilt mit dem Merge).
+  noch nicht übernommen (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **QR-Code:** Der helle Rand ist wie in der Norm vier Felder breit statt zwei. Zu langer Text ist ein Fehler und wird
+  nicht mehr gekürzt. Gelesen werden auch Aztec, Data Matrix, PDF417 und Strichcodes, mehrere Codes im Bild, wenn es
+  QR-Codes oder Strichcodes sind. Alles läuft auf dem Gerät (Vorschlag von Claude, gilt mit dem Merge).
 
 Noch zu prüfen:
 

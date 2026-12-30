@@ -92,6 +92,13 @@ const archExceptions = <ArchException>[
   ),
   ArchException(
     'ARCH-017',
+    'gcw_core/lib/domain/barcodes/barcode_reader.dart',
+    '2026-12-30',
+    'package:zxing_lib liest QR-Codes und Strichcodes (DEP-008: reines Dart ist '
+        'im Kern erlaubt; vom Maintainer freigegeben)',
+  ),
+  ArchException(
+    'ARCH-017',
     'gcw_core/lib/src/qr.dart',
     '2026-12-28',
     'package:qr berechnet QR-Codes (NAV-032; DEP-008: reines Dart ist im Kern '

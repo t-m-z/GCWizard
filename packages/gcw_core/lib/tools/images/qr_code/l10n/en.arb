@@ -1,0 +1,19 @@
+{
+  "tool.qr_code": "QR code and barcode",
+  "qr_code.input": "Text",
+  "qr_code.level": "Error correction",
+  "qr_code.level_low": "L (7 %)",
+  "qr_code.level_medium": "M (15 %)",
+  "qr_code.level_quartile": "Q (25 %)",
+  "qr_code.level_high": "H (30 %)",
+  "qr_code.version": "Smallest version",
+  "qr_code.version_used": "Version",
+  "qr_code.module_size": "Module size in pixels",
+  "qr_code.file": "Image",
+  "qr_code.content": "Content",
+  "qr_code.type": "Type",
+  "error_qr_code_length": "The text is too long for a QR code with this error correction.",
+  "error_qr_code_nothing": "No readable code found. A straight, sharp picture of the code alone helps.",
+  "qr_code.keywords": "qr code barcode scan reader generator data matrix aztec pdf417 ean upc",
+  "qr_code.result": "QR code"
+}
