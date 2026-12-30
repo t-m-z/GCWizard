@@ -61,6 +61,20 @@ Result<Image> readImage(FileValue file) {
       : Ok(image);
 }
 
+/// Größe und Zahl der Einzelbilder, ohne das ganze Bild zu lesen. `null`, wenn
+/// [bytes] kein lesbares Bild sind.
+({int width, int height, int frames})? imageSize(Uint8List bytes) {
+  if (!_formats.contains(findFormatForData(bytes))) return null;
+  try {
+    final info = findDecoderForData(bytes)?.startDecode(bytes);
+    return info == null
+        ? null
+        : (width: info.width, height: info.height, frames: info.numFrames);
+  } on Object {
+    return null;
+  }
+}
+
 /// Verkleinert [image] unter Beibehaltung der Seiten auf höchstens [width] mal
 /// [height] Punkte und sagt je Punkt, Zeile für Zeile, ob er dunkel ist.
 /// Durchsichtiges zählt als weiß.
@@ -114,19 +128,22 @@ Samples imageSamples(Image image, {int? channels}) {
   );
 }
 
+/// Ein Bild, für Dateien, die das Paket `image` nicht kennen.
+typedef Picture = Image;
+
+Image samplesImage(Samples samples) => Image.fromBytes(
+  width: samples.width,
+  height: samples.height,
+  bytes: samples.data.buffer,
+  bytesOffset: samples.data.offsetInBytes,
+  numChannels: samples.channels,
+);
+
 /// Schreibt [samples] ohne Verlust als PNG.
 FileValue samplesPng(String name, Samples samples) => _png(
   name,
   PngEncoder(level: samples.width * samples.height > _fastPixels ? 1 : null)
-      .encode(
-        Image.fromBytes(
-          width: samples.width,
-          height: samples.height,
-          bytes: samples.data.buffer,
-          bytesOffset: samples.data.offsetInBytes,
-          numChannels: samples.channels,
-        ),
-      ),
+      .encode(samplesImage(samples)),
 );
 
 /// Hebt Kanten hervor (Sobel-Filter), [amount] von 0 bis 1.
@@ -210,6 +227,74 @@ Image flipRotate(
   if (horizontal) flipHorizontal(image);
   if (vertical) flipVertical(image);
   return rotate == 0 ? image : copyRotate(image, angle: rotate);
+}
+
+/// Passt [image] ohne Verzerrung in [width] mal [height] Punkte ein, der Rest
+/// wird weiß, auch hinter Durchsichtigem.
+Image fitInto(Image image, int width, int height) {
+  final wide = image.width * height > image.height * width;
+  final w = wide
+      ? width
+      : max(1, (image.width * height / image.height).round());
+  final h = wide
+      ? max(1, (image.height * width / image.width).round())
+      : height;
+  final fitted = w == image.width && h == image.height
+      ? image
+      : copyResize(
+          image,
+          width: w,
+          height: h,
+          maintainAspect: false,
+          interpolation: w < image.width
+              ? Interpolation.average
+              : Interpolation.nearest,
+        );
+  return compositeImage(
+    fill(
+      Image(width: width, height: height),
+      color: ColorRgb8(255, 255, 255),
+    ),
+    fitted.convert(format: Format.uint8, numChannels: 4, noAnimation: true),
+    dstX: (width - w) ~/ 2,
+    dstY: (height - h) ~/ 2,
+  );
+}
+
+/// [image] als einzelner Abschnitt einer GIF-Datei: Lage, eigene Farbtabelle und
+/// Punkte. Bis 256 Farben bleiben erhalten, mehr werden gerastert.
+Uint8List gifFrame(Image image) {
+  final bytes = GifEncoder().encode(
+    _paletted(image) ?? quantize(image, dither: DitherKernel.floydSteinberg),
+    singleFrame: true,
+  );
+  // Kopf (13), Wiederholung (19) und Steuerblock (8) schreibt der Aufrufer.
+  return Uint8List.sublistView(bytes, 40, bytes.length - 1);
+}
+
+/// [image] mit genau seinen Farben als Palette, `null` bei mehr als 256.
+Image? _paletted(Image image) {
+  final numbers = <int, int>{};
+  final points = Uint8List(image.width * image.height);
+  var i = 0;
+  for (final p in image) {
+    final color = p.r.toInt() << 16 | p.g.toInt() << 8 | p.b.toInt();
+    final number = numbers[color] ??= numbers.length;
+    if (number > 255) return null;
+    points[i++] = number;
+  }
+  final palette = PaletteUint8(256, 3);
+  for (final MapEntry(key: color, value: number) in numbers.entries) {
+    palette.setRgb(number, color >> 16, color >> 8 & 0xFF, color & 0xFF);
+  }
+  return Image.fromBytes(
+    width: image.width,
+    height: image.height,
+    bytes: points.buffer,
+    numChannels: 1,
+    withPalette: true,
+    palette: palette,
+  );
 }
 
 /// Schreibt [image] als PNG, Animationen als animiertes PNG. Das dauert bei

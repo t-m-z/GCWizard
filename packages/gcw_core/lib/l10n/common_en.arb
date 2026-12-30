@@ -410,5 +410,17 @@
   "error_board_number": "There are only {count} solutions",
   "error_board_digit": "“{sign}” is not a digit from 1 to 9",
   "board.toggle_helper": "Tap cells or type: # is on, . is off",
-  "error_image_size": "The result would be too large: {width} × {height} pixels"
+  "error_image_size": "The result would be too large: {width} × {height} pixels",
+  "animation.keywords": "animated images animation gif png apng webp",
+  "animation.file": "Image or ZIP with images",
+  "animation.file2": "Second image (optional)",
+  "animation.file3": "Third image (optional)",
+  "animation.file4": "Fourth image (optional)",
+  "animation.sequence": "Order, e.g. 1:400 2 1:200",
+  "animation.loops": "Repetitions (0 = endless)",
+  "animation.scale": "Size (%)",
+  "error_animation_no_image": "The archive contains no images.",
+  "error_animation_frames": "At most {max} frames are possible.",
+  "error_animation_size": "The result would be too large: {width} × {height} pixels. Choose a smaller size.",
+  "error_animation_sequence": "“{entry}” is not an image number from 1 to {count}, with a duration if needed (2:400)."
 }

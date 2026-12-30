@@ -1,0 +1,19 @@
+{
+  "tool.animated_image": "Animated images",
+  "animated_image.keywords": "frames split assemble create slideshow",
+  "animated_image.duration": "Duration per frame (ms)",
+  "animated_image.back": "Forward and backward",
+  "animated_image.total": "Total duration (ms), 0 = none",
+  "animated_image.overview": "Overview",
+  "animated_image.entry": "Entry",
+  "animated_image.value": "Value",
+  "animated_image.frames": "Frames",
+  "animated_image.images": "Different images",
+  "animated_image.sum": "Total duration (ms)",
+  "animated_image.loops": "Repetitions",
+  "animated_image.table": "Frames",
+  "animated_image.frame": "No.",
+  "animated_image.time": "ms",
+  "animated_image.same": "Same as",
+  "animated_image.zip": "All different images"
+}

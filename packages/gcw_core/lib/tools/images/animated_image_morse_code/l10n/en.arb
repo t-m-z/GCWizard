@@ -1,0 +1,23 @@
+{
+  "tool.animated_image_morse_code": "Animated images: Morse code",
+  "animated_image_morse_code.keywords": "morse code blinking light lighthouse signal",
+  "animated_image_morse_code.file": "Animated image",
+  "animated_image_morse_code.signals": "Signal images, e.g. 1 3",
+  "animated_image_morse_code.text": "Text",
+  "animated_image_morse_code.on": "Signal image (1), optional",
+  "animated_image_morse_code.off": "Pause image (2), optional",
+  "animated_image_morse_code.more": "More images (from 3), optional",
+  "animated_image_morse_code.dot": "Dot duration (ms)",
+  "animated_image_morse_code.start": "Before the text, e.g. 3:800",
+  "animated_image_morse_code.end": "After the text, e.g. 2:3000",
+  "animated_image_morse_code.image": "Image",
+  "animated_image_morse_code.morse": "Morse code",
+  "animated_image_morse_code.images": "Different images",
+  "animated_image_morse_code.number": "No.",
+  "animated_image_morse_code.meaning": "Meaning",
+  "animated_image_morse_code.count": "Count",
+  "animated_image_morse_code.signal": "Signal",
+  "animated_image_morse_code.pause": "Pause",
+  "error_animated_image_morse_code_text": "None of these characters exists in Morse code.",
+  "error_animated_image_morse_code_still": "The image does not change."
+}
