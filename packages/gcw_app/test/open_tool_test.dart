@@ -30,6 +30,13 @@ Finder _inputText(String text) => find.descendant(
   matching: find.text(text),
 );
 
+/// Die Summen stehen zwischen Ergebnis und Knopf.
+Future<void> _tapAction(WidgetTester tester) async {
+  await tester.ensureVisible(_action);
+  await tester.pumpAndSettle();
+  await tester.tap(_action);
+}
+
 void main() {
   testWidgets('Aktionsknopf öffnet das Ziel im selben Tab (kein neuer Tab)', (
     tester,
@@ -37,7 +44,7 @@ void main() {
     final (services, id) = await _start(tester);
     expect(_action, findsOneWidget);
     expect(find.text('Open in ROT-13'), findsOneWidget);
-    await tester.tap(_action);
+    await _tapAction(tester);
     await tester.pumpAndSettle();
     expect(_inputText('HAL'), findsOneWidget); // Werte übernommen
     expect(find.byType(BackButton), findsOneWidget); // Stapel: Zurück da
@@ -50,7 +57,7 @@ void main() {
     tester,
   ) async {
     await _start(tester);
-    await tester.tap(_action);
+    await _tapAction(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -63,7 +70,7 @@ void main() {
     tester,
   ) async {
     await _start(tester);
-    await tester.tap(_action);
+    await _tapAction(tester);
     await tester.pumpAndSettle();
     await tester.binding.handlePopRoute(); // Android-Zurück
     await tester.pumpAndSettle();
@@ -76,7 +83,7 @@ void main() {
 
   testWidgets('Tabs-Sheet zeigt oberstes Tool und Tiefe', (tester) async {
     final (_, id) = await _start(tester);
-    await tester.tap(_action);
+    await _tapAction(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('nav.tabs')));
     await tester.pumpAndSettle();

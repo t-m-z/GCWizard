@@ -109,7 +109,7 @@ void main() {
     );
     // Noch kein Lauf: keine Ergebniszeile (die Vorschau startet nie einen Lauf).
     expect(
-      find.descendant(of: _sheet, matching: find.text('1 2 = 3')),
+      find.descendant(of: _sheet, matching: find.textContaining('1 2')),
       findsNothing,
     );
 
@@ -120,7 +120,10 @@ void main() {
     final raw = await services.storage.readString(
       'v1/tabs/${seed.tabs.single.id}',
     );
-    expect((jsonDecode(raw!) as Map)['data']['resultPreview'], '1 2 = 3');
+    expect(
+      (jsonDecode(raw!) as Map)['data']['resultPreview'],
+      startsWith('1 2\n'),
+    );
 
     // Neustart: Vorschau kommt aus dem gespeicherten Snapshot.
     await tester.pumpWidget(const SizedBox());
@@ -128,7 +131,7 @@ void main() {
     await tester.pumpAndSettle();
     await _openSheet(tester);
     expect(
-      find.descendant(of: _sheet, matching: find.text('1 2 = 3')),
+      find.descendant(of: _sheet, matching: find.textContaining('1 2')),
       findsOneWidget,
     );
   });

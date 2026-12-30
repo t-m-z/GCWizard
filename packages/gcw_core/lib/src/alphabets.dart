@@ -11,11 +11,12 @@
 /// den Speicher, nicht in den Code – sie ergänzen die Liste zur Laufzeit.
 library;
 
-/// Ein Alphabet: Zeichen → Wert. Groß/Klein wird über [caseSensitive] gesteuert.
+/// Ein Alphabet: Zeichen oder Zeichenfolge (`CH`) → ein Wert oder mehrere
+/// (`Ä` → 1, 5). Groß/Klein wird über [caseSensitive] gesteuert.
 final class AlphabetInfo {
   final String key;
   final String labelKey;
-  final Map<String, int> values;
+  final Map<String, List<int>> values;
   final bool caseSensitive;
   const AlphabetInfo(
     this.key,
@@ -23,10 +24,4 @@ final class AlphabetInfo {
     this.values, {
     this.caseSensitive = false,
   });
-
-  /// Wert eines Zeichens oder `null`, wenn es nicht im Alphabet steht.
-  /// Erst das Zeichen selbst, dann (ohne [caseSensitive]) die Großform.
-  /// Grund: `'ß'.toUpperCase()` ist `'SS'` – das stünde nie im Alphabet.
-  int? valueOf(String char) =>
-      values[char] ?? (caseSensitive ? null : values[char.toUpperCase()]);
 }

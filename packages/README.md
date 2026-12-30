@@ -149,7 +149,7 @@ Alte Schlüssel werden nie gelöscht. Die Auswahl unten ist ein Vorschlag von Cl
 
 Grenzen: Mehrere alte Karten werden zu einer. Ein Favorit auf ein Mitglied einer Familie (etwa ROT-5) wird zum ganzen
 Tool. Alte Auswahlseiten bleiben nur, wenn daraus ein Tool geworden ist. Im Multi-Decoder entfallen die Formate DEC,
-DMM und DMS sowie Alphabete außer A–Z und dem deutschen. Die Willkommensseite erscheint nach dem Update neu.
+DMM und DMS. Die Willkommensseite erscheint nach dem Update neu.
 
 ## Sprachen und Übersetzungen
 
@@ -418,6 +418,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
 - **Länderflaggen:** Das Tool zeigte dieselben Bilder wie die Symboltabelle „Flaggen (Länder)“. Seine alten IDs führen
   jetzt dorthin (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
+- **Buchstabenwerte:** Das Ergebnis nennt nur die Werte, die Summe steht in den Tabellen darunter. Statt die Buchstaben
+  einzeln zu bearbeiten, schreibt man das eigene Alphabet als Text und kann es speichern. Bei Griechisch mit Akzenten
+  sprang die alte App von 27 auf 29; Χ, Ψ, Ω und Ώ haben jetzt die Werte 28 bis 31 (Vorschlag von Claude).
 - **Logikrätsel-Helfer:** Höchstens 10 Kategorien und 15 Elemente statt 26 und 99, damit das Raster lesbar bleibt.
   Dateien der alten App lassen sich laden, und neue passen auch dort (Vorschlag von Claude,
   von Thomas (TMZ) am 30.12.2026 gemergt).
@@ -545,4 +548,6 @@ zu übernehmen:
 ## Was aus dem Prototyp noch fehlt
 
 Teilen über das System, iOS (samt Universal Links).
-Die 13 Tools sind Beispiele aus dem Prototyp und noch nicht gegen die alte App abgenommen.
+
+Die Tools aus dem Prototyp sind mit der alten App abgeglichen. `divide`, `slow_counter`, `checker_image` und `flag_lookup`
+haben dort kein Gegenstück: Sie zeigen eigene Eingabe, eigene Ausgabe, Dateien und Symboltabellen und dienen den Tests.

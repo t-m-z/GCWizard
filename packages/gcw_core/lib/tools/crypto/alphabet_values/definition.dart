@@ -13,8 +13,9 @@ const alphabetValuesDefinition = ToolDefinition(
   ],
   titleKey: 'tool.alphabet_values',
   category: 'crypto',
+  codec: true,
   body: FormBody([
-    FieldSpec('input', 'alphabet_values.input', TextFieldKind()),
+    FieldSpec('input', 'alphabet_values.input', TextFieldKind(multiline: true)),
     FieldSpec(
       'alphabet',
       'alphabet_values.alphabet',
@@ -26,6 +27,28 @@ const alphabetValuesDefinition = ToolDefinition(
       'alphabet_values.custom',
       TextFieldKind(multiline: true),
       defaultValue: '',
+    ),
+    FieldSpec(
+      'offset',
+      'alphabet_values.offset',
+      IntegerFieldKind(min: -1000000, max: 1000000),
+      defaultValue: 0,
+    ),
+    FieldSpec(
+      'reverse',
+      'alphabet_values.reverse',
+      FlagFieldKind(),
+      defaultValue: false,
+    ),
+    FieldSpec(
+      'calculation',
+      'alphabet_values.calculation',
+      ChoiceFieldKind([
+        Choice('text', 'alphabet_values.calculation_text'),
+        Choice('groups', 'alphabet_values.calculation_groups'),
+      ]),
+      defaultValue: 'text',
+      mode: 'encode',
     ),
   ]),
   savedInputs: SavedInputs(
