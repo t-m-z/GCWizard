@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 import '../fields/field_renderer.dart';
 import '../location_port.dart';
 import '../tool_form.dart';
+import 'symbol_table_library.dart';
 
 /// Was eine View vom Rahmen braucht, bewusst schmal (ISP).
 final class ToolViewController {
@@ -27,6 +28,7 @@ final class ToolViewController {
     required this.locale,
     required this.clipboard,
     required this.state,
+    required this.symbolTables,
     this.location = const UnwiredLocation(),
     this.onStart,
     this.onCancel,
@@ -40,6 +42,9 @@ final class ToolViewController {
 
   /// Eigener Standort des Geräts.
   final LocationPort location;
+
+  /// Alle Symboltabellen, für Views, die mehrere davon zeigen.
+  final SymbolTableLibrary symbolTables;
 
   /// Lauf-Zustand, nur lesen.
   final RunState state;

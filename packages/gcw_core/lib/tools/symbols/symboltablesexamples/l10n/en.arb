@@ -1,0 +1,14 @@
+{
+  "tool.symboltablesexamples": "Search by Example Text",
+  "symboltablesexamples.input": "Example text",
+  "symboltablesexamples.tables": "Chosen symbol tables",
+  "symboltablesexamples.all": "All symbol tables",
+  "symboltablesexamples.count": "{n} of {m} symbol tables",
+  "symboltablesexamples.choose": "Choose",
+  "symboltablesexamples.done": "Done",
+  "symboltablesexamples.add": "Choose all shown",
+  "symboltablesexamples.clear": "Choose none",
+  "symboltablesexamples.more": "Show {n} more",
+  "symboltablesexamples.nothing": "No symbol for this text",
+  "symboltablesexamples.keywords": "symbol tables compare several example search identify"
+}

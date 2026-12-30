@@ -52,7 +52,7 @@ class SymbolGrid extends StatelessWidget {
                 width: wide ? _wideTileWidth : _tileWidth,
                 child: Column(
                   children: [
-                    _SymbolImage(table.images[symbol.image]),
+                    SymbolImage(table.images[symbol.image]),
                     Text(
                       // Ein Leerzeichen wäre als Beschriftung unsichtbar.
                       symbol.code == ' ' ? '␣' : symbol.code,
@@ -74,10 +74,18 @@ class SymbolGrid extends StatelessWidget {
 /// Die Symbole zu [text] in Lesereihenfolge. Ein Zeichen ohne Symbol bleibt
 /// als Lücke stehen, wie in der alten App.
 class SymbolSequence extends StatelessWidget {
-  const SymbolSequence({super.key, required this.table, required this.text});
+  const SymbolSequence({
+    super.key,
+    required this.table,
+    required this.text,
+    this.gaps = true,
+  });
 
   final SymbolTable table;
   final String text;
+
+  /// `false`: Zeichen ohne Symbol fallen weg.
+  final bool gaps;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -87,10 +95,10 @@ class SymbolSequence extends StatelessWidget {
     child: Wrap(
       children: [
         for (final symbol in table.encode(text))
-          if (symbol == null)
-            SizedBox.square(dimension: _imageSize)
-          else
-            _SymbolImage(table.images[symbol.image]),
+          if (symbol == null) ...[
+            if (gaps) const SizedBox.square(dimension: _imageSize),
+          ] else
+            SymbolImage(table.images[symbol.image]),
       ],
     ),
   );
@@ -132,8 +140,9 @@ class SymbolTextActions extends StatelessWidget {
   }
 }
 
-class _SymbolImage extends StatelessWidget {
-  const _SymbolImage(this.bytes);
+/// Ein Bild auf weißem Grund, in der Größe aller Symbole.
+class SymbolImage extends StatelessWidget {
+  const SymbolImage(this.bytes, {super.key});
 
   final Uint8List? bytes;
 

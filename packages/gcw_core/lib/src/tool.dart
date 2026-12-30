@@ -151,6 +151,7 @@ final class ToolDefinition {
   final List<String> groups;
 
   /// Position in Gruppen (kleiner = weiter vorn); gleiche Werte nach `id` (T3).
+  /// Ein Wert unter 0 heftet das Tool in seiner Kategorie oben an, vor A–Z.
   final int order;
 
   /// Tool-IDs, die dieses Tool per `OpenToolAction` öffnen darf (NAV-023,

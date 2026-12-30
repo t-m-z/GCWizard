@@ -85,6 +85,8 @@ class _ToolListPageState extends State<ToolListPage> {
     super.dispose();
   }
 
+  static bool _pinned(_Entry entry) => (entry.tool?.order ?? 0) < 0;
+
   int _compare(_Entry a, _Entry b) {
     if (_sort == ToolSort.recent) {
       // Neueste zuerst; nie genutzte und Gruppen ans Ende, dort A–Z.
@@ -92,6 +94,9 @@ class _ToolListPageState extends State<ToolListPage> {
       if (ta != null && tb != null && ta != tb) return tb.compareTo(ta);
       if ((ta == null) != (tb == null)) return ta == null ? 1 : -1;
     }
+    // Einige Tools stehen fest oben, vor A–Z (Mitgliederlisten, NAV).
+    if (_pinned(a) != _pinned(b)) return _pinned(a) ? -1 : 1;
+    if (_pinned(a)) return a.tool!.order.compareTo(b.tool!.order);
     return a.title.compareTo(b.title);
   }
 
@@ -193,7 +198,8 @@ class _ToolListPageState extends State<ToolListPage> {
                   ? Center(child: Text(tr(locale, 'no_tools')))
                   : GcwGroupedList<_Entry>(
                       items: entries,
-                      titleOf: (entry) => entry.title,
+                      // Angeheftete stehen mit Ziffern und Zeichen vor A.
+                      titleOf: (entry) => _pinned(entry) ? '' : entry.title,
                       // Buchstabentrenner nur bei A–Z (ui:APP-94).
                       grouped: _sort == ToolSort.alphabetical,
                       itemBuilder: (context, entry) => switch (entry.tool) {
