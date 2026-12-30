@@ -422,7 +422,7 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Farben statt zufälliger. Es fehlen: Satellitenbild (Mapbox-Token), wählbares Symbol für die eigene Position, „Ergebnis
   zur Karte“ aus anderen Tools und die Übernahme der gespeicherten Karte aus der alten App (bis dahin: dort als JSON
   speichern, hier öffnen).
-- **GCWizard Script (Vorschlag von Claude, gilt mit dem Merge):** Das Skript läuft in einem Zug (RUN-006). Fehlt ein Wert
+- **GCWizard Script (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt):** Das Skript läuft in einem Zug (RUN-006). Fehlt ein Wert
   für `INPUT`, nennt das Ergebnis die Frage; die Antwort kommt in das Feld „Werte für INPUT“ und das Skript läuft von vorn.
   Die Angaben für Eingabe, Datei, Startposition, Zeit und Zufall zeigt die Seite nur, wenn das Skript sie benutzt. Die
   Startzahl hat hier einen Startwert, weil die meisten Skripte nicht würfeln; sonst trägt die Seite eine neue ein.
@@ -434,6 +434,17 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Grafiken beginnen mit Schwarz statt mit Weiß auf Weiß; `DATA` lässt Text in Anführungszeichen, wie er ist. Nach einem
   Fehler bleibt nur die Ausgabe davor stehen, kein Ersatzwert. Es fehlen: Töne abspielen, die Nachfrage beim Verlassen
   (der Tab behält das Skript) und das Weiterlaufen nach `INPUT` ohne Neuanfang.
+- **Wherigo-Cartridge (Vorschlag von Claude, gilt mit dem Merge):** Ein eigener Leser versteht den Lua-Code
+  (`gcw_core/lib/domain/lua/`), statt wie die alte App Zeile für Zeile nach Mustern zu suchen. Der Code selbst kommt aus
+  der Portierung von unluac. Statt des Expertenmodus gibt es den Schalter „Technische Angaben“. Listen haben eine Suche
+  und sind auf der ganzen Seite zu sehen. Karte und Export der Koordinaten übernimmt das Werkzeug „Kartenansicht“, den
+  Bytecode zeigt „Hex-Ansicht“. Gegenüber der alten App berichtigt: Antworten stehen auch dann bei der richtigen Frage,
+  wenn sie im Code anders sortiert sind; alle Meldungen einer Folge und Texte mit Sonderzeichen erscheinen; Uhrzeiten mit
+  12 AM und PM, das Erstellungsdatum (es zählt ab dem 10.02.2004) und die Spieler-ID stimmen; der Startpunkt wird
+  gelesen; `&lt;`, `&gt;` und `&amp;` zählen bei Earwigo in
+  `WWB_deobf` als ein Zeichen, nicht in `gsub_wig`. Ist der Lua-Code beschädigt,
+  bleiben Kopfdaten und Medien. Bilder und Töne liest die Seite aus der gewählten Datei, sie fehlen also nach einem
+  Neustart. Es fehlt: Töne abspielen.
 
 Noch zu prüfen:
 

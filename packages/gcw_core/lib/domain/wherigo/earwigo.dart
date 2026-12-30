@@ -15,16 +15,16 @@ enum EarwigoMethod { gsubWig, wwbDeobf }
 
 /// Macht einen Text aus dem Lua-Code wieder lesbar.
 String deobfuscateEarwigo(String source, EarwigoMethod method) {
-  if (method == EarwigoMethod.wwbDeobf) {
-    return bytesToText(_shift(luaBytes(source), -1, _marks));
+  var text = source.replaceAll('&nbsp;', ' ');
+  if (method == EarwigoMethod.gsubWig) {
+    return bytesToText(_shift(luaBytes(text), 1, _marks));
   }
-  // Diese Zeichenfolgen zählen als ein Zeichen.
+  // Diese Zeichenfolgen zählen als ein Zeichen und bleiben stehen.
   const entities = {'&lt;': 4, '&gt;': 5, '&amp;': 6};
-  var text = source.replaceAll('nbsp;', ' ');
   for (final MapEntry(key: entity, value: code) in entities.entries) {
     text = text.replaceAll(entity, String.fromCharCode(code));
   }
-  text = bytesToText(_shift(luaBytes(text), 1, _marks));
+  text = bytesToText(_shift(luaBytes(text), -1, _marks));
   for (final MapEntry(key: entity, value: code) in entities.entries) {
     text = text.replaceAll(String.fromCharCode(code), entity);
   }
