@@ -7642,6 +7642,7 @@
   "waveform_settings_tolerance": "Toleranz",
   "waveform_settings_threshold": "Schwellenwert",
   "waveform_settings_minrunlength": "Mindestlänge",
+  "waveform_settings_dotlength": "Punktlänge in ms (0: automatisch)",
   "waveform_settings_smoothing": "Amplitudenglättung",
   "waveform_output_amplitudes_graph": "Wellenform der Amplituden",
   "waveform_output_hexview": "Hex-Ansicht der Sounddatei",

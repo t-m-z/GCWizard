@@ -122,8 +122,12 @@ class WavParser {
       final chunkSize = bd.getUint32(offset + 4, Endian.little);
       final chunkDataStart = offset + 8;
 
-      if (chunkId == 'fmt ') {
+      if (chunkId == 'fmt ' && chunkSize >= 16 && chunkDataStart + chunkSize <= bytes.length) {
         audioFormat = bd.getUint16(chunkDataStart + 0, Endian.little);
+        // WAVE_FORMAT_EXTENSIBLE: the real format is in the extension
+        if (audioFormat == 0xFFFE && chunkSize >= 26) {
+          audioFormat = bd.getUint16(chunkDataStart + 24, Endian.little);
+        }
         numChannels = bd.getUint16(chunkDataStart + 2, Endian.little);
         sampleRate = bd.getUint32(chunkDataStart + 4, Endian.little);
         // byteRate = bd.getUint32(chunkDataStart + 8, Endian.little);
@@ -131,7 +135,10 @@ class WavParser {
         bitsPerSample = bd.getUint16(chunkDataStart + 14, Endian.little);
       } else if (chunkId == 'data') {
         dataOffset = chunkDataStart;
-        dataSize = chunkSize;
+        // The size is 0 or too large, if the recording was interrupted.
+        final rest = bytes.length - chunkDataStart;
+        dataSize = chunkSize == 0 ? rest : math.min(chunkSize, rest);
+        if (chunkSize == 0) break;
       }
 
       offset = chunkDataStart + chunkSize;
@@ -144,7 +151,10 @@ class WavParser {
         sampleRate == null ||
         bitsPerSample == null ||
         dataOffset == null ||
-        dataSize == null) {
+        dataSize == null ||
+        numChannels == 0 ||
+        sampleRate == 0 ||
+        bitsPerSample < 8) {
       return WavData(
         sampleRate: 0,
         numChannels: 0,
@@ -237,7 +247,7 @@ class WavParser {
           final b2 = bd.getUint8(offset + 2);
           int v = (b2 << 16) | (b1 << 8) | b0;
           if (v & 0x800000 != 0) {
-            v |= 0xFF000000;
+            v -= 0x1000000;
           }
           return _SampleResult(
             sample: v / 8388608.0, // 2^23
@@ -412,34 +422,18 @@ class MorseAnalysisResult {
 // ------------------------------------------------------------
 // PARAMETER-KLASSE (für GCWizard-UI einstellbar)
 // ------------------------------------------------------------
-enum MorseUnitMode {
-  threshold,   // klassische Methode
-  tolerant,    // deine bisherige tolerante Variante
-  cluster      // neue automatische Clustering-Variante
-}
-
-Map<int, MorseUnitMode> morseUnitModeMap = {
-  0: MorseUnitMode.threshold,
-  1: MorseUnitMode.tolerant,
-  2: MorseUnitMode.cluster
-};
-
 class MorseParams {
-  final int smoothingWindow;
-  final double thresholdFactor;
-  final int minRunLength;
-  final double unitTolerance;
-  final MorseUnitMode mode;
+  /// Lautstärke, ab der ein Ton gilt, in Prozent zwischen leise und laut
+  final int threshold;
+
+  /// Länge eines Punktes in Millisekunden, 0: selbst bestimmen
+  final int dotLength;
 
   const MorseParams({
-    this.smoothingWindow = 5,
-    this.thresholdFactor = 4.0,
-    this.minRunLength = 3,
-    this.unitTolerance = 0.40,
-    this.mode = MorseUnitMode.tolerant,
+    this.threshold = 50,
+    this.dotLength = 0,
   });
 }
-
 
 const Map<String, String> _morseMap = {
   '.-': 'A',
@@ -481,52 +475,60 @@ const Map<String, String> _morseMap = {
 };
 
 // ------------------------------------------------------------
-// PCM → MONO
+// PCM → loudness over time
 // ------------------------------------------------------------
-List<double> _toMono(WavData wav) {
-  if (wav.channels.isEmpty) return const [];
-  if (wav.channels.length == 1) return wav.channels[0];
 
-  final mono = List<double>.filled(wav.channels[0].length, 0.0);
-  for (int i = 0; i < mono.length; i++) {
-    double sum = 0;
-    for (int c = 0; c < wav.channels.length; c++) {
-      sum += wav.channels[c][i];
+/// Number of loudness values per second
+const _LOUDNESS_RATE = 500;
+
+/// Number of values for the smoothing
+const _LOUDNESS_WINDOW = 5;
+
+List<double> _loudness(WavData wav) {
+  if (wav.length == 0 || wav.sampleRate == 0) return const [];
+
+  final count = math.max(1, (wav.length * _LOUDNESS_RATE / wav.sampleRate).ceil());
+  final sums = List<double>.filled(count, 0.0);
+  final sizes = List<int>.filled(count, 0);
+  for (final samples in wav.channels) {
+    // a constant offset is not a sound
+    final offset = samples.reduce((a, b) => a + b) / samples.length;
+    for (int i = 0; i < samples.length; i++) {
+      final index = math.min(count - 1, i * _LOUDNESS_RATE ~/ wav.sampleRate);
+      final value = samples[i] - offset;
+      sums[index] += value * value;
+      sizes[index]++;
     }
-    mono[i] = sum / wav.channels.length;
   }
-  return mono;
+
+  return List<double>.generate(count, (i) {
+    double sum = 0;
+    int size = 0;
+    final last = math.min(count - 1, i + _LOUDNESS_WINDOW ~/ 2);
+    for (int j = math.max(0, i - _LOUDNESS_WINDOW ~/ 2); j <= last; j++) {
+      sum += sums[j];
+      size += sizes[j];
+    }
+    return size == 0 ? 0.0 : math.sqrt(sum / size);
+  });
 }
 
 // ------------------------------------------------------------
-// smoothen amplitudes
+// level between quiet and loud, null: there is no signal
 // ------------------------------------------------------------
-List<double> _smoothEnvelope(List<double> env, int window) {
-  if (env.isEmpty || window <= 1) return env;
-  final out = List<double>.filled(env.length, 0.0);
-  final half = window ~/ 2;
+double? _estimateLevel(List<double> loudness, MorseParams p) {
+  if (loudness.isEmpty) return null;
+  final sorted = [...loudness]..sort();
+  if (sorted.last < 0.001) return null;
 
-  for (int i = 0; i < env.length; i++) {
-    double sum = 0;
-    int count = 0;
-    for (int j = i - half; j <= i + half; j++) {
-      if (j < 0 || j >= env.length) continue;
-      sum += env[j];
-      count++;
-    }
-    out[i] = sum / count;
-  }
-  return out;
-}
+  // ignore single clicks
+  final half = sorted[(sorted.length * 0.99).floor()] / 2;
+  final split = sorted.indexWhere((value) => value > half);
+  if (split <= 0) return null;
 
-// ------------------------------------------------------------
-// estimate thresholds using parameter
-// ------------------------------------------------------------
-double _estimateThreshold(List<double> env, MorseParams p) {
-  if (env.isEmpty) return 0.1;
-  final sorted = [...env]..sort();
-  final median = sorted[sorted.length ~/ 2];
-  return (median * p.thresholdFactor).clamp(0.02, 0.5);
+  final quiet = sorted[split ~/ 2];
+  final loud = sorted[(split + sorted.length) ~/ 2];
+  return quiet + (loud - quiet) * p.threshold / 100;
 }
 
 // ------------------------------------------------------------
@@ -538,168 +540,80 @@ class _Run {
   const _Run(this.value, this.length);
 }
 
-List<_Run> _compressRuns(List<int> bits) {
-  if (bits.isEmpty) return [];
-  final runs = <_Run>[];
-  int current = bits[0];
-  int len = 1;
-
-  for (int i = 1; i < bits.length; i++) {
-    if (bits[i] == current) {
-      len++;
+/// Runs shorter than [minLength] belong to the run before.
+List<_Run> _joinShortRuns(List<_Run> runs, int minLength) {
+  final joined = <_Run>[];
+  for (final run in runs) {
+    if (joined.isNotEmpty && (run.length < minLength || joined.last.value == run.value)) {
+      joined.last = _Run(joined.last.value, joined.last.length + run.length);
     } else {
-      runs.add(_Run(current, len));
-      current = bits[i];
-      len = 1;
+      joined.add(run);
     }
   }
-  runs.add(_Run(current, len));
-  return runs;
+  return joined;
 }
 
 // ------------------------------------------------------------
-// cleaning runs (using parameter)
+// estimate length of a dot: the shortest tones and pauses
 // ------------------------------------------------------------
-List<_Run> _compressRunsClean(List<int> bits, MorseParams p) {
-  final raw = _compressRuns(bits);
-  final cleaned = <_Run>[];
+double _estimateDot(List<_Run> runs) {
+  final lengths = runs.map((run) => run.length).toList()..sort();
+  final shortest = lengths[lengths.length ~/ 20];
 
-  for (final r in raw) {
-    if (r.length < p.minRunLength) continue;
-
-    if (cleaned.isNotEmpty &&
-        cleaned.last.value == r.value &&
-        cleaned.last.length < p.minRunLength) {
-      final last = cleaned.removeLast();
-      cleaned.add(_Run(r.value, last.length + r.length));
-    } else {
-      cleaned.add(r);
-    }
-  }
-  return cleaned;
-}
-
-// ------------------------------------------------------------
-// estimate units (Dot-length)
-// ------------------------------------------------------------
-class _Units {
-  final double dot;
-  final double dash;
-  const _Units(this.dot, this.dash);
-}
-
-double _median(List<int> xs) {
-  if (xs.isEmpty) return 1.0;
-  xs.sort();
-  return xs[xs.length ~/ 2].toDouble().clamp(1.0, double.infinity);
-}
-
-_Units _estimateUnitsCluster(List<_Run> runs) {
-  final on = <int>[];
-  final off = <int>[];
-
-  for (final r in runs) {
-    if (r.value == 1) {
-      on.add(r.length);
-    } else {
-      off.add(r.length);
-    }
+  double? median(int value) {
+    final dots = runs
+        .where((run) => run.value == value && run.length < 2 * shortest)
+        .map((run) => run.length)
+        .toList()
+      ..sort();
+    return dots.isEmpty ? null : dots[dots.length ~/ 2].toDouble();
   }
 
-  final onCenters = _kMeans1D(on, 2);   // dot, dash
-  // final offCenters = _kMeans1D(off, 3); // intra, letter, word
-
-  return _Units(
-    onCenters[0],          // dot
-    onCenters[1],          // dash
-  );
+  // Smoothing makes tones longer and pauses shorter.
+  final on = median(1), off = median(0);
+  return on == null || off == null ? on ?? off! : (on + off) / 2;
 }
 
-_Units _estimateUnits(List<_Run> runs) {
-  final on = <int>[];
-  for (final r in runs) {
-    if (r.value == 1) on.add(r.length);
+/// Minimum length of a pause between words. Letters are 3 dots apart, words 7. But often both pauses are
+/// longer. Then the first clear jump between the lengths counts.
+double _estimateWordPause(List<_Run> runs, double dot) {
+  final pauses = runs
+      .where((run) => run.value == 0 && run.length >= 2 * dot)
+      .map((run) => run.length)
+      .toList()
+    ..sort();
+  for (int i = 1; i < pauses.length; i++) {
+    if (pauses[i] > 1.5 * pauses[i - 1]) return math.sqrt(pauses[i] * pauses[i - 1]);
   }
-  final dot = _median(on);
-  return _Units(dot, dot * 3);
-}
-
-// ------------------------------------------------------------
-// classification of tolerance
-// ------------------------------------------------------------
-bool _isDot(int len, double dot, MorseParams p) =>
-    len >= dot * (1 - p.unitTolerance) && len <= dot * (1 + p.unitTolerance);
-
-bool _isDash(int len, double dot, MorseParams p) =>
-    len >= dot * (3 - 3 * p.unitTolerance) &&
-    len <= dot * (3 + 3 * p.unitTolerance);
-
-String _classifyPause(int len, double dot, MorseParams p) {
-  if (len < dot * (2 + 2 * p.unitTolerance)) return ""; // intra-symbol
-  if (len < dot * (5 + 5 * p.unitTolerance)) return " "; // letter
-  return " | "; // word
-}
-
-List<double> _kMeans1D(List<int> values, int k, {int iterations = 20}) {
-  if (values.isEmpty) return List.filled(k, 1.0);
-
-  final data = values.map((e) => e.toDouble()).toList()..sort();
-
-  // Initial centers: pick evenly spaced values
-  final centers = List<double>.generate(k, (i) {
-    int idx = ((i + 1) * data.length / (k + 1)).floor();
-    return data[idx.clamp(0, data.length - 1)];
-  });
-
-  for (int iter = 0; iter < iterations; iter++) {
-    final clusters = List.generate(k, (_) => <double>[]);
-
-    for (final v in data) {
-      int best = 0;
-      double bestDist = (v - centers[0]).abs();
-      for (int i = 1; i < k; i++) {
-        final d = (v - centers[i]).abs();
-        if (d < bestDist) {
-          bestDist = d;
-          best = i;
-        }
-      }
-      clusters[best].add(v);
-    }
-
-    for (int i = 0; i < k; i++) {
-      if (clusters[i].isNotEmpty) {
-        centers[i] = clusters[i].reduce((a, b) => a + b) / clusters[i].length;
-      }
-    }
-  }
-
-  centers.sort();
-  return centers;
+  return 5 * dot;
 }
 
 // ------------------------------------------------------------
 // RUNS → MORSE
 // ------------------------------------------------------------
-String _runsToMorse(List<_Run> runs, _Units u, MorseParams p) {
-  final out = StringBuffer();
-  bool lastWasOn = false;
+String _runsToMorse(List<_Run> allRuns, MorseParams p) {
+  // Runs shorter than 10 ms are noise.
+  var runs = _joinShortRuns(allRuns, 5);
+  // silence before and after
+  if (runs.isNotEmpty && runs.first.value == 0) runs.removeAt(0);
+  if (runs.isNotEmpty && runs.last.value == 0) runs.removeLast();
+  if (runs.isEmpty) return '';
 
-  for (final r in runs) {
-    if (r.value == 1) {
-      if (_isDot(r.length, u.dot, p)) {
-        out.write('.');
-      } else if (_isDash(r.length, u.dot, p)) {
-        out.write('-');
-      }
-      lastWasOn = true;
-    } else {
-      if (!lastWasOn) continue;
-      out.write(_classifyPause(r.length, u.dot, p));
-      lastWasOn = false;
+  final dot = p.dotLength > 0 ? p.dotLength * _LOUDNESS_RATE / 1000 : _estimateDot(runs);
+  if (p.dotLength > 0) runs = _joinShortRuns(runs, (dot / 3).ceil());
+  final wordPause = _estimateWordPause(runs, dot);
+
+  final out = StringBuffer();
+  for (final run in runs) {
+    if (run.value == 1) {
+      out.write(run.length < 2 * dot ? '.' : '-');
+    } else if (run.length >= wordPause) {
+      out.write(' | ');
+    } else if (run.length >= 2 * dot) {
+      out.write(' ');
     }
   }
-  return out.toString().trim();
+  return out.toString();
 }
 
 // ------------------------------------------------------------
@@ -729,22 +643,13 @@ Future<MorseAnalysisResult> analyzeMorseFromWavBytes(
   MorseParams params = const MorseParams()
 }) async {
   final wav = await WavParser.parse(bytes);
-  final mono = _toMono(wav);
+  final loudness = _loudness(wav);
+  final level = _estimateLevel(loudness, params);
+  final bits = level == null ? <int>[] : loudness.map((v) => v > level ? 1 : 0).toList();
 
-  final env = mono.map((x) => x.abs()).toList();
-  final smooth = _smoothEnvelope(env, params.smoothingWindow);
+  final runs = _joinShortRuns(bits.map((bit) => _Run(bit, 1)).toList(), 1);
 
-  final threshold = _estimateThreshold(smooth, params);
-  final bits = smooth.map((v) => v > threshold ? 1 : 0).toList();
-
-  final runs = _compressRunsClean(bits, params);
-  final units = switch (params.mode) {
-    MorseUnitMode.threshold => _estimateUnits(runs),
-    MorseUnitMode.tolerant  => _estimateUnits(runs),
-    MorseUnitMode.cluster   => _estimateUnitsCluster(runs),
-  };
-
-  final morse = _runsToMorse(runs, units, params);
+  final morse = _runsToMorse(runs, params);
   final text = _decodeMorse(morse);
 
   return MorseAnalysisResult(
@@ -756,12 +661,7 @@ Future<MorseAnalysisResult> analyzeMorseFromWavBytes(
 
 Future<WavedataAndMorseResult> analyzeWav({
   required Uint8List wavBytes,
-  MorseParams morseParams = const MorseParams(
-    smoothingWindow: 5,
-    thresholdFactor: 4.0,
-    minRunLength: 3,
-    unitTolerance: 0.40,
-  ),
+  MorseParams morseParams = const MorseParams(),
   SendPort? sendAsyncPort
 }) async {
   final wavData = await WavParser.parse(wavBytes);
