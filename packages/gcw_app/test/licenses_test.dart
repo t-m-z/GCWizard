@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
-const _button = ValueKey('licenses');
+const _button = ValueKey('tool_info_licenses');
 const _page = 'https://creativecommons.org/licenses/by-sa/4.0/deed.de';
 
 Future<void> _open(
@@ -29,6 +29,9 @@ Future<void> _open(
     size: const Size(360, 800),
     textScale: textScale,
   );
+  await tester.tap(find.byKey(const ValueKey('tool_info')));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(find.byKey(_button));
   await tester.tap(find.byKey(_button));
   await tester.pumpAndSettle();
 }
@@ -68,8 +71,11 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('ohne Quellen kein Knopf', (tester) async {
+  testWidgets('ohne Quellen keine Zeile', (tester) async {
     await pumpTool(tester, 'quadratic_equation');
+    await tester.tap(find.byKey(const ValueKey('tool_info')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tool_info_manual')), findsOneWidget);
     expect(find.byKey(_button), findsNothing);
   });
 

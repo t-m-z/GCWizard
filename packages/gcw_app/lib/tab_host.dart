@@ -49,6 +49,7 @@ import 'src/tabs_sheet.dart';
 import 'src/tool_list_page.dart';
 import 'src/tool_page.dart';
 import 'src/tool_sort.dart';
+import 'src/tool_info_sheet.dart';
 import 'src/tool_tile.dart';
 
 /// Die Ziele des Rahmens, in dieser Reihenfolge (APP-1). `tabs` und `menu`
@@ -296,6 +297,18 @@ class _TabHostState extends State<TabHost> {
         label: tr(locale, favorite ? 'favorite_remove' : 'favorite_add'),
         icon: favorite ? Icons.star : Icons.star_outline,
         onSelected: () => _services.favorites.toggle(id),
+      ),
+      ToolTileAction(
+        id: 'info',
+        label: tr(locale, 'tool_info.menu'),
+        icon: Icons.info_outline,
+        onSelected: () => showToolInfo(
+          context,
+          tool: tool,
+          memberId: member,
+          locale: locale,
+          openUrl: _services.openUrl,
+        ),
       ),
     ];
     final texts = _data.toolListTexts.forRow(
@@ -573,6 +586,9 @@ class _TabHostState extends State<TabHost> {
       tools: group == null ? tools : toolGroups(_services.tools)[group]!,
       groups: groups,
       search: _search(locale),
+      groupDescriptionLines: _data.toolListTexts
+          .forRow(_services.profile.profile)
+          .descriptionLines,
       onGroup: (key) => _goRoot('/group/${key.split('.').last}'),
       onOpen: _open,
       lastUsed: _data.lastUsedByTool,

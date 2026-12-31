@@ -4286,5 +4286,6 @@
   "symboltables_zentradi.description": "Från TV-serien 'Robotech'",
   "symboltables_zodiac_z340.description": "Utan bokstäverna JKQXZ, eftersom de inte användes i meddelandet",
   "symboltables_zodiac_z408.description": "Utan bokstäverna JQZ, eftersom de inte användes i meddelandet",
-  "wherigo.description": "Extraherar flera data från Wherigo Cartridges. Visar mediafil, meddelandetexter, zoner och även möjliga dialogsvar."
+  "wherigo.description": "Extraherar flera data från Wherigo Cartridges. Visar mediafil, meddelandetexter, zoner och även möjliga dialogsvar.",
+  "group.language_games.description": "Hemligt språk för barn"
 }

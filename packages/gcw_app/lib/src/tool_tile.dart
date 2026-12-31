@@ -177,8 +177,6 @@ class ToolTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 600;
     final hasMenu = info.actions.isNotEmpty;
-    final main = MainCategory.of(tool);
-    final category = main == null ? tool.category : tr(locale, main.titleKey);
     final resume = info.resume;
     final texts = info.texts;
     final description = texts.descriptionLines > 0 ? tool.descriptionKey : null;
@@ -225,7 +223,7 @@ class ToolTile extends StatelessWidget {
           children: [
             // Ohne Beschreibung nennt die Zeile die Kategorie.
             if (description == null)
-              Text(category)
+              Text(categoryTitle(locale, tool))
             else
               Text(
                 tr(locale, description),

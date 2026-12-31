@@ -3436,5 +3436,7 @@
   "symboltables_weather_n.description": "Zasięg chmur",
   "symboltables_weather_w.description": "Poprzednia pogoda",
   "symboltables_weather_ww.description": "Aktualna pogoda",
-  "wherigo.description": "Rozpakowuje kilka danych z kaset Wherigo. Pokazuje plik mediów, teksty wiadomości, strefy, a nawet możliwe odpowiedzi."
+  "wherigo.description": "Rozpakowuje kilka danych z kaset Wherigo. Pokazuje plik mediów, teksty wiadomości, strefy, a nawet możliwe odpowiedzi.",
+  "tool_info.online": "Dostępny",
+  "group.language_games.description": "Tajne języki dla dzieci"
 }
