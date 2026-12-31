@@ -4754,5 +4754,6 @@
   "symboltables_zodiac_z340.description": "Bez písmen JKQXZ, pretože v správe neboli použité",
   "symboltables_zodiac_z408.description": "Bez písmen JQZ, pretože v správe neboli použité",
   "wherigo.description": "Extrahuje rôzne údaje z Wherigo cartridge. Zobrazuje mediálne súbory, texty správ, zóny a dokonca aj možné odpovede v dialógoch.",
-  "group.language_games.description": "Tajné jazyky pre deti"
+  "group.language_games.description": "Tajné jazyky pre deti",
+  "tool_panel.open": "Otvoriť"
 }

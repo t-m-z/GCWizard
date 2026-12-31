@@ -1322,5 +1322,6 @@
   "symboltables_terzi.description": "Sistema tátil de Francesco Lana de Terzi, alternativa ao Braille",
   "symboltables_yan_koryani.description": "Do jogo de role-play 'Tékumel'",
   "symboltables_zodiac_z340.description": "Sem as letras JKQXZ, porque não foram usadas na mensagem",
-  "symboltables_zodiac_z408.description": "Sem as letras JQZ, porque não foram usadas na mensagem"
+  "symboltables_zodiac_z408.description": "Sem as letras JQZ, porque não foram usadas na mensagem",
+  "tool_panel.open": "Abrir"
 }

@@ -124,6 +124,7 @@ class ToolTile extends StatelessWidget {
     this.info = ToolTileInfo.none,
     this.hit,
     this.focusNode,
+    this.besidePanel = false,
   });
 
   final ToolDefinition tool;
@@ -134,6 +135,10 @@ class ToolTile extends StatelessWidget {
   /// Als Suchtreffer: Titel mit hervorgehobenen Stellen, „gefunden über …“.
   final ToolSearchHit? hit;
   final FocusNode? focusNode;
+
+  /// Neben dem Info-Panel zeigt die Zeile nur den Stern offen; das ganze Menü
+  /// kommt mit Langdruck oder Rechtsklick (ui:APP-97, ui:APP-103).
+  final bool besidePanel;
   final String locale;
   final VoidCallback onTap;
   final ToolTileInfo info;
@@ -190,12 +195,13 @@ class ToolTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final action in info.actions)
-            IconButton(
-              key: ValueKey('tool.menu.${action.id}'),
-              tooltip: action.label,
-              icon: Icon(action.icon),
-              onPressed: action.onSelected,
-            ),
+            if (!besidePanel || action.id == 'favorite')
+              IconButton(
+                key: ValueKey('tool.menu.${action.id}'),
+                tooltip: action.label,
+                icon: Icon(action.icon),
+                onPressed: action.onSelected,
+              ),
           Icon(
             tool.runMode == RunMode.manual
                 ? Icons.timelapse
@@ -208,7 +214,7 @@ class ToolTile extends StatelessWidget {
         tool.runMode == RunMode.manual ? Icons.timelapse : Icons.chevron_right,
       );
     }
-    return Card(
+    final row = Card(
       margin: EdgeInsets.zero,
       child: ListTile(
         key: ValueKey(['tool.${tool.id}', ?memberId].join('.')),
@@ -258,10 +264,15 @@ class ToolTile extends StatelessWidget {
         onTap: onTap,
         // Kompakt: Langdruck öffnet das Menü als Sheet. Ab 600 dp gibt es
         // stattdessen die offene Aktionsspalte (kein Langdruck).
-        onLongPress: hasMenu && !wide
+        onLongPress: hasMenu && (!wide || besidePanel)
             ? () => showToolActions(context, info.actions)
             : null,
       ),
+    );
+    if (!hasMenu || !besidePanel) return row;
+    return GestureDetector(
+      onSecondaryTap: () => showToolActions(context, info.actions),
+      child: row,
     );
   }
 }

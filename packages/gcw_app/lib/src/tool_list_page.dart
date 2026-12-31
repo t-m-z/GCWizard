@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_scope.dart';
 import 'l10n.dart';
 import 'tokens.dart';
+import 'tool_detail_panel.dart';
 import 'tool_sort.dart';
 import 'tool_tile.dart';
 import 'ui_kit/gcw_choice.dart';
@@ -19,6 +20,9 @@ import 'ui_kit/gcw_grouped_list.dart';
 
 /// Ab so vielen Einträgen erscheinen Suche und Sortierung (ui:APP-92).
 const _controlsMinItems = 13;
+
+/// Fensterbreite, ab der das Info-Panel Platz hat (Klasse „expanded“).
+const _panelMinWidth = 1100;
 
 /// Eine Zeile: ein Tool oder eine Gruppe mit ihren Tools.
 typedef _Entry = ({
@@ -43,6 +47,7 @@ class ToolListPage extends StatefulWidget {
     this.infoOf = noTileInfo,
     this.sort = ToolSort.alphabetical,
     this.fixedOrder = false,
+    this.detailPanel = false,
   });
 
   final String title;
@@ -75,6 +80,10 @@ class ToolListPage extends StatefulWidget {
   /// anbietet: Gruppen haben eine feste Reihenfolge (TOOL-012, T3).
   final bool fixedOrder;
 
+  /// Info-Panel neben der Liste erlauben; es erscheint ab [_panelMinWidth] und
+  /// [_controlsMinItems] Einträgen (ui:APP-107).
+  final bool detailPanel;
+
   @override
   State<ToolListPage> createState() => _ToolListPageState();
 }
@@ -82,6 +91,50 @@ class ToolListPage extends StatefulWidget {
 class _ToolListPageState extends State<ToolListPage> {
   final TextEditingController _search = TextEditingController();
   late ToolSort _sort = widget.sort;
+
+  /// Zeile, die das Panel zeigt. Ein eigener Notifier: Beim Überfahren baut
+  /// sich nur das Panel neu, nicht die Liste.
+  final ValueNotifier<String?> _shown = ValueNotifier(null);
+
+  static String _idOf(_Entry entry) => entry.tool?.id ?? entry.group!;
+
+  /// Meldet Maus und Tastaturfokus einer Zeile an das Panel.
+  Widget _tracked(_Entry entry, Widget row) => MouseRegion(
+    onEnter: (_) => _shown.value = _idOf(entry),
+    child: Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onFocusChange: (focused) {
+        if (focused) _shown.value = _idOf(entry);
+      },
+      child: row,
+    ),
+  );
+
+  Widget _panel(String locale, List<_Entry> entries) => ValueListenableBuilder(
+    valueListenable: _shown,
+    builder: (context, shown, _) {
+      // Nicht mehr in der Liste: der erste Eintrag (ui:APP-108).
+      final entry = entries.firstWhere(
+        (entry) => _idOf(entry) == shown,
+        orElse: () => entries.first,
+      );
+      return switch (entry.tool) {
+        final tool? => ToolDetailPanel.tool(
+          tool,
+          locale: locale,
+          info: widget.infoOf(tool),
+          onOpen: () => widget.onOpen(tool),
+        ),
+        null => ToolDetailPanel.group(
+          entry.group!,
+          locale: locale,
+          members: entry.members,
+          onOpen: () => widget.onGroup?.call(entry.group!),
+        ),
+      };
+    },
+  );
 
   /// Die Einstellung kann erst nach der Seite geladen sein.
   @override
@@ -93,6 +146,7 @@ class _ToolListPageState extends State<ToolListPage> {
   @override
   void dispose() {
     _search.dispose();
+    _shown.dispose();
     super.dispose();
   }
 
@@ -147,7 +201,12 @@ class _ToolListPageState extends State<ToolListPage> {
           ),
     ];
     if (controls || !widget.fixedOrder) entries.sort(_compare);
-    return Padding(
+    final panel =
+        widget.detailPanel &&
+        controls &&
+        entries.isNotEmpty &&
+        MediaQuery.sizeOf(context).width >= _panelMinWidth;
+    final list = Padding(
       padding: const EdgeInsets.fromLTRB(
         GcwMetrics.space16,
         GcwMetrics.space8,
@@ -217,25 +276,42 @@ class _ToolListPageState extends State<ToolListPage> {
                       titleOf: (entry) => _pinned(entry) ? '' : entry.title,
                       // Buchstabentrenner nur bei A–Z (ui:APP-94).
                       grouped: _sort == ToolSort.alphabetical,
-                      itemBuilder: (context, entry) => switch (entry.tool) {
-                        final tool? => ToolTile(
-                          tool: tool,
-                          locale: locale,
-                          onTap: () => widget.onOpen(tool),
-                          info: widget.infoOf(tool),
-                        ),
-                        null => _GroupTile(
-                          key: ValueKey('group.${entry.group}'),
-                          entry: entry,
-                          locale: locale,
-                          descriptionLines: widget.groupDescriptionLines,
-                          onTap: () => widget.onGroup?.call(entry.group!),
-                        ),
+                      itemBuilder: (context, entry) {
+                        final row = switch (entry.tool) {
+                          final tool? => ToolTile(
+                            tool: tool,
+                            locale: locale,
+                            onTap: () => widget.onOpen(tool),
+                            info: widget.infoOf(tool),
+                            besidePanel: panel,
+                          ),
+                          null => _GroupTile(
+                            key: ValueKey('group.${entry.group}'),
+                            entry: entry,
+                            locale: locale,
+                            descriptionLines: widget.groupDescriptionLines,
+                            onTap: () => widget.onGroup?.call(entry.group!),
+                          ),
+                        };
+                        return panel ? _tracked(entry, row) : row;
                       },
                     ),
             ),
           ],
         ),
+      ),
+    );
+    if (!panel) return list;
+    return LayoutBuilder(
+      builder: (context, box) => Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: list),
+          SizedBox(
+            width: ToolDetailPanel.widthOf(context, box.maxWidth),
+            child: _panel(locale, entries),
+          ),
+        ],
       ),
     );
   }
