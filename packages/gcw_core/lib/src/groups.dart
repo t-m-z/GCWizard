@@ -28,3 +28,30 @@ Map<String, List<ToolDefinition>> toolGroups(List<ToolDefinition> tools) {
   // Auch die Gruppen selbst stabil sortieren (nach ID).
   return {for (final key in groups.keys.toList()..sort()) key: groups[key]!};
 }
+
+/// Textschlüssel der Beschreibung je Gruppe (ui:APP-82). Eine neue Gruppe
+/// kommt hier dazu.
+const groupDescriptionKeys = <String, String>{
+  'group.astronomy': 'group.astronomy.description',
+  'group.colors': 'group.colors.description',
+  'group.combinatorics': 'group.combinatorics.description',
+  'group.coordinates': 'group.coordinates.description',
+  'group.cross_sums': 'group.cross_sums.description',
+  'group.dates': 'group.dates.description',
+  'group.dna': 'group.dna.description',
+  'group.hashes': 'group.hashes.description',
+  'group.ip_addresses': 'group.ip_addresses.description',
+  'group.keyboards': 'group.keyboards.description',
+  'group.language_games': 'group.language_games.description',
+  'group.letter_codes': 'group.letter_codes.description',
+  'group.numbers': 'group.numbers.description',
+  'group.periodic_table': 'group.periodic_table.description',
+  'group.primes': 'group.primes.description',
+  'group.randomizer': 'group.randomizer.description',
+  'group.resistors': 'group.resistors.description',
+  'group.science': 'group.science.description',
+  'group.triangles': 'group.triangles.description',
+  'group.uic': 'group.uic.description',
+  'group.weather': 'group.weather.description',
+  'group.wherigo': 'group.wherigo.description',
+};

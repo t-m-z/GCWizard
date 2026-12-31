@@ -4738,5 +4738,7 @@
   "symboltables_zentradi.description": "De la serie de televisión 'Robotech'",
   "symboltables_zodiac_z340.description": "Sin las letras JKQXZ, porque no se utilizaron en el mensaje",
   "symboltables_zodiac_z408.description": "Sin las letras JQZ, porque no se utilizaron en el mensaje",
-  "wherigo.description": "Extrae varios datos de los Cartuchos Wherigo. Muestra archivos multimedia, textos de mensajes, zonas e incluso posibles respuestas de diálogo."
+  "wherigo.description": "Extrae varios datos de los Cartuchos Wherigo. Muestra archivos multimedia, textos de mensajes, zonas e incluso posibles respuestas de diálogo.",
+  "tool_info.online": "En línea",
+  "group.language_games.description": "Idiomas secretos para niños"
 }

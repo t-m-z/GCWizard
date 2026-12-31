@@ -2235,5 +2235,6 @@
   "symboltables_dragon_language.description": "Videopelistä 'The Elder Scrolls: Skyrim'",
   "symboltables_dragon_runes.description": "Roolipelistä 'Dragonlords'",
   "symboltables_icecodes.description": "Kuvailee jääpintojen kuntoa vesimuodostumissa",
-  "symboltables_tamil_numerals.description": "Intialainen skripti"
+  "symboltables_tamil_numerals.description": "Intialainen skripti",
+  "group.language_games.description": "Lasten salaiset kielet"
 }

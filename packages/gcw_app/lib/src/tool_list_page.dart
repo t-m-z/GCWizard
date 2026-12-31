@@ -37,6 +37,7 @@ class ToolListPage extends StatefulWidget {
     required this.onOpen,
     this.groups = const {},
     this.onGroup,
+    this.groupDescriptionLines = 0,
     this.lastUsed = const {},
     this.usageCounts = const {},
     this.infoOf = noTileInfo,
@@ -54,6 +55,9 @@ class ToolListPage extends StatefulWidget {
   /// Gruppen als eigene Zeilen: Textschlüssel → Tools (ui:APP-82).
   final Map<String, List<ToolDefinition>> groups;
   final void Function(String group)? onGroup;
+
+  /// Höchstens so viele Zeilen Beschreibung je Gruppe; 0 = keine.
+  final int groupDescriptionLines;
 
   /// Letzte Nutzung je Tool-ID (STATE-023) für die Sortierung „Zuletzt“.
   final Map<String, DateTime> lastUsed;
@@ -224,6 +228,7 @@ class _ToolListPageState extends State<ToolListPage> {
                           key: ValueKey('group.${entry.group}'),
                           entry: entry,
                           locale: locale,
+                          descriptionLines: widget.groupDescriptionLines,
                           onTap: () => widget.onGroup?.call(entry.group!),
                         ),
                       },
@@ -241,11 +246,13 @@ class _GroupTile extends StatelessWidget {
     super.key,
     required this.entry,
     required this.locale,
+    required this.descriptionLines,
     required this.onTap,
   });
 
   final _Entry entry;
   final String locale;
+  final int descriptionLines;
   final VoidCallback onTap;
 
   @override
@@ -257,7 +264,19 @@ class _GroupTile extends StatelessWidget {
         entry.title,
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
-      subtitle: Text(toolCount(locale, entry.members.length)),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (groupDescriptionKeys[entry.group] case final description?
+              when descriptionLines > 0)
+            Text(
+              tr(locale, description),
+              maxLines: descriptionLines,
+              overflow: TextOverflow.ellipsis,
+            ),
+          Text(toolCount(locale, entry.members.length)),
+        ],
+      ),
       trailing: const Icon(Icons.chevron_right),
       onTap: onTap,
     ),

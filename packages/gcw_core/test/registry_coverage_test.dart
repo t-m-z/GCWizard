@@ -108,6 +108,10 @@ void main() {
     }
   });
 
+  test('jede Gruppe hat eine Beschreibung (ui:APP-82)', () {
+    expect(groupDescriptionKeys.keys, toolGroups(toolDefinitions).keys);
+  });
+
   test('jedes Tool hat eine Beschreibung für die Listen (ui:APP-97)', () {
     expect([
       for (final tool in toolDefinitions)

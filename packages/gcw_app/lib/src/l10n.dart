@@ -47,6 +47,13 @@ String toolTitle(String locale, ToolDefinition tool, [String? memberId]) {
   return title;
 }
 
+/// Hauptkategorie eines Tools als Text.
+String categoryTitle(String locale, ToolDefinition tool) =>
+    switch (MainCategory.of(tool)) {
+      final main? => tr(locale, main.titleKey),
+      null => tool.category,
+    };
+
 /// [targets] alphabetisch nach Titel.
 List<ToolTarget> targetsByTitle(String locale, Iterable<ToolTarget> targets) {
   final titled = [

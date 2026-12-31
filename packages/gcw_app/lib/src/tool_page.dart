@@ -41,7 +41,6 @@ import 'history.dart';
 import 'l10n.dart';
 import 'ui_kit/gcw_choice.dart';
 import 'ui_kit/gcw_map.dart';
-import 'licenses_sheet.dart';
 import 'member_list.dart';
 import 'result_map.dart';
 import 'run_area.dart';
@@ -53,6 +52,7 @@ import 'services.dart';
 import 'share_dialog.dart';
 import 'tool_data.dart';
 import 'tool_form.dart';
+import 'tool_info_sheet.dart';
 import 'views/custom_views.dart';
 import 'views/symbol_table_library.dart';
 import 'views/symbol_table_view.dart';
@@ -449,15 +449,14 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
             onCopy: () => widget.onDuplicate?.call(_form.snapshot()),
             shareLabel: tr(locale, 'share'),
             onShare: _share,
-            licensesLabel: tr(locale, 'license.open'),
-            onLicenses: _definition.licenses.isEmpty
-                ? null
-                : () => showLicensesSheet(
-                    context,
-                    definition: _definition,
-                    locale: locale,
-                    openUrl: widget.services.openUrl,
-                  ),
+            infoLabel: tr(locale, 'tool_info.open'),
+            onInfo: () => showToolInfo(
+              context,
+              tool: _definition,
+              memberId: _form.member,
+              locale: locale,
+              openUrl: widget.services.openUrl,
+            ),
           ),
           const SizedBox(height: GcwMetrics.space8),
           Expanded(
@@ -719,8 +718,8 @@ class _Header extends StatelessWidget {
     required this.onCopy,
     required this.shareLabel,
     required this.onShare,
-    required this.licensesLabel,
-    required this.onLicenses,
+    required this.infoLabel,
+    required this.onInfo,
   });
 
   final String title;
@@ -730,10 +729,8 @@ class _Header extends StatelessWidget {
   final VoidCallback onCopy;
   final String shareLabel;
   final VoidCallback onShare;
-  final String licensesLabel;
-
-  /// `null`: Das Tool nennt keine Quellen, der Knopf fehlt.
-  final VoidCallback? onLicenses;
+  final String infoLabel;
+  final VoidCallback onInfo;
 
   @override
   Widget build(BuildContext context) => Row(
@@ -745,15 +742,34 @@ class _Header extends StatelessWidget {
           icon: const Icon(Icons.arrow_back),
         ),
       Expanded(
-        child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-      ),
-      if (onLicenses != null)
-        IconButton(
-          key: const ValueKey('licenses'),
-          tooltip: licensesLabel,
-          onPressed: onLicenses,
-          icon: const Icon(Icons.info_outline),
+        // Der Titel öffnet die Info zum Tool (ui:APP-109).
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Tooltip(
+            message: infoLabel,
+            child: InkWell(
+              key: const ValueKey('tool_info'),
+              borderRadius: BorderRadius.circular(GcwMetrics.space8),
+              onTap: onInfo,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        title,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                    ),
+                    const Icon(Icons.expand_more),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
+      ),
       IconButton(
         key: const ValueKey('share'),
         tooltip: shareLabel,
