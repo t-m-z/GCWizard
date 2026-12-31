@@ -598,5 +598,7 @@
   "group.triangles.description": "Points, circles and area of a triangle on the Earth’s surface",
   "group.uic.description": "Read the numbers and letters on railway vehicles",
   "group.weather.description": "Wind chill, heat, wind force and weather symbols",
-  "group.wherigo.description": "Read protected texts and answers in cartridges"
+  "group.wherigo.description": "Read protected texts and answers in cartridges",
+  "tool_panel.open": "Open",
+  "tool_panel.hint": "Click an entry to open the tool directly. This info appears when you point at an entry."
 }

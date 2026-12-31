@@ -10039,5 +10039,7 @@
   "group.triangles.description": "Punkte, Kreise und Fläche eines Dreiecks auf der Erdoberfläche",
   "group.uic.description": "Nummern und Buchstaben an Eisenbahnfahrzeugen entschlüsseln",
   "group.weather.description": "Windchill, Hitze, Windstärke und Wettersymbole",
-  "group.wherigo.description": "Geschützte Texte und Antworten in Cartridges lesen"
+  "group.wherigo.description": "Geschützte Texte und Antworten in Cartridges lesen",
+  "tool_panel.open": "Öffnen",
+  "tool_panel.hint": "Klick auf einen Eintrag öffnet das Tool direkt. Diese Info erscheint beim Überfahren."
 }

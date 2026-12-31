@@ -2236,5 +2236,6 @@
   "symboltables_dragon_runes.description": "Roolipelistä 'Dragonlords'",
   "symboltables_icecodes.description": "Kuvailee jääpintojen kuntoa vesimuodostumissa",
   "symboltables_tamil_numerals.description": "Intialainen skripti",
-  "group.language_games.description": "Lasten salaiset kielet"
+  "group.language_games.description": "Lasten salaiset kielet",
+  "tool_panel.open": "Avaa"
 }

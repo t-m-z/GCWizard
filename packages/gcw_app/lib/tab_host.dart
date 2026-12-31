@@ -598,6 +598,8 @@ class _TabHostState extends State<TabHost> {
           (category == null && group == null ? _allSort : null) ??
           _data.toolSort,
       fixedOrder: group != null,
+      // Symboltabellen erklären sich über ihre Bilder (ui:APP-107).
+      detailPanel: category != MainCategory.symbolTables,
     );
   }
 

@@ -11,6 +11,7 @@ import 'licenses_sheet.dart';
 import 'manual_link.dart';
 import 'services.dart';
 import 'tokens.dart';
+import 'tool_summary.dart';
 
 /// Auf dem Handy ein Sheet, ab 600 dp ein Dialog.
 Future<void> showToolInfo(
@@ -94,13 +95,6 @@ class _ToolInfoState extends State<_ToolInfo> {
     final tool = widget.tool;
     final locale = widget.locale;
     final theme = Theme.of(context);
-    final tokens = GcwTokens.of(context);
-    final secondary = TextStyle(color: tokens.textSecondary);
-    BoxDecoration box(double radius) => BoxDecoration(
-      color: tokens.fieldFill,
-      border: Border.all(color: tokens.hairline),
-      borderRadius: BorderRadius.circular(radius),
-    );
     return SingleChildScrollView(
       key: const ValueKey('tool_info_sheet'),
       padding: const EdgeInsets.fromLTRB(
@@ -114,38 +108,18 @@ class _ToolInfoState extends State<_ToolInfo> {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: GcwMetrics.space12,
         children: [
-          Semantics(
-            header: true,
-            child: Text(
-              toolTitle(locale, tool, widget.memberId),
-              style: theme.textTheme.titleLarge,
+          ToolSummary(
+            title: toolTitle(locale, tool, widget.memberId),
+            category: categoryTitle(locale, tool),
+            description: tr(
+              locale,
+              tool.descriptionKey ?? 'tool_info.no_description',
             ),
+            example: switch (tool.exampleKey) {
+              final key? => tr(locale, key),
+              null => null,
+            },
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: GcwMetrics.space12,
-              vertical: 4,
-            ),
-            decoration: box(16),
-            child: Text(
-              categoryTitle(locale, tool),
-              style: theme.textTheme.bodySmall,
-            ),
-          ),
-          Text(
-            tr(locale, tool.descriptionKey ?? 'tool_info.no_description'),
-            style: secondary,
-          ),
-          if (tool.exampleKey case final example?)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(GcwMetrics.space12),
-              decoration: box(10),
-              child: SelectableText(
-                tr(locale, example),
-                style: monoStyle(context),
-              ),
-            ),
           Card(
             margin: EdgeInsets.zero,
             child: Column(
@@ -189,7 +163,9 @@ class _ToolInfoState extends State<_ToolInfo> {
                     'tool_info.server',
                   ).replaceAll('{path}', '/tools/${tool.id}')
                 : tr(locale, 'tool_info.app_only'),
-            style: theme.textTheme.bodySmall?.merge(secondary),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: GcwTokens.of(context).textSecondary,
+            ),
           ),
         ],
       ),
