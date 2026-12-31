@@ -37,6 +37,31 @@ dart run gcw_server/bin/server.dart              # REST-Server auf Port 8080
 In Android Studio den Ordner `packages/gcw_app` öffnen. Der Flavor `normal` hat dieselbe App-ID wie die veröffentlichte
 App (`de.sman42.gc_wizard`); auf dem eigenen Handy deshalb `nightly` nehmen.
 
+## Eigenständige App (Android)
+
+Die Release-Fassung läuft ohne Rechner und Entwicklungsumgebung. Bei angeschlossenem Handy im Ordner `gcw_app`:
+
+```sh
+flutter build apk --release --flavor nightly
+flutter install --release --flavor nightly
+```
+
+Die Datei liegt danach unter `build/app/outputs/flutter-apk/app-nightly-release.apk`. GitHub baut sie bei jedem Merge
+nach `neubau-4.0` mit (Lauf „Neubau“, Artefakt `android-nightly`).
+
+- **Name und Symbol:** Jede Variante hat ihre eigenen. `normal` steht in `android/app/src/main/res`, `gold` und
+  `nightly` in `android/app/src/<variante>/res`. Alle stammen aus `../assets/logo`.
+- **Version:** `gcw_app/pubspec.yaml`. Die Zahl hinter dem `+` muss mit jeder Veröffentlichung steigen und über der der
+  alten App liegen.
+- **Signatur:** Ohne eigenen Schlüssel signiert der Debug-Schlüssel des Rechners. Android nimmt ein Update nur an, wenn
+  es denselben Schlüssel trägt; sonst muss man vorher deinstallieren, und die Daten sind weg. Für einen festen
+  Schlüssel `gcw_app/android/key.properties` mit `storeFile` (Pfad ab `android/app`), `storePassword`, `keyAlias` und
+  `keyPassword` anlegen. Die Datei ist nie einzuchecken. Auf GitHub leisten das die Secrets `ANDROID_KEYSTORE_BASE64`
+  (die `.jks`-Datei in Base64) und `ANDROID_KEY_PROPERTIES` (Inhalt der Datei, `storeFile=release.jks`).
+
+Im Browser lässt sich die Web-Fassung über „App installieren“ als eigenes Fenster mit Symbol ablegen, sobald sie auf
+einem Server mit `https` liegt (lokal reicht `localhost`).
+
 ## Prüfen
 
 Dieselben Schritte laufen auf GitHub (`.github/workflows/packages.yml`):
