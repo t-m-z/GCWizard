@@ -43,4 +43,5 @@ jobs:
       - if: always()
         run: |
           tail -20 emu.log
+          sudo apt-get -qq install -y imagemagick > /dev/null
           for f in shots/*.png; do echo "BILD $f"; convert $f -resize 360x -quality 60 jpg:- | base64 -w0; echo; done
