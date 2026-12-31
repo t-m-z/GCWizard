@@ -8,6 +8,8 @@ const homophoneDefinition = ToolDefinition(
   id: 'homophone',
   aliases: [ToolAlias('Homophone_homophone')],
   titleKey: 'tool.homophone',
+  descriptionKey: 'homophone.description',
+  exampleKey: 'homophone.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

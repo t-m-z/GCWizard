@@ -1,5 +1,7 @@
 {
   "tool.gcd": "Greatest common divisor (GCD)",
   "gcd.numbers": "Numbers",
-  "gcd.keywords": "gcd hcf highest common factor"
+  "gcd.keywords": "gcd hcf highest common factor",
+  "gcd.description": "Calculates the GCD of two Numbers",
+  "gcd.example": "24, 36 → 12"
 }

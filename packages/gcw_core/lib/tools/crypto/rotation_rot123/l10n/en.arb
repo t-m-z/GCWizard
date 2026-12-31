@@ -1,5 +1,7 @@
 {
   "tool.rotation_rot123": "ROT-123",
   "rotation_rot123.input": "Text",
-  "rotation_rot123.keywords": "rot123 rotx rotn rotation rotate shift"
+  "rotation_rot123.keywords": "rot123 rotx rotn rotation rotate shift",
+  "rotation_rot123.description": "Shifts first letter by 1, second letter by 2, ...",
+  "rotation_rot123.example": "ABC → BDF"
 }

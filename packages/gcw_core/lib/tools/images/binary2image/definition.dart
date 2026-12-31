@@ -8,6 +8,8 @@ const binary2imageDefinition = ToolDefinition(
   id: 'binary2image',
   aliases: [ToolAlias('Binary2Image_binary2image')],
   titleKey: 'tool.binary2image',
+  descriptionKey: 'binary2image.description',
+  exampleKey: 'binary2image.example',
   category: 'images',
   opensTools: [
     'hex_dump',

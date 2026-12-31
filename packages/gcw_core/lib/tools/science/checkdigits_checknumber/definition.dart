@@ -44,6 +44,7 @@ const checkDigitsCheckNumberDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.checkdigits_checknumber',
+  descriptionKey: 'checkdigits_checknumber.description',
   category: 'science',
   opensTools: ['uic_wagoncode'],
   body: FamilyBody(checkDigitMembers, [

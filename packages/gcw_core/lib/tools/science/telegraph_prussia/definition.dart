@@ -8,6 +8,7 @@ const prussiaTelegraphDefinition = ToolDefinition(
   id: 'telegraph_prussia',
   aliases: [ToolAlias('PrussiaTelegraph_telegraph_prussia')],
   titleKey: 'tool.telegraph_prussia',
+  descriptionKey: 'telegraph_prussia.description',
   category: 'science',
   codec: true,
   body: FormBody([

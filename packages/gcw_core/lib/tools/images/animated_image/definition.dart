@@ -8,6 +8,7 @@ const animatedImageDefinition = ToolDefinition(
   id: 'animated_image',
   aliases: [ToolAlias('AnimatedImage_animated_image')],
   titleKey: 'tool.animated_image',
+  descriptionKey: 'animated_image.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.split,

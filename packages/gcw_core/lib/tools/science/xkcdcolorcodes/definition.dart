@@ -8,6 +8,7 @@ const xkcdcolorcodesDefinition = ToolDefinition(
   id: 'xkcdcolorcodes',
   aliases: [ToolAlias('XKCDColorCodes_xkcdcolorcodes')],
   titleKey: 'tool.xkcdcolorcodes',
+  descriptionKey: 'xkcdcolorcodes.description',
   category: 'science',
   groups: ['group.colors'],
   opensTools: ['colors'],

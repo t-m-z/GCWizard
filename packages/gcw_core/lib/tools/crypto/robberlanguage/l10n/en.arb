@@ -1,5 +1,7 @@
 {
   "tool.robberlanguage": "Robber Language",
   "robberlanguage.input": "Text",
-  "robberlanguage.keywords": "gamelanguage secretlanguage astridlindgren kalleblomkvist"
+  "robberlanguage.keywords": "gamelanguage secretlanguage astridlindgren kalleblomkvist",
+  "robberlanguage.description": "Game Language, Secret Language",
+  "robberlanguage.example": "Robber → rorobobboberor"
 }

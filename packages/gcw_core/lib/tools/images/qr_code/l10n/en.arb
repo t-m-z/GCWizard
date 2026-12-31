@@ -15,5 +15,6 @@
   "error_qr_code_length": "The text is too long for a QR code with this error correction.",
   "error_qr_code_nothing": "No readable code found. A straight, sharp picture of the code alone helps.",
   "qr_code.keywords": "qr code barcode scan reader generator data matrix aztec pdf417 ean upc",
-  "qr_code.result": "QR code"
+  "qr_code.result": "QR code",
+  "qr_code.description": "Recognize QR code from image files · Create QR codes"
 }

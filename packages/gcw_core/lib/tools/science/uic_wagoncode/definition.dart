@@ -8,6 +8,8 @@ const uicWagoncodeDefinition = ToolDefinition(
   id: 'uic_wagoncode',
   aliases: [ToolAlias('UICWagonCode_uic_wagoncode')],
   titleKey: 'tool.uic_wagoncode',
+  descriptionKey: 'uic_wagoncode.description',
+  exampleKey: 'uic_wagoncode.example',
   category: 'science',
   groups: ['group.uic'],
   body: FormBody([FieldSpec('number', 'uic.number', TextFieldKind())]),

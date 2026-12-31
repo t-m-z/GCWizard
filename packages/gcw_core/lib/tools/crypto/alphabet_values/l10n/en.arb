@@ -23,5 +23,7 @@
   "alphabet_values.calculation": "Calculate sums per",
   "alphabet_values.calculation_text": "Whole text",
   "alphabet_values.calculation_groups": "Word group",
-  "alphabet_values.result": "Result"
+  "alphabet_values.result": "Result",
+  "alphabet_values.description": "Letter to their position in the alphabet",
+  "alphabet_values.example": "A → 1, B → 2, C → 3, ..."
 }

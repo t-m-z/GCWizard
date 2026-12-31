@@ -1,5 +1,6 @@
 {
   "tool.numbersequence_digits": "Number sequences: number of digits",
   "numbersequence_digits.keywords": "oeis numbersequence integersequences digits",
-  "numbersequence_digits.digits": "Number of digits"
+  "numbersequence_digits.digits": "Number of digits",
+  "numbersequence_digits.description": "Returns numbers with a given number of digits"
 }

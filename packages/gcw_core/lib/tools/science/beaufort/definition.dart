@@ -8,6 +8,8 @@ const beaufortDefinition = ToolDefinition(
   id: 'beaufort',
   aliases: [ToolAlias('Beaufort_beaufort')],
   titleKey: 'tool.beaufort',
+  descriptionKey: 'beaufort.description',
+  exampleKey: 'beaufort.example',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

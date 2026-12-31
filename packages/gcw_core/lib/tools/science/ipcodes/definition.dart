@@ -8,6 +8,7 @@ const ipcodesDefinition = ToolDefinition(
   id: 'ipcodes',
   aliases: [ToolAlias('IPCodes_ipcodes')],
   titleKey: 'tool.ipcodes',
+  descriptionKey: 'ipcodes.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

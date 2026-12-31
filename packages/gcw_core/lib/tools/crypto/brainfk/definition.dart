@@ -8,6 +8,8 @@ const brainfkDefinition = ToolDefinition(
   id: 'brainfk',
   aliases: [ToolAlias('Brainfk_brainfk')],
   titleKey: 'tool.brainfk',
+  descriptionKey: 'brainfk.description',
+  exampleKey: 'brainfk.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

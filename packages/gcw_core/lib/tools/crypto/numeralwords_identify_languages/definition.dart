@@ -10,6 +10,7 @@ const numeralWordsIdentifyLanguagesDefinition = ToolDefinition(
     ToolAlias('NumeralWordsIdentifyLanguages_numeralwords_identify_languages'),
   ],
   titleKey: 'tool.numeralwords_identify_languages',
+  descriptionKey: 'numeralwords_identify_languages.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec(

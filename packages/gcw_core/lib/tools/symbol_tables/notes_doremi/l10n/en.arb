@@ -1,4 +1,5 @@
 {
   "symboltables_notes_doremi.title": "Note System (DoReMi, Music Theory)",
-  "symboltables_notes_doremi.keywords": "symbol musical tones notes musicalnotes rests pauses musicnotes doremifalamiresisol solmisation solresol music notesystem 3lines lineswithdot"
+  "symboltables_notes_doremi.keywords": "symbol musical tones notes musicalnotes rests pauses musicnotes doremifalamiresisol solmisation solresol music notesystem 3lines lineswithdot",
+  "symboltables_notes_doremi.description": "Music notes, Octal system"
 }

@@ -8,6 +8,7 @@ const nemaDefinition = ToolDefinition(
   id: 'nema',
   aliases: [ToolAlias('NEMA_nema')],
   titleKey: 'tool.nema',
+  descriptionKey: 'nema.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'nema.input', TextFieldKind(multiline: true)),

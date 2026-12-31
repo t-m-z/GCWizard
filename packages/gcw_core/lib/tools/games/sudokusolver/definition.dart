@@ -8,6 +8,7 @@ const sudokusolverDefinition = ToolDefinition(
   id: 'sudokusolver',
   aliases: [ToolAlias('SudokuSolver_sudokusolver')],
   titleKey: 'tool.sudokusolver',
+  descriptionKey: 'sudokusolver.description',
   category: 'games',
   body: FormBody([
     FieldSpec('board', 'board.board', BoardFieldKind()),

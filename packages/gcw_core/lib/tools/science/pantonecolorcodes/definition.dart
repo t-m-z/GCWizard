@@ -8,6 +8,7 @@ const pantonecolorcodesDefinition = ToolDefinition(
   id: 'pantonecolorcodes',
   aliases: [ToolAlias('PantoneColorCodes_pantonecolorcodes')],
   titleKey: 'tool.pantonecolorcodes',
+  descriptionKey: 'pantonecolorcodes.description',
   category: 'science',
   groups: ['group.colors'],
   opensTools: ['colors'],

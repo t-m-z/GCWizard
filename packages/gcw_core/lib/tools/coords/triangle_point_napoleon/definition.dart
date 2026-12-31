@@ -10,6 +10,7 @@ const trianglePointNapoleonDefinition = ToolDefinition(
     ToolAlias('EllipsoidTriangleNapoleonPoints_triangle_point_napoleon'),
   ],
   titleKey: 'tool.triangle_point_napoleon',
+  descriptionKey: 'triangle_point_napoleon.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

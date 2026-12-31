@@ -32,5 +32,7 @@
   "piano.octave_5": "2-line octave",
   "piano.octave_6": "3-line octave",
   "piano.octave_7": "4-line octave",
-  "piano.octave_8": "5-line octave"
+  "piano.octave_8": "5-line octave",
+  "piano.description": "Piano keys and its fundamental frequencies; 108 keys standard piano in twelve-tone equal temperament",
+  "piano.example": "63 → b\" | B5 | 987.7666 Hz"
 }

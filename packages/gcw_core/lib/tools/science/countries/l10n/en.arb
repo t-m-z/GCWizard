@@ -18,5 +18,6 @@
   "countries.ioccode.keywords": "olympic games committee",
   "member.countries_embassycodes_ger": "Diplomatic plates (Germany)",
   "countries.embassycodes_ger": "Number",
-  "countries.embassycodes_ger.keywords": "embassy diplomat car license plate"
+  "countries.embassycodes_ger.keywords": "embassy diplomat car license plate",
+  "countries.description": "Calling Codes, Vehicle Registration Codes, ISO and IOC Codes, Flags, ..."
 }

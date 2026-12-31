@@ -8,5 +8,7 @@
   "uic_wagoncode_passenger_lettercodes.country_85": "Switzerland, SBB",
   "uic_wagoncode_passenger_lettercodes.country_74": "Sweden",
   "uic_wagoncode_passenger_lettercodes.country_76": "Norway",
-  "uic_wagoncode_passenger_lettercodes.country_other": "other country"
+  "uic_wagoncode_passenger_lettercodes.country_other": "other country",
+  "uic_wagoncode_passenger_lettercodes.description": "Decodes letter codes for wagon classifications from passenger coaches",
+  "uic_wagoncode_passenger_lettercodes.example": "WR → Dining car"
 }

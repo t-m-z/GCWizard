@@ -8,6 +8,7 @@ const steinheilTelegraphDefinition = ToolDefinition(
   id: 'telegraph_steinheil',
   aliases: [ToolAlias('SteinheilTelegraph_telegraph_steinheil')],
   titleKey: 'tool.telegraph_steinheil',
+  descriptionKey: 'telegraph_steinheil.description',
   category: 'science',
   codec: true,
   body: FormBody([

@@ -8,5 +8,7 @@
   "right_ascension_to_degree.degrees": "Degrees",
   "error_right_ascension_format": "Please enter the right ascension as hours, minutes and seconds, for example 4:27:40.386.",
   "error_right_ascension_degrees": "Please enter degrees, for example 66.918275 or 66° 55' 5.79\".",
-  "right_ascension_to_degree.keywords": "astronomy star coordinates hour angle equatorial ra"
+  "right_ascension_to_degree.keywords": "astronomy star coordinates hour angle equatorial ra",
+  "right_ascension_to_degree.description": "Converts the equatorial coordinate system (right ascension) into degrees",
+  "right_ascension_to_degree.example": "4:27:40.386 → 66.918275°"
 }

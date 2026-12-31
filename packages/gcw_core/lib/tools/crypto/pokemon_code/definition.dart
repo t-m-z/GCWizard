@@ -8,6 +8,7 @@ const pokemonCodeDefinition = ToolDefinition(
   id: 'pokemon_code',
   aliases: [ToolAlias('Pokemon_pokemon_code')],
   titleKey: 'tool.pokemon_code',
+  exampleKey: 'pokemon_code.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

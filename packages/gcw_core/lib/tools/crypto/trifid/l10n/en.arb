@@ -7,5 +7,7 @@
   "trifid.block": "Block size",
   "trifid.grid": "Used squares",
   "error_trifid_key": "Besides A–Z there is room for only one other character.",
-  "trifid.keywords": "felix delastelle polybios polybius square transposition"
+  "trifid.keywords": "felix delastelle polybios polybius square transposition",
+  "trifid.description": "Encryption based on three 3x3 Squares",
+  "trifid.example": "HELLO → BQBRO"
 }

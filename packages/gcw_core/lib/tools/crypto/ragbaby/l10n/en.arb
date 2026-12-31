@@ -8,5 +8,7 @@
   "ragbaby.alphabet_36": "26 letters and digits",
   "ragbaby.result": "Text",
   "ragbaby.secret_alphabet": "Alphabet from the key",
-  "ragbaby.keywords": "polyalphabetic ragbabycipher substitution"
+  "ragbaby.keywords": "polyalphabetic ragbabycipher substitution",
+  "ragbaby.description": "Poly-alphabetic substitution cipher with a 24 letters alphabet.",
+  "ragbaby.example": "Hello World → Igopt Zrvqk"
 }

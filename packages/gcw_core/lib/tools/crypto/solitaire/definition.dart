@@ -8,6 +8,8 @@ const solitaireDefinition = ToolDefinition(
   id: 'solitaire',
   aliases: [ToolAlias('Solitaire_solitaire')],
   titleKey: 'tool.solitaire',
+  descriptionKey: 'solitaire.description',
+  exampleKey: 'solitaire.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

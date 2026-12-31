@@ -1,5 +1,6 @@
 {
   "tool.base64": "Base64",
   "base64.input": "Text or Base64",
-  "base64.keywords": "base64 encoding mime"
+  "base64.keywords": "base64 encoding mime",
+  "base64.example": "QmxhYmx1Yj8="
 }

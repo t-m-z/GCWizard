@@ -10,5 +10,7 @@
   "punchtape.figures": "Figures only",
   "punchtape.rising": "Holes in the order 1 2 3 …",
   "punchtape.falling": "Holes in the order 5 4 3 2 1",
-  "punchtape.strip": "Tape"
+  "punchtape.strip": "Tape",
+  "punchtape.description": "Buildung punchtape using CCITT-Codes",
+  "punchtape.example": "GCW → [OO .O ] [ OO.O ] [O  .OO]"
 }

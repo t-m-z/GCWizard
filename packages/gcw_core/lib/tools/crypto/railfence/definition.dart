@@ -8,6 +8,7 @@ const railFenceDefinition = ToolDefinition(
   id: 'railfence',
   aliases: [ToolAlias('RailFence_railfence')],
   titleKey: 'tool.railfence',
+  descriptionKey: 'railfence.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

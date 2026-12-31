@@ -15,5 +15,7 @@
   "substitutionbreaker.rules": "Rules for “Substitution”",
   "substitutionbreaker.keywords": "substitution crack solve codebreaker cryptogram monoalphabetic",
   "error_substitutionbreaker_short": "The text needs at least four letters of this language.",
-  "error_substitutionbreaker_asset": "The table for this language is missing."
+  "error_substitutionbreaker_asset": "The table for this language is missing.",
+  "substitutionbreaker.description": "Chance to automatically break monoalphabetic replacement ciphers",
+  "substitutionbreaker.example": "QFRQ → TEST"
 }

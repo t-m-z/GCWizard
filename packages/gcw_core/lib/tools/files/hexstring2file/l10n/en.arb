@@ -14,5 +14,7 @@
   "error_hexstring2file_sign": "“{sign}” is not a digit here",
   "error_hexstring2file_bits": "{count} bits are not a multiple of 8",
   "error_hexstring2file_odd": "{count} hexadecimal digits: one is missing or too many",
-  "error_hexstring2file_empty": "There are no digits"
+  "error_hexstring2file_empty": "There are no digits",
+  "hexstring2file.description": "Converts hexadecimal numbers to a file",
+  "hexstring2file.example": "50 4B 03 04 → File"
 }

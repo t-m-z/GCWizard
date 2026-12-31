@@ -13,5 +13,6 @@
   "astronomy_moonposition.phase_5": "Full moon",
   "astronomy_moonposition.phase_6": "Waning gibbous",
   "astronomy_moonposition.phase_7": "Last quarter",
-  "astronomy_moonposition.phase_8": "Waning crescent"
+  "astronomy_moonposition.phase_8": "Waning crescent",
+  "astronomy_moonposition.description": "Position of the Moon (Azimuth, Altitude, ...) + Phase (Age, Illumination, ...)"
 }

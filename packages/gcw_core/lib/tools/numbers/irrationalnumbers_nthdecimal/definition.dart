@@ -38,6 +38,7 @@ const irrationalNumbersNthDecimalDefinition = ToolDefinition(
     ToolAlias('TauNthDecimal_irrationalnumbers_nthdecimal', {'member': 'tau'}),
   ],
   titleKey: 'tool.irrationalnumbers_nthdecimal',
+  descriptionKey: 'irrationalnumbers_nthdecimal.description',
   category: 'numbers',
   body: FamilyBody(irrationalNumberMembers, [
     FieldSpec(

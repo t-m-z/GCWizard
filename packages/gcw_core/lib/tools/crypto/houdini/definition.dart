@@ -8,6 +8,8 @@ const houdiniDefinition = ToolDefinition(
   id: 'houdini',
   aliases: [ToolAlias('Houdini_houdini')],
   titleKey: 'tool.houdini',
+  descriptionKey: 'houdini.description',
+  exampleKey: 'houdini.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

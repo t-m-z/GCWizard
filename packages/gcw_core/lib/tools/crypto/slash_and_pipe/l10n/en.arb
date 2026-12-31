@@ -8,5 +8,6 @@
   "slash_and_pipe.slash": "Sign for /",
   "slash_and_pipe.pipe": "Sign for |",
   "slash_and_pipe.backslash": "Sign for \\",
-  "slash_and_pipe.keywords": "underland gregor suzannecollins codeofclaw strokes"
+  "slash_and_pipe.keywords": "underland gregor suzannecollins codeofclaw strokes",
+  "slash_and_pipe.example": "A → |, B → |\\, C → ||"
 }

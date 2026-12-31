@@ -278,6 +278,34 @@ class SettingsPage extends StatelessWidget {
             Card(
               clipBehavior: Clip.antiAlias,
               child: SwitchListTile(
+                key: const ValueKey('settings.list_descriptions'),
+                secondary: const Icon(Icons.short_text),
+                title: Text(tr(locale, 'settings.list_descriptions')),
+                subtitle: Text(tr(locale, 'settings.list_descriptions_hint')),
+                value: data.toolListTexts.showsDescriptions(profile.profile),
+                onChanged: (value) => data.setToolListTexts(
+                  data.toolListTexts.copyWith(descriptions: value),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
+                key: const ValueKey('settings.list_examples'),
+                secondary: const Icon(Icons.code),
+                title: Text(tr(locale, 'settings.list_examples')),
+                subtitle: Text(tr(locale, 'settings.list_examples_hint')),
+                value: data.toolListTexts.showsExamples(profile.profile),
+                onChanged: (value) => data.setToolListTexts(
+                  data.toolListTexts.copyWith(examples: value),
+                ),
+              ),
+            ),
+            const SizedBox(height: GcwMetrics.space8),
+            Card(
+              clipBehavior: Clip.antiAlias,
+              child: SwitchListTile(
                 key: const ValueKey('settings.restore_tabs'),
                 secondary: const Icon(Icons.tab),
                 title: Text(tr(locale, 'settings.restore_tabs')),

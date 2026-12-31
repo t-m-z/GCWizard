@@ -10,5 +10,6 @@
   "randomizer_lists.number": "Count or group size",
   "randomizer_lists.limit": "Limit for groups (0 = none)",
   "randomizer_lists.group": "Group",
-  "randomizer_lists.members": "Entries"
+  "randomizer_lists.members": "Entries",
+  "randomizer_lists.description": "Random operations on stored lists"
 }

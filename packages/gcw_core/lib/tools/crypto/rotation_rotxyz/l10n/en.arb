@@ -2,5 +2,7 @@
   "tool.rotation_rotxyz": "ROT-XYZ",
   "rotation_rotxyz.input": "Text",
   "rotation_rotxyz.key": "Key, for example 1,3,5 or ACE",
-  "rotation_rotxyz.keywords": "rotx rotn rotation rotate shift vigenere"
+  "rotation_rotxyz.keywords": "rotx rotn rotation rotate shift vigenere",
+  "rotation_rotxyz.description": "Shifts first letter by arbitrary X, second letter by Y, ...",
+  "rotation_rotxyz.example": "ABC with key 1,3,5 → BEH"
 }

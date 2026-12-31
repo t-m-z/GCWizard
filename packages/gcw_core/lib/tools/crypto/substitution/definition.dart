@@ -8,6 +8,8 @@ const substitutionDefinition = ToolDefinition(
   id: 'substitution',
   aliases: [ToolAlias('Substitution_substitution')],
   titleKey: 'tool.substitution',
+  descriptionKey: 'substitution.description',
+  exampleKey: 'substitution.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'substitution.input', TextFieldKind(multiline: true)),

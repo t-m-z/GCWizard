@@ -8,6 +8,7 @@ const pophamTelegraphDefinition = ToolDefinition(
   id: 'telegraph_popham',
   aliases: [ToolAlias('PophamTelegraph_telegraph_popham')],
   titleKey: 'tool.telegraph_popham',
+  descriptionKey: 'telegraph_popham.description',
   category: 'science',
   codec: true,
   body: FormBody([

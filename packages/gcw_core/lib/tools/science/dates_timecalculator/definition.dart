@@ -8,6 +8,7 @@ const datesTimeCalculatorDefinition = ToolDefinition(
   id: 'dates_timecalculator',
   aliases: [ToolAlias('TimeCalculator_dates_timecalculator')],
   titleKey: 'tool.dates_timecalculator',
+  descriptionKey: 'dates_timecalculator.description',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

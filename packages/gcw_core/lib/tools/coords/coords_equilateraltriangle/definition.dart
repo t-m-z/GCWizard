@@ -8,6 +8,7 @@ const coordsEquilateraltriangleDefinition = ToolDefinition(
   id: 'coords_equilateraltriangle',
   aliases: [ToolAlias('EquilateralTriangle_coords_equilateraltriangle')],
   titleKey: 'tool.coords_equilateraltriangle',
+  descriptionKey: 'coords_equilateraltriangle.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

@@ -9,5 +9,6 @@
   "lueneburg_calculation_table.left": "Left",
   "lueneburg_calculation_table.right": "Right",
   "error_lueneburg_calculation_table_input": "Enter a calculation like 27+15 or 27-15 with numbers up to 4999",
-  "error_lueneburg_calculation_table_negative": "The right number must not be greater than the left one"
+  "error_lueneburg_calculation_table_negative": "The right number must not be greater than the left one",
+  "lueneburg_calculation_table.description": "Simulates Lüneburg's coin calculation table used in medieval ages to calculate with roman numbers"
 }

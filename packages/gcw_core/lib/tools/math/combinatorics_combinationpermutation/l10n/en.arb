@@ -2,5 +2,7 @@
   "tool.combinatorics_combinationpermutation": "Permuted combinations",
   "combinatorics_combinationpermutation.selection": "Selection",
   "combinatorics_combinationpermutation.arrangements": "Arrangements",
-  "combinatorics_combinationpermutation.keywords": "subsets arrangements characters"
+  "combinatorics_combinationpermutation.keywords": "subsets arrangements characters",
+  "combinatorics_combinationpermutation.description": "All subgroups and arrangements of characters",
+  "combinatorics_combinationpermutation.example": "ABC → A B C AB AC BA BC CA CB ABC ACB BAC BCA CAB CBA"
 }

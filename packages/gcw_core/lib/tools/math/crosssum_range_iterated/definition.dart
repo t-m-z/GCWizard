@@ -8,6 +8,7 @@ const crossSumRangeIteratedDefinition = ToolDefinition(
   id: 'crosssum_range_iterated',
   aliases: [ToolAlias('IteratedCrossSumRange_crosssum_range_iterated')],
   titleKey: 'tool.crosssum_range_iterated',
+  descriptionKey: 'crosssum_range_iterated.description',
   category: 'math',
   groups: ['group.cross_sums'],
   body: FormBody([

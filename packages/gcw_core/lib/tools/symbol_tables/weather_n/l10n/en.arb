@@ -1,4 +1,5 @@
 {
   "symboltables_weather_n.title": "Weather N",
-  "symboltables_weather_n.keywords": "symbol weather totalamount cloudcoverage"
+  "symboltables_weather_n.keywords": "symbol weather totalamount cloudcoverage",
+  "symboltables_weather_n.description": "Cloud coverage"
 }

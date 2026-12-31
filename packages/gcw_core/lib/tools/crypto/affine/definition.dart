@@ -9,6 +9,8 @@ const affineDefinition = ToolDefinition(
   id: 'affine',
   aliases: [ToolAlias('Affine_affine')],
   titleKey: 'tool.affine',
+  descriptionKey: 'affine.description',
+  exampleKey: 'affine.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

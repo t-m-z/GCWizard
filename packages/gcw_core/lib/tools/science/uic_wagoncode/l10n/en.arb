@@ -1,4 +1,6 @@
 {
   "tool.uic_wagoncode": "UIC wagon number",
-  "uic_wagoncode.keywords": "railway train carriage locomotive vehicle number"
+  "uic_wagoncode.keywords": "railway train carriage locomotive vehicle number",
+  "uic_wagoncode.description": "Decodes the UIC codes from railway vehicles and displays the related characteristics",
+  "uic_wagoncode.example": "91 80 6193 296-1"
 }

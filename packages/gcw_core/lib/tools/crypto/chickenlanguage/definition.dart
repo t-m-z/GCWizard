@@ -8,6 +8,8 @@ const chickenLanguageDefinition = ToolDefinition(
   id: 'chickenlanguage',
   aliases: [ToolAlias('ChickenLanguage_chickenlanguage')],
   titleKey: 'tool.chickenlanguage',
+  descriptionKey: 'chickenlanguage.description',
+  exampleKey: 'chickenlanguage.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

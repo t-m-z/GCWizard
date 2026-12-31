@@ -8,6 +8,8 @@ const vanityWordsSearchDefinition = ToolDefinition(
   id: 'vanity_words_search',
   aliases: [ToolAlias('VanityWordsTextSearch_vanity_words_search')],
   titleKey: 'tool.vanity_words_search',
+  descriptionKey: 'vanity_words_search.description',
+  exampleKey: 'vanity_words_search.example',
   category: 'science',
   body: FormBody([
     FieldSpec(

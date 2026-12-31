@@ -12,5 +12,6 @@
   "sort.result": "Result",
   "sort.number": "No.",
   "sort.part": "Part",
-  "sort.keywords": "order alphabetical"
+  "sort.keywords": "order alphabetical",
+  "sort.description": "Sorts characters, word groups or lines"
 }

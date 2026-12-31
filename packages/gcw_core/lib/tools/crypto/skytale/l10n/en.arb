@@ -4,5 +4,7 @@
   "skytale.rows": "Perimeter (rows)",
   "skytale.width": "Characters per field (strip width)",
   "skytale.columns": "Columns (0 = as many as needed)",
-  "skytale.keywords": "scytale stick transposition"
+  "skytale.keywords": "scytale stick transposition",
+  "skytale.description": "Write words on a leather band wrapped around a stick (transposition)",
+  "skytale.example": "ABCDEF → ADBECF"
 }

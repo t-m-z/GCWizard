@@ -1,5 +1,6 @@
 {
   "tool.triangle_point_circumcircle": "Circumcircle of a triangle",
   "triangle_point_circumcircle.center": "Circumcenter",
-  "triangle_point_circumcircle.keywords": "ellipsoid coordinates center equidistant"
+  "triangle_point_circumcircle.keywords": "ellipsoid coordinates center equidistant",
+  "triangle_point_circumcircle.description": "Calculates the circumcircle of a triangle from coordinates"
 }

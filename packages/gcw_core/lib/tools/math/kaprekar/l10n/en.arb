@@ -8,5 +8,7 @@
   "kaprekar.ascending": "Smallest",
   "kaprekar.difference": "Difference",
   "error_kaprekar_same_digits": "At least two digits must be different.",
-  "kaprekar.keywords": "kaprekar constant 6174 digits"
+  "kaprekar.keywords": "kaprekar constant 6174 digits",
+  "kaprekar.description": "Calculate the numbers and number of steps to reach Kaprekar's Constant",
+  "kaprekar.example": "1459  → 3: 8082, 8532, 6174"
 }

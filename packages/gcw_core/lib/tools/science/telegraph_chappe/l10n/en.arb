@@ -5,5 +5,6 @@
   "telegraph_chappe.digits": "Digits, 1794",
   "telegraph_chappe.numbers": "Codes 1 to 92, 1809",
   "telegraph_chappe.ascii": "1809 read as ASCII",
-  "telegraph_chappe.alphabet": "Letters, digits / Kulibin"
+  "telegraph_chappe.alphabet": "Letters, digits / Kulibin",
+  "telegraph_chappe.description": "Optical Telegraph with indicator arms invented by Claude Chappe, 1792"
 }

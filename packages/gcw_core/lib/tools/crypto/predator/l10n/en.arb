@@ -1,4 +1,5 @@
 {
   "tool.predator": "Predator",
-  "predator.keywords": "predator alien film movie yautja font countdown"
+  "predator.keywords": "predator alien film movie yautja font countdown",
+  "predator.description": "Graphical en/decoding of the Predator font from the movie 'Predator'"
 }

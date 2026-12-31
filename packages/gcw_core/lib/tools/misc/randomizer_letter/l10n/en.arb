@@ -13,5 +13,6 @@
   "randomizer_letter.case_small": "Lower case",
   "randomizer_letter.case_capital": "Upper case",
   "randomizer_letter.case_both": "Both",
-  "randomizer_letter.keywords": "letters alphabet"
+  "randomizer_letter.keywords": "letters alphabet",
+  "randomizer_letter.description": "Random generator for letters of different alphabets"
 }

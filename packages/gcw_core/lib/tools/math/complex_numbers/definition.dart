@@ -8,6 +8,8 @@ const complexNumbersDefinition = ToolDefinition(
   id: 'complex_numbers',
   aliases: [ToolAlias('ComplexNumbers_complex_numbers')],
   titleKey: 'tool.complex_numbers',
+  descriptionKey: 'complex_numbers.description',
+  exampleKey: 'complex_numbers.example',
   category: 'math',
   body: FormBody([
     FieldSpec(

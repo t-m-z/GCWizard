@@ -4,5 +4,6 @@
   "coords_intersection.angle_a": "Angle at A (°)",
   "coords_intersection.b": "Coordinate B",
   "coords_intersection.angle_b": "Angle at B (°)",
-  "coords_intersection.keywords": "triangulation triangle surveying angle"
+  "coords_intersection.keywords": "triangulation triangle surveying angle",
+  "coords_intersection.description": "From 2 given points the angles between the bearing to each other and a third one are known; Calculates the third point"
 }

@@ -8,6 +8,7 @@ const randomizerColorDefinition = ToolDefinition(
   id: 'randomizer_color',
   aliases: [ToolAlias('RandomizerColor_randomizer_color')],
   titleKey: 'tool.randomizer_color',
+  descriptionKey: 'randomizer_color.description',
   category: 'misc',
   groups: ['group.randomizer'],
   opensTools: ['colors'],

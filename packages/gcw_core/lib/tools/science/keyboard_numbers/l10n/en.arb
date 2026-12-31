@@ -22,5 +22,7 @@
   "keyboard_numbers.name_android_samsung_1": "Android, Samsung (Layer 1)",
   "keyboard_numbers.name_android_samsung_2": "Android, Samsung (Layer 2)",
   "keyboard_numbers.name_android_samsung_3": "Android, Samsung (Layer 3)",
-  "keyboard_numbers.name_android_samsung_4": "Android, Samsung (Layer 4)"
+  "keyboard_numbers.name_android_samsung_4": "Android, Samsung (Layer 4)",
+  "keyboard_numbers.description": "Converting numbers from/to special characters",
+  "keyboard_numbers.example": "52 34 678 → %\" §$ &/("
 }

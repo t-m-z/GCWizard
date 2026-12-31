@@ -7,5 +7,6 @@
   "shadowlength.bearing": "Direction of the shadow",
   "shadowlength.tip": "Tip of the shadow",
   "shadowlength.sun": "Position of the sun",
-  "error_no_shadow": "No shadow: the sun is below the horizon."
+  "error_no_shadow": "No shadow: the sun is below the horizon.",
+  "shadowlength.description": "Calculates the length of a shadow depending on the position, date and time"
 }

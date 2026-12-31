@@ -3,5 +3,6 @@
   "dicenets.die": "Die",
   "dicenets.die_right": "D6 right-handed (Western)",
   "dicenets.die_left": "D6 left-handed (China)",
-  "dicenets.keywords": "dice net d6 unfolded pips"
+  "dicenets.keywords": "dice net d6 unfolded pips",
+  "dicenets.description": "Show dice nets for 6-sided dice. For other dice, the numbering is not uniformly specified and depends e.g. on manufacturer."
 }

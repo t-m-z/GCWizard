@@ -8,6 +8,7 @@ const weddingAnniversariesDefinition = ToolDefinition(
   id: 'wedding_anniversaries',
   aliases: [ToolAlias('WeddingAnniversaries_wedding_anniversaries')],
   titleKey: 'tool.wedding_anniversaries',
+  descriptionKey: 'wedding_anniversaries.description',
   category: 'misc',
   body: FormBody([
     FieldSpec(

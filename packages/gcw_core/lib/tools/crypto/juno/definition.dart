@@ -8,6 +8,8 @@ const junoDefinition = ToolDefinition(
   id: 'juno',
   aliases: [ToolAlias('Juno_juno')],
   titleKey: 'tool.juno',
+  descriptionKey: 'juno.description',
+  exampleKey: 'juno.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

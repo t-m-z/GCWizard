@@ -10,5 +10,7 @@
   "karol_robot.keywords": "robot karol karel move beeper brick",
   "error_karol_robot_character": "Karel cannot write the character “{character}”.",
   "error_karol_robot_empty": "The program puts down nothing and sets no mark.",
-  "error_karol_robot_size": "The picture becomes too large (2000 by 2000 cells at most)."
+  "error_karol_robot_size": "The picture becomes too large (2000 by 2000 cells at most).",
+  "karol_robot.description": "Simple programming language, where a robot must be moved",
+  "karol_robot.example": "move turnLeft putbeeper → █"
 }

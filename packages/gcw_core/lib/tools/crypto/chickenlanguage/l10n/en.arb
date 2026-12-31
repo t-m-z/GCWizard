@@ -1,5 +1,7 @@
 {
   "tool.chickenlanguage": "Chicken Language",
   "chickenlanguage.input": "Text",
-  "chickenlanguage.keywords": "gamelanguage secretlanguage chickenspeak"
+  "chickenlanguage.keywords": "gamelanguage secretlanguage chickenspeak",
+  "chickenlanguage.description": "Game Language, Secret Language",
+  "chickenlanguage.example": "code → cohodefodehedefe"
 }

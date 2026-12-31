@@ -1,4 +1,5 @@
 {
   "tool.telegraph_popham": "Popham Telegraph",
-  "telegraph_popham.keywords": "telegraph optical arms semaphore united kingdom home riggs popham 1816"
+  "telegraph_popham.keywords": "telegraph optical arms semaphore united kingdom home riggs popham 1816",
+  "telegraph_popham.description": "Optical Telegraph with 2 indicator arms"
 }

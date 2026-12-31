@@ -7,5 +7,6 @@
   "hashes_hashbreaker.keywords": "checksum md5 sha crack break coordinates",
   "error_hashes_hashbreaker_hash": "A hash of this algorithm has {count} characters, only digits and A to F.",
   "error_hashes_hashbreaker_many": "Too many combinations, at most {max}.",
-  "error_hashes_hashbreaker_nothing": "No solution found among {count} texts."
+  "error_hashes_hashbreaker_nothing": "No solution found among {count} texts.",
+  "hashes_hashbreaker.description": "Configurable search for a solution of a hash value"
 }

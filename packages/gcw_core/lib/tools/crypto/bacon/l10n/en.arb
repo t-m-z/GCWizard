@@ -8,5 +8,7 @@
   "bacon.signs_ab": "A and B",
   "bacon.signs_01": "0 and 1",
   "bacon.swapped": "Swap the signs",
-  "bacon.keywords": "francisbacon baconian steganography"
+  "bacon.keywords": "francisbacon baconian steganography",
+  "bacon.description": "Letters to five-element groups of A and B",
+  "bacon.example": "XYZ → BABABBABBABABBB / 101011011010111"
 }

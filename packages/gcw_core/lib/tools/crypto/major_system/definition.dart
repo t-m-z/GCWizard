@@ -8,6 +8,8 @@ const majorSystemDefinition = ToolDefinition(
   id: 'major_system',
   aliases: [ToolAlias('MajorSystem_major_system')],
   titleKey: 'tool.major_system',
+  descriptionKey: 'major_system.description',
+  exampleKey: 'major_system.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'major_system.input', TextFieldKind(multiline: true)),

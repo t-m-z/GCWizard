@@ -8,6 +8,7 @@ const zodiacDefinition = ToolDefinition(
   id: 'zodiac',
   aliases: [ToolAlias('Zodiac_zodiac')],
   titleKey: 'tool.zodiac',
+  descriptionKey: 'zodiac.description',
   category: 'misc',
   body: FormBody([
     FieldSpec(

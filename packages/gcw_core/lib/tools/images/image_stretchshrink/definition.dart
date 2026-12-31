@@ -8,6 +8,7 @@ const imageStretchShrinkDefinition = ToolDefinition(
   id: 'image_stretchshrink',
   aliases: [ToolAlias('ImageStretchShrink_image_stretchshrink')],
   titleKey: 'tool.image_stretchshrink',
+  descriptionKey: 'image_stretchshrink.description',
   category: 'images',
   opensTools: [
     'hex_dump',

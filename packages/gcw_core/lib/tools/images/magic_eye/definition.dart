@@ -18,6 +18,7 @@ const magicEyeDefinition = ToolDefinition(
   id: 'magic_eye',
   aliases: [ToolAlias('MagicEyeSolver_magic_eye')],
   titleKey: 'tool.magic_eye',
+  descriptionKey: 'magic_eye.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.read,

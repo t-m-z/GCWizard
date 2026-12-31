@@ -6,5 +6,7 @@
   "kenny.key3": "Characters for 2",
   "kenny.case_sensitive": "Case sensitive",
   "error_kenny_key": "Three different characters or strings are needed.",
-  "kenny.keywords": "kennyscode southpark mpf mfp fmp fpm pmf pfm"
+  "kenny.keywords": "kennyscode southpark mpf mfp fmp fpm pmf pfm",
+  "kenny.description": "One letter to a three-element group of m, p, f; inspired by 'South Park'",
+  "kenny.example": "pmpmffpmfpmf"
 }

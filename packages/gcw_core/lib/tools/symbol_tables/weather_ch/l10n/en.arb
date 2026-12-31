@@ -1,4 +1,5 @@
 {
   "symboltables_weather_ch.title": "Weather CH",
-  "symboltables_weather_ch.keywords": "symbol weather ch clouds cloudformations"
+  "symboltables_weather_ch.keywords": "symbol weather ch clouds cloudformations",
+  "symboltables_weather_ch.description": "Clouds of type CH (High clouds)"
 }

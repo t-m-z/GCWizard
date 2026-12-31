@@ -1,4 +1,5 @@
 {
   "tool.crosssum_range_frequency": "Frequency of cross sums",
-  "crosssum_range_frequency.keywords": "digit sum range count"
+  "crosssum_range_frequency.keywords": "digit sum range count",
+  "crosssum_range_frequency.description": "Calculates cross sums and how often they occur within a range"
 }

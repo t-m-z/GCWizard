@@ -6,5 +6,6 @@
   "symboltables_ita1_1926_national_1": "National Symbol 1",
   "symboltables_ita1_1926_national_2": "National Symbol 2",
   "symboltables_ita1_1926_national_3": "National Symbol 3",
-  "symboltables_ita1_1926_national_4": "National Symbol 4"
+  "symboltables_ita1_1926_national_4": "National Symbol 4",
+  "symboltables_ita1_1926.description": "Teletype Code, derived from Baudot-Code"
 }

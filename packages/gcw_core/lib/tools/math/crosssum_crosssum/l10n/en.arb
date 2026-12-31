@@ -1,5 +1,7 @@
 {
   "tool.crosssum_crosssum": "Cross sum",
   "crosssum_crosssum.number": "Number",
-  "crosssum_crosssum.keywords": "digit sum digital root crosssums alternated iterated products"
+  "crosssum_crosssum.keywords": "digit sum digital root crosssums alternated iterated products",
+  "crosssum_crosssum.description": "Cross Sums of an Integer (incl. Digital root, alternated)",
+  "crosssum_crosssum.example": "42 → 6"
 }

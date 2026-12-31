@@ -8,6 +8,8 @@ const humidexDefinition = ToolDefinition(
   id: 'humidex',
   aliases: [ToolAlias('Humidex_humidex')],
   titleKey: 'tool.humidex',
+  descriptionKey: 'humidex.description',
+  exampleKey: 'humidex.example',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

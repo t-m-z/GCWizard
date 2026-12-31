@@ -2,5 +2,6 @@
   "tool.scrabbleoverview": "Scrabble: overview",
   "scrabbleoverview.letter": "Letter",
   "scrabbleoverview.value": "Value",
-  "scrabbleoverview.keywords": "letter values tiles points frequency"
+  "scrabbleoverview.keywords": "letter values tiles points frequency",
+  "scrabbleoverview.description": "Displays all letters of a specific Scrabble set with their values and frequencies"
 }

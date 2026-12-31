@@ -8,6 +8,8 @@ const echoDefinition = ToolDefinition(
   id: 'echo',
   aliases: [ToolAlias('Echo_echo')],
   titleKey: 'tool.echo',
+  descriptionKey: 'echo.description',
+  exampleKey: 'echo.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

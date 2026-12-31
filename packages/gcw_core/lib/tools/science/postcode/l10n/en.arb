@@ -25,5 +25,6 @@
   "postcode.length_l80": "80 bars (with fee protection)",
   "postcode.length_l69": "69 bars (with street, house no.)",
   "postcode.length_l36": "36 bars (postal code only)",
-  "postcode.length_l30": "30 bars (postal code before 1993)"
+  "postcode.length_l30": "30 bars (postal code before 1993)",
+  "postcode.description": "German Postal Code for Addresses"
 }

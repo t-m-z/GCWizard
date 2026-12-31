@@ -8,6 +8,7 @@ const urwigoTextdeobfuscationDefinition = ToolDefinition(
   id: 'urwigo_textdeobfuscation',
   aliases: [ToolAlias('UrwigoTextDeobfuscation_urwigo_textdeobfuscation')],
   titleKey: 'tool.urwigo_textdeobfuscation',
+  descriptionKey: 'urwigo_textdeobfuscation.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.obfuscate,

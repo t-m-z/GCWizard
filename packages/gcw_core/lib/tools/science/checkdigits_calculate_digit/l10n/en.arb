@@ -1,4 +1,5 @@
 {
   "tool.checkdigits_calculate_digit": "Check digits: calculate digit",
-  "checkdigits_calculate_digit.number": "Number without check digit"
+  "checkdigits_calculate_digit.number": "Number without check digit",
+  "checkdigits_calculate_digit.description": "Calculate the Check Digit for a given number"
 }

@@ -8,6 +8,8 @@ const polybiosDefinition = ToolDefinition(
   id: 'polybios',
   aliases: [ToolAlias('Polybios_polybios')],
   titleKey: 'tool.polybios',
+  descriptionKey: 'polybios.description',
+  exampleKey: 'polybios.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

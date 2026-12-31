@@ -8,6 +8,8 @@ const gcdDefinition = ToolDefinition(
   id: 'gcd',
   aliases: [ToolAlias('GCD_gcd')],
   titleKey: 'tool.gcd',
+  descriptionKey: 'gcd.description',
+  exampleKey: 'gcd.example',
   category: 'math',
   body: FormBody([
     FieldSpec('numbers', 'gcd.numbers', TextFieldKind(multiline: true)),

@@ -12,5 +12,6 @@
   "error_bowling_pins": "Frame {frame}: There are not that many pins left.",
   "error_bowling_spare": "Frame {frame}: A spare (/) is not possible here.",
   "error_bowling_length": "There are no more rolls after the tenth frame.",
-  "bowling.keywords": "strike spare pins score handicap"
+  "bowling.keywords": "strike spare pins score handicap",
+  "bowling.description": "Calculates Bowling scoreboards"
 }

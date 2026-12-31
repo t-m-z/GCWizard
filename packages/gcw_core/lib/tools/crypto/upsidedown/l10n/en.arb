@@ -1,5 +1,7 @@
 {
   "tool.upsidedown": "Upside Down Text",
   "upsidedown.input": "Text",
-  "upsidedown.keywords": "mirror upsidedown flip rotate 180 turn"
+  "upsidedown.keywords": "mirror upsidedown flip rotate 180 turn",
+  "upsidedown.description": "Flips and rotates a text",
+  "upsidedown.example": "YOU SHOULD RUN → NՈꓤ ꓷ⅂ՈOHS ՈO⅄"
 }

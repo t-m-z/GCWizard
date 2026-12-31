@@ -1,4 +1,5 @@
 {
   "symboltables_iso7010_mandatory.title": "Mandatory Signs",
-  "symboltables_iso7010_mandatory.keywords": "symbol iso7010"
+  "symboltables_iso7010_mandatory.keywords": "symbol iso7010",
+  "symboltables_iso7010_mandatory.description": "M-signs of ISO 7010"
 }

@@ -4,5 +4,6 @@
   "catan.game": "Game",
   "catan.game_base": "Base game",
   "catan.game_expansion": "Expansion",
-  "catan.keywords": "settlers of catan number tokens letters board game"
+  "catan.keywords": "settlers of catan number tokens letters board game",
+  "catan.description": "Letters to values of the number tokens"
 }

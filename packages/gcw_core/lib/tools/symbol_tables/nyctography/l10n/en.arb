@@ -3,5 +3,6 @@
   "symboltables_nyctography.keywords": "symbol lewsicarroll nyctography lines circle connected blackdots mastermind rightangles perpendicular",
   "symboltables_nyctography_date": "DATE DDMMYY FOLLOW",
   "symboltables_nyctography_digit": "NUMERALS FOLLOW",
-  "symboltables_nyctography_letter": "LETTER FOLLOW"
+  "symboltables_nyctography_letter": "LETTER FOLLOW",
+  "symboltables_nyctography.description": "A writing system from Lewis Carroll to be used in the dark"
 }

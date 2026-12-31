@@ -8,6 +8,7 @@ const ralcolorcodesDefinition = ToolDefinition(
   id: 'ralcolorcodes',
   aliases: [ToolAlias('RALColorCodes_ralcolorcodes')],
   titleKey: 'tool.ralcolorcodes',
+  descriptionKey: 'ralcolorcodes.description',
   category: 'science',
   groups: ['group.colors'],
   opensTools: ['colors'],

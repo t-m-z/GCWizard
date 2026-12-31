@@ -4,5 +4,6 @@
   "coords_orthogonalprojection_twopoints.start": "Start of the line",
   "coords_orthogonalprojection_twopoints.end": "End of the line",
   "coords_orthogonalprojection_twopoints.foot": "Nearest point on the line",
-  "coords_orthogonalprojection_twopoints.keywords": "perpendicular orthogonal distance"
+  "coords_orthogonalprojection_twopoints.keywords": "perpendicular orthogonal distance",
+  "coords_orthogonalprojection_twopoints.description": "From a given point: Finds the nearest point on a line (given by two points). Raising a perpendicular."
 }

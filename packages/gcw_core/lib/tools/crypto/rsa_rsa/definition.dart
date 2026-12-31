@@ -8,6 +8,7 @@ const rsaDefinition = ToolDefinition(
   id: 'rsa_rsa',
   aliases: [ToolAlias('RSA_rsa_rsa')],
   titleKey: 'tool.rsa_rsa',
+  descriptionKey: 'rsa_rsa.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

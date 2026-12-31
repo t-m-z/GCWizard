@@ -6,5 +6,6 @@
   "vanity_singletap.space_1": "1",
   "vanity_singletap.space_hash": "#",
   "vanity_singletap.space_asterisk": "*",
-  "vanity_singletap.keywords": "vanity phone keypad mobile keys t9 phoneword 1-800"
+  "vanity_singletap.keywords": "vanity phone keypad mobile keys t9 phoneword 1-800",
+  "vanity_singletap.example": "A → 2, B → 2, Z → 9"
 }

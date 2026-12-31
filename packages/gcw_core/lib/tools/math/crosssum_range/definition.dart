@@ -8,6 +8,7 @@ const crossSumRangeSearchDefinition = ToolDefinition(
   id: 'crosssum_range',
   aliases: [ToolAlias('CrossSumRange_crosssum_range')],
   titleKey: 'tool.crosssum_range',
+  descriptionKey: 'crosssum_range.description',
   category: 'math',
   groups: ['group.cross_sums'],
   body: FormBody([

@@ -3,5 +3,6 @@
   "rsa_e_checker.result": "Result",
   "rsa_e_checker.check": "Check",
   "rsa_e_checker.valid": "e fits p and q.",
-  "rsa_e_checker.invalid": "e does not fit: e and φ(N) have a common divisor."
+  "rsa_e_checker.invalid": "e does not fit: e and φ(N) have a common divisor.",
+  "rsa_e_checker.description": "Checks if chosen Public Key e is valid according to chosen prime numbers p and q"
 }

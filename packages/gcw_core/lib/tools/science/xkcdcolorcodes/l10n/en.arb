@@ -1,4 +1,5 @@
 {
   "tool.xkcdcolorcodes": "xkcd color names",
-  "xkcdcolorcodes.keywords": "colour code survey"
+  "xkcdcolorcodes.keywords": "colour code survey",
+  "xkcdcolorcodes.description": "XKCD Classic colors (Name)"
 }

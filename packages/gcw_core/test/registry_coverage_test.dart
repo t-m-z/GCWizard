@@ -112,6 +112,8 @@ void main() {
     final keys = <String>{
       for (final tool in toolDefinitions) ...[
         tool.titleKey,
+        ?tool.descriptionKey,
+        ?tool.exampleKey,
         ...tool.groups,
         ...tool.keywords, // Suchbegriffe sind ARB-Schlüssel (L10N-012)
         for (final field in tool.body.fields) ...[

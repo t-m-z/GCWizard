@@ -8,6 +8,7 @@ const guitarstringsDefinition = ToolDefinition(
   id: 'guitarstrings',
   aliases: [ToolAlias('GuitarStrings_guitarstrings')],
   titleKey: 'tool.guitarstrings',
+  descriptionKey: 'guitarstrings.description',
   category: 'science',
   codec: true,
   body: FormBody([

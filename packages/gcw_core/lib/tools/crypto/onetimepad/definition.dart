@@ -12,6 +12,8 @@ const oneTimePadDefinition = ToolDefinition(
     ToolAlias('one_time_pad'),
   ],
   titleKey: 'tool.onetimepad',
+  descriptionKey: 'onetimepad.description',
+  exampleKey: 'onetimepad.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

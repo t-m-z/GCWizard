@@ -1,5 +1,7 @@
 {
   "tool.spoonlanguage": "Spoon Language",
   "spoonlanguage.input": "Text",
-  "spoonlanguage.keywords": "gamelanguage secretlanguage spoonspeak"
+  "spoonlanguage.keywords": "gamelanguage secretlanguage spoonspeak",
+  "spoonlanguage.description": "Game Language, Secret Language",
+  "spoonlanguage.example": "Spoon → spolewoolewon"
 }

@@ -51,5 +51,7 @@
   "recycling.code_95": "Glass/Plastic",
   "recycling.code_96": "Glass/Aluminium",
   "recycling.code_97": "Glass/Tinplate",
-  "recycling.code_98": "Glass/Miscellaneous metals"
+  "recycling.code_98": "Glass/Miscellaneous metals",
+  "recycling.description": "Codes to identify the material of recyclables",
+  "recycling.example": "3 → PVC, 11 → NiMH"
 }

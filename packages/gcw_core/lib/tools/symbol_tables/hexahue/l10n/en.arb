@@ -1,4 +1,5 @@
 {
   "symboltables_hexahue.title": "Hexahue",
-  "symboltables_hexahue.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold hexahue pixel 3x2 colours colors colorcodes colourcodes 6squares"
+  "symboltables_hexahue.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold hexahue pixel 3x2 colours colors colorcodes colourcodes 6squares",
+  "symboltables_hexahue.description": "Every character represented by 3x2 colored pixels"
 }

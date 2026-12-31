@@ -8,6 +8,7 @@ const alcoholMassDefinition = ToolDefinition(
   id: 'alcoholmass',
   aliases: [ToolAlias('AlcoholMass_alcoholmass')],
   titleKey: 'tool.alcoholmass',
+  descriptionKey: 'alcoholmass.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

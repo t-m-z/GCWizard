@@ -8,6 +8,7 @@ const baconAnalyzeDefinition = ToolDefinition(
   id: 'bacon_analyze',
   aliases: [ToolAlias('BaconAnalyze_bacon_analyze')],
   titleKey: 'tool.bacon_analyze',
+  descriptionKey: 'bacon_analyze.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'bacon_analyze.input', TextFieldKind(multiline: true)),

@@ -213,5 +213,6 @@
   "ralcolorcodes.name_9017": "Traffic black",
   "ralcolorcodes.name_9018": "Papyrus white",
   "ralcolorcodes.name_9022": "Pearl light grey",
-  "ralcolorcodes.name_9023": "Pearl dark grey"
+  "ralcolorcodes.name_9023": "Pearl dark grey",
+  "ralcolorcodes.description": "RAL Classic colors (4 digits)"
 }

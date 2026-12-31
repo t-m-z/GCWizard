@@ -9,5 +9,6 @@
   "randomizer_password.special": "Special characters",
   "randomizer_password.special_characters": "Which special characters",
   "randomizer_password.entropy": "Estimated strength in bits",
-  "error_password_characters": "Choose at least one kind of character."
+  "error_password_characters": "Choose at least one kind of character.",
+  "randomizer_password.description": "Password generator with different options"
 }

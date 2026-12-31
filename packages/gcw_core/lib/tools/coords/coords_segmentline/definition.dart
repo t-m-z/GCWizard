@@ -8,6 +8,7 @@ const coordsSegmentlineDefinition = ToolDefinition(
   id: 'coords_segmentline',
   aliases: [ToolAlias('SegmentLine_coords_segmentline')],
   titleKey: 'tool.coords_segmentline',
+  descriptionKey: 'coords_segmentline.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

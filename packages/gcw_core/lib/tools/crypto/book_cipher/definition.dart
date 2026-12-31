@@ -8,6 +8,8 @@ const bookCipherDefinition = ToolDefinition(
   id: 'book_cipher',
   aliases: [ToolAlias('BookCipher_book_cipher')],
   titleKey: 'tool.book_cipher',
+  descriptionKey: 'book_cipher.description',
+  exampleKey: 'book_cipher.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

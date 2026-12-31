@@ -8,6 +8,7 @@ const sortDefinition = ToolDefinition(
   id: 'sort',
   aliases: [ToolAlias('Sort_sort')],
   titleKey: 'tool.sort',
+  descriptionKey: 'sort.description',
   category: 'science',
   body: FormBody([
     FieldSpec('input', 'sort.input', TextFieldKind(multiline: true)),

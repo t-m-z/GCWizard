@@ -22,5 +22,6 @@
   "member.bcd_two_of_five_planet": "2 of 5: PLANET",
   "bcd.two_of_five_planet.keywords": "2of5 twooffive",
   "member.bcd_two_of_five_postnet": "2 of 5: POSTNET",
-  "bcd.two_of_five_postnet.keywords": "2of5 twooffive"
+  "bcd.two_of_five_postnet.keywords": "2of5 twooffive",
+  "bcd.description": "Encodes numbers digit per digit to several binary representations (0 or 1)"
 }

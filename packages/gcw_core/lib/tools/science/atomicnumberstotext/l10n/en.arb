@@ -5,5 +5,7 @@
   "atomicnumberstotext.table_geocaching": "Geocaching",
   "atomicnumberstotext.text": "Symbols (case matters)",
   "atomicnumberstotext.numbers": "Atomic numbers",
-  "atomicnumberstotext.keywords": "periodic table chemical elements symbol"
+  "atomicnumberstotext.keywords": "periodic table chemical elements symbol",
+  "atomicnumberstotext.description": "Converts a list of atomic numbers into their related chemical symbols",
+  "atomicnumberstotext.example": "32 8 20 6 2 → GeOCaCHe"
 }

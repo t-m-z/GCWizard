@@ -8,6 +8,8 @@ const pigLatinDefinition = ToolDefinition(
   id: 'piglatin',
   aliases: [ToolAlias('PigLatin_piglatin')],
   titleKey: 'tool.piglatin',
+  descriptionKey: 'piglatin.description',
+  exampleKey: 'piglatin.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

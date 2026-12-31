@@ -8,6 +8,7 @@ const battleshipDefinition = ToolDefinition(
   id: 'battleship',
   aliases: [ToolAlias('Battleship_battleship')],
   titleKey: 'tool.battleship',
+  descriptionKey: 'battleship.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

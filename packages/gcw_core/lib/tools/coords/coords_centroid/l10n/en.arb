@@ -1,5 +1,6 @@
 {
   "tool.coords_centroid": "Centroid: arithmetic mean",
   "coords_centroid.centroid": "Centroid",
-  "coords_centroid.keywords": "average mean midpoint"
+  "coords_centroid.keywords": "average mean midpoint",
+  "coords_centroid.description": "Calculates the arithmetic mean/center point of n coordinates"
 }

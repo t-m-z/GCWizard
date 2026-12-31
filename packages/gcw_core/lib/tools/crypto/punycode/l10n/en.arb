@@ -2,5 +2,7 @@
   "tool.punycode": "Punycode",
   "punycode.input": "Text",
   "error_punycode_invalid": "“{label}” is not valid Punycode.",
-  "punycode.keywords": "ascii unicode rfc3492 dns domainnamesystem idna internationalizingdomainnamesinapplications"
+  "punycode.keywords": "ascii unicode rfc3492 dns domainnamesystem idna internationalizingdomainnamesinapplications",
+  "punycode.description": "Special encoding used by Domain Name System to convert Unicode characters to ASCII",
+  "punycode.example": "ÄÖÜß → xn--7ba0bsm"
 }

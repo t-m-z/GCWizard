@@ -1,4 +1,5 @@
 {
   "tool.tridokusolver": "Tridoku Solver",
-  "tridokusolver.keywords": "tridoku triangle sudoku puzzle solve"
+  "tridokusolver.keywords": "tridoku triangle sudoku puzzle solve",
+  "tridokusolver.description": "Creates a solution for a given Tridoku"
 }

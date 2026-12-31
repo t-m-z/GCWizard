@@ -8,6 +8,7 @@ const dicenetsDefinition = ToolDefinition(
   id: 'dicenets',
   aliases: [ToolAlias('DiceNets_dicenets')],
   titleKey: 'tool.dicenets',
+  descriptionKey: 'dicenets.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

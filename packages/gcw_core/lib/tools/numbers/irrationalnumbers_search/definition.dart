@@ -32,6 +32,7 @@ const irrationalNumbersSearchDefinition = ToolDefinition(
     ToolAlias('TauSearch_irrationalnumbers_search', {'member': 'tau'}),
   ],
   titleKey: 'tool.irrationalnumbers_search',
+  descriptionKey: 'irrationalnumbers_search.description',
   category: 'numbers',
   body: FamilyBody(irrationalNumberMembers, [
     FieldSpec(

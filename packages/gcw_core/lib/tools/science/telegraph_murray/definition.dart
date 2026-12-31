@@ -8,6 +8,7 @@ const murrayTelegraphDefinition = ToolDefinition(
   id: 'telegraph_murray',
   aliases: [ToolAlias('MurrayTelegraph_telegraph_murray')],
   titleKey: 'tool.telegraph_murray',
+  descriptionKey: 'telegraph_murray.description',
   category: 'science',
   codec: true,
   body: FormBody([

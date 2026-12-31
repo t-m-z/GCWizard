@@ -8,6 +8,8 @@ const heatIndexDefinition = ToolDefinition(
   id: 'heatindex',
   aliases: [ToolAlias('HeatIndex_heatindex')],
   titleKey: 'tool.heatindex',
+  descriptionKey: 'heatindex.description',
+  exampleKey: 'heatindex.example',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

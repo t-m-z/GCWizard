@@ -4,5 +4,6 @@
   "randomizer_color.color": "Color",
   "randomizer_color.hex": "Hexadecimal",
   "randomizer_color.rgb": "RGB",
-  "randomizer_color.cmyk": "CMYK"
+  "randomizer_color.cmyk": "CMYK",
+  "randomizer_color.description": "Random generator for colors"
 }

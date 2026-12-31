@@ -8,6 +8,7 @@ const shadowlengthDefinition = ToolDefinition(
   id: 'shadowlength',
   aliases: [ToolAlias('ShadowLength_shadowlength')],
   titleKey: 'tool.shadowlength',
+  descriptionKey: 'shadowlength.description',
   category: 'science',
   opensTools: ['coords_openmap'],
   groups: ['group.astronomy'],

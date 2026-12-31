@@ -8,6 +8,8 @@ const primeAlphabetDefinition = ToolDefinition(
   id: 'primealphabet',
   aliases: [ToolAlias('PrimeAlphabet_primealphabet')],
   titleKey: 'tool.primealphabet',
+  descriptionKey: 'primealphabet.description',
+  exampleKey: 'primealphabet.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

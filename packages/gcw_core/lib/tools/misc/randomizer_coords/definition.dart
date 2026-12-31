@@ -8,6 +8,7 @@ const randomizerCoordsDefinition = ToolDefinition(
   id: 'randomizer_coords',
   aliases: [ToolAlias('RandomizerCoordinates_randomizer_coords')],
   titleKey: 'tool.randomizer_coords',
+  descriptionKey: 'randomizer_coords.description',
   category: 'misc',
   opensTools: ['coords_openmap'],
   groups: ['group.randomizer'],

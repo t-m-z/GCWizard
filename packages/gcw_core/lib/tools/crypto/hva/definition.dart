@@ -8,6 +8,8 @@ const hvaDefinition = ToolDefinition(
   id: 'hva',
   aliases: [ToolAlias('HVA_hva')],
   titleKey: 'tool.hva',
+  descriptionKey: 'hva.description',
+  exampleKey: 'hva.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

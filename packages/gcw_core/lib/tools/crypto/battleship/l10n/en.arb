@@ -12,5 +12,6 @@
   "error_battleship_char": "There is no dot pattern for “{char}”.",
   "error_battleship_pair": "“{pair}” is not a valid coordinate.",
   "error_battleship_size": "“{pair}” is outside: at most {max} columns and rows are possible.",
-  "battleship.keywords": "schiffeversenken grid table microsoftexcel coordinates"
+  "battleship.keywords": "schiffeversenken grid table microsoftexcel coordinates",
+  "battleship.description": "The text is represented graphically in a coordinate system and coded by X-Y coordinates."
 }

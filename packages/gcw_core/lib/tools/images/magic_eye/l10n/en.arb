@@ -12,5 +12,6 @@
   "magic_eye.used_offset": "Offset",
   "error_magic_eye_offset": "The offset must be smaller than the image width of {width} pixels",
   "error_magic_eye_width": "The image must be at least {width} pixels wide",
-  "error_magic_eye_pattern": "Choose an image for the pattern"
+  "error_magic_eye_pattern": "Choose an image for the pattern",
+  "magic_eye.description": "Solves so-called autostereograms, known as 'Magic Eye' or '3D Stereogram' pictures"
 }

@@ -1,4 +1,5 @@
 {
   "tool.sudokusolver": "Sudoku Solver",
-  "sudokusolver.keywords": "sudoku puzzle solve number place grid"
+  "sudokusolver.keywords": "sudoku puzzle solve number place grid",
+  "sudokusolver.description": "Creates a solution for a given Sudoku"
 }

@@ -3,5 +3,6 @@
   "enclosedareas.input": "Text",
   "enclosedareas.closed_four": "4 is closed",
   "enclosedareas.only_digits": "Digits only",
-  "enclosedareas.keywords": "countholes countingholes numberholes"
+  "enclosedareas.keywords": "countholes countingholes numberholes",
+  "enclosedareas.description": "Number of holes in letters and numbers"
 }

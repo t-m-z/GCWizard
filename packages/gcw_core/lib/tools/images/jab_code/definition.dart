@@ -8,6 +8,7 @@ const jabCodeDefinition = ToolDefinition(
   id: 'jab_code',
   aliases: [ToolAlias('JabCode_jab_code')],
   titleKey: 'tool.jab_code',
+  descriptionKey: 'jab_code.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.read,

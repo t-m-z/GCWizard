@@ -565,5 +565,9 @@
   "erase.question": "Delete everything? Settings, favorites, history, open tabs, counters, clipboard and the data of the tools are lost. This cannot be undone.",
   "erase.action": "Delete all",
   "erase.done": "All data has been deleted.",
-  "erase.failed": "Not all data could be deleted."
+  "erase.failed": "Not all data could be deleted.",
+  "settings.list_descriptions": "Descriptions in tool lists",
+  "settings.list_descriptions_hint": "What a tool is for, below its name.",
+  "settings.list_examples": "Examples in tool lists",
+  "settings.list_examples_hint": "A short example below the description. Not on the start page and in the search."
 }

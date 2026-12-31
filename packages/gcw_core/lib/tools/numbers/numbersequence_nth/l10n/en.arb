@@ -1,5 +1,6 @@
 {
   "tool.numbersequence_nth": "Number sequences: n-th number",
   "numbersequence_nth.keywords": "oeis numbersequence integersequences index",
-  "numbersequence_nth.position": "Position (first number: 1)"
+  "numbersequence_nth.position": "Position (first number: 1)",
+  "numbersequence_nth.description": "Attention: First number is n = 1, whereas some sources start at n = 0"
 }

@@ -8,6 +8,8 @@ const whitespaceLanguageDefinition = ToolDefinition(
   id: 'whitespace_language',
   aliases: [ToolAlias('WhitespaceLanguage_whitespace_language')],
   titleKey: 'tool.whitespace_language',
+  descriptionKey: 'whitespace_language.description',
+  exampleKey: 'whitespace_language.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

@@ -4,5 +4,7 @@
   "romannumbers.subtraction": "With subtraction rule (IV = 4)",
   "romannumbers.addition": "Addition only (IIII = 4)",
   "error_romannumbers_number": "“{number}” is not possible. Use whole numbers from 1 to 100,000.",
-  "romannumbers.keywords": "roman romannumbers rome numerals"
+  "romannumbers.keywords": "roman romannumbers rome numerals",
+  "romannumbers.description": "Roman numbers with and without subtraction rule",
+  "romannumbers.example": "42 → XLII"
 }

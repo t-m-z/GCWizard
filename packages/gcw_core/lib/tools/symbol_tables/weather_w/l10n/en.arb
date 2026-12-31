@@ -1,4 +1,5 @@
 {
   "symboltables_weather_w.title": "Weather W",
-  "symboltables_weather_w.keywords": "symbol weather past"
+  "symboltables_weather_w.keywords": "symbol weather past",
+  "symboltables_weather_w.description": "Past weather"
 }

@@ -4,6 +4,8 @@
 /// wird nur noch das Suchwort normalisiert.
 library;
 
+import 'dart:math' show max;
+
 import 'search_text.dart';
 import 'tool.dart';
 
@@ -20,6 +22,7 @@ final class ToolSearchHit {
     this.memberId,
     this.title,
     this.foundVia,
+    this._rank,
     this._words,
   );
 
@@ -31,8 +34,12 @@ final class ToolSearchHit {
   /// Titel in der Sprache der Suche; bei Mitgliedern „Familie · Mitglied“.
   final String title;
 
-  /// Das Stichwort, über das gefunden wurde; `null` beim Treffer im Namen.
+  /// Das Wort aus Stichworten, Beschreibung oder Beispiel, über das gefunden
+  /// wurde; `null` beim Treffer im Namen.
   final String? foundVia;
+
+  /// 0 = im Namen, 1 = über ein Stichwort, 2 = über Beschreibung oder Beispiel.
+  final int _rank;
 
   final Set<String> _words;
 
@@ -41,8 +48,14 @@ final class ToolSearchHit {
 }
 
 final class _Entry {
-  _Entry(this.tool, this.memberId, this.title, this.keywords, {this.own = ''})
-    : name = normalizeSearch(title);
+  _Entry(
+    this.tool,
+    this.memberId,
+    this.title,
+    this.keywords, {
+    this.details = const [],
+    this.own = '',
+  }) : name = normalizeSearch(title);
 
   final ToolDefinition tool;
   final String? memberId;
@@ -53,6 +66,9 @@ final class _Entry {
 
   /// Suchbegriffe: Text und Indexeintrag, in Rangfolge.
   final List<({String text, String index})> keywords;
+
+  /// Beschreibung und Beispiel, wie [keywords]. Mitglieder haben keine eigenen.
+  final List<({String text, String index})> details;
 
   /// Nur bei Mitgliedern: ihr Name und ihre Stichworte in Suchform.
   final String own;
@@ -74,7 +90,12 @@ final class ToolSearch {
         // Der englische Name hilft wie ein Stichwort.
         ?_entryOf(english, tool.titleKey),
       ];
-      _entries.add(_Entry(tool, null, title, keywords));
+      final details = [
+        for (final catalog in [current, english])
+          for (final key in [?tool.descriptionKey, ?tool.exampleKey])
+            ?_entryOf(catalog, key),
+      ];
+      _entries.add(_Entry(tool, null, title, keywords, details: details));
       if (tool.body case FamilyBody(:final members)) {
         for (final member in members) {
           final label = text(member.labelKey);
@@ -114,8 +135,8 @@ final class ToolSearch {
 
   final List<_Entry> _entries = [];
 
-  /// Treffer zu [query]: erst im Namen, dann über ein Stichwort, je
-  /// alphabetisch. Bei mehreren Wörtern muss jedes passen. Eine Eingabe ohne
+  /// Treffer zu [query]: erst im Namen, dann über ein Stichwort, dann über
+  /// Beschreibung oder Beispiel, je alphabetisch (ui:APP-71). Bei mehreren Wörtern muss jedes passen. Eine Eingabe ohne
   /// Buchstaben und Ziffern findet nichts.
   List<ToolSearchHit> find(String query) {
     final words = {...searchWords(query).map(normalizeSearch)}..remove('');
@@ -125,29 +146,50 @@ final class ToolSearch {
         if (_match(entry, words) case final hit?) (entry: entry, hit: hit),
     ];
     found.sort((a, b) {
-      final rank = _rank(a.hit).compareTo(_rank(b.hit));
+      final rank = a.hit._rank.compareTo(b.hit._rank);
       return rank != 0 ? rank : a.entry.name.compareTo(b.entry.name);
     });
     return [for (final (entry: _, :hit) in found) hit];
   }
 
-  static int _rank(ToolSearchHit hit) => hit.foundVia == null ? 0 : 1;
+  /// Das Wort aus [sources], in dem [word] steckt. Wörter unter [minLength]
+  /// Zeichen zählen nicht.
+  static String? _wordWith(
+    String word,
+    List<({String text, String index})> sources, {
+    int minLength = 1,
+  }) {
+    for (final (:text, :index) in sources) {
+      if (!index.contains(word)) continue;
+      final place = index
+          .split(' ')
+          .indexWhere((w) => w.length >= minLength && w.contains(word));
+      if (place >= 0) return searchWords(text)[place];
+    }
+    return null;
+  }
 
   static ToolSearchHit? _match(_Entry entry, Set<String> words) {
     // Ein Mitglied zählt nur, wenn sein eigener Name oder Stichwort passt. Sonst käme mit der
     // Familie immer die ganze Familie.
     if (entry.memberId != null && !words.any(entry.own.contains)) return null;
     String? via;
+    var rank = 0;
     for (final word in words) {
       if (entry.name.contains(word)) continue;
-      final source = entry.keywords
-          .where((k) => k.index.contains(word))
-          .firstOrNull;
-      if (source == null) return null;
-      via ??= searchWords(
-        source.text,
-      )[source.index.split(' ').indexWhere((token) => token.contains(word))];
+      final keyword = _wordWith(word, entry.keywords);
+      final found = keyword ?? _wordWith(word, entry.details, minLength: 3);
+      if (found == null) return null;
+      via ??= found;
+      rank = max(rank, keyword == null ? 2 : 1);
     }
-    return ToolSearchHit._(entry.tool, entry.memberId, entry.title, via, words);
+    return ToolSearchHit._(
+      entry.tool,
+      entry.memberId,
+      entry.title,
+      via,
+      rank,
+      words,
+    );
   }
 }

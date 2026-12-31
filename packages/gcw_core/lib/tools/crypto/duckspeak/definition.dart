@@ -8,6 +8,8 @@ const duckSpeakDefinition = ToolDefinition(
   id: 'duckspeak',
   aliases: [ToolAlias('DuckSpeak_duckspeak')],
   titleKey: 'tool.duckspeak',
+  descriptionKey: 'duckspeak.description',
+  exampleKey: 'duckspeak.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

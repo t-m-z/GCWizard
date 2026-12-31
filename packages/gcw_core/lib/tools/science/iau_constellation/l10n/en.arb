@@ -1,5 +1,6 @@
 {
   "tool.iau_constellation": "Constellations: list",
   "iau_constellation.show": "Show",
-  "iau_constellation.keywords": "astronomy stars sky iau"
+  "iau_constellation.keywords": "astronomy stars sky iau",
+  "iau_constellation.description": "List of all International Astronomical Union designated Constellations"
 }

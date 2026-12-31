@@ -29,5 +29,6 @@
   "error_regex_property": "This character property in \\p{…} does not exist.",
   "error_regex_too_slow": "This expression needs too many attempts for the text. Nested repetitions like (a+)+ are a common cause.",
   "error_regex_no_match": "The expression does not match any part of the text.",
-  "regex.keywords": "regex regexp pattern search"
+  "regex.keywords": "regex regexp pattern search",
+  "regex.description": "Evaluates regular expressions"
 }

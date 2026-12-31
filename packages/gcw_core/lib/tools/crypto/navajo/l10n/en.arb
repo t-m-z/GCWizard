@@ -6,5 +6,7 @@
   "navajo.source_dictionary": "Whole dictionary",
   "navajo.text": "Text",
   "navajo.ambiguous": "Words with several meanings",
-  "navajo.keywords": "windtalkers codetalkers navaho"
+  "navajo.keywords": "windtalkers codetalkers navaho",
+  "navajo.description": "Encoding text using the Navajo Code Talker's Dictionary",
+  "navajo.example": "CODE → YIL-TAS"
 }

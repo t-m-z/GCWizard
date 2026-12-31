@@ -8,6 +8,8 @@ const numeralBasesDefinition = ToolDefinition(
   id: 'numeralbases',
   aliases: [ToolAlias('NumeralBases_numeralbases')],
   titleKey: 'tool.numeralbases',
+  descriptionKey: 'numeralbases.description',
+  exampleKey: 'numeralbases.example',
   category: 'numbers',
   body: FormBody([
     FieldSpec('input', 'numeralbases.input', TextFieldKind(multiline: true)),

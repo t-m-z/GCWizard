@@ -66,5 +66,6 @@
   "symboltables_notes_names_altoclef_21_k": "B sharp",
   "symboltables_notes_names_altoclef_22": "C",
   "symboltables_notes_names_altoclef_22_b": "C flat",
-  "symboltables_notes_names_altoclef_22_k": "C sharp"
+  "symboltables_notes_names_altoclef_22_k": "C sharp",
+  "symboltables_notes_names_altoclef.description": "Incl. flat and sharp signs"
 }

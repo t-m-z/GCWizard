@@ -1,5 +1,6 @@
 {
   "tool.irrationalnumbers_nthdecimal": "Irrational numbers: n-th decimal place",
   "irrationalnumbers_nthdecimal.keywords": "irrationalnumbers decimals digits",
-  "irrationalnumbers_nthdecimal.position": "Decimal place"
+  "irrationalnumbers_nthdecimal.position": "Decimal place",
+  "irrationalnumbers_nthdecimal.description": "Returns the n-th decimal digit (max. 1 000 000 digits)"
 }

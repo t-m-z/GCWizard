@@ -9,6 +9,7 @@ const zamonianNumbersDefinition = ToolDefinition(
   id: 'zamoniannumbers',
   aliases: [ToolAlias('ZamonianNumbers_zamoniannumbers')],
   titleKey: 'tool.zamoniannumbers',
+  descriptionKey: 'zamoniannumbers.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.signs,

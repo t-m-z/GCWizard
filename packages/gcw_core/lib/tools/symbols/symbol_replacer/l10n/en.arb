@@ -43,5 +43,6 @@
   "error_symbol_replacer_groups": "There are {count} different symbols, but the language has only {max} letters. Lower \"Same from\" or use a symbol table.",
   "error_symbol_replacer_short": "Guessing needs at least four symbols.",
   "symbol_replacer.keywords": "symbol image replace recognise identify symboltable photo ocr substitution cipher",
-  "symbol_replacer.more": "Show more"
+  "symbol_replacer.more": "Show more",
+  "symbol_replacer.description": "Attempts to automatically identify Symbol Table for an image. Possibility of manual symbol replacement."
 }

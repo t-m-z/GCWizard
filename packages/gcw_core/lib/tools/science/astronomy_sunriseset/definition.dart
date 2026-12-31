@@ -8,6 +8,7 @@ const astronomySunrisesetDefinition = ToolDefinition(
   id: 'astronomy_sunriseset',
   aliases: [ToolAlias('SunRiseSet_astronomy_sunriseset')],
   titleKey: 'tool.astronomy_sunriseset',
+  descriptionKey: 'astronomy_sunriseset.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

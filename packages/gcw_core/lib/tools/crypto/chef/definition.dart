@@ -8,6 +8,7 @@ const chefDefinition = ToolDefinition(
   id: 'chef',
   aliases: [ToolAlias('Chef_chef')],
   titleKey: 'tool.chef',
+  descriptionKey: 'chef.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

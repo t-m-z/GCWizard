@@ -41,6 +41,8 @@ const teletypewriterDefinition = ToolDefinition(
     ToolAlias('ZC1_zc1', {'member': 'zc1'}),
   ],
   titleKey: 'tool.teletypewriter',
+  descriptionKey: 'teletypewriter.description',
+  exampleKey: 'teletypewriter.example',
   category: 'science',
   codec: true,
   body: FamilyBody(

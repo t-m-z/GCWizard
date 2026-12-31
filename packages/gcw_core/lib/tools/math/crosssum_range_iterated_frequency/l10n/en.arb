@@ -1,4 +1,5 @@
 {
   "tool.crosssum_range_iterated_frequency": "Frequency of digital roots",
-  "crosssum_range_iterated_frequency.keywords": "iterated reduced cross sum range count"
+  "crosssum_range_iterated_frequency.keywords": "iterated reduced cross sum range count",
+  "crosssum_range_iterated_frequency.description": "Calculates reduced cross sums and how often they occur within a range"
 }

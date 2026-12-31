@@ -8,6 +8,8 @@ const spoonLanguageDefinition = ToolDefinition(
   id: 'spoonlanguage',
   aliases: [ToolAlias('SpoonLanguage_spoonlanguage')],
   titleKey: 'tool.spoonlanguage',
+  descriptionKey: 'spoonlanguage.description',
+  exampleKey: 'spoonlanguage.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

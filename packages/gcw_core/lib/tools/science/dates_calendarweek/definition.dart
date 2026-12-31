@@ -8,6 +8,7 @@ const datesCalendarWeekDefinition = ToolDefinition(
   id: 'dates_calendarweek',
   aliases: [ToolAlias('CalendarWeek_dates_calendarweek')],
   titleKey: 'tool.dates_calendarweek',
+  descriptionKey: 'dates_calendarweek.description',
   category: 'science',
   codec: true,
   codecLabels: CodecLabels.week,

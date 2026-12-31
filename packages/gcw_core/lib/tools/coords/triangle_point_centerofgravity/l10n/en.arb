@@ -1,5 +1,6 @@
 {
   "tool.triangle_point_centerofgravity": "Center of gravity of a triangle",
   "triangle_point_centerofgravity.center": "Center of gravity",
-  "triangle_point_centerofgravity.keywords": "ellipsoid coordinates centroid middle"
+  "triangle_point_centerofgravity.keywords": "ellipsoid coordinates centroid middle",
+  "triangle_point_centerofgravity.description": "Calculates the center of gravity of a triangle from coordinates"
 }

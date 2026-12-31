@@ -154,5 +154,7 @@
   "icecodes.sigrid_02": "Bergy Water",
   "icecodes.sigrid_91": "More than 9/10 less than 10/10",
   "icecodes.sigrid_99": "Unknown",
-  "icecodes.keywords": "ice baltic sea navigation drift ice wmo sigrid"
+  "icecodes.keywords": "ice baltic sea navigation drift ice wmo sigrid",
+  "icecodes.description": "Describes the condition of ice surfaces on water bodies",
+  "icecodes.example": "1 → Light nilas or ice rind ( 5-10 cm thick)"
 }

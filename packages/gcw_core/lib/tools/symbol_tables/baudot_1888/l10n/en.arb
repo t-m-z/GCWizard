@@ -1,4 +1,5 @@
 {
   "symboltables_baudot_1888.title": "Baudot Code, 1888, US Patent",
-  "symboltables_baudot_1888.keywords": "symbol ccitt itu ccif telegraphs punchedtapes punchtapes punchedpapertapes cards papertapes pipelinings jeanmauriceemilebaudot 5characters plusandhyphens plusandminuses plussesandminuses plusesandminuses circlesanddots tty telex computer teleprinter teletypewriter"
+  "symboltables_baudot_1888.keywords": "symbol ccitt itu ccif telegraphs punchedtapes punchtapes punchedpapertapes cards papertapes pipelinings jeanmauriceemilebaudot 5characters plusandhyphens plusandminuses plussesandminuses plusesandminuses circlesanddots tty telex computer teleprinter teletypewriter",
+  "symboltables_baudot_1888.description": "Teletype code"
 }

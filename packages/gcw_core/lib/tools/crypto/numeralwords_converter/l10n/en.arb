@@ -4,5 +4,7 @@
   "numeralwords_converter.base_4": "Base 4",
   "error_numeralwords_range": "In this language, numbers from {min} to {max} are possible.",
   "error_numeralwords_word": "This is not a numeral word of this language.",
-  "numeralwords_converter.keywords": "klingon navi avatar shadok minions maori romanian numeral word"
+  "numeralwords_converter.keywords": "klingon navi avatar shadok minions maori romanian numeral word",
+  "numeralwords_converter.description": "Creates numeral words from numbers for some artificial languages (e.g. Klingon)",
+  "numeralwords_converter.example": "2204 → tsìvozamezampxevosìng"
 }

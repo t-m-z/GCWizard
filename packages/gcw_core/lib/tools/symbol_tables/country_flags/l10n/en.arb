@@ -267,5 +267,6 @@
   "common_country_WallisandFutuna": "Wallis and Futuna",
   "common_country_Yemen": "Yemen",
   "common_country_Zambia": "Zambia",
-  "common_country_Zimbabwe": "Zimbabwe"
+  "common_country_Zimbabwe": "Zimbabwe",
+  "symboltables_country_flags.description": "Flags of countries and external territories"
 }

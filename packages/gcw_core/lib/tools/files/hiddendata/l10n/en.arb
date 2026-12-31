@@ -13,5 +13,6 @@
   "hiddendata.size": "Bytes",
   "hiddendata.unreadable": "unreadable",
   "error_hiddendata_none": "No hidden data found",
-  "error_hiddendata_nothing_to_hide": "Choose a file to hide or enter a text"
+  "error_hiddendata_nothing_to_hide": "Choose a file to hide or enter a text",
+  "hiddendata.description": "Tries to find hidden archives or other data in a file"
 }

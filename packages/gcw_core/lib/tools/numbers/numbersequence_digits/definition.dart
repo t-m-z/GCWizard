@@ -209,6 +209,7 @@ const numberSequenceDigitsDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.numbersequence_digits',
+  descriptionKey: 'numbersequence_digits.description',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [
     FieldSpec(

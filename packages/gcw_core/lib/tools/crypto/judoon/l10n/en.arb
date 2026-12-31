@@ -1,5 +1,7 @@
 {
   "tool.judoon": "Judoon",
   "judoon.input": "Text",
-  "judoon.keywords": "doctorwho alienlanguage gamelanguage"
+  "judoon.keywords": "doctorwho alienlanguage gamelanguage",
+  "judoon.description": "An O sound is added to each letter ; inspired by 'Doctor Who'",
+  "judoon.example": "plo no flo → one"
 }

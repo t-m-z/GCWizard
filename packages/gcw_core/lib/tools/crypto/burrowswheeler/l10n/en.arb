@@ -12,5 +12,7 @@
   "error_burrowswheeler_symbol_count": "The index symbol must occur exactly once in the text.",
   "error_burrowswheeler_symbol_last": "The index symbol must not be at the end of the text.",
   "error_burrowswheeler_index": "The index must not be greater than the length of the text.",
-  "burrowswheeler.keywords": "burrows wheeler bwt bzip compression"
+  "burrowswheeler.keywords": "burrows wheeler bwt bzip compression",
+  "burrowswheeler.description": "Basis for bzip-compression",
+  "burrowswheeler.example": "Ananas → #SNNAAA"
 }

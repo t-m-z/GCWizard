@@ -150,17 +150,17 @@ Beim ersten Start nach dem Update liest `gcw_app/lib/src/legacy_import.dart` die
 Tabelle liest auch eine Sicherung der bisherigen App (Einstellungen, „Sicherung laden“, Datei `.gcw`).
 Alte Schlüssel bleiben stehen, bis jemand „Alle Daten löschen“ wählt. Die Auswahl unten ist ein Vorschlag von Claude und gilt mit dem Merge.
 
-- **Übernommen (25 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
+- **Übernommen (27 Schlüssel):** Favoriten, Zähler der Tools, Formelgruppen, Karten, Auswahl des Multi-Decoders,
   Zwischenablage und ihre zwei Grenzen, Koordinatenformat samt Untertyp, Standard-Längeneinheit, Ellipsoid (4 Schlüssel), Sprache, Hell/Dunkel, Schriftgröße, Startseite (3 Schlüssel) und
-  „Häufig genutzte oben“ als „Sortierung der Tools und Favoriten“ (ui:ST-169 bis ST-172). Eigene Alphabete, Formeln
+  „Häufig genutzte oben“ als „Sortierung der Tools und Favoriten“ (ui:ST-169 bis ST-172), Beschreibungen und Beispiele in den Listen (2, ui:ST-167/168). Eigene Alphabete, Formeln
   der variablen Koordinate und Listen der Zufallsgeneratoren werden gespeicherte Eingaben ihrer Tools.
 - **Noch ohne Platz (1):** der OpenGTIN-Schlüssel. Weil die alten Schlüssel bleiben, lassen
   sie sich später noch holen. Wer die alten Daten dann schon übernommen hat, lädt dafür eine Sicherung.
-- **Verworfen (16)**, obwohl die UI-Spezifikation für die meisten ein Ziel nennt (ui:ST-163 ff.), weil dem Neubau dafür
+- **Verworfen (14)**, von Thomas (TMZ) am 2026-12-31 bestätigt, obwohl die UI-Spezifikation für die meisten ein Ziel nennt (ui:ST-163 ff.), weil dem Neubau dafür
   die Einstellung fehlt:
   - Spalten der Symboltabellen (2 Schlüssel): Das Raster passt sich an (ui:ST-195/196).
   - Vorgabe für N/S und E/W (2): Die Himmelsrichtung tippt man an jeder Koordinate ein.
-  - Beschreibungen und Beispiele in den Listen (2), Zahl der App-Starts, gelesene Neuigkeiten: Das gibt es noch nicht.
+  - Zahl der App-Starts, gelesene Neuigkeiten: Das gibt es noch nicht.
   - Alphabet der Buchstabenwerte, Maya-Korrelation, Expertenmodus von Wherigo, farbige Formeln, Marker-Symbol,
     Genauigkeit der Kartenlinien, Vorschauhöhe der Farbkorrektur, Nachkommastellen beim Kopieren: Diese Werte wählt man
     im Tool, oder es gibt nur eine Darstellung.

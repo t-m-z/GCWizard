@@ -8,6 +8,7 @@ const wigwagDefinition = ToolDefinition(
   id: 'telegraph_wigwag',
   aliases: [ToolAlias('WigWagSemaphoreTelegraph_telegraph_wigwag')],
   titleKey: 'tool.telegraph_wigwag',
+  descriptionKey: 'telegraph_wigwag.description',
   category: 'science',
   codec: true,
   body: FormBody([

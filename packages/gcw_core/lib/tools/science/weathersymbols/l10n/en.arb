@@ -182,5 +182,6 @@
   "weathersymbols.ch_6": "Ci, often in converging bands, and Cs or Cs alone but increasing and growing denser as a whole; the continuous veil exceeds 45 degrees above horizon but sky not totally covered",
   "weathersymbols.ch_7": "Veil of Cs completely covering the sky",
   "weathersymbols.ch_8": "Cs not increasing and not completely covering the sky",
-  "weathersymbols.ch_9": "Cc alone or Cc accompanied by Ci and/or Cs, but Cc is the predominant cirriform cloud"
+  "weathersymbols.ch_9": "Cc alone or Cc accompanied by Ci and/or Cs, but Cc is the predominant cirriform cloud",
+  "weathersymbols.description": "Symbols and their meanings"
 }

@@ -8,6 +8,7 @@ const animatedImageMorseCodeDefinition = ToolDefinition(
   id: 'animated_image_morse_code',
   aliases: [ToolAlias('AnimatedImageMorseCode_animated_image_morse_code')],
   titleKey: 'tool.animated_image_morse_code',
+  descriptionKey: 'animated_image_morse_code.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.read,

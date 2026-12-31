@@ -19,5 +19,7 @@
   "wasd.keys_wqse": "WQSE",
   "wasd.keys_ijmk": "IJMK",
   "wasd.keys_vlzr": "VLZR",
-  "wasd.keys_numeric": "Number pad (8426)"
+  "wasd.keys_numeric": "Number pad (8426)",
+  "wasd.description": "Uses keyboard controls like in video games - e.g. WASD - to draw Digits",
+  "wasd.example": "↑↑→↓↓← = 0"
 }

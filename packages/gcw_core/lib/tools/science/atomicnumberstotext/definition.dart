@@ -8,6 +8,8 @@ const atomicnumberstotextDefinition = ToolDefinition(
   id: 'atomicnumberstotext',
   aliases: [ToolAlias('AtomicNumbersToText_atomicnumberstotext')],
   titleKey: 'tool.atomicnumberstotext',
+  descriptionKey: 'atomicnumberstotext.description',
+  exampleKey: 'atomicnumberstotext.example',
   category: 'science',
   codec: true,
   codecLabels: CodecLabels.elements,

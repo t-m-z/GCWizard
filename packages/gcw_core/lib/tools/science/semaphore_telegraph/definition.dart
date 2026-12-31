@@ -8,6 +8,7 @@ const semaphoreTelegraphDefinition = ToolDefinition(
   id: 'semaphore_telegraph',
   aliases: [ToolAlias('SemaphoreTelegraph_symboltables_semaphore')],
   titleKey: 'tool.semaphore_telegraph',
+  descriptionKey: 'semaphore_telegraph.description',
   category: 'science',
   codec: true,
   body: FormBody([

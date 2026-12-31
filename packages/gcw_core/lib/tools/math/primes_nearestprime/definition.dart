@@ -8,6 +8,8 @@ const primesNearestPrimeDefinition = ToolDefinition(
   id: 'primes_nearestprime',
   aliases: [ToolAlias('NearestPrime_primes_nearestprime')],
   titleKey: 'tool.primes_nearestprime',
+  descriptionKey: 'primes_nearestprime.description',
+  exampleKey: 'primes_nearestprime.example',
   category: 'math',
   groups: ['group.primes'],
   body: FormBody([

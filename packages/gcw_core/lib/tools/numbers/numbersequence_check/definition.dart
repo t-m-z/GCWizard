@@ -215,6 +215,7 @@ const numberSequenceCheckDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.numbersequence_check',
+  descriptionKey: 'numbersequence_check.description',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [
     FieldSpec(

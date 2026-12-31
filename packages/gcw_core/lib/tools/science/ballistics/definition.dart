@@ -8,6 +8,7 @@ const ballisticsDefinition = ToolDefinition(
   id: 'ballistics',
   aliases: [ToolAlias('Ballistics_ballistics')],
   titleKey: 'tool.ballistics',
+  descriptionKey: 'ballistics.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

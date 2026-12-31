@@ -8,6 +8,8 @@ const gCCodeDefinition = ToolDefinition(
   id: 'gccode',
   aliases: [ToolAlias('GCCode_gccode')],
   titleKey: 'tool.gccode',
+  descriptionKey: 'gccode.description',
+  exampleKey: 'gccode.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

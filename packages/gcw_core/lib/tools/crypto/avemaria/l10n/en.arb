@@ -1,5 +1,7 @@
 {
   "tool.avemaria": "Ave Maria Code",
   "avemaria.input": "Text or Latin words",
-  "avemaria.keywords": "avemaria johannestrithemius trithemius"
+  "avemaria.keywords": "avemaria johannestrithemius trithemius",
+  "avemaria.description": "Polyalphabetic code from Johannes Trithemius",
+  "avemaria.example": "HELLO → arbiter dominus immortalis illustrator imperator"
 }

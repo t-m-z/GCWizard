@@ -8,6 +8,8 @@ const keyboardNumbersDefinition = ToolDefinition(
   id: 'keyboard_numbers',
   aliases: [ToolAlias('KeyboardNumbers_keyboard_numbers')],
   titleKey: 'tool.keyboard_numbers',
+  descriptionKey: 'keyboard_numbers.description',
+  exampleKey: 'keyboard_numbers.example',
   category: 'science',
   codec: true,
   groups: ['group.keyboards'],

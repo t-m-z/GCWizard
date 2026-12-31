@@ -27,5 +27,6 @@
   "textanalysis_letterfrequencies.percent": "%",
   "textanalysis_letterfrequencies.comparison": "Text and language",
   "textanalysis_letterfrequencies.rules": "Rules for “Substitution”",
-  "textanalysis_letterfrequencies.keywords": "cryptanalysis frequencyanalysis letteranalysis characterfrequency"
+  "textanalysis_letterfrequencies.keywords": "cryptanalysis frequencyanalysis letteranalysis characterfrequency",
+  "textanalysis_letterfrequencies.description": "Calculates frequencies of letters and compares them with real letter frequencies of some languages"
 }

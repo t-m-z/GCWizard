@@ -8,6 +8,8 @@ const navajoDefinition = ToolDefinition(
   id: 'navajo',
   aliases: [ToolAlias('Navajo_navajo')],
   titleKey: 'tool.navajo',
+  descriptionKey: 'navajo.description',
+  exampleKey: 'navajo.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

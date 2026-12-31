@@ -8,6 +8,7 @@ const easterYearsDefinition = ToolDefinition(
   id: 'astronomy_easter_easteryears',
   aliases: [ToolAlias('EasterYears_astronomy_easter_easteryears')],
   titleKey: 'tool.astronomy_easter_easteryears',
+  descriptionKey: 'astronomy_easter_easteryears.description',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

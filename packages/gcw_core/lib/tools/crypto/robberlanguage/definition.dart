@@ -8,6 +8,8 @@ const robberLanguageDefinition = ToolDefinition(
   id: 'robberlanguage',
   aliases: [ToolAlias('RobberLanguage_robberlanguage')],
   titleKey: 'tool.robberlanguage',
+  descriptionKey: 'robberlanguage.description',
+  exampleKey: 'robberlanguage.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

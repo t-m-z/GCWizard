@@ -10,6 +10,7 @@ const trianglePointCircumcircleDefinition = ToolDefinition(
     ToolAlias('EllipsoidTriangleCircumCircle_triangle_point_circumcircle'),
   ],
   titleKey: 'tool.triangle_point_circumcircle',
+  descriptionKey: 'triangle_point_circumcircle.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

@@ -8,6 +8,7 @@ const chappeTelegraphDefinition = ToolDefinition(
   id: 'telegraph_chappe',
   aliases: [ToolAlias('ChappeTelegraph_telegraph_chappe')],
   titleKey: 'tool.telegraph_chappe',
+  descriptionKey: 'telegraph_chappe.description',
   category: 'science',
   codec: true,
   body: FormBody([

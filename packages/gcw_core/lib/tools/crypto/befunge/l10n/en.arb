@@ -3,5 +3,7 @@
   "befunge.stack_before": "Stack before",
   "befunge.keywords": "befunge befunge93 chris pressey twodimensional",
   "error_befunge_size": "A program has at most 25 lines of 80 characters each.",
-  "error_befunge_text": "The text may have {max} characters at most."
+  "error_befunge_text": "The text may have {max} characters at most.",
+  "befunge.description": "Esoteric programming language invented by Chris Pressey",
+  "befunge.example": "0.1>:#\\.#g:#00#00#+p# <  1 1 2 3 5 8 13 21 34 ..."
 }

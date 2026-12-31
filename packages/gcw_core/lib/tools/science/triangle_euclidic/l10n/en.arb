@@ -101,5 +101,6 @@
   "error_triangle_point": "Enter the point as two numbers, for example 3.5 4.",
   "error_triangle_number": "This is not a number above 0.",
   "error_triangle_values": "Fill in exactly three fields, at least one of them a side. Now it is {count}.",
-  "error_triangle_impossible": "There is no triangle with these values."
+  "error_triangle_impossible": "There is no triangle with these values.",
+  "triangle_euclidic.description": "Calculates specific points, angles and circles of a given euclidic triangle"
 }

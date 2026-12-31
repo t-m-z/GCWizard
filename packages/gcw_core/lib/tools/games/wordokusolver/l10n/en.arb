@@ -2,5 +2,6 @@
   "tool.wordokusolver": "Wordoku Solver",
   "wordokusolver.keywords": "wordoku letter sudoku word puzzle solve",
   "wordokusolver.letters": "Letters",
-  "error_wordokusolver_letters": "There are more than nine different signs on the board: {letters}"
+  "error_wordokusolver_letters": "There are more than nine different signs on the board: {letters}",
+  "wordokusolver.description": "Creates a solution for a given Wordoku"
 }

@@ -8,6 +8,8 @@ const baconDefinition = ToolDefinition(
   id: 'bacon',
   aliases: [ToolAlias('Bacon_bacon')],
   titleKey: 'tool.bacon',
+  descriptionKey: 'bacon.description',
+  exampleKey: 'bacon.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

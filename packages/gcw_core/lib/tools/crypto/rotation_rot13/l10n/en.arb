@@ -4,5 +4,7 @@
   "rotation_rot13.keywords": "rot13 caesar rot",
   "rotation_rot13.all_rotations": "All rotations",
   "rotation_rot13.col_shift": "Shift",
-  "rotation_rot13.col_text": "Text"
+  "rotation_rot13.col_text": "Text",
+  "rotation_rot13.description": "Shifts letters by 13 (half of the alphabet); Used for hints in Geocaching Listings",
+  "rotation_rot13.example": "ABC → NOP"
 }

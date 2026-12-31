@@ -9,5 +9,6 @@
   "astronomy_sunriseset.civil_morning": "Civil dawn",
   "astronomy_sunriseset.astronomical_evening": "Astronomical dusk",
   "astronomy_sunriseset.nautical_evening": "Nautical dusk",
-  "astronomy_sunriseset.civil_evening": "Civil dusk"
+  "astronomy_sunriseset.civil_evening": "Civil dusk",
+  "astronomy_sunriseset.description": "Rise, Transit, Set, Twilights of a specific Date"
 }

@@ -11,5 +11,6 @@
   "coords_segmentbearings.point": "Segment",
   "coords_segmentbearings.end": "Bearing",
   "error_segmentbearings_side": "Neither a bearing in degrees nor a coordinate.",
-  "coords_segmentbearings.keywords": "divide angle direction sector"
+  "coords_segmentbearings.keywords": "divide angle direction sector",
+  "coords_segmentbearings.description": "Adds lines with regularly spread angles between two given bearings in clockwise direction"
 }

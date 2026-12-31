@@ -8,6 +8,8 @@ const polluxDefinition = ToolDefinition(
   id: 'pollux',
   aliases: [ToolAlias('Pollux_pollux')],
   titleKey: 'tool.pollux',
+  descriptionKey: 'pollux.description',
+  exampleKey: 'pollux.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

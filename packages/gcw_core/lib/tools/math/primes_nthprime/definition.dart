@@ -8,6 +8,8 @@ const primesNthPrimeDefinition = ToolDefinition(
   id: 'primes_nthprime',
   aliases: [ToolAlias('NthPrime_primes_nthprime')],
   titleKey: 'tool.primes_nthprime',
+  descriptionKey: 'primes_nthprime.description',
+  exampleKey: 'primes_nthprime.example',
   category: 'math',
   groups: ['group.primes'],
   body: FormBody([

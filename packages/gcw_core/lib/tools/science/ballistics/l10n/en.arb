@@ -39,5 +39,6 @@
   "ballistics.given_velocity_distance": "Velocity and distance",
   "ballistics.drag_none": "No air resistance",
   "ballistics.drag_newton": "According to Newton",
-  "ballistics.drag_newton_separate": "Newton, simplified"
+  "ballistics.drag_newton_separate": "Newton, simplified",
+  "ballistics.description": "Calculate the motion of a projectile"
 }

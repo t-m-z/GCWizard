@@ -8,6 +8,7 @@ const velocityAccelerationDefinition = ToolDefinition(
   id: 'velocity_acceleration',
   aliases: [ToolAlias('VelocityAcceleration_velocity_acceleration')],
   titleKey: 'tool.velocity_acceleration',
+  descriptionKey: 'velocity_acceleration.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

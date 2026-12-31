@@ -6,5 +6,7 @@
   "beatnik.value": "Value",
   "beatnik.word_number": "Word",
   "beatnik.stack_before": "Stack before",
-  "beatnik.keywords": "beatnik cliff biffle scrabble wordvalue"
+  "beatnik.keywords": "beatnik cliff biffle scrabble wordvalue",
+  "beatnik.description": "Esoteric Programming language",
+  "beatnik.example": "baa microtechniques stink →  !"
 }

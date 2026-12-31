@@ -5,5 +5,7 @@
   "deadfish.variant_xkcd": "XKCD",
   "deadfish.numbers": "As numbers",
   "deadfish.keywords": "deadfish idso xkcd fish",
-  "error_deadfish_large": "The number in the program becomes too large."
+  "error_deadfish_large": "The number in the program becomes too large.",
+  "deadfish.description": "Esoteric Programming language with 4 characters (IDSO or XKCD)",
+  "deadfish.example": "A → iisiiiisio"
 }

@@ -8,6 +8,7 @@ const randomizerTextDefinition = ToolDefinition(
   id: 'randomizer_text',
   aliases: [ToolAlias('RandomizerText_randomizer_text')],
   titleKey: 'tool.randomizer_text',
+  descriptionKey: 'randomizer_text.description',
   category: 'misc',
   groups: ['group.randomizer'],
   body: FormBody([

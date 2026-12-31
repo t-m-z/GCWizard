@@ -8,6 +8,7 @@ const predatorDefinition = ToolDefinition(
   id: 'predator',
   aliases: [ToolAlias('Predator_predator')],
   titleKey: 'tool.predator',
+  descriptionKey: 'predator.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

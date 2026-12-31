@@ -8,6 +8,8 @@ const icecodesDefinition = ToolDefinition(
   id: 'icecodes',
   aliases: [ToolAlias('IceCodes_icecodes')],
   titleKey: 'tool.icecodes',
+  descriptionKey: 'icecodes.description',
+  exampleKey: 'icecodes.example',
   category: 'science',
   body: FormBody([
     FieldSpec(

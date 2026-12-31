@@ -15,5 +15,7 @@
   "affine.key_a.23": "23",
   "affine.key_a.25": "25",
   "affine.key_b": "Key B",
-  "affine.keywords": "affine"
+  "affine.keywords": "affine",
+  "affine.description": "A substitution cipher",
+  "affine.example": "HELLO → LMBBA"
 }

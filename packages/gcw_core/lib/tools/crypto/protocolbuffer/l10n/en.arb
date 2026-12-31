@@ -19,5 +19,6 @@
   "protocolbuffer.type_bytes": "Bytes",
   "protocolbuffer.type_text": "Text",
   "protocolbuffer.type_message": "Message",
-  "protocolbuffer.type_group": "Group"
+  "protocolbuffer.type_group": "Group",
+  "protocolbuffer.description": "Decodes Google Protocol Buffers into a message"
 }

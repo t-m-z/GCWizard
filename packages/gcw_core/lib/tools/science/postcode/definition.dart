@@ -8,6 +8,7 @@ const postcodeDefinition = ToolDefinition(
   id: 'postcode',
   aliases: [ToolAlias('Postcode_postcode')],
   titleKey: 'tool.postcode',
+  descriptionKey: 'postcode.description',
   category: 'science',
   codec: true,
   codecLabels: CodecLabels.read,

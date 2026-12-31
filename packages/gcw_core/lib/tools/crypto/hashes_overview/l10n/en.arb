@@ -6,5 +6,6 @@
   "hashes_overview.hmac": "HMAC",
   "hashes_overview.algorithm": "Algorithm",
   "hashes_overview.hash": "Hash",
-  "hashes_overview.keywords": "checksum md5 sha hmac all"
+  "hashes_overview.keywords": "checksum md5 sha hmac all",
+  "hashes_overview.description": "Shows all hashes"
 }

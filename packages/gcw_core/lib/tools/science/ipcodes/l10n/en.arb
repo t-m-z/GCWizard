@@ -44,5 +44,6 @@
   "ipcodes.supplement_m": "Motion during water test",
   "ipcodes.supplement_s": "Stationary during water test",
   "ipcodes.supplement_w": "Weather conditions",
-  "ipcodes.keywords": "ingress protection dustproof waterproof ip67 ip68 enclosure"
+  "ipcodes.keywords": "ingress protection dustproof waterproof ip67 ip68 enclosure",
+  "ipcodes.description": "International Protection (i.e. Solid particle, liquid ingress)"
 }

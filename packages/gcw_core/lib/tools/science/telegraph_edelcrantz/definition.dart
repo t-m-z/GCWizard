@@ -8,6 +8,7 @@ const edelcrantzTelegraphDefinition = ToolDefinition(
   id: 'telegraph_edelcrantz',
   aliases: [ToolAlias('EdelcrantzTelegraph_telegraph_edelcrantz')],
   titleKey: 'tool.telegraph_edelcrantz',
+  descriptionKey: 'telegraph_edelcrantz.description',
   category: 'science',
   codec: true,
   body: FormBody([

@@ -1,4 +1,5 @@
 {
   "tool.spelling_alphabets_list": "Spelling alphabets: list",
-  "spelling_alphabets_list.keywords": "phonetic alphabet alfa bravo charlie nato radio"
+  "spelling_alphabets_list.keywords": "phonetic alphabet alfa bravo charlie nato radio",
+  "spelling_alphabets_list.description": "List of different civilian and military Spelling Alphabets"
 }

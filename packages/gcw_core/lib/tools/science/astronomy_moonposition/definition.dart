@@ -8,6 +8,7 @@ const astronomyMoonpositionDefinition = ToolDefinition(
   id: 'astronomy_moonposition',
   aliases: [ToolAlias('MoonPosition_astronomy_moonposition')],
   titleKey: 'tool.astronomy_moonposition',
+  descriptionKey: 'astronomy_moonposition.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

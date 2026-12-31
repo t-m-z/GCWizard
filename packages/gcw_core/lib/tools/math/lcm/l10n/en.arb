@@ -1,5 +1,7 @@
 {
   "tool.lcm": "Least common multiple (LCM)",
   "lcm.numbers": "Numbers",
-  "lcm.keywords": "lcm lowest common multiple"
+  "lcm.keywords": "lcm lowest common multiple",
+  "lcm.description": "Calculates the LCM of two Numbers",
+  "lcm.example": "24, 36 → 72"
 }

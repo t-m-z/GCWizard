@@ -8,6 +8,7 @@ const coordsSegmentbearingsDefinition = ToolDefinition(
   id: 'coords_segmentbearings',
   aliases: [ToolAlias('SegmentBearings_coords_segmentbearings')],
   titleKey: 'tool.coords_segmentbearings',
+  descriptionKey: 'coords_segmentbearings.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

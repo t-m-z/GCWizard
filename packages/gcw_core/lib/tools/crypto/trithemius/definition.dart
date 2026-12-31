@@ -8,6 +8,7 @@ const trithemiusDefinition = ToolDefinition(
   id: 'trithemius',
   aliases: [ToolAlias('Trithemius_trithemius')],
   titleKey: 'tool.trithemius',
+  descriptionKey: 'trithemius.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -1,5 +1,6 @@
 {
   "tool.triangle_point_orthocenter": "Orthocenter of a triangle",
   "triangle_point_orthocenter.orthocenter": "Orthocenter",
-  "triangle_point_orthocenter.keywords": "ellipsoid coordinates altitudes"
+  "triangle_point_orthocenter.keywords": "ellipsoid coordinates altitudes",
+  "triangle_point_orthocenter.description": "Calculates the orthocenter of a triangle from coordinates: Intersection of the triangle's altitudes."
 }

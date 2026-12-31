@@ -10,5 +10,6 @@
   "bacon_analyze.letters_case": "All letters, upper or lower case",
   "bacon_analyze.letters_half": "All letters, A–M or N–Z",
   "bacon_analyze.code": "Its code",
-  "bacon_analyze.keywords": "francisbacon baconian steganography hidden"
+  "bacon_analyze.keywords": "francisbacon baconian steganography hidden",
+  "bacon_analyze.description": "Check a text for Bacon Cipher using 1st letter or all letters of the given text"
 }

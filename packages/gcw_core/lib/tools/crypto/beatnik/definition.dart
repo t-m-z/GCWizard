@@ -8,6 +8,8 @@ const beatnikDefinition = ToolDefinition(
   id: 'beatnik',
   aliases: [ToolAlias('Beatnik_beatnik')],
   titleKey: 'tool.beatnik',
+  descriptionKey: 'beatnik.description',
+  exampleKey: 'beatnik.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

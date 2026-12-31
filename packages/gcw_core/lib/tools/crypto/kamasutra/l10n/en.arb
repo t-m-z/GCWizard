@@ -1,5 +1,7 @@
 {
   "tool.kamasutra": "Kamasutra Cipher",
   "kamasutra.input": "Text",
-  "kamasutra.keywords": "kamasutra 44 vatsyayana mlecchita vikalpa rotation rotate shift"
+  "kamasutra.keywords": "kamasutra 44 vatsyayana mlecchita vikalpa rotation rotate shift",
+  "kamasutra.description": "Default: ROT-13; Customized with own alphabet: rotation by half of alphabet length",
+  "kamasutra.example": "ABC → NOP"
 }

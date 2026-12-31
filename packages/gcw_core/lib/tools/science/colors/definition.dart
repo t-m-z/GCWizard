@@ -8,6 +8,7 @@ const colorsDefinition = ToolDefinition(
   id: 'colors',
   aliases: [ToolAlias('ColorTool_colors')],
   titleKey: 'tool.colors',
+  descriptionKey: 'colors.description',
   category: 'science',
   groups: ['group.colors'],
   opensTools: ['ralcolorcodes', 'pantonecolorcodes', 'xkcdcolorcodes'],

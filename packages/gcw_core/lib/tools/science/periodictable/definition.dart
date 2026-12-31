@@ -8,6 +8,7 @@ const periodictableDefinition = ToolDefinition(
   id: 'periodictable',
   aliases: [ToolAlias('PeriodicTable_periodictable')],
   titleKey: 'tool.periodictable',
+  descriptionKey: 'periodictable.description',
   category: 'science',
   groups: ['group.periodic_table'],
   body: FormBody([

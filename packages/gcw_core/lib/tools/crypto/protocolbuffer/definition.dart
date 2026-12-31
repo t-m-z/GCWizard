@@ -8,6 +8,7 @@ const protocolbufferDefinition = ToolDefinition(
   id: 'protocolbuffer',
   aliases: [ToolAlias('ProtocolBuffer_protocolbuffer')],
   titleKey: 'tool.protocolbuffer',
+  descriptionKey: 'protocolbuffer.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.read,

@@ -2,5 +2,6 @@
   "tool.elementsofgeocaching": "Elements of Geocaching: chart",
   "elementsofgeocaching.element": "Element, symbol or number",
   "elementsofgeocaching.helper": "Tap or type a symbol",
-  "elementsofgeocaching.keywords": "geocaching elements periodic table Geocacher Magazine"
+  "elementsofgeocaching.keywords": "geocaching elements periodic table Geocacher Magazine",
+  "elementsofgeocaching.description": "Geocaching derivative of the periodic table of elements (2010 by Geoacher Magazine)"
 }

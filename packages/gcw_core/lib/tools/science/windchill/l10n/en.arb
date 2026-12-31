@@ -7,5 +7,7 @@
   "windchill.index_darkblue": "Frostbite within 5 minutes to be expected.",
   "windchill.high_temperature": "Valid only for temperatures up to 10 °C.",
   "windchill.low_wind": "Valid only for wind speeds from 5 km/h (1.4 m/s).",
-  "windchill.keywords": "cold apparent temperature weather wind"
+  "windchill.keywords": "cold apparent temperature weather wind",
+  "windchill.description": "Apparent temperature from temperature and wind speed",
+  "windchill.example": "5°C (41°F) / 20km/h (12.4mph) → 1°C (34°F)"
 }

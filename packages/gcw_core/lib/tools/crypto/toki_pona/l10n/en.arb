@@ -6,5 +6,7 @@
   "toki_pona.numbers": "Numbers",
   "toki_pona.letters": "Letters",
   "toki_pona.keywords": "language sonja lang constructed ala wan tu luka mute ale",
-  "error_toki_pona_number": "Numbers are limited to 100000 here."
+  "error_toki_pona_number": "Numbers are limited to 100000 here.",
+  "toki_pona.description": "Language invented by Sonja Lang",
+  "toki_pona.example": "luka oko suno → LOS"
 }

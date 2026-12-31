@@ -4,5 +4,6 @@
   "coords_intersectbearings.bearing_a": "Bearing of the first line (°)",
   "coords_intersectbearings.b": "Start of the second line",
   "coords_intersectbearings.bearing_b": "Bearing of the second line (°)",
-  "coords_intersectbearings.keywords": "lines cross"
+  "coords_intersectbearings.keywords": "lines cross",
+  "coords_intersectbearings.description": "Calculates the intersection point of 2 bearings from 2 points"
 }

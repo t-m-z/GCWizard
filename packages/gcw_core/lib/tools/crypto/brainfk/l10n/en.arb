@@ -39,5 +39,7 @@
   "brainfk.variant_custom": "Custom commands",
   "brainfk.custom": "Custom commands, one per line",
   "brainfk.keywords": "brainfuck brainfk brain urban mueller revolution9 detailedfk pewlang shortook colonoscopy kon fkbees psscript reversefk binaryfk ternary kenny morsefk blub ook nak pikalang pikachu pokemon roadrunner zzz screamcode flufflepuff triplet uwu btjzxgquartfrqifjlv omam alphuck",
-  "error_brainfk_custom": "Please enter eight different commands, one per line: for > < + - . , [ ]"
+  "error_brainfk_custom": "Please enter eight different commands, one per line: for > < + - . , [ ]",
+  "brainfk.description": "Esoteric programming language with 8 characters (incl. derivatives like Ook, PikaLang, ...)",
+  "brainfk.example": ">++++++++[<++++++++>-]<++."
 }

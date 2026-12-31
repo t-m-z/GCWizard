@@ -11,6 +11,7 @@ const rsaPrimesCalculatorDefinition = ToolDefinition(
     ToolAlias('RSAPrimesCalculator_rsa_primes.calculator'),
   ],
   titleKey: 'tool.rsa_primes_calculator',
+  descriptionKey: 'rsa_primes_calculator.description',
   category: 'crypto',
   body: FormBody([FieldSpec('n', 'rsa.n', TextFieldKind())]),
   keywords: ['rsa.keywords', 'rsa_primes_calculator.keywords'],

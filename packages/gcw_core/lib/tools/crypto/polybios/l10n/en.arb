@@ -4,5 +4,7 @@
   "polybios.rows": "Rows (5 or 6 characters)",
   "polybios.columns": "Columns (empty = like the rows)",
   "error_polybios_labels": "Rows and columns need 5 or 6 different characters each.",
-  "polybios.keywords": "polybios polybius square grid"
+  "polybios.keywords": "polybios polybius square grid",
+  "polybios.description": "Cipher based on a square",
+  "polybios.example": "ABCXYZ → 11 12 13 53 54 55"
 }

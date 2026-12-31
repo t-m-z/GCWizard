@@ -10,5 +10,6 @@
   "astronomy_seasons.perihelion": "Closest to the sun (perihelion)",
   "astronomy_seasons.aphelion": "Farthest from the sun (aphelion)",
   "astronomy_seasons.distance_km": "Distance in km",
-  "astronomy_seasons.distance_au": "Distance in AU"
+  "astronomy_seasons.distance_au": "Distance in AU",
+  "astronomy_seasons.description": "Date and time of beginning of seasons, reaching closest and farthest distance to sun in a year (between -1000 and 3000)"
 }

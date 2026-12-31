@@ -15,6 +15,8 @@ const burrowsWheelerDefinition = ToolDefinition(
   id: 'burrowswheeler',
   aliases: [ToolAlias('BurrowsWheeler_burrowswheeler')],
   titleKey: 'tool.burrowswheeler',
+  descriptionKey: 'burrowswheeler.description',
+  exampleKey: 'burrowswheeler.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -2,5 +2,7 @@
   "tool.caesar": "Caesar Cipher",
   "caesar.input": "Text",
   "caesar.key": "Key",
-  "caesar.keywords": "caesar rotation shift geocaching hint"
+  "caesar.keywords": "caesar rotation shift geocaching hint",
+  "caesar.description": "Shifts letters on standard alphabet (With key = 13: Decrypter for hints in Geocaching listings)",
+  "caesar.example": "ABC → NOP"
 }

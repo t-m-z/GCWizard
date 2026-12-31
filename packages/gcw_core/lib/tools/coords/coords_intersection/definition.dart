@@ -8,6 +8,7 @@ const coordsIntersectionDefinition = ToolDefinition(
   id: 'coords_intersection',
   aliases: [ToolAlias('Intersection_coords_intersection')],
   titleKey: 'tool.coords_intersection',
+  descriptionKey: 'coords_intersection.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

@@ -8,6 +8,7 @@ const zalgoTextDefinition = ToolDefinition(
   id: 'zalgo_text',
   aliases: [ToolAlias('ZalgoText_zalgo_text')],
   titleKey: 'tool.zalgo_text',
+  descriptionKey: 'zalgo_text.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -8,6 +8,8 @@ const code535Definition = ToolDefinition(
   id: 'code_535',
   aliases: [ToolAlias('535'), ToolAlias('Grenztruppen535_535')],
   titleKey: 'tool.code_535',
+  descriptionKey: 'code_535.description',
+  exampleKey: 'code_535.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

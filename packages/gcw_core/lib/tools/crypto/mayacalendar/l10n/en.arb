@@ -16,5 +16,7 @@
   "mayacalendar.julian": "Julian",
   "error_mayacalendar_uinal": "The last but one sign counts months of 20 days and goes up to 17, not {value}.",
   "error_mayacalendar_range": "Dates can only be calculated up to day {max}.",
-  "mayacalendar.keywords": "maya mayan calendar long count haab tzolkin baktun date"
+  "mayacalendar.keywords": "maya mayan calendar long count haab tzolkin baktun date",
+  "mayacalendar.description": "Calculations for Maya dates - Long Count, Haab, Tzolkin",
+  "mayacalendar.example": "4 Ahau 8 Cumhu"
 }

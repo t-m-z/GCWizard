@@ -2,5 +2,6 @@
   "tool.coords_antipodes": "Antipode",
   "coords_antipodes.coordinate": "Coordinate",
   "coords_antipodes.antipode": "Antipode",
-  "coords_antipodes.keywords": "opposite side earth antipodes"
+  "coords_antipodes.keywords": "opposite side earth antipodes",
+  "coords_antipodes.description": "Calculates the point on the opposite side of the ellipsoid (e.g. the earth)"
 }

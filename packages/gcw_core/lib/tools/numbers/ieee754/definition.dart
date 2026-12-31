@@ -8,6 +8,8 @@ const ieee754Definition = ToolDefinition(
   id: 'ieee754',
   aliases: [ToolAlias('IEEE754_ieee754')],
   titleKey: 'tool.ieee754',
+  descriptionKey: 'ieee754.description',
+  exampleKey: 'ieee754.example',
   category: 'numbers',
   codec: true,
   codecLabels: CodecLabels.bits,

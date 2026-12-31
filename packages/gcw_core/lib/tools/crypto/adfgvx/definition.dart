@@ -8,6 +8,8 @@ const adfgvxDefinition = ToolDefinition(
   id: 'adfgvx',
   aliases: [ToolAlias('ADFGVX_adfgvx')],
   titleKey: 'tool.adfgvx',
+  descriptionKey: 'adfgvx.description',
+  exampleKey: 'adfgvx.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

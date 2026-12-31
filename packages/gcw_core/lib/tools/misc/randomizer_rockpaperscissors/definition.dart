@@ -10,6 +10,7 @@ const randomizerRockpaperscissorsDefinition = ToolDefinition(
     ToolAlias('RandomizerRockPaperScissors_randomizer_rockpaperscissors'),
   ],
   titleKey: 'tool.randomizer_rockpaperscissors',
+  descriptionKey: 'randomizer_rockpaperscissors.description',
   category: 'misc',
   groups: ['group.randomizer'],
   body: FormBody([

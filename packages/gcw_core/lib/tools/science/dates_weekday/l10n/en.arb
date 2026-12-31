@@ -1,4 +1,5 @@
 {
   "tool.dates_weekday": "Weekday",
-  "dates_weekday.keywords": "date day of the week"
+  "dates_weekday.keywords": "date day of the week",
+  "dates_weekday.description": "Weekday of a certain date"
 }

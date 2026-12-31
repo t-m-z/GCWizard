@@ -8,6 +8,8 @@ const chronogramDefinition = ToolDefinition(
   id: 'chronogram',
   aliases: [ToolAlias('Chronogram_chronogram')],
   titleKey: 'tool.chronogram',
+  descriptionKey: 'chronogram.description',
+  exampleKey: 'chronogram.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'chronogram.input', TextFieldKind(multiline: true)),

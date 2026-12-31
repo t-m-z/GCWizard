@@ -33,5 +33,6 @@
   "gameoflife.picture": "Picture",
   "gameoflife.rle": "RLE",
   "error_gameoflife_sign": "The font has no sign for {signs}",
-  "error_gameoflife_size": "The pattern is larger than {max} cells"
+  "error_gameoflife_size": "The pattern is larger than {max} cells",
+  "gameoflife.description": "Simulator for John Horton Conway's 'Game of Life'"
 }

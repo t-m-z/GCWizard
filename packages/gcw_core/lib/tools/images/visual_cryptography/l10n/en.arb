@@ -11,5 +11,6 @@
   "visual_cryptography.pixel_size": "Pixel size (without key)",
   "visual_cryptography.stacked": "Stacked",
   "visual_cryptography.cleaned": "Cleaned",
-  "error_visual_cryptography_key": "The key image is too small"
+  "error_visual_cryptography_key": "The key image is too small",
+  "visual_cryptography.description": "Stacking two black/white pixeled images for decryption"
 }

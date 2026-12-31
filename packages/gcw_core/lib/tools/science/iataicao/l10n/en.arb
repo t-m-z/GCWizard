@@ -10,5 +10,7 @@
   "error_iataicao_asset": "The list of airports could not be loaded.",
   "iataicao.by_all": "everywhere",
   "iataicao.by_code": "Code starts with",
-  "iataicao.by_name": "Name or place contains"
+  "iataicao.by_name": "Name or place contains",
+  "iataicao.description": "Codes and names of airfields",
+  "iataicao.example": "John F. Kennedy International, NYC - JFK - KJFK"
 }

@@ -8,6 +8,7 @@ const pietDefinition = ToolDefinition(
   id: 'piet',
   aliases: [ToolAlias('Piet_piet')],
   titleKey: 'tool.piet',
+  descriptionKey: 'piet.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

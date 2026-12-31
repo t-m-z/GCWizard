@@ -44,5 +44,6 @@
   "symboltables_planets_uranus": "Uranus",
   "symboltables_planets_venus": "Venus",
   "symboltables_planets_vesta": "Vesta",
-  "symboltables_planets_victoria": "Victoria"
+  "symboltables_planets_victoria": "Victoria",
+  "symboltables_planets.description": "Astronomical symbols for celestial bodies"
 }

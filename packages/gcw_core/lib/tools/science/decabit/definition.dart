@@ -8,6 +8,8 @@ const decabitDefinition = ToolDefinition(
   id: 'decabit',
   aliases: [ToolAlias('Decabit_decabit')],
   titleKey: 'tool.decabit',
+  descriptionKey: 'decabit.description',
+  exampleKey: 'decabit.example',
   category: 'science',
   codec: true,
   body: FormBody([

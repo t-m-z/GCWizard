@@ -15,6 +15,8 @@ const beghilosDefinition = ToolDefinition(
   id: 'beghilos',
   aliases: [ToolAlias('Beghilos_beghilos')],
   titleKey: 'tool.beghilos',
+  descriptionKey: 'beghilos.description',
+  exampleKey: 'beghilos.example',
   category: 'crypto',
   codec: true, // encode: Wort → Ziffern
   body: FormBody([

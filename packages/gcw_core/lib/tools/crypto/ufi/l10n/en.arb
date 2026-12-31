@@ -8,5 +8,7 @@
   "ufi.formulation": "Formulation number",
   "error_ufi_vat": "This VAT number does not fit the selected country.",
   "error_ufi_company": "A company key is a number up to 2199023255551.",
-  "ufi.keywords": "poison centre mixture chemical formulation vat product echa"
+  "ufi.keywords": "poison centre mixture chemical formulation vat product echa",
+  "ufi.description": "Unique identifier for a company's product to be submitted to Poison Centres. Calculated from the company's VAT and the numerical product number (formulation number).",
+  "ufi.example": "IE9Z54321Y, 134217728 → GMTT-2SQN-6FDD-6TV1"
 }

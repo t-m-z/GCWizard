@@ -8,6 +8,8 @@ const iataicaoDefinition = ToolDefinition(
   id: 'iataicao',
   aliases: [ToolAlias('IATAICAOSearch_iataicao')],
   titleKey: 'tool.iataicao',
+  descriptionKey: 'iataicao.description',
+  exampleKey: 'iataicao.example',
   category: 'science',
   body: FormBody([
     FieldSpec('search', 'iataicao.search', TextFieldKind()),

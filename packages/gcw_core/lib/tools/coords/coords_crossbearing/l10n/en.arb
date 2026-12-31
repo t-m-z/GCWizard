@@ -5,5 +5,6 @@
   "coords_crossbearing.b": "Second target point",
   "coords_crossbearing.bearing_b": "Bearing to the second point (°)",
   "coords_crossbearing.position": "Position",
-  "coords_crossbearing.keywords": "position location compass"
+  "coords_crossbearing.keywords": "position location compass",
+  "coords_crossbearing.description": "From one point the bearings to 2 given ones are known; Calculates this point"
 }

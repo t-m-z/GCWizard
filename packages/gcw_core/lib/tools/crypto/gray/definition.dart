@@ -11,6 +11,8 @@ const grayDefinition = ToolDefinition(
   id: 'gray',
   aliases: [ToolAlias('Gray_gray')],
   titleKey: 'tool.gray',
+  descriptionKey: 'gray.description',
+  exampleKey: 'gray.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

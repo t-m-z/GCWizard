@@ -14,5 +14,6 @@
   "music_notes.octaves": "With octave",
   "error_music_notes_unknown": "“{note}” is not a note name. Write for example C, F#, Bb4 or Sol.",
   "error_music_notes_range": "The note “{note}” is too high or too low for this clef.",
-  "music_notes.keywords": "music notes notation staff clef sharp flat tones"
+  "music_notes.keywords": "music notes notation staff clef sharp flat tones",
+  "music_notes.description": "Encoding Notes"
 }

@@ -11,6 +11,7 @@ const imageFlipRotateDefinition = ToolDefinition(
   id: 'image_fliprotate',
   aliases: [ToolAlias('ImageFlipRotate_image_fliprotate')],
   titleKey: 'tool.image_fliprotate',
+  descriptionKey: 'image_fliprotate.description',
   category: 'images',
   opensTools: [
     'hex_dump',

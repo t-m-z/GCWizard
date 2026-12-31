@@ -2,5 +2,6 @@
   "symboltables_ogham.title": "Ogham/Ogam",
   "symboltables_ogham.keywords": "symbol ogham ogam eire irish irelandrunes horizontalline linesup linesdown linescrossing perpendicular tiltedtotheright crossedlines ycrossing yjunction",
   "symboltables_ogham_start": "START",
-  "symboltables_ogham_end": "END"
+  "symboltables_ogham_end": "END",
+  "symboltables_ogham.description": "Early Irish language"
 }

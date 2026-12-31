@@ -8,6 +8,8 @@ const reverseDefinition = ToolDefinition(
   id: 'reverse',
   aliases: [ToolAlias('Reverse_reverse')],
   titleKey: 'tool.reverse',
+  descriptionKey: 'reverse.description',
+  exampleKey: 'reverse.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'reverse.input', TextFieldKind(multiline: true)),

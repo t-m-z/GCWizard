@@ -8,5 +8,6 @@
   "image_fliprotate.rotate_90": "90° clockwise",
   "image_fliprotate.rotate_180": "180°",
   "image_fliprotate.rotate_270": "90° counterclockwise",
-  "image_fliprotate.keywords": "flip mirror reverse horizontally vertically rotate rotations pictures images paintings files"
+  "image_fliprotate.keywords": "flip mirror reverse horizontally vertically rotate rotations pictures images paintings files",
+  "image_fliprotate.description": "Flips and rotates an image"
 }

@@ -1,4 +1,6 @@
 {
   "tool.ook": "Ook!",
-  "ook.keywords": "ook terry pratchett monkeys apes dots questionmarks exclamationmarks orangutans discworld"
+  "ook.keywords": "ook terry pratchett monkeys apes dots questionmarks exclamationmarks orangutans discworld",
+  "ook.description": "Esoteric programming language, derivative of Brainf**k",
+  "ook.example": "Ook? Ook. Ook! Ook."
 }

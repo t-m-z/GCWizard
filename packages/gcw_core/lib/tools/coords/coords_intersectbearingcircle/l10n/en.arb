@@ -5,5 +5,6 @@
   "coords_intersectbearingcircle.center": "Center of the circle",
   "coords_intersectbearingcircle.radius": "Radius",
   "coords_intersectbearingcircle.unit": "Unit of length",
-  "coords_intersectbearingcircle.keywords": "bearing"
+  "coords_intersectbearingcircle.keywords": "bearing",
+  "coords_intersectbearingcircle.description": "Calculates 2 intersections points of a line and a circle (defined by bearing from one point and a center point with its radius)"
 }

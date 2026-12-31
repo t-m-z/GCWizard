@@ -33,6 +33,7 @@ const bcdDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.bcd',
+  descriptionKey: 'bcd.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.bits,

@@ -4,5 +4,7 @@
   "coords_dmmoffset.latitude": "Latitude: 1/1000 minutes",
   "coords_dmmoffset.longitude": "Longitude: 1/1000 minutes",
   "coords_dmmoffset.end": "Result",
-  "coords_dmmoffset.keywords": "minutes add shift offset"
+  "coords_dmmoffset.keywords": "minutes add shift offset",
+  "coords_dmmoffset.description": "Adds or subtracts integer numbers to DD° MM.MMM' representation of a coordinate",
+  "coords_dmmoffset.example": "N 45° 17.460'; N - 500 → N 45° 16.960'"
 }

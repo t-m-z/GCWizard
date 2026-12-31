@@ -14,5 +14,6 @@
   "error_nonogramsolver_columns": "Column {at} is not possible",
   "error_nonogramsolver_empty": "Enter the hints, one line each",
   "error_nonogramsolver_size": "At most 100 rows and columns",
-  "error_nonogramsolver_sum": "The rows have {rows} filled cells, the columns {columns}"
+  "error_nonogramsolver_sum": "The rows have {rows} filled cells, the columns {columns}",
+  "nonogramsolver.description": "Creates a solution for a given Nonogram (Japanese crosswords)"
 }

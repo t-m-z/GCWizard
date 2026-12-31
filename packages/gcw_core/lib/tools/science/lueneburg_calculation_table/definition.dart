@@ -10,6 +10,7 @@ const lueneburgCalculationTableDefinition = ToolDefinition(
     ToolAlias('LuenebuergCalculationTable_lueneburg_calculation_table'),
   ],
   titleKey: 'tool.lueneburg_calculation_table',
+  descriptionKey: 'lueneburg_calculation_table.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

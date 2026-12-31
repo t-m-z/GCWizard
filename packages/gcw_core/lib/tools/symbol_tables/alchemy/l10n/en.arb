@@ -40,5 +40,6 @@
   "symboltables_alchemy_vinegar": "VINEGAR",
   "symboltables_alchemy_water": "Water",
   "symboltables_alchemy_wax": "WAX",
-  "symboltables_alchemy_zinc": "ZINC"
+  "symboltables_alchemy_zinc": "ZINC",
+  "symboltables_alchemy.description": "Alchemic symbols for antique and modern elements"
 }

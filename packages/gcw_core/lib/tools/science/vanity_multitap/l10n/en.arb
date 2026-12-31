@@ -53,5 +53,6 @@
   "vanity_multitap.sony_ericsson_k700i": "Sony Ericsson K700i",
   "vanity_multitap.sony_ericsson_k700i_en": "Sony Ericsson K700i, English",
   "vanity_multitap.sony_ericsson_t300": "Sony Ericsson T300",
-  "vanity_multitap.sony_ericsson_t300_en": "Sony Ericsson T300, English"
+  "vanity_multitap.sony_ericsson_t300_en": "Sony Ericsson T300, English",
+  "vanity_multitap.example": "A → 2, B → 22, Z → 9999"
 }

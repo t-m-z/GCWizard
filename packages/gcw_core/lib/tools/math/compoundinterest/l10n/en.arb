@@ -17,5 +17,6 @@
   "compoundinterest.frequency_daily360": "Daily (360 days)",
   "compoundinterest.frequency_daily365": "Daily (365 days)",
   "compoundinterest.frequency_none": "No compound interest",
-  "compoundinterest.keywords": "interest capital savings rate principal"
+  "compoundinterest.keywords": "interest capital savings rate principal",
+  "compoundinterest.description": "Calculates principal sums, years, annual interest rates with interest and compound interest"
 }

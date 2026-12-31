@@ -8,6 +8,8 @@ const summerSimmerIndexDefinition = ToolDefinition(
   id: 'summersimmerindex',
   aliases: [ToolAlias('SummerSimmerIndex_summersimmerindex')],
   titleKey: 'tool.summersimmerindex',
+  descriptionKey: 'summersimmerindex.description',
+  exampleKey: 'summersimmerindex.example',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

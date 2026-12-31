@@ -1,4 +1,5 @@
 {
   "tool.astronomy_easter_easterdate": "Date of Easter",
-  "astronomy_easter_easterdate.keywords": "easter sunday holiday"
+  "astronomy_easter_easterdate.keywords": "easter sunday holiday",
+  "astronomy_easter_easterdate.description": "Date of Easter Sunday for a specific year (between 1583 and 3042)"
 }

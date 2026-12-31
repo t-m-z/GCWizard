@@ -256,6 +256,7 @@ const numberSequenceContainsDigitsDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.numbersequence_containsdigits',
+  descriptionKey: 'numbersequence_containsdigits.description',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [
     FieldSpec(

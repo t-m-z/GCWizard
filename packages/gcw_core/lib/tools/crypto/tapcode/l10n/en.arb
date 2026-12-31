@@ -1,5 +1,7 @@
 {
   "tool.tapcode": "Tap Code",
   "tapcode.input": "Text",
-  "tapcode.keywords": "tap tapcode knock knocking polybius"
+  "tapcode.keywords": "tap tapcode knock knocking polybius",
+  "tapcode.description": "A special case of the Polybios cipher",
+  "tapcode.example": "ABCXYZ → 11 12 13 53 54 55"
 }

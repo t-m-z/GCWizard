@@ -3,5 +3,7 @@
   "uic_wagoncode_vkm.keywords": "railway train wagon owner vehicle keeper marking",
   "uic_wagoncode_vkm.search": "Code or name",
   "uic_wagoncode_vkm.vkm": "VKM",
-  "uic_wagoncode_vkm.name": "Keeper"
+  "uic_wagoncode_vkm.name": "Keeper",
+  "uic_wagoncode_vkm.description": "Register and codes for rail vehicle keepers of rail vehicles",
+  "uic_wagoncode_vkm.example": "DB → Deutsche Bahn, SR → ScotRail Railways"
 }

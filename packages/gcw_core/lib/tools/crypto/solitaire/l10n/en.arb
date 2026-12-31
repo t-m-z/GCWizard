@@ -5,5 +5,7 @@
   "solitaire.text": "Text",
   "solitaire.stream": "Keystream",
   "solitaire.deck": "Deck afterwards (53 and 54 = jokers)",
-  "solitaire.keywords": "carddeck cardgame streamcipher joker cryptonomicon pontifex bruceschneier nealstephenson"
+  "solitaire.keywords": "carddeck cardgame streamcipher joker cryptonomicon pontifex bruceschneier nealstephenson",
+  "solitaire.description": "Stream cipher based on a card deck. From the book 'Cryptonomicon'",
+  "solitaire.example": "ABCDEF → ITHZU JIWGR"
 }

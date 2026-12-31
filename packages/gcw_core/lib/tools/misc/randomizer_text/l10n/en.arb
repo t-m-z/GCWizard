@@ -5,5 +5,6 @@
   "randomizer_text.scope": "Shuffle",
   "randomizer_text.characters": "All characters",
   "randomizer_text.lines": "Only lines",
-  "randomizer_text.remove_spaces": "Remove spaces"
+  "randomizer_text.remove_spaces": "Remove spaces",
+  "randomizer_text.description": "Shuffle entire input text or shuffle only lines"
 }

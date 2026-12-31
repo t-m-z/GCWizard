@@ -1,3 +1,4 @@
 {
-  "tool.rsa_phi_calculator": "RSA: calculate φ(N)"
+  "tool.rsa_phi_calculator": "RSA: calculate φ(N)",
+  "rsa_phi_calculator.description": "Calculates φ(N) from prime numbers p and q"
 }

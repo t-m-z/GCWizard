@@ -1,4 +1,5 @@
 {
   "symboltables_switch_keylock_groups.title": "Keylocks: Key Groups",
-  "symboltables_switch_keylock_groups.keywords": "symbol keygroups manually keyholes keys keylocks wardedlocks points switches interlockings tracks railways engines freightcars passengertrains passengercars passengerwagons vehicles rollingstock trains locs locomotives freightwagons passengercoaches cargotrains trainwagons traincarriages traincars railwaywagons freighttrains"
+  "symboltables_switch_keylock_groups.keywords": "symbol keygroups manually keyholes keys keylocks wardedlocks points switches interlockings tracks railways engines freightcars passengertrains passengercars passengerwagons vehicles rollingstock trains locs locomotives freightwagons passengercoaches cargotrains trainwagons traincarriages traincars railwaywagons freighttrains",
+  "symboltables_switch_keylock_groups.description": "Key groups for old German railway points and switches (manual keylocks)"
 }

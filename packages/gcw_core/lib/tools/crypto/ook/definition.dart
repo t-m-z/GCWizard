@@ -8,6 +8,8 @@ const ookDefinition = ToolDefinition(
   id: 'ook',
   aliases: [ToolAlias('Ook_ook')],
   titleKey: 'tool.ook',
+  descriptionKey: 'ook.description',
+  exampleKey: 'ook.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

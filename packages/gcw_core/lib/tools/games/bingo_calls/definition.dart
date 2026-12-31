@@ -7,6 +7,7 @@ const bingoCallsDefinition = ToolDefinition(
   id: 'bingo_calls',
   aliases: [ToolAlias('BingoCalls_bingo_calls')],
   titleKey: 'tool.bingo_calls',
+  descriptionKey: 'bingo_calls.description',
   category: 'games',
   body: FormBody([]),
   keywords: ['bingo_calls.keywords'],

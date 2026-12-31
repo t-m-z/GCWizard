@@ -5,5 +5,7 @@
   "duckspeak.version_text": "Text",
   "duckspeak.version_digits": "Digits only",
   "error_duckspeak_char": "“{char}” cannot be written in duck speak. Letters, digits, punctuation and umlauts are possible.",
-  "duckspeak.keywords": "duckish ducklanguage nak gamelanguage"
+  "duckspeak.keywords": "duckish ducklanguage nak gamelanguage",
+  "duckspeak.description": "A fun language made up of 'nak' sounds",
+  "duckspeak.example": "Duck → Nak? Nak? Naknaknak nak? Naknak Nanananak Naknak nanak"
 }

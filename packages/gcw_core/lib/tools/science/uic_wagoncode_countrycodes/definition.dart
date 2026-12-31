@@ -7,6 +7,8 @@ const uicWagoncodeCountrycodesDefinition = ToolDefinition(
   id: 'uic_wagoncode_countrycodes',
   aliases: [ToolAlias('UICWagonCodeCountryCodes_uic_wagoncode_countrycodes')],
   titleKey: 'tool.uic_wagoncode_countrycodes',
+  descriptionKey: 'uic_wagoncode_countrycodes.description',
+  exampleKey: 'uic_wagoncode_countrycodes.example',
   category: 'science',
   groups: ['group.uic'],
   body: FormBody([]),

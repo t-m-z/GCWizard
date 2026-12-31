@@ -8,6 +8,7 @@ const astronomySeasonsDefinition = ToolDefinition(
   id: 'astronomy_seasons',
   aliases: [ToolAlias('Seasons_astronomy_seasons')],
   titleKey: 'tool.astronomy_seasons',
+  descriptionKey: 'astronomy_seasons.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

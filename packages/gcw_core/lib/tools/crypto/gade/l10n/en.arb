@@ -12,5 +12,6 @@
   "gade.digit": "Digit",
   "gade.parsed": "Input used",
   "gade.sorted": "Sorted",
-  "gade.keywords": "edag lowe ewol street sort"
+  "gade.keywords": "edag lowe ewol street sort",
+  "gade.description": "Calculating letters according to Gade and derivates like Edag, Lowe and Ewol"
 }

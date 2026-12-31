@@ -18,6 +18,7 @@ const visualCryptographyDefinition = ToolDefinition(
   id: 'visual_cryptography',
   aliases: [ToolAlias('VisualCryptography_visual_cryptography')],
   titleKey: 'tool.visual_cryptography',
+  descriptionKey: 'visual_cryptography.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.hide,

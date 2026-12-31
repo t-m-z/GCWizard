@@ -8,6 +8,8 @@ const ufiDefinition = ToolDefinition(
   id: 'ufi',
   aliases: [ToolAlias('UFI_ufi')],
   titleKey: 'tool.ufi',
+  descriptionKey: 'ufi.description',
+  exampleKey: 'ufi.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.read,

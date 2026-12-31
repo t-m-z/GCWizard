@@ -12,5 +12,7 @@
   "binary2image.image": "Image",
   "binary2image.code": "Code in the image",
   "binary2image.size": "Columns × rows",
-  "error_binary2image_signs": "The text needs two different signs"
+  "error_binary2image_signs": "The text needs two different signs",
+  "binary2image.description": "Converts binary data to an image",
+  "binary2image.example": "100110100100 → image"
 }

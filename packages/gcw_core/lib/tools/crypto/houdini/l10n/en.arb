@@ -6,5 +6,7 @@
   "houdini.target_letters": "A–J",
   "houdini.zero": "“Be quick” is 0",
   "houdini.ten": "“Be quick” is 10",
-  "houdini.keywords": "harryhoudini erikweisz seance mentalist say pray bequick quickly speak now tell look answer please"
+  "houdini.keywords": "harryhoudini erikweisz seance mentalist say pray bequick quickly speak now tell look answer please",
+  "houdini.description": "Code which Harry Houdini used in his seance sessions",
+  "houdini.example": "Pray Quickly Please → 186 → AHF"
 }

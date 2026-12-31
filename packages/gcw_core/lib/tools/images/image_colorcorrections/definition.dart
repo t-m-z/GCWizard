@@ -18,6 +18,7 @@ const imageColorcorrectionsDefinition = ToolDefinition(
   id: 'image_colorcorrections',
   aliases: [ToolAlias('ImageColorCorrections_image_colorcorrections')],
   titleKey: 'tool.image_colorcorrections',
+  descriptionKey: 'image_colorcorrections.description',
   category: 'images',
   opensTools: ['hex_dump', 'hiddendata', 'exif', 'image_fliprotate', 'qr_code'],
   body: FormBody([

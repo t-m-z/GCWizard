@@ -1,4 +1,5 @@
 {
   "symboltables_barcode39.title": "Barcode 39",
-  "symboltables_barcode39.keywords": "symbol barcodes qrcodes lines strokes streaks stripes barcodes barcode39"
+  "symboltables_barcode39.keywords": "symbol barcodes qrcodes lines strokes streaks stripes barcodes barcode39",
+  "symboltables_barcode39.description": "Barcode 39"
 }

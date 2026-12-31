@@ -301,5 +301,7 @@
   "unit.kilonewton": "Kilonewton",
   "unit.millisecond": "Millisecond",
   "unit.microsecond": "Microsecond",
-  "unit_converter.keywords": "einheit unit umrechnen convert meter celsius"
+  "unit_converter.keywords": "einheit unit umrechnen convert meter celsius",
+  "unit_converter.description": "Converts values from one unit into another",
+  "unit_converter.example": "km/h → mph, °C → °F"
 }

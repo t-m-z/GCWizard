@@ -8,6 +8,7 @@ const numeralWordsTextsearchDefinition = ToolDefinition(
   id: 'numeralwords_textsearch',
   aliases: [ToolAlias('NumeralWordsTextSearch_numeralwords_textsearch')],
   titleKey: 'tool.numeralwords_textsearch',
+  descriptionKey: 'numeralwords_textsearch.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec(

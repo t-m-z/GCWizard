@@ -12,6 +12,8 @@ const brailleDefinition = ToolDefinition(
     ToolAlias('BrailleDotNumbers_brailledotnumbers'),
   ],
   titleKey: 'tool.braille',
+  descriptionKey: 'braille.description',
+  exampleKey: 'braille.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

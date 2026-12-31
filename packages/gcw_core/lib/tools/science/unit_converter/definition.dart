@@ -17,6 +17,8 @@ final unitConverterDefinition = ToolDefinition(
     ToolAlias('UnitConverter_unitconverter'),
   ],
   titleKey: 'tool.unit_converter',
+  descriptionKey: 'unit_converter.description',
+  exampleKey: 'unit_converter.example',
   category: 'science',
   body: FormBody([
     FieldSpec(

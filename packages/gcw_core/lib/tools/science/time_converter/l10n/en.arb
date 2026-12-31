@@ -1,4 +1,5 @@
 {
   "tool.time_converter": "Time converter",
-  "time_converter.keywords": "weeks days hours minutes seconds duration"
+  "time_converter.keywords": "weeks days hours minutes seconds duration",
+  "time_converter.description": "Converts weeks, days, hours, minutes, seconds to each other"
 }

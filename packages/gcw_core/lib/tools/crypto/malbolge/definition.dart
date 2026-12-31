@@ -8,6 +8,7 @@ const malbolgeDefinition = ToolDefinition(
   id: 'malbolge',
   aliases: [ToolAlias('Malbolge_malbolge')],
   titleKey: 'tool.malbolge',
+  descriptionKey: 'malbolge.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

@@ -8,6 +8,7 @@ const verbalArithmeticDefinition = ToolDefinition(
   id: 'verbal_arithmetic',
   aliases: [ToolAlias('VerbalArithmetic_verbal_arithmetic')],
   titleKey: 'tool.verbal_arithmetic',
+  descriptionKey: 'verbal_arithmetic.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

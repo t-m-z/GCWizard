@@ -10,6 +10,7 @@ const trianglePointOrthocenterDefinition = ToolDefinition(
     ToolAlias('EllipsoidTriangleOrthocenter_triangle_point_orthocenter'),
   ],
   titleKey: 'tool.triangle_point_orthocenter',
+  descriptionKey: 'triangle_point_orthocenter.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

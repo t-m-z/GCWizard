@@ -2,5 +2,7 @@
   "tool.zebra": "Zebra",
   "zebra.input": "Text",
   "zebra.key": "OTP key (digits)",
-  "zebra.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+  "zebra.keywords": "gdr nva mfs stasi east germany security army onetimepad code table",
+  "zebra.description": "Code of the former East German military (NVA) and intelligence service (StaSi)",
+  "zebra.example": "ABCDEFG → 04244 47505 18686"
 }

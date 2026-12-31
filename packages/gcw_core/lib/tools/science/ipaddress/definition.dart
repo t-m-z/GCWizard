@@ -8,6 +8,8 @@ const ipAddressDefinition = ToolDefinition(
   id: 'ipaddress',
   aliases: [ToolAlias('IPAddress_ipaddress')],
   titleKey: 'tool.ipaddress',
+  descriptionKey: 'ipaddress.description',
+  exampleKey: 'ipaddress.example',
   category: 'science',
   groups: ['group.ip_addresses'],
   body: FormBody([

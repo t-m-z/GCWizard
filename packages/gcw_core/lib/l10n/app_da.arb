@@ -142,5 +142,11 @@
   "recycling.code_71": "Grønt glas",
   "recycling.code_72": "Brunt glas",
   "punchtape.code": "Kode",
-  "multi_tool.code": "Kode"
+  "multi_tool.code": "Kode",
+  "abaddon.description": "Ét bogstav til en tre-element gruppe af ¥, µ, þ",
+  "adfgvx.description": "Tysk militærkode fra Første Verdenskrig",
+  "affine.description": "En substitutionskode",
+  "asciivalues.description": "ASCII og UTF-8/Unicode tegntabeller",
+  "babylonnumbers.description": "Sexagesimal System (Numeral Base 60) af Babylonsk",
+  "atomicnumberstotext.description": "Konverterer en liste over atomnumre til deres relaterede kemiske symboler"
 }

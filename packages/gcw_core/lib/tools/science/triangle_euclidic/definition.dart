@@ -8,6 +8,7 @@ const triangleEuclidicDefinition = ToolDefinition(
   id: 'triangle_euclidic',
   aliases: [ToolAlias('EuclidicTriangle_triangle_euclidic')],
   titleKey: 'tool.triangle_euclidic',
+  descriptionKey: 'triangle_euclidic.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

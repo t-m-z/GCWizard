@@ -10,5 +10,6 @@
   "projectiles.velocity_unit": "Unit of velocity",
   "projectiles.energy": "Kinetic energy",
   "projectiles.energy_unit": "Unit of energy",
-  "projectiles.keywords": "bullet muzzle energy kinetic airsoft"
+  "projectiles.keywords": "bullet muzzle energy kinetic airsoft",
+  "projectiles.description": "Calculates kinetic energy, mass and speed of bullets or other projectiles"
 }

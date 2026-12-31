@@ -8,6 +8,8 @@ const kaprekarDefinition = ToolDefinition(
   id: 'kaprekar',
   aliases: [ToolAlias('Kaprekar_kaprekar')],
   titleKey: 'tool.kaprekar',
+  descriptionKey: 'kaprekar.description',
+  exampleKey: 'kaprekar.example',
   category: 'math',
   body: FormBody([
     FieldSpec(

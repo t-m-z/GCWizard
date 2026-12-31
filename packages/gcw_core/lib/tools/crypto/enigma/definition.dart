@@ -45,6 +45,8 @@ const enigmaDefinition = ToolDefinition(
   id: 'enigma',
   aliases: [ToolAlias('Enigma_enigma')],
   titleKey: 'tool.enigma',
+  descriptionKey: 'enigma.description',
+  exampleKey: 'enigma.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'enigma.input', TextFieldKind(multiline: true)),

@@ -46,6 +46,7 @@ const irrationalNumbersDecimalRangeDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.irrationalnumbers_decimalrange',
+  descriptionKey: 'irrationalnumbers_decimalrange.description',
   category: 'numbers',
   body: FamilyBody(irrationalNumberMembers, [
     FieldSpec(

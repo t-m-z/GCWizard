@@ -8,6 +8,7 @@ const vanityMultitapDefinition = ToolDefinition(
   id: 'vanity_multitap',
   aliases: [ToolAlias('VanityMultitap_vanity_multitap')],
   titleKey: 'tool.vanity_multitap',
+  exampleKey: 'vanity_multitap.example',
   category: 'science',
   codec: true,
   body: FormBody([

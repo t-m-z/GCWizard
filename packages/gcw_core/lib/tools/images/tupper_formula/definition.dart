@@ -8,6 +8,7 @@ const tupperFormulaDefinition = ToolDefinition(
   id: 'tupper_formula',
   aliases: [ToolAlias('TupperFormula_tupper_formula')],
   titleKey: 'tool.tupper_formula',
+  descriptionKey: 'tupper_formula.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.picture,

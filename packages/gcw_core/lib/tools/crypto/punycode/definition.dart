@@ -8,6 +8,8 @@ const punycodeDefinition = ToolDefinition(
   id: 'punycode',
   aliases: [ToolAlias('Punycode_punycode')],
   titleKey: 'tool.punycode',
+  descriptionKey: 'punycode.description',
+  exampleKey: 'punycode.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

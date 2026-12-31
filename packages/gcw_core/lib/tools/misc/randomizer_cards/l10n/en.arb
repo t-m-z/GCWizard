@@ -24,5 +24,6 @@
   "randomizer_cards.value_queen": "Queen",
   "randomizer_cards.value_king": "King",
   "randomizer_cards.value_ace": "Ace",
-  "randomizer_cards.value_joker": "Joker"
+  "randomizer_cards.value_joker": "Joker",
+  "randomizer_cards.description": "Random card drawer for different deck sizes"
 }

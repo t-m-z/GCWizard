@@ -8,6 +8,8 @@ const windchillDefinition = ToolDefinition(
   id: 'windchill',
   aliases: [ToolAlias('Windchill_windchill')],
   titleKey: 'tool.windchill',
+  descriptionKey: 'windchill.description',
+  exampleKey: 'windchill.example',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

@@ -17,5 +17,6 @@
   "coords_ellipsoidtransform.result": "Coordinate",
   "coords_ellipsoidtransform.ellipsoid": "Ellipsoid",
   "coords_ellipsoidtransform.keywords": "ellipsoid datum helmert transformation potsdam bessel krasovsky convert",
-  "error_coords_ellipsoidtransform_format": "This format always converts to WGS84. Choose WGS84 as “From”."
+  "error_coords_ellipsoidtransform_format": "This format always converts to WGS84. Choose WGS84 as “From”.",
+  "coords_ellipsoidtransform.description": "Transforms a coordinate from one rotation ellipsoid to another (available only for a few ellipsoids)"
 }

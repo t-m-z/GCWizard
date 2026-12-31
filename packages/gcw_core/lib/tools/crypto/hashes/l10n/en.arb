@@ -63,5 +63,6 @@
   "member.hashes_tiger192": "Tiger (192 bits)",
   "hashes.tiger192.keywords": "tiger",
   "member.hashes_whirlpool512": "Whirlpool (512 bits)",
-  "hashes.whirlpool512.keywords": "whirlpool"
+  "hashes.whirlpool512.keywords": "whirlpool",
+  "hashes.description": "One-way encryption"
 }
