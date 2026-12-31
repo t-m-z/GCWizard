@@ -65,10 +65,21 @@ jobs:
           java-version: 17
       - uses: ./.github/actions/flutter
       - run: sh packages/tool/setup.sh
-      - run: flutter build apk --debug --flavor nightly
+      # Ohne die beiden Secrets signiert der Debug-Schlüssel des Läufers. Der ist bei
+      # jedem Lauf neu, ein Update über die alte Installation scheitert dann.
+      - name: Signaturschlüssel ablegen
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
+        if: env.KEYSTORE != '' && env.PROPERTIES != ''
+        working-directory: packages/gcw_app/android
+        run: |
+          printf '%s' "$KEYSTORE" | base64 --decode > app/release.jks
+          printf '%s\n' "$PROPERTIES" > key.properties
+      - run: flutter build apk --release --flavor nightly
         working-directory: packages/gcw_app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-nightly
-          path: packages/gcw_app/build/app/outputs/flutter-apk/app-nightly-debug.apk
+          path: packages/gcw_app/build/app/outputs/flutter-apk/app-nightly-release.apk
           retention-days: 14
