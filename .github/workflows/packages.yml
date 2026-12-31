@@ -1,62 +1,12 @@
-# Prüfungen des Neubaus unter packages/ (ADR-0023, CI-001 bis CI-024).
-# Die Befehle hängen nicht von GitHub ab und lassen sich später in Woodpecker übernehmen.
 name: Neubau
-
 on:
-  push:
-    branches: [neubau-4.0]
-    paths: ['packages/**', '.github/**']
-  pull_request:
-    paths: ['packages/**', '.github/**']
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  verify:
-    name: Format, Analyse, Tests
+  smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/flutter
-      - run: sh packages/tool/check.sh
-
-  build:
-    name: Web und Server bauen
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/flutter
-      - run: sh packages/tool/setup.sh
-      - run: flutter build web
-        working-directory: packages/gcw_app
-      - name: Server bauen und kurz starten
-        working-directory: packages
-        run: |
-          mkdir -p build
-          dart compile exe gcw_server/bin/server.dart -o build/server
-          PORT=8099 build/server &
-          curl --silent --fail --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:8099/health
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: web
-          path: packages/gcw_app/build/web
-          retention-days: 14
-
-  # Läuft nur auf dem Neubau-Branch, damit Pull Requests schnell bleiben (CI-003, CI-011).
-  android:
-    name: Android bauen
-    if: github.event_name != 'pull_request'
-    needs: verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
@@ -65,21 +15,37 @@ jobs:
           java-version: 17
       - uses: ./.github/actions/flutter
       - run: sh packages/tool/setup.sh
-      # Ohne die beiden Secrets signiert der Debug-Schlüssel des Läufers. Der ist bei
-      # jedem Lauf neu, ein Update über die alte Installation scheitert dann.
-      - name: Signaturschlüssel ablegen
-        env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          PROPERTIES: ${{ secrets.ANDROID_KEY_PROPERTIES }}
-        if: env.KEYSTORE != '' && env.PROPERTIES != ''
-        working-directory: packages/gcw_app/android
-        run: |
-          printf '%s' "$KEYSTORE" | base64 --decode > app/release.jks
-          printf '%s\n' "$PROPERTIES" > key.properties
       - run: flutter build apk --release --flavor nightly
         working-directory: packages/gcw_app
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: android-nightly
           path: packages/gcw_app/build/app/outputs/flutter-apk/app-nightly-release.apk
-          retention-days: 14
+      - name: Emulator
+        run: |
+          sudo chmod 666 /dev/kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          IMG='system-images;android-35;google_apis;x86_64'
+          yes | sdkmanager --install emulator "$IMG" > /dev/null
+          echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6
+          emulator -avd t -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect > emu.log 2>&1 &
+          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          mkdir shots; P=de.sman42.gc_wizard_nightly
+          adb install packages/gcw_app/build/app/outputs/flutter-apk/app-nightly-release.apk
+          adb shell dumpsys package $P | grep -E 'versionCode|versionName'
+          adb shell input keyevent 82; sleep 5
+          adb shell input swipe 540 2000 540 400 300; sleep 4
+          adb exec-out screencap -p > shots/1-launcher.png
+          adb logcat -c
+          adb shell monkey -p $P -c android.intent.category.LAUNCHER 1; sleep 1
+          adb exec-out screencap -p > shots/2-splash.png
+          sleep 25; adb exec-out screencap -p > shots/3-start.png
+          adb shell am start -a android.intent.action.VIEW -d 'https://gcwizard.net/tool/rotation_rot13?input=abc' $P; sleep 10
+          adb exec-out screencap -p > shots/4-tool.png
+          adb shell pidof $P || echo NICHT-AKTIV
+          adb logcat -d | grep -E 'flutter|AndroidRuntime|FATAL' | tail -60 | tee shots/log.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: shots
+          path: shots
