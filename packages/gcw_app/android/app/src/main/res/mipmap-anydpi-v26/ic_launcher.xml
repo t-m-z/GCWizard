@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ab Android 8: Der Launcher schneidet die Form selbst zu. Das Logo bleibt im
+     sicheren Bereich (66 von 108 dp); gold und nightly tauschen nur das Bild. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

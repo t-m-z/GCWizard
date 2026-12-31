@@ -1,7 +1,9 @@
 name: gcw_app
 description: Flutter-App.
 publish_to: none
-version: 0.1.0
+# Der Build (hinter dem +) muss über dem der alten App liegen (3.8.1+382),
+# sonst lehnt Android das Update ab.
+version: 4.0.0-dev.1+400
 resolution: workspace
 
 environment:
