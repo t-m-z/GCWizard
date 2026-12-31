@@ -1,4 +1,5 @@
 {
   "symboltables_optical_fiber_iec60304.title": "Optical Fiber (DIN/IEC 60304)",
-  "symboltables_optical_fiber_iec60304.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold lwl llk opticalfiber iec 60304 din"
+  "symboltables_optical_fiber_iec60304.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold lwl llk opticalfiber iec 60304 din",
+  "symboltables_optical_fiber_iec60304.description": "Colors of the fibers 1 to 12 by the standard DIN/IEC 60304"
 }

@@ -9,5 +9,6 @@
   "member.gauss_weber_telegraph_schilling_canstatt": "Schilling von Canstatt",
   "member.gauss_weber_telegraph_wheatstone_cooke_one": "Wheatstone-Cooke, 1 needle",
   "member.gauss_weber_telegraph_wheatstone_cooke_two": "Wheatstone-Cooke, 2 needles",
-  "member.gauss_weber_telegraph_wheatstone_cooke_five": "Wheatstone-Cooke, 5 needles"
+  "member.gauss_weber_telegraph_wheatstone_cooke_five": "Wheatstone-Cooke, 5 needles",
+  "gauss_weber_telegraph.description": "Electrical telegraphs that show letters by the deflection of one or more needles"
 }

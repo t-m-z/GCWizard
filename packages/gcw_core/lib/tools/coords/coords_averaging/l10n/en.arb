@@ -12,5 +12,6 @@
   "coords_averaging.count": "Measurements",
   "coords_averaging.measurement": "Measurement",
   "coords_averaging.keywords": "location gps measure average accuracy",
-  "error_coords_averaging_line": "Cannot read this line: “{line}”. A valid example is 52.1234, 13.5678; 5."
+  "error_coords_averaging_line": "Cannot read this line: “{line}”. A valid example is 52.1234, 13.5678; 5.",
+  "coords_averaging.description": "Averages several location measurements for a more accurate coordinate"
 }

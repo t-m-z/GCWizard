@@ -13,5 +13,6 @@
   "member.base_base91": "Base91",
   "base.base91.keywords": "base91",
   "member.base_base122": "Base122",
-  "base.base122.keywords": "base122"
+  "base.base122.keywords": "base122",
+  "base.description": "Writes data as text with a fixed set of characters: Base16, 32, 58, 85, 91 and 122"
 }

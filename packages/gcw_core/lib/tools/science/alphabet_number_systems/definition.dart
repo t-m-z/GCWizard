@@ -14,6 +14,7 @@ const alphabetNumberSystemsDefinition = ToolDefinition(
     ToolAlias('MilesianNumberSystem_milesian_numbers', {'member': 'milesian'}),
   ],
   titleKey: 'tool.alphabet_number_systems',
+  descriptionKey: 'alphabet_number_systems.description',
   category: 'science',
   codec: true,
   codecLabels: CodecLabels.letters,

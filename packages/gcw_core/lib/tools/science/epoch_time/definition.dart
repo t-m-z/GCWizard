@@ -14,6 +14,7 @@ const epochTimeDefinition = ToolDefinition(
     ToolAlias('ExcelTime_excel_time', {'member': 'excel_time'}),
   ],
   titleKey: 'tool.epoch_time',
+  descriptionKey: 'epoch_time.description',
   category: 'science',
   groups: ['group.dates'],
   codec: true,

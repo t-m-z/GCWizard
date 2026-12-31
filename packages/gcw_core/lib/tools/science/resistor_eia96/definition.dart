@@ -8,6 +8,7 @@ const resistorEia96Definition = ToolDefinition(
   id: 'resistor_eia96',
   aliases: [ToolAlias('ResistorEIA96_resistor_eia96')],
   titleKey: 'tool.resistor_eia96',
+  descriptionKey: 'resistor_eia96.description',
   category: 'science',
   groups: ['group.resistors'],
   body: FormBody([

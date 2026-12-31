@@ -3,5 +3,6 @@
   "playfair.input": "Text",
   "playfair.key": "Key",
   "playfair.keywords": "playfair wheatstone square digraph substitution",
-  "playfair.example": "AM EF KP RC PQ CW CB"
+  "playfair.example": "AM EF KP RC PQ CW CB",
+  "playfair.description": "Encrypts letters in pairs with a square built from the key"
 }

@@ -26,6 +26,7 @@ const gaussWeberTelegraphDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.gauss_weber_telegraph',
+  descriptionKey: 'gauss_weber_telegraph.description',
   category: 'science',
   codec: true,
   body: FamilyBody(

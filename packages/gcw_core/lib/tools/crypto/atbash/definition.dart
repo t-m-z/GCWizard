@@ -14,6 +14,7 @@ const atbashDefinition = ToolDefinition(
   id: 'atbash',
   aliases: [ToolAlias('Atbash_atbash'), ToolAlias('atbasch')],
   titleKey: 'tool.atbash',
+  descriptionKey: 'atbash.description',
   exampleKey: 'atbash.example',
   category: 'crypto',
 

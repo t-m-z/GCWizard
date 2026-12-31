@@ -8,6 +8,7 @@ const sevenSegmentsDefinition = ToolDefinition(
   id: 'segmentdisplay_7segments',
   aliases: [ToolAlias('SevenSegments_segmentdisplay_7segments')],
   titleKey: 'tool.segmentdisplay_7segments',
+  descriptionKey: 'segmentdisplay_7segments.description',
   exampleKey: 'segmentdisplay_7segments.example',
   category: 'science',
   codec: true,

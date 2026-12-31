@@ -1,4 +1,5 @@
 {
   "symboltables_optical_fiber_swisscom.title": "Optical Fiber (SwissCom)",
-  "symboltables_optical_fiber_swisscom.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold lwl llk opticalfiber swisscom"
+  "symboltables_optical_fiber_swisscom.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold lwl llk opticalfiber swisscom",
+  "symboltables_optical_fiber_swisscom.description": "Colors of the fibers 1 to 12 at the Swiss provider Swisscom"
 }

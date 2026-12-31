@@ -62,5 +62,6 @@
   "resistor_colorcodecalculator.value": "Value",
   "resistor_colorcodecalculator.range": "Value range",
   "resistor_colorcodecalculator.coefficient": "Temperature coefficient",
-  "resistor_colorcodecalculator.keywords": "electronics ohm color bands tolerance"
+  "resistor_colorcodecalculator.keywords": "electronics ohm color bands tolerance",
+  "resistor_colorcodecalculator.description": "Calculates resistance and tolerance from the colored bands of a resistor"
 }

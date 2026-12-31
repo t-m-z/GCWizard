@@ -1,4 +1,5 @@
 {
   "symboltables_four_triangles.title": "Four Triangles",
-  "symboltables_four_triangles.keywords": "symbol 4 fourtriangles points dots isoscelestriangles trianglewithballs ballonslopes dotoutsidetriangles rotatedtriangles ballinsidetriangles dotintriangles dotinsidetriangles"
+  "symboltables_four_triangles.keywords": "symbol 4 fourtriangles points dots isoscelestriangles trianglewithballs ballonslopes dotoutsidetriangles rotatedtriangles ballinsidetriangles dotintriangles dotinsidetriangles",
+  "symboltables_four_triangles.description": "Four rotated triangles; a dot at an edge or corner determines the letter"
 }

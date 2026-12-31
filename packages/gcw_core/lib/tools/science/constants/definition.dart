@@ -19,6 +19,7 @@ final constantsDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.constants',
+  descriptionKey: 'constants.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

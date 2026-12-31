@@ -19,5 +19,6 @@
   "morse.text": "Text",
   "morse.ambiguous": "Codes with several meanings",
   "morse.keywords": "dots dashes samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse telegraph",
-  "morse.example": "-- --- .-. ... ."
+  "morse.example": "-- --- .-. ... .",
+  "morse.description": "Dots and dashes for letters and digits; also with historical versions such as Gerke and Steinheil"
 }

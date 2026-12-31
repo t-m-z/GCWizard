@@ -17,6 +17,7 @@ const waypointProjectionDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.waypoint_projection',
+  descriptionKey: 'waypoint_projection.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FamilyBody(

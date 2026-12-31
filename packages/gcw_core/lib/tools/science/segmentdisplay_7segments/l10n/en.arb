@@ -1,5 +1,6 @@
 {
   "tool.segmentdisplay_7segments": "7 Segment Display",
   "segmentdisplay_7segments.n12345678": "12345678",
-  "segmentdisplay_7segments.example": "2 → abdeg"
+  "segmentdisplay_7segments.example": "2 → abdeg",
+  "segmentdisplay_7segments.description": "Converts between text and the lit segments of a seven-segment display"
 }

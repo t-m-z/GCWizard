@@ -1,4 +1,5 @@
 {
   "symboltables_adlam.title": "Adlam (Fulani)",
-  "symboltables_adlam.keywords": "symbol adlam fulani alkule dandayde lenol mulugol ibrahima abdoulaye barry fromrighttoleft graceful elegant"
+  "symboltables_adlam.keywords": "symbol adlam fulani alkule dandayde lenol mulugol ibrahima abdoulaye barry fromrighttoleft graceful elegant",
+  "symboltables_adlam.description": "Script for the Fulani language, written from right to left"
 }

@@ -8,6 +8,7 @@ const tomTomDefinition = ToolDefinition(
   id: 'tomtom',
   aliases: [ToolAlias('TomTom_tomtom')],
   titleKey: 'tool.tomtom',
+  descriptionKey: 'tomtom.description',
   exampleKey: 'tomtom.example',
   category: 'crypto',
   codec: true,

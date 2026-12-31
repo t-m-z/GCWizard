@@ -1,4 +1,5 @@
 {
   "symboltables_samurai2.title": "Samurai Code, Version 2",
-  "symboltables_samurai2.keywords": "symbol chinesecode chinesecipher samuraicode samuraicipher"
+  "symboltables_samurai2.keywords": "symbol chinesecode chinesecipher samuraicode samuraicipher",
+  "symboltables_samurai2.description": "Simple upright and horizontal strokes, their number determines the letter"
 }

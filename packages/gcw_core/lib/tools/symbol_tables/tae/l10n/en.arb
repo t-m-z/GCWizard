@@ -1,4 +1,5 @@
 {
   "symboltables_tae.title": "German Telecommunications Connection Unit",
-  "symboltables_tae.keywords": "symbol tae connector telecommunications connection unit telephone line cable Laincircle Lbincircle Wincircle b2incircle a2incircle Eincircle"
+  "symboltables_tae.keywords": "symbol tae connector telecommunications connection unit telephone line cable Laincircle Lbincircle Wincircle b2incircle a2incircle Eincircle",
+  "symboltables_tae.description": "Names and colors of the wires in a German telephone socket (TAE)"
 }

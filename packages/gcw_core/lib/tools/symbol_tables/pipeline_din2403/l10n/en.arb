@@ -10,5 +10,6 @@
   "symboltables_pipeline_din2403_non-flammable_liquids": "Non-Flammable Liquid",
   "symboltables_pipeline_din2403_oxygen": "Oxygen",
   "symboltables_pipeline_din2403_steam": "Steam",
-  "symboltables_pipeline_din2403_water": "Water"
+  "symboltables_pipeline_din2403_water": "Water",
+  "symboltables_pipeline_din2403.description": "Colors of pipes by their content, such as water, steam or acids"
 }

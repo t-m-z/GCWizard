@@ -8,6 +8,7 @@ const vanitySingletapDefinition = ToolDefinition(
   id: 'vanity_singletap',
   aliases: [ToolAlias('VanitySingletap_vanity_singletap')],
   titleKey: 'tool.vanity_singletap',
+  descriptionKey: 'vanity_singletap.description',
   exampleKey: 'vanity_singletap.example',
   category: 'science',
   body: FormBody([

@@ -8,6 +8,7 @@ const morseDefinition = ToolDefinition(
   id: 'morse',
   aliases: [ToolAlias('Morse_morse')],
   titleKey: 'tool.morse',
+  descriptionKey: 'morse.description',
   exampleKey: 'morse.example',
   category: 'crypto',
   codec: true,

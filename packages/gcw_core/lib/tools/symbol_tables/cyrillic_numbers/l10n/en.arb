@@ -1,4 +1,5 @@
 {
   "symboltables_cyrillic_numbers.title": "Cyrillic Numerals",
-  "symboltables_cyrillic_numbers.keywords": "symbol numbers numerals digits cyrilic cyrillic russian slavian slavic cyrl saloniki"
+  "symboltables_cyrillic_numbers.keywords": "symbol numbers numerals digits cyrilic cyrillic russian slavian slavic cyrl saloniki",
+  "symboltables_cyrillic_numbers.description": "Numbers written with Cyrillic letters, from 1 to one billion"
 }

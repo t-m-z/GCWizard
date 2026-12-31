@@ -8,6 +8,7 @@ const slashAndPipeDefinition = ToolDefinition(
   id: 'slash_and_pipe',
   aliases: [ToolAlias('SlashAndPipe_slash_and_pipe')],
   titleKey: 'tool.slash_and_pipe',
+  descriptionKey: 'slash_and_pipe.description',
   exampleKey: 'slash_and_pipe.example',
   category: 'crypto',
   codec: true,

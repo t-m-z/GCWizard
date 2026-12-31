@@ -23,5 +23,6 @@
   "exif.section_interop": "Interoperability (Exif)",
   "exif.section_thumbnail": "Thumbnail (Exif)",
   "exif.section_xmp": "XMP",
-  "exif.section_format": "File format"
+  "exif.section_format": "File format",
+  "exif.description": "Shows the hidden data of an image: place, time, camera, comments and more"
 }

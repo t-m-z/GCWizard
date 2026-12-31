@@ -19,5 +19,6 @@
   "paperformat.area_millimeter": "Area (cm²)",
   "paperformat.area_meter": "Area (m²)",
   "paperformat.area_inch": "Area (in²)",
-  "paperformat.keywords": "din a4 a3 letter legal envelope paper sheet iso 216"
+  "paperformat.keywords": "din a4 a3 letter legal envelope paper sheet iso 216",
+  "paperformat.description": "Sizes and areas of paper formats by DIN and US standards"
 }

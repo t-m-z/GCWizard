@@ -1,4 +1,5 @@
 {
   "symboltables_iching.title": "I Ching (Hexagram)",
-  "symboltables_iching.keywords": "symbol iging iching itsching chinese 6lines connected unconnected symmetricalsigns brokenline yinyang solidlines allofthesamethickness"
+  "symboltables_iching.keywords": "symbol iging iching itsching chinese 6lines connected unconnected symmetricalsigns brokenline yinyang solidlines allofthesamethickness",
+  "symboltables_iching.description": "The 64 hexagrams of the Chinese “Book of Changes” with their numbers"
 }

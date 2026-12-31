@@ -12,5 +12,6 @@
   "member.waypoint_projection_geodetic": "Shortest line (geodesic)",
   "member.waypoint_projection_rhumbline": "Constant bearing (rhumb line)",
   "waypoint_projection.geodetic.keywords": "geodetics orthodromes",
-  "waypoint_projection.rhumbline.keywords": "rhumblines loxodromes rhumbs"
+  "waypoint_projection.rhumbline.keywords": "rhumblines loxodromes rhumbs",
+  "waypoint_projection.description": "Calculates the destination from start, bearing and distance, or the start from the destination"
 }

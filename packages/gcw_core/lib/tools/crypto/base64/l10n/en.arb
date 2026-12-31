@@ -2,5 +2,6 @@
   "tool.base64": "Base64",
   "base64.input": "Text or Base64",
   "base64.keywords": "base64 encoding mime",
-  "base64.example": "QmxhYmx1Yj8="
+  "base64.example": "QmxhYmx1Yj8=",
+  "base64.description": "Writes data as text with 64 characters, known from e-mails and web pages"
 }

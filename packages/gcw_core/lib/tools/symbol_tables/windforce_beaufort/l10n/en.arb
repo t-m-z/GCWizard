@@ -1,4 +1,5 @@
 {
   "symboltables_windforce_beaufort.title": "Wind Force (Beaufort)",
-  "symboltables_windforce_beaufort.keywords": "symbol beaufort scale windforce beaufortscale windspeed knots windspeed storm hurricanes tiltedstripes tiltedlines underlinedstripes underlinedlines backslashes blacktriangle circle"
+  "symboltables_windforce_beaufort.keywords": "symbol beaufort scale windforce beaufortscale windspeed knots windspeed storm hurricanes tiltedstripes tiltedlines underlinedstripes underlinedlines backslashes blacktriangle circle",
+  "symboltables_windforce_beaufort.description": "Wind symbols from weather maps for wind forces 0 to 12"
 }

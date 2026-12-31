@@ -7,5 +7,6 @@
   "symboltables_westernunion_bell": "BELL",
   "symboltables_westernunion_city": "CITY",
   "symboltables_westernunion_thru": "THRU",
-  "symboltables_westernunion_carriagereturn": "CARRIAGE RETURN"
+  "symboltables_westernunion_carriagereturn": "CARRIAGE RETURN",
+  "symboltables_westernunion.description": "Teletype code with five signs per character, shown as filled and empty dots"
 }

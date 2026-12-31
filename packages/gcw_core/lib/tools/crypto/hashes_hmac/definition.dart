@@ -57,6 +57,7 @@ const hashesHmacDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.hashes_hmac',
+  descriptionKey: 'hashes_hmac.description',
   category: 'crypto',
   body: FamilyBody(
     [

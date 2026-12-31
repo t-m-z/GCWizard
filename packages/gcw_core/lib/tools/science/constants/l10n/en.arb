@@ -93,5 +93,6 @@
   "constant.name_ramanujan": "Ramanujan's number",
   "constant.name_ultimate_answer": "Answer to the Ultimate Question of Life, the Universe, and Everything",
   "constant.name_permittivity": "Permittivity of vacuum",
-  "constant.name_permeability": "Permeability of vacuum"
+  "constant.name_permeability": "Permeability of vacuum",
+  "constants.description": "Values, symbols and units of mathematical and physical constants"
 }

@@ -1,4 +1,5 @@
 {
   "symboltables_spintype.title": "Spintype",
-  "symboltables_spintype.keywords": "symbol spintype boxes 4x4grid mosaictiles weavingpattern weavepattern embroiderystitches"
+  "symboltables_spintype.keywords": "symbol spintype boxes 4x4grid mosaictiles weavingpattern weavepattern embroiderystitches",
+  "symboltables_spintype.description": "Letters and digits made of strokes in a grid of squares"
 }

@@ -1,4 +1,5 @@
 {
   "symboltables_pipeline.title": "Pipeline 3D",
-  "symboltables_pipeline.keywords": "symbol 3d pipes pipelines tubes connectors handles distribution"
+  "symboltables_pipeline.keywords": "symbol 3d pipes pipelines tubes connectors handles distribution",
+  "symboltables_pipeline.description": "Pipes and connectors in 3D for letters and digits"
 }
