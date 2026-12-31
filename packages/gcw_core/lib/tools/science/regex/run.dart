@@ -7,6 +7,8 @@ import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
 import '../../../src/tool.dart';
 import 'definition.dart';
+import 'logic/effort.dart';
+import 'logic/problems.dart';
 import 'model.dart';
 
 final class RegexTool extends CalcTool<RegexModel> {
@@ -26,7 +28,7 @@ final class RegexTool extends CalcTool<RegexModel> {
   );
 
   @override
-  Result<ToolOutput> run(RegexModel model, RunContext ctx) {
+  Future<Result<ToolOutput>> run(RegexModel model, RunContext ctx) async {
     if (model.pattern.isEmpty) return Ok(TextOutput(model.input));
     final RegExp pattern;
     try {
@@ -38,11 +40,21 @@ final class RegexTool extends CalcTool<RegexModel> {
         dotAll: model.dotAll,
       );
     } on FormatException catch (e) {
+      final problem = regexProblem(e.message, model.pattern);
       return Err(
         AppException(
-          'error_regex_syntax',
-          fields: {'field': 'pattern', 'reason': e.message},
+          problem ?? 'error_regex_syntax',
+          fields: {
+            'field': 'pattern',
+            if (problem == null) 'reason': e.message,
+          },
         ),
+      );
+    }
+    // Die Suche selbst lässt sich nicht abbrechen, darum vorher prüfen.
+    if (!await isRegexFeasible(pattern, model.input, pause: ctx.checkpoint)) {
+      return const Err(
+        AppException('error_regex_too_slow', fields: {'field': 'pattern'}),
       );
     }
     final matches = pattern.allMatches(model.input).toList();
