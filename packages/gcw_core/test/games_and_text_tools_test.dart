@@ -2,6 +2,8 @@
 // Sortieren und reguläre Ausdrücke. Erwartete Werte aus der alten App.
 import 'package:gcw_core/gcw_core.dart';
 import 'package:gcw_core/tools/games/word_search/logic/word_grid.dart';
+import 'package:gcw_core/tools/science/regex/logic/effort.dart';
+import 'package:gcw_core/tools/science/regex/logic/problems.dart';
 import 'package:test/test.dart';
 
 import 'support/run_tool.dart';
@@ -308,14 +310,77 @@ void main() {
     test('Fehler', () async {
       expect(
         (await runErr('regex', values('a', '('))).code,
-        'error_regex_syntax',
+        'error_regex_open_group',
       );
+      expect(
+        regexProblem(
+          'Illegal RegExp pattern (SyntaxError: Invalid regular expression: '
+              '/Invalid group(/: Unterminated group)',
+          'Invalid group(',
+        ),
+        'error_regex_open_group',
+      );
+      expect(regexProblem('missing )', '(a'), isNull);
       expect(
         (await runErr('regex', values('a\nb', 'a.b'))).code,
         'error_regex_no_match',
       );
     });
   });
+
+  test('Zu aufwendige Ausdrücke enden mit einer Meldung', () async {
+    for (final pattern in [r'(a+)+$', r'(a|a)*c', '(?=(a+)+b)x', '(.*)*c']) {
+      expect(
+        (await runErr('regex', {
+          'input': '${'a' * 60}!',
+          'pattern': pattern,
+        })).code,
+        'error_regex_too_slow',
+        reason: pattern,
+      );
+    }
+    // Langer Text mit gewöhnlichem Ausdruck.
+    final numbers = await runOk('regex', {
+      'input': 'N 52° 31.2 ' * 5000,
+      'pattern': r'(\d+)\s*°',
+    });
+    expect((numbers as SectionsOutput).sections.first.output.copy, '52' * 5000);
+  });
+
+  test(
+    'Der Aufwand wird wie von RegExp gezählt, auch bei Sonderformen',
+    () async {
+      Future<bool> feasible(
+        String pattern,
+        String text, {
+        bool unicode = false,
+      }) => isRegexFeasible(
+        RegExp(pattern, unicode: unicode),
+        text,
+        pause: () async {},
+        limit: 100000,
+      );
+      // Jeder dieser Ausdrücke passt sofort; läse die Prüfung ihn falsch, liefe
+      // sie in die Wiederholung am Ende.
+      const slow = r'|(z+)+$';
+      for (final (pattern, unicode) in [
+        (r'(?<n>z)\k<n>+z*!', false),
+        (r'(z)\1{2,}z*?!', false),
+        (r'(?<=^)z+(?!z)!', false),
+        (r'(?<!z)[^a\]]+(?<=z!)', false),
+        (r'\p{L}+\u{21}', true),
+        (r'\bz{1,}\B|z+\b!', false),
+        (r'\x7a+?\041', false),
+      ]) {
+        expect(
+          await feasible('(?:$pattern)$slow', '${'z' * 40}!', unicode: unicode),
+          isTrue,
+          reason: pattern,
+        );
+      }
+      expect(await feasible(slow.substring(1), '${'z' * 40}!'), isFalse);
+    },
+  );
 
   test('PainterText auf dem Kopf und nie antippbar', () {
     const scene = PainterScene(4, 2, [PainterText(1, 0.5, 'a', size: 1)]);
