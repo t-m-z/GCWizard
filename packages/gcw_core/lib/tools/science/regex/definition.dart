@@ -8,6 +8,7 @@ const regexDefinition = ToolDefinition(
   id: 'regex',
   aliases: [ToolAlias('RegEx_regex')],
   titleKey: 'tool.regex',
+  descriptionKey: 'regex.description',
   category: 'science',
   body: FormBody([
     FieldSpec('input', 'regex.input', TextFieldKind(multiline: true)),

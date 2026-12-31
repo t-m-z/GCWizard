@@ -1,4 +1,5 @@
 {
   "symboltables_base16.title": "Base-16 digits",
-  "symboltables_base16.keywords": "symbol base16"
+  "symboltables_base16.keywords": "symbol base16",
+  "symboltables_base16.description": "Machine-readable font for hexadecimal digits (proposed by R. O. Whittaker in a letter to Datamation, January 1972)"
 }

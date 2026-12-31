@@ -1,4 +1,5 @@
 {
   "symboltables_leitz_orgacolor.title": "Orgacolor",
-  "symboltables_leitz_orgacolor.keywords": "symbol leitz orgacolor barcode digits letters numbers color organisation barcodes qrcodes lines strokes streaks stripes barcodes"
+  "symboltables_leitz_orgacolor.keywords": "symbol leitz orgacolor barcode digits letters numbers color organisation barcodes qrcodes lines strokes streaks stripes barcodes",
+  "symboltables_leitz_orgacolor.description": "Color code of letter and digit signals from Leitz Orgacolor System"
 }

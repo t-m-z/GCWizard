@@ -8,6 +8,8 @@ const cistercianDefinition = ToolDefinition(
   id: 'cistercian',
   aliases: [ToolAlias('CistercianNumbers_cistercian')],
   titleKey: 'tool.cistercian',
+  descriptionKey: 'cistercian.description',
+  exampleKey: 'cistercian.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.signs,

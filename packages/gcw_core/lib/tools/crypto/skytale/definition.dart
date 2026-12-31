@@ -8,6 +8,8 @@ const skytaleDefinition = ToolDefinition(
   id: 'skytale',
   aliases: [ToolAlias('Skytale_skytale')],
   titleKey: 'tool.skytale',
+  descriptionKey: 'skytale.description',
+  exampleKey: 'skytale.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

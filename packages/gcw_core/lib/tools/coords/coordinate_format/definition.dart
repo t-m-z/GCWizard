@@ -9,6 +9,7 @@ import '../../../src/tool.dart';
 const coordinateFormatDefinition = ToolDefinition(
   id: 'coordinate_format',
   titleKey: 'tool.coordinate_format',
+  descriptionKey: 'coordinate_format.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

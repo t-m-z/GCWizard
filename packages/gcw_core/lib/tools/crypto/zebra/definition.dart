@@ -8,6 +8,8 @@ const zebraDefinition = ToolDefinition(
   id: 'zebra',
   aliases: [ToolAlias('Zebra_zebra')],
   titleKey: 'tool.zebra',
+  descriptionKey: 'zebra.description',
+  exampleKey: 'zebra.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

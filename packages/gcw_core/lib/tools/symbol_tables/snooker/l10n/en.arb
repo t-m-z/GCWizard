@@ -1,4 +1,5 @@
 {
   "symboltables_snooker.title": "Snooker",
-  "symboltables_snooker.keywords": "symbol snooker balls poolbilliard poolbillard poolbilliardballs poolbillardballs poolballs color colour circles spheres colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold circles spheres balls rounded"
+  "symboltables_snooker.keywords": "symbol snooker balls poolbilliard poolbillard poolbilliardballs poolbillardballs poolballs color colour circles spheres colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold circles spheres balls rounded",
+  "symboltables_snooker.description": "Color values of Snooker balls"
 }

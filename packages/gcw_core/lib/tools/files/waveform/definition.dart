@@ -8,6 +8,7 @@ const waveformDefinition = ToolDefinition(
   id: 'waveform',
   aliases: [ToolAlias('WaveForm_waveform')],
   titleKey: 'tool.waveform',
+  descriptionKey: 'waveform.description',
   category: 'files',
   opensTools: ['hex_dump'],
   body: FormBody([

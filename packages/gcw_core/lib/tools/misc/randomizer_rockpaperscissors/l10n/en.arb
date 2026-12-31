@@ -13,5 +13,6 @@
   "randomizer_rockpaperscissors.paper": "Paper",
   "randomizer_rockpaperscissors.scissors": "Scissors",
   "randomizer_rockpaperscissors.lizard": "Lizard",
-  "randomizer_rockpaperscissors.spock": "Spock"
+  "randomizer_rockpaperscissors.spock": "Spock",
+  "randomizer_rockpaperscissors.description": "Game simulator for the popular hand game"
 }

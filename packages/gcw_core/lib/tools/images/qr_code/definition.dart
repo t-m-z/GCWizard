@@ -8,6 +8,7 @@ const qrCodeDefinition = ToolDefinition(
   id: 'qr_code',
   aliases: [ToolAlias('QrCode_qr_code')],
   titleKey: 'tool.qr_code',
+  descriptionKey: 'qr_code.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.read,

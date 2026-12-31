@@ -4,5 +4,6 @@
   "randomizer_double.from": "From",
   "randomizer_double.to": "To",
   "randomizer_double.sum": "Sum",
-  "randomizer_double.average": "Average"
+  "randomizer_double.average": "Average",
+  "randomizer_double.description": "Random generator for float numbers"
 }

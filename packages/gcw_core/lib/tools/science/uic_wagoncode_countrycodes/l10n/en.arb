@@ -1,4 +1,6 @@
 {
   "tool.uic_wagoncode_countrycodes": "UIC country codes",
-  "uic_wagoncode_countrycodes.keywords": "railway country"
+  "uic_wagoncode_countrycodes.keywords": "railway country",
+  "uic_wagoncode_countrycodes.description": "Country codes for UIC rail vehicles",
+  "uic_wagoncode_countrycodes.example": "80 → Germany"
 }

@@ -30,5 +30,7 @@
   "error_calendar_date": "This date does not exist in this calendar. Examples: 2000-01-31, 31.1.2000 or, with the name of the month, 16 Shawwal 1442.",
   "error_calendar_number": "Please enter a number for this count.",
   "error_calendar_range": "The date is outside the range that can be converted (Julian date 0 to 99999999, Excel from 1).",
-  "error_calendar_excel_60": "Excel day 60 is 29 February 1900. This day only exists in Excel, because 1900 was not a leap year."
+  "error_calendar_excel_60": "Excel day 60 is 29 February 1900. This day only exists in Excel, because 1900 was not a leap year.",
+  "dates_calendar.description": "Converting Dates between different Calendar Systems",
+  "dates_calendar.example": "2459326.5 → 22.04.1968"
 }

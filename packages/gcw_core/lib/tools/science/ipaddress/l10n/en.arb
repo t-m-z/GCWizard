@@ -2,5 +2,7 @@
   "tool.ipaddress": "IP addresses and subnet masks",
   "ipaddress.address": "IP address",
   "ipaddress.mask": "Subnet mask or bits",
-  "ipaddress.keywords": "network subnet broadcast ipv4 cidr"
+  "ipaddress.keywords": "network subnet broadcast ipv4 cidr",
+  "ipaddress.description": "Calculates the network properties (e.g. IP Ranges) for a certain IPv4 address and netmask",
+  "ipaddress.example": "192.162.1.188/27 → 192.162.1.160 - 192.162.1.191"
 }

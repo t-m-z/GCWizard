@@ -8,6 +8,7 @@ const rsaDCheckerDefinition = ToolDefinition(
   id: 'rsa_d_checker',
   aliases: [ToolAlias('rsa_d.checker'), ToolAlias('RSADChecker_rsa_d.checker')],
   titleKey: 'tool.rsa_d_checker',
+  descriptionKey: 'rsa_d_checker.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('private_key', 'rsa.private_key', TextFieldKind()),

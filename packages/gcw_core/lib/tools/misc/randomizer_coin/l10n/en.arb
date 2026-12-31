@@ -5,5 +5,6 @@
   "randomizer_coin.tosses": "Single tosses",
   "randomizer_coin.heads": "Heads",
   "randomizer_coin.tails": "Tails",
-  "randomizer_coin.edge": "Edge"
+  "randomizer_coin.edge": "Edge",
+  "randomizer_coin.description": "Random generator for coin flips"
 }

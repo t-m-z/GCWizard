@@ -7,5 +7,7 @@
   "vigenere.variant_repeat_all": "Repeat per character",
   "vigenere.variant_autokey": "Autokey: append the text",
   "vigenere.first_value": "Value of the first letter (A)",
-  "vigenere.keywords": "vigenere autokey rotation rotate shift"
+  "vigenere.keywords": "vigenere autokey rotation rotate shift",
+  "vigenere.description": "Shifts letters by the letter value of the key. Works also for numeral keys.",
+  "vigenere.example": "ABCDE with key DEF → DFHGI, ABCDE with key '3,4,5' → DFHGI"
 }

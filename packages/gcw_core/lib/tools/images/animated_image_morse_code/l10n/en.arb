@@ -19,5 +19,6 @@
   "animated_image_morse_code.signal": "Signal",
   "animated_image_morse_code.pause": "Pause",
   "error_animated_image_morse_code_text": "None of these characters exists in Morse code.",
-  "error_animated_image_morse_code_still": "The image does not change."
+  "error_animated_image_morse_code_still": "The image does not change.",
+  "animated_image_morse_code.description": "Analyse animated images (gif, png, webp) for hidden Morse codes"
 }

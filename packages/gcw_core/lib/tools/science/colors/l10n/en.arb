@@ -18,5 +18,6 @@
   "colors.space_yuv": "YUV (luminance, blue, red)",
   "colors.space_ypbpr": "YPbPr (luminance, blue, red)",
   "colors.space_ycbcr": "YCbCr (luminance, blue, red)",
-  "colors.space_yiq": "YIQ (luminance, cyan–orange, magenta–green)"
+  "colors.space_yiq": "YIQ (luminance, cyan–orange, magenta–green)",
+  "colors.description": "Color Picker and Color Space Converter"
 }

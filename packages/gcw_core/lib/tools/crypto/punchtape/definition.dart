@@ -10,6 +10,8 @@ const punchtapeDefinition = ToolDefinition(
   id: 'punchtape',
   aliases: [ToolAlias('TeletypewriterPunchTape_punchtape')],
   titleKey: 'tool.punchtape',
+  descriptionKey: 'punchtape.description',
+  exampleKey: 'punchtape.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

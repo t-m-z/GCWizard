@@ -41,5 +41,6 @@
   "multi_tool.mine": "Show my selection",
   "multi_tool.storage_failed": "Your selection could not be read or saved.",
   "multi_tool.beghilos_to_digits": "Letters to digits",
-  "multi_tool.beghilos_to_letters": "Digits to letters"
+  "multi_tool.beghilos_to_letters": "Digits to letters",
+  "multi_tool.description": "Tries to decode one input with a set of pre-configured tools"
 }

@@ -1,5 +1,6 @@
 {
   "tool.numeralwords_identify_languages": "Numeral words: find the language",
   "numeralwords_identify_languages.input": "Text",
-  "numeralwords_identify_languages.keywords": "numerals numbers languages foreign"
+  "numeralwords_identify_languages.keywords": "numerals numbers languages foreign",
+  "numeralwords_identify_languages.description": "Searches for numeral words of all supported languages"
 }

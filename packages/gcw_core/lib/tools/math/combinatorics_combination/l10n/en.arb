@@ -1,4 +1,6 @@
 {
   "tool.combinatorics_combination": "Combination",
-  "combinatorics_combination.keywords": "subsets subgroups selection characters"
+  "combinatorics_combination.keywords": "subsets subgroups selection characters",
+  "combinatorics_combination.description": "All subgroups of characters",
+  "combinatorics_combination.example": "ABC → A B C AB AC BC ABC"
 }

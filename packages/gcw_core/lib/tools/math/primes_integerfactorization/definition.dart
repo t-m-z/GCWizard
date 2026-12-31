@@ -8,6 +8,8 @@ const primesIntegerFactorizationDefinition = ToolDefinition(
   id: 'primes_integerfactorization',
   aliases: [ToolAlias('IntegerFactorization_primes_integerfactorization')],
   titleKey: 'tool.primes_integerfactorization',
+  descriptionKey: 'primes_integerfactorization.description',
+  exampleKey: 'primes_integerfactorization.example',
   category: 'math',
   groups: ['group.primes'],
   body: FormBody([

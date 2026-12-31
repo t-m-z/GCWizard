@@ -1,5 +1,7 @@
 {
   "tool.piglatin": "Pig Latin",
   "piglatin.input": "Text",
-  "piglatin.keywords": "gamelanguage secretlanguage"
+  "piglatin.keywords": "gamelanguage secretlanguage",
+  "piglatin.description": "Game Language, Secret Language",
+  "piglatin.example": "Pig Latin → Ig-pay Atin-lay"
 }

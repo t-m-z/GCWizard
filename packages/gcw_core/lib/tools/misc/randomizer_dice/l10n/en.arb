@@ -7,5 +7,6 @@
   "randomizer_dice.d10": "10 sides",
   "randomizer_dice.d12": "12 sides",
   "randomizer_dice.d20": "20 sides",
-  "randomizer_dice.keywords": "dice d6 d20 thrower"
+  "randomizer_dice.keywords": "dice d6 d20 thrower",
+  "randomizer_dice.description": "Random generator for dice throws for common dice sizes"
 }

@@ -9,5 +9,7 @@
   "humidex.index_red": "Dangerous; heat stroke quite possible.",
   "humidex.low_temperature": "To get valid values the temperature should be above 21 °C or 70 °F.",
   "humidex.low_humidity": "To get valid values the humidity should be above 20 %.",
-  "humidex.keywords": "heat apparent temperature weather humidity dew point"
+  "humidex.keywords": "heat apparent temperature weather humidity dew point",
+  "humidex.description": "Apparent temperature from temperature and humidity or dew point",
+  "humidex.example": "30°C (86°F) / 60% → 38.6"
 }

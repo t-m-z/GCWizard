@@ -8,6 +8,7 @@ const ohlsenTelegraphDefinition = ToolDefinition(
   id: 'telegraph_ohlsen',
   aliases: [ToolAlias('OhlsenTelegraph_telegraph_ohlsen')],
   titleKey: 'tool.telegraph_ohlsen',
+  descriptionKey: 'telegraph_ohlsen.description',
   category: 'science',
   codec: true,
   body: FormBody([

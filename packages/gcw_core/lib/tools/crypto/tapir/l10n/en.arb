@@ -2,5 +2,7 @@
   "tool.tapir": "Tapir",
   "tapir.input": "Text",
   "tapir.key": "OTP key (digits)",
-  "tapir.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+  "tapir.keywords": "gdr nva mfs stasi east germany security army onetimepad code table",
+  "tapir.description": "Code of the former East German military (NVA) and intelligence service (StaSi)",
+  "tapir.example": "ABCDEFG → 05052 55565 78383"
 }

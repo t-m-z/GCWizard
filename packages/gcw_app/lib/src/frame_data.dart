@@ -14,6 +14,7 @@ import 'recent_searches.dart';
 import 'retention_settings.dart';
 import 'services.dart';
 import 'start_settings.dart';
+import 'tool_list_texts.dart';
 import 'tool_sort.dart';
 
 /// Einheiten für die Vorgabe der Längenfelder, Meter zuerst.
@@ -86,6 +87,9 @@ class FrameData extends ChangeNotifier {
 
   /// Voreinstellung für Werkzeuglisten und Favoriten (ui:ST-87).
   ToolSort toolSort = ToolSort.alphabetical;
+
+  /// Beschreibung und Beispiel in den Toollisten (ui:ST-167/168).
+  ToolListTexts toolListTexts = const ToolListTexts();
   bool _disposed = false;
 
   /// Liest alles neu, auch nach dem Laden einer Sicherung.
@@ -105,6 +109,8 @@ class FrameData extends ChangeNotifier {
       StartSettings.load(_services.storage)
           .then((v) => _update(() => start = v)),
       ToolSort.load(_services.storage).then((v) => _update(() => toolSort = v)),
+      ToolListTexts.load(_services.storage)
+          .then((v) => _update(() => toolListTexts = v)),
       _searches.load().then((v) => _update(() => searches = v)),
       _loadCoordinateFormat(),
       _services.storage.readString(_lengthKey).then((stored) {
@@ -211,6 +217,11 @@ class FrameData extends ChangeNotifier {
 
   Future<void> setToolSort(ToolSort value) async {
     _update(() => toolSort = value);
+    await value.save(_services.storage);
+  }
+
+  Future<void> setToolListTexts(ToolListTexts value) async {
+    _update(() => toolListTexts = value);
     await value.save(_services.storage);
   }
 

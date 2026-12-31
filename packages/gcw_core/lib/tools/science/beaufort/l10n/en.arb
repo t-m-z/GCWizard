@@ -6,5 +6,7 @@
   "beaufort.value": "Speed or Beaufort",
   "error_beaufort_speed": "The speed must not be negative.",
   "error_beaufort_force": "Please enter a whole number from 0 to 17.",
-  "beaufort.keywords": "wind storm hurricane bft weather knots"
+  "beaufort.keywords": "wind storm hurricane bft weather knots",
+  "beaufort.description": "Converts wind speed into Beaufort value (Scale up to Bft. 17)",
+  "beaufort.example": "42 kn → Bft. 9"
 }

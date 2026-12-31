@@ -6,5 +6,7 @@
   "chronogram.w_to_vv": "Read W as VV",
   "chronogram.sum": "Sum",
   "chronogram.letters": "Letters found",
-  "chronogram.keywords": "roman numerals year inscription"
+  "chronogram.keywords": "roman numerals year inscription",
+  "chronogram.description": "Finds and adds roman numerals in texts",
+  "chronogram.example": "AMORE MATVRITAS → MMVI → 2006"
 }

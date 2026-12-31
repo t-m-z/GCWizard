@@ -70,5 +70,6 @@
   "symboltables_gc_attributes_meaning_69": "Bonus cache",
   "symboltables_gc_attributes_meaning_70": "Power trail",
   "symboltables_gc_attributes_meaning_71": "Challenge cache",
-  "symboltables_gc_attributes_meaning_72": "Geocaching.com solution checker"
+  "symboltables_gc_attributes_meaning_72": "Geocaching.com solution checker",
+  "symboltables_gc_attributes_meaning.description": "Every GC Attribute has a meaning"
 }

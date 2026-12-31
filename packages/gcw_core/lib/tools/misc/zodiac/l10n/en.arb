@@ -81,5 +81,6 @@
   "zodiac.all_element": "All: Element",
   "zodiac.all_quality": "All: Quality",
   "zodiac.all_polarity": "All: Polarity",
-  "zodiac.all_planet": "All: Planet"
+  "zodiac.all_planet": "All: Planet",
+  "zodiac.description": "Astrological zodiac signs and their attributes, incl. astronomical dates with 13th sign"
 }

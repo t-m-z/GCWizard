@@ -1,4 +1,5 @@
 {
   "tool.crosssum_range": "Cross sum in range",
-  "crosssum_range.keywords": "digit sum range search"
+  "crosssum_range.keywords": "digit sum range search",
+  "crosssum_range.description": "Finds all integers within a range with a specific digit sum"
 }

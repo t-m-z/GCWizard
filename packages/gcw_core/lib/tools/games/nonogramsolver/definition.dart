@@ -8,6 +8,7 @@ const nonogramDefinition = ToolDefinition(
   id: 'nonogramsolver',
   aliases: [ToolAlias('NonogramSolver_nonogramsolver')],
   titleKey: 'tool.nonogramsolver',
+  descriptionKey: 'nonogramsolver.description',
   category: 'games',
   codec: true,
   codecLabels: CodecLabels.solve,

@@ -8,6 +8,7 @@ const compoundInterestDefinition = ToolDefinition(
   id: 'compoundinterest',
   aliases: [ToolAlias('CompoundInterest_compoundinterest')],
   titleKey: 'tool.compoundinterest',
+  descriptionKey: 'compoundinterest.description',
   category: 'math',
   body: FormBody([
     FieldSpec(

@@ -8,6 +8,8 @@ const portaDefinition = ToolDefinition(
   id: 'porta',
   aliases: [ToolAlias('Porta_porta')],
   titleKey: 'tool.porta',
+  descriptionKey: 'porta.description',
+  exampleKey: 'porta.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'porta.input', TextFieldKind(multiline: true)),

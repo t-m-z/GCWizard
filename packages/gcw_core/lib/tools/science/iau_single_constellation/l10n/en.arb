@@ -5,5 +5,6 @@
   "iau_single_constellation.property": "Property",
   "iau_single_constellation.text": "Value",
   "iau_single_constellation.keywords": "astronomy stars sky star chart iau",
-  "error_constellation_asset": "The star charts could not be loaded."
+  "error_constellation_asset": "The star charts could not be loaded.",
+  "iau_single_constellation.description": "List of all International Astronomical Union designated Constellations"
 }

@@ -8,6 +8,7 @@ const hohohoDefinition = ToolDefinition(
   id: 'hohoho',
   aliases: [ToolAlias('Hohoho_hohoho')],
   titleKey: 'tool.hohoho',
+  descriptionKey: 'hohoho.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

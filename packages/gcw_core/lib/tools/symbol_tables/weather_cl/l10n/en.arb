@@ -1,4 +1,5 @@
 {
   "symboltables_weather_cl.title": "Weather CL",
-  "symboltables_weather_cl.keywords": "symbol weather cl clouds cloudformations"
+  "symboltables_weather_cl.keywords": "symbol weather cl clouds cloudformations",
+  "symboltables_weather_cl.description": "Clouds of type CL (Low clouds)"
 }

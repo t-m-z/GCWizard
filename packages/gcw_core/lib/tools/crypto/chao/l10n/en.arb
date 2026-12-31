@@ -10,5 +10,7 @@
   "chao.plain_alphabet_za": "Z–A",
   "chao.plain_alphabet_custom": "Custom plain text alphabet",
   "error_chao_alphabet": "The alphabet needs exactly 26 different characters.",
-  "chao.keywords": "chao chaocipher john francis byrne"
+  "chao.keywords": "chao chaocipher john francis byrne",
+  "chao.description": "Invented by John Francis Byrne in 1918",
+  "chao.example": "HELLO → STMLH"
 }

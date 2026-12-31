@@ -9,6 +9,8 @@ const caesarDefinition = ToolDefinition(
   id: 'caesar',
   aliases: [ToolAlias('Caesar_caesar')],
   titleKey: 'tool.caesar',
+  descriptionKey: 'caesar.description',
+  exampleKey: 'caesar.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

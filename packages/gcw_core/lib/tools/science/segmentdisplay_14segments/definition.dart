@@ -8,6 +8,7 @@ const fourteenSegmentsDefinition = ToolDefinition(
   id: 'segmentdisplay_14segments',
   aliases: [ToolAlias('FourteenSegments_segmentdisplay_14segments')],
   titleKey: 'tool.segmentdisplay_14segments',
+  exampleKey: 'segmentdisplay_14segments.example',
   category: 'science',
   codec: true,
   body: FormBody([

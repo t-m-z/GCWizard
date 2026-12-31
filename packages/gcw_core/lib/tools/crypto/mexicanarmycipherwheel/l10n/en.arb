@@ -7,5 +7,7 @@
   "mexicanarmycipherwheel.ring4": "Number below A, ring 4 (100 = 00)",
   "mexicanarmycipherwheel.text": "Text",
   "mexicanarmycipherwheel.table": "Numbers per letter",
-  "mexicanarmycipherwheel.keywords": "mexicanarmy mexico disk disc"
+  "mexicanarmycipherwheel.keywords": "mexicanarmy mexico disk disc",
+  "mexicanarmycipherwheel.description": "Used by the Mexican Army in a war with the USA before World War I.",
+  "mexicanarmycipherwheel.example": "TEST → 09580897"
 }

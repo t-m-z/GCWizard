@@ -10,6 +10,8 @@ const bundeswehrTalkingboardCodeDefinition = ToolDefinition(
     ToolAlias('BundeswehrTalkingBoardObfuscation_bundeswehr_talkingboard_code'),
   ],
   titleKey: 'tool.bundeswehr_talkingboard_code',
+  descriptionKey: 'bundeswehr_talkingboard_code.description',
+  exampleKey: 'bundeswehr_talkingboard_code.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

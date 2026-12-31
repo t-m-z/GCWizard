@@ -2,5 +2,6 @@
   "tool.randomizer_integer": "Random integers",
   "randomizer_integer.from": "From",
   "randomizer_integer.to": "To",
-  "randomizer_integer.keywords": "integer numbers"
+  "randomizer_integer.keywords": "integer numbers",
+  "randomizer_integer.description": "Random generator for integer numbers"
 }

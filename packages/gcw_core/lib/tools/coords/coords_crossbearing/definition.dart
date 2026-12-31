@@ -8,6 +8,7 @@ const coordsCrossbearingDefinition = ToolDefinition(
   id: 'coords_crossbearing',
   aliases: [ToolAlias('CrossBearing_coords_crossbearing')],
   titleKey: 'tool.coords_crossbearing',
+  descriptionKey: 'coords_crossbearing.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

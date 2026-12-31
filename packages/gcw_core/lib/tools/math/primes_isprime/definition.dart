@@ -8,6 +8,8 @@ const primesIsPrimeDefinition = ToolDefinition(
   id: 'primes_isprime',
   aliases: [ToolAlias('IsPrime_primes_isprime')],
   titleKey: 'tool.primes_isprime',
+  descriptionKey: 'primes_isprime.description',
+  exampleKey: 'primes_isprime.example',
   category: 'math',
   groups: ['group.primes'],
   body: FormBody([

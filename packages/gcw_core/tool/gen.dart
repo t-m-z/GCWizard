@@ -96,11 +96,10 @@ void main(List<String> args) {
   for (final MapEntry(key: key, value: files) in _symbolTableFiles().entries) {
     final config = File('$_symbolTablesRoot/$key/assets/config.file');
     final arb = File('$_symbolTablesRoot/$key/l10n/en.arb');
-    final problems = symbolTableProblems(
-      key,
-      files,
-      texts: arb.existsSync() ? _readArb(arb.path).keys.toSet() : const {},
-    );
+    final texts = arb.existsSync()
+        ? _readArb(arb.path).keys.toSet()
+        : const <String>{};
+    final problems = symbolTableProblems(key, files, texts: texts);
     if (problems.isNotEmpty) _fail(problems.join('\n'));
     if (!ids.add('symboltables_$key')) _fail('doppelte Tool-ID für $key');
     tables.add((
@@ -108,6 +107,8 @@ void main(List<String> args) {
       archive: _imageArchives(files).single,
       hasHooks: files.contains('hooks.dart'),
       hasLicenses: files.contains('licenses.dart'),
+      described: texts.contains('symboltables_$key.description'),
+      hasExample: texts.contains('symboltables_$key.example'),
       config: config.existsSync()
           ? jsonDecode(config.readAsStringSync()) as Map<String, Object?>
           : const {},
@@ -372,8 +373,11 @@ void main(List<String> args) {
 }
 
 /// Schlüssel, deren Text die Suche liest: Titel von Tools und Mitgliedern und
-/// Suchbegriffe (TOOL-016, L10N-012).
-final _searchKey = RegExp(r'^(tool|member)\.|\.(title|keywords)$');
+/// Suchbegriffe (TOOL-016, L10N-012), dazu die Beschreibung (L10N-013) und das
+/// Beispiel. Der Fehlertext eines Tools kann auch so enden, das schadet nicht.
+final _searchKey = RegExp(
+  r'^(tool|member)\.|\.(title|keywords|description|example)$',
+);
 
 /// Erzeugt `search_index_<locale>.g.dart` (Inhalt vor dem Formatieren).
 String renderSearchIndex(String locale, Map<String, String> texts) {
@@ -480,6 +484,8 @@ typedef SymbolTableFolder = ({
   String archive,
   bool hasHooks,
   bool hasLicenses,
+  bool described,
+  bool hasExample,
   Map<String, Object?> config,
 });
 
@@ -535,7 +541,9 @@ String renderSymbolTables(List<SymbolTableFolder> tables) {
       '  symbolTableDefinition(${_literal(t.key)}, '
       'archive: ${_literal(t.archive)}'
       '${t.config.isEmpty ? '' : ', config: const ${_literal(t.config)}'}'
-      '${t.hasLicenses ? ', licenses: l$i.symbolTableLicenses' : ''}),',
+      '${t.hasLicenses ? ', licenses: l$i.symbolTableLicenses' : ''}'
+      '${t.described ? ', described: true' : ''}'
+      '${t.hasExample ? ', hasExample: true' : ''}),',
     );
   }
   b

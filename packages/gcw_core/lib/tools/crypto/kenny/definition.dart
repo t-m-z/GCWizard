@@ -8,6 +8,8 @@ const kennyDefinition = ToolDefinition(
   id: 'kenny',
   aliases: [ToolAlias('Kenny_kenny')],
   titleKey: 'tool.kenny',
+  descriptionKey: 'kenny.description',
+  exampleKey: 'kenny.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

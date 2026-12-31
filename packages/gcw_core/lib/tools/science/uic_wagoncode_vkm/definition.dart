@@ -8,6 +8,8 @@ const uicWagoncodeVkmDefinition = ToolDefinition(
   id: 'uic_wagoncode_vkm',
   aliases: [ToolAlias('UICWagonCodeVKM_uic_wagoncode_vkm')],
   titleKey: 'tool.uic_wagoncode_vkm',
+  descriptionKey: 'uic_wagoncode_vkm.description',
+  exampleKey: 'uic_wagoncode_vkm.example',
   category: 'science',
   groups: ['group.uic'],
   body: FormBody([

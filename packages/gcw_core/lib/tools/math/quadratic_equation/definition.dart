@@ -8,6 +8,7 @@ const quadraticEquationDefinition = ToolDefinition(
   id: 'quadratic_equation',
   aliases: [ToolAlias('QuadraticEquation_quadratic_equation')],
   titleKey: 'tool.quadratic_equation',
+  descriptionKey: 'quadratic_equation.description',
   category: 'math',
   body: FormBody([
     FieldSpec(

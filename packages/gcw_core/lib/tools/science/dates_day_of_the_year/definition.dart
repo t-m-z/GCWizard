@@ -8,6 +8,7 @@ const datesDayOfTheYearDefinition = ToolDefinition(
   id: 'dates_day_of_the_year',
   aliases: [ToolAlias('DayOfTheYear_dates_day_of_the_year')],
   titleKey: 'tool.dates_day_of_the_year',
+  descriptionKey: 'dates_day_of_the_year.description',
   category: 'science',
   codec: true,
   codecLabels: CodecLabels.day,

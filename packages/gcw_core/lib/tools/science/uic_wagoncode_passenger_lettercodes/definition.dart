@@ -12,6 +12,8 @@ const uicWagoncodePassengerLettercodesDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.uic_wagoncode_passenger_lettercodes',
+  descriptionKey: 'uic_wagoncode_passenger_lettercodes.description',
+  exampleKey: 'uic_wagoncode_passenger_lettercodes.example',
   category: 'science',
   groups: ['group.uic'],
   body: FormBody([

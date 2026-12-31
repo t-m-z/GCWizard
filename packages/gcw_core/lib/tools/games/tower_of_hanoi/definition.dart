@@ -8,6 +8,7 @@ const towerOfHanoiDefinition = ToolDefinition(
   id: 'tower_of_hanoi',
   aliases: [ToolAlias('TowerOfHanoi_tower_of_hanoi')],
   titleKey: 'tool.tower_of_hanoi',
+  descriptionKey: 'tower_of_hanoi.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

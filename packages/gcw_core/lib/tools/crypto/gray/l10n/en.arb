@@ -4,5 +4,7 @@
   "gray.base": "Input",
   "gray.decimal": "Decimal",
   "gray.binary": "Binary",
-  "gray.keywords": "gray hamming distance binary"
+  "gray.keywords": "gray hamming distance binary",
+  "gray.description": "Encodes a binary/decimal number to a Gray encoded decimal/binary number",
+  "gray.example": "4 | 100 → 6 | 110"
 }

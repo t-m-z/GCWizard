@@ -2,5 +2,7 @@
   "tool.hexadecimal": "Hexadecimal numbers",
   "hexadecimal.input": "Numbers",
   "hexadecimal.length": "Length",
-  "hexadecimal.keywords": "hex hexadecimal base 16 byte decimal"
+  "hexadecimal.keywords": "hex hexadecimal base 16 byte decimal",
+  "hexadecimal.description": "Convert hexadecimal numbers into decimal numbers",
+  "hexadecimal.example": "2A → 42"
 }

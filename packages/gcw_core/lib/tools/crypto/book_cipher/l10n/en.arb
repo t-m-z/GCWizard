@@ -20,5 +20,7 @@
   "book_cipher.counted_spaces": "Spaces",
   "book_cipher.ignore": "These do not count",
   "error_book_cipher_no_book": "Please paste the text of the book.",
-  "book_cipher.keywords": "word row line section letter position"
+  "book_cipher.keywords": "word row line section letter position",
+  "book_cipher.description": "Finds the position of a word or the word at the specified position",
+  "book_cipher.example": "text → 4.3.1 9.8.2 7.3.2 5.9.4"
 }

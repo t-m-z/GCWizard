@@ -21,6 +21,7 @@ import 'prefs_key_value_store.dart';
 import 'retention_settings.dart';
 import 'services.dart';
 import 'start_settings.dart';
+import 'tool_list_texts.dart';
 import 'tool_sort.dart';
 
 enum LegacyUse {
@@ -62,6 +63,8 @@ const legacyKeys = <String, LegacyUse>{
   'tabs_last_viewed_tab': LegacyUse.taken,
   'tabs_use_default_tab': LegacyUse.taken,
   'tool_count_sort': LegacyUse.taken,
+  'toollist_show_descriptions': LegacyUse.taken,
+  'toollist_show_examples': LegacyUse.taken,
   'tool_ean_open_gtin_api_key': LegacyUse.later,
   'alphabetvalues_default_alphabet': LegacyUse.dropped,
   'app_count_opened': LegacyUse.dropped,
@@ -76,8 +79,6 @@ const legacyKeys = <String, LegacyUse>{
   'mayacalendar_correlation': LegacyUse.dropped,
   'symboltables_countcolumns_portrait': LegacyUse.dropped,
   'symboltables_countcolumns_landscape': LegacyUse.dropped,
-  'toollist_show_descriptions': LegacyUse.dropped,
-  'toollist_show_examples': LegacyUse.dropped,
   'wherigoanalyzer_expertmode': LegacyUse.dropped,
 };
 
@@ -237,6 +238,9 @@ Future<void> _importSettings(
       true => ToolSort.frequent.name,
       _ => null, // A–Z ist die Vorgabe
     },
+    // Geht der Vorgabe des Profils vor (ui:ST-167/168).
+    ToolListTexts.descriptionsKey: _flag(old['toollist_show_descriptions']),
+    ToolListTexts.examplesKey: _flag(old['toollist_show_examples']),
   };
   final values = {
     for (final MapEntry(:key, :value) in settings.entries)
@@ -300,3 +304,6 @@ Iterable<ClipboardEntry> _clipboard(Object? value) sync* {
     }
   }
 }
+
+/// Ein Schalter der alten App als Text; `null`, wenn er fehlt.
+String? _flag(Object? value) => value is bool ? '$value' : null;

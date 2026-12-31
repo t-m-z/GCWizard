@@ -3,5 +3,6 @@
   "coords_equilateraltriangle.a": "Coordinate A",
   "coords_equilateraltriangle.b": "Coordinate B",
   "coords_equilateraltriangle.corner": "Third corner",
-  "coords_equilateraltriangle.keywords": "triangle equal sides"
+  "coords_equilateraltriangle.keywords": "triangle equal sides",
+  "coords_equilateraltriangle.description": "Calculates the point from 2 given ones with: All points have the same distance to each other"
 }

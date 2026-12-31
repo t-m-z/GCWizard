@@ -3,5 +3,7 @@
   "code_535.input": "Text",
   "code_535.key": "OTP key (digits)",
   "error_code_535_digits": "This code table has no digits. Write numbers as words.",
-  "code_535.keywords": "gdr nva mfs stasi east germany security army onetimepad code table border police 535"
+  "code_535.keywords": "gdr nva mfs stasi east germany security army onetimepad code table border police 535",
+  "code_535.description": "Code of the former East German Border Police",
+  "code_535.example": "ABCDEFG → 06061 62163 64868"
 }

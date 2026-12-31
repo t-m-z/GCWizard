@@ -5,5 +5,6 @@
   "coords_intersecttwocircles.b": "Second center",
   "coords_intersecttwocircles.radius_b": "Second radius",
   "coords_intersecttwocircles.unit": "Unit of length",
-  "coords_intersecttwocircles.keywords": "radius distance"
+  "coords_intersecttwocircles.keywords": "radius distance",
+  "coords_intersecttwocircles.description": "Calculates 2 intersection points of 2 circles (defined by center point and radius)"
 }

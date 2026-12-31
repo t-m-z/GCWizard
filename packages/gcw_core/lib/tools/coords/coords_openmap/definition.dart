@@ -8,6 +8,7 @@ const coordsOpenmapDefinition = ToolDefinition(
   id: 'coords_openmap',
   aliases: [ToolAlias('MapView_coords_openmap')],
   titleKey: 'tool.coords_openmap',
+  descriptionKey: 'coords_openmap.description',
   category: 'coords',
   // Die ganze Karte als JSON. So heißt der Wert auch in den Links der alten
   // App, siehe `domain/map_drawing/drawing_import.dart`.

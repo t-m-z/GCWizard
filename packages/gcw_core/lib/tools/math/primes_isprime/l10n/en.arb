@@ -4,5 +4,7 @@
   "primes_isprime.result": "Result",
   "primes_isprime.prime": "The number is a prime number.",
   "primes_isprime.not_prime": "The number is not a prime number.",
-  "primes_isprime.keywords": "prime numbers primality test"
+  "primes_isprime.keywords": "prime numbers primality test",
+  "primes_isprime.description": "Checks if number is prime",
+  "primes_isprime.example": "3 IS prime! 42 is NOT a prime number!"
 }

@@ -8,6 +8,8 @@ const binaryDefinition = ToolDefinition(
   id: 'binary',
   aliases: [ToolAlias('Binary_binary')],
   titleKey: 'tool.binary',
+  descriptionKey: 'binary.description',
+  exampleKey: 'binary.example',
   category: 'numbers',
   codec: true,
   codecLabels: CodecLabels.binary,

@@ -8,6 +8,7 @@ const gadeDefinition = ToolDefinition(
   id: 'gade',
   aliases: [ToolAlias('Gade_gade')],
   titleKey: 'tool.gade',
+  descriptionKey: 'gade.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'gade.input', TextFieldKind(multiline: true)),

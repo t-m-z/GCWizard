@@ -8,6 +8,8 @@ const straddlingCheckerboardDefinition = ToolDefinition(
   id: 'straddlingcheckerboard',
   aliases: [ToolAlias('StraddlingCheckerboard_straddlingcheckerboard')],
   titleKey: 'tool.straddlingcheckerboard',
+  descriptionKey: 'straddlingcheckerboard.description',
+  exampleKey: 'straddlingcheckerboard.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

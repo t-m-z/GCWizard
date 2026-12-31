@@ -21,6 +21,7 @@ const countriesDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.countries',
+  descriptionKey: 'countries.description',
   category: 'science',
   body: FamilyBody([
     Choice(

@@ -4,5 +4,6 @@
   "dna_aminoacids_table.symbol": "Symbol",
   "dna_aminoacids_table.codons": "Codons",
   "dna_aminoacids_table.start": "Methionine <START>",
-  "dna_aminoacids_table.keywords": "dna mrna codon list table genetic code"
+  "dna_aminoacids_table.keywords": "dna mrna codon list table genetic code",
+  "dna_aminoacids_table.description": "Shows all amino acids and their symbols which are relevant for DNA/mRNA"
 }

@@ -8,6 +8,8 @@ const morbitDefinition = ToolDefinition(
   id: 'morbit',
   aliases: [ToolAlias('Morbit_morbit')],
   titleKey: 'tool.morbit',
+  descriptionKey: 'morbit.description',
+  exampleKey: 'morbit.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

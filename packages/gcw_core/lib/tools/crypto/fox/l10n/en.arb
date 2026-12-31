@@ -1,5 +1,6 @@
 {
   "tool.fox": "Fox Code",
   "fox.input": "Text or numbers",
-  "fox.keywords": "foxcode fox foxes vixens vulpens skulk reynard"
+  "fox.keywords": "foxcode fox foxes vixens vulpens skulk reynard",
+  "fox.example": "FOX → 16 26 36"
 }

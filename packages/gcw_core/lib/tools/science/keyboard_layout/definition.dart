@@ -24,6 +24,8 @@ const keyboardLayoutDefinition = ToolDefinition(
   id: 'keyboard_layout',
   aliases: [ToolAlias('KeyboardLayout_keyboard_layout')],
   titleKey: 'tool.keyboard_layout',
+  descriptionKey: 'keyboard_layout.description',
+  exampleKey: 'keyboard_layout.example',
   category: 'science',
   groups: ['group.keyboards'],
   body: FormBody([

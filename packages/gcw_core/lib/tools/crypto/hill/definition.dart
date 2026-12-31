@@ -8,6 +8,8 @@ const hillDefinition = ToolDefinition(
   id: 'hill',
   aliases: [ToolAlias('Hill_hill')],
   titleKey: 'tool.hill',
+  descriptionKey: 'hill.description',
+  exampleKey: 'hill.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

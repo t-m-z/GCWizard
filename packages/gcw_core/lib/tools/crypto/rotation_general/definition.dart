@@ -12,6 +12,7 @@ const rotationGeneralDefinition = ToolDefinition(
     ToolAlias('rotx'),
   ],
   titleKey: 'tool.rotation_general',
+  descriptionKey: 'rotation_general.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec(

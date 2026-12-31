@@ -13,5 +13,7 @@
   "error_hill_key_empty": "The key contains no character of the alphabet.",
   "error_hill_key": "This key does not yield an invertible matrix, so nothing can be decrypted.",
   "error_hill_fill": "The fill character must be exactly one character of the alphabet.",
-  "hill.keywords": "lesterhill polygraphic polyalphabetic substitution linear algebra matrix"
+  "hill.keywords": "lesterhill polygraphic polyalphabetic substitution linear algebra matrix",
+  "hill.description": "Polygraphic substitution cipher invented by Lester S. Hill",
+  "hill.example": "Geocaching → OISYEIXBZL"
 }

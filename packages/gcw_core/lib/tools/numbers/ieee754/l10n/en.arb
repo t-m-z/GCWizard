@@ -9,5 +9,7 @@
   "ieee754.endian_little": "Little endian (LE)",
   "error_ieee754_number": "Please enter a number, for example 1.02.",
   "error_ieee754_bits": "Please enter exactly 16, 32, 64 or 128 zeros and ones.",
-  "ieee754.keywords": "float double floating point binary mantissa exponent"
+  "ieee754.keywords": "float double floating point binary mantissa exponent",
+  "ieee754.description": "Convert between the decimal representation of numbers and the binary format used by all modern CPUs",
+  "ieee754.example": "1.02 → 00111111100000101000111101011100"
 }

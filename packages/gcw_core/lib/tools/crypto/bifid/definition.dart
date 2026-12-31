@@ -8,6 +8,8 @@ const bifidDefinition = ToolDefinition(
   id: 'bifid',
   aliases: [ToolAlias('Bifid_bifid')],
   titleKey: 'tool.bifid',
+  descriptionKey: 'bifid.description',
+  exampleKey: 'bifid.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

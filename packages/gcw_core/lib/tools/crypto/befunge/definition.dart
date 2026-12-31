@@ -8,6 +8,8 @@ const befungeDefinition = ToolDefinition(
   id: 'befunge',
   aliases: [ToolAlias('Befunge_befunge')],
   titleKey: 'tool.befunge',
+  descriptionKey: 'befunge.description',
+  exampleKey: 'befunge.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

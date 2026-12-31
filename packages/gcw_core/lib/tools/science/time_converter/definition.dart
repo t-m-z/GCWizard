@@ -8,6 +8,7 @@ const timeConverterDefinition = ToolDefinition(
   id: 'time_converter',
   aliases: [ToolAlias('TimeConverter_time_converter')],
   titleKey: 'tool.time_converter',
+  descriptionKey: 'time_converter.description',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

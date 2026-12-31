@@ -18,6 +18,7 @@ const steganoDefinition = ToolDefinition(
   id: 'stegano',
   aliases: [ToolAlias('Stegano_stegano')],
   titleKey: 'tool.stegano',
+  descriptionKey: 'stegano.description',
   category: 'images',
   codec: true,
   codecLabels: CodecLabels.hide,

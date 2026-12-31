@@ -20,13 +20,16 @@ const symbolTablePrefix = 'symboltables_';
 
 /// Definition zu einem Tabellen-Ordner. [archive] ist der Dateiname des
 /// Bild-ZIPs, [config] der Inhalt von `config.file`, [licenses] der von
-/// `licenses.dart`. Steht in [config] `special_encryption: true`, setzt ein
+/// `licenses.dart`; [described] und [hasExample] sagen, ob es Beschreibung und
+/// Beispiel gibt. Steht in [config] `special_encryption: true`, setzt ein
 /// Maler der App die Symbole zusammen; das Feld schaltet ihn ab.
 ToolDefinition symbolTableDefinition(
   String key, {
   required String archive,
   Map<String, Object?> config = const {},
   List<ToolLicense> licenses = const [],
+  bool described = false,
+  bool hasExample = false,
 }) {
   final id = '$symbolTablePrefix$key';
   return ToolDefinition(
@@ -39,6 +42,8 @@ ToolDefinition symbolTableDefinition(
         ToolAlias('$alias'),
     ],
     titleKey: '$id.title',
+    descriptionKey: described ? '$id.description' : null,
+    exampleKey: hasExample ? '$id.example' : null,
     category: 'symbolTables',
     opensTools: const ['symbol_replacer'],
     server: ServerExposure.omitted,

@@ -8,6 +8,7 @@ const bowlingDefinition = ToolDefinition(
   id: 'bowling',
   aliases: [ToolAlias('Bowling_bowling')],
   titleKey: 'tool.bowling',
+  descriptionKey: 'bowling.description',
   category: 'games',
   body: FormBody([
     FieldSpec('rolls', 'bowling.rolls', TextFieldKind()),

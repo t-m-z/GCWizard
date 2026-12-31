@@ -2,5 +2,6 @@
   "symboltables_kartrak.title": "KarTrak ACI",
   "symboltables_kartrak.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold barcodes qrcodes lines strokes streaks stripes barcodes points switches interlockings tracks railways engines freightcars passengertrains passengercars passengerwagons vehicles rollingstock trains locs locomotives freightwagons passengercoaches cargotrains trainwagons traincarriages traincars railwaywagons freighttrains kartrak aci automaticcaridentification rfid colouredbarcode coloredbarcode colours colors black chequered checkerboardpattern finishflag red blue",
   "symboltables_kartrak_start": "START",
-  "symboltables_kartrak_stop": "STOP"
+  "symboltables_kartrak_stop": "STOP",
+  "symboltables_kartrak.description": "North American system for automatic identification of rail cars and other rolling stock"
 }

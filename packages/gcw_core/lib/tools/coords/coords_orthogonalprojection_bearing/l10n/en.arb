@@ -4,5 +4,6 @@
   "coords_orthogonalprojection_bearing.start": "Start of the line",
   "coords_orthogonalprojection_bearing.bearing": "Bearing of the line (°)",
   "coords_orthogonalprojection_bearing.foot": "Nearest point on the line",
-  "coords_orthogonalprojection_bearing.keywords": "perpendicular orthogonal distance"
+  "coords_orthogonalprojection_bearing.keywords": "perpendicular orthogonal distance",
+  "coords_orthogonalprojection_bearing.description": "From a given point: Finds the nearest point on a line (given by start and bearing). Raising a perpendicular."
 }

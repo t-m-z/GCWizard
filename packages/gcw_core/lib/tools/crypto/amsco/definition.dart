@@ -15,6 +15,8 @@ const amscoDefinition = ToolDefinition(
   id: 'amsco',
   aliases: [ToolAlias('Amsco_amsco')],
   titleKey: 'tool.amsco',
+  descriptionKey: 'amsco.description',
+  exampleKey: 'amsco.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

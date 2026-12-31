@@ -10,6 +10,7 @@ const coordsIntersectbearingcircleDefinition = ToolDefinition(
     ToolAlias('IntersectGeodeticAndCircle_coords_intersectbearingcircle'),
   ],
   titleKey: 'tool.coords_intersectbearingcircle',
+  descriptionKey: 'coords_intersectbearingcircle.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

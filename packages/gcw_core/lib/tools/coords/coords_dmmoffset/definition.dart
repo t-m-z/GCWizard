@@ -8,6 +8,8 @@ const coordsDmmoffsetDefinition = ToolDefinition(
   id: 'coords_dmmoffset',
   aliases: [ToolAlias('DMMOffset_coords_dmmoffset')],
   titleKey: 'tool.coords_dmmoffset',
+  descriptionKey: 'coords_dmmoffset.description',
+  exampleKey: 'coords_dmmoffset.example',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

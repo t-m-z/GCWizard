@@ -8,6 +8,8 @@ const universalProductCodeDefinition = ToolDefinition(
   id: 'universalproductcode',
   aliases: [ToolAlias('UniversalProductCode_universalproductcode')],
   titleKey: 'tool.universalproductcode',
+  descriptionKey: 'universalproductcode.description',
+  exampleKey: 'universalproductcode.example',
   category: 'crypto',
   opensTools: ['binary2image'],
   codec: true,

@@ -8,6 +8,8 @@ const aveMariaDefinition = ToolDefinition(
   id: 'avemaria',
   aliases: [ToolAlias('AveMaria_avemaria')],
   titleKey: 'tool.avemaria',
+  descriptionKey: 'avemaria.description',
+  exampleKey: 'avemaria.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

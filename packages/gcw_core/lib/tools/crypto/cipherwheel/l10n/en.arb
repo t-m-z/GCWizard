@@ -4,5 +4,7 @@
   "cipherwheel.letter": "Letter",
   "cipherwheel.value": "Value of the letter",
   "error_cipherwheel_letter": "Please enter one letter from A to Z.",
-  "cipherwheel.keywords": "cipherwheel decipherwheels stages decipherdisks decipherdiscs"
+  "cipherwheel.keywords": "cipherwheel decipherwheels stages decipherdisks decipherdiscs",
+  "cipherwheel.description": "Rotates the alphabet values as on a rotating wheel",
+  "cipherwheel.example": "ABCTUV → 8 9 10 1 2 3"
 }

@@ -33,5 +33,6 @@
   "elementsofgeocaching_dataview.period": "Period",
   "elementsofgeocaching_dataview.type": "Type",
   "elementsofgeocaching_dataview.color": "Color",
-  "elementsofgeocaching_dataview.keywords": "periodic table geocacher magazine symbol"
+  "elementsofgeocaching_dataview.keywords": "periodic table geocacher magazine symbol",
+  "elementsofgeocaching_dataview.description": "Shows data to elements, sorts them by categories"
 }

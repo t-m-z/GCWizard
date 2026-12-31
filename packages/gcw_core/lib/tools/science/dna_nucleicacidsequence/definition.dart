@@ -8,6 +8,8 @@ const dnaNucleicacidsequenceDefinition = ToolDefinition(
   id: 'dna_nucleicacidsequence',
   aliases: [ToolAlias('DNANucleicAcidSequence_dna_nucleicacidsequence')],
   titleKey: 'tool.dna_nucleicacidsequence',
+  descriptionKey: 'dna_nucleicacidsequence.description',
+  exampleKey: 'dna_nucleicacidsequence.example',
   category: 'science',
   codec: true,
   groups: ['group.dna'],

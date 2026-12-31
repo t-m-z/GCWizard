@@ -8,6 +8,8 @@ const asciiValuesDefinition = ToolDefinition(
   id: 'asciivalues',
   aliases: [ToolAlias('ASCIIValues_asciivalues')],
   titleKey: 'tool.asciivalues',
+  descriptionKey: 'asciivalues.description',
+  exampleKey: 'asciivalues.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.codes,

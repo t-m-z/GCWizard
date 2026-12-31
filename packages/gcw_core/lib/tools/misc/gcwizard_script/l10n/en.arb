@@ -76,5 +76,6 @@
   "error_script_coordinate_format": "Unknown coordinate format or unsuitable values.",
   "error_script_list": "The function expects a list. Is DIM missing?",
   "error_script_end_of_file": "There are no more bytes in the file.",
-  "error_script_too_large": "The value or the drawing becomes too large."
+  "error_script_too_large": "The value or the drawing becomes too large.",
+  "gcwizard_script.description": "Simple Scripting Engine like BASIC"
 }

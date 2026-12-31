@@ -74,5 +74,6 @@
   "periodictable_dataview.stable": "Stable",
   "periodictable_dataview.notes": "Comments",
   "periodictable_dataview.note": "Comment",
-  "periodictable_dataview.keywords": "chemistry elements atomic number mass melting boiling density half-life isotope"
+  "periodictable_dataview.keywords": "chemistry elements atomic number mass melting boiling density half-life isotope",
+  "periodictable_dataview.description": "Shows data to chemical elements, sorts them by categories"
 }

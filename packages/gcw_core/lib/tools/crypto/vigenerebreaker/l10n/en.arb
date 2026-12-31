@@ -14,5 +14,7 @@
   "vigenerebreaker.beginning": "Beginning of the text",
   "vigenerebreaker.keywords": "vigenere crack solve codebreaker autokey find key",
   "error_vigenerebreaker_order": "The longest key must not be shorter than the shortest.",
-  "error_vigenerebreaker_short": "The text has too few letters for this key length."
+  "error_vigenerebreaker_short": "The text has too few letters for this key length.",
+  "vigenerebreaker.description": "Chance to automatically break polyalphabetic ciphers",
+  "vigenerebreaker.example": "ABC with key DEF → DFH"
 }

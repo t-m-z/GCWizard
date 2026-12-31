@@ -8,6 +8,7 @@ const musicNotesDefinition = ToolDefinition(
   id: 'music_notes',
   aliases: [ToolAlias('MusicNotes_music_notes')],
   titleKey: 'tool.music_notes',
+  descriptionKey: 'music_notes.description',
   category: 'science',
   codec: true,
   body: FormBody([

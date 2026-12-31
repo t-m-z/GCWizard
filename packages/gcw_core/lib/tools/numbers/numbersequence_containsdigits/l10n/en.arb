@@ -1,5 +1,6 @@
 {
   "tool.numbersequence_containsdigits": "Number sequences: find digits",
   "numbersequence_containsdigits.keywords": "oeis numbersequence integersequences contains digits",
-  "numbersequence_containsdigits.digits": "Digits"
+  "numbersequence_containsdigits.digits": "Digits",
+  "numbersequence_containsdigits.description": "Checks, if a sequence of digits is part of the number sequence"
 }

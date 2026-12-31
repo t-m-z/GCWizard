@@ -8,6 +8,8 @@ const lookAndSayTextDefinition = ToolDefinition(
   id: 'look_and_say',
   aliases: [ToolAlias('LookAndSayText_look_and_say')],
   titleKey: 'tool.look_and_say',
+  descriptionKey: 'look_and_say.description',
+  exampleKey: 'look_and_say.example',
   category: 'numbers',
   codec: true,
   codecLabels: CodecLabels.steps,

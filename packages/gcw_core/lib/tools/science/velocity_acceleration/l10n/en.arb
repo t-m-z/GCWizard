@@ -17,5 +17,6 @@
   "velocity_acceleration.velocity_unit": "Unit of velocity",
   "velocity_acceleration.acceleration": "Acceleration a",
   "velocity_acceleration.acceleration_unit": "Unit of acceleration",
-  "velocity_acceleration.keywords": "speed distance time free fall"
+  "velocity_acceleration.keywords": "speed distance time free fall",
+  "velocity_acceleration.description": "Calculates velocity based on time and either distance or acceleration"
 }

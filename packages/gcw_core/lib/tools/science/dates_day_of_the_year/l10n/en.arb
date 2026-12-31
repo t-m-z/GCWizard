@@ -7,5 +7,6 @@
   "dates_day_of_the_year.week": "Week",
   "dates_day_of_the_year.iso": "ISO 8601 (from Monday)",
   "dates_day_of_the_year.sunday": "From January 1 (from Sunday)",
-  "dates_day_of_the_year.keywords": "ordinal date day number 365 366"
+  "dates_day_of_the_year.keywords": "ordinal date day number 365 366",
+  "dates_day_of_the_year.description": "Returns the actual date, weekday, week number for a day of the year"
 }

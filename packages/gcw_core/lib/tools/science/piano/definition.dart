@@ -8,6 +8,8 @@ const pianoDefinition = ToolDefinition(
   id: 'piano',
   aliases: [ToolAlias('Piano_piano')],
   titleKey: 'tool.piano',
+  descriptionKey: 'piano.description',
+  exampleKey: 'piano.example',
   category: 'science',
   body: FormBody([
     FieldSpec(

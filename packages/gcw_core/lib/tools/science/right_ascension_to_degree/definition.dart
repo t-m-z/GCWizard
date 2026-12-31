@@ -8,6 +8,8 @@ const rightAscensionToDegreeDefinition = ToolDefinition(
   id: 'right_ascension_to_degree',
   aliases: [ToolAlias('RightAscensionToDegree_right_ascension_to_degree')],
   titleKey: 'tool.right_ascension_to_degree',
+  descriptionKey: 'right_ascension_to_degree.description',
+  exampleKey: 'right_ascension_to_degree.example',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

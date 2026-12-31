@@ -8,6 +8,8 @@ const tokiPonaDefinition = ToolDefinition(
   id: 'toki_pona',
   aliases: [ToolAlias('TokiPona_toki_pona')],
   titleKey: 'tool.toki_pona',
+  descriptionKey: 'toki_pona.description',
+  exampleKey: 'toki_pona.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

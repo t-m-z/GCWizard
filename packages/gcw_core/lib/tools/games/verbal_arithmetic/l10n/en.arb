@@ -14,5 +14,6 @@
   "error_verbal_arithmetic_equation": "This is not an equation: {line}",
   "error_verbal_arithmetic_empty": "There is nothing to search for",
   "error_verbal_arithmetic_letters": "At most 10 different letters, there are {count}",
-  "error_verbal_arithmetic_words": "No solution with different numbers from 0 to {max}"
+  "error_verbal_arithmetic_words": "No solution with different numbers from 0 to {max}",
+  "verbal_arithmetic.description": "Solving an equation or a matrix of equations."
 }

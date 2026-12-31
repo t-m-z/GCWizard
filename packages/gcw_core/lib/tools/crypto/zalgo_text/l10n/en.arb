@@ -2,5 +2,6 @@
   "tool.zalgo_text": "Zalgo Text",
   "zalgo_text.input": "Text",
   "zalgo_text.intensity": "Marks per letter",
-  "zalgo_text.keywords": "zalgo cursed glitch accents"
+  "zalgo_text.keywords": "zalgo cursed glitch accents",
+  "zalgo_text.description": "Cursed/ glitch text"
 }

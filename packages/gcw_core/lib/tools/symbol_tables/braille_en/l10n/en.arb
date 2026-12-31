@@ -3,5 +3,6 @@
   "symboltables_braille_en.keywords": "symbol braille tactiles dots points blinded eyeless sightless",
   "symboltables_braille_en_capital_follows": "CAPITAL FOLLOWS",
   "symboltables_braille_en_number_follows": "NUMBER FOLLOWS",
-  "symboltables_braille_en_mathmatics_follows": "MATHMATICS FOLLOWS"
+  "symboltables_braille_en_mathmatics_follows": "MATHMATICS FOLLOWS",
+  "symboltables_braille_en.description": "Tactile signs for blind people - Unified English Braille"
 }

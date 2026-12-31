@@ -11,6 +11,7 @@ const rsaPhiCalculatorDefinition = ToolDefinition(
     ToolAlias('RSAPhiCalculator_rsa_phi.calculator'),
   ],
   titleKey: 'tool.rsa_phi_calculator',
+  descriptionKey: 'rsa_phi_calculator.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('prime_p', 'rsa.prime_p', TextFieldKind()),

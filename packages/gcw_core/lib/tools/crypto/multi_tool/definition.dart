@@ -13,6 +13,7 @@ const multiToolDefinition = ToolDefinition(
     ToolAlias('multitool'),
   ],
   titleKey: 'tool.multi_tool',
+  descriptionKey: 'multi_tool.description',
   category: 'crypto',
   opensTools: [
     'hex_dump',

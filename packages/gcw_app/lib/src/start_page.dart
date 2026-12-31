@@ -364,7 +364,7 @@ class StartPage extends StatelessWidget {
         memberId: tool.memberId,
         locale: locale,
         onTap: () => _open(tool),
-        info: ToolTileInfo(actions: _infoOf(tool).actions),
+        info: _infoOf(tool).withoutResume,
       ),
   ]);
 

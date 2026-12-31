@@ -8,6 +8,8 @@ const hexstring2fileDefinition = ToolDefinition(
   id: 'hexstring2file',
   aliases: [ToolAlias('HexString2File_hexstring2file')],
   titleKey: 'tool.hexstring2file',
+  descriptionKey: 'hexstring2file.description',
+  exampleKey: 'hexstring2file.example',
   category: 'files',
   opensTools: [
     'hex_dump',

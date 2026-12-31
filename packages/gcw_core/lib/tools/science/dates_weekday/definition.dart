@@ -8,6 +8,7 @@ const datesWeekdayDefinition = ToolDefinition(
   id: 'dates_weekday',
   aliases: [ToolAlias('Weekday_dates_weekday')],
   titleKey: 'tool.dates_weekday',
+  descriptionKey: 'dates_weekday.description',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

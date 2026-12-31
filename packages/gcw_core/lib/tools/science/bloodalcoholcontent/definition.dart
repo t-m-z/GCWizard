@@ -8,6 +8,7 @@ const bloodAlcoholContentDefinition = ToolDefinition(
   id: 'bloodalcoholcontent',
   aliases: [ToolAlias('BloodAlcoholContent_bloodalcoholcontent')],
   titleKey: 'tool.bloodalcoholcontent',
+  descriptionKey: 'bloodalcoholcontent.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

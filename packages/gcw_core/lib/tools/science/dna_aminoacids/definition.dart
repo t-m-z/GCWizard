@@ -8,6 +8,8 @@ const dnaAminoacidsDefinition = ToolDefinition(
   id: 'dna_aminoacids',
   aliases: [ToolAlias('DNAAminoAcids_dna_aminoacids')],
   titleKey: 'tool.dna_aminoacids',
+  descriptionKey: 'dna_aminoacids.description',
+  exampleKey: 'dna_aminoacids.example',
   category: 'science',
   codec: true,
   groups: ['group.dna'],

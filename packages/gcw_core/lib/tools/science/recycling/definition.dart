@@ -7,6 +7,8 @@ const recyclingDefinition = ToolDefinition(
   id: 'recycling',
   aliases: [ToolAlias('Recycling_recycling')],
   titleKey: 'tool.recycling',
+  descriptionKey: 'recycling.description',
+  exampleKey: 'recycling.example',
   category: 'science',
   body: FormBody([]),
   keywords: ['recycling.keywords'],

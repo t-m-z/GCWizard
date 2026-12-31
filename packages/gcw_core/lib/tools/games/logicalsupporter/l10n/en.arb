@@ -12,5 +12,6 @@
   "logicalsupporter.keywords": "logic grid puzzle zebra Einstein riddle relations conclusion",
   "error_logic_relation": "“{relation}” is not a relation. Write for example A1+B2 or A3-C1.",
   "error_logic_contradiction": "{relation} contradicts the other relations.",
-  "error_logic_file": "This is not a saved logic puzzle, or it has more than 10 categories or 15 items."
+  "error_logic_file": "This is not a saved logic puzzle, or it has more than 10 categories or 15 items.",
+  "logicalsupporter.description": "Supports you in solving a logic grid puzzle"
 }

@@ -10,5 +10,6 @@
   "symboltables_ita2_1929_national_4": "National Symbol 4",
   "symboltables_ita2_1929_rest": "REST",
   "symboltables_ita2_1929_crlf": "CARRIAGE RETURN/LINE FEED",
-  "symboltables_ita2_1929_linefeed": "LINE FEED"
+  "symboltables_ita2_1929_linefeed": "LINE FEED",
+  "symboltables_ita2_1929.description": "Teletype Code, derived from Baudot-Murray-Code"
 }

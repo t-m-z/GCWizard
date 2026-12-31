@@ -26,5 +26,7 @@
   "member.teletypewriter_z22": "Zuse Z22",
   "member.teletypewriter_tts": "Teletypesetter (TTS)",
   "member.teletypewriter_illiac": "ILLIAC",
-  "member.teletypewriter_algol": "ALGOL"
+  "member.teletypewriter_algol": "ALGOL",
+  "teletypewriter.description": "Telegraph Systems: Siemens, Western Union, CCITT, ...",
+  "teletypewriter.example": "ABC → 00100 01001 01101"
 }

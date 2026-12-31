@@ -8,5 +8,6 @@
   "dates_calendarweek.start": "First day",
   "dates_calendarweek.end": "Last day",
   "error_calendarweek": "The year does not have this week.",
-  "dates_calendarweek.keywords": "week number cw iso 8601"
+  "dates_calendarweek.keywords": "week number cw iso 8601",
+  "dates_calendarweek.description": "Calculates the calendar week for a specific date"
 }

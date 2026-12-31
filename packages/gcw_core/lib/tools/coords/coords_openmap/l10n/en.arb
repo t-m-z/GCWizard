@@ -75,5 +75,6 @@
   "coords_openmap.keywords": "openmap openstreetmap marker waypoint gpx kml kmz geojson line circle draw",
   "error_coords_openmap_data": "No coordinate, GPX, KML, GeoJSON or map data found.",
   "error_coords_openmap_file": "The file contains no readable points or lines.",
-  "error_coords_openmap_radius": "The radius must be greater than 0."
+  "error_coords_openmap_radius": "The radius must be greater than 0.",
+  "coords_openmap.description": "Map view to create own markers, lines and circles"
 }

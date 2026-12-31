@@ -8,6 +8,7 @@ const navajolistDefinition = ToolDefinition(
   id: 'navajolist',
   aliases: [ToolAlias('NavajoList_navajolist')],
   titleKey: 'tool.navajolist',
+  descriptionKey: 'navajolist.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec(

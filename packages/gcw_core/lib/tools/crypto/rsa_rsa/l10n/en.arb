@@ -5,5 +5,6 @@
   "rsa_rsa.characters_encrypted": "Value of each character, encrypted",
   "rsa_rsa.too_large": "Not reversible because not less than N",
   "rsa_rsa.numbers_decrypted": "Decrypted numbers",
-  "rsa_rsa.characters_decrypted": "As characters"
+  "rsa_rsa.characters_decrypted": "As characters",
+  "rsa_rsa.description": "Encryption/Decryption RSA"
 }

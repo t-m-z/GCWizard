@@ -10,6 +10,7 @@ const coordsCentroidCenterofgravityDefinition = ToolDefinition(
     ToolAlias('CentroidCenterOfGravity_coords_centroid_centerofgravity'),
   ],
   titleKey: 'tool.coords_centroid_centerofgravity',
+  descriptionKey: 'coords_centroid_centerofgravity.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

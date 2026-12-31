@@ -9,5 +9,6 @@
   "telegraph_wigwag.also": "Ambiguous codes",
   "telegraph_wigwag.digit": "Digit",
   "telegraph_wigwag.command": "Command",
-  "telegraph_wigwag.keywords": "flag signaling semaphore myer us army telegraph"
+  "telegraph_wigwag.keywords": "flag signaling semaphore myer us army telegraph",
+  "telegraph_wigwag.description": "Flag signalling used by US Army invented by Albert J. Myer"
 }

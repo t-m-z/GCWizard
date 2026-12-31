@@ -11,6 +11,7 @@ const rsaDCalculatorDefinition = ToolDefinition(
     ToolAlias('RSADCalculator_rsa_d.calculator'),
   ],
   titleKey: 'tool.rsa_d_calculator',
+  descriptionKey: 'rsa_d_calculator.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('public_key', 'rsa.public_key', TextFieldKind()),

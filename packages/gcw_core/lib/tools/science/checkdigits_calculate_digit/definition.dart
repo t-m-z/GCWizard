@@ -52,6 +52,7 @@ const checkDigitsCalculateDigitDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.checkdigits_calculate_digit',
+  descriptionKey: 'checkdigits_calculate_digit.description',
   category: 'science',
   opensTools: ['uic_wagoncode'],
   body: FamilyBody(checkDigitMembers, [

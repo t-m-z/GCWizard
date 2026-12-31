@@ -201,6 +201,7 @@ const numberSequenceNthDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.numbersequence_nth',
+  descriptionKey: 'numbersequence_nth.description',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [
     FieldSpec(

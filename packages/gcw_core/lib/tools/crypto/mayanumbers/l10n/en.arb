@@ -1,4 +1,5 @@
 {
   "tool.mayanumbers": "Maya Numbers",
-  "mayanumbers.keywords": "maya mayan vigesimal base 20 dots bars numerals"
+  "mayanumbers.keywords": "maya mayan vigesimal base 20 dots bars numerals",
+  "mayanumbers.description": "Vigesimal System (Numeral Base 20) of the Mayas"
 }

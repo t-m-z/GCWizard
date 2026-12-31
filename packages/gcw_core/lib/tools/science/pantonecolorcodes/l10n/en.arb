@@ -1,4 +1,5 @@
 {
   "tool.pantonecolorcodes": "Pantone colors",
-  "pantonecolorcodes.keywords": "colour code pms matching system print"
+  "pantonecolorcodes.keywords": "colour code pms matching system print",
+  "pantonecolorcodes.description": "Color codes for the Pantone Matching System (PMS)"
 }

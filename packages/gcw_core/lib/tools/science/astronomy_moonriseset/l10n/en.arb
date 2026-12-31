@@ -2,5 +2,6 @@
   "tool.astronomy_moonriseset": "Moonrise and moonset",
   "astronomy_moonriseset.keywords": "transit culmination lunar",
   "astronomy_moonriseset.moonrise": "Moonrise",
-  "astronomy_moonriseset.moonset": "Moonset"
+  "astronomy_moonriseset.moonset": "Moonset",
+  "astronomy_moonriseset.description": "Rise, Transit, Set of a specific Date"
 }

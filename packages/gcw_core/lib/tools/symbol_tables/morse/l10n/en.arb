@@ -1,4 +1,5 @@
 {
   "symboltables_morse.title": "Morse (International Standard)",
-  "symboltables_morse.keywords": "symbol samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse dots dashes"
+  "symboltables_morse.keywords": "symbol samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse dots dashes",
+  "symboltables_morse.description": "Morse Code, ITU-Recommendation M.1677-1"
 }

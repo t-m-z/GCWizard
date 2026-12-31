@@ -9,6 +9,7 @@ const symbolReplacerDefinition = ToolDefinition(
   id: 'symbol_replacer',
   aliases: [ToolAlias('SymbolReplacer_symbol_replacer')],
   titleKey: 'tool.symbol_replacer',
+  descriptionKey: 'symbol_replacer.description',
   category: 'symbols',
   // Gleich nach „Suche mit Beispieltext“, wie im Handbuch festgelegt.
   order: -10,

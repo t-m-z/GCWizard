@@ -8,6 +8,7 @@ const shadoksnumbersDefinition = ToolDefinition(
   id: 'shadoksnumbers',
   aliases: [ToolAlias('ShadoksNumbers_shadoksnumbers')],
   titleKey: 'tool.shadoksnumbers',
+  descriptionKey: 'shadoksnumbers.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.signs,

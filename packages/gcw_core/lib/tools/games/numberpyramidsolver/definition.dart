@@ -11,6 +11,7 @@ const numberPyramidDefinition = ToolDefinition(
   id: 'numberpyramidsolver',
   aliases: [ToolAlias('NumberPyramidSolver_numberpyramidsolver')],
   titleKey: 'tool.numberpyramidsolver',
+  descriptionKey: 'numberpyramidsolver.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

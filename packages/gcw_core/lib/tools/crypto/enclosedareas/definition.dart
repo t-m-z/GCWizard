@@ -8,6 +8,7 @@ const enclosedAreasDefinition = ToolDefinition(
   id: 'enclosedareas',
   aliases: [ToolAlias('EnclosedAreas_enclosedareas')],
   titleKey: 'tool.enclosedareas',
+  descriptionKey: 'enclosedareas.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'enclosedareas.input', TextFieldKind(multiline: true)),

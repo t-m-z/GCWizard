@@ -8,6 +8,7 @@ const wordSearchDefinition = ToolDefinition(
   id: 'word_search',
   aliases: [ToolAlias('WordSearch_word_search')],
   titleKey: 'tool.word_search',
+  descriptionKey: 'word_search.description',
   category: 'games',
   body: FormBody([
     FieldSpec('grid', 'word_search.grid', TextFieldKind(multiline: true)),

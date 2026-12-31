@@ -11,5 +11,6 @@
   "bloodalcoholcontent.age": "Age (years)",
   "bloodalcoholcontent.method": "Method",
   "bloodalcoholcontent.permille": "Per mille",
-  "bloodalcoholcontent.keywords": "permille alcohol bac widmark watson seidl"
+  "bloodalcoholcontent.keywords": "permille alcohol bac widmark watson seidl",
+  "bloodalcoholcontent.description": "Permille calculator; Calculates the maximum blood alcohol concentration for specific liquids and persons"
 }

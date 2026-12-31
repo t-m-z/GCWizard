@@ -1,5 +1,7 @@
 {
   "tool.whitespace_language": "Whitespace",
   "whitespace_language.letters": "Readable (S space, T tab, L line feed)",
-  "whitespace_language.keywords": "whitespace space tab linefeed"
+  "whitespace_language.keywords": "whitespace space tab linefeed",
+  "whitespace_language.description": "Esoteric Programming language with 3 characters (Space, Tab, Enter)",
+  "whitespace_language.example": "→ DFH"
 }

@@ -8,6 +8,8 @@ const jupiterDefinition = ToolDefinition(
   id: 'jupiter',
   aliases: [ToolAlias('Jupiter_jupiter')],
   titleKey: 'tool.jupiter',
+  descriptionKey: 'jupiter.description',
+  exampleKey: 'jupiter.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -12,6 +12,8 @@ const bundeswehrTalkingboardAuthDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.bundeswehr_talkingboard_auth',
+  descriptionKey: 'bundeswehr_talkingboard_auth.description',
+  exampleKey: 'bundeswehr_talkingboard_auth.example',
   category: 'crypto',
   body: FormBody([
     FieldSpec(

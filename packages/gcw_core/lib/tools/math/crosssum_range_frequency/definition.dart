@@ -8,6 +8,7 @@ const crossSumRangeFrequencyDefinition = ToolDefinition(
   id: 'crosssum_range_frequency',
   aliases: [ToolAlias('CrossSumRangeFrequency_crosssum_range_frequency')],
   titleKey: 'tool.crosssum_range_frequency',
+  descriptionKey: 'crosssum_range_frequency.description',
   category: 'math',
   groups: ['group.cross_sums'],
   body: FormBody([

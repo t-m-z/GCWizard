@@ -8,6 +8,7 @@ const gronsfeldDefinition = ToolDefinition(
   id: 'gronsfeld',
   aliases: [ToolAlias('Gronsfeld_gronsfeld')],
   titleKey: 'tool.gronsfeld',
+  descriptionKey: 'gronsfeld.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

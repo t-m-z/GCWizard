@@ -8,6 +8,7 @@ const textAnalysisDefinition = ToolDefinition(
   id: 'textanalysis',
   aliases: [ToolAlias('TextAnalysis_textanalysis')],
   titleKey: 'tool.textanalysis',
+  descriptionKey: 'textanalysis.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'textanalysis.input', TextFieldKind(multiline: true)),

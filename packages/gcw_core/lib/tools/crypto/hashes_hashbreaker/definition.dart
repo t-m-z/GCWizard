@@ -8,6 +8,7 @@ const hashesHashbreakerDefinition = ToolDefinition(
   id: 'hashes_hashbreaker',
   aliases: [ToolAlias('HashBreaker_hashes_hashbreaker')],
   titleKey: 'tool.hashes_hashbreaker',
+  descriptionKey: 'hashes_hashbreaker.description',
   category: 'crypto',
   runMode: RunMode.manual,
   timeLimit: Duration(minutes: 10),

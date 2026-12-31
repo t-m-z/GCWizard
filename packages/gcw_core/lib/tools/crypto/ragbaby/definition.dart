@@ -8,6 +8,8 @@ const ragbabyDefinition = ToolDefinition(
   id: 'ragbaby',
   aliases: [ToolAlias('Ragbaby_ragbaby')],
   titleKey: 'tool.ragbaby',
+  descriptionKey: 'ragbaby.description',
+  exampleKey: 'ragbaby.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

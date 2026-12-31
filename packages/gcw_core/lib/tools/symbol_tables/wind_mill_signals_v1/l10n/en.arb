@@ -1,4 +1,5 @@
 {
   "symboltables_wind_mill_signals_v1.title": "Wind Mill Signals V1",
-  "symboltables_wind_mill_signals_v1.keywords": "symbol windmillwings"
+  "symboltables_wind_mill_signals_v1.keywords": "symbol windmillwings",
+  "symboltables_wind_mill_signals_v1.description": "The wing position of wind mills translated into numbers."
 }

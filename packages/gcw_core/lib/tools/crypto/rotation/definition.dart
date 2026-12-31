@@ -16,6 +16,7 @@ const rotationDefinition = ToolDefinition(
     ToolAlias('Rot47_rotation_rot47', {'member': 'rot47'}),
   ],
   titleKey: 'tool.rotation',
+  descriptionKey: 'rotation.description',
   category: 'crypto',
   body: FamilyBody(
     [

@@ -20,5 +20,6 @@
   "textanalysis.count": "Count",
   "textanalysis.percent": "% of all",
   "textanalysis.percent_group": "% of type",
-  "textanalysis.keywords": "textanalysis lettercount wordcount specialcharacters controlcharacters whitespace"
+  "textanalysis.keywords": "textanalysis lettercount wordcount specialcharacters controlcharacters whitespace",
+  "textanalysis.description": "Counts words and all occurring characters as well as their frequencies"
 }

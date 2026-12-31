@@ -8,6 +8,8 @@ const midiCodingDefinition = ToolDefinition(
   id: 'midi_coding',
   aliases: [ToolAlias('MIDICoding_midi_coding')],
   titleKey: 'tool.midi_coding',
+  descriptionKey: 'midi_coding.description',
+  exampleKey: 'midi_coding.example',
   category: 'science',
   codec: true,
   body: FormBody([

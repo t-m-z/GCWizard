@@ -27,5 +27,6 @@
   "error_chef_bowl_empty": "The mixing bowl is empty.",
   "error_chef_too_large": "The bowl gets too full or the number too long.",
   "error_chef_no_amount": "This ingredient has no amount.",
-  "error_chef_depth": "The side dishes are nested too deeply."
+  "error_chef_depth": "The side dishes are nested too deeply.",
+  "chef.description": "Esoteric Programming language looking like a recipe"
 }

@@ -10,5 +10,6 @@
   "symboltablesexamples.clear": "Choose none",
   "symboltablesexamples.more": "Show {n} more",
   "symboltablesexamples.nothing": "No symbol for this text",
-  "symboltablesexamples.keywords": "symbol tables compare several example search identify"
+  "symboltablesexamples.keywords": "symbol tables compare several example search identify",
+  "symboltablesexamples.description": "Enter some example text into several chosen symbol tables at once. The resulting outputs may refer to your required symbol table."
 }

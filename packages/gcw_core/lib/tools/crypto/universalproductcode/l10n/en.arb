@@ -5,5 +5,7 @@
   "universalproductcode.code": "Whole UPC-A code with margins",
   "universalproductcode.bars": "As bars (1 = black)",
   "error_upc_invalid": "This is not a valid UPC code.",
-  "universalproductcode.keywords": "barcode products upca"
+  "universalproductcode.keywords": "barcode products upca",
+  "universalproductcode.description": "International barcode system which encodes numbers into blocks of 4",
+  "universalproductcode.example": "456 → 1132 1231 1114"
 }

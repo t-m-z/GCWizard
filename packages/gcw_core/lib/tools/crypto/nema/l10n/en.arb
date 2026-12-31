@@ -14,5 +14,6 @@
   "nema.read": "Read with spaces and digits",
   "error_nema_wheels": "The inner key needs four pairs like 16-A, each wheel only once. Possible are {drives} and {contacts}.",
   "error_nema_start": "The outer key needs exactly 10 letters from A to Z.",
-  "nema.keywords": "swiss switzerland rotors newmachine keystrokemachine zellweger"
+  "nema.keywords": "swiss switzerland rotors newmachine keystrokemachine zellweger",
+  "nema.description": "Swiss encryption machine"
 }

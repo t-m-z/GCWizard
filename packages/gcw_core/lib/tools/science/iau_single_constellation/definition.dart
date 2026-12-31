@@ -8,6 +8,7 @@ const iauSingleConstellationDefinition = ToolDefinition(
   id: 'iau_single_constellation',
   aliases: [ToolAlias('IAUSingleConstellation_iau_constellation')],
   titleKey: 'tool.iau_single_constellation',
+  descriptionKey: 'iau_single_constellation.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

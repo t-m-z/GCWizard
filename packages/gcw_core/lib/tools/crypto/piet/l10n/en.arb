@@ -6,5 +6,6 @@
   "piet.size": "Codels (codel size)",
   "piet.keywords": "piet mondrian image colors colours codel",
   "error_piet_size": "The image has too many codels. Enter a larger codel size.",
-  "error_piet_number": "A value is too large to calculate with."
+  "error_piet_number": "A value is too large to calculate with.",
+  "piet.description": "Esoteric programming language (Image)"
 }

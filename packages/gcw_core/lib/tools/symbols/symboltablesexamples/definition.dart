@@ -9,6 +9,7 @@ const symbolTablesExamplesDefinition = ToolDefinition(
   id: 'symboltablesexamples',
   aliases: [ToolAlias('SymbolTableExamplesSelect_symboltablesexamples')],
   titleKey: 'tool.symboltablesexamples',
+  descriptionKey: 'symboltablesexamples.description',
   category: 'symbols',
   // Steht in der Kategorie ganz oben, vor allen Tabellen.
   order: -20,

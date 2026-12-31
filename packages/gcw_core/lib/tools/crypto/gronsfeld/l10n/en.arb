@@ -7,5 +7,6 @@
   "gronsfeld.variant_autokey": "Autokey: append the text",
   "gronsfeld.first_value": "Value of the first letter (A)",
   "error_gronsfeld_key": "The key contains no digits.",
-  "gronsfeld.keywords": "gronsfeld vigenere rotation rotate shift"
+  "gronsfeld.keywords": "gronsfeld vigenere rotation rotate shift",
+  "gronsfeld.description": "Special case of Vigenère encryption with numbers as key"
 }

@@ -2,5 +2,6 @@
   "tool.irrationalnumbers_search": "Irrational numbers: search occurrences",
   "irrationalnumbers_search.keywords": "irrationalnumbers decimals digits",
   "irrationalnumbers_search.digits": "Digits (. for any digit)",
-  "irrationalnumbers_search.first": "Show matches from number"
+  "irrationalnumbers_search.first": "Show matches from number",
+  "irrationalnumbers_search.description": "Searches all occurences of number groups within the first 1 000 000 digits"
 }

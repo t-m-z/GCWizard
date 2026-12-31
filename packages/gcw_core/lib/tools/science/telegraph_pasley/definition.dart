@@ -8,6 +8,7 @@ const pasleyTelegraphDefinition = ToolDefinition(
   id: 'telegraph_pasley',
   aliases: [ToolAlias('PasleyTelegraph_telegraph_pasley')],
   titleKey: 'tool.telegraph_pasley',
+  descriptionKey: 'telegraph_pasley.description',
   category: 'science',
   codec: true,
   body: FormBody([

@@ -209,6 +209,7 @@ const numberSequenceRangeDefinition = ToolDefinition(
     }),
   ],
   titleKey: 'tool.numbersequence_range',
+  descriptionKey: 'numbersequence_range.description',
   category: 'numbers',
   body: FamilyBody(numberSequenceMembers, [
     FieldSpec(

@@ -8,6 +8,7 @@ const foxDefinition = ToolDefinition(
   id: 'fox',
   aliases: [ToolAlias('Fox_fox')],
   titleKey: 'tool.fox',
+  exampleKey: 'fox.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -15,6 +15,7 @@ import 'package:gcw_core/gcw_core.dart';
 
 import 'l10n.dart';
 import 'tokens.dart';
+import 'tool_list_texts.dart';
 
 /// Ein Eintrag im Zeilenmenü (z. B. „In neuem Tab öffnen“).
 final class ToolTileAction {
@@ -41,11 +42,20 @@ final class ToolResume {
 
 /// Alles, was eine Zeile über das Tool hinaus braucht und der Rahmen kennt.
 final class ToolTileInfo {
-  const ToolTileInfo({this.resume, this.actions = const []});
+  const ToolTileInfo({
+    this.resume,
+    this.actions = const [],
+    this.texts = const RowTexts(),
+  });
   final ToolResume? resume;
   final List<ToolTileAction> actions;
+  final RowTexts texts;
 
   static const none = ToolTileInfo();
+
+  /// Dieselbe Zeile ohne die Pille „Fortsetzen“.
+  ToolTileInfo get withoutResume =>
+      ToolTileInfo(actions: actions, texts: texts);
 }
 
 /// Liefert die Zusatzangaben je Tool (Tabs, Verlauf und Favoriten kennt nur
@@ -170,6 +180,8 @@ class ToolTile extends StatelessWidget {
     final main = MainCategory.of(tool);
     final category = main == null ? tool.category : tr(locale, main.titleKey);
     final resume = info.resume;
+    final texts = info.texts;
+    final description = texts.descriptionLines > 0 ? tool.descriptionKey : null;
     final via = hit?.foundVia;
     final Widget trailing;
     if (hasMenu && wide) {
@@ -208,31 +220,42 @@ class ToolTile extends StatelessWidget {
           _title(context),
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
-        subtitle: resume == null && via == null
-            ? Text(category)
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(category),
-                  if (via != null)
-                    Text(
-                      tr(locale, 'search_found_via').replaceAll('{word}', via),
-                      style: TextStyle(color: GcwTokens.of(context).accentText),
-                    ),
-                  if (resume != null)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: ActionChip(
-                        key: ValueKey(
-                          ['resume.${tool.id}', ?memberId].join('.'),
-                        ),
-                        avatar: const Icon(Icons.play_arrow, size: 18),
-                        label: Text(resume.label),
-                        onPressed: resume.onResume,
-                      ),
-                    ),
-                ],
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Ohne Beschreibung nennt die Zeile die Kategorie.
+            if (description == null)
+              Text(category)
+            else
+              Text(
+                tr(locale, description),
+                maxLines: texts.descriptionLines,
+                overflow: TextOverflow.ellipsis,
               ),
+            if (tool.exampleKey case final example? when texts.example)
+              Text(
+                tr(locale, example),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: monoStyle(context),
+              ),
+            if (via != null)
+              Text(
+                tr(locale, 'search_found_via').replaceAll('{word}', via),
+                style: TextStyle(color: GcwTokens.of(context).accentText),
+              ),
+            if (resume != null)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ActionChip(
+                  key: ValueKey(['resume.${tool.id}', ?memberId].join('.')),
+                  avatar: const Icon(Icons.play_arrow, size: 18),
+                  label: Text(resume.label),
+                  onPressed: resume.onResume,
+                ),
+              ),
+          ],
+        ),
         trailing: trailing,
         onTap: onTap,
         // Kompakt: Langdruck öffnet das Menü als Sheet. Ab 600 dp gibt es

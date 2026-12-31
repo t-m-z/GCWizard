@@ -1,4 +1,5 @@
 {
   "symboltables_resistor.title": "Resistor Color Code",
-  "symboltables_resistor.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold resistance resistor colorcodes"
+  "symboltables_resistor.keywords": "symbol colors colours red blue black grey yellow white magenta cyan violet purple pink green brown orange light dark silver gold resistance resistor colorcodes",
+  "symboltables_resistor.description": "Values of the one-digit bands"
 }

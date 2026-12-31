@@ -8,6 +8,7 @@ const coordsVariablecoordinateDefinition = ToolDefinition(
   id: 'coords_variablecoordinate',
   aliases: [ToolAlias('VariableCoordinateFormulas_coords_variablecoordinate')],
   titleKey: 'tool.coords_variablecoordinate',
+  descriptionKey: 'coords_variablecoordinate.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   timeLimit: Duration(minutes: 2),

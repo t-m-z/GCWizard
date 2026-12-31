@@ -8,5 +8,7 @@
   "heatindex.index_red": "Extreme Danger – heat stroke and sunstroke are likely.",
   "heatindex.low_temperature": "To get valid values the temperature should be above 27 °C or 80 °F.",
   "heatindex.low_humidity": "To get valid values the humidity should be above 40 %.",
-  "heatindex.keywords": "heat apparent temperature weather humidity"
+  "heatindex.keywords": "heat apparent temperature weather humidity",
+  "heatindex.description": "Apparent temperature from temperature and humidity",
+  "heatindex.example": "30°C (86°F) / 60% → 33°C (91°F)"
 }

@@ -6,5 +6,7 @@
   "urwigo_hashbreaker.answer": "Matching answer",
   "urwigo_hashbreaker.letters": "Letters",
   "urwigo_hashbreaker.digits": "Digits",
-  "urwigo_hashbreaker.keywords": "wherigo cartridge lua answer crack"
+  "urwigo_hashbreaker.keywords": "wherigo cartridge lua answer crack",
+  "urwigo_hashbreaker.description": "Fetch the Urwigo hash value from the LUA code of the Wherigo cartridge and the tool calculates a valid random text for the answer field.",
+  "urwigo_hashbreaker.example": "23180 → cvyz"
 }

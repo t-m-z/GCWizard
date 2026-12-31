@@ -21,5 +21,7 @@
   "error_midi_nothing": "Nothing found. Search for a number or a name such as C4, F♯3 or Piano.",
   "midi.show_notes": "Notes",
   "midi.show_instruments": "Instruments",
-  "midi.show_percussion": "Percussion"
+  "midi.show_percussion": "Percussion",
+  "midi.description": "Showing MIDI definitions regarding notes, instruments, percussions",
+  "midi.example": "63 → b\" | B5 | 987.7666 Hz"
 }

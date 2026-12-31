@@ -1,4 +1,6 @@
 {
   "tool.combinatorics_permutation": "Permutation",
-  "combinatorics_permutation.keywords": "arrangements order characters permute"
+  "combinatorics_permutation.keywords": "arrangements order characters permute",
+  "combinatorics_permutation.description": "All arrangements of characters",
+  "combinatorics_permutation.example": "ABC → ABC BAC CBA BCA ACB CAB"
 }

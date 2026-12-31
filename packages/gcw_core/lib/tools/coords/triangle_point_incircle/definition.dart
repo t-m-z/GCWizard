@@ -8,6 +8,7 @@ const trianglePointIncircleDefinition = ToolDefinition(
   id: 'triangle_point_incircle',
   aliases: [ToolAlias('EllipsoidTriangleIncircle_triangle_point_incircle')],
   titleKey: 'tool.triangle_point_incircle',
+  descriptionKey: 'triangle_point_incircle.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

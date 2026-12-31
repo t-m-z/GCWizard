@@ -1,4 +1,5 @@
 {
   "symboltables_hvd.title": "HVD",
-  "symboltables_hvd.keywords": "symbol hvd horizontallines verticallines diagonallines triangles rightangles similartoquadoo thicklines bold"
+  "symboltables_hvd.keywords": "symbol hvd horizontallines verticallines diagonallines triangles rightangles similartoquadoo thicklines bold",
+  "symboltables_hvd.description": "HVD stands for horizontal, vertical and diagonal"
 }

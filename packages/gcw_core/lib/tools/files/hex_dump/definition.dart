@@ -12,6 +12,8 @@ const hexDumpDefinition = ToolDefinition(
   id: 'hex_dump',
   aliases: [ToolAlias('hexviewer'), ToolAlias('HexViewer_hexviewer')],
   titleKey: 'tool.hex_dump',
+  descriptionKey: 'hex_dump.description',
+  exampleKey: 'hex_dump.example',
   category: 'files',
   // Kein Filter: Ein Hex-Dump zeigt jede Datei.
   body: FormBody([

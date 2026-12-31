@@ -2,5 +2,7 @@
   "tool.juno": "Juno",
   "juno.input": "Text",
   "juno.key": "OTP key (digits)",
-  "juno.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+  "juno.keywords": "gdr nva mfs stasi east germany security army onetimepad code table",
+  "juno.description": "Code of the former East German military (NVA) and intelligence service (StaSi)",
+  "juno.example": "ABCDEFG → 07172 73174 75909"
 }

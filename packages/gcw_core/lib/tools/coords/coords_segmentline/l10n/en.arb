@@ -7,5 +7,6 @@
   "coords_segmentline.length": "Segment length",
   "coords_segmentline.dividers": "Dividing points",
   "coords_segmentline.divider": "Dividing point",
-  "coords_segmentline.keywords": "divide line sections"
+  "coords_segmentline.keywords": "divide line sections",
+  "coords_segmentline.description": "Adds regularly spread points between two given points"
 }

@@ -8,6 +8,7 @@ const earwigoTextdeobfuscationDefinition = ToolDefinition(
   id: 'earwigo_textdeobfuscation',
   aliases: [ToolAlias('EarwigoTextDeobfuscation_earwigo_textdeobfuscation')],
   titleKey: 'tool.earwigo_textdeobfuscation',
+  descriptionKey: 'earwigo_textdeobfuscation.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.obfuscate,

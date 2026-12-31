@@ -3,5 +3,7 @@
   "primes_integerfactorization.number": "Number",
   "primes_integerfactorization.factors": "Prime factors",
   "primes_integerfactorization.product": "As a product",
-  "primes_integerfactorization.keywords": "integer factorization prime factors divisors"
+  "primes_integerfactorization.keywords": "integer factorization prime factors divisors",
+  "primes_integerfactorization.description": "Returns the prime factorization of a number",
+  "primes_integerfactorization.example": "42 = 2 × 3 × 7"
 }

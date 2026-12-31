@@ -8,6 +8,8 @@ const trifidDefinition = ToolDefinition(
   id: 'trifid',
   aliases: [ToolAlias('Trifid_trifid')],
   titleKey: 'tool.trifid',
+  descriptionKey: 'trifid.description',
+  exampleKey: 'trifid.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

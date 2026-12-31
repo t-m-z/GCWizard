@@ -13,6 +13,8 @@ const vigenereDefinition = ToolDefinition(
     ToolAlias('Autokey_autokey', {'variant': 'autokey'}),
   ],
   titleKey: 'tool.vigenere',
+  descriptionKey: 'vigenere.description',
+  exampleKey: 'vigenere.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

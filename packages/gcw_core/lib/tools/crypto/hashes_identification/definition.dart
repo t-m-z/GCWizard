@@ -8,6 +8,7 @@ const hashesIdentificationDefinition = ToolDefinition(
   id: 'hashes_identification',
   aliases: [ToolAlias('HashIdentification_hashes_identification')],
   titleKey: 'tool.hashes_identification',
+  descriptionKey: 'hashes_identification.description',
   category: 'crypto',
   groups: ['group.hashes'],
   body: FormBody([

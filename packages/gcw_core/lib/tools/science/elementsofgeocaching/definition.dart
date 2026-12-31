@@ -8,6 +8,7 @@ const elementsofgeocachingDefinition = ToolDefinition(
   id: 'elementsofgeocaching',
   aliases: [ToolAlias('ElementsOfGeocaching_elementsofgeocaching')],
   titleKey: 'tool.elementsofgeocaching',
+  descriptionKey: 'elementsofgeocaching.description',
   category: 'science',
   groups: ['group.periodic_table'],
   body: FormBody([

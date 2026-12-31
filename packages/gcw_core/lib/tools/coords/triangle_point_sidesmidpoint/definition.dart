@@ -8,6 +8,7 @@ const trianglePointSidesmidpointDefinition = ToolDefinition(
   id: 'triangle_point_sidesmidpoint',
   aliases: [ToolAlias('EllipsoidTriangleMedians_triangle_point_sidesmidpoint')],
   titleKey: 'tool.triangle_point_sidesmidpoint',
+  descriptionKey: 'triangle_point_sidesmidpoint.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

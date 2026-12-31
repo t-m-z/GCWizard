@@ -4,5 +4,7 @@
   "dna_nucleicacidsequence.type": "Type",
   "dna_nucleicacidsequence.type_dna": "DNA (ACGT)",
   "dna_nucleicacidsequence.type_mrna": "mRNA (ACGU)",
-  "dna_nucleicacidsequence.keywords": "nucleic acid sequence amino acid codon triplet genetic code acgt acgu"
+  "dna_nucleicacidsequence.keywords": "nucleic acid sequence amino acid codon triplet genetic code acgt acgu",
+  "dna_nucleicacidsequence.description": "Encodes text as DNA/mRNA sequences",
+  "dna_nucleicacidsequence.example": "AE → GCTGAG or GCUGAG"
 }

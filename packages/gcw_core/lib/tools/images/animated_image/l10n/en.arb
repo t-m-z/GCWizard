@@ -15,5 +15,6 @@
   "animated_image.frame": "No.",
   "animated_image.time": "ms",
   "animated_image.same": "Same as",
-  "animated_image.zip": "All different images"
+  "animated_image.zip": "All different images",
+  "animated_image.description": "Analyse animated images (gif, png, webp)"
 }

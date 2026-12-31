@@ -18,5 +18,7 @@
   "keyboard_layout.layout_neo": "NEO (German)",
   "keyboard_layout.layout_bone": "BONE (German)",
   "keyboard_layout.layout_colemak": "COLEMAK",
-  "keyboard_layout.layout_fra_bepo": "NF Z71-300 BÉPO (French)"
+  "keyboard_layout.layout_fra_bepo": "NF Z71-300 BÉPO (French)",
+  "keyboard_layout.description": "Converting from/to QWERTZ, QWERTY, DVORAK, AZERTY, ...",
+  "keyboard_layout.example": "QWERTY → Ü;:PY"
 }

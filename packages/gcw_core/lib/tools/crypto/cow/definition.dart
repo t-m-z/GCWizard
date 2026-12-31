@@ -8,6 +8,8 @@ const cowDefinition = ToolDefinition(
   id: 'cow',
   aliases: [ToolAlias('Cow_cow')],
   titleKey: 'tool.cow',
+  descriptionKey: 'cow.description',
+  exampleKey: 'cow.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

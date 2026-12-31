@@ -72,5 +72,6 @@
   "symboltables_notes_names_trebleclef_23_k": "D sharp",
   "symboltables_notes_names_trebleclef_24": "E",
   "symboltables_notes_names_trebleclef_24_b": "E flat",
-  "symboltables_notes_names_trebleclef_24_k": "E sharp"
+  "symboltables_notes_names_trebleclef_24_k": "E sharp",
+  "symboltables_notes_names_trebleclef.description": "Incl. flat and sharp signs"
 }

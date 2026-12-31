@@ -8,6 +8,7 @@ const gridDefinition = ToolDefinition(
   id: 'grid',
   aliases: [ToolAlias('Grid_grid')],
   titleKey: 'tool.grid',
+  descriptionKey: 'grid.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

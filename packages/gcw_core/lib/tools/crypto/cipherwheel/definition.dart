@@ -9,6 +9,8 @@ const cipherWheelDefinition = ToolDefinition(
   id: 'cipherwheel',
   aliases: [ToolAlias('CipherWheel_cipherwheel')],
   titleKey: 'tool.cipherwheel',
+  descriptionKey: 'cipherwheel.description',
+  exampleKey: 'cipherwheel.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

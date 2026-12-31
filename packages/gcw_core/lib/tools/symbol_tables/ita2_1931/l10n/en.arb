@@ -9,5 +9,6 @@
   "symboltables_ita2_1931_national_3": "National Symbol 3",
   "symboltables_ita2_1931_national_4": "National Symbol 4",
   "symboltables_ita2_1931_linefeed": "LINE FEED",
-  "symboltables_ita2_1931_bell": "BELL"
+  "symboltables_ita2_1931_bell": "BELL",
+  "symboltables_ita2_1931.description": "Teletype Code, derived from Baudot-Murray-Code"
 }

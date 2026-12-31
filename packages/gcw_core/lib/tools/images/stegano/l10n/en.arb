@@ -9,5 +9,6 @@
   "error_stegano_key": "The message cannot be decrypted with this key",
   "error_stegano_key_length": "The key may have at most 32 letters, fewer with umlauts",
   "error_stegano_message_length": "The message may have at most 5000 characters",
-  "error_stegano_capacity": "The image is too small: The message needs {needed} bytes, there is room for {room}"
+  "error_stegano_capacity": "The image is too small: The message needs {needed} bytes, there is room for {room}",
+  "stegano.description": "Encode / Decode data hidden inside image using LSB steganography technic"
 }

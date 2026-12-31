@@ -12,5 +12,6 @@
   "jab_code.content_partial": "Content, incomplete",
   "error_jab_code_length": "The text is too long for a JAB Code with these settings.",
   "error_jab_code_nothing": "No readable JAB Code found. A straight, sharp picture with true colors helps.",
-  "jab_code.keywords": "jab code color qr code matrix scan reader generator"
+  "jab_code.keywords": "jab code color qr code matrix scan reader generator",
+  "jab_code.description": "Recognize JAB code from image files · Create JAB codes"
 }

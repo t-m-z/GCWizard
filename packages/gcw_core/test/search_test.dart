@@ -108,6 +108,45 @@ void main() {
     );
   });
 
+  test('Beschreibung und Beispiel zählen zuletzt (ui:APP-71)', () {
+    const texts = {
+      'tool.a': 'Zebra',
+      'a.description': 'Punkte als Ei',
+      'a.example': 'ABC → NOP',
+      'tool.b': 'Yak',
+      'b.keywords': 'punkte',
+    };
+    final catalog = (
+      texts: texts,
+      index: {for (final e in texts.entries) e.key: indexText(e.value)},
+    );
+    final search = ToolSearch(
+      const [
+        ToolDefinition(
+          id: 'a',
+          titleKey: 'tool.a',
+          descriptionKey: 'a.description',
+          exampleKey: 'a.example',
+          category: 'crypto',
+          body: FormBody([]),
+        ),
+        ToolDefinition(
+          id: 'b',
+          titleKey: 'tool.b',
+          category: 'crypto',
+          body: FormBody([]),
+          keywords: ['b.keywords'],
+        ),
+      ],
+      current: catalog,
+      english: catalog,
+    );
+    expect(_ids(search.find('punkte')), ['b', 'a']);
+    expect(search.find('nop').single.foundVia, 'NOP');
+    // Wörter unter drei Zeichen zählen nicht.
+    expect(search.find('ei'), isEmpty);
+  });
+
   test('mehrere Wörter müssen alle passen; leere Eingabe findet nichts', () {
     final search = _of({
       'a': ('Morse', '- Punkte Striche'),

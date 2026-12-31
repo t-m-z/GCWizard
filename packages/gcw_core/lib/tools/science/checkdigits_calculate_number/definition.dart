@@ -52,6 +52,7 @@ const checkDigitsCalculateNumberDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.checkdigits_calculate_number',
+  descriptionKey: 'checkdigits_calculate_number.description',
   category: 'science',
   body: FamilyBody(checkDigitMembers, [
     FieldSpec(

@@ -2,5 +2,7 @@
   "tool.binary": "Binary numbers",
   "binary.input": "Numbers",
   "binary.length": "Length",
-  "binary.keywords": "binary dual base 2 bit decimal"
+  "binary.keywords": "binary dual base 2 bit decimal",
+  "binary.description": "Convert binary numbers into decimal numbers",
+  "binary.example": "101010 → 42"
 }

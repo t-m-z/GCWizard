@@ -8,6 +8,8 @@ const mexicanArmyCipherWheelDefinition = ToolDefinition(
   id: 'mexicanarmycipherwheel',
   aliases: [ToolAlias('MexicanArmyCipherWheel_mexicanarmycipherwheel')],
   titleKey: 'tool.mexicanarmycipherwheel',
+  descriptionKey: 'mexicanarmycipherwheel.description',
+  exampleKey: 'mexicanarmycipherwheel.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -8,6 +8,7 @@ const wetBulbTemperatureDefinition = ToolDefinition(
   id: 'wet_bulb_temperature',
   aliases: [ToolAlias('WetBulbTemperature_wet_bulb_temperature')],
   titleKey: 'tool.wet_bulb_temperature',
+  descriptionKey: 'wet_bulb_temperature.description',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

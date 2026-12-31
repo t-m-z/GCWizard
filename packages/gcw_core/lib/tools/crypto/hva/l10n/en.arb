@@ -5,5 +5,7 @@
   "hva.table": "Code table",
   "hva.table_1950": "1950–1970",
   "hva.table_1970": "1970–1990",
-  "hva.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+  "hva.keywords": "gdr nva mfs stasi east germany security army onetimepad code table",
+  "hva.description": "Code of the former East German Ministry of State Security (MfS/StaSi)",
+  "hva.example": "ABCDEFG → 04244 47505 18686"
 }

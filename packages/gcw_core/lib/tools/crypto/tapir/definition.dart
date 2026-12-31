@@ -8,6 +8,8 @@ const tapirDefinition = ToolDefinition(
   id: 'tapir',
   aliases: [ToolAlias('Tapir_tapir')],
   titleKey: 'tool.tapir',
+  descriptionKey: 'tapir.description',
+  exampleKey: 'tapir.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

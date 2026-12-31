@@ -6,5 +6,6 @@
   "coords_centerthreepoints.unit": "Unit of length",
   "coords_centerthreepoints.center": "Center point",
   "coords_centerthreepoints.distance": "Distance to the center",
-  "coords_centerthreepoints.keywords": "middle midpoint circumcircle equidistant"
+  "coords_centerthreepoints.keywords": "middle midpoint circumcircle equidistant",
+  "coords_centerthreepoints.description": "Calculates the center point between 3 points (all points have the same distance to result)"
 }

@@ -10,6 +10,7 @@ const elementsofgeocachingDataviewDefinition = ToolDefinition(
     ToolAlias('ElementsOfGeocachingDataView_elementsofgeocaching_dataview'),
   ],
   titleKey: 'tool.elementsofgeocaching_dataview',
+  descriptionKey: 'elementsofgeocaching_dataview.description',
   category: 'science',
   opensTools: ['elementsofgeocaching'],
   groups: ['group.periodic_table'],

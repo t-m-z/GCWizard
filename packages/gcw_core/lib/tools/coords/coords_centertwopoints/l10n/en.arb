@@ -5,5 +5,6 @@
   "coords_centertwopoints.unit": "Unit of length",
   "coords_centertwopoints.center": "Center point",
   "coords_centertwopoints.distance": "Distance to the center",
-  "coords_centertwopoints.keywords": "middle midpoint"
+  "coords_centertwopoints.keywords": "middle midpoint",
+  "coords_centertwopoints.description": "Calculates the center point between 2 points"
 }

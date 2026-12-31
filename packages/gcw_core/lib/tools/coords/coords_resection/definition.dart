@@ -8,6 +8,7 @@ const coordsResectionDefinition = ToolDefinition(
   id: 'coords_resection',
   aliases: [ToolAlias('Resection_coords_resection')],
   titleKey: 'tool.coords_resection',
+  descriptionKey: 'coords_resection.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

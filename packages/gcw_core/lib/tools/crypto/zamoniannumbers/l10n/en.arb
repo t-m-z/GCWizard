@@ -3,5 +3,6 @@
   "zamoniannumbers.numbers": "Decimal numbers",
   "zamoniannumbers.octal": "Octal digits (tap below)",
   "error_zamoniannumbers_digit": "{number} is not an octal number: there are only the digits 0 to 7.",
-  "zamoniannumbers.keywords": "zamonia zamonian walter moers bluebear octal base 8"
+  "zamoniannumbers.keywords": "zamonia zamonian walter moers bluebear octal base 8",
+  "zamoniannumbers.description": "Octal To Decimal · From the 'Zamonia' books by Walter Moers (e.g. 'The 13½ Lives of Captain Bluebear')"
 }

@@ -8,6 +8,7 @@ const trianglePointExcirclesDefinition = ToolDefinition(
   id: 'triangle_point_excircles',
   aliases: [ToolAlias('EllipsoidTriangleExcircles_triangle_point_excircles')],
   titleKey: 'tool.triangle_point_excircles',
+  descriptionKey: 'triangle_point_excircles.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

@@ -8,6 +8,8 @@ const wasdDefinition = ToolDefinition(
   id: 'wasd',
   aliases: [ToolAlias('WASD_wasd')],
   titleKey: 'tool.wasd',
+  descriptionKey: 'wasd.description',
+  exampleKey: 'wasd.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

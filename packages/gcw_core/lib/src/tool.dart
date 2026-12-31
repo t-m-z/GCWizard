@@ -149,6 +149,11 @@ final class ToolDefinition {
 
   /// Statischer Textschlüssel des Titels, nie `'tool.' + id` (L10N-002).
   final String titleKey;
+
+  /// Textschlüssel `<id>.description` und `<id>.example` für die Toollisten;
+  /// `null` = das Tool hat keinen solchen Text (TOOL-002, ui:APP-97).
+  final String? descriptionKey;
+  final String? exampleKey;
   final String category;
   final ToolBody body;
 
@@ -192,6 +197,8 @@ final class ToolDefinition {
     required this.id,
     this.aliases = const [],
     required this.titleKey,
+    this.descriptionKey,
+    this.exampleKey,
     required this.category,
     required this.body,
     this.codec = false,

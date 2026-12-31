@@ -8,6 +8,7 @@ const randomizerIntegerDefinition = ToolDefinition(
   id: 'randomizer_integer',
   aliases: [ToolAlias('RandomizerInteger_randomizer_integer')],
   titleKey: 'tool.randomizer_integer',
+  descriptionKey: 'randomizer_integer.description',
   category: 'misc',
   body: FormBody([
     FieldSpec(

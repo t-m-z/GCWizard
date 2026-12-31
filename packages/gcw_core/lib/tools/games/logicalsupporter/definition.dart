@@ -8,6 +8,7 @@ const logicalsupporterDefinition = ToolDefinition(
   id: 'logicalsupporter',
   aliases: [ToolAlias('LogicalSupporter_logicalsupporter')],
   titleKey: 'tool.logicalsupporter',
+  descriptionKey: 'logicalsupporter.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

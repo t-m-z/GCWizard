@@ -20,5 +20,6 @@
   "machine_identification_code.separator": "Separator",
   "machine_identification_code.unknown": "Unknown",
   "error_machine_identification_code_single": "Enter only one code, without spaces between the dots",
-  "machine_identification_code.serial_part": "Serial no."
+  "machine_identification_code.serial_part": "Serial no.",
+  "machine_identification_code.description": "Code printed on every page by XEROX-Printers"
 }

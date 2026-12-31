@@ -53,5 +53,6 @@
   "grid.path_alternated": "Back and forth",
   "grid.path_spiral": "Spiral inwards",
   "error_grid_mark": "“{mark}” is not a mark. Write color, column and row, for example “R3.4”.",
-  "grid.keywords": "grid boxes squaredpaper chessboard lottery lotto toto eurojackpot raster intersections"
+  "grid.keywords": "grid boxes squaredpaper chessboard lottery lotto toto eurojackpot raster intersections",
+  "grid.description": "Provides a configurable grid or boxes in a grid to be used for any task which requires a sheet of squared paper. Incl. Chess Board or Lottery Tickets"
 }

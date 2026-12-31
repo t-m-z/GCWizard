@@ -8,6 +8,7 @@ const rabbitDefinition = ToolDefinition(
   id: 'rabbit',
   aliases: [ToolAlias('Rabbit_rabbit')],
   titleKey: 'tool.rabbit',
+  descriptionKey: 'rabbit.description',
   category: 'crypto',
   body: FormBody([
     FieldSpec('input', 'rabbit.input', TextFieldKind(multiline: true)),

@@ -8,6 +8,7 @@ const hiddendataDefinition = ToolDefinition(
   id: 'hiddendata',
   aliases: [ToolAlias('HiddenData_hiddendata')],
   titleKey: 'tool.hiddendata',
+  descriptionKey: 'hiddendata.description',
   category: 'files',
   codec: true,
   codecLabels: CodecLabels.hide,

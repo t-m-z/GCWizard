@@ -8,6 +8,8 @@ const romanNumbersDefinition = ToolDefinition(
   id: 'romannumbers',
   aliases: [ToolAlias('RomanNumbers_romannumbers'), ToolAlias('roman')],
   titleKey: 'tool.romannumbers',
+  descriptionKey: 'romannumbers.description',
+  exampleKey: 'romannumbers.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.roman,

@@ -8,6 +8,7 @@ const mayanumbersDefinition = ToolDefinition(
   id: 'mayanumbers',
   aliases: [ToolAlias('MayaNumbers_mayanumbers')],
   titleKey: 'tool.mayanumbers',
+  descriptionKey: 'mayanumbers.description',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.signs,

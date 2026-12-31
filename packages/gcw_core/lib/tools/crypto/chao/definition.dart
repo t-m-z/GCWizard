@@ -8,6 +8,8 @@ const chaoDefinition = ToolDefinition(
   id: 'chao',
   aliases: [ToolAlias('Chao_chao')],
   titleKey: 'tool.chao',
+  descriptionKey: 'chao.description',
+  exampleKey: 'chao.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

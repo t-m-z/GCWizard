@@ -8,6 +8,7 @@ const larrabeeDefinition = ToolDefinition(
   id: 'larrabee',
   aliases: [ToolAlias('Larrabee_larrabee')],
   titleKey: 'tool.larrabee',
+  descriptionKey: 'larrabee.description',
   category: 'crypto',
   codec: true,
   body: FormBody([

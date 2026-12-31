@@ -11,5 +11,7 @@
   "midi_coding.sheet": "Music sheet",
   "error_midi_coding_sign": "There is no note for “{sign}”, only for the 128 ASCII characters.",
   "error_midi_coding_note": "“{note}” is not a note in the chosen notation.",
-  "midi_coding.keywords": "midi music notes ascii piano keys frequency"
+  "midi_coding.keywords": "midi music notes ascii piano keys frequency",
+  "midi_coding.description": "En/Decoding using MIDI notes",
+  "midi_coding.example": "ABC → F4 F♯4/G♭4 G4"
 }

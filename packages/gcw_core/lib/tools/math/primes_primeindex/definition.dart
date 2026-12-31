@@ -8,6 +8,8 @@ const primesPrimeIndexDefinition = ToolDefinition(
   id: 'primes_primeindex',
   aliases: [ToolAlias('PrimeIndex_primes_primeindex')],
   titleKey: 'tool.primes_primeindex',
+  descriptionKey: 'primes_primeindex.description',
+  exampleKey: 'primes_primeindex.example',
   category: 'math',
   groups: ['group.primes'],
   body: FormBody([

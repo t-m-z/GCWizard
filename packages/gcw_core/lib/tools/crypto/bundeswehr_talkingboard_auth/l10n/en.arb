@@ -26,5 +26,7 @@
   "error_bundeswehr_talkingboard_auth_code": "An authentication has three pairs of letters, for example “CJ ZG OI”.",
   "error_bundeswehr_talkingboard_auth_sign_letter": "Enter one letter that occurs in the call sign.",
   "error_bundeswehr_talkingboard_auth_no_row": "The authentication table has no row for this letter, only for A D E G H I L N O R S T U.",
-  "bundeswehr_talkingboard_auth.keywords": "bundeswehr germanarmedforces talkingboard authentification authentication obfuscation"
+  "bundeswehr_talkingboard_auth.keywords": "bundeswehr germanarmedforces talkingboard authentification authentication obfuscation",
+  "bundeswehr_talkingboard_auth.description": "Authentication with a Talking board",
+  "bundeswehr_talkingboard_auth.example": "W → LR PJ MP"
 }

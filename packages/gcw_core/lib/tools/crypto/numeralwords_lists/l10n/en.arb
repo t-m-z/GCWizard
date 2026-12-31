@@ -1,4 +1,5 @@
 {
   "tool.numeralwords_lists": "Numeral words: overview",
-  "numeralwords_lists.keywords": "numerals numbers list languages foreign"
+  "numeralwords_lists.keywords": "numerals numbers list languages foreign",
+  "numeralwords_lists.description": "Shows the most important numeral words of different languages"
 }

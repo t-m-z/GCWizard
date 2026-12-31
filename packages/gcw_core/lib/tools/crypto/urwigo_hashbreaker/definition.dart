@@ -8,6 +8,8 @@ const urwigoHashbreakerDefinition = ToolDefinition(
   id: 'urwigo_hashbreaker',
   aliases: [ToolAlias('UrwigoHashBreaker_urwigo_hashbreaker')],
   titleKey: 'tool.urwigo_hashbreaker',
+  descriptionKey: 'urwigo_hashbreaker.description',
+  exampleKey: 'urwigo_hashbreaker.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.hash,

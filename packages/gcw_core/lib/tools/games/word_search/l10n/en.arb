@@ -14,5 +14,6 @@
   "word_search.gaps_right": "To the right",
   "word_search.found": "Words found",
   "word_search.rest": "Remaining letters",
-  "word_search.keywords": "wordsearch puzzle hidden words letters"
+  "word_search.keywords": "wordsearch puzzle hidden words letters",
+  "word_search.description": "Word search in a letter grid"
 }

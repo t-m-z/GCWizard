@@ -10,6 +10,7 @@ const textAnalysisLetterFrequenciesDefinition = ToolDefinition(
     ToolAlias('TextAnalysisLetterFrequencies_textanalysis_letterfrequencies'),
   ],
   titleKey: 'tool.textanalysis_letterfrequencies',
+  descriptionKey: 'textanalysis_letterfrequencies.description',
   category: 'crypto',
   opensTools: ['substitution'],
   body: FormBody([

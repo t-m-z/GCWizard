@@ -1,5 +1,7 @@
 {
   "tool.primes_nearestprime": "Nearest prime number",
   "primes_nearestprime.number": "Number",
-  "primes_nearestprime.keywords": "nearest closest prime"
+  "primes_nearestprime.keywords": "nearest closest prime",
+  "primes_nearestprime.description": "Returns the nearest prime to any number",
+  "primes_nearestprime.example": "7 is nearest prime number to 8"
 }

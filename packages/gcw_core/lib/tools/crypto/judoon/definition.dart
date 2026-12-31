@@ -8,6 +8,8 @@ const judoonDefinition = ToolDefinition(
   id: 'judoon',
   aliases: [ToolAlias('Judoon_judoon')],
   titleKey: 'tool.judoon',
+  descriptionKey: 'judoon.description',
+  exampleKey: 'judoon.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

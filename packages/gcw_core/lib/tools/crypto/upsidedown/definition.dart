@@ -8,6 +8,8 @@ const upsideDownDefinition = ToolDefinition(
   id: 'upsidedown',
   aliases: [ToolAlias('UpsideDown_upsidedown')],
   titleKey: 'tool.upsidedown',
+  descriptionKey: 'upsidedown.description',
+  exampleKey: 'upsidedown.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

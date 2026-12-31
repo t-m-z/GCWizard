@@ -8,6 +8,7 @@ const gcwizardScriptDefinition = ToolDefinition(
   id: 'gcwizard_script',
   aliases: [ToolAlias('GCWizardScript_gcwizard_script')],
   titleKey: 'tool.gcwizard_script',
+  descriptionKey: 'gcwizard_script.description',
   category: 'misc',
   opensTools: [
     'coords_openmap',

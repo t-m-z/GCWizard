@@ -8,6 +8,8 @@ const midiDefinition = ToolDefinition(
   id: 'midi',
   aliases: [ToolAlias('MIDI_midi')],
   titleKey: 'tool.midi',
+  descriptionKey: 'midi.description',
+  exampleKey: 'midi.example',
   category: 'science',
   opensTools: ['waveform', 'hex_dump'],
   body: FormBody([

@@ -8,5 +8,7 @@
   "hex_dump.start": "From byte",
   "hex_dump.lines": "Lines",
   "hex_dump.width": "Bytes per line",
-  "hex_dump.keywords": "hex dump hexadecimal viewer file bytes binary datei"
+  "hex_dump.keywords": "hex dump hexadecimal viewer file bytes binary datei",
+  "hex_dump.description": "Shows file as hex code",
+  "hex_dump.example": "File → 50 4B 03 04"
 }

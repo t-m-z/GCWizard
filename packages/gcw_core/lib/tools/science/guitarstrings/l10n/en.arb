@@ -7,5 +7,6 @@
   "guitarstrings.english": "Notes (English)",
   "guitarstrings.keywords": "music guitar notes tones tablature string fret",
   "error_guitarstrings_letters": "The text contains none of the letters A to H.",
-  "error_guitarstrings_tabs": "Please enter a tablature with six lines or frets as string-fret, for example 6-3 5-2 (string 1 is the high E)."
+  "error_guitarstrings_tabs": "Please enter a tablature with six lines or frets as string-fret, for example 6-3 5-2 (string 1 is the high E).",
+  "guitarstrings.description": "Guitar tabs to note names"
 }

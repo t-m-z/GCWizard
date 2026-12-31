@@ -3,5 +3,7 @@
   "onetimepad.input": "Text",
   "onetimepad.key": "Key (as long as the text)",
   "onetimepad.first_value": "Value of the first letter (A)",
-  "onetimepad.keywords": "otp numbers vigenere"
+  "onetimepad.keywords": "otp numbers vigenere",
+  "onetimepad.description": "Adding keyword to input text",
+  "onetimepad.example": "ABC + ABC → BDF"
 }

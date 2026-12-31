@@ -9,5 +9,6 @@
   "wet_bulb_temperature.index_orange": "Risk – cool down and drink a bottle of water per hour.",
   "wet_bulb_temperature.index_red": "High risk – work is forbidden, cool down and drink a bottle of water per hour.",
   "wet_bulb_temperature.index_dark_red": "Very High risk – immediately stop working, cool down and drink a bottle of water per hour.",
-  "wet_bulb_temperature.keywords": "heat apparent temperature weather humidity"
+  "wet_bulb_temperature.keywords": "heat apparent temperature weather humidity",
+  "wet_bulb_temperature.description": "Calculates the temperature of a parcel of air cooled to saturation"
 }

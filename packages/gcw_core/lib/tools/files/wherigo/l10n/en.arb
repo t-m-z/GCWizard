@@ -18,7 +18,6 @@
   "wherigo.obfuscation": "Obfuscation",
   "wherigo.name": "Name",
   "wherigo.lua_name": "Name in the code",
-  "wherigo.description": "Description",
   "wherigo.start": "At the start location",
   "wherigo.start_point": "Start location",
   "wherigo.cartridge_type": "Type",
@@ -118,5 +117,6 @@
   "wherigo.file_gone": "The cartridge itself is no longer open. Choose it again to see pictures and sounds.",
   "wherigo.open_hex": "Open bytecode in hex view",
   "wherigo.unnamed": "Unnamed",
-  "wherigo.line": "Line {n}"
+  "wherigo.line": "Line {n}",
+  "wherigo.description": "Extracts several data from Wherigo Cartridges. Shows media file, message texts, zones and even possible dialog answers."
 }

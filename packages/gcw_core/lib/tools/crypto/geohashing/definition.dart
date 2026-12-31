@@ -8,6 +8,8 @@ const geohashingDefinition = ToolDefinition(
   id: 'geohashing',
   aliases: [ToolAlias('Geohashing_geohashing')],
   titleKey: 'tool.geohashing',
+  descriptionKey: 'geohashing.description',
+  exampleKey: 'geohashing.example',
   category: 'crypto',
   opensTools: ['coords_openmap'],
   body: FormBody([

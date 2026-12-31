@@ -120,5 +120,6 @@
   "coord.part.y_north": "Y (north)",
   "coord.part.y_east": "Y (east)",
   "coord.part.x_north": "X (north)",
-  "error_coordinate_checksum": "Coordinate not understood: check the digits, the checksum is wrong."
+  "error_coordinate_checksum": "Coordinate not understood: check the digits, the checksum is wrong.",
+  "coordinate_format.description": "Converts different coordinate formats into another (incl. Reverse Wherigo)"
 }

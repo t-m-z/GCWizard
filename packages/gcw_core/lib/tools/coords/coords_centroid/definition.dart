@@ -8,6 +8,7 @@ const coordsCentroidDefinition = ToolDefinition(
   id: 'coords_centroid',
   aliases: [ToolAlias('CentroidArithmeticMean_coords_centroid')],
   titleKey: 'tool.coords_centroid',
+  descriptionKey: 'coords_centroid.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   body: FormBody([

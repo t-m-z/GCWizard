@@ -1,4 +1,5 @@
 {
   "symboltables_gc_attributes_ids.title": "Geocache Attributes (IDs)",
-  "symboltables_gc_attributes_ids.keywords": "symbol geocaching geocache listing attributes"
+  "symboltables_gc_attributes_ids.keywords": "symbol geocaching geocache listing attributes",
+  "symboltables_gc_attributes_ids.description": "Every GC Attribute has an ID used in the GPX-Files"
 }

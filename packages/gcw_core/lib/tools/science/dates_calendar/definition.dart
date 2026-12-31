@@ -8,6 +8,8 @@ const datesCalendarDefinition = ToolDefinition(
   id: 'dates_calendar',
   aliases: [ToolAlias('Calendar_dates_calendar')],
   titleKey: 'tool.dates_calendar',
+  descriptionKey: 'dates_calendar.description',
+  exampleKey: 'dates_calendar.example',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

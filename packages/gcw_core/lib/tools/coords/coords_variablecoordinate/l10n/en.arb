@@ -13,5 +13,6 @@
   "coords_variablecoordinate.values": "Variables",
   "coords_variablecoordinate.keywords": "interpolate unknown formula bearing projection mystery",
   "error_coords_variablecoordinate_many": "Too many combinations, at most {max} are possible.",
-  "error_coords_variablecoordinate_none": "No coordinate recognised. Read, for example: “{text}”. Put formulas in [ ], then N and E stay as they are."
+  "error_coords_variablecoordinate_none": "No coordinate recognised. Read, for example: “{text}”. Put formulas in [ ], then N and E stay as they are.",
+  "coords_variablecoordinate.description": "Interpolates variables and calculates possible coordinates"
 }

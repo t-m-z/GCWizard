@@ -22,5 +22,7 @@
   "error_homophone_count": "Exactly 100 numbers are needed, there are {count}.",
   "error_homophone_duplicate": "The number {number} occurs more than once.",
   "error_homophone_table": "The table needs one character and its numbers per line, for example “A = 1 2 3”.",
-  "homophone.keywords": "homophone monoalphabetical letterfrequency letterfrequencies"
+  "homophone.keywords": "homophone monoalphabetical letterfrequency letterfrequencies",
+  "homophone.description": "Mono-alphabetical encryption method based on letter frequencies",
+  "homophone.example": "ABC → 07 09 12"
 }

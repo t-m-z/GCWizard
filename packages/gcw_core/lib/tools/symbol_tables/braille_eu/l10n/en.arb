@@ -1,4 +1,5 @@
 {
   "symboltables_braille_eu.title": "Braille (Euro/Computer)",
-  "symboltables_braille_eu.keywords": "symbol braille tactiles dots points blinded eyeless sightless eurobraille computerbraille iso88591 din32982 ansi"
+  "symboltables_braille_eu.keywords": "symbol braille tactiles dots points blinded eyeless sightless eurobraille computerbraille iso88591 din32982 ansi",
+  "symboltables_braille_eu.description": "Tactile signs for blind people - ISO 8859-1"
 }

@@ -7,5 +7,6 @@
   "member.rotation_rot18": "ROT-18 (letters and digits)",
   "rotation.rot18.keywords": "rot18",
   "member.rotation_rot47": "ROT-47 (ASCII characters)",
-  "rotation.rot47.keywords": "rot47"
+  "rotation.rot47.keywords": "rot47",
+  "rotation.description": "Shifts characters on an alphabet"
 }

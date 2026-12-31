@@ -27,5 +27,6 @@
   "common_color_dark_orange": "Dark Orange",
   "common_color_dark_green": "Dark Green",
   "common_color_dark_brown": "Dark Brown",
-  "common_color_dark_purple": "Dark Purple"
+  "common_color_dark_purple": "Dark Purple",
+  "symboltables_color_add.description": "Color identification system from Miguel Neiva for colorblind people"
 }

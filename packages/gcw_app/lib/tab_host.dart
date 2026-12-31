@@ -298,6 +298,14 @@ class _TabHostState extends State<TabHost> {
         onSelected: () => _services.favorites.toggle(id),
       ),
     ];
+    final texts = _data.toolListTexts.forRow(
+      _services.profile.profile,
+      compact: const {
+        AppLocations.start,
+        AppLocations.search,
+        AppLocations.notFound,
+      }.contains(_root),
+    );
     final openTabs = [
       for (final t in _tabs.tabs)
         if (t.entry.id == tool.id &&
@@ -313,6 +321,7 @@ class _TabHostState extends State<TabHost> {
           onResume: () => _tabs.selectId(tab.id),
         ),
         actions: actions,
+        texts: texts,
       );
     }
     final last = _data.lastOf(tool.id, member: member);
@@ -328,6 +337,7 @@ class _TabHostState extends State<TabHost> {
               ),
             ),
       actions: actions,
+      texts: texts,
     );
   }
 

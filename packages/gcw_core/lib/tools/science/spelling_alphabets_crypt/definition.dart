@@ -8,6 +8,7 @@ const spellingAlphabetsCryptDefinition = ToolDefinition(
   id: 'spelling_alphabets_crypt',
   aliases: [ToolAlias('SpellingAlphabetsCrypt_spelling_alphabets_crypt')],
   titleKey: 'tool.spelling_alphabets_crypt',
+  descriptionKey: 'spelling_alphabets_crypt.description',
   category: 'science',
   codec: true,
   body: FormBody([

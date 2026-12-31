@@ -8,6 +8,7 @@ const gameOfLifeDefinition = ToolDefinition(
   id: 'gameoflife',
   aliases: [ToolAlias('GameOfLife_gameoflife')],
   titleKey: 'tool.gameoflife',
+  descriptionKey: 'gameoflife.description',
   category: 'games',
   codec: true,
   codecLabels: CodecLabels.simulate,

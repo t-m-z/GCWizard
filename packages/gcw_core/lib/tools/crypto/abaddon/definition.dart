@@ -9,6 +9,8 @@ const abaddonDefinition = ToolDefinition(
   id: 'abaddon',
   aliases: [ToolAlias('Abaddon_abaddon')],
   titleKey: 'tool.abaddon',
+  descriptionKey: 'abaddon.description',
+  exampleKey: 'abaddon.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

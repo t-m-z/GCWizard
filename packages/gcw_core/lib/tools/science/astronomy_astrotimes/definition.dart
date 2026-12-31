@@ -8,6 +8,7 @@ const astronomyAstrotimesDefinition = ToolDefinition(
   id: 'astronomy_astrotimes',
   aliases: [ToolAlias('AstroTimes_astronomy_astrotimes')],
   titleKey: 'tool.astronomy_astrotimes',
+  descriptionKey: 'astronomy_astrotimes.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

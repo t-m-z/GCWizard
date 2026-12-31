@@ -8,6 +8,8 @@ const divisorDefinition = ToolDefinition(
   id: 'divisor',
   aliases: [ToolAlias('Divisor_divisor')],
   titleKey: 'tool.divisor',
+  descriptionKey: 'divisor.description',
+  exampleKey: 'divisor.example',
   category: 'math',
   body: FormBody([
     FieldSpec(

@@ -1,5 +1,7 @@
 {
   "tool.primes_nthprime": "n-th prime number",
   "primes_nthprime.position": "Position n",
-  "primes_nthprime.keywords": "nth prime position"
+  "primes_nthprime.keywords": "nth prime position",
+  "primes_nthprime.description": "Returns the n-th prime",
+  "primes_nthprime.example": "2ⁿᵈ prime number is 3"
 }

@@ -18,5 +18,6 @@
   "morse.code_steinheil": "Steinheil",
   "morse.text": "Text",
   "morse.ambiguous": "Codes with several meanings",
-  "morse.keywords": "dots dashes samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse telegraph"
+  "morse.keywords": "dots dashes samuelmorse alfredvail friedrichclemensgerke carlaugustvonsteinheil iturm16771 internationalmorsecode americanmorse telegraph",
+  "morse.example": "-- --- .-. ... ."
 }

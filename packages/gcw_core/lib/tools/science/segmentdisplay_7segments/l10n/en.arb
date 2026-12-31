@@ -1,4 +1,5 @@
 {
   "tool.segmentdisplay_7segments": "7 Segment Display",
-  "segmentdisplay_7segments.n12345678": "12345678"
+  "segmentdisplay_7segments.n12345678": "12345678",
+  "segmentdisplay_7segments.example": "2 → abdeg"
 }

@@ -8,6 +8,7 @@ const wordokusolverDefinition = ToolDefinition(
   id: 'wordokusolver',
   aliases: [ToolAlias('WordokuSolver_wordokusolver')],
   titleKey: 'tool.wordokusolver',
+  descriptionKey: 'wordokusolver.description',
   category: 'games',
   body: FormBody([
     FieldSpec('board', 'board.board', BoardFieldKind()),

@@ -8,6 +8,8 @@ const numeralWordsConverterDefinition = ToolDefinition(
   id: 'numeralwords_converter',
   aliases: [ToolAlias('NumeralWordsConverter_numeralwords_converter')],
   titleKey: 'tool.numeralwords_converter',
+  descriptionKey: 'numeralwords_converter.description',
+  exampleKey: 'numeralwords_converter.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.words,

@@ -3,5 +3,7 @@
   "morbit.input": "Text",
   "morbit.key": "Key (9 characters)",
   "error_morbit_zero": "Morbit only uses the digits 1 to 9.",
-  "morbit.keywords": "morse digits numbers"
+  "morbit.keywords": "morse digits numbers",
+  "morbit.description": "Morse-based cipher",
+  "morbit.example": "ABC → 28134 4"
 }

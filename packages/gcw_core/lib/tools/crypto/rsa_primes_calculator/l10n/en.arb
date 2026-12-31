@@ -2,5 +2,6 @@
   "tool.rsa_primes_calculator": "RSA: p and q from N",
   "rsa_primes_calculator.factors": "Prime factors (N is not p · q)",
   "rsa_primes_calculator.keywords": "factorize prime factors factorization",
-  "error_rsa_primes_too_small": "N must be at least 2."
+  "error_rsa_primes_too_small": "N must be at least 2.",
+  "rsa_primes_calculator.description": "Calculates prime numbers p and q from N"
 }

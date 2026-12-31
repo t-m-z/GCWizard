@@ -1,5 +1,6 @@
 {
   "tool.pokemon_code": "Pokémon Code",
   "pokemon_code.input": "Text",
-  "pokemon_code.keywords": "pokemon code pikachu syllables"
+  "pokemon_code.keywords": "pokemon code pikachu syllables",
+  "pokemon_code.example": "cache → flapiflakasa"
 }

@@ -1,5 +1,6 @@
 {
   "tool.spelling_alphabets_crypt": "Spelling alphabets: encrypt",
   "spelling_alphabets_crypt.input": "Text",
-  "spelling_alphabets_crypt.keywords": "phonetic alphabet alfa bravo charlie nato radio"
+  "spelling_alphabets_crypt.keywords": "phonetic alphabet alfa bravo charlie nato radio",
+  "spelling_alphabets_crypt.description": "Encrypt/decrypt using Spelling Alphabets"
 }

@@ -8,6 +8,8 @@ const crossSumDefinition = ToolDefinition(
   id: 'crosssum_crosssum',
   aliases: [ToolAlias('CrossSum_crosssum_crosssum')],
   titleKey: 'tool.crosssum_crosssum',
+  descriptionKey: 'crosssum_crosssum.description',
+  exampleKey: 'crosssum_crosssum.example',
   category: 'math',
   groups: ['group.cross_sums'],
   body: FormBody([

@@ -8,6 +8,7 @@ const weathersymbolsDefinition = ToolDefinition(
   id: 'weathersymbols',
   aliases: [ToolAlias('WeatherSymbols_weathersymbols')],
   titleKey: 'tool.weathersymbols',
+  descriptionKey: 'weathersymbols.description',
   category: 'science',
   groups: ['group.weather'],
   body: FormBody([

@@ -8,6 +8,7 @@ const randomizerCoinDefinition = ToolDefinition(
   id: 'randomizer_coin',
   aliases: [ToolAlias('RandomizerCoin_randomizer_coin')],
   titleKey: 'tool.randomizer_coin',
+  descriptionKey: 'randomizer_coin.description',
   category: 'misc',
   groups: ['group.randomizer'],
   body: FormBody([

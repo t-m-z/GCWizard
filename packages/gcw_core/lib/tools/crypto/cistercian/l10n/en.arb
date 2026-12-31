@@ -2,5 +2,7 @@
   "tool.cistercian": "Cistercian Numbers",
   "cistercian.numbers": "Numbers up to 9999",
   "error_cistercian_max": "{number} is too large: one sign goes up to {max}.",
-  "cistercian.keywords": "cistercian monks monastery ciphers numerals"
+  "cistercian.keywords": "cistercian monks monastery ciphers numerals",
+  "cistercian.description": "Numbering system of the Cistercian monastic order",
+  "cistercian.example": "11 202 1000 → ⊺ ⊧ ⌋"
 }

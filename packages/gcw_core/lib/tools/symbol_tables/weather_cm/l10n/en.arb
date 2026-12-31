@@ -1,4 +1,5 @@
 {
   "symboltables_weather_cm.title": "Weather CM",
-  "symboltables_weather_cm.keywords": "symbol weather cm clouds cloudformations"
+  "symboltables_weather_cm.keywords": "symbol weather cm clouds cloudformations",
+  "symboltables_weather_cm.description": "Clouds of type CM (Mid clouds)"
 }

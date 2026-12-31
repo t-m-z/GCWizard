@@ -2,5 +2,7 @@
   "tool.jupiter": "Jupiter",
   "jupiter.input": "Text",
   "jupiter.key": "OTP key (digits)",
-  "jupiter.keywords": "gdr nva mfs stasi east germany security army onetimepad code table"
+  "jupiter.keywords": "gdr nva mfs stasi east germany security army onetimepad code table",
+  "jupiter.description": "Code of the former East German military (NVA) and intelligence service (StaSi)",
+  "jupiter.example": "ABCDEFG → 07172 73174 75909"
 }

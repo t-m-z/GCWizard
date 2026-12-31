@@ -8,6 +8,7 @@ const astronomySunpositionDefinition = ToolDefinition(
   id: 'astronomy_sunposition',
   aliases: [ToolAlias('SunPosition_astronomy_sunposition')],
   titleKey: 'tool.astronomy_sunposition',
+  descriptionKey: 'astronomy_sunposition.description',
   category: 'science',
   groups: ['group.astronomy'],
   body: FormBody([

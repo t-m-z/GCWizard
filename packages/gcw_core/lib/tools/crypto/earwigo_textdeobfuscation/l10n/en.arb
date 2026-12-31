@@ -3,5 +3,6 @@
   "earwigo_textdeobfuscation.input": "Text (also from the Lua code)",
   "earwigo_textdeobfuscation.gsub": "Method gsub_wig",
   "earwigo_textdeobfuscation.wwb": "Method WWB_deobf",
-  "earwigo_textdeobfuscation.keywords": "wherigo cartridge lua decrypt obfuscated"
+  "earwigo_textdeobfuscation.keywords": "wherigo cartridge lua decrypt obfuscated",
+  "earwigo_textdeobfuscation.description": "Fetch the encrypted text from the LUA code of the Wherigo cartridge and the tool tries to decrypt it."
 }

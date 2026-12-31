@@ -6,5 +6,6 @@
   "tower_of_hanoi.move": "Move",
   "tower_of_hanoi.path": "Disc: tower",
   "tower_of_hanoi.towers": "Towers after",
-  "tower_of_hanoi.keywords": "puzzle patience game discs tower"
+  "tower_of_hanoi.keywords": "puzzle patience game discs tower",
+  "tower_of_hanoi.description": "Mathematical puzzle and patience game"
 }

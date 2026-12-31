@@ -8,6 +8,7 @@ const machineIdentificationCodeDefinition = ToolDefinition(
   id: 'machine_identification_code',
   aliases: [ToolAlias('MachineIdentificationCode_machine_identification_code')],
   titleKey: 'tool.machine_identification_code',
+  descriptionKey: 'machine_identification_code.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

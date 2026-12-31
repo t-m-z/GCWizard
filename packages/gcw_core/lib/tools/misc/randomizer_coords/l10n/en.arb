@@ -7,5 +7,6 @@
   "randomizer_coords.first": "North-west corner or center",
   "randomizer_coords.second": "South-east corner",
   "randomizer_coords.distance": "Radius",
-  "randomizer_coords.unit": "Unit of the radius"
+  "randomizer_coords.unit": "Unit of the radius",
+  "randomizer_coords.description": "Random generator for coordinate values"
 }

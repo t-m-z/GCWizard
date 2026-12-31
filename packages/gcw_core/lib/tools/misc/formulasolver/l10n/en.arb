@@ -53,5 +53,6 @@
   "formulasolver.value_quote": "Use as text",
   "formulasolver.value_quote_help": "Letters are variables or functions. For a word, for example in bww(A), put it in quotes.",
   "error_formulasolver_input": "This is not a formula group.",
-  "formulasolver.done": "Done"
+  "formulasolver.done": "Done",
+  "formulasolver.description": "Create formulas for stages and finals, add variables, solve them"
 }

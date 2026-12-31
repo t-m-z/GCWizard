@@ -10,6 +10,8 @@ const combinatoricsCombinationPermutationDefinition = ToolDefinition(
     ToolAlias('CombinationPermutation_combinatorics_combinationpermutation'),
   ],
   titleKey: 'tool.combinatorics_combinationpermutation',
+  descriptionKey: 'combinatorics_combinationpermutation.description',
+  exampleKey: 'combinatorics_combinationpermutation.example',
   category: 'math',
   groups: ['group.combinatorics'],
   body: FormBody([

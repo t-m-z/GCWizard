@@ -1,3 +1,4 @@
 {
-  "tool.rsa_n_calculator": "RSA: calculate N"
+  "tool.rsa_n_calculator": "RSA: calculate N",
+  "rsa_n_calculator.description": "Calculates modulus N from prime numbers p and q"
 }

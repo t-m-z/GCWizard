@@ -8,6 +8,7 @@ const scrabbleDefinition = ToolDefinition(
   id: 'scrabble',
   aliases: [ToolAlias('Scrabble_scrabble')],
   titleKey: 'tool.scrabble',
+  descriptionKey: 'scrabble.description',
   category: 'games',
   body: FormBody([
     FieldSpec(

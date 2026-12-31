@@ -4,5 +4,6 @@
   "coords_intersectfourpoints.a2": "End of the first line",
   "coords_intersectfourpoints.b1": "Start of the second line",
   "coords_intersectfourpoints.b2": "End of the second line",
-  "coords_intersectfourpoints.keywords": "lines cross"
+  "coords_intersectfourpoints.keywords": "lines cross",
+  "coords_intersectfourpoints.description": "Calculates the intersection point of 2 lines defined by 4 points"
 }

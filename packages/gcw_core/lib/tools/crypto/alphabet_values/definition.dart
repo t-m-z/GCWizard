@@ -12,6 +12,8 @@ const alphabetValuesDefinition = ToolDefinition(
     ToolAlias('AlphabetValues_alphabetvalues'),
   ],
   titleKey: 'tool.alphabet_values',
+  descriptionKey: 'alphabet_values.description',
+  exampleKey: 'alphabet_values.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.values,

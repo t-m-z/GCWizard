@@ -1,5 +1,6 @@
 {
   "tool.rabbit": "Rabbit Cipher",
   "rabbit.input": "Text",
-  "rabbit.keywords": "streamcipher secretrabbit"
+  "rabbit.keywords": "streamcipher secretrabbit",
+  "rabbit.description": "(Secret) Rabbit is a high-speed stream cipher"
 }

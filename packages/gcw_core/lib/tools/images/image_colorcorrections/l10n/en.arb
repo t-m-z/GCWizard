@@ -17,5 +17,6 @@
   "image_colorcorrections.green": "Green",
   "image_colorcorrections.blue": "Blue",
   "image_colorcorrections.edges": "Edge detection in %",
-  "image_colorcorrections.result": "Image"
+  "image_colorcorrections.result": "Image",
+  "image_colorcorrections.description": "Adjust color values of an image"
 }

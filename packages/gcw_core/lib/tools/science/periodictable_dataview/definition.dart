@@ -8,6 +8,7 @@ const periodictableDataviewDefinition = ToolDefinition(
   id: 'periodictable_dataview',
   aliases: [ToolAlias('PeriodicTableDataView_periodictable_dataview')],
   titleKey: 'tool.periodictable_dataview',
+  descriptionKey: 'periodictable_dataview.description',
   category: 'science',
   opensTools: ['periodictable'],
   groups: ['group.periodic_table'],

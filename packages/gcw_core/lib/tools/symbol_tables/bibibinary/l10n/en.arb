@@ -1,4 +1,5 @@
 {
   "symboltables_bibibinary.title": "BiBi-Binary",
-  "symboltables_bibibinary.keywords": "symbol"
+  "symboltables_bibibinary.keywords": "symbol",
+  "symboltables_bibibinary.description": "Hexadecimal numeral system first described in 1968 by Robert 'Boby' Lapointe"
 }

@@ -7,5 +7,6 @@
   "alcoholmass.mass": "Mass of alcohol",
   "alcoholmass.mass_unit": "Unit of mass",
   "error_alcoholmass_full": "That much alcohol does not fit into this volume.",
-  "alcoholmass.keywords": "alcohol ethanol beer wine percent grams"
+  "alcoholmass.keywords": "alcohol ethanol beer wine percent grams",
+  "alcoholmass.description": "Calculates the absolute mass of alcohol in liquids"
 }

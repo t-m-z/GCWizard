@@ -1,5 +1,7 @@
 {
   "tool.dna_aminoacids": "Amino acid symbols",
   "dna_aminoacids.input": "Text or symbols",
-  "dna_aminoacids.keywords": "dna three letter code ala glu met"
+  "dna_aminoacids.keywords": "dna three letter code ala glu met",
+  "dna_aminoacids.description": "Encodes text as symbols of amino acids (3 letters code)",
+  "dna_aminoacids.example": "AE → AlaGlu"
 }

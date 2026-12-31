@@ -2,5 +2,7 @@
   "tool.divisor": "Divisors of a number",
   "divisor.number": "Number",
   "divisor.divisors": "Divisors",
-  "divisor.keywords": "divisor divider factors"
+  "divisor.keywords": "divisor divider factors",
+  "divisor.description": "Calculates the divisors of a number",
+  "divisor.example": "24 → 1, 2, 3, 4, 6, 8, 12"
 }

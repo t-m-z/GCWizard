@@ -8,6 +8,7 @@ const ipAddressMinimumSubnetDefinition = ToolDefinition(
   id: 'ipaddress_minimumsubnet',
   aliases: [ToolAlias('IPAddressMinimumSubnet_ipaddress_minimumsubnet')],
   titleKey: 'tool.ipaddress_minimumsubnet',
+  descriptionKey: 'ipaddress_minimumsubnet.description',
   category: 'science',
   groups: ['group.ip_addresses'],
   body: FormBody([

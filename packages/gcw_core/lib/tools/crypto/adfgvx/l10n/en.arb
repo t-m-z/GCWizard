@@ -5,5 +5,7 @@
   "adfgvx.labels_adfgx": "ADFGX: 5x5 cells",
   "adfgvx.labels_adfgvx": "ADFGVX: 6x6 cells",
   "adfgvx.transposition": "Transposition key",
-  "adfgvx.keywords": "adfgx adfgvx polybius polybios transposition substitution nebel world war military"
+  "adfgvx.keywords": "adfgx adfgvx polybius polybios transposition substitution nebel world war military",
+  "adfgvx.description": "German Military Code from World War I.",
+  "adfgvx.example": "XXFXD FGAFF XAFX"
 }

@@ -4,5 +4,6 @@
   "railfence.key": "Key (number of rails)",
   "railfence.password": "Password (optional)",
   "railfence.offset": "Offset",
-  "railfence.keywords": "railfence redefence zigzag transposition"
+  "railfence.keywords": "railfence redefence zigzag transposition",
+  "railfence.description": "Cipher written diagonally on rails of an imaginary fence (transposition)"
 }

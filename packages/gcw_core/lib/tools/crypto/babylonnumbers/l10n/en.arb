@@ -1,4 +1,5 @@
 {
   "tool.babylonnumbers": "Babylonian Numbers",
-  "babylonnumbers.keywords": "babylon babylonian sumerian cuneiform sexagesimal base 60 numerals"
+  "babylonnumbers.keywords": "babylon babylonian sumerian cuneiform sexagesimal base 60 numerals",
+  "babylonnumbers.description": "Sexagesimal System (Numeral Base 60) of the Babylonian"
 }

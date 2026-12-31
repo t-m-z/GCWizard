@@ -8,6 +8,7 @@ const datesDayCalculatorDefinition = ToolDefinition(
   id: 'dates_daycalculator',
   aliases: [ToolAlias('DayCalculator_dates_daycalculator')],
   titleKey: 'tool.dates_daycalculator',
+  descriptionKey: 'dates_daycalculator.description',
   category: 'science',
   groups: ['group.dates'],
   body: FormBody([

@@ -10,5 +10,7 @@
   "braille.dots": "Dot numbers",
   "braille.only_letters": "Letters only",
   "braille.only_digits": "Digits only",
-  "braille.keywords": "braille fakoo dots points tactile blind eurobraille dot numbers"
+  "braille.keywords": "braille fakoo dots points tactile blind eurobraille dot numbers",
+  "braille.description": "Graphical encoding/decoding of Braille (Tactiles)",
+  "braille.example": "TEST → ⠞ ⠑ ⠎ ⠞"
 }

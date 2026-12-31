@@ -8,6 +8,7 @@ const foyBreguetTelegraphDefinition = ToolDefinition(
   id: 'telegraph_chappe_foybreguet',
   aliases: [ToolAlias('FoyBreguetTelegraph_telegraph_chappe_foybreguet')],
   titleKey: 'tool.telegraph_chappe_foybreguet',
+  descriptionKey: 'telegraph_chappe_foybreguet.description',
   category: 'science',
   codec: true,
   body: FormBody([

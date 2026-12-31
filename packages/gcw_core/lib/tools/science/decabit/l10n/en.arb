@@ -6,5 +6,7 @@
   "decabit.minus": "Sign for -",
   "error_decabit_signs": "The signs for + and - must be different and must not be empty.",
   "error_decabit_number": "Decabit has no {number}. Possible are 0 to {max}.",
-  "decabit.keywords": "ripplecontrol zellweger ascom power"
+  "decabit.keywords": "ripplecontrol zellweger ascom power",
+  "decabit.description": "Binary code for power industry",
+  "decabit.example": "ABC → ++-+++---- ++++--+--- +--++++---"
 }

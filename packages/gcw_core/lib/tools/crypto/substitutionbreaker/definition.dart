@@ -15,6 +15,8 @@ const substitutionBreakerDefinition = ToolDefinition(
     ToolAlias('subst_break'),
   ],
   titleKey: 'tool.substitutionbreaker',
+  descriptionKey: 'substitutionbreaker.description',
+  exampleKey: 'substitutionbreaker.example',
   category: 'crypto',
   opensTools: ['substitution'],
   runMode: RunMode.manual,

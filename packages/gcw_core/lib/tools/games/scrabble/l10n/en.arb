@@ -32,5 +32,6 @@
   "scrabble.version_pt": "Portuguese",
   "scrabble.version_fi": "Finnish",
   "scrabble.version_sv": "Swedish",
-  "scrabble.version_klingon": "Klingon"
+  "scrabble.version_klingon": "Klingon",
+  "scrabble.description": "Letters to Scrabble value or their frequency values"
 }

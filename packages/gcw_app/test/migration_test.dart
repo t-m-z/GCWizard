@@ -101,6 +101,8 @@ Map<String, Object> _old() => {
   'tabs_default_tab': 0,
   'tabs_last_viewed_tab': 2,
   'tool_count_sort': true,
+  'toollist_show_descriptions': true,
+  'toollist_show_examples': false,
 };
 
 String _decoder(String type, [Map<String, Object> options = const {}]) =>

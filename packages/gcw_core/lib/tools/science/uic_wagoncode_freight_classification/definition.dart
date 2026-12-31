@@ -12,6 +12,8 @@ const uicWagoncodeFreightClassificationDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.uic_wagoncode_freight_classification',
+  descriptionKey: 'uic_wagoncode_freight_classification.description',
+  exampleKey: 'uic_wagoncode_freight_classification.example',
   category: 'science',
   groups: ['group.uic'],
   body: FormBody([

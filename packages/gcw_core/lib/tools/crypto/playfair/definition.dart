@@ -8,6 +8,7 @@ const playfairDefinition = ToolDefinition(
   id: 'playfair',
   aliases: [ToolAlias('Playfair_playfair')],
   titleKey: 'tool.playfair',
+  exampleKey: 'playfair.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

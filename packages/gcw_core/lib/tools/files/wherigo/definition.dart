@@ -8,6 +8,7 @@ const wherigoDefinition = ToolDefinition(
   id: 'wherigo',
   aliases: [ToolAlias('WherigoAnalyze_wherigo')],
   titleKey: 'tool.wherigo',
+  descriptionKey: 'wherigo.description',
   category: 'files',
   // Eine große Cartridge braucht einige Sekunden.
   runMode: RunMode.manual,

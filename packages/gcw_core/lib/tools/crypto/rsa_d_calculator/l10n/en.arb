@@ -1,3 +1,4 @@
 {
-  "tool.rsa_d_calculator": "RSA: calculate d"
+  "tool.rsa_d_calculator": "RSA: calculate d",
+  "rsa_d_calculator.description": "Calculates Private Key d from Public Key e and prime numbers p and q"
 }

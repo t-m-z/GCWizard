@@ -2,5 +2,6 @@
   "tool.trithemius": "Trithemius Cipher",
   "trithemius.input": "Text",
   "trithemius.first_value": "Value of the first letter (A)",
-  "trithemius.keywords": "trithemius tabula recta vigenere rotation rotate shift"
+  "trithemius.keywords": "trithemius tabula recta vigenere rotation rotate shift",
+  "trithemius.description": "Special case of Vigenère encryption"
 }

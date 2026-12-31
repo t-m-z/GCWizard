@@ -7,5 +7,7 @@
   "asciivalues.base_16": "Hexadecimal",
   "asciivalues.digits": "Digits per number (0 = any)",
   "asciivalues.result": "Result",
-  "asciivalues.keywords": "ascii utf8 unicode charactercode"
+  "asciivalues.keywords": "ascii utf8 unicode charactercode",
+  "asciivalues.description": "ASCII and UTF-8/Unicode character codes",
+  "asciivalues.example": "6 → 54, A → 65, a → 97, ä → 228"
 }

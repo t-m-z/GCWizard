@@ -8,6 +8,8 @@ const mayaCalendarDefinition = ToolDefinition(
   id: 'mayacalendar',
   aliases: [ToolAlias('MayaCalendar_mayacalendar')],
   titleKey: 'tool.mayacalendar',
+  descriptionKey: 'mayacalendar.description',
+  exampleKey: 'mayacalendar.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.signs,

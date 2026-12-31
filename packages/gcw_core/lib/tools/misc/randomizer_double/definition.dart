@@ -8,6 +8,7 @@ const randomizerDoubleDefinition = ToolDefinition(
   id: 'randomizer_double',
   aliases: [ToolAlias('RandomizerDouble_randomizer_double')],
   titleKey: 'tool.randomizer_double',
+  descriptionKey: 'randomizer_double.description',
   category: 'misc',
   groups: ['group.randomizer'],
   body: FormBody([

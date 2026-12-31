@@ -8,6 +8,8 @@ const dtmfDefinition = ToolDefinition(
   id: 'dtmf',
   aliases: [ToolAlias('DTMF_dtmf')],
   titleKey: 'tool.dtmf',
+  descriptionKey: 'dtmf.description',
+  exampleKey: 'dtmf.example',
   category: 'science',
   codec: true,
   opensTools: ['waveform', 'hex_dump'],

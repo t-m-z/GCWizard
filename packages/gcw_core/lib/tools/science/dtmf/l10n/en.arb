@@ -3,5 +3,7 @@
   "dtmf.input": "Keys or frequencies",
   "dtmf.result": "Result",
   "dtmf.sound": "Tones",
-  "dtmf.keywords": "dual tone multi frequency telephone dialing"
+  "dtmf.keywords": "dual tone multi frequency telephone dialing",
+  "dtmf.description": "Dual-Tone Multi-Frequency",
+  "dtmf.example": "5 → [770, 1336]"
 }

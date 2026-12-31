@@ -2,5 +2,6 @@
   "tool.irrationalnumbers_decimalrange": "Irrational numbers: range",
   "irrationalnumbers_decimalrange.keywords": "irrationalnumbers decimals digits",
   "irrationalnumbers_decimalrange.start": "From decimal place",
-  "irrationalnumbers_decimalrange.length": "Count (negative: backwards)"
+  "irrationalnumbers_decimalrange.length": "Count (negative: backwards)",
+  "irrationalnumbers_decimalrange.description": "Returns m decimal digits from the n-th digit (max. 1 000 000 digits)"
 }

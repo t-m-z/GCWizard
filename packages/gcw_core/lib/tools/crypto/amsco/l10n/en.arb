@@ -7,5 +7,7 @@
   "amsco.key": "Key (consecutive digits from 1 to 9)",
   "amsco.grid": "Used grid",
   "error_amsco_key": "Each digit from 1 up exactly once, e.g. 52413.",
-  "amsco.keywords": "amsco transposition swap columns"
+  "amsco.keywords": "amsco transposition swap columns",
+  "amsco.description": "Column swap cipher",
+  "amsco.example": "Example → LAEMPEX"
 }

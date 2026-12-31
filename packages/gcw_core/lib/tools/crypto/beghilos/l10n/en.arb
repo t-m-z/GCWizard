@@ -6,5 +6,7 @@
   "beghilos.type.lower_g_to_six": "Gg ↔ 69",
   "beghilos.upside_down": "Display upside down",
   "beghilos.display": "Display",
-  "beghilos.keywords": "beghilos calculator mirrored turned upsidedown led display segments"
+  "beghilos.keywords": "beghilos calculator mirrored turned upsidedown led display segments",
+  "beghilos.description": "Seven-segment digits upside down",
+  "beghilos.example": "7718 → BILL"
 }

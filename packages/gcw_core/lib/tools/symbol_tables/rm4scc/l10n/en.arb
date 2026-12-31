@@ -2,5 +2,6 @@
   "symboltables_rm4scc.title": "RM4SCC",
   "symboltables_rm4scc.keywords": "symbol barcodes qrcodes lines strokes streaks stripes barcodes rm4scc cbc kix klantindex cleanmail postcodes delivery point royalmail4statecustomercode singapore netherlands switzerland austria denmark australia",
   "symboltables_rm4scc_start": "START",
-  "symboltables_rm4scc_stop": "STOP"
+  "symboltables_rm4scc_stop": "STOP",
+  "symboltables_rm4scc.description": "Royal Mail 4 State Customer Code"
 }

@@ -6,5 +6,7 @@
   "error_pollux_dash": "The key needs at least one dash.",
   "error_pollux_space": "The key needs at least one separator, for example X.",
   "error_pollux_digit": "For the digit {digit} the key needs at least {count} characters.",
-  "pollux.keywords": "morse digits numbers"
+  "pollux.keywords": "morse digits numbers",
+  "pollux.description": "Morse-based cipher",
+  "pollux.example": "AB → 83760 54"
 }

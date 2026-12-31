@@ -8,6 +8,8 @@ const vigenereBreakerDefinition = ToolDefinition(
   id: 'vigenerebreaker',
   aliases: [ToolAlias('VigenereBreaker_vigenerebreaker')],
   titleKey: 'tool.vigenerebreaker',
+  descriptionKey: 'vigenerebreaker.description',
+  exampleKey: 'vigenerebreaker.example',
   category: 'crypto',
   runMode: RunMode.manual,
   body: FormBody([

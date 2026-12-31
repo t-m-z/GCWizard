@@ -8,6 +8,7 @@ const randomizerPasswordDefinition = ToolDefinition(
   id: 'randomizer_password',
   aliases: [ToolAlias('RandomizerPassword_randomizer_password')],
   titleKey: 'tool.randomizer_password',
+  descriptionKey: 'randomizer_password.description',
   category: 'misc',
   groups: ['group.randomizer'],
   body: FormBody([

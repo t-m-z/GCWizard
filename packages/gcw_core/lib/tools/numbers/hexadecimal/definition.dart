@@ -8,6 +8,8 @@ const hexadecimalDefinition = ToolDefinition(
   id: 'hexadecimal',
   aliases: [ToolAlias('Hexadecimal_hexadecimal')],
   titleKey: 'tool.hexadecimal',
+  descriptionKey: 'hexadecimal.description',
+  exampleKey: 'hexadecimal.example',
   category: 'numbers',
   codec: true,
   codecLabels: CodecLabels.hex,

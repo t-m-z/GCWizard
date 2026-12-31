@@ -8,6 +8,8 @@ const tapCodeDefinition = ToolDefinition(
   id: 'tapcode',
   aliases: [ToolAlias('TapCode_tapcode')],
   titleKey: 'tool.tapcode',
+  descriptionKey: 'tapcode.description',
+  exampleKey: 'tapcode.example',
   category: 'crypto',
   codec: true,
   body: FormBody([

@@ -8,6 +8,8 @@ const deadfishDefinition = ToolDefinition(
   id: 'deadfish',
   aliases: [ToolAlias('Deadfish_deadfish')],
   titleKey: 'tool.deadfish',
+  descriptionKey: 'deadfish.description',
+  exampleKey: 'deadfish.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

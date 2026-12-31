@@ -8,6 +8,7 @@ const randomizerLetterDefinition = ToolDefinition(
   id: 'randomizer_letter',
   aliases: [ToolAlias('RandomizerLetter_randomizer_letter')],
   titleKey: 'tool.randomizer_letter',
+  descriptionKey: 'randomizer_letter.description',
   category: 'misc',
   body: FormBody([
     FieldSpec(

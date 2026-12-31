@@ -8,6 +8,8 @@ const karolRobotDefinition = ToolDefinition(
   id: 'karol_robot',
   aliases: [ToolAlias('KarolRobot_karol_robot')],
   titleKey: 'tool.karol_robot',
+  descriptionKey: 'karol_robot.description',
+  exampleKey: 'karol_robot.example',
   category: 'crypto',
   codec: true,
   codecLabels: CodecLabels.program,

@@ -12,6 +12,7 @@ const crossSumRangeIteratedFrequencyDefinition = ToolDefinition(
     ),
   ],
   titleKey: 'tool.crosssum_range_iterated_frequency',
+  descriptionKey: 'crosssum_range_iterated_frequency.description',
   category: 'math',
   groups: ['group.cross_sums'],
   body: FormBody([

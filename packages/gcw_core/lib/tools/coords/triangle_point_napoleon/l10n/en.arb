@@ -4,5 +4,6 @@
   "triangle_point_napoleon.inner": "Second Napoleon point (inner)",
   "triangle_point_napoleon.outer_deviation": "Mean deviation (outer)",
   "triangle_point_napoleon.inner_deviation": "Mean deviation (inner)",
-  "triangle_point_napoleon.keywords": "ellipsoid coordinates equilateral triangles"
+  "triangle_point_napoleon.keywords": "ellipsoid coordinates equilateral triangles",
+  "triangle_point_napoleon.description": "Calculates both Napoleon points of a triangle from coordinates: Intersection of the lines from centers of gravity of the equilateral triangles raised on the triangle's sides to the opposite point."
 }

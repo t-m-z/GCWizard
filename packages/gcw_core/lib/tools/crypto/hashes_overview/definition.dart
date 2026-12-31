@@ -8,6 +8,7 @@ const hashesOverviewDefinition = ToolDefinition(
   id: 'hashes_overview',
   aliases: [ToolAlias('HashOverview_hashes_overview')],
   titleKey: 'tool.hashes_overview',
+  descriptionKey: 'hashes_overview.description',
   category: 'crypto',
   groups: ['group.hashes'],
   body: FormBody([

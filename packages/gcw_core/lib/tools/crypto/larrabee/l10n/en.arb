@@ -2,5 +2,6 @@
   "tool.larrabee": "Larrabee Cipher",
   "larrabee.input": "Text",
   "larrabee.key": "Key",
-  "larrabee.keywords": "larrabee telegraph vigenere rotation shift digits"
+  "larrabee.keywords": "larrabee telegraph vigenere rotation shift digits",
+  "larrabee.description": "Special case of Vigenère encryption, numbers can also be encrypted"
 }

@@ -4,5 +4,7 @@
   "vanity_words_search.result": "Result",
   "vanity_words_search.words": "Words found",
   "vanity_words_search.ambiguous": "Ambiguous from here; a space after the right word helps",
-  "vanity_words_search.keywords": "vanity phone keypad mobile keys t9 numeral coordinates direction"
+  "vanity_words_search.keywords": "vanity phone keypad mobile keys t9 numeral coordinates direction",
+  "vanity_words_search.description": "Converts Vanity-Numbers in numeral words",
+  "vanity_words_search.example": "663 → ONE → 1"
 }

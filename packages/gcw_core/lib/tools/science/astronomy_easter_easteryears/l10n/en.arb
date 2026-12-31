@@ -5,5 +5,6 @@
   "astronomy_easter_easteryears.month_april": "April",
   "astronomy_easter_easteryears.day": "Day",
   "error_easter_day": "Easter Sunday is between March 22 and April 25.",
-  "astronomy_easter_easteryears.keywords": "easter sunday find year"
+  "astronomy_easter_easteryears.keywords": "easter sunday find year",
+  "astronomy_easter_easteryears.description": "All years with a specific Easter Sunday Date (between 1583 and 3042)"
 }

@@ -47,6 +47,7 @@ const hashesDefinition = ToolDefinition(
     ToolAlias('Whirlpool_512_hashes_whirlpool512', {'member': 'whirlpool512'}),
   ],
   titleKey: 'tool.hashes',
+  descriptionKey: 'hashes.description',
   category: 'crypto',
   body: FamilyBody(
     [
