@@ -483,6 +483,10 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   Einheiten-Umrechner tauscht ein Knopf zwei Felder wie in der alten App (`FieldSpec.swapWith`). One-Time-Pad und die
   Codetafeln der DDR sagen, wenn der Schlüssel kürzer als der Text ist (`TextOutput.noticeKey`). Der Hinweis gehört nicht
   zum kopierten Text; auf dem Server steht er als `notice`.
+- **Aufwendige reguläre Ausdrücke (Vorschlag von Claude):** Ausdrücke wie `(a+)+$` können die App einfrieren, denn
+  `RegExp` lässt sich nicht abbrechen. Das Tool probiert die Suche darum vorher mit einem eigenen, abbrechbaren Zähler
+  durch und lehnt sie ab 20 Millionen Schritten ab (`regex/logic/effort.dart`). Häufige Tippfehler im Ausdruck
+  erklärt es in der Sprache der App.
 - **Treffer im Text (Vorschlag von Claude):** Der reguläre Ausdruck und die Suche nach Zahlwörtern zeigen den Text noch
   einmal mit hervorgehobenen Treffern (`TextOutput.marked`). Treffer sind fett auf farbigem Grund, zwei Töne im Wechsel.
   Die alte App färbte Zahlwörter nach ihrem Wert; hier steht der Wert nur in der Tabelle darunter. Der Text lässt sich
