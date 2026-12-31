@@ -43,8 +43,11 @@ Die Release-Fassung läuft ohne Rechner und Entwicklungsumgebung. Bei angeschlos
 
 ```sh
 flutter build apk --release --flavor nightly
-flutter install --release --flavor nightly
+adb install -r build/app/outputs/flutter-apk/app-nightly-release.apk
 ```
+
+`adb` liegt im Android-SDK unter `platform-tools`. `-r` behält die Daten der App; `flutter install` löscht sie, weil es
+die alte Fassung vorher deinstalliert. Nach jedem `git pull` zuerst wieder das Setup-Skript starten (siehe „Einrichten“).
 
 Die Datei liegt danach unter `build/app/outputs/flutter-apk/app-nightly-release.apk`. GitHub baut sie bei jedem Merge
 nach `neubau-4.0` mit (Lauf „Neubau“, Artefakt `android-nightly`).
