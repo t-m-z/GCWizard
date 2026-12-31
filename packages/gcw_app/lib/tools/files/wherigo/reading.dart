@@ -111,9 +111,7 @@ final class CartridgeReading {
   }
 
   String coordinate(CartridgePoint point) {
-    final format =
-        coordinateFormatByKey(controller.coordinateFormat ?? '') ??
-        catalogs.defaultFormat!;
+    final format = controller.coordinateFormat ?? catalogs.defaultFormat!;
     return format.format(
       Coordinate(point.latitude, point.longitude),
       format.options(),

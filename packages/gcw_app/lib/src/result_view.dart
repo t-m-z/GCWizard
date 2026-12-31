@@ -61,7 +61,7 @@ class GcwResultView extends StatefulWidget {
   final FileSaver saveFile;
 
   /// Format für Koordinaten, bis der Nutzer hier ein anderes wählt (UI-219).
-  final String? coordinateFormat;
+  final CoordinateFormatInfo? coordinateFormat;
 
   /// Womit gerechnet wurde; Formate wie UTM brauchen es zum Schreiben.
   final Ellipsoid ellipsoid;
@@ -306,9 +306,7 @@ class _GcwResultViewState extends State<GcwResultView> {
   }) {
     final locale = widget.locale;
     final format =
-        _format ??
-        coordinateFormatByKey(widget.coordinateFormat ?? '') ??
-        catalogs.defaultFormat!;
+        _format ?? widget.coordinateFormat ?? catalogs.defaultFormat!;
     final options = format.options(
       _format == null ? null : _subtype,
       widget.ellipsoid,
@@ -342,7 +340,9 @@ class _GcwResultViewState extends State<GcwResultView> {
         subtype: options.subtype,
         keyPrefix: 'result',
         onChanged: (format, subtype) => setState(() {
-          _format = format;
+          // Ohne Untertyp gilt der aus den Einstellungen, wenn er dazu passt.
+          final preset = widget.coordinateFormat;
+          _format = format.key == preset?.key ? preset : format;
           _subtype = subtype;
         }),
       ),

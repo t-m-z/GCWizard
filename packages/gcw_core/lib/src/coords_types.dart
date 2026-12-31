@@ -102,6 +102,26 @@ final class CoordinateFormatInfo {
     this.parseMode = CoordinateParseMode.whole,
   });
 
+  /// Dasselbe Format, das ohne Angabe [subtype] nimmt, z. B. aus den
+  /// Einstellungen. Ein Untertyp, den es hier nicht gibt, ändert nichts.
+  CoordinateFormatInfo withDefaultSubtype(String? subtype) =>
+      subtypes.any((s) => s.key == subtype)
+      ? CoordinateFormatInfo(
+          key,
+          titleKey,
+          parse,
+          format,
+          parts: parts,
+          subtypes: subtypes,
+          defaultSubtype: subtype,
+          errorKey: errorKey,
+          anyEllipsoid: anyEllipsoid,
+          bareNumbers: bareNumbers,
+          area: area,
+          parseMode: parseMode,
+        )
+      : this;
+
   /// Optionen mit dem üblichen Untertyp, wenn [subtype] fehlt.
   CoordinateOptions options([
     String? subtype,

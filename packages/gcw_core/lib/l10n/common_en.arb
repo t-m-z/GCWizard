@@ -168,6 +168,7 @@
   "settings.start_page": "When the app starts",
   "settings.start_home": "Home page",
   "settings.start_last": "Last visited page",
+  "settings.length_unit": "Default length unit",
   "settings.tool_sort": "Order of tools and favorites",
   "settings.restore_tabs": "Restore tabs",
   "settings.restore_tabs_hint": "Off: The app always starts without open tabs",

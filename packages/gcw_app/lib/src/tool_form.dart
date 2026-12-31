@@ -24,10 +24,15 @@ final class ToolForm extends ChangeNotifier {
   ToolForm(
     this.definition, {
     Map<String, Object?> initial = const {},
-    String? defaultCoordinateFormat,
+    CoordinateFormatInfo? defaultCoordinateFormat,
+    String? defaultLengthUnit,
     String? defaultEllipsoid,
     AssetStore? files,
-  }) : files = files ?? AssetStore() {
+  }) : files = files ?? AssetStore(),
+       _defaultFormat = defaultCoordinateFormat ?? catalogs.defaultFormat! {
+    // Vorgaben für Ellipsoid und Längeneinheit gelten nur für leere Formulare.
+    // Ein Link oder ein gespeicherter Stand ohne sie meint WGS84 und Meter.
+    final blank = initial.keys.every((key) => key == memberKey);
     for (final field in definition.body.fields) {
       final start = initial[field.id] ?? field.defaultValue;
       switch (field.kind) {
@@ -63,18 +68,18 @@ final class ToolForm extends ChangeNotifier {
         case ChoiceFieldKind(:final options):
           // Ohne Start zeigt die UI sichtbar die erste Option als gewählt.
           _picked[field.id] = start ?? options.first.id;
-        case UnitFieldKind():
-          _picked[field.id] = start;
+        case UnitFieldKind(:final category):
+          // Wo Zentimeter vorgegeben sind, etwa bei der Körpergröße, bleiben
+          // sie.
+          final preset =
+              blank && category == 'length' && field.defaultValue == 'meter';
+          _picked[field.id] = preset ? defaultLengthUnit ?? start : start;
         case AlphabetFieldKind():
           _picked[field.id] = start ?? alphabets.first.key;
         case EllipsoidFieldKind():
-          // Die Vorgabe gilt nur für leere Formulare. Ein Link oder ein
-          // gespeicherter Stand ohne Ellipsoid ist mit WGS84 gerechnet.
           final value =
               initial[field.id] ??
-              (initial.keys.every((key) => key == memberKey)
-                  ? defaultEllipsoid
-                  : null) ??
+              (blank ? defaultEllipsoid : null) ??
               Ellipsoid.wgs84.name;
           _picked[field.id] = '$value';
           _showsEllipsoid = {
@@ -96,10 +101,7 @@ final class ToolForm extends ChangeNotifier {
       final keys = coordinateKeys(definition.body.fields, field);
       // D2.1: Ohne gespeicherten Wert gilt das Standardformat aus den
       // Einstellungen. Ein unbekanntes Format aus einem Link auch.
-      final format =
-          _format(initial[keys.format]) ??
-          _format(defaultCoordinateFormat) ??
-          catalogs.defaultFormat!;
+      final format = _format(initial[keys.format]) ?? _defaultFormat;
       final subtype = initial[keys.subtype];
       _formats[field.id] = (
         format: format,
@@ -190,6 +192,9 @@ final class ToolForm extends ChangeNotifier {
       parts.indexed.every(
         (e) => e.$2.numeric == (double.tryParse(values[e.$1]) != null),
       );
+
+  /// Format der Einstellungen samt Untertyp.
+  final CoordinateFormatInfo _defaultFormat;
 
   static CoordinateFormatInfo? _format(Object? key) =>
       key is String ? coordinateFormatByKey(key) : null;
@@ -319,7 +324,10 @@ final class ToolForm extends ChangeNotifier {
       _coordinateText(id).trim(),
       old.options,
     );
-    _writeCoordinate(id, format, format.options(subtype), current);
+    // Ohne Untertyp gilt der aus den Einstellungen, wenn er dazu passt.
+    final options = (format.key == _defaultFormat.key ? _defaultFormat : format)
+        .options(subtype);
+    _writeCoordinate(id, format, options, current);
   }
 
   /// Nur der Untertyp: Die Zahlen bleiben, sie gelten jetzt in diesem System.

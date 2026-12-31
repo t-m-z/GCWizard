@@ -19,14 +19,18 @@ String hexOf(int rgb) =>
     '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
 /// Das Format des Punkts, sonst [standard] aus den Einstellungen.
-CoordinateFormatInfo formatOf(DrawnPoint point, String? standard) =>
-    coordinateFormatByKey(point.format ?? '') ??
-    coordinateFormatByKey(standard ?? '') ??
-    catalogs.defaultFormat!;
+CoordinateFormatInfo formatOf(
+  DrawnPoint point,
+  CoordinateFormatInfo? standard,
+) => point.format == standard?.key
+    ? standard ?? catalogs.defaultFormat!
+    : coordinateFormatByKey(point.format ?? '') ??
+          standard ??
+          catalogs.defaultFormat!;
 
 String coordinateText(
   DrawnPoint point, [
-  String? standard,
+  CoordinateFormatInfo? standard,
   Ellipsoid ellipsoid = Ellipsoid.wgs84,
 ]) {
   final format = formatOf(point, standard);
@@ -262,7 +266,7 @@ Future<bool> editPoint(
   required String locale,
   required ClipboardService clipboard,
   required DrawnPoint point,
-  required String? format,
+  required CoordinateFormatInfo? format,
   required Ellipsoid ellipsoid,
   bool isNew = false,
 }) async =>
@@ -286,7 +290,7 @@ class _PointDialog extends StatefulWidget {
   final String locale;
   final ClipboardService clipboard;
   final DrawnPoint point;
-  final String? format;
+  final CoordinateFormatInfo? format;
   final Ellipsoid ellipsoid;
   final bool isNew;
 
@@ -315,6 +319,7 @@ class _PointDialogState extends State<_PointDialog> {
           format.options(null, widget.ellipsoid),
         ),
         'format': format.key,
+        'subtype': ?format.options().subtype,
         'has_circle': point.radius != null,
         'radius': ?point.radius,
         'same_color': point.circleColor == null,

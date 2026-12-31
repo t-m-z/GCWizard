@@ -16,6 +16,11 @@ import 'services.dart';
 import 'start_settings.dart';
 import 'tool_sort.dart';
 
+/// Einheiten für die Vorgabe der Längenfelder, Meter zuerst.
+List<UnitInfo> get lengthUnits => catalogs.unitCategories
+    .firstWhere((category) => category.key == 'length')
+    .units;
+
 class FrameData extends ChangeNotifier {
   FrameData(this._services) {
     ready = reload();
@@ -23,6 +28,8 @@ class FrameData extends ChangeNotifier {
 
   final AppServices _services;
   static const _coordinateKey = 'v1/settings/coord.default';
+  static const _subtypeKey = 'v1/settings/coord.default_subtype';
+  static const _lengthKey = 'v1/settings/length_unit';
   static const _ellipsoidKey = 'v1/settings/coord.ellipsoid';
 
   /// Fertig, sobald Verlauf und Einstellungen gelesen sind.
@@ -65,7 +72,12 @@ class FrameData extends ChangeNotifier {
   /// „Zuletzt gesucht“, neuester Begriff zuerst.
   List<String> searches = const [];
   late final _searches = RecentSearches(_services.storage);
-  String coordinateFormat = catalogs.defaultFormat!.key;
+
+  /// Vorgabe für Koordinaten, samt Untertyp (z. B. GK 4).
+  CoordinateFormatInfo coordinateFormat = catalogs.defaultFormat!;
+
+  /// Vorgabe für Längenfelder: Schlüssel aus der Einheiten-Kategorie `length`.
+  String lengthUnit = lengthUnits.first.key;
 
   /// Vorgabe für `ellipsoidField`.
   String ellipsoid = Ellipsoid.wgs84.name;
@@ -94,10 +106,10 @@ class FrameData extends ChangeNotifier {
           .then((v) => _update(() => start = v)),
       ToolSort.load(_services.storage).then((v) => _update(() => toolSort = v)),
       _searches.load().then((v) => _update(() => searches = v)),
-      _services.storage.readString(_coordinateKey).then((stored) {
-        // Nur bekannte Formate übernehmen; ein altes, entferntes bleibt Standard.
-        if (stored != null && coordinateFormatByKey(stored) != null) {
-          _update(() => coordinateFormat = stored);
+      _loadCoordinateFormat(),
+      _services.storage.readString(_lengthKey).then((stored) {
+        if (lengthUnits.any((unit) => unit.key == stored)) {
+          _update(() => lengthUnit = stored!);
         }
       }),
       _services.storage.readString(_ellipsoidKey).then((stored) {
@@ -160,9 +172,31 @@ class FrameData extends ChangeNotifier {
     });
   }
 
-  Future<void> setCoordinateFormat(String key) async {
-    _update(() => coordinateFormat = key);
-    await _services.storage.writeString(_coordinateKey, key);
+  /// Nur bekannte Formate; ein altes, entferntes bleibt beim Standard.
+  Future<void> _loadCoordinateFormat() async {
+    final key = await _services.storage.readString(_coordinateKey);
+    final subtype = await _services.storage.readString(_subtypeKey);
+    if (coordinateFormatByKey(key ?? '') case final format?) {
+      _update(() => coordinateFormat = format.withDefaultSubtype(subtype));
+    }
+  }
+
+  Future<void> setLengthUnit(String key) async {
+    _update(() => lengthUnit = key);
+    await _services.storage.writeString(_lengthKey, key);
+  }
+
+  Future<void> setCoordinateFormat(
+    CoordinateFormatInfo format, [
+    String? subtype,
+  ]) async {
+    _update(() => coordinateFormat = format.withDefaultSubtype(subtype));
+    await _services.storage.writeString(_coordinateKey, format.key);
+    if (subtype == null) {
+      await _services.storage.remove(_subtypeKey);
+    } else {
+      await _services.storage.writeString(_subtypeKey, subtype);
+    }
   }
 
   Future<void> setEllipsoid(String name) async {
