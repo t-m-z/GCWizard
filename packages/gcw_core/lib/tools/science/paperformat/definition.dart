@@ -8,6 +8,7 @@ const paperFormatDefinition = ToolDefinition(
   id: 'paperformat',
   aliases: [ToolAlias('PaperFormats_paperformat')],
   titleKey: 'tool.paperformat',
+  descriptionKey: 'paperformat.description',
   category: 'science',
   body: FormBody([
     FieldSpec(

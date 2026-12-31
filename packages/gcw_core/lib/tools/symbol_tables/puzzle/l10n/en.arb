@@ -1,4 +1,5 @@
 {
   "symboltables_puzzle.title": "Puzzle Code",
-  "symboltables_puzzle.keywords": "symbol puzzle jigsaw puzzlepieces"
+  "symboltables_puzzle.keywords": "symbol puzzle jigsaw puzzlepieces",
+  "symboltables_puzzle.description": "Puzzle pieces with different knobs and notches for letters, digits and characters"
 }

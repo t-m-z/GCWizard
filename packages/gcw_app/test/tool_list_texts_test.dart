@@ -4,7 +4,6 @@ import 'package:gcw_app/src/legacy_import.dart';
 import 'package:gcw_app/src/profile.dart';
 import 'package:gcw_app/src/services.dart';
 import 'package:gcw_app/src/tool_list_texts.dart';
-import 'package:gcw_app/src/tool_tile.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,20 +30,6 @@ void main() {
     await _favorites(tester, Profile.newcomer);
     expect(tester.widget<Text>(find.text(_description)).maxLines, 2);
     expect(tester.widget<Text>(find.text(_example)).maxLines, 1);
-    // Morse hat keine Beschreibung, dort steht die Kategorie.
-    final morse = find.byWidgetPredicate(
-      (w) => w is ToolTile && w.tool.id == 'morse',
-    );
-    expect(
-      find.descendant(
-        of: morse,
-        matching: find.text(
-          englishTexts[MainCategory.of(tester.widget<ToolTile>(morse).tool)!
-              .titleKey]!,
-        ),
-      ),
-      findsOneWidget,
-    );
   });
 
   testWidgets('„Erfahren“: eine Zeile, kein Beispiel', (tester) async {

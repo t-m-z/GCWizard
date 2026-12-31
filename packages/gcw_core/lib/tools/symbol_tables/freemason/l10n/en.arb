@@ -1,4 +1,5 @@
 {
   "symboltables_freemason.title": "Freemasons Code, Version 1",
-  "symboltables_freemason.keywords": "symbol freemasons pigpenciphers masonicciphers napoleonciphers tictactoeciphers fragmentsofgrids similartolabusecode"
+  "symboltables_freemason.keywords": "symbol freemasons pigpenciphers masonicciphers napoleonciphers tictactoeciphers fragmentsofgrids similartolabusecode",
+  "symboltables_freemason.description": "Pigpen cipher: letters as parts of grids; order: two grids, then two crosses"
 }

@@ -12,5 +12,6 @@
   "symboltables_zodiac_signs_sagittarius": "Archer/Centaur",
   "symboltables_zodiac_signs_capricornus": "Goat",
   "symboltables_zodiac_signs_aquarius": "Water-Bearer",
-  "symboltables_zodiac_signs_pisces": "Fish"
+  "symboltables_zodiac_signs_pisces": "Fish",
+  "symboltables_zodiac_signs.description": "Signs of the twelve zodiac signs with their names"
 }

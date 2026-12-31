@@ -8,6 +8,7 @@ const triangleAreaDefinition = ToolDefinition(
   id: 'triangle_area',
   aliases: [ToolAlias('EllipsoidTriangleArea_triangle_area')],
   titleKey: 'tool.triangle_area',
+  descriptionKey: 'triangle_area.description',
   category: 'coords',
   opensTools: ['coords_openmap'],
   groups: ['group.triangles'],

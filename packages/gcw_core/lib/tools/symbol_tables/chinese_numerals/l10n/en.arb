@@ -1,4 +1,5 @@
 {
   "symboltables_chinese_numerals.title": "Chinese Numerals",
-  "symboltables_chinese_numerals.keywords": "symbol chinese numbers numerals"
+  "symboltables_chinese_numerals.keywords": "symbol chinese numbers numerals",
+  "symboltables_chinese_numerals.description": "Chinese characters for the digits and for 10, 100, 1000 and 10000"
 }

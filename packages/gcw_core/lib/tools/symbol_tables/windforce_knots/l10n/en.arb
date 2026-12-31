@@ -1,4 +1,5 @@
 {
   "symboltables_windforce_knots.title": "Wind Speed (Knots)",
-  "symboltables_windforce_knots.keywords": "symbol beaufort scale windforce beaufortscale windspeed knots windspeed storm hurricanes tiltedstripes tiltedlines underlinedstripes underlinedlines backslashes blacktriangle circle"
+  "symboltables_windforce_knots.keywords": "symbol beaufort scale windforce beaufortscale windspeed knots windspeed storm hurricanes tiltedstripes tiltedlines underlinedstripes underlinedlines backslashes blacktriangle circle",
+  "symboltables_windforce_knots.description": "Wind symbols from weather maps, from 0 to 100 knots"
 }

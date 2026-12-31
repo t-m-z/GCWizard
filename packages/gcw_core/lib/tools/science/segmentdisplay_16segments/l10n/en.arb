@@ -1,5 +1,6 @@
 {
   "tool.segmentdisplay_16segments": "16 Segment Display",
   "segmentdisplay_16segments.kmn_up_tsr": "KMN UP TSR",
-  "segmentdisplay_16segments.example": "2 → a1a2bd1d1eg1g2"
+  "segmentdisplay_16segments.example": "2 → a1a2bd1d1eg1g2",
+  "segmentdisplay_16segments.description": "Converts between text and the lit segments of a 16-segment display"
 }

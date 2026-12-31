@@ -3,5 +3,6 @@
   "symboltables_siemens.keywords": "symbol siemens 5dots blackandwhitedots 5positions horizontaldots baudotmurray tty telex computer teleprinter teletypewriter",
   "symboltables_siemens_shift_to_letter_table": "LETTERS FOLLOW",
   "symboltables_siemens_shift_to_sign_table": "NUMERALS FOLLOW",
-  "symboltables_siemens_stop": "STOP"
+  "symboltables_siemens_stop": "STOP",
+  "symboltables_siemens.description": "Teletype code with five signs per character, shown as filled and empty dots"
 }

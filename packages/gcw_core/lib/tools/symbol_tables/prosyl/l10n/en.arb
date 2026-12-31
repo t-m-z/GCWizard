@@ -1,4 +1,5 @@
 {
   "symboltables_prosyl.title": "ProSyl",
-  "symboltables_prosyl.keywords": "symbol prosyl bold thicklines curves triangles hooks acuteangles superscript"
+  "symboltables_prosyl.keywords": "symbol prosyl bold thicklines curves triangles hooks acuteangles superscript",
+  "symboltables_prosyl.description": "Script of thick strokes, arcs and hooks for letters, digits and characters"
 }

@@ -8,6 +8,7 @@ const exifDefinition = ToolDefinition(
   id: 'exif',
   aliases: [ToolAlias('ExifReader_exif')],
   titleKey: 'tool.exif',
+  descriptionKey: 'exif.description',
   category: 'images',
   opensTools: [
     'coords_openmap',

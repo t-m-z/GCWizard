@@ -6,5 +6,6 @@
   "segmentdisplay_14segments.ghj_pk_nmi": "GHJ PK NMI",
   "segmentdisplay_14segments.hjk_g1g2_nml": "HJK G1G2 NML",
   "segmentdisplay_14segments.hjk_gm_qpn": "HJK GM QPN",
-  "segmentdisplay_14segments.example": "2 → abdeg1g2"
+  "segmentdisplay_14segments.example": "2 → abdeg1g2",
+  "segmentdisplay_14segments.description": "Converts between text and the lit segments of a 14-segment display"
 }

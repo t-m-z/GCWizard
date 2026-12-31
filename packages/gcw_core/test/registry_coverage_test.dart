@@ -108,6 +108,13 @@ void main() {
     }
   });
 
+  test('jedes Tool hat eine Beschreibung für die Listen (ui:APP-97)', () {
+    expect([
+      for (final tool in toolDefinitions)
+        if (tool.descriptionKey == null) tool.id,
+    ], isEmpty);
+  });
+
   test('jeder Textschlüssel aus Definitionen und Beiträgen hat einen Text', () {
     final keys = <String>{
       for (final tool in toolDefinitions) ...[

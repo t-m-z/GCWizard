@@ -5,5 +5,6 @@
   "symboltables_flags_rn_popham_telegraph": "Telegraph",
   "symboltables_flags_rn_popham_finish": "Finish",
   "symboltables_flags_rn_popham_substitute": "Substitute",
-  "symboltables_flags_rn_popham_numeral": "Number follows"
+  "symboltables_flags_rn_popham_numeral": "Number follows",
+  "symboltables_flags_rn_popham.description": "Historical signal flags of the British Royal Navy by Sir Home Popham"
 }

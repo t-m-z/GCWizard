@@ -42,5 +42,6 @@
   "member.hashes_hmac_tiger192": "Tiger (192 bits)",
   "hashes_hmac.tiger192.keywords": "tiger",
   "member.hashes_hmac_whirlpool512": "Whirlpool (512 bits)",
-  "hashes_hmac.whirlpool512.keywords": "whirlpool"
+  "hashes_hmac.whirlpool512.keywords": "whirlpool",
+  "hashes_hmac.description": "One-way encryption with an additional key, for 20 hash functions"
 }

@@ -22,6 +22,7 @@ const baseDefinition = ToolDefinition(
     ToolAlias('Base122_base_base122', {'member': 'base122'}),
   ],
   titleKey: 'tool.base',
+  descriptionKey: 'base.description',
   category: 'crypto',
   codec: true,
   opensTools: [

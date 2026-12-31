@@ -1,4 +1,5 @@
 {
   "symboltables_japanese_numerals.title": "Japanese Numerals",
-  "symboltables_japanese_numerals.keywords": "symbol numbers digits numerals japanese"
+  "symboltables_japanese_numerals.keywords": "symbol numbers digits numerals japanese",
+  "symboltables_japanese_numerals.description": "Japanese characters for the digits and for 10, 100, 1000 and 10000"
 }

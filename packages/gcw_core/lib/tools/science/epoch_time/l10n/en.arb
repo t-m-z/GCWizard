@@ -9,5 +9,6 @@
   "member.epoch_time_excel_time": "Excel Time",
   "epoch_time.excel_time.keywords": "microsoft lotus days 1900 serial",
   "error_epoch_time_unix": "Dates before 1970-01-01 00:00:00 UTC have no UNIX time here.",
-  "error_epoch_time_excel": "Excel has no dates before 1900-01-01 00:00:00."
+  "error_epoch_time_excel": "Excel has no dates before 1900-01-01 00:00:00.",
+  "epoch_time.description": "Converts between date and time stamp: seconds since 1970 (UNIX) or days since 1900 (Excel)"
 }

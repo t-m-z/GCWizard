@@ -8,6 +8,7 @@ const base64Definition = ToolDefinition(
   id: 'base64',
   aliases: [ToolAlias('base_base64'), ToolAlias('Base64_base_base64')],
   titleKey: 'tool.base64',
+  descriptionKey: 'base64.description',
   exampleKey: 'base64.example',
   category: 'crypto',
   codec: true,

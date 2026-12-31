@@ -5,5 +5,6 @@
   "atbash.alphabet.modern": "Modern, Latin",
   "atbash.alphabet.historic": "Historic, Hebrew",
   "atbash.keywords": "atbash atbasch hebrew reverse",
-  "atbash.example": "ABC → ZYX"
+  "atbash.example": "ABC → ZYX",
+  "atbash.description": "Reverses the alphabet: A becomes Z, B becomes Y; also for the Hebrew alphabet"
 }

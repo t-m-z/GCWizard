@@ -2,5 +2,6 @@
   "tool.triangle_area": "Area of a triangle",
   "triangle_area.unit": "Unit of area",
   "triangle_area.area": "Area",
-  "triangle_area.keywords": "ellipsoid coordinates surface"
+  "triangle_area.keywords": "ellipsoid coordinates surface",
+  "triangle_area.description": "Calculates the area of a triangle from the coordinates of its three corners"
 }

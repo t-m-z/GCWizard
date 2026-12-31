@@ -10,6 +10,7 @@ const resistorColorcodecalculatorDefinition = ToolDefinition(
     ToolAlias('ResistorColorCodeCalculator_resistor_colorcodecalculator'),
   ],
   titleKey: 'tool.resistor_colorcodecalculator',
+  descriptionKey: 'resistor_colorcodecalculator.description',
   category: 'science',
   groups: ['group.resistors'],
   body: FormBody([
