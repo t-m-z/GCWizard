@@ -55,7 +55,7 @@ final class ScriptResult {
 }
 
 /// So viele Anweisungen führt ein Lauf höchstens aus.
-const maxScriptSteps = 30000000;
+const maxScriptSteps = 3000000000;
 
 /// So viele Zeichen darf ein Skript höchstens ausgeben.
 const maxScriptOutput = 100000;
