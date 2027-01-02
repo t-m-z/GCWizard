@@ -893,7 +893,76 @@ Seit alle Tools übernommen sind, arbeitet Claude offene Punkte einzeln ab. Thom
 
 Claude fragt vorher bei neuen Paketen, bei Löschungen, bei Anfragen ins Internet und bei allem, was veröffentlicht wird.
 
-Offen sind noch:
+### Erledigt
+
+Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Request trägt sich hier ein.
+
+**Umstieg von der alten App**
+
+- Daten der alten App übernehmen ([PR 182])
+- Übersetzungen übernehmen, 17 Sprachen ([PR 183])
+- Eigene Alphabete, Zufallslisten und Formeln der variablen Koordinate speichern und übernehmen ([PR 184])
+- Anderes Ellipsoid für Koordinaten-Tools, danach auch für Karte, Sonne, Mond und Geohashing ([PR 185], [PR 193])
+- Buchstabenwerte mit der alten App abgleichen ([PR 186]; alte App: [PR 187])
+- Vier Beispiel-Tools des Prototyps entfernen ([PR 188])
+- Startseite und „Häufig genutzte oben“ übernehmen, Sortierung als Einstellung ([PR 213])
+- Untertyp des Koordinatenformats und Standard-Längeneinheit als Einstellungen, samt Übernahme ([PR 214])
+- Eigenständige App mit Symbol, Namen und Release-APK ([PR 216])
+
+**Daten und Einstellungen**
+
+- Sicherung, Wiederherstellung und „Alle Daten löschen“ ([PR 189])
+- Favoriten, Nutzung und Verlauf je Mitglied einer Familie ([PR 190])
+- Rückfrage vor dem Löschen, Design wählbar ([PR 191])
+- Einstellungen für Startseite, Tabs und Verlauf ([PR 192])
+
+**Koordinaten und Karte**
+
+- Ergebniskarte in der eigenen Karte öffnen ([PR 194])
+- Koordinaten im Multi-Decoder im gewählten Format und Ellipsoid ([PR 195])
+- Knopf „Mein Standort“ an Koordinatenfeldern ([PR 200])
+- Neues Tool „Kurze Plus Codes“ ([PR 223])
+- Längen auf der Karte in der eingestellten Einheit ([PR 224])
+- Karte auch ohne Schnittpunkt der Kreise ([PR 226])
+- Kompassrose für Peilungen ([PR 227])
+
+**Töne, Bilder und Dateien**
+
+- Codes in Binärbildern und in Tuppers Formel lesen ([PR 197])
+- Töne abspielen, danach auch DTMF und MIDI ([PR 198], [PR 199])
+- Dateien aus dem Ergebnis in anderen Tools öffnen ([PR 203])
+- Vorschau gewählter Bilder ([PR 204])
+- Bilder und Zeichnungen im Vollbild mit Zoom ([PR 205])
+- Dateityp bei Base-Kodierungen erkennen ([PR 211])
+
+**Eingabe und Ergebnis**
+
+- Tasten für Zeichencodes, danach auch für Beghilos ([PR 201], [PR 230])
+- Unpassende Felder ausblenden ([PR 202])
+- Passende Namen statt „Verschlüsseln“ und „Entschlüsseln“ ([PR 207])
+- Tauschknopf und Hinweis bei zu kurzem Schlüssel ([PR 208])
+- Treffer im Text hervorheben ([PR 212])
+- Reguläre Ausdrücke frieren die App nicht mehr ein ([PR 215])
+- Zwei Wörter im Navajo-Wörterbuch berichtigen ([PR 228]; alte App: [PR 229])
+
+**Verknüpfungen zwischen Tools**
+
+- Gade-Werte im Formelrechner öffnen ([PR 196])
+- Farblisten und „Farben umrechnen“ verbinden ([PR 206])
+- Ergebnisse, Listen und Symboltabellen mit passenden Tools verbinden ([PR 209], [PR 210])
+
+**Toollisten und Texte**
+
+- Sortierung „Häufig“ ([PR 211])
+- Beschreibungen und Beispiele in den Toollisten ([PR 217])
+- Fehlende Beschreibungen von Tools und Symboltabellen als Entwurf ([PR 218])
+- Info zum Tool und Beschreibungen der Gruppen ([PR 219])
+- Info-Panel neben den Listen ([PR 220])
+- Mehrere Spalten und A–Z-Leiste ([PR 221])
+- Beschreibungen für Mitglieder der Familien ([PR 222])
+- Lücken, Widersprüche und PR-Nummern in dieser Datei ([PR 225])
+
+### Offen
 
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
@@ -1054,14 +1123,21 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 178]: https://github.com/t-m-z/gcwizard/pull/178
 [PR 180]: https://github.com/t-m-z/gcwizard/pull/180
 [PR 181]: https://github.com/t-m-z/gcwizard/pull/181
+[PR 182]: https://github.com/t-m-z/gcwizard/pull/182
 [PR 183]: https://github.com/t-m-z/gcwizard/pull/183
 [PR 184]: https://github.com/t-m-z/gcwizard/pull/184
 [PR 185]: https://github.com/t-m-z/gcwizard/pull/185
 [PR 186]: https://github.com/t-m-z/gcwizard/pull/186
 [PR 187]: https://github.com/t-m-z/gcwizard/pull/187
 [PR 188]: https://github.com/t-m-z/gcwizard/pull/188
+[PR 189]: https://github.com/t-m-z/gcwizard/pull/189
+[PR 190]: https://github.com/t-m-z/gcwizard/pull/190
+[PR 191]: https://github.com/t-m-z/gcwizard/pull/191
 [PR 192]: https://github.com/t-m-z/gcwizard/pull/192
+[PR 193]: https://github.com/t-m-z/gcwizard/pull/193
+[PR 194]: https://github.com/t-m-z/gcwizard/pull/194
 [PR 195]: https://github.com/t-m-z/gcwizard/pull/195
+[PR 196]: https://github.com/t-m-z/gcwizard/pull/196
 [PR 197]: https://github.com/t-m-z/gcwizard/pull/197
 [PR 198]: https://github.com/t-m-z/gcwizard/pull/198
 [PR 199]: https://github.com/t-m-z/gcwizard/pull/199
@@ -1069,20 +1145,28 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 201]: https://github.com/t-m-z/gcwizard/pull/201
 [PR 202]: https://github.com/t-m-z/gcwizard/pull/202
 [PR 203]: https://github.com/t-m-z/gcwizard/pull/203
+[PR 204]: https://github.com/t-m-z/gcwizard/pull/204
+[PR 205]: https://github.com/t-m-z/gcwizard/pull/205
+[PR 206]: https://github.com/t-m-z/gcwizard/pull/206
 [PR 207]: https://github.com/t-m-z/gcwizard/pull/207
 [PR 208]: https://github.com/t-m-z/gcwizard/pull/208
 [PR 209]: https://github.com/t-m-z/gcwizard/pull/209
 [PR 210]: https://github.com/t-m-z/gcwizard/pull/210
 [PR 211]: https://github.com/t-m-z/gcwizard/pull/211
 [PR 212]: https://github.com/t-m-z/gcwizard/pull/212
+[PR 213]: https://github.com/t-m-z/gcwizard/pull/213
 [PR 214]: https://github.com/t-m-z/gcwizard/pull/214
 [PR 215]: https://github.com/t-m-z/gcwizard/pull/215
 [PR 216]: https://github.com/t-m-z/gcwizard/pull/216
 [PR 217]: https://github.com/t-m-z/gcwizard/pull/217
+[PR 218]: https://github.com/t-m-z/gcwizard/pull/218
 [PR 219]: https://github.com/t-m-z/gcwizard/pull/219
 [PR 220]: https://github.com/t-m-z/gcwizard/pull/220
+[PR 221]: https://github.com/t-m-z/gcwizard/pull/221
 [PR 222]: https://github.com/t-m-z/gcwizard/pull/222
 [PR 223]: https://github.com/t-m-z/gcwizard/pull/223
+[PR 224]: https://github.com/t-m-z/gcwizard/pull/224
+[PR 225]: https://github.com/t-m-z/gcwizard/pull/225
 [PR 226]: https://github.com/t-m-z/gcwizard/pull/226
 [PR 227]: https://github.com/t-m-z/gcwizard/pull/227
 [PR 228]: https://github.com/t-m-z/gcwizard/pull/228
