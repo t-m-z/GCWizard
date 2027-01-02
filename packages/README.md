@@ -573,6 +573,8 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
 - **Tasten unter dem Eingabefeld (Vorschlag von Claude):** Morse, TomTom, Slash & Pipe, Abaddon, Decabit, DTMF und WASD
   zeigen beim Entschlüsseln Tasten für ihre Zeichen (UI-406). Welche es sind, liefert das Tool als Daten (`HasKeyPad`).
   DTMF hat acht Tasten für die Frequenzen statt zweier Auswahllisten. ([PR 201])
+- **Beghilos per Tippen (Vorschlag von Claude):** Unter dem Feld stehen die Ziffern in der Anordnung eines Taschenrechners. In
+  der anderen Richtung sind es nur die Buchstaben, für die es eine Ziffer gibt. Die alte App hat hier keine Tasten. ([PR 230])
 - **Eigener Standort an Koordinatenfeldern (Vorschlag von Claude):** Der Knopf übernimmt eine Messung sofort, wenn sie auf
   20 m genau ist, sonst nach zehn Sekunden die beste. Das Format des Feldes bleibt. Die alte App nahm immer die erste
   Messung. ([PR 200])
@@ -895,8 +897,7 @@ Offen sind noch:
 
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
-- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Beghilos per Tippen, Dialog zum Ersetzen von
-  Zeichen, Farben im Befunge-Quelltext
+- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Dialog zum Ersetzen von Zeichen, Farben im Befunge-Quelltext
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
 - **Rechnen:** Zahlen über 2^53 in Formeln, Zeitgrenze der Zahlenpyramide
 - **Wartet auf eine Entscheidung:** Satellitenkarte (Schlüssel für Mapbox), Abfragen im Internet (Dow Jones, EAN, OEIS)
@@ -1086,3 +1087,4 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 227]: https://github.com/t-m-z/gcwizard/pull/227
 [PR 228]: https://github.com/t-m-z/gcwizard/pull/228
 [PR 229]: https://github.com/t-m-z/gcwizard/pull/229
+[PR 230]: https://github.com/t-m-z/gcwizard/pull/230
