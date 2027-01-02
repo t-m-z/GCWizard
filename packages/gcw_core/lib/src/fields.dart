@@ -68,7 +68,19 @@ final class Choice {
   /// Stichworte als Textschlüssel; die Suche nutzt sie bei Familienmitgliedern
   /// (EXT-034).
   final List<String> keywords;
-  const Choice(this.id, this.labelKey, {this.keywords = const []});
+
+  /// Textschlüssel von Beschreibung und Beispiel eines Familienmitglieds;
+  /// `null` = das Mitglied hat keinen solchen Text.
+  final String? descriptionKey;
+  final String? exampleKey;
+
+  const Choice(
+    this.id,
+    this.labelKey, {
+    this.keywords = const [],
+    this.descriptionKey,
+    this.exampleKey,
+  });
 }
 
 /// Die Art eines Eingabefeldes. Jede Art bestimmt drei Dinge:

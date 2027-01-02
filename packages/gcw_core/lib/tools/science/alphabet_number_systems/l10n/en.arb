@@ -8,5 +8,9 @@
   "alphabet_number_systems.letters": "Letters",
   "error_alphabet_number_systems_character": "The character “{character}” is not a number here.",
   "alphabet_number_systems.keywords": "numeral system",
-  "alphabet_number_systems.description": "Writes numbers with the letters of the Hebrew or Greek alphabet and reads them"
+  "alphabet_number_systems.description": "Writes numbers with the letters of the Hebrew or Greek alphabet and reads them",
+  "member.alphabet_number_systems_hebrew.description": "Numbers as letters of the Hebrew alphabet",
+  "member.alphabet_number_systems_hebrew.example": "821 → ףכא",
+  "member.alphabet_number_systems_milesian.description": "Numbers as letters of the Greek alphabet",
+  "member.alphabet_number_systems_milesian.example": "821 → ωκα"
 }

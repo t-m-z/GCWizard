@@ -10,5 +10,21 @@
   "member.gauss_weber_telegraph_wheatstone_cooke_one": "Wheatstone-Cooke, 1 needle",
   "member.gauss_weber_telegraph_wheatstone_cooke_two": "Wheatstone-Cooke, 2 needles",
   "member.gauss_weber_telegraph_wheatstone_cooke_five": "Wheatstone-Cooke, 5 needles",
-  "gauss_weber_telegraph.description": "Electrical telegraphs that show letters by the deflection of one or more needles"
+  "gauss_weber_telegraph.description": "Electrical telegraphs that show letters by the deflection of one or more needles",
+  "member.gauss_weber_telegraph_gauss_weber.description": "One needle, five deflections per character, written as + and −",
+  "member.gauss_weber_telegraph_gauss_weber.example": "ABC → +++++ ++++- +++-+",
+  "member.gauss_weber_telegraph_gauss_weber_adapted.description": "One needle, five deflections per character, written as l (left) and r (right)",
+  "member.gauss_weber_telegraph_gauss_weber_adapted.example": "ABC → rrrrr rrrrl rrrlr",
+  "member.gauss_weber_telegraph_gauss_weber_short.description": "One needle, one to four deflections per character, written as + and −",
+  "member.gauss_weber_telegraph_gauss_weber_short.example": "ABC → + - ++",
+  "member.gauss_weber_telegraph_gauss_weber_short_adapted.description": "One needle, one to four deflections per character, written as l (left) and r (right)",
+  "member.gauss_weber_telegraph_gauss_weber_short_adapted.example": "ABC → r ll rrr",
+  "member.gauss_weber_telegraph_schilling_canstatt.description": "One needle, deflections to the left (l) and right (r)",
+  "member.gauss_weber_telegraph_schilling_canstatt.example": "ABC → rl rrr rll",
+  "member.gauss_weber_telegraph_wheatstone_cooke_one.description": "Deflections of one needle, written as / and \\",
+  "member.gauss_weber_telegraph_wheatstone_cooke_one.example": "ABC → \\\\ \\\\\\ \\\\\\\\",
+  "member.gauss_weber_telegraph_wheatstone_cooke_two.description": "Deflections of two needles; a bar stands for a needle at rest",
+  "member.gauss_weber_telegraph_wheatstone_cooke_two.example": "ABC → [\\\\ |] [\\\\\\ |] [\\/ |]",
+  "member.gauss_weber_telegraph_wheatstone_cooke_five.description": "Two of five needles point to the letter; not every letter is possible",
+  "member.gauss_weber_telegraph_wheatstone_cooke_five.example": "ABD → /|||\\ /||\\| |/||\\"
 }

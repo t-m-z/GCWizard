@@ -67,7 +67,7 @@ final class _Entry {
   /// Suchbegriffe: Text und Indexeintrag, in Rangfolge.
   final List<({String text, String index})> keywords;
 
-  /// Beschreibung und Beispiel, wie [keywords]. Mitglieder haben keine eigenen.
+  /// Beschreibung und Beispiel, wie [keywords].
   final List<({String text, String index})> details;
 
   /// Nur bei Mitgliedern: ihr Name und ihre Stichworte in Suchform.
@@ -118,6 +118,14 @@ final class ToolSearch {
                 for (final catalog in [current, english])
                   for (final key in member.keywords) catalog.index[key] ?? '',
               ].join(' '),
+              details: [
+                for (final catalog in [current, english])
+                  for (final key in [
+                    ?member.descriptionKey,
+                    ?member.exampleKey,
+                  ])
+                    ?_entryOf(catalog, key),
+              ],
             ),
           );
         }

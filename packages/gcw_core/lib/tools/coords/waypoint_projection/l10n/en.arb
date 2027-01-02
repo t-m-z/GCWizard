@@ -13,5 +13,7 @@
   "member.waypoint_projection_rhumbline": "Constant bearing (rhumb line)",
   "waypoint_projection.geodetic.keywords": "geodetics orthodromes",
   "waypoint_projection.rhumbline.keywords": "rhumblines loxodromes rhumbs",
-  "waypoint_projection.description": "Calculates the destination from start, bearing and distance, or the start from the destination"
+  "waypoint_projection.description": "Calculates the destination from start, bearing and distance, or the start from the destination",
+  "member.waypoint_projection_geodetic.description": "Shortest way between two points; the bearing changes along the way",
+  "member.waypoint_projection_rhumbline.description": "The bearing stays the same along the way; the path is usually a bit longer"
 }

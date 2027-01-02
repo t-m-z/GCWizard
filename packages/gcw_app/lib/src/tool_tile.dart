@@ -187,7 +187,8 @@ class ToolTile extends StatelessWidget {
     final hasMenu = info.actions.isNotEmpty;
     final resume = info.resume;
     final texts = info.texts;
-    final description = texts.descriptionLines > 0 ? tool.descriptionKey : null;
+    final keys = textKeysOf(tool, memberId);
+    final description = texts.descriptionLines > 0 ? keys.description : null;
     final via = hit?.foundVia;
     final Widget trailing;
     if (hasMenu && wide) {
@@ -246,7 +247,7 @@ class ToolTile extends StatelessWidget {
                 maxLines: texts.descriptionLines,
                 overflow: TextOverflow.ellipsis,
               ),
-            if (tool.exampleKey case final example? when texts.example)
+            if (keys.example case final example? when texts.example)
               Text(
                 tr(locale, example),
                 maxLines: 1,

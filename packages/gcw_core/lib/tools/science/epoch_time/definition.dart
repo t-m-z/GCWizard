@@ -24,11 +24,15 @@ const epochTimeDefinition = ToolDefinition(
       Choice(
         'unix_time',
         'member.epoch_time_unix_time',
+        descriptionKey: 'member.epoch_time_unix_time.description',
+        exampleKey: 'member.epoch_time_unix_time.example',
         keywords: ['epoch_time.unix_time.keywords'],
       ),
       Choice(
         'excel_time',
         'member.epoch_time_excel_time',
+        descriptionKey: 'member.epoch_time_excel_time.description',
+        exampleKey: 'member.epoch_time_excel_time.example',
         keywords: ['epoch_time.excel_time.keywords'],
       ),
     ],

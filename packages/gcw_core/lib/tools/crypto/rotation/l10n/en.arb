@@ -8,5 +8,11 @@
   "rotation.rot18.keywords": "rot18",
   "member.rotation_rot47": "ROT-47 (ASCII characters)",
   "rotation.rot47.keywords": "rot47",
-  "rotation.description": "Shifts characters on an alphabet"
+  "rotation.description": "Shifts characters on an alphabet",
+  "member.rotation_rot5.description": "Shifts digits by 5",
+  "member.rotation_rot5.example": "012 → 567",
+  "member.rotation_rot18.description": "Shifts letters by 13 and digits by 5 (ROT-13 and ROT-5)",
+  "member.rotation_rot18.example": "ABC 012 → NOP 567",
+  "member.rotation_rot47.description": "Shifts the ASCII characters 33 to 126 by 47, including digits and punctuation",
+  "member.rotation_rot47.example": "GC Wizard → vr (:K2C5"
 }

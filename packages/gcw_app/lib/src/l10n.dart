@@ -47,6 +47,26 @@ String toolTitle(String locale, ToolDefinition tool, [String? memberId]) {
   return title;
 }
 
+/// Textschlüssel von Beschreibung und Beispiel eines Tools oder eines
+/// Mitglieds. Hat das Mitglied keine Beschreibung, gilt die der Familie; ihr
+/// Beispiel gilt nur der Familie.
+({String? description, String? example}) textKeysOf(
+  ToolDefinition tool, [
+  String? memberId,
+]) {
+  if (tool.body case FamilyBody(:final members)) {
+    for (final member in members) {
+      if (member.id == memberId) {
+        return (
+          description: member.descriptionKey ?? tool.descriptionKey,
+          example: member.exampleKey,
+        );
+      }
+    }
+  }
+  return (description: tool.descriptionKey, example: tool.exampleKey);
+}
+
 /// Hauptkategorie eines Tools als Text.
 String categoryTitle(String locale, ToolDefinition tool) =>
     switch (MainCategory.of(tool)) {

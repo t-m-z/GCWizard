@@ -63,5 +63,13 @@
   "error_checkdigits_character": "The character \"{character}\" is not allowed at this position.",
   "error_checkdigits_nothing_missing": "Replace each missing character with a ?.",
   "error_checkdigits_too_many": "At most {max} characters may be missing.",
-  "error_checkdigits_none_found": "No matching number found."
+  "error_checkdigits_none_found": "No matching number found.",
+  "member.checkdigits_creditcard.description": "Card numbers of Visa, Mastercard and others",
+  "member.checkdigits_de_taxid.description": "Tax identification number from Germany, 11 digits",
+  "member.checkdigits_ean.description": "Article numbers below barcodes",
+  "member.checkdigits_euro.description": "Serial numbers on euro banknotes",
+  "member.checkdigits_iban.description": "International bank account numbers; two check digits after the country code",
+  "member.checkdigits_imei.description": "Device numbers of mobile phones, 15 digits",
+  "member.checkdigits_isbn.description": "Book numbers with 10 or 13 digits",
+  "member.checkdigits_uic.description": "Numbers on railway vehicles, 12 digits"
 }

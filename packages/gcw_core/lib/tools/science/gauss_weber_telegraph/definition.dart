@@ -31,34 +31,61 @@ const gaussWeberTelegraphDefinition = ToolDefinition(
   codec: true,
   body: FamilyBody(
     [
-      Choice('gauss_weber', 'member.gauss_weber_telegraph_gauss_weber'),
+      Choice(
+        'gauss_weber',
+        'member.gauss_weber_telegraph_gauss_weber',
+        descriptionKey: 'member.gauss_weber_telegraph_gauss_weber.description',
+        exampleKey: 'member.gauss_weber_telegraph_gauss_weber.example',
+      ),
       Choice(
         'gauss_weber_adapted',
         'member.gauss_weber_telegraph_gauss_weber_adapted',
+        descriptionKey:
+            'member.gauss_weber_telegraph_gauss_weber_adapted.description',
+        exampleKey: 'member.gauss_weber_telegraph_gauss_weber_adapted.example',
       ),
       Choice(
         'gauss_weber_short',
         'member.gauss_weber_telegraph_gauss_weber_short',
+        descriptionKey:
+            'member.gauss_weber_telegraph_gauss_weber_short.description',
+        exampleKey: 'member.gauss_weber_telegraph_gauss_weber_short.example',
       ),
       Choice(
         'gauss_weber_short_adapted',
         'member.gauss_weber_telegraph_gauss_weber_short_adapted',
+        descriptionKey: 'member.gauss_weber_telegraph_gauss_weber_short_adapted.description',
+        exampleKey:
+            'member.gauss_weber_telegraph_gauss_weber_short_adapted.example',
       ),
       Choice(
         'schilling_canstatt',
         'member.gauss_weber_telegraph_schilling_canstatt',
+        descriptionKey:
+            'member.gauss_weber_telegraph_schilling_canstatt.description',
+        exampleKey: 'member.gauss_weber_telegraph_schilling_canstatt.example',
       ),
       Choice(
         'wheatstone_cooke_one',
         'member.gauss_weber_telegraph_wheatstone_cooke_one',
+        descriptionKey:
+            'member.gauss_weber_telegraph_wheatstone_cooke_one.description',
+        exampleKey: 'member.gauss_weber_telegraph_wheatstone_cooke_one.example',
       ),
       Choice(
         'wheatstone_cooke_two',
         'member.gauss_weber_telegraph_wheatstone_cooke_two',
+        descriptionKey:
+            'member.gauss_weber_telegraph_wheatstone_cooke_two.description',
+        exampleKey: 'member.gauss_weber_telegraph_wheatstone_cooke_two.example',
       ),
       Choice(
         'wheatstone_cooke_five',
         'member.gauss_weber_telegraph_wheatstone_cooke_five',
+        descriptionKey:
+            'member.gauss_weber_telegraph_wheatstone_cooke_five.description',
+        exampleKey:
+            'member.gauss_weber_telegraph_wheatstone_cooke_five.example',
       ),
     ],
     [
