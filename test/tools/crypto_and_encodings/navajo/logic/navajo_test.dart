@@ -66,4 +66,16 @@ void main() {
       });
     }
   });
+
+  group("Navajo.dictionary:", () {
+    // Navajo Code Talkers' Dictionary, 1945
+    for (var entry in {'EXPECT': 'NA-WOL-NE', 'EXCEPT': 'NEH-DIH', 'SCARLET': 'LHE-CHI'}.entries) {
+      test('word: ${entry.key}', () {
+        expect(encodeNavajo(entry.key, false), entry.value);
+      });
+    }
+    test('decode', () {
+      expect(decodeNavajo('NA-WOL-NE LHE-CHI', false), 'EXPECT SCARLET');
+    });
+  });
 }
