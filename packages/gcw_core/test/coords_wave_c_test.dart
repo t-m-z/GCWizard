@@ -67,6 +67,33 @@ void main() {
       test(key, () => expect(evaluateFormula(key), value));
     }
 
+    test('große ganze Zahlen sind genau', () {
+      const values = {
+        '12345678901234567890+1': '12345678901234567891',
+        '3^50': '717897987691852588770249',
+        '25!': '15511210043330985984000000',
+        '200!/198!': '39800',
+        '7^1234%100': '49',
+        'cs(2^100)': '115',
+        'nth(2^100, 2, 4)': '267',
+        'max(3^40, 3^41) - 3^41': '0',
+        '(-3)^41': '-36472996377170786403',
+        '2.5*2*10^20+1': '500000000000000000001',
+        '10^25/5^25': '33554432',
+        '0^99999999999999999999': '0',
+        '(-1)^99999999999999999999': '-1',
+        '0^0': '1',
+        // Ab hier rechnet die Formel wieder mit Kommazahlen.
+        '2^60/3': '384307168202282304',
+      };
+      for (final MapEntry(:key, :value) in values.entries) {
+        expect(evaluateFormula(key), value, reason: key);
+      }
+      for (final text in ['10^5000', '9999999999!', '2^99999999999999999999']) {
+        expect(evaluateFormula(text), isNull, reason: text);
+      }
+    });
+
     test('nicht berechenbar', () {
       for (final text in [
         '', ' ', '()', '[]', '?!', 'A', 'e', '8e', '3(20+100)', '1 2', '1,5', //
