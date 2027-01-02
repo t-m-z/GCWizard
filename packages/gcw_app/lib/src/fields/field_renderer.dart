@@ -9,6 +9,7 @@
 /// | `TextFieldKind`       | `TextField`                    | `GcwTextInput`      |
 /// | `IntegerFieldKind`    | `TextField` (Ziffern)          | `GcwNumberInput`    |
 /// | `DecimalFieldKind`    | `TextField` (Dezimal)          | `GcwNumberInput`    |
+/// | … mit `compass`       | `GcwCompassField`              | `GcwNumberInput`    |
 /// | `FlagFieldKind`       | `SwitchListTile`               | `GcwSwitch`         |
 /// | `ChoiceFieldKind`     | `SegmentedButton` / Dropdown   | `GcwChoice`         |
 /// | `MultiFieldKind`      | `GcwMultiSelectField`          | Mehrfachauswahl     |
@@ -34,6 +35,7 @@ import '../location_port.dart';
 import '../tokens.dart';
 import '../tool_form.dart';
 import 'board_field.dart';
+import 'compass_field.dart';
 import 'coordinate_field.dart';
 import 'date_time_field.dart';
 import 'display_field.dart';
@@ -128,7 +130,13 @@ Widget _buildField(FieldRenderContext c) => switch (c.field.kind) {
         ? '${min ?? '…'} – ${max ?? '…'}'
         : null,
   ),
-  DecimalFieldKind() => _textInput(c, type: GcwInputType.decimal),
+  DecimalFieldKind(compass: false) => _textInput(c, type: GcwInputType.decimal),
+  DecimalFieldKind(compass: true) => GcwCompassField(
+    controller: c.form.textController(c.field.id),
+    locale: c.locale,
+    input: (direction) =>
+        _textInput(c, type: GcwInputType.decimal, helper: direction),
+  ),
   FlagFieldKind() => _withError(
     c,
     SwitchListTile(

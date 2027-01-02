@@ -48,7 +48,11 @@ const waypointProjectionDefinition = ToolDefinition(
         UnitFieldKind(category: 'length'),
         defaultValue: 'meter',
       ),
-      FieldSpec('bearing', 'waypoint_projection.bearing', DecimalFieldKind()),
+      FieldSpec(
+        'bearing',
+        'waypoint_projection.bearing',
+        DecimalFieldKind(compass: true),
+      ),
       FieldSpec(
         'reverse',
         'waypoint_projection.reverse',

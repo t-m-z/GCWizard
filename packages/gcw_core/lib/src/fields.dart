@@ -114,8 +114,12 @@ final class IntegerFieldKind extends FieldKind {
 }
 
 /// Kommazahl (`double`). Ganze Zahlen werden angenommen und zu `double`.
+///
+/// Mit [compass] ist sie eine Peilung in Grad: Die App bietet dazu die
+/// Himmelsrichtungen aus `compass.dart` an. Der Wert bleibt eine Zahl.
 final class DecimalFieldKind extends FieldKind {
-  const DecimalFieldKind();
+  final bool compass;
+  const DecimalFieldKind({this.compass = false});
 }
 
 /// Ja/Nein (`bool`).

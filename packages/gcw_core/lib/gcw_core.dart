@@ -41,6 +41,7 @@ export 'src/sound.dart';
 // Typen der Erweiterungspunkte
 export 'src/alphabets.dart';
 export 'src/constants.dart';
+export 'src/compass.dart';
 export 'src/coords.dart';
 export 'src/multitool.dart';
 export 'src/sequence_family.dart';
