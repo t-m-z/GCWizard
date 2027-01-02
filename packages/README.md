@@ -470,6 +470,9 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
 - **Zahlenpyramide:** Vorgegebene Steine der untersten Reihe bleiben, wie sie sind. Die alte App erhöhte sie manchmal um
   eins und nannte Lösungen doppelt. Höchstens 20 Reihen statt 100, dafür bis zu 1000 Lösungen statt 10 (Vorschlag von
   Claude, von Thomas (TMZ) am 30.12.2026 gemergt). ([PR 148]; alte App: [PR 149])
+- **Zahlenpyramide mit wenigen bekannten Steinen:** Die Suche hört nach einer festen Zahl von Schritten auf, vor der
+  Zeitgrenze. Gefundene Lösungen erscheinen dann mit dem Hinweis, dass es mehr geben kann. Wurde noch keine gefunden,
+  steht das da, und nicht „Es gibt keine Lösung“ (Vorschlag von Claude). ([PR 234])
 - **Spiel des Lebens:** Statt vor und zurück zu blättern, gibt man die Zahl der Schritte ein. Muster gehen als Kästchen, als
   RLE oder als Datei; die Regeln aus einer RLE-Datei gelten, solange „Wie im Muster“ gewählt ist. Antiwelten sind von
   selbst rund, das lässt sich ändern (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
@@ -955,6 +958,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 - Reguläre Ausdrücke frieren die App nicht mehr ein ([PR 215])
 - Zeilennummern und Farben im Befunge-Quelltext ([PR 232])
 - Zeichen in Formeln ersetzen, auch in der variablen Koordinate ([PR 233])
+- Zahlenpyramiden mit wenigen bekannten Steinen lösen ([PR 234])
 - Zwei Wörter im Navajo-Wörterbuch berichtigen ([PR 228]; alte App: [PR 229])
 
 **Verknüpfungen zwischen Tools**
@@ -980,7 +984,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
   Galerie und Internetadresse als Quelle
 - **Texte und Codes:** Wörter der Telegrafen-Codebücher
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
-- **Rechnen:** Zahlen über 2^53 in Formeln, Zeitgrenze der Zahlenpyramide
+- **Rechnen:** Zahlen über 2^53 in Formeln
 - **Wartet auf eine Entscheidung:** Satellitenkarte (Schlüssel für Mapbox), Abfragen im Internet (Dow Jones, EAN, OEIS)
 
 ## Was aus dem Prototyp noch fehlt
@@ -1187,3 +1191,4 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 231]: https://github.com/t-m-z/gcwizard/pull/231
 [PR 232]: https://github.com/t-m-z/gcwizard/pull/232
 [PR 233]: https://github.com/t-m-z/gcwizard/pull/233
+[PR 234]: https://github.com/t-m-z/gcwizard/pull/234

@@ -261,6 +261,63 @@ void main() {
       expect(found, expected);
     });
 
+    List<String> bases(String text) =>
+        pyramidBases(readPyramid(text, text.split('\n').length).pyramid)
+            .nonNulls
+            .take(1000)
+            .map((base) => base.join(' '))
+            .toList();
+
+    test('wenige bekannte Steine in acht Reihen', () {
+      final found = pyramidBases(
+        readPyramid(
+          '68492\n. 33535\n17942 17015 .\n. 8584 8431 .\n. . . . .\n'
+          '. . . . . .\n. . . . . . .\n. . . . . . 412 .',
+          8,
+        ).pyramid,
+      ).take(50).nonNulls;
+      expect(found, isNotEmpty);
+    });
+
+    test('Steine unter keinem bekannten bleiben bis 1000', () {
+      // Der mittlere Stein darf größer sein, weil ihn 2400 begrenzt.
+      final found = bases('.\n. .\n. 2400 .\n. 1200 . .');
+      expect(found, hasLength(1000));
+      expect(found.first, '0 1200 1200 0');
+      expect(bases('.\n2400 .\n. . .\n1 . . 7').length, 1000);
+    });
+
+    test('zu viele Möglichkeiten: gefundene Lösungen mit Hinweis', () async {
+      Future<Result<ToolOutput>> run(int maxSteps, int number) =>
+          NumberPyramidTool(maxSteps: maxSteps)
+              .run((rows: 4, board: '60', number: number), RunContext());
+      AppException error(Result<ToolOutput> result) =>
+          (result as Err<ToolOutput>).error;
+
+      final found = (await run(50, 1) as Ok<ToolOutput>).value;
+      final count =
+          (found as SectionsOutput).sections.first.output as TextOutput;
+      expect(count.value, startsWith('≥ '));
+      expect(count.noticeKey, 'numberpyramidsolver.stopped');
+      expect(
+        error(await run(50, 1000)).code,
+        'error_numberpyramidsolver_found',
+      );
+      expect(error(await run(2, 1)).code, 'error_numberpyramidsolver_many');
+      expect(pyramidSteps(20), 100000);
+      expect(pyramidSteps(2), 2000000);
+    });
+
+    test('unlösbar in zehn Reihen', () async {
+      // Vorher lief die Suche in die Zeitgrenze.
+      const text =
+          '.\n. .\n. . .\n. 26476 . .\n11146 . . . .\n'
+          '. 5885 . . 6476 .\n. . . . . . .\n. . . 2004 . . . .\n'
+          '. . . . 961 . . 859 .\n. . . . . . . . . 627';
+      final error = await fail('numberpyramidsolver', text, more: {'rows': 10});
+      expect(error.code, 'error_board_unsolvable');
+    });
+
     test('20 Reihen, nur der rechte Rand ist bekannt', () async {
       final base = [for (var i = 0; i < 20; i++) i * 7 % 10];
       final full = pyramidOver(base);

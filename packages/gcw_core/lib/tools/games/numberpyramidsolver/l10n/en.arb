@@ -4,5 +4,8 @@
   "numberpyramidsolver.rows": "Rows",
   "numberpyramidsolver.board": "Pyramid, row by row",
   "error_numberpyramidsolver_stone": "“{sign}” does not fit: whole numbers up to 99999 in {rows} rows",
+  "numberpyramidsolver.stopped": "There are too many possibilities, so the search stopped early. More known stones help.",
+  "error_numberpyramidsolver_many": "No solution found so far, there are too many possibilities. Enter more known stones.",
+  "error_numberpyramidsolver_found": "Only {count} solutions found before the search stopped",
   "numberpyramidsolver.description": "Creates a solution for a given Number Pyramid"
 }
