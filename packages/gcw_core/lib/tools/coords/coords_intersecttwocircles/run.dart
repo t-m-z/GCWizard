@@ -52,7 +52,6 @@ final class CoordsIntersecttwocirclesTool
     if (points == null) {
       return const Err(AppException('error_circles_identical'));
     }
-    if (points.isEmpty) return const Err(AppException('error_no_intersection'));
     return Ok(
       pointsOutput(
         points,

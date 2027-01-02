@@ -25,7 +25,8 @@ UnitInfo lengthUnit(String key, RunContext ctx) => ctx.catalogs.unitCategories
     .firstWhere((c) => c.key == 'length')
     .unitByKey(key);
 
-/// Ein oder mehrere gefundene Punkte und die Karte dazu.
+/// Gefundene Punkte und die Karte dazu. Ohne [points] sagt die Überschrift der
+/// Karte, dass es keinen Schnittpunkt gibt; man sieht dann, woran es liegt.
 SectionsOutput pointsOutput(
   List<Coordinate> points, {
   required String labelKey,
@@ -33,14 +34,15 @@ SectionsOutput pointsOutput(
   required List<MapLine> lines,
   ({String labelKey, List<String> values})? details,
 }) => SectionsOutput([
+  if (points.isNotEmpty)
+    (
+      labelKey: labelKey,
+      output: points.length == 1 && details == null
+          ? CoordinateOutput(points.single)
+          : CoordinateListOutput(points, details: details),
+    ),
   (
-    labelKey: labelKey,
-    output: points.length == 1 && details == null
-        ? CoordinateOutput(points.single)
-        : CoordinateListOutput(points, details: details),
-  ),
-  (
-    labelKey: 'result.map',
+    labelKey: points.isEmpty ? 'intersections.none' : 'result.map',
     output: MapOutput(
       MapScene(
         points: [

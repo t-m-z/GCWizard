@@ -68,7 +68,6 @@ final class CoordsIntersectthreecirclesTool
         found.add((point: point, deviation: (distance - radius).abs()));
       }
     }
-    if (found.isEmpty) return const Err(AppException('error_no_intersection'));
     found.sort((x, y) => x.deviation.compareTo(y.deviation));
     return Ok(
       pointsOutput(

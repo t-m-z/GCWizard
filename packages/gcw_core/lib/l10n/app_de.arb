@@ -10272,5 +10272,6 @@
   "coords_shortpluscode.description": "Ergänzt kurze Plus Codes aus Kartendiensten mit einem Ort in der Nähe und kürzt volle",
   "coords_shortpluscode.example": "CJ+2VX, 51,37 −1,21 → 9C3W9QCJ+2VX",
   "error_coords_shortpluscode": "Kein Plus Code. Erwartet wird zum Beispiel CJ+2VX oder 9C3W9QCJ+2VX.",
-  "error_coordinate_pluscode": "Kein voller Plus Code. Kurze Codes wie CJ+2VX ergänzt das Tool „Kurze Plus Codes“."
+  "error_coordinate_pluscode": "Kein voller Plus Code. Kurze Codes wie CJ+2VX ergänzt das Tool „Kurze Plus Codes“.",
+  "intersections.none": "Kein Schnittpunkt gefunden"
 }

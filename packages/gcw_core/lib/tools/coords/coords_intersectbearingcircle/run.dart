@@ -50,7 +50,11 @@ final class CoordsIntersectbearingcircleTool
       (center: center, radius: radius),
       ellipsoid,
     );
-    if (points.isEmpty) return const Err(AppException('error_no_intersection'));
+    // Trifft die Linie nicht, reicht sie auf der Karte am Kreis vorbei.
+    final reach = distanceBearing(start, center, ellipsoid).distance + radius;
+    final ends = points.isEmpty
+        ? [projection(start, model.bearing, reach, ellipsoid)]
+        : points;
     return Ok(
       pointsOutput(
         points,
@@ -60,8 +64,7 @@ final class CoordsIntersectbearingcircleTool
           MapPoint(center, 'coords_intersectbearingcircle.center'),
         ],
         lines: [
-          for (final point in points)
-            Course.geodetic.line(start, point, ellipsoid),
+          for (final end in ends) Course.geodetic.line(start, end, ellipsoid),
           circleLine(center, radius, ellipsoid),
         ],
       ),
