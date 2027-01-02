@@ -397,6 +397,9 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
 - **Formeln:** `e^2+1` ist (e^2)+1, die alte App rechnete e^3. `arcsindeg`, `arccosdeg` und `arctandeg` liefern Grad, die
   alte App rechnete stattdessen die Eingabe um. `2^3!` bleibt wie in der alten App (2^3)! (von Thomas (TMZ) am
   29.12.2026 gemergt). ([PR 133]; alte App: [PR 134])
+- **Große Zahlen in Formeln:** Ganze Zahlen rechnen genau, bis rund 1200 Stellen. Die alte App rundet ab etwa 16 Stellen:
+  `cs(2^100)` war 88 statt 115, `7^1234%100` ließ sich nicht berechnen. Ergibt eine Rechnung keine ganze Zahl, bleibt es
+  bei rund 16 gültigen Ziffern (Vorschlag von Claude). ([PR 235])
 - **Variable Koordinate:** Kombinationen, die keine gültige Koordinate ergeben (etwa 75 Minuten), fallen weg. Die alte App
   deutete sie um und zeigte Punkte an ganz anderen Orten (von Thomas (TMZ) am 29.12.2026 gemergt). ([PR 133])
 - **Koordinatenformate:** XYZ liefert auch westlich von Greenwich die richtige Länge, Lambert 72 benutzt das belgische
@@ -959,6 +962,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 - Zeilennummern und Farben im Befunge-Quelltext ([PR 232])
 - Zeichen in Formeln ersetzen, auch in der variablen Koordinate ([PR 233])
 - Zahlenpyramiden mit wenigen bekannten Steinen lösen ([PR 234])
+- Große ganze Zahlen in Formeln genau rechnen ([PR 235])
 - Zwei Wörter im Navajo-Wörterbuch berichtigen ([PR 228]; alte App: [PR 229])
 
 **Verknüpfungen zwischen Tools**
@@ -984,7 +988,6 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
   Galerie und Internetadresse als Quelle
 - **Texte und Codes:** Wörter der Telegrafen-Codebücher
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
-- **Rechnen:** Zahlen über 2^53 in Formeln
 - **Wartet auf eine Entscheidung:** Satellitenkarte (Schlüssel für Mapbox), Abfragen im Internet (Dow Jones, EAN, OEIS)
 
 ## Was aus dem Prototyp noch fehlt
@@ -1192,3 +1195,4 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 232]: https://github.com/t-m-z/gcwizard/pull/232
 [PR 233]: https://github.com/t-m-z/gcwizard/pull/233
 [PR 234]: https://github.com/t-m-z/gcwizard/pull/234
+[PR 235]: https://github.com/t-m-z/gcwizard/pull/235

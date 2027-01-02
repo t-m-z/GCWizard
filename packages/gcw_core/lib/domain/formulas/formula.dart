@@ -4,6 +4,9 @@
 /// Konstanten wie `pi` und Funktionen wie `cs(123)` oder `round(1.25, 1)`.
 /// Variablen setzt `formula_mask.dart` vorher als Text ein, denn mit A = 3 und
 /// B = 20 heißt `AB` 320.
+///
+/// Ganze Zahlen rechnen genau (`BigInt`), solange das Ergebnis ganz bleibt. Alles
+/// andere rechnet als Kommazahl mit rund 16 gültigen Ziffern.
 library;
 
 import 'dart:math';
@@ -18,7 +21,10 @@ sealed class FormulaNode {
 
 final class FormulaNumber extends FormulaNode {
   final double value;
-  const FormulaNumber(this.value);
+
+  /// Der genaue Wert, wenn eine ganze Zahl in der Formel steht.
+  final BigInt? whole;
+  const FormulaNumber(this.value, [this.whole]);
 }
 
 final class FormulaText extends FormulaNode {
@@ -92,6 +98,35 @@ final Map<String, double? Function(List<double>)> _functions = {
   'nth': _digits,
 };
 
+/// Dieselben Funktionen für lauter ganze Zahlen, ohne Umweg über Kommazahlen.
+/// Was hier fehlt oder `null` ergibt, rechnet [_functions].
+final Map<String, BigInt? Function(List<BigInt>)> _wholeFunctions = {
+  'abs': _oneWhole((x) => x.abs()),
+  'floor': _oneWhole((x) => x),
+  'ceil': _oneWhole((x) => x),
+  'sgn': _oneWhole((x) => BigInt.from(x.sign)),
+  'min': (x) => x.isEmpty ? null : x.reduce((a, b) => a < b ? a : b),
+  'max': (x) => x.isEmpty ? null : x.reduce((a, b) => a > b ? a : b),
+  'cs': (x) => x.isEmpty ? null : crossSumOf(_sum(x)),
+  'csi': (x) => x.isEmpty ? null : crossSumIteratedOf(_sum(x)),
+  'round': (x) => x.length == 1 || x.length == 2 ? x[0] : null,
+  'nth': (x) => switch (x) {
+    [final value] => value,
+    [final value, final start] => BigInt.tryParse(
+      _digitsOf('$value', start.toInt(), null),
+    ),
+    [final value, final start, final end] => BigInt.tryParse(
+      _digitsOf('$value', start.toInt(), end.toInt()),
+    ),
+    _ => null,
+  },
+};
+
+BigInt? Function(List<BigInt>) _oneWhole(BigInt Function(BigInt) f) =>
+    (x) => x.length == 1 ? f(x[0]) : null;
+
+BigInt _sum(List<BigInt> values) => values.fold(BigInt.zero, (a, b) => a + b);
+
 /// Funktionen, die einen Text in Anführungszeichen nehmen.
 final Map<String, double Function(String)> _textFunctions = {
   'bww': _wordValue,
@@ -133,13 +168,22 @@ double? _digits(List<double> x) {
   final text = x[0] == x[0].truncateToDouble()
       ? '${BigInt.from(x[0])}'
       : '${x[0]}';
-  final start = (x[1].toInt() - 1).clamp(0, text.length - 1);
-  final end = x.length > 2 && x[2] > x[1]
-      ? max(min(x[2].toInt(), text.length), start + 1)
-      : start + 1;
-  final digits = text.substring(start, end);
+  final digits = _digitsOf(
+    text,
+    x[1].toInt(),
+    x.length > 2 ? x[2].toInt() : null,
+  );
   // Ein Punkt am Rand: „.1“ heißt 0,1 und „.“ heißt 0.
   return double.tryParse('0$digits'.replaceFirst(RegExp(r'\.$'), ''));
+}
+
+/// Die Stellen [from] bis [to] von [text], gezählt ab 1; mindestens eine.
+String _digitsOf(String text, int from, int? to) {
+  final start = (from - 1).clamp(0, text.length - 1);
+  final end = to != null && to > from
+      ? max(min(to, text.length), start + 1)
+      : start + 1;
+  return text.substring(start, end);
 }
 
 /// Buchstabenwortwert: A = 1 bis Z = 26, Ziffern zählen mit ihrem Wert.
@@ -194,7 +238,11 @@ String? evaluateFormula(String formula) {
   if (node == null) return null;
   if (node case FormulaText(:final text)) return text;
   final value = _evaluate(node);
-  return value == null || !value.isFinite ? null : formatFormulaValue(value);
+  return switch (value) {
+    final BigInt whole => '$whole',
+    final double value when value.isFinite => formatFormulaValue(value),
+    _ => null,
+  };
 }
 
 /// Der Syntaxbaum zu [formula] oder `null` bei einem Schreibfehler.
@@ -208,42 +256,82 @@ FormulaNode? parseFormula(String formula) {
   }
 }
 
-double? _evaluate(FormulaNode node) {
+/// Größere ganze Zahlen (rund 1200 Stellen) werden nicht mehr genau gerechnet.
+const _maxBits = 4096;
+
+/// Eine Kommazahl, die eine ganze Zahl ist, rechnet als solche weiter: `2.5*2`
+/// ist 5. Ab 2^53 kennt sie ihre letzten Stellen nicht mehr und bleibt.
+Object _tidy(double value) =>
+    value.abs() <= 0x1FFFFFFFFFFFFF && value == value.truncateToDouble()
+    ? BigInt.from(value)
+    : value;
+
+Object _limited(BigInt value) =>
+    value.bitLength > _maxBits ? value.toDouble() : value;
+
+double _toDouble(Object value) =>
+    value is BigInt ? value.toDouble() : value as double;
+
+/// Der Wert als `BigInt` oder `double`.
+Object? _evaluate(FormulaNode node) {
   switch (node) {
-    case FormulaNumber(:final value):
-      return value;
+    case FormulaNumber(:final value, :final whole):
+      return whole == null ? _tidy(value) : _limited(whole);
     case FormulaText():
       return null;
     case FormulaCall(:final function, :final arguments):
       if (_textFunctions[function] case final calculate?) {
         return switch (arguments) {
-          [FormulaText(:final text)] => calculate(text),
+          [FormulaText(:final text)] => _tidy(calculate(text)),
           _ => null,
         };
       }
       final values = _evaluateAll(arguments);
-      return values == null ? null : _functions[function]!(values);
+      if (values == null) return null;
+      if (values.every((value) => value is BigInt)) {
+        final whole = _wholeFunctions[function]?.call(values.cast());
+        if (whole != null) return whole;
+      }
+      final value = _functions[function]!([...values.map(_toDouble)]);
+      return value == null ? null : _tidy(value);
     case FormulaOperation(operator: '^', parts: [final base, final exponent]):
       final value = _evaluate(base);
       return value == null ? null : _power(value, exponent);
     case FormulaOperation(:final operator, :final parts):
       final values = _evaluateAll(parts);
       return switch ((operator, values)) {
-        ('+', [final a, final b]) => a + b,
-        ('-', [final a, final b]) => a - b,
-        ('*', [final a, final b]) => a * b,
-        ('/', [final a, final b]) => a / b,
-        ('%', [final a, final b]) => a % b,
-        ('+', [final a]) => a,
-        ('-', [final a]) => -a,
         ('!', [final a]) => _factorial(a),
+        ('+', [final a]) => a,
+        ('-', [final BigInt a]) => -a,
+        ('-', [final a]) => -_toDouble(a),
+        (_, [final BigInt a, final BigInt b]) => _whole(operator, a, b),
+        (_, [final a, final b]) => _tidy(
+          _decimal(operator, _toDouble(a), _toDouble(b)),
+        ),
         _ => null,
       };
   }
 }
 
-List<double>? _evaluateAll(List<FormulaNode> nodes) {
-  final values = <double>[];
+Object _whole(String operator, BigInt a, BigInt b) => switch (operator) {
+  '+' => _limited(a + b),
+  '-' => _limited(a - b),
+  '*' => _limited(a * b),
+  '/' when b != BigInt.zero && a.remainder(b) == BigInt.zero => a ~/ b,
+  '%' when b != BigInt.zero => a % b,
+  _ => _decimal(operator, a.toDouble(), b.toDouble()),
+};
+
+double _decimal(String operator, double a, double b) => switch (operator) {
+  '+' => a + b,
+  '-' => a - b,
+  '*' => a * b,
+  '/' => a / b,
+  _ => a % b,
+};
+
+List<Object>? _evaluateAll(List<FormulaNode> nodes) {
+  final values = <Object>[];
   for (final node in nodes) {
     final value = _evaluate(node);
     if (value == null) return null;
@@ -254,30 +342,45 @@ List<double>? _evaluateAll(List<FormulaNode> nodes) {
 
 /// Bei negativer Basis hilft ein geschriebener Bruch im Exponenten: `(-8)^(2/3)`
 /// ist die dritte Wurzel aus 64.
-double? _power(double base, FormulaNode exponent) {
-  if (base < 0) {
+Object? _power(Object base, FormulaNode exponent) {
+  final value = _evaluate(exponent);
+  if (base is BigInt && value is BigInt && !value.isNegative) {
+    // 0, 1 und -1 bleiben auch mit riesigen Exponenten klein.
+    if (base.abs() <= BigInt.one) {
+      if (value == BigInt.zero) return BigInt.one;
+      return value.isEven ? base * base : base;
+    }
+    if (value <= BigInt.from(_maxBits)) {
+      // So lang wird die Zahl ungefähr; erst dann lohnt das Rechnen.
+      final bits = base.abs().bitLength * value.toInt();
+      if (bits <= 2 * _maxBits) return _limited(base.pow(value.toInt()));
+    }
+  }
+  final number = _toDouble(base);
+  if (number < 0) {
     switch (exponent) {
       case FormulaOperation(operator: '/', parts: [final above, final below]):
         final power = _power(base, above);
         final root = _evaluate(below);
         if (power == null || root == null) return null;
-        return pow(power, 1 / root).toDouble();
+        return _tidy(pow(_toDouble(power), 1 / _toDouble(root)).toDouble());
       case FormulaOperation(operator: '-', parts: [final positive]):
         final power = _power(base, positive);
-        return power == null ? null : 1 / power;
+        return power == null ? null : _tidy(1 / _toDouble(power));
       default:
     }
   }
-  final value = _evaluate(exponent);
-  return value == null ? null : pow(base, value).toDouble();
+  return value == null ? null : _tidy(pow(number, _toDouble(value)).toDouble());
 }
 
-double? _factorial(double value) {
-  if (value < 0 || !value.isFinite) return null;
-  var product = 1.0;
-  // Ab 171 ist das Ergebnis zu groß für die Darstellung.
-  for (var i = 2; i <= min(value.round(), 171); i++) {
-    product *= i;
+Object? _factorial(Object value) {
+  final number = _toDouble(value);
+  if (number < 0 || !number.isFinite) return null;
+  var product = BigInt.one;
+  // Was zu lang wird, ist auch für eine Kommazahl zu groß.
+  for (var i = 2; i <= number.round(); i++) {
+    product *= BigInt.from(i);
+    if (product.bitLength > _maxBits) return double.infinity;
   }
   return product;
 }
@@ -396,7 +499,8 @@ final class _Parser {
     _skipSpaces();
     if (_number.matchAsPrefix(_text, _index) case final match?) {
       _index = match.end;
-      return FormulaNumber(double.parse(match[0]!));
+      final text = match[0]!;
+      return FormulaNumber(double.parse(text), BigInt.tryParse(text));
     }
     final lower = _text.toLowerCase();
     final match = lower.length == _text.length
