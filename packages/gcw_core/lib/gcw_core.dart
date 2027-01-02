@@ -56,6 +56,7 @@ export 'src/units.dart';
 export 'domain/colors/color_spaces.dart'
     show RgbRounding, colorSpaceById, readColor, readColorNumbers;
 export 'domain/colors/colors.dart' show RgbColor;
+export 'domain/formulas/formula_rewrites.dart';
 export 'domain/gcwizard_script/words.dart';
 export 'domain/map_drawing/drawing_import.dart';
 export 'domain/map_drawing/scene_drawing.dart';

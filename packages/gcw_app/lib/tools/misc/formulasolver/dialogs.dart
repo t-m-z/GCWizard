@@ -6,57 +6,89 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../src/l10n.dart';
 import '../../../src/tokens.dart';
+import '../../../src/ui_kit/gcw_formula_rewrites.dart';
 import '../../../src/ui_kit/gcw_text_input.dart';
 import 'group.dart';
 
 export '../../../src/ui_kit/gcw_dialogs.dart';
 
-typedef TextChange = String Function(String text);
-
-/// Übliche Umschreibungen, mit denen Formeln aus Listings rechenbar werden.
-final Map<String, TextChange> replacements = {
-  '( ) → [ ]': (text) => _outer(text, '(', ')'),
-  '{ } → [ ]': (text) => _outer(text, '{', '}'),
-  'x → *': (text) => text.replaceAll(RegExp('[xX]'), '*'),
-};
-
-/// Macht die äußeren Klammern eckig. Eckige zählen mit, damit in ihnen nichts
-/// ersetzt wird.
-String _outer(String text, String open, String close) {
-  final result = StringBuffer();
-  var depth = 0;
-  for (final character in text.split('')) {
-    if (character == open || character == '[') {
-      result.write(depth++ == 0 ? '[' : character);
-    } else if ((character == close || character == ']') && depth > 0) {
-      result.write(--depth == 0 ? ']' : character);
-    } else {
-      result.write(character);
-    }
-  }
-  return result.toString();
-}
-
 /// Beim Weitergeben in Chats werden aus `"` oft typografische Zeichen.
 String normalizeQuotes(String text) => text.replaceAll(RegExp('[„“”]'), '"');
 
-/// Wählt eine der [replacements].
-Future<TextChange?> askReplacement(
+/// Schreibt [formulas] um und zeigt vorher, was dabei herauskommt; `null` =
+/// abgebrochen.
+Future<List<String>?> askRewrites(
   BuildContext context, {
   required String locale,
-}) => showDialog<TextChange>(
+  required List<String> formulas,
+}) => showDialog<List<String>>(
   context: context,
-  builder: (dialog) => SimpleDialog(
-    title: Text(tr(locale, 'formulasolver.change_all')),
-    children: [
-      for (final MapEntry(:key, :value) in replacements.entries)
-        SimpleDialogOption(
-          onPressed: () => Navigator.of(dialog).pop(value),
-          child: Text(key),
-        ),
-    ],
-  ),
+  builder: (_) => _RewriteDialog(locale, formulas),
 );
+
+class _RewriteDialog extends StatefulWidget {
+  const _RewriteDialog(this.locale, this.formulas);
+
+  final String locale;
+  final List<String> formulas;
+
+  @override
+  State<_RewriteDialog> createState() => _RewriteDialogState();
+}
+
+class _RewriteDialogState extends State<_RewriteDialog> {
+  final _chosen = <FormulaRewrite>{};
+
+  /// Die Reihenfolge ist die der Liste, nicht die des Antippens.
+  String _apply(String text) => formulaRewrites
+      .where(_chosen.contains)
+      .fold(text, (text, rewrite) => rewrite.apply(text));
+
+  @override
+  Widget build(BuildContext context) {
+    final formulas = [for (final text in widget.formulas) _apply(text)];
+    return AlertDialog(
+      scrollable: true,
+      title: Text(tr(widget.locale, 'formulasolver.change_all')),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: GcwMetrics.space12,
+        children: [
+          Wrap(
+            spacing: GcwMetrics.space8,
+            runSpacing: GcwMetrics.space8,
+            children: [
+              for (final rewrite in formulaRewrites)
+                FilterChip(
+                  key: ValueKey('rewrite.${rewrite.label}'),
+                  label: Text(rewrite.label),
+                  selected: _chosen.contains(rewrite),
+                  onSelected: (on) => setState(
+                    () => on ? _chosen.add(rewrite) : _chosen.remove(rewrite),
+                  ),
+                ),
+            ],
+          ),
+          for (final (i, text) in formulas.indexed)
+            Text('${i + 1} · $text', style: monoStyle(context)),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(tr(widget.locale, 'cancel')),
+        ),
+        FilledButton(
+          key: const ValueKey('dialog.done'),
+          onPressed: _chosen.isEmpty
+              ? null
+              : () => Navigator.of(context).pop(formulas),
+          child: Text(tr(widget.locale, 'formulasolver.change')),
+        ),
+      ],
+    );
+  }
+}
 
 /// Neue Formel oder Änderung an [formula]; `null` = abgebrochen.
 Future<Formula?> editFormula(
@@ -126,18 +158,7 @@ class _FormulaDialogState extends State<_FormulaDialog> {
             text('formula_hint'),
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          Wrap(
-            spacing: GcwMetrics.space8,
-            runSpacing: GcwMetrics.space8,
-            children: [
-              for (final MapEntry(:key, :value) in replacements.entries)
-                ActionChip(
-                  label: Text(key),
-                  tooltip: text('change'),
-                  onPressed: () => _text.text = value(_text.text),
-                ),
-            ],
-          ),
+          GcwFormulaRewrites(controller: _text, locale: widget.locale),
           GcwTextInput(
             key: const ValueKey('formulasolver.formula_name'),
             controller: _name,

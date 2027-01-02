@@ -195,6 +195,7 @@
   "result": "Result",
   "result_empty": "No result yet.",
   "field.swap": "Swap",
+  "field.rewrite": "Replace characters",
   "crypto.key_too_short": "The key is shorter than the text. Everything beyond it stays unchanged.",
   "codec.mode": "Direction",
   "codec.encode": "Encode",

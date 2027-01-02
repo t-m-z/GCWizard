@@ -101,9 +101,13 @@ sealed class FieldKind {
 }
 
 /// Freitext. `multiline` steuert nur die Darstellung.
+///
+/// Mit [formula] stehen Formeln darin: Die App bietet dazu die Umschreibungen
+/// aus `formula_rewrites.dart` an. Der Wert bleibt ein Text.
 final class TextFieldKind extends FieldKind {
   final bool multiline;
-  const TextFieldKind({this.multiline = false});
+  final bool formula;
+  const TextFieldKind({this.multiline = false, this.formula = false});
 }
 
 /// Ganze Zahl (`int`). `1.5` ist ein Fehler, keine stille Rundung (TOOL-041).

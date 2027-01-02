@@ -194,6 +194,7 @@
   "result": "Ergebnis",
   "result_empty": "Noch kein Ergebnis.",
   "field.swap": "Tauschen",
+  "field.rewrite": "Zeichen ersetzen",
   "crypto.key_too_short": "Der Schlüssel ist kürzer als der Text. Was darüber hinausgeht, bleibt unverändert.",
   "codec.mode": "Richtung",
   "codec.encode": "Verschlüsseln",
