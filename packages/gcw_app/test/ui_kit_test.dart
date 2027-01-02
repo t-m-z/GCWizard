@@ -148,6 +148,50 @@ void main() {
     });
   }
 
+  test('Spalten: der Reihe nach und möglichst gleich lang', () {
+    expect(columnStarts([5, 5, 5, 5, 5, 5], 3), [0, 2, 4]);
+    expect(columnStarts([20, 1, 1, 1], 3), [0, 1]);
+    expect(columnStarts([3, 4], 1), [0]);
+    expect(columnStarts([], 3), isEmpty);
+  });
+
+  // Breit: Leiste oben, drei Spalten, jeder Sprung landet richtig (ui:APP-96).
+  testWidgets('A–Z-Leiste springt in alle Spalten', (tester) async {
+    setSurface(tester, const Size(1400, 800));
+    final items = [
+      for (var i = 0; i < 800; i++)
+        '${String.fromCharCode(65 + i * 25 ~/ 800)}${i.toString().padLeft(3, '0')}',
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: GcwGroupedList<String>(
+            items: items,
+            titleOf: (s) => s,
+            itemBuilder: (_, s) =>
+                SizedBox(height: s.hashCode.isEven ? 120 : 56, child: Text(s)),
+          ),
+        ),
+      ),
+    );
+    expect(tester.widgetList(find.byType(SliverCrossAxisExpanded)).length, 3);
+    // Nur sichtbare Zeilen sind gebaut.
+    expect(
+      find.textContaining(RegExp(r'^[A-Z]\d')).evaluate().length,
+      lessThan(120),
+    );
+    InkWell letter(String l) =>
+        tester.widget(find.byKey(ValueKey('gcw_grouped_list.letter.$l')));
+    expect(letter('Z').onTap, isNull);
+    expect(letter('#').onTap, isNull);
+    for (final l in ['Y', 'M', 'B', 'K']) {
+      await tester.tap(find.byKey(ValueKey('gcw_grouped_list.letter.$l')));
+      await tester.pumpAndSettle();
+      final first = items.firstWhere((s) => s.startsWith(l));
+      expect(find.text(first).hitTestable(), findsOneWidget, reason: l);
+    }
+  });
+
   testWidgets('ROT-13: zweite Ausgabe ist eine sortierbare Tabelle', (
     tester,
   ) async {

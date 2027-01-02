@@ -12,7 +12,14 @@
 ///   Einträgen.
 ///
 /// Die Liste filtert und sortiert nicht: Sie gruppiert, was sie bekommt.
+///
+/// Ab 600 dp steht die Leiste mit allen Buchstaben über der Liste, und die
+/// Gruppen laufen in bis zu drei Spalten (ui:APP-96). Jede Spalte ist ein
+/// eigener Sliver in einer `SliverCrossAxisGroup`; so baut auch die
+/// mehrspaltige Liste nur sichtbare Zeilen.
 library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +35,42 @@ String letterOf(String title) {
   final letter = umlauts[first] ?? first;
   return RegExp('[A-Z]').hasMatch(letter) ? letter : '#';
 }
+
+/// Verteilt Gruppen der Größe [sizes] der Reihe nach auf höchstens [columns]
+/// Spalten, so dass die längste Spalte so kurz wie möglich ist. Liefert je
+/// Spalte den Index ihrer ersten Gruppe.
+List<int> columnStarts(List<int> sizes, int columns) {
+  // Ein Kopf ist etwa so hoch wie eine halbe Zeile.
+  final heights = [for (final size in sizes) size * 2 + 1];
+  List<int> startsFor(int limit) {
+    final starts = <int>[];
+    var used = limit + 1;
+    for (final (i, height) in heights.indexed) {
+      if (used + height > limit) {
+        starts.add(i);
+        used = 0;
+      }
+      used += height;
+    }
+    return starts;
+  }
+
+  if (heights.isEmpty) return const [];
+  var low = heights.reduce(math.max);
+  var high = heights.fold(0, (sum, height) => sum + height);
+  while (low < high) {
+    final middle = (low + high) ~/ 2;
+    if (startsFor(middle).length <= columns) {
+      high = middle;
+    } else {
+      low = middle + 1;
+    }
+  }
+  return startsFor(low);
+}
+
+/// Schmalste Spalte bei normaler Schrift.
+const _minColumnWidth = 300;
 
 class GcwGroupedList<T> extends StatefulWidget {
   const GcwGroupedList({
@@ -91,6 +134,44 @@ class _GcwGroupedListState<T> extends State<GcwGroupedList<T>> {
     }
   }
 
+  /// Die [groups] mit [sizes] Einträgen in so vielen Spalten, wie Platz haben.
+  List<Widget> _inColumns(
+    BuildContext context,
+    BoxConstraints box,
+    List<int> sizes,
+    List<Widget> groups,
+  ) {
+    final width = MediaQuery.textScalerOf(context)
+        .scale(_minColumnWidth.toDouble());
+    final starts = columnStarts(
+      sizes,
+      (box.maxWidth / width).floor().clamp(1, 3),
+    );
+    if (starts.length < 2) return groups;
+    return [
+      SliverCrossAxisGroup(
+        slivers: [
+          for (final (column, start) in starts.indexed) ...[
+            if (column > 0)
+              const SliverConstrainedCrossAxis(
+                maxExtent: GcwMetrics.space16,
+                sliver: SliverToBoxAdapter(),
+              ),
+            SliverCrossAxisExpanded(
+              flex: 1,
+              sliver: SliverMainAxisGroup(
+                slivers: groups.sublist(
+                  start,
+                  starts.elementAtOrNull(column + 1),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final items = widget.items;
@@ -108,51 +189,113 @@ class _GcwGroupedListState<T> extends State<GcwGroupedList<T>> {
       (groups[letterOf(widget.titleOf(item))] ??= []).add(item);
     }
     final theme = Theme.of(context);
-    final list = CustomScrollView(
+    Widget group(String letter, List<T> members) => SliverMainAxisGroup(
+      slivers: [
+        PinnedHeaderSliver(
+          child: Container(
+            key: _headerKeys.putIfAbsent(letter, GlobalKey.new),
+            color: theme.scaffoldBackgroundColor, // deckt Zeilen darunter ab
+            padding: const EdgeInsets.fromLTRB(
+              GcwMetrics.space4,
+              GcwMetrics.space8,
+              GcwMetrics.space4,
+              GcwMetrics.space4,
+            ),
+            child: Semantics(
+              header: true,
+              child: Text(
+                letter,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.secondary, // accent-text
+                ),
+              ),
+            ),
+          ),
+        ),
+        SliverList.separated(
+          itemCount: members.length,
+          separatorBuilder: (_, _) => const SizedBox(height: GcwMetrics.space8),
+          itemBuilder: (context, i) => widget.itemBuilder(context, members[i]),
+        ),
+      ],
+    );
+    Widget list(List<Widget> slivers) => CustomScrollView(
       key: const ValueKey('gcw_grouped_list'),
       controller: _scroll,
-      slivers: [
-        for (final MapEntry(key: letter, value: members) in groups.entries)
-          SliverMainAxisGroup(
-            slivers: [
-              PinnedHeaderSliver(
-                child: Container(
-                  key: _headerKeys.putIfAbsent(letter, GlobalKey.new),
-                  color:
-                      theme.scaffoldBackgroundColor, // deckt Zeilen darunter ab
-                  padding: const EdgeInsets.fromLTRB(
-                    GcwMetrics.space4,
-                    GcwMetrics.space8,
-                    GcwMetrics.space4,
-                    GcwMetrics.space4,
-                  ),
-                  child: Semantics(
-                    header: true,
-                    child: Text(
-                      letter,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        color: theme.colorScheme.secondary, // accent-text
-                      ),
+      slivers: slivers,
+    );
+    final all = [
+      for (final MapEntry(:key, :value) in groups.entries) group(key, value),
+    ];
+    if (MediaQuery.sizeOf(context).width >= 600) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _LetterBar(letters: groups.keys.toSet(), onLetter: _jumpTo),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) => list(
+                _inColumns(context, box, [
+                  for (final members in groups.values) members.length,
+                ], all),
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    if (items.length < widget.scrubberMinItems) return list(all);
+    return Row(
+      children: [
+        Expanded(child: list(all)),
+        _Scrubber(letters: groups.keys.toList(), onLetter: _jumpTo),
+      ],
+    );
+  }
+}
+
+/// Leiste A–Z und `#` über der Liste (ui:APP-96). Buchstaben ohne Eintrag sind
+/// gedimmt und nicht bedienbar.
+class _LetterBar extends StatelessWidget {
+  const _LetterBar({required this.letters, required this.onLetter});
+
+  final Set<String> letters;
+  final ValueChanged<String> onLetter;
+
+  static final _all = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('')];
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final size = MediaQuery.textScalerOf(context)
+        .scale(GcwMetrics.space32)
+        .clamp(GcwMetrics.space32, 72.0);
+    return Wrap(
+      key: const ValueKey('gcw_grouped_list.bar'),
+      children: [
+        for (final letter in _all)
+          Semantics(
+            button: true,
+            enabled: letters.contains(letter),
+            child: InkWell(
+              key: ValueKey('gcw_grouped_list.letter.$letter'),
+              borderRadius: BorderRadius.circular(GcwMetrics.space8),
+              onTap: letters.contains(letter) ? () => onLetter(letter) : null,
+              child: SizedBox.square(
+                dimension: size,
+                child: Center(
+                  child: Text(
+                    letter,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: letters.contains(letter)
+                          ? null
+                          : theme.disabledColor,
                     ),
                   ),
                 ),
               ),
-              SliverList.separated(
-                itemCount: members.length,
-                separatorBuilder: (_, _) =>
-                    const SizedBox(height: GcwMetrics.space8),
-                itemBuilder: (context, i) =>
-                    widget.itemBuilder(context, members[i]),
-              ),
-            ],
+            ),
           ),
-      ],
-    );
-    if (items.length < widget.scrubberMinItems) return list;
-    return Row(
-      children: [
-        Expanded(child: list),
-        _Scrubber(letters: groups.keys.toList(), onLetter: _jumpTo),
       ],
     );
   }
