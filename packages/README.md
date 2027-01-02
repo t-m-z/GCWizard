@@ -575,6 +575,9 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
   DTMF hat acht Tasten für die Frequenzen statt zweier Auswahllisten. ([PR 201])
 - **Beghilos per Tippen (Vorschlag von Claude):** Unter dem Feld stehen die Ziffern in der Anordnung eines Taschenrechners. In
   der anderen Richtung sind es nur die Buchstaben, für die es eine Ziffer gibt. Die alte App hat hier keine Tasten. ([PR 230])
+- **Befunge-Quelltext (Vorschlag von Claude):** Das Feld zeigt Zeilennummern wie in der alten App, dazu die Befehle farbig:
+  Wege, Rechnen und Ein- und Ausgabe. Die alte App hatte solche Farben vorbereitet, aber abgeschaltet. Die Farben sind Rollen
+  des Themes statt fester Werte. ([PR 232])
 - **Eigener Standort an Koordinatenfeldern (Vorschlag von Claude):** Der Knopf übernimmt eine Messung sofort, wenn sie auf
   20 m genau ist, sonst nach zehn Sekunden die beste. Das Format des Feldes bleibt. Die alte App nahm immer die erste
   Messung. ([PR 200])
@@ -867,6 +870,9 @@ Hier widersprechen sich zwei Vorgaben, oder der Neubau weicht bewusst von einer 
 - **W23 Beispiel-Tools:** Spezifikation und Handbuch benutzen `divide`, `slow_counter`, `checker_image` und
   `flag_lookup` als Beispiele. **Anforderung:** Die App DARF diese Tools NICHT enthalten, Tests MÜSSEN eigene kleine
   Tools mitbringen. Entschieden von Thomas (TMZ) am 30.12.2026. ([PR 188])
+- **W24 Umbruch im Code-Editor:** Das UI-Handbuch lässt `GcwCodeEditor` auf kleinen Bildschirmen immer umbrechen. Ein
+  Befunge-Programm ist aber ein Raster, umgebrochen liest man es falsch. **Anforderung:** Zählt der Platz in der Zeile, MUSS
+  der Editor auf jedem Bildschirm waagerecht rollen. ([PR 232])
 
 ## Entscheidungen zur Seite „Über GC Wizard“
 
@@ -943,6 +949,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 - Tauschknopf und Hinweis bei zu kurzem Schlüssel ([PR 208])
 - Treffer im Text hervorheben ([PR 212])
 - Reguläre Ausdrücke frieren die App nicht mehr ein ([PR 215])
+- Zeilennummern und Farben im Befunge-Quelltext ([PR 232])
 - Zwei Wörter im Navajo-Wörterbuch berichtigen ([PR 228]; alte App: [PR 229])
 
 **Verknüpfungen zwischen Tools**
@@ -960,13 +967,13 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 - Info-Panel neben den Listen ([PR 220])
 - Mehrere Spalten und A–Z-Leiste ([PR 221])
 - Beschreibungen für Mitglieder der Familien ([PR 222])
-- Lücken, Widersprüche und PR-Nummern in dieser Datei ([PR 225])
+- Lücken, Widersprüche, PR-Nummern und erledigte Punkte in dieser Datei ([PR 225], [PR 231])
 
 ### Offen
 
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
-- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Dialog zum Ersetzen von Zeichen, Farben im Befunge-Quelltext
+- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Dialog zum Ersetzen von Zeichen
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
 - **Rechnen:** Zahlen über 2^53 in Formeln, Zeitgrenze der Zahlenpyramide
 - **Wartet auf eine Entscheidung:** Satellitenkarte (Schlüssel für Mapbox), Abfragen im Internet (Dow Jones, EAN, OEIS)
@@ -1172,3 +1179,5 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 228]: https://github.com/t-m-z/gcwizard/pull/228
 [PR 229]: https://github.com/t-m-z/gcwizard/pull/229
 [PR 230]: https://github.com/t-m-z/gcwizard/pull/230
+[PR 231]: https://github.com/t-m-z/gcwizard/pull/231
+[PR 232]: https://github.com/t-m-z/gcwizard/pull/232

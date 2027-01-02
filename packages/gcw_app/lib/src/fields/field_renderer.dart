@@ -7,6 +7,7 @@
 /// | Feldart (Kern)        | Widget hier                    | UI-Kit              |
 /// |-----------------------|--------------------------------|---------------------|
 /// | `TextFieldKind`       | `TextField`                    | `GcwTextInput`      |
+/// | … mit Quelltext       | `GcwCodeEditor`                | `GcwCodeEditor`     |
 /// | `IntegerFieldKind`    | `TextField` (Ziffern)          | `GcwNumberInput`    |
 /// | `DecimalFieldKind`    | `TextField` (Dezimal)          | `GcwNumberInput`    |
 /// | … mit `compass`       | `GcwCompassField`              | `GcwNumberInput`    |
@@ -43,6 +44,7 @@ import 'file_field.dart';
 import 'multi_select_field.dart';
 import 'seed_field.dart';
 import '../ui_kit/gcw_choice.dart';
+import '../ui_kit/gcw_code_editor.dart';
 import '../ui_kit/gcw_ellipsoid_choice.dart';
 import '../ui_kit/gcw_key_pad.dart';
 import '../ui_kit/gcw_text_input.dart';
@@ -61,7 +63,11 @@ final class FieldRenderContext {
     this.boardInput,
     this.location,
     this.keyPad,
+    this.codeSigns,
   });
+
+  /// Befehle im Quelltext für `TextFieldKind`, vom Tool.
+  final CodeSigns? codeSigns;
 
   /// Tasten unter dem Feld für `TextFieldKind`, vom Tool.
   final KeyPad? keyPad;
@@ -117,6 +123,16 @@ Widget buildField(FieldRenderContext c) => c.field.swapWith == null
       );
 
 Widget _buildField(FieldRenderContext c) => switch (c.field.kind) {
+  TextFieldKind() when c.codeSigns != null => GcwCodeEditor(
+    key: ValueKey('field:${c.field.id}'),
+    controller: c.form.textController(c.field.id),
+    label: c.text(c.field.labelKey),
+    locale: c.locale,
+    clipboard: c.clipboard,
+    language: GcwCodeLanguage.signs(c.codeSigns!),
+    wrap: false, // Der Platz eines Zeichens in der Zeile zählt.
+    errorText: c.errorText,
+  ),
   TextFieldKind(:final multiline) => _withKeyPad(
     c,
     _textInput(c, singleLine: !multiline),

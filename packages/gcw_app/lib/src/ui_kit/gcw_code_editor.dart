@@ -2,14 +2,14 @@
 /// (UI-Handbuch 41).
 ///
 /// Lange Zeilen bricht der Editor um; die Nummer steht dann an der ersten
-/// Zeile. Die Farben sind Rollen des Themes. Die Sprache ist ein Wert
+/// Zeile. Mit `wrap: false` rollt er stattdessen waagerecht. Die Farben sind Rollen des Themes. Die Sprache ist ein Wert
 /// ([GcwCodeLanguage]), damit sie die Wörter eines Tools nennen kann.
 library;
 
 import 'dart:math';
 
 import 'package:flutter/services.dart';
-import 'package:gcw_core/gcw_core.dart' show ClipboardService;
+import 'package:gcw_core/gcw_core.dart' show ClipboardService, CodeSigns;
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n.dart';
@@ -32,6 +32,20 @@ final class GcwCodeLanguage {
          caseSensitive: false,
        );
 
+  /// Befehle aus einzelnen Zeichen.
+  GcwCodeLanguage.signs(CodeSigns signs)
+    : keywords = const {},
+      names = const {},
+      _pattern = RegExp(
+        r'(?<comment>"[^"\n]*")'
+        '|(?<keyword>${_any(signs.flow)})'
+        '|(?<literal>${_any(signs.compute)})'
+        '|(?<strong>${_any(signs.io)})',
+      );
+
+  static String _any(String signs) =>
+      '(?:${signs.split('').map(RegExp.escape).join('|')})+';
+
   final Set<String> keywords;
 
   /// Eingebaute Funktionen und Konstanten.
@@ -49,21 +63,24 @@ final class GcwCodeLanguage {
     );
     final name = TextStyle(color: colors.secondary);
     final literal = TextStyle(color: colors.tertiary);
+    const strong = TextStyle(fontWeight: FontWeight.bold);
     final spans = <TextSpan>[];
     var end = 0;
     for (final match in _pattern.allMatches(text)) {
-      final TextStyle style;
-      if (match.namedGroup('word')?.toLowerCase() case final word?) {
-        if (keywords.contains(word)) {
-          style = keyword;
-        } else if (names.contains(word)) {
-          style = name;
-        } else {
-          continue;
-        }
-      } else {
-        style = match.namedGroup('comment') != null ? comment : literal;
-      }
+      final group = match.groupNames.firstWhere(
+        (name) => match.namedGroup(name) != null,
+      );
+      final word = match[0]!.toLowerCase();
+      final style = switch (group) {
+        'comment' => comment,
+        'keyword' => keyword,
+        'strong' => strong,
+        'word' when keywords.contains(word) => keyword,
+        'word' when names.contains(word) => name,
+        'word' => null,
+        _ => literal,
+      };
+      if (style == null) continue;
       if (match.start > end) {
         spans.add(TextSpan(text: text.substring(end, match.start)));
       }
@@ -111,6 +128,7 @@ class GcwCodeEditor extends StatefulWidget {
     required this.language,
     this.errorText,
     this.readOnly = false,
+    this.wrap = true,
   });
 
   /// Hält den Wert. Der Editor führt einen eigenen Controller für die Farben
@@ -122,6 +140,9 @@ class GcwCodeEditor extends StatefulWidget {
   final GcwCodeLanguage language;
   final String? errorText;
   final bool readOnly;
+
+  /// `false` für Quelltext, in dem der Platz in der Zeile zählt.
+  final bool wrap;
 
   @override
   State<GcwCodeEditor> createState() => _GcwCodeEditorState();
@@ -253,6 +274,13 @@ class _GcwCodeEditorState extends State<GcwCodeEditor> {
     );
   }
 
+  Widget _sideways(double width, Widget field) => widget.wrap
+      ? field
+      : SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: SizedBox(width: width, child: field),
+        );
+
   /// So gibt auch das Textfeld jeder Zeile dieselbe Höhe.
   static StrutStyle _strut(TextStyle style) =>
       StrutStyle.fromTextStyle(style, forceStrutHeight: true);
@@ -286,7 +314,7 @@ class _GcwCodeEditorState extends State<GcwCodeEditor> {
       textDirection: TextDirection.ltr,
       textScaler: scaler,
       strutStyle: _strut(style),
-    )..layout(maxWidth: max(0, textWidth));
+    )..layout(maxWidth: widget.wrap ? max(0, textWidth) : double.infinity);
     final numbers = [
       for (final start in starts)
         painter.getOffsetForCaret(TextPosition(offset: start), Rect.zero).dy,
@@ -313,37 +341,40 @@ class _GcwCodeEditorState extends State<GcwCodeEditor> {
               constraints: BoxConstraints(minHeight: minHeight),
               child: Semantics(
                 label: widget.label,
-                child: TextField(
-                  controller: _code,
-                  focusNode: _focus,
-                  readOnly: widget.readOnly,
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  smartDashesType: SmartDashesType.disabled,
-                  smartQuotesType: SmartQuotesType.disabled,
-                  keyboardType: TextInputType.multiline,
-                  maxLines: null,
-                  style: style,
-                  strutStyle: _strut(style),
-                  cursorWidth: cursorWidth,
-                  // Es scrollt der Rahmen, samt den Nummern.
-                  scrollPhysics: const NeverScrollableScrollPhysics(),
-                  decoration:
-                      InputDecoration.collapsed(
-                        hintText: null,
-                        filled: false,
-                        border: InputBorder.none,
-                      ).copyWith(
-                        // Den Rahmen zeichnet der `InputDecorator` außen.
-                        enabledBorder: InputBorder.none,
-                        focusedBorder: InputBorder.none,
-                      ),
-                  contextMenuBuilder: (context, state) => gcwTextContextMenu(
-                    context,
-                    state,
-                    locale: widget.locale,
-                    clipboard: widget.clipboard,
-                    inputType: GcwInputType.text,
+                child: _sideways(
+                  max(textWidth, painter.width) + cursorWidth + 1,
+                  TextField(
+                    controller: _code,
+                    focusNode: _focus,
+                    readOnly: widget.readOnly,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    smartDashesType: SmartDashesType.disabled,
+                    smartQuotesType: SmartQuotesType.disabled,
+                    keyboardType: TextInputType.multiline,
+                    maxLines: null,
+                    style: style,
+                    strutStyle: _strut(style),
+                    cursorWidth: cursorWidth,
+                    // Es scrollt der Rahmen, samt den Nummern.
+                    scrollPhysics: const NeverScrollableScrollPhysics(),
+                    decoration:
+                        InputDecoration.collapsed(
+                          hintText: null,
+                          filled: false,
+                          border: InputBorder.none,
+                        ).copyWith(
+                          // Den Rahmen zeichnet der `InputDecorator` außen.
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                        ),
+                    contextMenuBuilder: (context, state) => gcwTextContextMenu(
+                      context,
+                      state,
+                      locale: widget.locale,
+                      clipboard: widget.clipboard,
+                      inputType: GcwInputType.text,
+                    ),
                   ),
                 ),
               ),

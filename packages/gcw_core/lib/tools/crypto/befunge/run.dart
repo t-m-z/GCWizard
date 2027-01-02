@@ -7,13 +7,22 @@ import '../../../src/fields.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
+import '../../../src/source_code.dart';
 import '../../../src/tool.dart';
 import 'befunge.dart';
 import 'definition.dart';
 import 'model.dart';
 
-final class BefungeTool extends CodecTool<BefungeModel> {
+final class BefungeTool extends CodecTool<BefungeModel>
+    implements HasCodeSigns {
   const BefungeTool();
+
+  /// Beim Erzeugen steht im selben Feld der Text, den das Programm ausgibt.
+  @override
+  CodeSigns? codeSigns(String field, Map<String, Object?> values) =>
+      field == 'input' && values['mode'] == 'decode'
+      ? const CodeSigns(flow: '<>^v?|_#@', compute: r'+-*/%!`:\$gp', io: '&~.,')
+      : null;
 
   @override
   ToolDefinition get definition => befungeDefinition;
