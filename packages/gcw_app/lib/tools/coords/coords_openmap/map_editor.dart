@@ -14,6 +14,7 @@ import '../../../src/ui_kit/gcw_map.dart';
 import '../../../src/ui_kit/gcw_result.dart';
 import '../../../src/views/tool_view.dart';
 import 'details.dart';
+import 'lengths.dart';
 import 'dialogs.dart';
 
 /// Öffnet die Karte. Erst dann lädt sie Kacheln: Vorher erfährt kein fremder
@@ -96,6 +97,7 @@ class _MapEditorState extends State<_MapEditor> {
       clipboard: _c.clipboard,
       format: _c.coordinateFormat,
       ellipsoid: _c.ellipsoid,
+      lengthUnit: _c.lengthUnit,
       point: point,
       isNew: true,
     );
@@ -135,6 +137,7 @@ class _MapEditorState extends State<_MapEditor> {
       locale: _locale,
       format: _c.coordinateFormat,
       ellipsoid: _c.ellipsoid,
+      lengthUnit: _c.lengthUnit,
     );
     if (!mounted) return;
     switch (action) {
@@ -145,6 +148,7 @@ class _MapEditorState extends State<_MapEditor> {
           clipboard: _c.clipboard,
           format: _c.coordinateFormat,
           ellipsoid: _c.ellipsoid,
+          lengthUnit: _c.lengthUnit,
           point: point,
         );
         if (done && mounted) _changed();
@@ -173,6 +177,7 @@ class _MapEditorState extends State<_MapEditor> {
       line: line,
       locale: _locale,
       ellipsoid: _c.ellipsoid,
+      lengthUnit: _c.lengthUnit,
     );
     if (!mounted) return;
     switch (action) {
@@ -343,7 +348,7 @@ class _MapEditorState extends State<_MapEditor> {
           child: Text(
             _line!.points.length < 2
                 ? _t('line_hint')
-                : '${_t('line_hint')} ${lengthText(_line!.length(_c.ellipsoid))}',
+                : '${_t('line_hint')} ${lengthText(_line!.length(_c.ellipsoid), _c.lengthUnit)}',
           ),
         ),
       ),

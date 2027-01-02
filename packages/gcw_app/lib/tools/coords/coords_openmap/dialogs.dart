@@ -9,6 +9,7 @@ import '../../../src/l10n.dart';
 import '../../../src/tokens.dart';
 import '../../../src/tool_form.dart';
 import '../../../src/ui_kit/gcw_choice.dart';
+import 'lengths.dart';
 
 String openmapText(String locale, String name) =>
     tr(locale, 'coords_openmap.$name');
@@ -232,12 +233,7 @@ const _pointFields = ToolDefinition(
       FlagFieldKind(),
       defaultValue: false,
     ),
-    FieldSpec(
-      'radius',
-      'coords_openmap.radius',
-      DecimalFieldKind(),
-      defaultValue: 161,
-    ),
+    FieldSpec('radius', 'coords_openmap.radius', DecimalFieldKind()),
     FieldSpec('unit', 'coords_openmap.unit', UnitFieldKind(category: 'length')),
     FieldSpec(
       'same_color',
@@ -268,12 +264,20 @@ Future<bool> editPoint(
   required DrawnPoint point,
   required CoordinateFormatInfo? format,
   required Ellipsoid ellipsoid,
+  required UnitInfo lengthUnit,
   bool isNew = false,
 }) async =>
     await showDialog<bool>(
       context: context,
-      builder: (_) =>
-          _PointDialog(locale, clipboard, point, format, ellipsoid, isNew),
+      builder: (_) => _PointDialog(
+        locale,
+        clipboard,
+        point,
+        format,
+        ellipsoid,
+        lengthUnit,
+        isNew,
+      ),
     ) ??
     false;
 
@@ -284,6 +288,7 @@ class _PointDialog extends StatefulWidget {
     this.point,
     this.format,
     this.ellipsoid,
+    this.lengthUnit,
     this.isNew,
   );
 
@@ -292,6 +297,7 @@ class _PointDialog extends StatefulWidget {
   final DrawnPoint point;
   final CoordinateFormatInfo? format;
   final Ellipsoid ellipsoid;
+  final UnitInfo lengthUnit;
   final bool isNew;
 
   @override
@@ -304,6 +310,13 @@ class _PointDialogState extends State<_PointDialog> {
   late int _color = widget.point.color;
   late int _circleColor = widget.point.shownCircleColor;
   AppException? _error;
+
+  /// Der Radius, wie das Feld ihn anfangs zeigt. Ein neuer Kreis beginnt mit
+  /// dem Mindestabstand zweier Geocaches.
+  late final _radiusText = switch (widget.point.radius) {
+    null => lengthNumber(161, widget.lengthUnit),
+    final radius => lengthNumber(radius, widget.lengthUnit, extraDigits: 4),
+  };
 
   @override
   void initState() {
@@ -321,7 +334,8 @@ class _PointDialogState extends State<_PointDialog> {
         'format': format.key,
         'subtype': ?format.options().subtype,
         'has_circle': point.radius != null,
-        'radius': ?point.radius,
+        'radius': _radiusText,
+        'unit': widget.lengthUnit.key,
         'same_color': point.circleColor == null,
         'movable': point.movable,
         'visible': point.visible,
@@ -364,7 +378,15 @@ class _PointDialogState extends State<_PointDialog> {
           .firstWhere((category) => category.key == 'length')
           .units
           .firstWhere((unit) => unit.key == _form.picked('unit'));
-      radius = value == null ? null : value * unit.factor;
+      // Unverändert bleibt der genaue Wert, nicht der gerundete.
+      final same =
+          _form.textController('radius').text == _radiusText &&
+          unit.key == widget.lengthUnit.key;
+      radius = same && widget.point.radius != null
+          ? widget.point.radius
+          : value == null
+          ? null
+          : value * unit.factor;
       if (radius == null || !radius.isFinite || radius <= 0) {
         return setState(
           () => _error = const AppException(
