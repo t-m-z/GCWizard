@@ -20,50 +20,205 @@ Iterable<List<int>?> pyramidBases(Pyramid known) sync* {
   final solved = _eliminate(equations, size);
   if (solved == null) return;
 
-  final limits = [
-    for (var i = 0; i < size; i++)
-      [
-            for (final equation in equations)
-              if (equation[i] > BigInt.zero)
-                (equation.last ~/ equation[i]).toInt(),
-          ].fold<int?>(null, (a, b) => a == null || b < a ? b : a) ??
-          _largest,
-  ];
-  // Kann der Anfang [base] noch alle Gleichungen erfüllen?
-  bool possible(List<int> base) => equations.every((equation) {
-    var least = BigInt.zero, most = BigInt.zero;
-    for (var i = 0; i < size; i++) {
-      if (equation[i] == BigInt.zero) continue;
-      final value = i < base.length ? base[i] : null;
-      least += equation[i] * BigInt.from(value ?? 0);
-      most += equation[i] * BigInt.from(value ?? limits[i]);
+  final bounds = _Bounds(known, [...equations, ...solved.values]);
+  // Offene Anfänge; der letzte ist der nächste. Je Stein liegt nur der kleinste
+  // noch nicht geprüfte Wert da, sonst wären es zu viele. Die Grenzen gelten
+  // für alle Steine, wenn [base] feststeht.
+  final open = <(List<int> base, int value, _Ranges ranges)>[];
+  void add(List<int> base, _Ranges ranges) {
+    final i = base.length;
+    if (i < size) {
+      open.add((base, ranges.low[bounds.ground + i], ranges));
+    } else {
+      open.add((base, 0, ranges));
     }
-    return least <= equation.last && equation.last <= most;
-  });
+  }
 
-  // Offene Anfänge; der letzte ist der nächste. Je freiem Stein liegt nur der
-  // kleinste noch nicht geprüfte Wert da, sonst wären es zu viele.
-  final open = <(List<int> base, int value)>[(const [], 0)];
+  final start = bounds.start;
+  if (!bounds.narrow(start)) return;
+  add(const [], start);
   while (open.isNotEmpty) {
-    final (base, value) = open.removeLast();
+    final (base, value, ranges) = open.removeLast();
     final i = base.length;
     if (i == size) {
       yield base;
       continue;
     }
+    final stone = bounds.ground + i;
     final row = solved[i];
-    if (row == null) {
-      if (value < limits[i]) open.add((base, value + 1));
-      final next = [...base, value];
-      if (possible(next)) open.add((next, 0));
-    } else {
-      final fixed = _divide(row, i, base);
-      if (fixed != null && fixed >= 0) {
-        final next = [...base, fixed];
-        if (possible(next)) open.add((next, 0));
-      }
+    final fixed = row == null ? value : _divide(row, i, base);
+    if (row == null && value < ranges.high[stone]) {
+      open.add((base, value + 1, ranges));
+    }
+    if (fixed != null &&
+        fixed >= ranges.low[stone] &&
+        fixed <= ranges.high[stone]) {
+      final next = ranges.copy()
+        ..low[stone] = fixed
+        ..high[stone] = fixed;
+      if (bounds.narrow(next)) add([...base, fixed], next);
     }
     yield null;
+  }
+}
+
+/// Kleinster und größter möglicher Wert je Stein, Reihe für Reihe von der
+/// Spitze.
+final class _Ranges {
+  _Ranges(this.low, this.high);
+
+  final List<int> low, high;
+
+  _Ranges copy() => _Ranges([...low], [...high]);
+}
+
+/// Engt die Werte aller Steine ein: über die Summe je drei Steine und über die
+/// Gleichungen in den Grundsteinen.
+final class _Bounds {
+  _Bounds(this.known, List<List<BigInt>> equations) {
+    final size = known.length;
+    for (final equation in equations) {
+      // Darüber rechnet das Web nicht mehr genau.
+      final largest = equation.fold(BigInt.zero, (sum, v) => sum + v.abs());
+      if (largest * BigInt.from(_most) > BigInt.from(0x1FFFFFFFFFFFFF))
+        continue;
+      _rows.add([for (final value in equation) value.toInt()]);
+    }
+    ground = size * (size - 1) ~/ 2;
+  }
+
+  /// Obergrenze eines Grundsteins.
+  static const _most = 99999;
+
+  /// Danach lohnt sich weiteres Einengen nicht.
+  static const _rounds = 30;
+
+  final Pyramid known;
+  final List<List<int>> _rows = [];
+
+  /// Nummer des ersten Grundsteins.
+  late final int ground;
+
+  _Ranges get start {
+    final size = known.length;
+    final low = <int>[], high = <int>[];
+    for (final (row, stones) in known.indexed) {
+      for (final (i, value) in stones.indexed) {
+        low.add(value ?? 0);
+        var most = value;
+        // Ein Stein ist nie größer als ein bekannter über ihm.
+        for (var y = 0; y < row; y++) {
+          for (var x = i - (row - y); x <= i; x++) {
+            if (x < 0 || x > y) continue;
+            final above = known[y][x];
+            if (above != null && (most == null || above < most)) most = above;
+          }
+        }
+        high.add(most ?? (row == size - 1 ? _largest : -1));
+      }
+    }
+    // Was kein bekannter Stein begrenzt, begrenzen die Steine darunter.
+    for (var row = size - 2, at = ground - 1; row >= 0; row--) {
+      for (var i = row; i >= 0; i--, at--) {
+        if (high[at] < 0) high[at] = high[at + row + 1] + high[at + row + 2];
+      }
+    }
+    return _Ranges(low, high);
+  }
+
+  /// Engt [ranges] ein; `false`, wenn für einen Stein nichts übrig bleibt.
+  bool narrow(_Ranges ranges) {
+    final _Ranges(:low, :high) = ranges;
+    var changed = true;
+    for (var round = 0; changed && round < _rounds; round++) {
+      changed = false;
+      for (var row = 0, top = 0; row < known.length - 1; row++) {
+        for (var i = 0; i <= row; i++, top++) {
+          final a = top + row + 1, b = a + 1;
+          if (low[a] + low[b] > low[top]) {
+            low[top] = low[a] + low[b];
+            changed = true;
+          }
+          if (high[a] + high[b] < high[top]) {
+            high[top] = high[a] + high[b];
+            changed = true;
+          }
+          for (final (one, other) in [(a, b), (b, a)]) {
+            if (low[top] - high[other] > low[one]) {
+              low[one] = low[top] - high[other];
+              changed = true;
+            }
+            if (high[top] - low[other] < high[one]) {
+              high[one] = high[top] - low[other];
+              changed = true;
+            }
+          }
+          if (low[top] > high[top] || low[a] > high[a] || low[b] > high[b]) {
+            return false;
+          }
+        }
+      }
+      for (final row in _rows) {
+        switch (_narrowRow(row, low, high)) {
+          case null:
+            return false;
+          case final more:
+            changed |= more;
+        }
+      }
+    }
+    return true;
+  }
+
+  /// Engt die Grundsteine über eine Gleichung ein: Hat sich etwas geändert?
+  /// `null` bei einem Widerspruch.
+  bool? _narrowRow(List<int> row, List<int> low, List<int> high) {
+    final size = row.length - 1;
+    // Der Rest, wenn alle Grundsteine so klein oder so groß wie möglich
+    // beitragen.
+    var most = row.last, least = row.last;
+    var rest = row.last, common = 0;
+    for (var i = 0; i < size; i++) {
+      final factor = row[i];
+      if (factor == 0) continue;
+      final a = low[ground + i], b = high[ground + i];
+      if (a == b) {
+        rest -= factor * a;
+      } else {
+        common = common.gcd(factor);
+      }
+      most -= factor * (factor > 0 ? a : b);
+      least -= factor * (factor > 0 ? b : a);
+    }
+    if (most < 0 || least > 0) return null;
+    if (common == 0 ? rest != 0 : rest % common != 0) return null;
+    var changed = false;
+    for (var i = 0; i < size; i++) {
+      final factor = row[i], at = ground + i;
+      final a = low[at], b = high[at];
+      if (factor == 0 || a == b) continue;
+      final step = factor.abs();
+      // Die Summen bleiben richtig, auch wenn Grenzen in dieser Schleife enger
+      // werden; die nächste Runde rechnet sie neu.
+      final int lowest, highest;
+      if (factor > 0) {
+        lowest = b - (-least) ~/ step;
+        highest = a + most ~/ step;
+      } else {
+        lowest = b - most ~/ step;
+        highest = a + (-least) ~/ step;
+      }
+      if (lowest > a) {
+        low[at] = lowest;
+        changed = true;
+      }
+      if (highest < b) {
+        high[at] = highest;
+        changed = true;
+      }
+      if (low[at] > high[at]) return null;
+    }
+    return changed;
   }
 }
 

@@ -148,18 +148,23 @@ Future<Result<ToolOutput>> solveNumberBoard(
   );
 }
 
-/// Bild und Text der Lösung. Gibt es mehrere, steht ihre Zahl davor.
+/// Bild und Text der Lösung. Gibt es mehrere, steht ihre Zahl davor. Mit
+/// [stoppedKey] hat die Suche vorzeitig aufgehört; der Text dazu sagt es.
 ToolOutput boardOutput({
   required String id,
   required int count,
   required int max,
   required String text,
   required PainterScene scene,
+  String? stoppedKey,
 }) => SectionsOutput([
-  if (count > 1)
+  if (count > 1 || stoppedKey != null)
     (
       labelKey: 'board.count',
-      output: TextOutput(count == max ? '≥ $max' : '$count'),
+      output: TextOutput(
+        count == max || stoppedKey != null ? '≥ $count' : '$count',
+        noticeKey: stoppedKey,
+      ),
     ),
   (
     labelKey: 'board.solution',
