@@ -56,6 +56,22 @@ void main() {
     });
   }
 
+  test(
+    'Beghilos: jede Taste ergibt ein Zeichen, in beide Richtungen',
+    () async {
+      for (final type in ['lower_g_to_six', 'nine_to_six']) {
+        for (final mode in ['encode', 'decode']) {
+          final pad = await _pad('beghilos', {'mode': mode, 'type': type});
+          for (final key in _texts(pad).where((key) => key != ' ')) {
+            final values = {'mode': mode, 'type': type, 'input': key};
+            final result = _text(await runOk('beghilos', values));
+            expect(result, hasLength(1), reason: '$values');
+          }
+        }
+      }
+    },
+  );
+
   test('Morse: Die Tasten tippen lesbare Zeichen', () async {
     for (final (code, text, expected) in [
       ('itu', '.- -... | -.-.', 'AB C'),

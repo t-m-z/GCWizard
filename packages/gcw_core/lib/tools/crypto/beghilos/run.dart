@@ -4,6 +4,7 @@ library;
 import '../../../domain/segment_display/segment_display.dart';
 import '../../../domain/segment_display/segment_scene.dart';
 import '../../../src/fields.dart';
+import '../../../src/key_pad.dart';
 import '../../../src/output.dart';
 import '../../../src/result.dart';
 import '../../../src/run_contract.dart';
@@ -12,8 +13,24 @@ import '../../../domain/segment_display/beghilos.dart';
 import 'definition.dart';
 import 'model.dart';
 
-final class BeghilosTool extends CodecTool<BeghilosModel> {
+final class BeghilosTool extends CodecTool<BeghilosModel> implements HasKeyPad {
   const BeghilosTool();
+
+  /// Ziffern wie auf dem Taschenrechner; beim Verschlüsseln die Buchstaben, für
+  /// die es eine Ziffer gibt.
+  @override
+  KeyPad? keyPad(String field, Map<String, Object?> values) => field != 'input'
+      ? null
+      : KeyPad([
+          for (final row
+              in values['mode'] == 'decode'
+                  ? const ['789', '456', '123', '0. ']
+                  : const ['BEGgH', 'ILOSZ', '. '])
+            [
+              for (final key in row.split(''))
+                key == ' ' ? PadKey.space : PadKey(key),
+            ],
+        ]);
 
   @override
   ToolDefinition get definition => beghilosDefinition;
