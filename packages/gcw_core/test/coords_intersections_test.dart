@@ -129,11 +129,6 @@ void main() {
           expect(distance(at(b), point), closeTo(7000, 1e-6));
         }
       }
-      final none = await runErr(
-        id,
-        dec({'a': '50, 8', 'b': '51, 8'}, {'radius_a': 1, 'radius_b': 1}),
-      );
-      expect(none.code, 'error_no_intersection');
       final same = await runErr(
         id,
         dec({'a': '50, 8', 'b': '50, 8'}, {'radius_a': 5, 'radius_b': 5}),
@@ -144,6 +139,37 @@ void main() {
         dec({'a': '50, 8', 'b': '50, 9'}, {'radius_a': 5, 'radius_b': -5}),
       );
       expect(negative.fields['field'], 'radius_b');
+    });
+
+    test('ohne Schnittpunkt bleibt die Karte mit Kreisen und Linie', () async {
+      for (final (id, places, numbers, lines) in [
+        (
+          'coords_intersecttwocircles',
+          {'a': '50, 8', 'b': '51, 8'},
+          {'radius_a': 1, 'radius_b': 1},
+          2,
+        ),
+        (
+          'coords_intersectthreecircles',
+          {'a': '50, 8', 'b': '51, 8', 'c': '52, 8'},
+          {'radius_a': 1, 'radius_b': 1, 'radius_c': 1},
+          3,
+        ),
+        (
+          'coords_intersectbearingcircle',
+          {'start': '50, 8', 'center': '51, 8'},
+          {'bearing': 90, 'radius': 1000},
+          2,
+        ),
+      ]) {
+        final output = await runOk(id, dec(places, numbers));
+        final section = (output as SectionsOutput).sections.single;
+        expect(section.labelKey, 'intersections.none', reason: id);
+        final scene = (section.output as MapOutput).scene;
+        expect(scene.points, hasLength(places.length), reason: id);
+        expect(scene.lines, hasLength(lines), reason: id);
+        expect(output.copy, isNull, reason: id);
+      }
     });
 
     test('Berührung ergibt einen Punkt zwischen den Mittelpunkten', () async {
