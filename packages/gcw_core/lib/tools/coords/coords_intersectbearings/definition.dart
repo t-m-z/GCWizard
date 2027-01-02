@@ -16,13 +16,13 @@ const coordsIntersectbearingsDefinition = ToolDefinition(
     FieldSpec(
       'bearing_a',
       'coords_intersectbearings.bearing_a',
-      DecimalFieldKind(),
+      DecimalFieldKind(compass: true),
     ),
     FieldSpec('b', 'coords_intersectbearings.b', CoordinateFieldKind()),
     FieldSpec(
       'bearing_b',
       'coords_intersectbearings.bearing_b',
-      DecimalFieldKind(),
+      DecimalFieldKind(compass: true),
     ),
     ellipsoidField,
   ]),

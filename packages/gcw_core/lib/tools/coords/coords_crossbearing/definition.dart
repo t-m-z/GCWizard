@@ -13,9 +13,17 @@ const coordsCrossbearingDefinition = ToolDefinition(
   opensTools: ['coords_openmap'],
   body: FormBody([
     FieldSpec('a', 'coords_crossbearing.a', CoordinateFieldKind()),
-    FieldSpec('bearing_a', 'coords_crossbearing.bearing_a', DecimalFieldKind()),
+    FieldSpec(
+      'bearing_a',
+      'coords_crossbearing.bearing_a',
+      DecimalFieldKind(compass: true),
+    ),
     FieldSpec('b', 'coords_crossbearing.b', CoordinateFieldKind()),
-    FieldSpec('bearing_b', 'coords_crossbearing.bearing_b', DecimalFieldKind()),
+    FieldSpec(
+      'bearing_b',
+      'coords_crossbearing.bearing_b',
+      DecimalFieldKind(compass: true),
+    ),
     ellipsoidField,
   ]),
   keywords: ['coords_crossbearing.keywords'],

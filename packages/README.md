@@ -350,6 +350,9 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
   Von Thomas (TMZ) am 29.12.2026 gemergt. ([PR 115]; alte App: [PR 116])
 - **Kreise ohne Schnittpunkt (Vorschlag von Claude):** Wie in der alten App bleibt die Karte mit den Kreisen zu sehen, damit
   man erkennt, woran es liegt. Das gilt auch für Linie und Kreis; die Linie reicht dann am Kreis vorbei. ([PR 226])
+- **Kompassrose (Vorschlag von Claude):** Neben jeder Peilung in Grad steht wie in der alten App eine Auswahl der 32
+  Himmelsrichtungen. Sie schreibt die Grad ins Feld. Liegt die eingegebene Zahl genau auf einer Richtung, steht ihr Name
+  darunter. ([PR 227])
 - **Napoleon-Punkte:** Der erste gehört immer zu den Dreiecken außen auf den Seiten, der zweite zu denen innen. In der
   alten App hing das davon ab, in welcher Reihenfolge die Ecken eingegeben wurden Von Thomas (TMZ) am 29.12.2026 gemergt.
   ([PR 117]; alte App: [PR 118])
@@ -784,6 +787,9 @@ Die Nummern gelten nur in dieser Datei.
   und Zahl der Tools zeigen. ([PR 220])
 - **L36 Kurze Plus Codes:** Der Umgang mit Codes, denen der Anfang fehlt, fehlt. **Anforderung:** Koordinatenfelder
   MÜSSEN sie ablehnen und auf das Tool „Kurze Plus Codes“ verweisen. ([PR 223])
+- **L37 Himmelsrichtungen:** Die Ablöseliste ersetzt `GCWBearing` durch ein Zahlenfeld und nennt die Auswahl der
+  Richtungen nicht. **Anforderung:** Felder für eine Peilung in Grad MÜSSEN die 32 Himmelsrichtungen zur Auswahl anbieten
+  (`DecimalFieldKind(compass: true)`); der Wert bleibt eine Zahl. ([PR 227])
 
 ## Widersprüche in der Spezifikation
 
@@ -883,7 +889,6 @@ Claude fragt vorher bei neuen Paketen, bei Löschungen, bei Anfragen ins Interne
 
 Offen sind noch:
 
-- **Koordinaten und Karte:** Kompassrose
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
 - **Texte und Codes:** Navajo-Wörterbuch, Wörter der Telegrafen-Codebücher, Beghilos per Tippen, Dialog zum Ersetzen von
@@ -1074,3 +1079,4 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 222]: https://github.com/t-m-z/gcwizard/pull/222
 [PR 223]: https://github.com/t-m-z/gcwizard/pull/223
 [PR 226]: https://github.com/t-m-z/gcwizard/pull/226
+[PR 227]: https://github.com/t-m-z/gcwizard/pull/227

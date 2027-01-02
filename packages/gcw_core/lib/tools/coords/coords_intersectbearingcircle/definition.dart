@@ -22,7 +22,7 @@ const coordsIntersectbearingcircleDefinition = ToolDefinition(
     FieldSpec(
       'bearing',
       'coords_intersectbearingcircle.bearing',
-      DecimalFieldKind(),
+      DecimalFieldKind(compass: true),
     ),
     FieldSpec(
       'center',

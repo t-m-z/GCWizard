@@ -29,7 +29,7 @@ const coordsOrthogonalprojectionBearingDefinition = ToolDefinition(
     FieldSpec(
       'bearing',
       'coords_orthogonalprojection_bearing.bearing',
-      DecimalFieldKind(),
+      DecimalFieldKind(compass: true),
     ),
     ellipsoidField,
   ]),
