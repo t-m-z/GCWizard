@@ -283,7 +283,7 @@ class _ToolListPageState extends State<ToolListPage> {
                             locale: locale,
                             onTap: () => widget.onOpen(tool),
                             info: widget.infoOf(tool),
-                            besidePanel: panel,
+                            starOnly: true,
                           ),
                           null => _GroupTile(
                             key: ValueKey('group.${entry.group}'),
@@ -334,6 +334,7 @@ class _GroupTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Card(
     margin: EdgeInsets.zero,
+    clipBehavior: Clip.antiAlias,
     child: ListTile(
       leading: const CircleAvatar(child: Icon(Icons.folder_outlined)),
       title: Text(

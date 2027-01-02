@@ -109,6 +109,24 @@ void main() {
     expect(find.byKey(const ValueKey('tool.menu.info')), findsOneWidget);
   });
 
+  testWidgets('Umschalt+F10 öffnet das Menü der Zeile', (tester) async {
+    await _start(tester);
+    Focus.of(
+      tester.element(
+        find.descendant(
+          of: _row('abaddon'),
+          matching: find.text('Abaddon Code'),
+        ),
+      ),
+    ).requestFocus();
+    await tester.pump();
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.f10);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('tool.menu.info')), findsOneWidget);
+  });
+
   testWidgets('zeigt auch Gruppen', (tester) async {
     await _start(tester, query: englishTexts['group.letter_codes']!);
     expect(_inPanel('group.letter_codes.description'), findsOneWidget);

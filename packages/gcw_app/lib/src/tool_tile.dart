@@ -8,8 +8,10 @@
 /// - **Menü:** Langdruck öffnet es als Sheet (kompakt). Ab 600 dp ist es
 ///   **nie** nur per Langdruck erreichbar: Die Zeile hat eine eigene Spalte,
 ///   in der die Aktionen als Knöpfe sichtbar stehen (nutzt den freien Platz).
+///   Ausnahme: `starOnly` in den mehrspaltigen Listen.
 library;
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:gcw_core/gcw_core.dart';
 
@@ -124,7 +126,7 @@ class ToolTile extends StatelessWidget {
     this.info = ToolTileInfo.none,
     this.hit,
     this.focusNode,
-    this.besidePanel = false,
+    this.starOnly = false,
   });
 
   final ToolDefinition tool;
@@ -136,9 +138,10 @@ class ToolTile extends StatelessWidget {
   final ToolSearchHit? hit;
   final FocusNode? focusNode;
 
-  /// Neben dem Info-Panel zeigt die Zeile nur den Stern offen; das ganze Menü
-  /// kommt mit Langdruck oder Rechtsklick (ui:APP-97, ui:APP-103).
-  final bool besidePanel;
+  /// Auch auf breiten Bildschirmen nur den Stern offen zeigen, damit die Zeile
+  /// in eine Spalte passt. Das ganze Menü kommt mit Langdruck, Rechtsklick oder
+  /// der Kontexttaste (ui:APP-97, ui:APP-103).
+  final bool starOnly;
   final String locale;
   final VoidCallback onTap;
   final ToolTileInfo info;
@@ -195,18 +198,18 @@ class ToolTile extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           for (final action in info.actions)
-            if (!besidePanel || action.id == 'favorite')
+            if (!starOnly || action.id == 'favorite')
               IconButton(
                 key: ValueKey('tool.menu.${action.id}'),
                 tooltip: action.label,
                 icon: Icon(action.icon),
                 onPressed: action.onSelected,
               ),
-          Icon(
-            tool.runMode == RunMode.manual
-                ? Icons.timelapse
-                : Icons.chevron_right,
-          ),
+          // In einer Spalte zählt jeder Punkt Breite: kein Pfeil (ui:APP-97).
+          if (tool.runMode == RunMode.manual)
+            const Icon(Icons.timelapse)
+          else if (!starOnly)
+            const Icon(Icons.chevron_right),
         ],
       );
     } else {
@@ -216,9 +219,16 @@ class ToolTile extends StatelessWidget {
     }
     final row = Card(
       margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias, // Ecken auch beim Überfahren rund
       child: ListTile(
         key: ValueKey(['tool.${tool.id}', ?memberId].join('.')),
         focusNode: focusNode,
+        contentPadding: starOnly && wide
+            ? const EdgeInsetsDirectional.only(
+                start: GcwMetrics.space12,
+                end: GcwMetrics.space4,
+              )
+            : null,
         leading: CircleAvatar(child: Icon(iconFor(tool.category))),
         title: Text.rich(
           _title(context),
@@ -264,15 +274,19 @@ class ToolTile extends StatelessWidget {
         onTap: onTap,
         // Kompakt: Langdruck öffnet das Menü als Sheet. Ab 600 dp gibt es
         // stattdessen die offene Aktionsspalte (kein Langdruck).
-        onLongPress: hasMenu && (!wide || besidePanel)
+        onLongPress: hasMenu && (!wide || starOnly)
             ? () => showToolActions(context, info.actions)
             : null,
       ),
     );
-    if (!hasMenu || !besidePanel) return row;
-    return GestureDetector(
-      onSecondaryTap: () => showToolActions(context, info.actions),
-      child: row,
+    if (!hasMenu || !starOnly) return row;
+    void openMenu() => showToolActions(context, info.actions);
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.contextMenu): openMenu,
+        const SingleActivator(LogicalKeyboardKey.f10, shift: true): openMenu,
+      },
+      child: GestureDetector(onSecondaryTap: openMenu, child: row),
     );
   }
 }
