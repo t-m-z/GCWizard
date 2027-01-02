@@ -300,7 +300,8 @@ const navajoDictionary = <(String, String)>[
   ('ESTABLISH', 'HAS-TAY-DZAH'),
   ('ESTIMATE', 'BIH-KE-TSE-HOD-DES-KEZ'),
   ('EVACUATE', 'HA-NA'),
-  ('EXCEPT', 'NA-WOL-NE'),
+  // Die Quelle druckt „EXCEPT“, übersetzt das Navajo-Wort aber mit „expect“.
+  ('EXPECT', 'NA-WOL-NE'),
   ('EXCEPT', 'NEH-DIH'),
   ('EXCHANGE', 'ALH-NAHL-YAH'),
   ('EXECUTE', 'A-DO-NIL'),
@@ -533,7 +534,7 @@ const navajoDictionary = <(String, String)>[
   ('SAILOR', 'CHA-LE-GAI'),
   ('SALVAGE', 'NA-HAS-GLAH'),
   ('SAT', 'BIH-LA-SANA-CID-DA-HI'),
-  ('SCARLET', 'REDLHE-CHI'),
+  ('SCARLET', 'LHE-CHI'),
   ('SCHEDULE', 'BEH-EH-HO-ZINI'),
   ('SCOUT', 'HA-A-SID-AL-SIZI-GIH'),
   ('SCREEN', 'BESH-NA-NES-DIZI'),

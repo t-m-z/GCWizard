@@ -276,6 +276,10 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
   nicht und las ß und ch als „sch“. Der Pokémon-Code las manche Wörter falsch. Bei Schiffe versenken hieß Spalte 52 „B@“
   statt „AZ“. Im Navajo-Wörterbuch stand bei ARE die Übersetzung „BIG“ im Code. In beiden Apps berichtigt, von Thomas (TMZ)
   am 29.12.2026 gemergt. ([PR 80]; alte App: [PR 79])
+- **Navajo-Wörterbuch (Vorschlag von Claude):** Alle 614 Begriffe sind mit dem Wörterbuch von 1945 verglichen. SCARLET heißt
+  LHE-CHI; die alte App hatte die Übersetzung „RED“ davor. NA-WOL-NE bedeutet EXPECT: Die Quelle druckt zweimal EXCEPT,
+  übersetzt dieses Wort aber mit „expect“. NESH-CHEE für N steht nicht in der Quelle, dCode benutzt es aber; es
+  bleibt. ([PR 228]; alte App: [PR 229])
 - **Slash & Pipe, Bacon-Chiffre im Text, RC4 und Rabbit:** Bei Slash & Pipe hatten J und P sowie K und Q (je nach Tafel)
   denselben Code wie ein anderer Buchstabe; richtig sind die Formen der Symboltabellen. Die Bacon-Untersuchung erkannte
   Codes aus 0 und 1 oder mit Leerzeichen nicht. RC4 und Rabbit lasen Binärzahlen ohne Leerzeichen als eine einzige Zahl.
@@ -891,7 +895,7 @@ Offen sind noch:
 
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
-- **Texte und Codes:** Navajo-Wörterbuch, Wörter der Telegrafen-Codebücher, Beghilos per Tippen, Dialog zum Ersetzen von
+- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Beghilos per Tippen, Dialog zum Ersetzen von
   Zeichen, Farben im Befunge-Quelltext
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
 - **Rechnen:** Zahlen über 2^53 in Formeln, Zeitgrenze der Zahlenpyramide
@@ -1080,3 +1084,5 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 223]: https://github.com/t-m-z/gcwizard/pull/223
 [PR 226]: https://github.com/t-m-z/gcwizard/pull/226
 [PR 227]: https://github.com/t-m-z/gcwizard/pull/227
+[PR 228]: https://github.com/t-m-z/gcwizard/pull/228
+[PR 229]: https://github.com/t-m-z/gcwizard/pull/229
