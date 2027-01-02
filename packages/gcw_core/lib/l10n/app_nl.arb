@@ -4549,5 +4549,6 @@
   "symboltables_zodiac_z340.description": "Zonder de letters JKQXZ, omdat ze niet in het bericht werden gebruikt",
   "symboltables_zodiac_z408.description": "Zonder de letters JQZ omdat ze niet gebruikt werden in het bericht",
   "wherigo.description": "Haalt gegevens van Wherigo Cartridges op. Toont mediabestand, tekstberichten, zones en zelfs mogelijke dialoogantwoorden.",
-  "group.language_games.description": "Geheimtalen voor kinderen"
+  "group.language_games.description": "Geheimtalen voor kinderen",
+  "coords_shortpluscode.place": "Coördinaat"
 }

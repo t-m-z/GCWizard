@@ -1,0 +1,14 @@
+{
+  "tool.coords_shortpluscode": "Short Plus Codes",
+  "coords_shortpluscode.code": "Plus Code (short or full)",
+  "coords_shortpluscode.near": "Nearby place",
+  "coords_shortpluscode.place": "Coordinate",
+  "coords_shortpluscode.full": "Full code",
+  "coords_shortpluscode.short": "Short code",
+  "coords_shortpluscode.far": "Not shortened: the place is more than 0.3° away.",
+  "coords_shortpluscode.area": "Not shortened: codes with zeros stand for a large area.",
+  "coords_shortpluscode.keywords": "olc open location code plus code google maps shorten recover reference location",
+  "coords_shortpluscode.description": "Completes short Plus Codes from map services using a nearby place, and shortens full ones",
+  "coords_shortpluscode.example": "CJ+2VX, 51.37 −1.21 → 9C3W9QCJ+2VX",
+  "error_coords_shortpluscode": "Not a Plus Code. Expected something like CJ+2VX or 9C3W9QCJ+2VX."
+}

@@ -2237,5 +2237,6 @@
   "symboltables_icecodes.description": "Kuvailee jääpintojen kuntoa vesimuodostumissa",
   "symboltables_tamil_numerals.description": "Intialainen skripti",
   "group.language_games.description": "Lasten salaiset kielet",
-  "tool_panel.open": "Avaa"
+  "tool_panel.open": "Avaa",
+  "coords_shortpluscode.place": "Koordinaatti"
 }

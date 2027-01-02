@@ -4741,5 +4741,6 @@
   "wherigo.description": "Extrae varios datos de los Cartuchos Wherigo. Muestra archivos multimedia, textos de mensajes, zonas e incluso posibles respuestas de diálogo.",
   "tool_info.online": "En línea",
   "group.language_games.description": "Idiomas secretos para niños",
-  "tool_panel.open": "Abrir"
+  "tool_panel.open": "Abrir",
+  "coords_shortpluscode.place": "Coordenada"
 }

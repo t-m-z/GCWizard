@@ -4755,5 +4755,6 @@
   "symboltables_zodiac_z408.description": "Bez písmen JQZ, pretože v správe neboli použité",
   "wherigo.description": "Extrahuje rôzne údaje z Wherigo cartridge. Zobrazuje mediálne súbory, texty správ, zóny a dokonca aj možné odpovede v dialógoch.",
   "group.language_games.description": "Tajné jazyky pre deti",
-  "tool_panel.open": "Otvoriť"
+  "tool_panel.open": "Otvoriť",
+  "coords_shortpluscode.place": "Súradnice"
 }

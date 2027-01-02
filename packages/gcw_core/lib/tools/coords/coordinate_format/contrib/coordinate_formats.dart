@@ -259,6 +259,7 @@ final List<CoordinateFormatInfo> coordinateFormatsContributions = [
     'coord.openlocationcode',
     parseOpenLocationCode,
     formatOpenLocationCode,
+    errorKey: 'error_coordinate_pluscode',
   ),
   const CoordinateFormatInfo(
     'coords_makaney',

@@ -507,6 +507,9 @@ Hier weicht der Neubau auf Wunsch eines Maintainers von der alten App ab:
   In der Sternbilder-Liste und den Elementlisten öffnet ein Tipp auf den Namen das Sternbild oder das Element in seiner
   Tafel (`TableOutput.links`). Von jeder Symboltabelle führt ein Knopf zu „Symbole im Bild ersetzen“, die Tabelle ist
   dort schon gewählt.
+- **Kurze Plus Codes (Vorschlag von Claude):** Neues Tool `coords_shortpluscode`, die alte App meldete nur „Kurzformat
+  wird nicht unterstützt“. Es ergänzt und kürzt Plus Codes mit einem Ort in der Nähe, nach denselben Regeln und
+  Testdaten wie Google. Nur an der Datumsgrenze kürzt es auch, wo Google es nicht tut. Ortsnamen kennt es nicht.
 - **Tauschknopf und Hinweis bei zu kurzem Schlüssel (Vorschlag von Claude):** Beim Polybios-Quadrat und im
   Einheiten-Umrechner tauscht ein Knopf zwei Felder wie in der alten App (`FieldSpec.swapWith`). One-Time-Pad und die
   Codetafeln der DDR sagen, wenn der Schlüssel kürzer als der Text ist (`TextOutput.noticeKey`). Der Hinweis gehört nicht

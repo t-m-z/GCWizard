@@ -3439,5 +3439,6 @@
   "wherigo.description": "Rozpakowuje kilka danych z kaset Wherigo. Pokazuje plik mediów, teksty wiadomości, strefy, a nawet możliwe odpowiedzi.",
   "tool_info.online": "Dostępny",
   "group.language_games.description": "Tajne języki dla dzieci",
-  "tool_panel.open": "Otwórz"
+  "tool_panel.open": "Otwórz",
+  "coords_shortpluscode.place": "Współrzędne"
 }

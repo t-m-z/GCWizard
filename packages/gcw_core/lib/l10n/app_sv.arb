@@ -4288,5 +4288,6 @@
   "symboltables_zodiac_z408.description": "Utan bokstäverna JQZ, eftersom de inte användes i meddelandet",
   "wherigo.description": "Extraherar flera data från Wherigo Cartridges. Visar mediafil, meddelandetexter, zoner och även möjliga dialogsvar.",
   "group.language_games.description": "Hemligt språk för barn",
-  "tool_panel.open": "Öppna"
+  "tool_panel.open": "Öppna",
+  "coords_shortpluscode.place": "Koordinat"
 }
