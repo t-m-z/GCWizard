@@ -59,6 +59,33 @@ void main() {
     );
   });
 
+  testWidgets('Familie: Auswahl und Info nennen das Mitglied', (tester) async {
+    await pumpTool(tester, 'numbersequence_nth', locale: 'de');
+    final own = tr('de', 'member.numbersequence_factorial.description');
+    final example = tr('de', 'member.numbersequence_factorial.example');
+    expect(find.text(own), findsOneWidget);
+    expect(find.text(example), findsNothing);
+    await tester.tap(find.text(own));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tool_info')));
+    await tester.pumpAndSettle();
+    expect(_inSheet(own), findsOneWidget);
+    expect(
+      _inSheet(tr('de', 'numbersequence_nth.description')),
+      findsOneWidget,
+    );
+    expect(_inSheet(example), findsOneWidget);
+  });
+
+  test('Mitglied ohne eigene Beschreibung zeigt die der Familie', () {
+    final hashes = toolDefinitions.singleWhere((tool) => tool.id == 'hashes');
+    final member = (hashes.body as FamilyBody).members.first.id;
+    expect(textKeysOf(hashes, member), (
+      description: hashes.descriptionKey,
+      example: null,
+    ));
+  });
+
   testWidgets('Handbuch geht nicht auf: Hinweis mit Adresse', (tester) async {
     await _open(tester, 'abaddon', works: false);
     await tester.tap(find.byKey(const ValueKey('tool_info_manual')));

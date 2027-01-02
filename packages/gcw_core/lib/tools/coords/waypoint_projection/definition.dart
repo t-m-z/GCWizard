@@ -25,11 +25,13 @@ const waypointProjectionDefinition = ToolDefinition(
       Choice(
         'geodetic',
         'member.waypoint_projection_geodetic',
+        descriptionKey: 'member.waypoint_projection_geodetic.description',
         keywords: ['waypoint_projection.geodetic.keywords'],
       ),
       Choice(
         'rhumbline',
         'member.waypoint_projection_rhumbline',
+        descriptionKey: 'member.waypoint_projection_rhumbline.description',
         keywords: ['waypoint_projection.rhumbline.keywords'],
       ),
     ],

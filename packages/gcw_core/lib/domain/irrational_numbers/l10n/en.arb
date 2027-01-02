@@ -28,5 +28,14 @@
   "error_irrational_pattern": "This search pattern is not valid.",
   "error_irrational_not_found": "Not found in the first {max} decimal places.",
   "error_irrational_hit": "There are only {max} matches.",
-  "error_irrational_asset": "The decimal places could not be loaded."
+  "error_irrational_asset": "The decimal places could not be loaded.",
+  "member.irrationalnumbers_pi.description": "Circumference of a circle divided by its diameter",
+  "member.irrationalnumbers_tau.description": "Circumference of a circle divided by its radius",
+  "member.irrationalnumbers_pau.description": "Humorous compromise between pi and tau from the webcomic xkcd",
+  "member.irrationalnumbers_e.description": "Base of the natural logarithm",
+  "member.irrationalnumbers_phi.description": "A line is divided so that the whole is to the larger part as the larger is to the smaller",
+  "member.irrationalnumbers_silver_ratio.description": "1 + √2; limit of the ratios of the Pell sequence",
+  "member.irrationalnumbers_sqrt_2.description": "Diagonal of a square with side length 1",
+  "member.irrationalnumbers_sqrt_3.description": "Space diagonal of a cube with edge length 1",
+  "member.irrationalnumbers_sqrt_5.description": "Diagonal of a rectangle with the sides 1 and 2"
 }

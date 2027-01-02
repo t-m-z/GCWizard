@@ -686,6 +686,7 @@ class _TabHostState extends State<TabHost> {
       onDuplicate: (values) => _duplicate(tab, values, preview: preview),
       onResult: (display) => _tabs.setResultPreview(tab.id, display),
       files: tab.assets,
+      memberTexts: _data.toolListTexts.forRow(_services.profile.profile),
       onOpenTool: (action) async {
         await _tabs.push(
           tab.id,

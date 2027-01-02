@@ -25,11 +25,13 @@ const distanceBearingDefinition = ToolDefinition(
       Choice(
         'geodetic',
         'member.distance_bearing_geodetic',
+        descriptionKey: 'member.distance_bearing_geodetic.description',
         keywords: ['distance_bearing.geodetic.keywords'],
       ),
       Choice(
         'rhumbline',
         'member.distance_bearing_rhumbline',
+        descriptionKey: 'member.distance_bearing_rhumbline.description',
         keywords: ['distance_bearing.rhumbline.keywords'],
       ),
     ],

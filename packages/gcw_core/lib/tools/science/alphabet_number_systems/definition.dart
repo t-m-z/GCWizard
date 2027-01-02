@@ -23,11 +23,15 @@ const alphabetNumberSystemsDefinition = ToolDefinition(
       Choice(
         'hebrew',
         'member.alphabet_number_systems_hebrew',
+        descriptionKey: 'member.alphabet_number_systems_hebrew.description',
+        exampleKey: 'member.alphabet_number_systems_hebrew.example',
         keywords: ['alphabet_number_systems.hebrew.keywords'],
       ),
       Choice(
         'milesian',
         'member.alphabet_number_systems_milesian',
+        descriptionKey: 'member.alphabet_number_systems_milesian.description',
+        exampleKey: 'member.alphabet_number_systems_milesian.example',
         keywords: ['alphabet_number_systems.milesian.keywords'],
       ),
     ],

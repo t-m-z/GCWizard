@@ -23,16 +23,22 @@ const rotationDefinition = ToolDefinition(
       Choice(
         'rot5',
         'member.rotation_rot5',
+        descriptionKey: 'member.rotation_rot5.description',
+        exampleKey: 'member.rotation_rot5.example',
         keywords: ['rotation.rot5.keywords'],
       ),
       Choice(
         'rot18',
         'member.rotation_rot18',
+        descriptionKey: 'member.rotation_rot18.description',
+        exampleKey: 'member.rotation_rot18.example',
         keywords: ['rotation.rot18.keywords'],
       ),
       Choice(
         'rot47',
         'member.rotation_rot47',
+        descriptionKey: 'member.rotation_rot47.description',
+        exampleKey: 'member.rotation_rot47.example',
         keywords: ['rotation.rot47.keywords'],
       ),
     ],

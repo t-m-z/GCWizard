@@ -27,26 +27,31 @@ const countriesDefinition = ToolDefinition(
     Choice(
       'callingcode',
       'member.countries_callingcode',
+      descriptionKey: 'member.countries_callingcode.description',
       keywords: ['countries.callingcode.keywords'],
     ),
     Choice(
       'vehiclecode',
       'member.countries_vehiclecode',
+      descriptionKey: 'member.countries_vehiclecode.description',
       keywords: ['countries.vehiclecode.keywords'],
     ),
     Choice(
       'isocode',
       'member.countries_isocode',
+      descriptionKey: 'member.countries_isocode.description',
       keywords: ['countries.isocode.keywords'],
     ),
     Choice(
       'ioccode',
       'member.countries_ioccode',
+      descriptionKey: 'member.countries_ioccode.description',
       keywords: ['countries.ioccode.keywords'],
     ),
     Choice(
       'embassycodes_ger',
       'member.countries_embassycodes_ger',
+      descriptionKey: 'member.countries_embassycodes_ger.description',
       keywords: ['countries.embassycodes_ger.keywords'],
     ),
   ], []),

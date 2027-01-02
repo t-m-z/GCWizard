@@ -11,5 +11,7 @@
   "member.distance_bearing_rhumbline": "Constant bearing (rhumb line)",
   "distance_bearing.geodetic.keywords": "geodetics orthodromes",
   "distance_bearing.rhumbline.keywords": "rhumblines loxodromes rhumbs",
-  "distance_bearing.description": "Distance between two points and the bearings there and back, as shortest line or rhumb line"
+  "distance_bearing.description": "Distance between two points and the bearings there and back, as shortest line or rhumb line",
+  "member.distance_bearing_geodetic.description": "Shortest way between two points; the bearing changes along the way",
+  "member.distance_bearing_rhumbline.description": "The bearing stays the same along the way; the path is usually a bit longer"
 }

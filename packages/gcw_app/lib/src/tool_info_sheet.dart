@@ -94,6 +94,7 @@ class _ToolInfoState extends State<_ToolInfo> {
   Widget build(BuildContext context) {
     final tool = widget.tool;
     final locale = widget.locale;
+    final keys = textKeysOf(tool, widget.memberId);
     final theme = Theme.of(context);
     return SingleChildScrollView(
       key: const ValueKey('tool_info_sheet'),
@@ -111,11 +112,12 @@ class _ToolInfoState extends State<_ToolInfo> {
           ToolSummary(
             title: toolTitle(locale, tool, widget.memberId),
             category: categoryTitle(locale, tool),
-            description: tr(
-              locale,
-              tool.descriptionKey ?? 'tool_info.no_description',
-            ),
-            example: switch (tool.exampleKey) {
+            // Bei einem Mitglied steht darunter, was die Familie tut.
+            description: {
+              tr(locale, keys.description ?? 'tool_info.no_description'),
+              if (tool.descriptionKey case final key?) tr(locale, key),
+            }.join('\n\n'),
+            example: switch (keys.example) {
               final key? => tr(locale, key),
               null => null,
             },

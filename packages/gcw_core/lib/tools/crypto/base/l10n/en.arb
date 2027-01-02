@@ -14,5 +14,17 @@
   "base.base91.keywords": "base91",
   "member.base_base122": "Base122",
   "base.base122.keywords": "base122",
-  "base.description": "Writes data as text with a fixed set of characters: Base16, 32, 58, 85, 91 and 122"
+  "base.description": "Writes data as text with a fixed set of characters: Base16, 32, 58, 85, 91 and 122",
+  "member.base_base16.description": "Data in 16 characters: 0–9 and a–f (hexadecimal)",
+  "member.base_base16.example": "GC Wizard → 47432057697a617264",
+  "member.base_base32.description": "Data in 32 characters: A–Z and 2–7",
+  "member.base_base32.example": "GC Wizard → I5BSAV3JPJQXEZA=",
+  "member.base_base58.description": "Numbers in 58 characters, without the easily confused 0, O, I and l",
+  "member.base_base58.example": "1234567890 → 2T6u2h",
+  "member.base_base85.description": "Data in 85 printable ASCII characters, between <~ and ~>",
+  "member.base_base85.example": "GC Wizard → <~7meD#BmO3.A,~>",
+  "member.base_base91.description": "Data in 91 printable ASCII characters; shorter than Base64",
+  "member.base_base91.example": "GC Wizard → UJg+H:cIKUy",
+  "member.base_base122.description": "Data as UTF-8 text in 122 characters; even shorter, but with special characters",
+  "member.base_base122.example": "GC Wizard → #Pd\u0005;%ta9\u0019ހ"
 }

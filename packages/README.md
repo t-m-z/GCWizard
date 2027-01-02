@@ -626,6 +626,9 @@ Noch zu prüfen:
 - **Fernschreiber:** In den Tabellen der alten App teilen sich bei Murray „(“ und „)“ den Code 30, bei ITA-2 (1929) liegt P
   auf 24 statt 31, und beim Teletypesetter fehlen die Ziffern 1 und 3. Quellen dafür fehlen; die Stellen sind in
   `gcw_core/lib/domain/teletypewriter/codes.dart` vermerkt.
+- **BCD, Gray-Excess:** Ab der 3 weicht die Tabelle beider Apps vom Gray-Code der um 3 erhöhten Ziffer ab (3 wäre
+  `0101`, die Apps nennen `0100`). Zwischen 2 und 3 ändern sich dadurch zwei Stellen, was ein Gray-Code vermeiden soll.
+  Eine Quelle für die Tabelle fehlt.
 - **Blutalkohol nach Eicker:** Das Körperwasser nimmt hier mit dem Alter ab (− 0,07 je Jahr), die alte App rechnete mit
   +. Dafür spricht, dass die Formel nur so bei 33 Jahren mit Watson übereinstimmt; eine Quelle mit der Formel fehlt.
 - **Feuchtkugeltemperatur:** Der Hinweis ab 25 °C klingt strenger als der ab 27 °C. Vielleicht sind beide vertauscht.

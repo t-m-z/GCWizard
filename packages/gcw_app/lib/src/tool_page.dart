@@ -53,6 +53,7 @@ import 'share_dialog.dart';
 import 'tool_data.dart';
 import 'tool_form.dart';
 import 'tool_info_sheet.dart';
+import 'tool_list_texts.dart';
 import 'views/custom_views.dart';
 import 'views/symbol_table_library.dart';
 import 'views/symbol_table_view.dart';
@@ -75,7 +76,11 @@ class ToolPage extends StatefulWidget {
     this.onResult,
     this.onOpenTool,
     this.files,
+    this.memberTexts = const RowTexts(descriptionLines: 2),
   });
+
+  /// Was die Mitgliederauswahl einer Familie außer dem Namen zeigt.
+  final RowTexts memberTexts;
 
   /// Dateispeicher des Tabs (`TabSnapshot.assets`, NAV-029). Ohne Angabe
   /// (Einzeltest) hat die Seite einen eigenen.
@@ -465,6 +470,7 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                     locale: locale,
                     members: body.members,
                     onSelect: _selectMember,
+                    texts: widget.memberTexts,
                   )
                 : LayoutBuilder(
                     builder: (context, constraints) {
