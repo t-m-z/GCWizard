@@ -1303,5 +1303,6 @@
   "symboltables_birds_on_a_wire.description": "Kuşlar",
   "symboltables_cyrillic.description": "kiril alfabesi",
   "symboltables_finger.description": "Alaman parmak alfabesi",
-  "symboltables_wakandan.description": "'Black Panther' filmindeki 'Wakanda' ülkesinin dili"
+  "symboltables_wakandan.description": "'Black Panther' filmindeki 'Wakanda' ülkesinin dili",
+  "coords_shortpluscode.place": "Koordinat"
 }

@@ -10259,5 +10259,18 @@
   "member.numbersequence_busy_beaver.description": "Meiste Schritte einer Turingmaschine mit n Zuständen, die noch anhält",
   "member.numbersequence_busy_beaver.example": "1, 6, 21, 107, 47176870, …",
   "member.numbersequence_lookandsay.description": "Jede Zahl beschreibt die Ziffern der vorigen: 1, „eine 1“, „zwei 1“ …",
-  "member.numbersequence_lookandsay.example": "1, 11, 21, 1211, 111221, 312211, 13112221, …"
+  "member.numbersequence_lookandsay.example": "1, 11, 21, 1211, 111221, 312211, 13112221, …",
+  "tool.coords_shortpluscode": "Kurze Plus Codes",
+  "coords_shortpluscode.code": "Plus Code (kurz oder voll)",
+  "coords_shortpluscode.near": "Ort in der Nähe",
+  "coords_shortpluscode.place": "Koordinate",
+  "coords_shortpluscode.full": "Voller Code",
+  "coords_shortpluscode.short": "Kurzer Code",
+  "coords_shortpluscode.far": "Nicht gekürzt: Der Ort ist weiter als 0,3° entfernt.",
+  "coords_shortpluscode.area": "Nicht gekürzt: Codes mit Nullen stehen für ein großes Gebiet.",
+  "coords_shortpluscode.keywords": "olc open location code plus code google maps kurz kürzen ergänzen bezugsort",
+  "coords_shortpluscode.description": "Ergänzt kurze Plus Codes aus Kartendiensten mit einem Ort in der Nähe und kürzt volle",
+  "coords_shortpluscode.example": "CJ+2VX, 51,37 −1,21 → 9C3W9QCJ+2VX",
+  "error_coords_shortpluscode": "Kein Plus Code. Erwartet wird zum Beispiel CJ+2VX oder 9C3W9QCJ+2VX.",
+  "error_coordinate_pluscode": "Kein voller Plus Code. Kurze Codes wie CJ+2VX ergänzt das Tool „Kurze Plus Codes“."
 }

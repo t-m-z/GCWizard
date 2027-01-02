@@ -3502,5 +3502,6 @@
   "symboltables_zodiac_z408.description": "Sans les lettres JQZ, car elles ne sont pas utilisées dans le message",
   "wherigo.description": "Extrait plusieurs données des cartouches Wherigo. Affiche les fichiers multimédia, les textes, les zones et même les réponses possibles aux dialogues.",
   "group.language_games.description": "Langues secrètes pour enfants",
-  "tool_panel.open": "Ouvrir"
+  "tool_panel.open": "Ouvrir",
+  "coords_shortpluscode.place": "Coordonnées"
 }

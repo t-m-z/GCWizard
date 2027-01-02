@@ -330,7 +330,7 @@ const _olcDigits = '23456789CFGHJMPQRVWX';
 
 final _olc = RegExp('^([$_olcDigits]{2,8})(0*)\\+((?:[$_olcDigits]{2,})?)\$');
 
-/// Kurze Codes (`GQ+22`) brauchen einen Ort dazu und werden nicht gelesen.
+/// Kurze Codes (`GQ+22`) brauchen einen Ort dazu: [completePlusCode].
 Coordinate? parseOpenLocationCode(
   String input,
   CoordinateOptions options, {
@@ -386,4 +386,63 @@ String formatOpenLocationCode(
     lon ~/= 20;
   }
   return '${out.substring(0, 8)}+${out.substring(8)}';
+}
+
+final _shortOlc = RegExp(
+  '^((?:[$_olcDigits]{2}){0,3})\\+((?:[$_olcDigits]{2,})?)\$',
+);
+
+/// Der volle Plus Code zu [code] in Großbuchstaben. Einem kurzen Code fehlen
+/// vorn 2 bis 8 Zeichen; gemeint ist das so benannte Feld, das [near] am
+/// nächsten liegt. `null` = kein Plus Code.
+String? completePlusCode(String code, Coordinate near) {
+  final text = code.trim().toUpperCase();
+  const options = CoordinateOptions();
+  if (parseOpenLocationCode(text, options, whole: true) != null) return text;
+  final match = _shortOlc.firstMatch(text);
+  if (match == null || text == '+') return null;
+  final missing = 8 - match.group(1)!.length;
+  final place = formatOpenLocationCode(near, options);
+  final center = parseOpenLocationCode(
+    place.substring(0, missing) + text,
+    options,
+    whole: true,
+  );
+  if (center == null) return null;
+  // So groß ist das Feld, das die fehlenden Zeichen benennen.
+  final size = 400 / pow(20, missing ~/ 2);
+  var Coordinate(:latitude, :longitude) = center;
+  if (near.latitude + size / 2 < latitude && latitude - size >= -90) {
+    latitude -= size;
+  } else if (near.latitude - size / 2 > latitude && latitude + size <= 90) {
+    latitude += size;
+  }
+  // Über die Datumsgrenze hinweg ist es nicht weiter als sonst.
+  final east = (longitude - near.longitude + 540) % 360 - 180;
+  if (east > size / 2) longitude -= size;
+  if (east < -size / 2) longitude += size;
+  final full = formatOpenLocationCode(
+    normalizeCoordinate(latitude, longitude),
+    options,
+  );
+  return full.substring(0, missing + text.length);
+}
+
+/// Kürzt den vollen Plus Code [code], wenn [near] nah genug liegt. Wie bei
+/// Google zählen 0,3 Feldbreiten, damit der kurze Code auch von einem etwas
+/// anderen Bezugsort aus stimmt. `null` = lässt sich nicht kürzen.
+String? shortenPlusCode(String code, Coordinate near) {
+  if (code.contains('0')) return null;
+  final center = parseOpenLocationCode(
+    code,
+    const CoordinateOptions(),
+    whole: true,
+  );
+  if (center == null) return null;
+  final east = (center.longitude - near.longitude + 540) % 360 - 180;
+  final distance = max((center.latitude - near.latitude).abs(), east.abs());
+  for (final (size, length) in const [(0.0025, 8), (0.05, 6), (1.0, 4)]) {
+    if (distance < size * 0.3) return code.substring(length);
+  }
+  return null;
 }
