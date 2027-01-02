@@ -665,6 +665,13 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
                           ),
                           _ => null,
                         },
+                        codeSigns: switch (widget.entry.tool) {
+                          final HasCodeSigns tool => tool.codeSigns(
+                            field.id,
+                            _form.values(),
+                          ),
+                          _ => null,
+                        },
                         boardInput: switch (widget.entry.tool) {
                           final HasBoardInput tool => tool.boardInput(
                             _form.values(),
