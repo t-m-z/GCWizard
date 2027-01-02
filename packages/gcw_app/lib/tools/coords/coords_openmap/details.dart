@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../src/tokens.dart';
 import 'dialogs.dart';
+import 'lengths.dart';
 
 enum PointAction {
   edit(Icons.edit),
@@ -31,10 +32,6 @@ String pointTitle(MapDrawing drawing, DrawnPoint point, String locale) =>
     ? point.name
     : '${openmapText(locale, 'point')} ${drawing.points.indexOf(point) + 1}';
 
-String lengthText(double meters) => meters < 1000
-    ? '${meters.toStringAsFixed(2)} m'
-    : '${(meters / 1000).toStringAsFixed(3)} km';
-
 String _bearing(double degrees) => '${degrees.toStringAsFixed(2)}°';
 
 Future<PointAction?> showPointDetails(
@@ -44,6 +41,7 @@ Future<PointAction?> showPointDetails(
   required String locale,
   required CoordinateFormatInfo? format,
   required Ellipsoid ellipsoid,
+  required UnitInfo lengthUnit,
 }) => _show(
   context,
   locale: locale,
@@ -51,7 +49,7 @@ Future<PointAction?> showPointDetails(
   lines: [
     coordinateText(point, format, ellipsoid),
     if (point.radius case final radius?)
-      '${openmapText(locale, 'radius')}: ${lengthText(radius)}',
+      '${openmapText(locale, 'radius')}: ${lengthText(radius, lengthUnit)}',
   ],
   actions: PointAction.values,
   icon: (action) => action.icon,
@@ -66,6 +64,7 @@ Future<LineAction?> showLineDetails(
   required DrawnLine line,
   required String locale,
   required Ellipsoid ellipsoid,
+  required UnitInfo lengthUnit,
 }) {
   final sections = line.sections(ellipsoid);
   final total = sections.fold(0.0, (sum, section) => sum + section.distance);
@@ -74,12 +73,12 @@ Future<LineAction?> showLineDetails(
     locale: locale,
     title:
         '${openmapText(locale, 'line')} ${drawing.lines.indexOf(line) + 1}'
-        ' · ${lengthText(total)}',
+        ' · ${lengthText(total, lengthUnit)}',
     lines: [
       for (final (i, section) in sections.take(_maxSections).indexed)
         '${pointTitle(drawing, line.points[i], locale)} → '
             '${pointTitle(drawing, line.points[i + 1], locale)}: '
-            '${lengthText(section.distance)}, '
+            '${lengthText(section.distance, lengthUnit)}, '
             '${_bearing(section.bearingAToB)} '
             '(← ${_bearing(section.bearingBToA)})',
       if (sections.length > _maxSections) '…',

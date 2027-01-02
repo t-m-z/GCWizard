@@ -14,6 +14,7 @@ import '../../../src/tokens.dart';
 import '../../../src/ui_kit/gcw_result.dart';
 import '../../../src/views/tool_view.dart';
 import 'details.dart';
+import 'lengths.dart';
 import 'dialogs.dart';
 import 'map_editor.dart';
 
@@ -458,7 +459,7 @@ class _PageState extends State<_Page> {
         [
           coordinate,
           if (point.radius case final radius?)
-            '${_t('radius')}: ${lengthText(radius)}',
+            '${_t('radius')}: ${lengthText(radius, _c.lengthUnit)}',
           if (!point.visible) _t('hidden'),
         ].join('\n'),
       ),
@@ -493,7 +494,7 @@ class _PageState extends State<_Page> {
       leading: _Dot(color: colorOf(line.color), icon: Icons.timeline),
       title: Text('${_t('line')} ${index + 1}'),
       subtitle: Text(
-        '${lengthText(line.length(_c.ellipsoid))}\n'
+        '${lengthText(line.length(_c.ellipsoid), _c.lengthUnit)}\n'
         '${_t('sections').replaceAll('{n}', '${line.points.length - 1}')}',
       ),
       onTap: () => _editLine(index),
@@ -525,6 +526,7 @@ class _PageState extends State<_Page> {
       clipboard: _c.clipboard,
       format: _c.coordinateFormat,
       ellipsoid: _c.ellipsoid,
+      lengthUnit: _c.lengthUnit,
       point: drawing.points[index],
     );
     if (done && mounted) _store(drawing);

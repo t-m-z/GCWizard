@@ -5,13 +5,16 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gcw_app/platform/map/flutter_map_surface.dart';
 import 'package:gcw_app/platform/map/map_surface.dart';
+import 'package:gcw_app/src/frame_data.dart' show lengthUnits;
 import 'package:gcw_app/src/location_port.dart';
 import 'package:gcw_app/src/services.dart';
+import 'package:gcw_app/tools/coords/coords_openmap/lengths.dart';
 import 'package:gcw_core/gcw_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support/fake_file_picker.dart';
 import 'support/fake_map_surface.dart';
+import 'support/location.dart';
 import 'support/pump.dart';
 import 'support/test_services.dart';
 
@@ -124,6 +127,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Points (2)'), findsOneWidget);
     expect((await stored())!.points, hasLength(2));
+  });
+
+  test('Längen: Meter wechseln zu Kilometern, andere Einheiten bleiben', () {
+    String text(double meters, String unit) =>
+        lengthText(meters, lengthUnits.singleWhere((info) => info.key == unit));
+    expect(text(999.5, 'meter'), '999.50 m');
+    expect(text(12345.678, 'meter'), '12.346 km');
+    expect(text(161, 'foot'), '528.22 ft');
+    expect(text(161, 'mile'), '0.100 mi');
+    expect(text(12345.678, 'foot'), '40504.19 ft');
+  });
+
+  testWidgets('Einheit aus den Einstellungen: Liste und neuer Kreis', (
+    tester,
+  ) async {
+    final used = services();
+    await store.writeString('v1/settings/length_unit', 'foot');
+    await pumpApp(tester, services: used);
+    await visit(tester, '/tool/coords_openmap');
+    await paste(tester, 'N 52° 12.000 E 13° 10.000');
+    await tap(tester, _key('point.0'));
+    await tap(tester, find.byKey(const ValueKey('field:has_circle')));
+    final radius = find.byKey(const ValueKey('field:radius'));
+    String shown() => tester
+        .widget<EditableText>(
+          find.descendant(of: radius, matching: find.byType(EditableText)),
+        )
+        .controller
+        .text;
+    expect(shown(), '528.22');
+    await tester.enterText(radius, '100');
+    await tap(tester, _key('done'));
+    expect(find.textContaining('Radius: 100.00 ft'), findsOneWidget);
+    final exact = (await stored())!.points.single.radius!;
+    expect(exact, closeTo(30.48, 1e-9));
+    await tap(tester, _key('point.0'));
+    expect(shown(), '100');
+    await tap(tester, _key('done'));
+    expect((await stored())!.points.single.radius, exact);
   });
 
   testWidgets('Punkt bearbeiten: Kreis, Farbe, Koordinate, Fehler', (

@@ -37,6 +37,7 @@ import 'tokens.dart';
 
 import 'app_scope.dart';
 import 'fields/field_renderer.dart';
+import 'frame_data.dart' show lengthUnits;
 import 'history.dart';
 import 'l10n.dart';
 import 'ui_kit/gcw_choice.dart';
@@ -257,6 +258,10 @@ class _ToolPageState extends State<ToolPage> with WidgetsBindingObserver {
     coordinateFormat: widget.defaultCoordinateFormat,
     ellipsoid:
         Ellipsoid.tryParse(widget.defaultEllipsoid ?? '') ?? Ellipsoid.wgs84,
+    lengthUnit: lengthUnits.firstWhere(
+      (unit) => unit.key == widget.defaultLengthUnit,
+      orElse: () => lengthUnits.first,
+    ),
     location: widget.services.location,
     filePicker: widget.services.filePicker,
     saveFile: widget.services.saveFile,
