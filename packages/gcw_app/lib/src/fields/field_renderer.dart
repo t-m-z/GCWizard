@@ -8,6 +8,7 @@
 /// |-----------------------|--------------------------------|---------------------|
 /// | `TextFieldKind`       | `TextField`                    | `GcwTextInput`      |
 /// | … mit Quelltext       | `GcwCodeEditor`                | `GcwCodeEditor`     |
+/// | … mit `formula`       | `GcwFormulaRewrites` darunter  | `GcwTextInput`      |
 /// | `IntegerFieldKind`    | `TextField` (Ziffern)          | `GcwNumberInput`    |
 /// | `DecimalFieldKind`    | `TextField` (Dezimal)          | `GcwNumberInput`    |
 /// | … mit `compass`       | `GcwCompassField`              | `GcwNumberInput`    |
@@ -46,6 +47,7 @@ import 'seed_field.dart';
 import '../ui_kit/gcw_choice.dart';
 import '../ui_kit/gcw_code_editor.dart';
 import '../ui_kit/gcw_ellipsoid_choice.dart';
+import '../ui_kit/gcw_formula_rewrites.dart';
 import '../ui_kit/gcw_key_pad.dart';
 import '../ui_kit/gcw_text_input.dart';
 
@@ -132,6 +134,17 @@ Widget _buildField(FieldRenderContext c) => switch (c.field.kind) {
     language: GcwCodeLanguage.signs(c.codeSigns!),
     wrap: false, // Der Platz eines Zeichens in der Zeile zählt.
     errorText: c.errorText,
+  ),
+  TextFieldKind(formula: true, :final multiline) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      _textInput(c, singleLine: !multiline),
+      const SizedBox(height: GcwMetrics.space8),
+      GcwFormulaRewrites(
+        controller: c.form.textController(c.field.id),
+        locale: c.locale,
+      ),
+    ],
   ),
   TextFieldKind(:final multiline) => _withKeyPad(
     c,

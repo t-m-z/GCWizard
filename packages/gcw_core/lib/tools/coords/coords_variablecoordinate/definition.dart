@@ -16,7 +16,7 @@ const coordsVariablecoordinateDefinition = ToolDefinition(
     FieldSpec(
       'coordinate',
       'coords_variablecoordinate.coordinate',
-      TextFieldKind(),
+      TextFieldKind(formula: true),
     ),
     FieldSpec(
       'variables',

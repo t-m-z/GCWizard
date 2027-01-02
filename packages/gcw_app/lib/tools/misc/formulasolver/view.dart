@@ -404,11 +404,17 @@ class _PageState extends State<_Page> {
   }
 
   Future<void> _replaceAll() async {
-    final change = await askReplacement(context, locale: _locale);
-    if (change == null) return;
+    final before = Group.read(_input);
+    if (before == null) return;
+    final texts = await askRewrites(
+      context,
+      locale: _locale,
+      formulas: [for (final formula in before.formulas) formula.text],
+    );
+    if (texts == null) return;
     _change((group) {
-      for (final formula in group.formulas) {
-        formula.text = change(formula.text);
+      for (final (i, formula) in group.formulas.indexed) {
+        if (i < texts.length) formula.text = texts[i];
       }
     });
   }

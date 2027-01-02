@@ -607,6 +607,10 @@ des Neubaus. „Alte App“ nennt den Pull Request gegen `4.0.0`, der dort Fehle
   Werten zählen und erscheinen nur die, die in der Formel vorkommen, auch über Verweise wie `{1}`. Gespeicherte Gruppen
   der alten App kommen über Export und Import herüber (Vorschlag von Claude, von Thomas (TMZ) am 30.12.2026 gemergt).
   ([PR 167]; alte App: [PR 168])
+- **Zeichen in Formeln ersetzen:** Die Knöpfe `( ) → [ ]`, `{ } → [ ]` und `x → *` stehen auch unter dem Koordinatenfeld
+  der variablen Koordinate. Im Formelrechner zeigt „In allen Formeln ersetzen“ vorher, was herauskommt, und wendet mehrere
+  Ersetzungen zusammen an. Anders als in der alten App bleiben das `x` in `max(…)`, die Klammern einer Funktion und Texte
+  in Anführungszeichen unverändert, weil die Formel sonst nicht mehr rechnet (Vorschlag von Claude). ([PR 233])
 - **Multi-Decoder:** Er zeigt nur Ergebnisse, die etwas sagen: Base-Codes nur als gültiges UTF-8 oder als Bild,
   Koordinaten nur im Gebiet des Formats, nie eine Reihe aus lauter `□`, nie den unveränderten Text. Beghilos liest auch
   Ziffern als Buchstaben. Beim Polybios-Quadrat ist der Schlüssel wie bisher die Beschriftung der Zeilen und Spalten
@@ -950,6 +954,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 - Treffer im Text hervorheben ([PR 212])
 - Reguläre Ausdrücke frieren die App nicht mehr ein ([PR 215])
 - Zeilennummern und Farben im Befunge-Quelltext ([PR 232])
+- Zeichen in Formeln ersetzen, auch in der variablen Koordinate ([PR 233])
 - Zwei Wörter im Navajo-Wörterbuch berichtigen ([PR 228]; alte App: [PR 229])
 
 **Verknüpfungen zwischen Tools**
@@ -973,7 +978,7 @@ Alle Punkte seit der Übernahme des letzten Tools ([PR 180]). Jeder neue Pull Re
 
 - **Dateien und Bilder:** mehrere Dateien auf einmal, RAR, IPTC und MakerNote, eigene Ansicht der Farbkorrektur, Kamera,
   Galerie und Internetadresse als Quelle
-- **Texte und Codes:** Wörter der Telegrafen-Codebücher, Dialog zum Ersetzen von Zeichen
+- **Texte und Codes:** Wörter der Telegrafen-Codebücher
 - **Bedienung:** Aktionen im Kopf der Tools und Menü „Mehr“ (APP-110 bis APP-142), Links zu alten Auswahlseiten, Kalenderknopf
 - **Rechnen:** Zahlen über 2^53 in Formeln, Zeitgrenze der Zahlenpyramide
 - **Wartet auf eine Entscheidung:** Satellitenkarte (Schlüssel für Mapbox), Abfragen im Internet (Dow Jones, EAN, OEIS)
@@ -1181,3 +1186,4 @@ des Rahmens zeigt (Teilergebnisse, Symboltabelle ohne Bilder), bringen die Tests
 [PR 230]: https://github.com/t-m-z/gcwizard/pull/230
 [PR 231]: https://github.com/t-m-z/gcwizard/pull/231
 [PR 232]: https://github.com/t-m-z/gcwizard/pull/232
+[PR 233]: https://github.com/t-m-z/gcwizard/pull/233
