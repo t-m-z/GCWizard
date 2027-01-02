@@ -47,6 +47,18 @@ const _cases = <String, List<(Map<String, Object>, String)>>{
       },
       'CHE-CHIL-BE-TAH-BESH-LEGAI  LE-EH-GADE !',
     ),
+    (
+      {
+        'mode': 'encode',
+        'source': 'dictionary',
+        'input': 'expect scarlet except',
+      },
+      'NA-WOL-NE  LHE-CHI  NEH-DIH',
+    ),
+    (
+      {'mode': 'decode', 'source': 'dictionary', 'input': 'NA-WOL-NE  LHE-CHI'},
+      'EXPECT SCARLET',
+    ),
     ({'mode': 'encode', 'input': 'zq 5'}, 'BESH-DO-TLIZ CA-YEILTH  5'),
   ],
   'major_system': [
